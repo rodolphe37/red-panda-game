@@ -2,7 +2,7 @@
 
 Nom de travail : Panda aventurier (c'est encore le nom des dossiers et du paquet).
 
-Version 0.38.0 · React + Vite (TypeScript) + Phaser 4 · écran d'accueil, introduction, monde 1 « Forêt des lucioles » (carte, ses neuf niveaux et le gardien), monde 2 « Grottes de cristal » (ses neuf niveaux et le gardien Prismal), monde 3 « Village perché » (ses neuf niveaux et le gardien Brindacier), cartes des mondes 4 à 6 (leurs niveaux arrivent), sons et musiques, fenêtres et boutons habillés, plein écran, fenêtre d'installation, jeu hors ligne (phases 0 à 2 du guide, en partie).
+Version 0.38.1 · React + Vite (TypeScript) + Phaser 4 · écran d'accueil, introduction, monde 1 « Forêt des lucioles » (carte, ses neuf niveaux et le gardien), monde 2 « Grottes de cristal » (ses neuf niveaux et le gardien Prismal), monde 3 « Village perché » (ses neuf niveaux et le gardien Brindacier), cartes des mondes 4 à 6 (leurs niveaux arrivent), sons et musiques, fenêtres et boutons habillés, plein écran, fenêtre d'installation, jeu hors ligne (phases 0 à 2 du guide, en partie).
 
 ## Lancer
 

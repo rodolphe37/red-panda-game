@@ -455,7 +455,8 @@ button:focus-visible { outline: 3px solid var(--ambre); outline-offset: 2px; }
 .hud { padding-left: calc(var(--u) * 16 + var(--sl)); padding-right: calc(var(--u) * 16 + var(--sr)); }
 .touch { padding-left: calc(2.5cqw + var(--sl)); padding-right: calc(2.5cqw + var(--sr)); }
 @media (orientation: landscape) { .touch { padding-bottom: calc(3cqw + var(--sb, 0px) / 2); } }
-.map-title { left: calc(var(--u) * 18 + var(--sl)); }
+/* Plaque du monde en haut au centre : aucune carte n'a de clairière à cet endroit. */
+.map-title { left: 50%; transform: translateX(-50%); align-items: center; text-align: center; }
 .map-tools { right: calc(var(--u) * 18 + var(--sr)); }
 .map-world.prev { left: calc(var(--u) * 18 + var(--sl)); }
 .map-world.next { right: calc(var(--u) * 18 + var(--sr)); }
@@ -468,14 +469,8 @@ button:focus-visible { outline: 3px solid var(--ambre); outline-offset: 2px; }
    leurs clairières. */
 .map-board { position: absolute; left: 0; width: 100%; aspect-ratio: 16 / 9; top: 50%; transform: translateY(-50%); pointer-events: none; }
 .map-board > * { pointer-events: auto; }
-/* Scène plus allongée que la carte : l'image est rognée en haut, la première clairière remonte sous le titre.
-   Le titre passe alors au centre, où aucune clairière n'arrive. */
+/* Scène plus allongée que la carte : l'image est rognée en haut et en bas. */
 @container (min-aspect-ratio: 17 / 9) {
-  /* Titre et boutons Accueil et Réglages côte à côte au milieu du haut, où aucune carte n'a de clairière : dans les coins,
-     les boutons recouvraient la clairière du gardien (en haut à droite des mondes 2, 3 et 6) ou la première (en haut à
-     gauche des mondes 1 et 2). */
-  .map-title { left: auto; right: calc(58.5% + 6px); align-items: center; text-align: center; }
-  .map-tools { right: auto; left: calc(41.5% + 6px); }
   /* Cartes C09 à C11 (mondes 4 à 6) : emplacements imposés entre 22 et 56 % de la hauteur, quart bas vide. L'image y est
      calée en haut, seul ce quart bas est rogné : centrée, elle perdait aussi le haut, et la dixième clairière des dunes
      passait sous les boutons Accueil et Réglages. Les cartes C06 à C08 ont des clairières plus basses : elles restent
@@ -483,8 +478,9 @@ button:focus-visible { outline: 3px solid var(--ambre); outline-offset: 2px; }
   .map.w4, .map.w5, .map.w6 { background-position: center top; }
   .map.w4 .map-board, .map.w5 .map-board, .map.w6 .map-board { top: 0; transform: none; }
 }
-/* Même disposition sur tout écran tactile, même en 16:9 : les pastilles y grossissent au doigt et touchaient sinon le
-   titre (monde 2) ou les boutons (mondes 5 et 6). */
+/* Écran tactile : boutons grossis au doigt. Plaque et boutons Accueil et Réglages côte à côte au milieu du haut, où aucune
+   carte n'a de clairière : dans les coins, les boutons recouvraient la clairière du gardien (en haut à droite des mondes
+   2, 3, 5 et 6) ou la première (en haut à gauche des mondes 1 et 2). */
 @media (pointer: coarse) {
   .map-title { left: auto; right: calc(58.5% + 6px); transform: none; align-items: center; text-align: center; }
   .map-tools { right: auto; left: calc(41.5% + 6px); }
