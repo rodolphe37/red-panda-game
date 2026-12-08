@@ -30,6 +30,7 @@ import { buildW0306 } from './w03-06';
 import { buildW0307 } from './w03-07';
 import { buildW0308 } from './w03-08';
 import { buildW0309 } from './w03-09';
+import { buildW0310 } from './w03-10';
 
 export type LevelInfo = {
   id: string;
@@ -101,13 +102,19 @@ export const LEVELS: LevelInfo[] = [
     intro: 'Plane d\'un toit à l\'autre ; en retombant en boule, le panda brise le bois fissuré' },
   { id: 'w03-09', name: 'Le grand atelier', world: 3, slot: 9, build: buildW0309, link: true,
     intro: 'Le grand atelier : relais, leviers, poulies et ponts, tout ce que le village t\'a appris' },
+  { id: 'w03-10', name: 'Le nid de Brindacier', world: 3, slot: 10, build: buildW0310, packs: ['boss3'], guardian: true,
+    intro: 'Esquive ses gestes ; quand Brindacier s\'effondre, relance un rouage avec la lanterne' },
 ];
 
-/** Les mondes, dans l'ordre. `map` : image de la carte (C06, C07, C08). */
+/** Les mondes, dans l'ordre. `map` : image de la carte (C06 à C11). */
 export const WORLDS = [
   { n: 1, name: 'Forêt des lucioles', map: 'map_w01' },
   { n: 2, name: 'Grottes de cristal', map: 'map_w02' },
   { n: 3, name: 'Village perché', map: 'map_w03' },
+  // Mondes 4 à 6 : leurs cartes (C09 à C11) sont prêtes, leurs niveaux pas encore.
+  { n: 4, name: 'Îles-nuages', map: 'map_w04' },
+  { n: 5, name: 'Marais lunaire', map: 'map_w05' },
+  { n: 6, name: 'Dunes chantantes', map: 'map_w06' },
 ] as const;
 
 export function levelInfo(id: string): LevelInfo { return LEVELS.find(l => l.id === id) ?? LEVELS[0]; }

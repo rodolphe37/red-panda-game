@@ -2,7 +2,7 @@
 
 Nom de travail : Panda aventurier (c'est encore le nom des dossiers et du paquet).
 
-Version 0.37.0 · React + Vite (TypeScript) + Phaser 4 · écran d'accueil, introduction, monde 1 « Forêt des lucioles » (carte, ses neuf niveaux et le gardien), monde 2 « Grottes de cristal » (ses neuf niveaux et le gardien Prismal), neuf niveaux du monde 3 « Village perché », sons et musiques, fenêtres et boutons habillés, plein écran, fenêtre d'installation, jeu hors ligne (phases 0 à 2 du guide, en partie).
+Version 0.38.0 · React + Vite (TypeScript) + Phaser 4 · écran d'accueil, introduction, monde 1 « Forêt des lucioles » (carte, ses neuf niveaux et le gardien), monde 2 « Grottes de cristal » (ses neuf niveaux et le gardien Prismal), monde 3 « Village perché » (ses neuf niveaux et le gardien Brindacier), cartes des mondes 4 à 6 (leurs niveaux arrivent), sons et musiques, fenêtres et boutons habillés, plein écran, fenêtre d'installation, jeu hors ligne (phases 0 à 2 du guide, en partie).
 
 ## Lancer
 
@@ -80,6 +80,7 @@ En développement, `?niveau=w01-02` dans l'adresse ouvre directement un niveau (
 | W03-07 | Le pont des rubans | Ponts de cordes du village (trois états : intact, craquant, rompu) : ils craquent sous le panda, cèdent 0,9 s plus tard et se raccrochent ; chaîne de trois ponts, corde vers un pont haut (fragment), plateforme de l'horloger vers les ponts du haut, fragment au-dessus d'un pont, échelle vers le plancher du bas (coffre du fragment) |
 | W03-08 | Les toits d'ambre | Toits à différentes hauteurs : vides de cinq tuiles à planer, marche d'où l'on retombe en boule dans le mur fissuré sous une maison, fleurs vers le toit haut et la cheminée (fragment), niche fissurée au pied d'un toit, en roulade vers la gauche (fragment), fleur vers le dernier toit, plané au-dessus de la planche d'un fragment |
 | W03-09 | Le grand atelier | Séquence mixte avant le gardien : levier haut perché et poulie, deux ponts de cordes, deux relais pour la poulie du sommet, échelle dans un trou du plancher vers l'atelier du bas (coffre du fragment), vague de trois plateformes qui descendent, herse levée par un levier haut perché, deux ponts, fleur vers la soupente (fragment), plané vers la planche d'un fragment |
+| W03-10 | Le nid de Brindacier | Gardien à apaiser : s'écarter de l'endroit marqué de son piqué (les corniches n'abritent pas), s'accroupir au sol sous sa rafale, sauter les engrenages qu'il fait rouler, puis relancer trois rouages avec la lanterne quand il s'effondre |
 
 Le jeu s'ouvre sur l'écran d'accueil ; le premier « Jouer » montre l'introduction en quatre images (rejouable par « Histoire »).
 La carte débloque les niveaux dans cet ordre ; ses flèches passent d'un monde à l'autre (pour l'instant, le premier niveau de chaque monde est ouvert d'emblée, le temps de construire les mondes). En développement, `?tout=1` ouvre tous les niveaux et `?niveau=w02-01` lance un niveau directement. La progression (niveaux terminés, distinctions, meilleur temps) est gardée

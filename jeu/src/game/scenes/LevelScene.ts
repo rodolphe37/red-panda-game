@@ -13,6 +13,7 @@ import { readScreenProblem } from '../../ui/rotate';
 import { ensureAnims } from './anims';
 import { SylvandreFight } from './SylvandreFight';
 import { PrismalFight } from './PrismalFight';
+import { BrindacierFight } from './BrindacierFight';
 
 const DT = 1 / 60;
 const MAX_STEPS = 5;
@@ -292,7 +293,7 @@ export class LevelScene extends Phaser.Scene {
   private exit: { def: EntityDef; sprite: Phaser.GameObjects.Sprite; open: boolean; glow?: Phaser.GameObjects.Image } | null = null;
   private spikes: Spike[] = [];
   private art: ThemeArt = THEMES.forest;
-  private fight: SylvandreFight | PrismalFight | null = null;
+  private fight: SylvandreFight | PrismalFight | BrindacierFight | null = null;
   private target: Target | null = null;
 
   private acc = 0;
@@ -399,15 +400,18 @@ export class LevelScene extends Phaser.Scene {
     this.debug = this.add.graphics().setDepth(Z.debug);
 
     if (this.level.boss) {
-      const prismal = this.level.boss.kind === 'prismal';
+      const kind = this.level.boss.kind ?? 'sylvandre';
+      const name = kind === 'prismal' ? 'Prismal' : kind === 'brindacier' ? 'Brindacier' : 'Sylvandre';
       const host = {
         fx: (key: string, x: number, y: number, scale?: number) => { this.fx(key, x, y, scale); },
         sparks: (x: number, y: number, n: number) => this.sparks.explode(n, x * RS, y * RS),
         puff: (x: number, y: number, n: number) => this.puff(x, y, n),
-        onProgress: (lit: number, total: number) => hud.set({ boss: { name: prismal ? 'Prismal' : 'Sylvandre', lit, total } }),
+        onProgress: (lit: number, total: number) => hud.set({ boss: { name, lit, total } }),
         onAppeased: () => this.win(),
       };
-      this.fight = prismal ? new PrismalFight(this, this.level, this.player, host) : new SylvandreFight(this, this.level, this.player, host);
+      this.fight = kind === 'prismal' ? new PrismalFight(this, this.level, this.player, host)
+        : kind === 'brindacier' ? new BrindacierFight(this, this.level, this.player, host)
+        : new SylvandreFight(this, this.level, this.player, host);
     } else hud.set({ boss: null });
 
     this.applyView();

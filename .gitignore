@@ -6,7 +6,7 @@ dist/
 .claude/
 
 # Sources de design (planches générées, tris successifs, références du découpeur) : trop lourdes pour git.
-# Les images retenues sont versionnées, découpées, dans jeu/public/assets ; les 24 images à joindre aux prompts
+# Les images retenues sont versionnées, découpées, dans jeu/public/assets ; les 26 images à joindre aux prompts
 # sont dans prompts-reference/.
 /assets-v2.30/
 /last-assets/

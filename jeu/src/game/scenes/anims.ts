@@ -73,6 +73,14 @@ const ANIMS: [string, string, number[], number, boolean][] = [
   ['prism_recover', 'prism_recover', [0, 1, 2, 3, 2, 1], 4, true],
   ['prism_rise', 'prism_slam', [2, 3, 4], 9, false],
   ['prism_appease', 'prism_appease', range(0, 5), 4, false],
+
+  ['brind_idle', 'brind_idle', range(0, 5), 5, true],
+  ['brind_fly', 'brind_fly', range(0, 7), 11, true],
+  ['brind_warn', 'brind_warn', range(0, 3), 6, false],
+  ['brind_gust', 'brind_gust', range(0, 5), 7, false],
+  ['brind_throw', 'brind_throw', range(0, 5), 9, false],
+  ['brind_recover', 'brind_recover', [0, 1, 2, 3, 2, 1], 4, true],
+  ['brind_appease', 'brind_appease', range(0, 5), 4, false],
 ];
 
 /** Crée les animations dont la planche est chargée. Rappelée après le chargement d'un lot (gardien). */

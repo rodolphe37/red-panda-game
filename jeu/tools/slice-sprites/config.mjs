@@ -170,6 +170,24 @@ SHEETS.push(
   prism('prism_appease', 'G02-I_prismal_apaisement_6_v2.png', 1.06),
 );
 
+// Brindacier : hauteur debout ≈ 340 px, comme Prismal. Échelles réglées sur la hauteur debout de chaque planche (§ 12.12).
+// Vol et piqué gardent la case d'origine (« grid ») : le corps ne saute pas quand les ailes passent sous lui.
+const brind = (key, src, scale, extra = {}) => ({
+  key, src: EN + src, out: 'characters/guardians/' + key, cell: [640, 460], anchor: 'feet', alignX: 'feet', groundY: 452,
+  minArea: 20000, alphaFloor: 40, scale, pack: 'boss3', meta: { fps: 8, loop: false }, ...extra,
+});
+SHEETS.push(
+  brind('brind_idle', 'G03-B_brindacier_attente_6_v2.png', 0.698),
+  brind('brind_warn', 'G03-D_brindacier_avertissement_4_v2.png', 0.907),
+  brind('brind_gust', 'G03-F_brindacier_rafale_6_v2.png', 1.06),
+  brind('brind_throw', 'G03-G_brindacier_lancer-engrenage_6_v2.png', 1.0),
+  brind('brind_recover', 'G03-H_brindacier_recuperation_4_v2.png', 0.72),
+  brind('brind_appease', 'G03-I_brindacier_apaisement_6_v2.png', 0.92),
+  brind('brind_fly', 'G03-C_brindacier_vol_8_v2.png', 0, { anchor: 'grid', grid: [8, 1], cell: [355, 400] }),
+  // Image 1 écartée : le haut de l'aile y est coupé par le bord de l'image.
+  brind('brind_dive', 'G03-E_brindacier_pique_6_v2.png', 0, { anchor: 'grid', grid: [3, 2], cell: [384, 324], pick: [1, 2, 3, 4, 5] }),
+);
+
 // Interface (React) : bandes d'icônes.
 const ui = (key, src, cell, extra = {}) => ({ key, src: OB + src, out: 'shared/ui/' + key, cell, anchor: 'center', minArea: 8000, pack: 'dom', meta: {}, ...extra });
 SHEETS.push(
@@ -196,6 +214,8 @@ IMAGES.push(
   { key: 'sylv_portrait', src: EN + 'G01-J_sylvandre_portrait_v2.png', height: 420, pack: 'dom', out: 'shared/ui/sylv_portrait' },
   { key: 'prism_portrait', src: EN + 'G02-J_prismal_portrait_v2.png', height: 420, pack: 'dom', out: 'shared/ui/prism_portrait' },
   { key: 'bg_arena_w02', src: OB + 'W02-15_arene-prismal_fond_16x9_v2.png', height: 1080, jpg: true, pack: 'boss2', out: 'worlds/w02/bg_arena' },
+  { key: 'brind_portrait', src: EN + 'G03-J_brindacier_portrait_v2.png', height: 420, pack: 'dom', out: 'shared/ui/brind_portrait' },
+  { key: 'bg_arena_w03', src: OB + 'W03-15_nid-brindacier_fond_16x9_v2.png', height: 1080, jpg: true, pack: 'boss3', out: 'worlds/w03/bg_arena' },
   // Illustrations : écran de chargement (paysage et portrait), panda des écrans de réussite et de pause.
   { key: 'loading_16x9', src: IL + 'A05_chargement_16x9_v2.png', height: 900, jpg: true, pack: 'dom', out: 'shared/ui/loading_16x9' },
   { key: 'loading_9x16', src: IL + 'A05_chargement_9x16_v2.png', height: 1280, jpg: true, pack: 'dom', out: 'shared/ui/loading_9x16' },
@@ -265,6 +285,10 @@ IMAGES.push(
   // Cartes C07 (grottes) et C08 (village), triées le 8 déc. 2026. C08 ne dessine que huit emplacements : deux pastilles sont posées sur le sentier.
   { key: 'map_w02', src: OB + 'C07_carte-grottes_16x9_v2.png', height: 900, jpg: true, pack: 'dom', out: 'shared/ui/map_w02' },
   { key: 'map_w03', src: OB + 'C08_carte-village_16x9_v3.png', height: 900, jpg: true, pack: 'dom', out: 'shared/ui/map_w03' },
+  // Cartes des mondes 4 à 6 (C09 à C11), triées le 8 déc. 2026 (§ 12.13) : en place avant leurs niveaux.
+  { key: 'map_w04', src: OB + 'C09_carte-iles-nuages_16x9_v2.png', height: 900, jpg: true, pack: 'dom', out: 'shared/ui/map_w04' },
+  { key: 'map_w05', src: OB + 'C10_carte-marais-lunaire_16x9_v2.png', height: 900, jpg: true, pack: 'dom', out: 'shared/ui/map_w05' },
+  { key: 'map_w06', src: OB + 'C11_carte-dunes-chantantes_16x9_v2.png', height: 900, jpg: true, pack: 'dom', out: 'shared/ui/map_w06' },
   { key: 'vg_portal_frame', src: OB + 'W03-12_portail-bois_cadre_v2.png', height: 360, out: w3 + 'portal_frame' },
 );
 

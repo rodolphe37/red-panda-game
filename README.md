@@ -4,7 +4,7 @@ Jeu de plateforme en 2D à défilement horizontal, en application web installabl
 
 - **Nom de travail :** « Panda aventurier ». C'est encore le nom des dossiers, du paquet npm et des clés de sauvegarde.
 - **Modèle :** gratuit, sans publicité ni achat réel.
-- **État :** en développement, version **0.37.0** du jeu (`jeu/package.json`).
+- **État :** en développement, version **0.38.0** du jeu (`jeu/package.json`).
 
 ---
 
@@ -120,7 +120,7 @@ Avec Claude Code, la configuration `.claude/launch.json` (dossier parent) lance 
 | Coffre, levier | F ou Haut | Main |
 | Pause | Échap | Bouton Pause |
 
-**Ce qui est jouable :** l'écran d'accueil, l'introduction, la carte à trois mondes, les niveaux W01-01 à W01-09, l'arène du gardien Sylvandre (W01-10), les neuf niveaux des grottes de cristal (W02-01 à W02-09) et l'arène de leur gardien Prismal (W02-10) et les neuf du village perché (W03-01 à W03-09). Le jeu a aussi les sons et les musiques, les réglages, le plein écran, l'installation et le mode hors ligne.
+**Ce qui est jouable :** l'écran d'accueil, l'introduction, la carte des mondes (six cartes ; les mondes 4 à 6 n'ont encore que la leur), les niveaux W01-01 à W01-09, l'arène du gardien Sylvandre (W01-10), les neuf niveaux des grottes de cristal (W02-01 à W02-09) et l'arène de leur gardien Prismal (W02-10) et les neuf du village perché (W03-01 à W03-09) avec l'arène de leur gardien Brindacier (W03-10) : les trois premiers mondes sont complets. Le jeu a aussi les sons et les musiques, les réglages, le plein écran, l'installation et le mode hors ligne.
 
 ---
 

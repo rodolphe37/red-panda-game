@@ -8,6 +8,7 @@ import { levelInfo } from '../game/level';
 const GUARDIANS: Record<number, { name: string; portrait: string }> = {
   1: { name: 'Sylvandre', portrait: 'sylv_portrait' },
   2: { name: 'Prismal', portrait: 'prism_portrait' },
+  3: { name: 'Brindacier', portrait: 'brind_portrait' },
 };
 
 export function Overlays() {
