@@ -1,0 +1,10 @@
+[ { "t": 0, "down": "ArrowRight" },
+  { "boss": "warn", "up": "ArrowRight" },
+  { "boss": "attack" },
+  { "dt": 6, "jump": 22 },
+  { "boss": "pause" },
+  { "boss": "attack" },
+  { "dt": 6, "jump": 22 },
+  { "boss": "recover", "down": "ArrowLeft" },
+  { "xl": 112, "up": "ArrowLeft" },
+  { "dt": 4, "down": "KeyE", "n": 3 } ]

@@ -1,0 +1,87 @@
+import { commands, hud, useHud } from '../game/store';
+import { Card } from './Card';
+import { Distinctions, Sprite } from './Sprite';
+import { formatTime, uiUrl } from './util';
+
+export function Overlays() {
+  const paused = useHud(s => s.paused);
+  const results = useHud(s => s.results);
+  const packLoading = useHud(s => s.packLoading);
+
+  if (packLoading) {
+    return <div className="overlay"><Card title="Le sanctuaire s’éveille…" /></div>;
+  }
+
+  if (results) {
+    const g = results.guardian;
+    const got = [true, g ? results.hurts <= 1 : results.fragments === 3, results.hurts === 0];
+    const labels = g
+      ? ['Apaiser Sylvandre', 'Un dégât au plus', 'Défi : sans dégât']
+      : ['Terminer le niveau', 'Trouver les 3 fragments', 'Défi : sans dégât'];
+    return (
+      <div className="overlay">
+        <div className="card-wrap">
+        <img className="card-art left" src={uiUrl(g ? 'sylv_portrait' : 'panda_success')} alt="" />
+        <Card title={g ? 'Sylvandre est apaisé' : 'Niveau terminé'}>
+          <p className="sub">{results.levelName}</p>
+          <Distinctions got={got} className="big" />
+          <ul className="results">
+            <li><span>Temps</span><b>{formatTime(results.time)}</b></li>
+            {!g && <li><span>Lucioles</span><b>{results.fireflies} / {results.firefliesTotal}</b></li>}
+            {!g && <li><span>Fragments</span><b>{results.fragments} / 3</b></li>}
+            {g && <li><span>Dégâts reçus</span><b>{results.hurts}</b></li>}
+          </ul>
+          <ul className="distinctions">
+            {labels.map((l, i) => <li key={l} className={got[i] ? 'ok' : ''}>{l}</li>)}
+          </ul>
+          {results.next
+            ? <button className="primary" autoFocus onClick={() => commands.send('next')}>Niveau suivant</button>
+            : <button className="primary" autoFocus onClick={() => commands.send('map')}>Retour à la carte</button>}
+          <div className="row">
+            <button className="with-ico" onClick={() => commands.send('restart')}><Sprite sheet="ui_modes" frames={5} frame={0} className="ico" />Rejouer</button>
+            {results.next && <button className="with-ico" onClick={() => commands.send('map')}><Sprite sheet="ui_prog" frames={2} frame={1} className="ico" />Carte</button>}
+          </div>
+        </Card>
+        </div>
+      </div>
+    );
+  }
+
+  if (paused) {
+    return (
+      <div className="overlay">
+        <div className="card-wrap">
+        <img className="card-art small" src={uiUrl('panda_retry')} alt="" />
+        <Card
+          title="Pause"
+          corner={
+            <button className="hud-icon card-corner" onClick={() => hud.set({ settings: true })} title="Réglages" aria-label="Réglages">
+              <Sprite sheet="ui_set" frames={2} frame={0} />
+            </button>
+          }
+        >
+          <button className="primary" autoFocus onClick={() => commands.send('resume')}>Reprendre</button>
+          <button onClick={() => { commands.send('resume'); commands.send('respawn'); }}>Revenir à la dernière balise</button>
+          <div className="row">
+            <button className="with-ico" onClick={() => commands.send('restart')}><Sprite sheet="ui_modes" frames={5} frame={0} className="ico" />Recommencer</button>
+            <button className="with-ico" onClick={() => commands.send('map')}><Sprite sheet="ui_prog" frames={2} frame={1} className="ico" />Carte</button>
+          </div>
+          <table className="keys">
+            <tbody>
+              <tr><td>Flèches ou Q / D</td><td>Marcher, courir</td></tr>
+              <tr><td>Espace</td><td>Sauter (maintenir pour sauter plus haut)</td></tr>
+              <tr><td>Bas en courant</td><td>Glissade</td></tr>
+              <tr><td>Bas en l’air</td><td>Roulade (maintenir)</td></tr>
+              <tr><td>Bas + Espace</td><td>Traverser une plateforme fine</td></tr>
+              <tr><td>E</td><td>Lanterne</td></tr>
+              <tr><td>F ou Haut</td><td>Ouvrir un coffre, actionner un levier</td></tr>
+              <tr><td>T</td><td>Réglage de la physique</td></tr>
+            </tbody>
+          </table>
+        </Card>
+        </div>
+      </div>
+    );
+  }
+  return null;
+}

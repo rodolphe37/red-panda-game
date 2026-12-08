@@ -1,0 +1,155 @@
+import { DOOR, EMPTY, SOLID, TILE, type EntityDef, type EntityType, type LevelData, type Platform } from './types';
+
+/** Petit constructeur de niveau en code, en attendant l'éditeur LDtk (guide § 10.1). */
+export class LevelBuilder {
+  grid: Uint8Array;
+  readonly platforms: Platform[] = [];
+  readonly entities: EntityDef[] = [];
+  private counters: Record<string, number> = {};
+  spawn = { x: 0, y: 0 };
+  theme: LevelData['theme'] = 'forest';
+  boss: LevelData['boss'];
+  readonly shades: LevelData['shades'] = [];
+
+  readonly id: string;
+  readonly name: string;
+  readonly cols: number;
+  readonly rows: number;
+
+  constructor(id: string, name: string, cols: number, rows: number) {
+    this.id = id; this.name = name; this.cols = cols; this.rows = rows;
+    this.grid = new Uint8Array(cols * rows);
+  }
+
+  set(col: number, row: number, code: number) {
+    if (col >= 0 && col < this.cols && row >= 0 && row < this.rows) this.grid[row * this.cols + col] = code;
+  }
+
+  /** Bloc plein, colonnes et lignes incluses. */
+  block(c0: number, c1: number, r0: number, r1: number, code = SOLID) {
+    for (let r = r0; r <= r1; r++) for (let c = c0; c <= c1; c++) this.set(c, r, code);
+  }
+
+  /** Sol dont la surface est en haut de la ligne `row`, plein jusqu'en bas du niveau. */
+  ground(c0: number, c1: number, row: number) { this.block(c0, c1, row, this.rows - 1); }
+
+  clear(c0: number, c1: number, r0: number, r1: number) { this.block(c0, c1, r0, r1, EMPTY); }
+
+  /** Plateforme traversable : colonne de départ (peut être fractionnaire), largeur en tuiles, hauteur en unités. */
+  plank(col: number, widthTiles: number, y: number) {
+    this.platforms.push({ x: col * TILE, y, w: widthTiles * TILE });
+  }
+
+  add(type: EntityType, x: number, y: number, extra: Partial<EntityDef> = {}) {
+    const n = (this.counters[type] = (this.counters[type] ?? 0) + 1);
+    const def: EntityDef = { id: `${type}-${String(n).padStart(3, '0')}`, type, x, y, ...extra };
+    this.entities.push(def);
+    return def;
+  }
+
+  /** Décor posé au sol : planche, image, colonne (peut être fractionnaire), hauteur du sol. `scale` multiplie la taille habituelle. */
+  decor(sheet: string, frame: number, col: number, y: number, extra: Partial<EntityDef> = {}) {
+    return this.add('decor', col * TILE, y, { sheet, frame, layer: 'back', ...extra });
+  }
+
+  /** Porte : deux tuiles de haut, fermée tant que son levier n'est pas actionné. */
+  door(col: number, floorRow: number) {
+    this.block(col, col, floorRow - 2, floorRow - 1, DOOR);
+    return this.add('door', (col + 0.5) * TILE, floorRow * TILE);
+  }
+
+  /** Bassin : creusé jusqu'au bas du niveau, rempli jusqu'à 10 u sous la surface du sol. */
+  water(c0: number, c1: number, row: number) {
+    this.clear(c0, c1, row, this.rows - 1);
+    this.add('water', c0 * TILE, row * TILE + 10, { w: (c1 - c0 + 1) * TILE, h: (this.rows - row) * TILE - 10 });
+  }
+
+  /** Fond sombre d'un tunnel ou d'une grotte, colonnes et lignes incluses. */
+  shade(c0: number, c1: number, r0: number, r1: number) {
+    this.shades.push({ x: c0 * TILE, y: r0 * TILE, w: (c1 - c0 + 1) * TILE, h: (r1 - r0 + 1) * TILE });
+  }
+
+  /** Hauteur du sol libre d'une colonne (première tuile pleine sous au moins trois tuiles vides), ou −1. */
+  private surfaceRow(col: number): number {
+    for (let r = 3; r < this.rows; r++) {
+      if (this.grid[r * this.cols + col] !== SOLID) continue;
+      for (let k = 1; k <= 3; k++) if (this.grid[(r - k) * this.cols + col] !== EMPTY) return -1;
+      return r;
+    }
+    return -1;
+  }
+
+  /**
+   * Habille le niveau selon son monde : arbres, buissons et champignons en forêt ; colonnes, cristaux et éboulis
+   * dans les grottes ; maisons et objets d'atelier au village.
+   * Tirage reproductible ; rien n'est posé près d'un objet de jeu, pour le laisser lisible.
+   */
+  dress(seed: number) {
+    let s = seed >>> 0;
+    const rnd = () => ((s = (Math.imul(s, 1664525) + 1013904223) >>> 0) / 4294967296);
+    const busy = this.entities.filter(e => !['firefly', 'gold', 'fragment', 'decor', 'animal', 'mover', 'fragile', 'lumi', 'water'].includes(e.type));
+    const free = (x: number, margin: number) => !busy.some(e => Math.abs(e.x - x) < margin);
+    let nextTree = 2 + rnd() * 3, nextLow = 1 + rnd() * 2;
+    for (let c = 0; c < this.cols; c++) {
+      const r = this.surfaceRow(c);
+      if (r < 0) continue;
+      const y = r * TILE;
+      const wide = this.surfaceRow(c - 1) === r && this.surfaceRow(c + 1) === r;
+      if (c >= nextTree && wide) {
+        if (this.theme === 'caves') {
+          this.decor('cv_pillar', [0, 1, 2, 2][Math.floor(rnd() * 4)], c + rnd(), y, { layer: 'far', scale: 0.8 + rnd() * 0.4, flip: rnd() < 0.5 });
+          nextTree = c + 8 + rnd() * 7;
+        } else if (this.theme === 'village') {
+          this.decor('vg_house', Math.floor(rnd() * 5), c + rnd(), y, { layer: 'far', scale: 0.9 + rnd() * 0.25, flip: rnd() < 0.5 });
+          nextTree = c + 9 + rnd() * 6;
+        } else {
+          const frame = [0, 1, 2, 3, 1, 4, 0, 5][Math.floor(rnd() * 8)];
+          this.decor('tree', frame, c + rnd(), y, { layer: 'far', scale: 0.75 + rnd() * 0.3, flip: rnd() < 0.5 });
+          nextTree = c + 7 + rnd() * 6;
+        }
+      }
+      if (c >= nextLow) {
+        const x = (c + 0.2 + rnd() * 0.6) * TILE;
+        if (free(x, 62)) {
+          const k = rnd();
+          const front = rnd() < 0.22;
+          if (this.theme === 'caves') {
+            const flip = rnd() < 0.5;
+            if (k < 0.5) this.add('decor', x, y, { sheet: 'cv_crystal', frame: Math.floor(rnd() * 8), layer: 'back', scale: 0.8 + rnd() * 0.4, flip });
+            else if (k < 0.76) this.add('decor', x, y, { sheet: 'cv_rock', frame: 1 + Math.floor(rnd() * 6), layer: 'back', scale: 0.9 + rnd() * 0.5, flip });
+            else if (k < 0.9 && wide) this.add('decor', x, y, { sheet: 'cv_geode', frame: Math.floor(rnd() * 4), layer: 'back', scale: 0.85 + rnd() * 0.3, flip });
+            else if (wide) this.add('decor', x, y, { sheet: 'cv_fg', frame: Math.floor(rnd() * 3), layer: 'front', scale: 0.42 + rnd() * 0.16, flip });
+          } else if (this.theme === 'village') {
+            // Enseigne, établi, tonneau : peu d'objets, le plancher reste dégagé.
+            if (k < 0.5) this.add('decor', x, y, { sheet: 'vg_item', frame: [3, 5, 6, 6][Math.floor(rnd() * 4)], layer: 'back', scale: 0.9 + rnd() * 0.25, flip: rnd() < 0.5 });
+          } else if (k < 0.22) this.add('decor', x, y, { sheet: 'mushroom', frame: Math.floor(rnd() * 5), layer: 'back', scale: 0.9 + rnd() * 0.3, flip: rnd() < 0.5 });
+          else this.add('decor', x, y, {
+            sheet: 'veg', frame: Math.floor(rnd() * 10), layer: front ? 'front' : 'back', scale: (front ? 0.85 : 1) + rnd() * 0.36, flip: rnd() < 0.5,
+          });
+        }
+        nextLow = c + 1.2 + rnd() * 2.6;
+      }
+    }
+  }
+
+  /** Ligne de lucioles espacées d'une tuile, centrées sur les colonnes. */
+  fireflies(c0: number, c1: number, y: number, type: 'firefly' | 'gold' = 'firefly') {
+    for (let c = c0; c <= c1; c++) this.add(type, (c + 0.5) * TILE, y);
+  }
+
+  /** Arc de lucioles au-dessus d'un saut. */
+  arc(c0: number, c1: number, yBase: number, height: number) {
+    const n = c1 - c0;
+    for (let i = 0; i <= n; i++) {
+      const t = n ? i / n : 0.5;
+      this.add('firefly', (c0 + i + 0.5) * TILE, yBase - height * 4 * t * (1 - t));
+    }
+  }
+
+  build(): LevelData {
+    return {
+      id: this.id, name: this.name, cols: this.cols, rows: this.rows, grid: this.grid,
+      platforms: this.platforms, entities: this.entities, spawn: this.spawn, theme: this.theme, shades: this.shades, boss: this.boss,
+    };
+  }
+}

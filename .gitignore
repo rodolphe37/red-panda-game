@@ -1,0 +1,27 @@
+.DS_Store
+node_modules/
+dist/
+*.local
+*.log
+.claude/
+
+# Sources de design (planches générées, tris successifs, références du découpeur) : trop lourdes pour git.
+# Les images retenues sont versionnées, découpées, dans jeu/public/assets ; les 22 images à joindre aux prompts
+# sont dans prompts-reference/.
+/assets-v2.30/
+/last-assets/
+/new-planches/
+/references/
+/prompts-reference.zip
+
+# Packs de sons d'origine : lourds, et leurs licences n'autorisent pas à les redistribuer tels quels.
+# (Seulement le dossier de la racine : les sons du jeu, jeu/public/assets/audio, sont versionnés tant que le dépôt est privé.)
+/audio/
+
+# Certificat du test https sur téléphone : propre à cet ordinateur, contient une clé privée.
+jeu/certificat-test/
+
+# Bande-annonce : ce que ses scripts recopient du jeu ou fabriquent (images filmées, rendus, vidéos finales).
+communication/video/public/
+communication/video/out/
+communication/*.mp4

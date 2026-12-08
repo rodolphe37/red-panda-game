@@ -1,0 +1,102 @@
+// Prépare les sons du jeu : lit les sources de ../audio (hors du jeu), écrit des M4A/AAC dans public/assets/audio.
+// Usage : npm run audio            (tout)
+//         node tools/audio/build.mjs jump music_w01   (quelques identifiants)
+// Les effets sont ramenés à la même crête (−3 dB), les musiques au même volume perçu (−18 LUFS) :
+// le mixage fin se fait dans src/game/audio.ts.
+// ⚠️ Licences : voir ../audio/CREDITS.md. Les crédits obligatoires sont repris dans l'écran Réglages → Crédits.
+import { execFileSync, spawnSync } from 'node:child_process';
+import { existsSync, mkdirSync, statSync, writeFileSync } from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
+const SRC = path.resolve(root, '../audio');
+const OUT = path.resolve(root, 'public/assets/audio');
+
+const P = 'sfx/au05_panda/', C = 'sfx/au06_collecte/', R = 'sfx/au07_choc-reprise/', W = 'sfx/au08_pouvoirs/';
+const M = 'sfx/au09_mecanismes/', E = 'sfx/au10_ennemis/', U = 'sfx/au11_ui/', J = 'sfx/au12_jingles/', B = 'sfx/au13_bonus/';
+
+/** Effets : identifiant du jeu → fichier source. */
+export const SFX = {
+  jump: P + 'au05_saut.wav',
+  land: P + 'au05_reception_legere.wav',
+  land_heavy: P + 'au05_reception_lourde.wav',
+  slide: P + 'au05_glissade.wav',
+  roll: P + 'au05_roulade_entree.wav',
+  bounce: P + 'au05_rebond_fleur.wav',
+  step1: P + 'au05_pas_herbe_01.wav',
+  step2: P + 'au05_pas_herbe_02.wav',
+  step3: P + 'au05_pas_herbe_03.wav',
+  firefly: C + 'au06_luciole_coin.wav',
+  fragment: C + 'au06_fragment_kalimba.wav',
+  checkpoint: R + 'au07_checkpoint.wav',
+  hurt: R + 'au07_choc.wav',
+  fall: R + 'au07_chute_vide.wav',
+  splash: R + 'au07_plouf_eau.wav',
+  respawn: R + 'au07_reprise.wav',
+  lantern: W + 'au08_lanterne.wav',
+  lever: M + 'au09_levier.wav',
+  door: M + 'au09_porte_bois.wav',
+  crack: M + 'au09_pont_craque.wav',
+  collapse: M + 'au09_pont_cede.wav',
+  wall: M + 'au09_mur_brise_terre.wav',
+  secret: M + 'au09_porte-sceau.wav',
+  creak: M + 'au09_bois_grince.wav',
+  thud: M + 'au09_plateforme_tombe.wav',
+  lumi: B + 'au13_activation.wav',
+  twigs: E + 'au10_branchotin_brindilles.wav',
+  shelter: E + 'au10_mise_abri.wav',
+  appease: E + 'au10_apaisement.wav',
+  swipe: P + 'au05_glissade-plane_swipe.wav',
+  chest: J + 'au12_coffre.wav',
+  victory: J + 'au12_victoire.wav',
+  ui_click: U + 'au11_clic-a.ogg',
+  ui_tap: U + 'au11_tap-a.ogg',
+  ui_back: U + 'au11_retour.wav',
+  ui_open: U + 'au11_fenetre-ouverture.wav',
+  ui_start: U + 'au11_transition.wav',
+};
+
+/** Musiques : lues en flux, jamais chargées au démarrage. */
+export const MUSIC = {
+  music_menu: 'musique/au01_menu_fantasy-loop.wav',
+  music_w01: 'musique/au02_w01_forested.wav',
+  music_boss: 'musique/au03_w01_sylvandre.wav',
+};
+
+const ff = (args) => spawnSync('ffmpeg', ['-hide_banner', '-nostdin', ...args], { encoding: 'utf8' });
+
+function peak(file) {
+  const r = ff(['-i', file, '-af', 'volumedetect', '-f', 'null', '-']);
+  const m = /max_volume: (-?[\d.]+) dB/.exec(r.stderr);
+  if (!m) throw new Error('Lecture impossible : ' + file + '\n' + r.stderr.slice(-400));
+  return Number(m[1]);
+}
+
+function encode(id, rel, music) {
+  const src = path.join(SRC, rel);
+  if (!existsSync(src)) throw new Error(`Source absente pour « ${id} » : ${src}`);
+  const out = path.join(OUT, music ? 'music' : 'sfx', id.replace(/^music_/, '') + '.m4a');
+  mkdirSync(path.dirname(out), { recursive: true });
+  const filter = music ? 'loudnorm=I=-18:TP=-1.5:LRA=11' : `volume=${(-3 - peak(src)).toFixed(1)}dB`;
+  const args = ['-y', '-i', src, '-vn', '-af', filter, '-ar', '44100', '-ac', music ? '2' : '1',
+    '-c:a', 'aac', '-b:a', music ? '112k' : '72k', '-movflags', '+faststart', out];
+  const r = ff(args);
+  if (r.status !== 0) throw new Error(`ffmpeg a échoué pour « ${id} »\n` + r.stderr.slice(-600));
+  const dur = Number(execFileSync('ffprobe', ['-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', out], { encoding: 'utf8' }));
+  return { file: path.relative(path.join(root, 'public'), out), seconds: Math.round(dur * 100) / 100, bytes: statSync(out).size };
+}
+
+const only = process.argv.slice(2);
+const report = { sfx: {}, music: {} };
+let total = 0;
+for (const [id, rel] of [...Object.entries(SFX), ...Object.entries(MUSIC)]) {
+  if (only.length && !only.includes(id)) continue;
+  const music = id in MUSIC;
+  const r = encode(id, rel, music);
+  report[music ? 'music' : 'sfx'][id.replace(/^music_/, '')] = { ...r, source: rel };
+  total += r.bytes;
+  console.log(`${id.padEnd(14)} ${String(r.seconds).padStart(7)} s ${String(Math.round(r.bytes / 1024)).padStart(6)} ko  ← ${rel}`);
+}
+if (!only.length) writeFileSync(path.join(OUT, 'sources.json'), JSON.stringify(report, null, 1) + '\n');
+console.log(`Total : ${(total / 1048576).toFixed(2)} Mo`);

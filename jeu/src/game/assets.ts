@@ -1,0 +1,22 @@
+// Manifeste produit par tools/slice-sprites (public/assets/manifest.json).
+
+/** `boss` : chargé seulement à l'entrée de l'arène. `dom` : utilisé par l'interface React, jamais chargé par Phaser. */
+export type Pack = 'boss' | 'dom';
+export type SpriteEntry = {
+  file: string; frameWidth: number; frameHeight: number; frames: number; fps?: number; loop?: boolean; pack?: Pack;
+  /** Position horizontale du corps dans la cellule (0 à 1) quand il n'est pas au centre. */
+  ox?: number;
+};
+export type ImageEntry = { file: string; width: number; height: number; pack?: Pack };
+export type Manifest = { sprites: Record<string, SpriteEntry>; images: Record<string, ImageEntry> };
+
+export async function loadManifest(): Promise<Manifest> {
+  const res = await fetch(import.meta.env.BASE_URL + 'assets/manifest.json');
+  if (!res.ok) throw new Error('Manifeste des images introuvable : lancer « npm run assets ».');
+  return res.json();
+}
+
+/** Pixels écran par unité logique : la vue fait 960 × 540 unités, le canevas 1920 × 1080. */
+export const RS = 2;
+export const VIEW_W = 960;
+export const VIEW_H = 540;

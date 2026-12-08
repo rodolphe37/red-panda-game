@@ -1,0 +1,10 @@
+[ { "t": 0, "down": "ArrowRight" },
+  { "x": 932, "jump": 22 },
+  { "x": 1150, "jump": 22, "ground": true },
+  { "x": 1385, "jump": 22, "ground": true },
+  { "near": 105, "down": "KeyE", "n": 3 },
+  { "x": 2902, "jump": 22, "ground": true },
+  { "x": 3190, "jump": 22, "ground": true },
+  { "x": 3690, "up": "ArrowRight", "ground": true },
+  { "dt": 8, "down": "KeyF", "n": 3 },
+  { "dt": 80, "down": "ArrowRight" } ]

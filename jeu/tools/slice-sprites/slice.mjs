@@ -1,0 +1,195 @@
+// Découpe et normalisation des planches (guide § 11.2).
+// Usage : node tools/slice-sprites/slice.mjs [clé…]   (depuis le dossier jeu/ ; sans clé, tout est refait)
+// Lit references/…, écrit public/assets/… et public/assets/manifest.json.
+import sharp from 'sharp';
+import fs from 'node:fs/promises';
+import path from 'node:path';
+import { loadRGBA, components, readingOrder } from './components.mjs';
+import { SHEETS, IMAGES, REF_DIR, OUT_DIR } from './config.mjs';
+
+const manifest = { sprites: {}, images: {} };
+// Export du jeu en WebP (guide § 11.3) : environ cinq fois plus léger que le PNG, transparence gardée.
+const WEBP = { quality: 88, alphaQuality: 100, effort: 5 };
+
+/** Extrait une pose : seuls les pixels de ses composantes, nettoyés (alpha < 8 → 0). */
+function extract(img, labels, comp) {
+  const w = comp.x1 - comp.x0 + 1, h = comp.y1 - comp.y0 + 1;
+  const out = Buffer.alloc(w * h * 4);
+  const members = new Set(comp.members);
+  let sx = 0, sw = 0;
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+    const p = (comp.y0 + y) * img.width + comp.x0 + x;
+    // Les pixels faiblement opaques n'ont pas de label : on les garde s'ils touchent la pose (anti-crénelage).
+    const lab = labels[p];
+    if (lab !== -1 && !members.has(lab)) continue;
+    const a = img.data[p * 4 + 3];
+    if (a < 8) continue;
+    out.set(img.data.subarray(p * 4, p * 4 + 4), (y * w + x) * 4);
+    sx += x * a; sw += a;
+  }
+  return { buf: out, w, h, cx: sw ? sx / sw : w / 2 };
+}
+
+/** Mode grille : chaque case régulière devient une pose, avec toutes les composantes dont le centre y tombe.
+ *  Les cases vides sont gardées (pose vide) pour que les numéros d'image suivent la grille. */
+function gridPoses(img, comps, [cols, rows]) {
+  const cw = img.width / cols, ch = img.height / rows, out = [];
+  for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
+    const inside = comps.filter(k => Math.floor((k.x0 + k.x1) / 2 / cw) === c && Math.floor((k.y0 + k.y1) / 2 / ch) === r);
+    const cell = { cellX: c * cw, cellY: r * ch, cellW: cw, cellH: ch };
+    if (!inside.length) { out.push({ ...cell, empty: true, area: 0 }); continue; }
+    out.push({
+      ...cell,
+      x0: Math.min(...inside.map(k => k.x0)), y0: Math.min(...inside.map(k => k.y0)),
+      x1: Math.max(...inside.map(k => k.x1)), y1: Math.max(...inside.map(k => k.y1)),
+      area: inside.reduce((a, k) => a + k.area, 0), members: inside.flatMap(k => k.members),
+    });
+  }
+  return out;
+}
+
+/** Largeur maximale d'une texture sur mobile : au-delà, les images passent sur plusieurs lignes. */
+const MAX_TEX = 4096;
+
+async function sliceSheet(sheet) {
+  const file = path.join(REF_DIR, sheet.src);
+  const img = await loadRGBA(file, sheet.crop);
+  const { labels, comps } = components(img, { alphaMin: sheet.alphaMin ?? 40, minArea: sheet.minArea ?? 4000 });
+  let poses = sheet.grid ? gridPoses(img, comps, sheet.grid) : readingOrder(comps);
+  // Planches en grille sans ancrage « grid » (portail) : les cases vides ne comptent pas.
+  if (sheet.grid && sheet.anchor !== 'grid') poses = poses.filter(p => !p.empty);
+  if (sheet.pick) poses = sheet.pick.map(i => poses[i]);
+  const [cw, ch] = sheet.cell;
+  const full = poses.filter(p => !p.empty);
+  const areas = full.map(p => p.area).sort((a, b) => a - b);
+  const medArea = areas[areas.length >> 1];
+  let scale;
+  if (sheet.anchor === 'grid') {
+    // La case d'origine est gardée telle quelle : l'effet ne bouge pas d'une image à l'autre.
+    scale = Math.min(cw / poses[0].cellW, ch / poses[0].cellH);
+  } else if (sheet.scale) {
+    scale = sheet.scale;
+  } else if (sheet.panda) {
+    // Échelle commune : l'aire de la silhouette varie peu d'une pose à l'autre ; référence = attente debout.
+    scale = (196 / 434) * Math.sqrt(97000 / medArea) * (sheet.scaleMul ?? 1);
+  } else {
+    const maxW = Math.max(...full.map(p => p.x1 - p.x0 + 1)), maxH = Math.max(...full.map(p => p.y1 - p.y0 + 1));
+    scale = Math.min((cw - 8) / maxW, (ch - 8) / maxH) * (sheet.scaleMul ?? 1);
+  }
+  const frames = [];
+  let clipped = 0;
+  // Alignement « left0 » : le dos de la première pose est centré, les bras tendus dépassent vers l'avant.
+  const w0 = full.length ? (full[0].x1 - full[0].x0 + 1) * scale : 0;
+  for (const pose of poses) {
+    if (pose.empty) { frames.push(null); continue; }
+    const e = extract(img, labels, pose);
+    const sw = Math.max(1, Math.round(e.w * scale)), sh = Math.max(1, Math.round(e.h * scale));
+    const resized = await sharp(e.buf, { raw: { width: e.w, height: e.h, channels: 4 } })
+      .resize(sw, sh, { kernel: 'lanczos3' }).raw().toBuffer();
+    let left, top;
+    if (sheet.anchor === 'grid') {
+      left = Math.round((pose.x0 - pose.cellX) * scale + (cw - pose.cellW * scale) / 2);
+      top = Math.round((pose.y0 - pose.cellY) * scale + (ch - pose.cellH * scale) / 2);
+    } else if (sheet.anchor === 'top') {
+      // Pièces suspendues (stalactites, guirlandes) : alignées par le haut.
+      left = Math.round(cw / 2 - e.cx * scale + (sheet.dx ?? 0));
+      top = sheet.topY ?? 4;
+    } else if (sheet.anchor === 'feet') {
+      left = sheet.alignX === 'left0' ? Math.round(cw / 2 - w0 / 2 + (sheet.dx ?? 0)) : Math.round(cw / 2 - e.cx * scale + (sheet.dx ?? 0));
+      top = Math.round((sheet.groundY ?? ch - 20) - sh);
+    } else {
+      left = Math.round((cw - sw) / 2); top = Math.round((ch - sh) / 2);
+    }
+    // Recadrage si la pose dépasse la cellule.
+    const cl = Math.max(0, -left), ct = Math.max(0, -top);
+    const cr = Math.max(0, left + sw - cw), cb = Math.max(0, top + sh - ch);
+    if (cl || ct || cr || cb) clipped++;
+    if (sw - cl - cr < 1 || sh - ct - cb < 1) { frames.push(null); continue; }
+    const piece = await sharp(resized, { raw: { width: sw, height: sh, channels: 4 } })
+      .extract({ left: cl, top: ct, width: sw - cl - cr, height: sh - ct - cb }).png().toBuffer();
+    frames.push({ input: piece, left: left + cl, top: top + ct });
+  }
+  const cols = Math.min(frames.length, Math.max(1, Math.floor(MAX_TEX / cw)));
+  const rows = Math.ceil(frames.length / cols);
+  const strip = frames.map((f, i) => f && ({ ...f, left: f.left + (i % cols) * cw, top: f.top + Math.floor(i / cols) * ch })).filter(Boolean);
+  const outFile = path.join(OUT_DIR, sheet.out + '.webp');
+  await fs.mkdir(path.dirname(outFile), { recursive: true });
+  await sharp({ create: { width: cw * cols, height: ch * rows, channels: 4, background: { r: 0, g: 0, b: 0, alpha: 0 } } })
+    .composite(strip).webp(WEBP).toFile(outFile);
+  manifest.sprites[sheet.key] = {
+    file: 'assets/' + sheet.out + '.webp', frameWidth: cw, frameHeight: ch, frames: frames.length,
+    ...(sheet.pack ? { pack: sheet.pack } : {}), ...(sheet.meta ?? {}),
+  };
+  console.log(`${sheet.key.padEnd(22)} ${frames.length} images, échelle ${scale.toFixed(3)}${clipped ? `, ${clipped} recadrée(s)` : ''}`);
+}
+
+/** Rend une image raccordable horizontalement (et verticalement) par fondu des bords. */
+/** Fondu de deux pixels en couleurs prémultipliées : un pixel transparent n'assombrit pas son voisin opaque. */
+function mix(out, o, cur, b, a, t) {
+  const ab = cur[b + 3] * (1 - t), aa = cur[a + 3] * t, al = ab + aa;
+  for (let c = 0; c < 3; c++) out[o + c] = al > 0 ? Math.round((cur[b + c] * ab + cur[a + c] * aa) / al) : 0;
+  out[o + 3] = Math.round(al);
+}
+
+async function makeTileable(buf, w, h, fadeX, fadeY) {
+  const src = Buffer.from(buf);
+  let W = w, H = h, cur = src;
+  if (fadeX) {
+    W = w - fadeX; const out = Buffer.alloc(W * H * 4);
+    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+      const o = (y * W + x) * 4, a = (y * w + x) * 4;
+      if (x < fadeX) {
+        const b = (y * w + W + x) * 4, t = x / fadeX;
+        mix(out, o, cur, b, a, t);
+      } else cur.copy(out, o, a, a + 4);
+    }
+    cur = out; w = W;
+  }
+  if (fadeY) {
+    H = h - fadeY; const out = Buffer.alloc(W * H * 4);
+    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+      const o = (y * W + x) * 4, a = (y * W + x) * 4;
+      if (y < fadeY) {
+        const b = ((H + y) * W + x) * 4, t = y / fadeY;
+        mix(out, o, cur, b, a, t);
+      } else cur.copy(out, o, a, a + 4);
+    }
+    cur = out;
+  }
+  return { buf: cur, w: W, h: H };
+}
+
+async function processImage(im) {
+  const file = path.join(REF_DIR, im.src);
+  let pipe = sharp(file).ensureAlpha();
+  if (im.crop) pipe = pipe.extract(im.crop);
+  let { data, info } = await pipe.raw().toBuffer({ resolveWithObject: true });
+  if (im.alphaFloor) for (let i = 3; i < data.length; i += 4) {
+    // Supprime le voile lumineux autour des pièces de terrain.
+    if (data[i] < im.alphaFloor) data[i] = 0;
+  }
+  let w = info.width, h = info.height;
+  if (im.tileX || im.tileY) {
+    const t = await makeTileable(data, w, h, im.tileX ? Math.round(w * im.tileX) : 0, im.tileY ? Math.round(h * im.tileY) : 0);
+    data = t.buf; w = t.w; h = t.h;
+  }
+  const outW = im.height ? Math.round(w * im.height / h) : im.width;
+  const outH = im.height ?? Math.round(h * im.width / w);
+  const outFile = path.join(OUT_DIR, im.out + '.webp');
+  await fs.mkdir(path.dirname(outFile), { recursive: true });
+  let s = sharp(data, { raw: { width: w, height: h, channels: 4 } }).resize(outW, outH, { kernel: 'lanczos3' });
+  s = (im.jpg ? s.flatten({ background: '#000' }) : s).webp(WEBP);
+  await s.toFile(outFile);
+  manifest.images[im.key] = { file: 'assets/' + im.out + '.webp', width: outW, height: outH, ...(im.pack ? { pack: im.pack } : {}), ...(im.meta ?? {}) };
+  console.log(`${im.key.padEnd(22)} ${outW}×${outH}`);
+}
+
+const only = process.argv.slice(2);
+if (only.length) {
+  // Découpe partielle : on repart du manifeste existant.
+  Object.assign(manifest, JSON.parse(await fs.readFile(path.join(OUT_DIR, 'manifest.json'), 'utf8')));
+}
+for (const s of SHEETS) if (!only.length || only.includes(s.key)) await sliceSheet(s);
+for (const im of IMAGES) if (!only.length || only.includes(im.key)) await processImage(im);
+await fs.writeFile(path.join(OUT_DIR, 'manifest.json'), JSON.stringify(manifest, null, 2));
+console.log('Manifeste écrit.');

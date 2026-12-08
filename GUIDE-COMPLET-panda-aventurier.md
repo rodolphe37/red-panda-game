@@ -1,0 +1,1980 @@
+# Panda aventurier — Guide complet de réalisation et prompts d'assets
+
+**Version 2.39 — 8 décembre 2026** (v2.39 : `jeu/` en version 0.13.0 à 0.13.5 : boutons tactiles et touches qui ne restent plus enfoncés, écran qui reste allumé pendant le jeu, test sur téléphone en https par `npm run dev:tel:https`, titre de l'écran de chargement agrandi et posé dans le ciel · v2.38 : deuxième tri de la phase 3 (§ 12.10, 31 images : décor des grottes et du village complet, Éclatillon) ; `jeu/` en version 0.8.0 à 0.12.0 : plus de bandes noires sur téléphone, planés comptés avant le niveau 6, plané ouvert dès le premier niveau, herse du rempart, fenêtres plus hautes sur téléphone, premiers niveaux des grottes (W02-01) et du village (W03-01), carte à trois mondes, croix de direction tactile en une seule zone ; `prompts-chatgpt.md` en v1.8 · v2.37 : `jeu/` en version 0.7.1 : niveaux sur toute la largeur du téléphone, caméra jusqu'à × 1,6, commandes tactiles à deux doigts, fenêtres compactes sur écran bas · v2.36 : icône d'application A03 et sa silhouette de notification triées (§ 12.9) ; `jeu/` en version 0.6.0 : fenêtre d'installation, plein écran, jeu hors ligne, caméra rapprochée sur téléphone · v2.35 : premier tri de la phase 3 (§ 12.8, 11 images des grottes de cristal : terrain, plateformes, cristaux, portail, trois couches de parallaxe) ; `jeu/` en version 0.4.0 à 0.5.0 : fenêtres et boutons habillés avec UI01 à UI04, test sur téléphone par `npm run dev:tel`, porte du rempart plus lisible, plein écran et fenêtre d'installation · v2.34 : tri des 17 images du dossier `assets-v2.30/` (§ 12.7) : toute la phase 2 est générée ; `jeu/` en version 0.3.2 : écran d'accueil, introduction A19, sons et musiques, réglages du volume et crédits · v2.33 : nom commercial retenu, « Red Panda & the Lost Lanterns », `jeu/` en version 0.2.1 · v2.32 : planches de la phase 2 intégrées au jeu, `jeu/` en version 0.2.0 : carte du monde, niveau W01-02, arène de Sylvandre, écran de chargement A05 · v2.31 : illustrations A12, A14 et A19 triées, carte C06 retenue (version b), dossier `prompts-reference/` · v2.30 : tri de 95 images de la phase 2, Sylvandre complet, décors, terrain, objets, mécanismes, Branchotin, effets, icônes, carte de la forêt, § 12.6 · v2.29 : le jeu démarre, dossier `jeu/` en version 0.1.0, moteur et tranche verticale W01-01 · v2.28 : fichier `prompts-chatgpt.md`, tous les prompts des phases 2 à 5 · v2.27 : prompts de la phase 2 avec images de référence, § 14.21 · v2.26 : papillon crépusculaire · v2.25 : raccords de pente fabriqués à partir de TL01 · v2.24 : pentes exactes fabriquées à partir de TL01 · v2.23 : impulsion de lanterne et choc, boutons de menu, cadres et bandeaux, pentes, escargot de mousse · v2.22 : contrôles tactiles, compteurs, anneau de lanterne, effets de poussière, de collecte et de balise, ronces verticales · v2.21 : Roncebulle complète, avertissement et mise à l'abri · v2.20 : variante b du roulement comparée · v2.19 : vrai roulement de la Roncebulle, détouré · v2.18 : haie de ronces longue · v2.17 : Roncebulle espiègle sous plusieurs angles · v2.16 : racines, ronces, liane grimpable ; roulement de la Roncebulle par rotation dans le moteur · v2.15 : test d'autres générateurs : animation du portail, Roncebulle, avant-plan à nettoyer · v2.14 : fleur élastique, balise, lotus de vigueur (pétale et HUD), fragments, cadre du portail, kit de blocs et pentes, décors féeriques W01 · v2.13 : vigueur en lotus rose, D13 · v2.12 : rebond, choc de profil, épuisement, pousser, parallaxe W01 complète, lucioles · v2.11 : roulade, lanterne, accrochage, réapparition, victoire, terrain W01, plateformes fines, terre cassable, traînée de roulade · v2.10 : choc v2 provisoire · v2.9 : objets et trésors v2, choc, poses expressives · v2.8 : accroupi v2, rebond sur fleur, se hisser, écrans de chargement · v2.7 : glissade v2 · v2.6 : sons manquants ajoutés, pack complémentaire et pas CC0, § 14.20.4 · v2.5 : planches v2 marche, démarrage-freinage, saut, accroupi · v2.1 : planches PL01 et PL06 v2 · v2.2 : roulade en plus de la glissade · v2.3 : inventaire des sons disponibles, § 14.20 · v2.4 : sons copiés dans `audio/`)
+**Nom commercial :** Red Panda & the Lost Lanterns (retenu le 8 décembre 2026) · **nom de travail :** Panda aventurier, gardé pour les dossiers, le paquet et ce guide
+**Genre :** plateforme 2D à défilement horizontal (famille Mario / Sonic), aventure et exploration
+**Support :** PWA mobile, tablette, desktop — hors ligne, 16 langues, gratuit, sans publicité ni achat réel
+
+Ce document est autonome : il regroupe la conception, la technique, l'inventaire des images déjà produites, la liste de ce qui manque et **les prompts de génération de tous les lots d'assets**. Il remplace et complète le plan v1 (copié dans [docs/plan-v1-Plateforme-Panda-PWA.md](docs/plan-v1-Plateforme-Panda-PWA.md)) ; en cas de contradiction, ce guide fait foi.
+
+> **Règle juridique permanente.** L'inspiration Mario / Sonic concerne uniquement le *genre*. Aucune reproduction de personnages, blocs « ? », briques, champignons de pouvoir, tuyaux, plantes carnivores, anneaux, étoiles d'invincibilité, niveaux, musiques, sons, interfaces ou silhouettes Nintendo / Sega. Tout asset qui y ressemble est rejeté, même renommé.
+
+---
+
+## Sommaire
+
+1. Organisation du dossier
+2. Décisions de cadrage
+3. Vision, univers et charte de la mascotte
+4. Gameplay
+5. Physique et valeurs de réglage
+6. Contrôles et accessibilité
+7. Progression, économie et modes
+8. Mondes, campagne et level design
+9. Créatures et gardiens
+10. Architecture technique
+11. Pipeline de production des assets
+12. Inventaire des images existantes
+13. Assets manquants, par priorité
+14. Prompts de génération
+15. Feuille de route
+16. Contrôle qualité
+
+---
+
+# 1. Organisation du dossier
+
+```text
+panda-aventurier/
+  GUIDE-COMPLET-panda-aventurier.md      ← ce document
+  docs/
+    plan-v1-Plateforme-Panda-PWA.md      ← plan d'origine (archive)
+  prompts-chatgpt.md                     ← prompts des phases 2 à 5, à donner à ChatGPT
+  prompts-reference/                     ← les 22 images à joindre aux prompts, nommées par code (R-PANDA__…)
+  new-planches/                          ← boîte de dépôt des nouvelles générations (à trier)
+  last-assets/                           ← seconde boîte de dépôt (phase 2 : `last-assets/phase-2/`)
+  audio/                                 ← sons sélectionnés, renommés par lot AU (§ 14.20)
+    README.md                            ← correspondance fichier → usage → source → licence
+    CREDITS.md                           ← crédits obligatoires et texte de l'écran « Crédits »
+    licences/                            ← textes de licence des packs
+    musique/  ambiances/  sfx/au05… sfx/au13…
+  references/
+    00-reference-officielle/             ← références de style à joindre aux prompts
+    01-animations-panda/                 ← planches sources à découper (PLxx_…_src.png)
+      a-nettoyer-ou-regenerer/           ← fond opaque ou voile : inutilisables tels quels
+    02-objets-decors-ui/                 ← objets, décors, terrain, UI (ancien runner et v2)
+      a-nettoyer-ou-regenerer/           ← idem pour les objets et décors
+    03-cosmetiques/                      ← accessoires pour la boutique
+    04-historique-runner-lowpoly/        ← ancien style low-poly, pour mémoire
+    05-illustrations/                    ← illustrations finales (écrans de chargement A05…)
+    06-ennemis/                          ← planches d'ennemis (ENxx_…) et de gardiens (G01_…)
+    99-ecartes-ne-pas-utiliser/          ← contiennent des éléments de type Mario
+```
+
+Les fichiers de `references/` sont des **copies renommées** : les originaux de `mario-concept/`, `assets/` et `new-planches/` n'ont pas été modifiés. Une fois une planche de `new-planches/` validée et copiée dans `references/`, l'original peut être supprimé de la boîte de dépôt.
+
+**Suffixe `_v2`** : planche générée avec les prompts de ce guide, conforme à la référence (profil strict, couleurs de `REF01`, une seule lanterne). Elle remplace la source plus ancienne du même lot. Le nom indique le lot (PLxx, Oxx…), le contenu, le nombre de poses et l'état (`_src` = à découper, `fx-a-retirer`, `caisse-integree`, `VOILE`, `FOND-OPAQUE`…).
+
+Les nouveaux assets générés suivront la convention du § 11.4 et iront dans le futur projet, sous `public/assets/` (voir § 10.3).
+
+---
+
+# 2. Décisions de cadrage
+
+| # | Décision | Statut |
+|---|---|---|
+| D1 | **Le style « peluche » des planches `mario-concept/` devient la référence officielle**, à la place du low-poly de `mascotte-runner-game`. Référence principale : `REF01_M09_profils_droite_gauche.png`. | Recommandé — à valider |
+| D2 | Les atlas composites `X01` et `X02` sont exclus du jeu (blocs « ? », briques, champignon rouge à pois, plante carnivore, tortue et champignon à visage). | Obligatoire |
+| D3 | Les planches à fond opaque ou voile (`a-nettoyer-ou-regenerer/`) ne sont utilisées que si le détourage est propre ; sinon on régénère. | Obligatoire |
+| D4 | Le moteur de rendu est Phaser ; **la physique du joueur est codée à la main** (pas fixe 60 Hz), pour être déterministe (rejeux, défi du jour). | Recommandé |
+| D5 | Les niveaux sont dessinés dans **LDtk**, puis convertis vers le contrat JSON du § 10.6. | Recommandé |
+| D6 | L'orientation gauche est obtenue par miroir (`flipX`) en Phase 0–1. Le lot PL24 (vues gauches redessinées) n'est produit que si le miroir choque. | Recommandé |
+| D7 | Deux actions nouvelles issues des planches existantes : **PL25 pousser une caisse** (avec l'objet O25 caisse runique) et **PL26 roulade « Roulé-queue »**, action de vitesse à part entière (§ 4.3). | Pousser : proposé · **Roulade : validé** |
+| D12 | **La glissade et la roulade coexistent** avec des rôles distincts : la glissade est un passage bas court qui freine ; la roulade garde et gagne de la vitesse (pentes, murs fissurés). Pas de bouton supplémentaire (commandes § 4.3). | Validé |
+| D13 | **La vigueur est un lotus rose** : chaque point de vigueur est un pétale de lotus rose lumineux (3 pétales = lotus complet), au lieu du pétale de lanterne ambre. Référence : `O03-UI07_cristaux-et-lotus_v2.png`. Le rose distingue la vigueur de l'ambre des lucioles et de la lanterne | Validé |
+| D8 | Le terrain utilise un **kit de bandes simplifié** (§ 14.5) plutôt qu'un autotile complet, plus fiable avec la génération d'images. | Recommandé |
+| D9 | Le panda tient sa lanterne **soit** à la sacoche **soit** à la main, jamais les deux sur une même image (défaut vu sur `PL12_lanterne_6_sans-fx_src.png`). | Obligatoire |
+| D10 | **Teinte de référence = celle de `REF01`** (pelage orange cuivré, queue rouille et crème, saturation moyenne du pelage ≈ 0,78). Les planches v2 la respectent. Plusieurs anciennes sources sont plus vives (≈ 0,83 à 0,89, voir § 12.2) : elles servent au prototype avec une correction de couleur automatique, puis sont régénérées en v2. | Obligatoire |
+| D11 | **Profil strict** pour toutes les animations de gameplay. Les planches v2 sont en profil strict, alors que beaucoup d'anciennes sources sont en trois quarts : en cas de doute, la v2 l'emporte. | Obligatoire |
+
+---
+
+# 3. Vision, univers et charte de la mascotte
+
+## 3.1 Pitch
+
+Un petit panda roux aventurier découvre que les lanternes ancestrales qui entretiennent la lumière du monde s'éteignent. Les lucioles se dispersent, les chemins enchantés se referment. Il traverse cinq contrées, rallume leurs balises, découvre des chemins cachés et **apaise** les gardiens désorientés au lieu de les détruire. Sa petite lanterne est le cœur narratif et mécanique du jeu.
+
+**En une phrase :** courir, sauter, planer et explorer des paysages féeriques en réactivant des mécanismes de lumière.
+
+## 3.2 Piliers
+
+- **Réactivité** : contrôle direct, aucune course forcée, demi-tour à tout moment.
+- **Lecture immédiate** : solides, dangers et décor non interactif visuellement distincts.
+- **Exploration** : itinéraires alternatifs, 3 fragments de lumière facultatifs par niveau, secrets, raccourcis.
+- **Signature** : la lanterne et ses interactions, la queue qui sert au vol plané, les gardiens apaisés.
+- **Bienveillance** : pas de vies limitées, pas d'attente, pas de pub ni d'achat réel.
+- **Accessibilité** : commandes adaptables, mode assisté, défis facultatifs.
+- **PWA** : jouable hors ligne après mise en cache, responsive, 16 langues.
+
+## 3.3 Charte de la mascotte (style D1)
+
+| Élément | Description de référence |
+|---|---|
+| Morphologie | Panda roux anthropomorphe chibi bipède ; tête très volumineuse (≈ 45 % de la hauteur), corps compact, pattes courtes |
+| Pelage | Orange cuivré chaud (pas orange fluo) ; masque facial, joues, sourcils et intérieur des oreilles crème ; marques rousses sous les yeux |
+| Visage | Grands yeux bruns brillants, truffe noire, expressions franches |
+| Queue | Grande, touffue, annelée rouille et crème, aussi longue que le corps ; même nombre d'anneaux sur toutes les poses |
+| Lunettes | Aviateur en bronze, verres turquoise, relevées sur le front, sangle de cuir brun |
+| Foulard | Vert mousse noué au cou, petite feuille jaune brodée (pas d'étoile) |
+| Tenue | Tunique crème courte, ceinture de cuir brun à boucle dorée, sacoche de cuir brun sur la hanche |
+| Lanterne | Petite lanterne dorée allumée, accrochée à la sacoche (ou tenue en main pendant PL12) |
+| Membres | Bras, mains, jambes et pieds brun chocolat |
+| Rendu | 3D stylisé type figurine en peluche : fourrure fine visible, volumes arrondis, éclairage doux du haut à gauche, pas de contour noir épais, pas de facettes |
+
+**Palette mesurée** sur `REF01` et les planches v2 (couleurs dominantes, à affiner en lot M07) :
+
+| Zone | Teintes |
+|---|---|
+| Pelage orange, lumière → ombre | `#E67736` · `#D96029` · `#BA461E` · `#9C3D18` |
+| Anneaux sombres de la queue | `#7B361C` |
+| Crème (masque, oreilles, anneaux clairs) | `#F8D7B6` · `#F1C7A2` · `#DBAA7D` |
+| Membres et cuir sombre | `#3B1F13` · `#473423` · `#5D3929` |
+| Cuir clair, sangles | `#9E6B43` |
+
+**Interdits :** pelage orange fluo ou très saturé, changer le nombre d'anneaux de la queue, remplacer la feuille par une étoile, perdre les lunettes, la sacoche ou la lanterne, dédoubler la lanterne, réutiliser le renard de Gemmora Blast ou la mascotte de Lumélia Tile comme héros.
+
+---
+
+# 4. Gameplay
+
+## 4.1 Boucle principale
+
+Choisir un niveau → explorer et collecter les lucioles → franchir les obstacles → rallumer une balise intermédiaire (checkpoint) → trouver les fragments secrets → atteindre le portail final → recevoir les récompenses → débloquer le niveau suivant.
+
+Durée d'un niveau : 2 à 5 minutes en première réussite, davantage pour un gardien. Aucun chronomètre éliminatoire en mode Aventure.
+
+## 4.2 Actions de base
+
+| Action | Comportement | Animation |
+|---|---|---|
+| Marcher / courir | Accélération et décélération ; vitesse selon l'inclinaison du stick ou la durée d'appui | PL03, PL01, PL04 |
+| Sauter | Hauteur variable selon la durée d'appui | PL05 |
+| Tomber | Gravité, vitesse terminale limitée | PL05 (phases de chute) |
+| Atterrir | Courte compression, n'interrompt pas les commandes | PL06 |
+| S'accroupir | Réduit la hitbox, passages bas | PL07 |
+| Glisser | Bas pendant une course sur sol plat : passage bas court qui freine ; délai de récupération | PL08 |
+| **Rouler** *(D12)* | Bas en l'air, ou bas pendant une course en descente : le panda s'enroule dans sa queue et garde son élan (détail § 4.3) | PL26 |
+| Grimper | Lianes, échelles, cordages signalés uniquement | PL10 |
+| S'accrocher | Attraper un rebord marqué, remonter (assistance optionnelle) | PL11 |
+| Planer | Maintenir saut en descente ; queue et foulard ralentissent la chute ; débloqué en W01-06 | PL09 |
+| Interagir | Balise, coffre, levier, porte ; bouton affiché seulement si utile | PL13 |
+| Lanterne | Impulsion lumineuse de proximité : réveille les runes, révèle les chemins, apaise certains ennemis | PL12 |
+| Rebondir | Sur fleur élastique ou surface prévue ; écraser les ennemis n'est jamais nécessaire | PL14 |
+| Pousser *(D7)* | Pousser une caisse runique au sol pour atteindre un rebord ou presser une plaque | PL25 |
+
+## 4.3 La roulade « Roulé-queue »
+
+Action signature de vitesse, dans l'esprit des jeux de plateforme rapides, mais avec une identité propre : le panda s'enroule dans sa grande queue rayée, la lanterne lui sert de cœur lumineux. **Ce n'est pas une copie de la toupie chargée de Sonic** : pas de charge sur place, pas de nom ni d'effet sonore qui l'évoquent.
+
+**Disponible dès le début**, enseignée en W01-02.
+
+| Aspect | Règle |
+|---|---|
+| Déclenchement 1 | **Bas en l'air** (saut ou chute) : le panda se met en boule ; à l'atterrissage il roule en gardant sa vitesse horizontale |
+| Déclenchement 2 | **Bas pendant une course en descente** (pente TL03) : il passe directement en roulade |
+| Différence avec la glissade | Bas pendant une course **sur sol plat** = glissade (courte, freine). La roulade ne se lance jamais sur le plat à l'arrêt |
+| Pendant | Accélère en descente, ralentit en montée, freine doucement sur le plat ; direction opposée = frein ; hitbox basse 30 × 26 |
+| Saut | Possible depuis la roulade : le panda reste en boule en l'air (saut un peu plus court que le saut normal) |
+| Fin | Relâcher bas, ou vitesse sous le seuil, ou heurter un mur : le panda se déroule (PL26 sortie) |
+| Murs et blocs fissurés | Brisés si la vitesse dépasse le seuil de casse (TL06, P14) : secrets et raccourcis |
+| Ennemis ordinaires | **Aucune destruction.** Au contact en roulade rapide, les petits ennemis se mettent à l'abri (l'escargot rentre dans sa coquille, la Roncebulle se fige, le papillon s'envole) pendant 3 s et le panda passe sans dégât. En roulade lente, le contact blesse normalement |
+| Dangers fixes | Ronces, pics, stalactites blessent toujours, même en roulade |
+| Gardiens | Pas d'effet direct ; certaines arènes ont des pentes ou des mécanismes déclenchés en roulade |
+| Mode assisté | Seuil de casse plus bas, roulade qui se maintient plus longtemps |
+
+**Usage en level design :** itinéraires rapides facultatifs en pente, raccourcis derrière des murs fissurés, fragments placés en bout de pente. La roulade n'est obligatoire sur le chemin principal qu'après avoir été enseignée dans un passage sans danger.
+
+## 4.4 Pouvoirs de l'univers
+
+| Pouvoir | Déblocage | Utilité |
+|---|---|---|
+| Étincelle de lanterne | Début | Active les mécanismes de lumière, repousse une brume légère |
+| Queue des vents | W01-06 pour le plané illimité ; avant, 2 planés par niveau (depuis la 0.11.0 du jeu) | Vol plané limité, franchissements horizontaux |
+| Résonance cristalline | W02-03 | Active ponts de cristal, matérialise des plateformes temporaires |
+| Lien des sentiers | W03-04 | Active poulies, leviers et relais lumineux à portée |
+| Souffle des aurores | W04-04 | Utilise des courants ascendants balisés |
+| Lumière lunaire | W05-04 | Dissipe certaines ombres, révèle les chemins cachés |
+
+Les pouvoirs indispensables sont acquis automatiquement, jamais achetés. Aucun pouvoir de combat obligatoire contre un ennemi ordinaire : on évite, attire, désactive ou apaise.
+
+**Bonus temporaires facultatifs :** aimant à lucioles (10 s), voile protecteur (absorbe un choc), ailes de brise (plané prolongé 8 s), luciole jumelle (gains ×2 pendant 15 s). Aucun bonus n'est nécessaire pour finir un niveau.
+
+## 4.5 Santé, danger, checkpoints
+
+- **3 pétales de vigueur**, ceux d'un **lotus rose** (D13), pas des vies. Un contact dangereux retire 1 pétale, provoque un recul court et 1,2 s d'invulnérabilité.
+- Chute dans le vide : retour à la dernière balise, −1 pétale. À 0 : reprise gratuite à la balise, vigueur restaurée.
+- Redémarrage complet toujours disponible.
+- Anti-farm : les gains permanents sont validés par identifiant de collecte en fin de niveau ; recollecter après une reprise ne rapporte rien de plus.
+
+---
+
+# 5. Physique et valeurs de réglage
+
+Unité logique : **1 tuile = 48 unités**. Les valeurs sont un point de départ à valider dans le prototype gris.
+
+| Paramètre | Valeur |
+|---|---:|
+| Hitbox debout | 30 × 46 |
+| Hitbox accroupi / glissade / roulade | 30 × 26 |
+| Vitesse horizontale max (course) | 220 u/s |
+| Vitesse marche (stick partiel) | 110 u/s |
+| Accélération sol | 1 800 u/s² |
+| Décélération sol | 2 000 u/s² |
+| Contrôle aérien (accélération) | 1 200 u/s² |
+| Gravité | 1 500 u/s² |
+| Gravité si saut relâché en montée | 1 500 × 2,2 |
+| Impulsion de saut | −540 u/s |
+| Vitesse terminale | 650 u/s |
+| Coyote time | 100 ms |
+| Mémoire d'appui saut (jump buffer) | 120 ms |
+| Vitesse de chute en plané | 100 u/s |
+| Durée du plané | 1,5 s (8 s avec ailes de brise) |
+| Glissade : vitesse / durée / recharge | 300 u/s / 0,45 s / 0,6 s |
+| Roulade : vitesse max | 380 u/s |
+| Roulade : freinage sur le plat | 250 u/s² (contre 2 000 en course) |
+| Roulade : accélération en pente | g × sin(angle) × 0,8 |
+| Roulade : frein volontaire (direction opposée) | 900 u/s² |
+| Roulade : vitesse minimale avant déroulé | 120 u/s |
+| Roulade : seuil de casse des murs fissurés | 260 u/s (200 en mode assisté) |
+| Roulade : seuil de mise à l'abri des ennemis | 200 u/s |
+| Saut depuis la roulade | −500 u/s |
+| Roulade : temps avant de pouvoir relancer | 0,3 s |
+| Impulsion de lanterne : rayon / recharge | 120 u / 1,5 s |
+| Rebond sur fleur | −780 u/s |
+| Recul sur choc | 160 u/s horizontal, −220 u/s vertical |
+| Invulnérabilité après choc | 1,2 s |
+
+**Conséquences :** saut complet ≈ 97 u de haut (≈ 2 tuiles), durée ≈ 0,72 s, portée ≈ 158 u (≈ 3,3 tuiles) à pleine vitesse sur terrain plat. Les sauts obligatoires du chemin principal ne doivent pas dépasser **2 tuiles d'écart horizontal et 1,5 tuile de hauteur**.
+
+Formules : hauteur = v² / 2g = 540² / 3 000 ≈ 97 ; temps de montée = v / g = 0,36 s.
+
+---
+
+# 6. Contrôles et accessibilité
+
+## 6.1 Tactile (mobile, tablette)
+
+- Paysage privilégié pour les niveaux, menus adaptatifs portrait / paysage.
+- **Gauche :** deux grandes zones gauche / droite, ou joystick virtuel configurable ; bas = zone dédiée ou geste.
+- **Droite :** saut (maintien = plané), lanterne, action contextuelle.
+- Glissade = bas pendant une course sur sol plat.
+- Roulade = bas en l'air (atterrit en roulant), ou bas pendant une course en descente. Maintenir bas pour continuer à rouler, relâcher pour se dérouler.
+- Boutons ≥ 48 px CSS, marges de sécurité (encoches), opacité et position réglables, multi-touch, `touch-action: none` uniquement sur la zone de jeu.
+
+## 6.2 Clavier et manette
+
+| Fonction | Clavier (remappable) | Manette |
+|---|---|---|
+| Gauche / droite | Flèches ou Q/D (A/D en QWERTY) | D-pad / stick gauche |
+| Haut / bas | Flèches ou Z/S (W/S) | D-pad / stick gauche |
+| Glissade | Bas en courant (sol plat) | Bas en courant |
+| Roulade | Bas en l'air, ou bas en courant en descente (maintenir) | Idem |
+| Saut / plané | Espace | Bouton sud |
+| Lanterne | E | Bouton ouest |
+| Interaction | F | Bouton nord |
+| Pause | Échap | Start |
+
+Reconnexion de manette, zones mortes, pause automatique en arrière-plan avec reprise explicite.
+
+## 6.3 Accessibilité
+
+- **Mode assisté** : tolérance de saut accrue, dangers plus lents, plané prolongé, invulnérabilité plus longue. Valide pour la progression ; classement séparé.
+- Contraste élevé, réduction des mouvements et des flashs, taille de texte, volumes séparés musique / effets, vibrations désactivables, indices visuels et sonores redondants.
+- Menus en DOM accessible au clavier, focus visible, textes traduits.
+
+---
+
+# 7. Progression, économie et modes
+
+- **Campagne : 5 mondes × 10 niveaux = 50 niveaux**, dont 30 au lancement (W01 à W03).
+- Par monde : 9 niveaux d'exploration + 1 niveau de gardien. Le premier niveau enseigne une mécanique, le dernier combine les acquis.
+- Par niveau : **3 distinctions** (terminer, trouver les 3 fragments, réussir le défi propre au niveau). Aucune n'est requise pour avancer.
+- **Lucioles** normales (1) et dorées (5) : monnaie pour les cosmétiques et le confort facultatif.
+- Cosmétiques : foulards, lunettes, sacoches, tenues, traînées. Aucun bonus de puissance payant, aucun achat réel.
+- Missions quotidiennes et hebdomadaires, badges, collection des gardiens et souvenirs. Pas de série punitive.
+
+| Mode | Fonction | Priorité |
+|---|---|---|
+| Aventure | Campagne, secrets, gardiens | Lancement |
+| Rejeu libre | Rejouer les niveaux débloqués | Lancement |
+| Défi du jour | Niveau ou variante fixe par graine, conditions identiques | Lancement si serveur prêt |
+| Défi ami | Code ou lien : niveau, version, objectif, résultat | Mise à jour |
+| Balade Zen | Sans dégâts bloquants, ambiance et collecte | Mise à jour |
+| Contre-la-montre | Temps de référence, fantôme local | Mise à jour |
+
+---
+
+# 8. Mondes, campagne et level design
+
+## 8.1 Les cinq contrées
+
+| Monde | Palette | Mécanique distinctive | Gardien |
+|---|---|---|---|
+| **W01 Forêt des lucioles** | Vert mousse, ambre, bois | Fleurs rebondissantes, lianes, balises, plané | **Sylvandre**, grand esprit de bois et de fougères |
+| **W02 Grottes de cristal** | Violet, turquoise, indigo | Résonance, plateformes lumineuses, prismes | **Prismal**, lézard-géode à plaques minérales |
+| **W03 Village perché** | Bois miel, cuivre, ciel pêche | Poulies, plateformes suspendues, relais | **Brindacier**, automate de bois à ailes de toile |
+| W04 Îles-nuages | Bleu pastel, lilas, crème | Courants d'air, voiles, îlots flottants | Nimbélis, raie céleste à nageoires nuageuses |
+| W05 Marais lunaire | Bleu nuit, vert d'eau, argent | Reflets, nénuphars mobiles, ombres révélées | Sélunacre, amphibien lunaire à carapace de nacre |
+
+## 8.2 Campagne détaillée
+
+**W01 — Forêt des lucioles**
+| # | Titre | Objectif de conception |
+|---|---|---|
+| 01 | Le premier sentier | Marche, saut, collecte |
+| 02 | Les racines dorées | Sauts variables, racines ; **première roulade** sur une pente douce sans danger |
+| 03 | Le ruisseau des feuilles | Passerelles, rebonds |
+| 04 | La clairière des lanternes | Impulsion de lanterne |
+| 05 | Les lianes suspendues | Grimper, descendre |
+| 06 | Le vallon des vents | Déblocage du plané |
+| 07 | Les fleurs de ressort | Enchaînements de rebonds |
+| 08 | Le chemin des lucioles | Détours, secrets derrière des murs fissurés à briser en roulade, caisse à pousser |
+| 09 | L'arbre aux mille balises | Combinaison |
+| 10 | Le sanctuaire de Sylvandre | Gardien : éclairer trois racines |
+
+**W02 — Grottes de cristal**
+| # | Titre | Objectif |
+|---|---|---|
+| 01 | La bouche de la géode | Lecture des cristaux |
+| 02 | Le tunnel des reflets | Stalactites, plafonds |
+| 03 | La chambre des prismes | Déblocage résonance |
+| 04 | Les dalles de lumière | Plateformes temporaires |
+| 05 | Le lac souterrain | Sauts au-dessus de l'eau |
+| 06 | La faille violette | Plané et balises |
+| 07 | Le couloir des échos | Cristaux mobiles télégraphiés |
+| 08 | Le réseau des veines | Relais de résonance |
+| 09 | La cathédrale minérale | Séquence mixte |
+| 10 | Le cœur de Prismal | Gardien : réaligner trois prismes |
+
+**W03 — Village perché**
+| # | Titre | Objectif |
+|---|---|---|
+| 01 | Les premières passerelles | Ponts, cordages |
+| 02 | Les ateliers du vent | Leviers, poulies |
+| 03 | Le marché suspendu | Chariots, chemins alternatifs |
+| 04 | La tour des relais | Déblocage lien des sentiers |
+| 05 | Les plateformes de l'horloger | Mouvement vertical |
+| 06 | Les greniers fleuris | Combinaisons intérieures |
+| 07 | Le pont des rubans | Passerelles fragiles |
+| 08 | Les toits d'ambre | Roulade sur les toits en pente, puis plané entre les maisons |
+| 09 | Le grand atelier | Relais, leviers, plateformes |
+| 10 | Le nid de Brindacier | Gardien : rétablir les engrenages |
+
+**W04 — Îles-nuages** : îlots de coton · arches du ciel · moulin des nuages · voile des aurores (déblocage souffle) · jardins suspendus · nuées capricieuses · pont de pluie · anneaux célestes · sommet des vents · vol de Nimbélis (calmer trois courants).
+
+**W05 — Marais lunaire** : berge argentée · saules de brume · miroir des eaux · lampe de lune (déblocage lumière lunaire) · îlots mouvants · bois des murmures · pierres de nacre · chemin invisible · cinq lanternes · repos de Sélunacre (restaurer la source).
+
+## 8.3 Règles de level design
+
+1. Entrée calme → démonstration sûre de la mécanique → pratique → combinaison → secret facultatif → **balise avant la séquence la plus dure** → portail final.
+2. Tout danger mobile est annoncé **≥ 0,6 s** avant contact sur le chemin obligatoire. Jamais d'ennemi ni de vide hors caméra au moment du saut.
+3. Chemin principal toujours faisable sans achat ni bonus.
+4. Gardiens : 3 phases télégraphiées avec pauses de récupération ; le but est de restaurer un dispositif et d'apaiser, pas de frapper.
+5. Gabarit d'un niveau W01 : 120 × 24 tuiles, 2 balises, 60 à 100 lucioles, 3 fragments (1 visible mais difficile, 1 derrière un passage secret, 1 en hauteur via la nouvelle mécanique).
+
+---
+
+# 9. Créatures et gardiens
+
+## 9.1 Ennemis ordinaires (silhouettes originales)
+
+Chaque ennemi : concept 2 vues, attente (4 frames), déplacement (6), avertissement (3), action (4–6), apaisement / retrait (4). Hitbox et temps de télégraphie dans les données.
+
+**Réaction à la roulade (§ 4.3)** : chaque ennemi ordinaire a un état « à l'abri » de 3 s déclenché par une roulade rapide. Il réutilise l'animation d'apaisement / retrait ; aucun lot supplémentaire.
+
+| ID | Nom / concept | Comportement | Monde | Priorité |
+|---|---|---|---|---|
+| EN01 | Roncebulle, boule végétale à graines | Roule sur un chemin, s'immobilise à la lumière | W01 | L |
+| EN02 | Escargot de mousse, coquille de feuilles | Patrouille lente, s'abrite | W01 | L |
+| EN03 | Papillon crépusculaire, ailes en pétales | Vol sinusoïdal, se détourne d'une balise | W01 | L |
+| EN04 | Branchotin, esprit de brindilles | Avance après un frémissement de feuilles | W01 | L |
+| EN05 | Éclatillon, insecte minéral | S'allume puis bondit | W02 | L |
+| EN06 | Crabe-géode | Pince latérale télégraphiée, sensible à la résonance | W02 | L |
+| EN07 | Luciole d'ombre, orbe sombre ailée | Traverse un couloir après avertissement | W02 | L |
+| EN08 | Toupie de quartz | Rotation sur trajet balisé | W02 | L |
+| EN09 | Poupon-poulie, automate à cordes | Descend puis remonte | W03 | L |
+| EN10 | Scarabée de cuivre | Patrouille, s'arrête aux relais | W03 | L |
+| EN11 | Oiseau mécanique de papier | Passe à intervalles réguliers | W03 | L |
+| EN12 | Ballotin de vent, sac de toile animé | Roule et rebondit sur un rail | W03 | L |
+| EN13 | Méduse de nuage | Flotte puis tombe lentement | W04 | M |
+| EN14 | Plumette d'orage | Souffle annoncé | W04 | M |
+| EN15 | Poisson-volant céleste | Traverse une ligne de courant | W04 | M |
+| EN16 | Tourbillon de coton | Se déplace par impulsions | W04 | M |
+| EN17 | Grenouille de nacre | Saut télégraphié entre nénuphars | W05 | M |
+| EN18 | Mite lunaire | Suit la lumière puis s'apaise | W05 | M |
+| EN19 | Roseau marcheur | Patrouille sur la berge | W05 | M |
+| EN20 | Lueur des profondeurs | Émerge par intermittence | W05 | M |
+
+Les animaux décoratifs inoffensifs (papillons clairs, oiseaux, lucioles de fond) forment la famille ENV et ne doivent jamais ressembler aux ennemis.
+
+## 9.2 Gardiens
+
+| ID | Gardien | Mécanique | Priorité |
+|---|---|---|---|
+| G01 | Sylvandre | Racines signalées ; éclairer trois balises | L |
+| G02 | Prismal | Balayage de prismes ; réaligner trois relais | L |
+| G03 | Brindacier | Ailes de toile ; restaurer plateformes et engrenages | L |
+| G04 | Nimbélis | Stabiliser courants et voiles | M |
+| G05 | Sélunacre | Ombres et reflets ; restaurer cinq lanternes | M |
+
+Lots par gardien : A concept 3 vues · B attente 6 · C mouvement 8 · D avertissement 4 · E phase 1 (6) · F phase 2 (6) · G phase 3 (6) · H récupération 4 · I apaisement 6 · J portrait amical. Taille : 2 à 4 fois le panda.
+
+---
+
+# 10. Architecture technique
+
+## 10.1 Pile technique
+
+| Couche | Choix | Rôle |
+|---|---|---|
+| Langage / build | TypeScript + Vite | Projet, bundling, dev server |
+| Rendu 2D | Phaser (dernière version stable) | Rendu WebGL, caméra, chargement, tilemaps, particules, entrées |
+| Simulation | Code maison, pas fixe 1/60 s | Physique du joueur, collisions, ennemis, déterministe |
+| Menus / HUD hors jeu | React | Écrans, boutique, réglages, accessibilité |
+| État méta | Zustand | Profil, inventaire, progression |
+| Stockage | IndexedDB (via `idb`) | Sauvegardes, niveaux téléchargés |
+| PWA | `vite-plugin-pwa` (Workbox) | Service worker, cache versionné par monde |
+| Éditeur de niveaux | LDtk | Tuiles, entités, collisions → JSON |
+| i18n | i18next | 16 langues, RTL, pluriels |
+| Tests | Vitest + Playwright | Physique et collisions / parcours UI |
+| Backend (optionnel) | FastAPI + PostgreSQL | Défi du jour, classements, sauvegarde en ligne |
+
+Vérifier les versions compatibles au démarrage du projet.
+
+## 10.2 Flux
+
+```mermaid
+flowchart LR
+    Inputs[Clavier / tactile / manette] --> Sim[Simulation 60 Hz]
+    Map[Niveaux JSON + collisions] --> Sim
+    Sim --> Render[Rendu Phaser : atlas, caméra, parallaxe]
+    Sim --> Meta[Progression / inventaire / missions]
+    Meta --> DB[IndexedDB]
+    DB --> Sync[Sauvegarde en ligne facultative]
+    SW[Service worker / cache par monde] --> Map
+    SW --> Render
+    Sim --> Replay[Entrées enregistrées]
+    Replay --> API[Classement optionnel]
+```
+
+## 10.3 Structure du projet
+
+```text
+src/
+  game/
+    core/       boucle à pas fixe, temps, entrées, bus d'événements
+    entities/   panda, ennemis, gardiens, objets
+    physics/    AABB, tuiles, one-way, plateformes mobiles
+    systems/    lumière, pouvoirs, checkpoints, collecte, caméra
+    levels/     chargement, validation, transitions
+    render/     sprites, animations, particules, parallaxe
+  features/     campagne, boutique, missions, défis, sauvegarde
+  ui/           React : écrans, HUD, contrôles tactiles, accessibilité
+  i18n/         traductions
+  storage/      IndexedDB, migrations, import/export
+tools/
+  slice-sprites/  découpe et normalisation des planches (§ 11.2)
+  ldtk-convert/   LDtk → contrat de niveau
+public/assets/
+  characters/panda/  characters/enemies/  characters/guardians/
+  worlds/w01/ … w05/
+  shared/objects/  shared/fx/  shared/ui/
+  illustrations/  audio/  manifests/
+```
+
+## 10.4 Simulation
+
+- Boucle à **pas fixe 1/60 s** avec accumulateur plafonné (max 5 pas par image) ; rendu interpolé.
+- Une seule source d'autorité pour collisions, états et horloges.
+- **Collisions AABB** résolues axe par axe (X puis Y), avec sous-pas si |v| × dt > 1/2 tuile.
+- **Plateformes traversables (one-way)** : collision seulement si le joueur descend et que le bas de sa hitbox était au-dessus du sommet au pas précédent ; bas + saut = traverser.
+- **Plateformes mobiles** : le joueur posé hérite du déplacement de la plateforme.
+- **Pentes** (lot TL03) : nécessaires à la roulade. Les introduire en Phase 2 après validation de la roulade sur le plat : collision par hauteur de sol interpolée dans la tuile, pentes de 22,5° et 45°, le panda reste collé à la pente en descente.
+
+## 10.5 Machine d'états du panda
+
+| État | Entrée | Sortie |
+|---|---|---|
+| idle | au sol, vitesse ≈ 0 | walk/run, jump, crouch, interact, pulse |
+| walk / run | entrée horizontale | idle (freinage PL04), jump, slide (bas sur le plat), roll (bas en descente), fall |
+| crouch | bas au sol | idle (si place), slide |
+| slide | bas + course | crouch / run à la fin ; bloque le saut 0,1 s |
+| jump | saut (sol, coyote ou buffer) | fall au sommet |
+| fall | vy > 0 | land, glide, hang, climb, roll-air (bas) |
+| roll-air | bas en l'air | roll à l'atterrissage (garde vx), fall si bas relâché |
+| roll | atterrissage en roll-air, ou bas en descente | roll-air (saut ou rebord), unroll (bas relâché, vitesse < 120, mur) |
+| unroll | sortie de roulade | idle / run ; ne peut pas relancer de roulade pendant 0,3 s |
+| land | contact sol en chute | idle / run (n'interrompt pas les commandes) |
+| glide | saut maintenu en chute (débloqué) | fall (relâché ou durée épuisée), land |
+| climb | haut sur liane / échelle | jump, fall (lâcher), idle (en haut) |
+| hang | rebord marqué en chute | climb-up (haut), fall (bas) |
+| push | contre une caisse, direction maintenue | idle / walk |
+| interact | action près d'un objet | idle |
+| pulse | lanterne, recharge prête | état précédent |
+| hurt | contact danger | idle / fall après recul |
+| respawn | chute ou vigueur à 0 | idle |
+| victory | portail final | fin de niveau |
+
+**L'animation suit l'état, jamais l'inverse** : la trajectoire du saut vient de la physique, PL05 choisit la pose selon `vy`.
+
+## 10.6 Contrat de niveau (JSON)
+
+```json
+{
+  "schemaVersion": 1,
+  "levelId": "w01-01",
+  "contentVersion": "1.0.0",
+  "worldId": "w01",
+  "tileSize": 48,
+  "size": { "columns": 120, "rows": 24 },
+  "spawn": { "x": 96, "y": 720 },
+  "layers": {
+    "parallax": ["w01_sky", "w01_far", "w01_mid_far", "w01_mid_near"],
+    "background": [], "terrain": [], "foreground": [],
+    "collision": []
+  },
+  "entities": [
+    { "id": "firefly-001", "type": "firefly", "x": 192, "y": 660 },
+    { "id": "crate-001", "type": "rune_crate", "x": 2400, "y": 720 }
+  ],
+  "checkpoints": [{ "id": "cp-1", "x": 2880, "y": 720 }],
+  "fragments": [{ "id": "frag-1", "x": 1500, "y": 300 }],
+  "exit": { "x": 5520, "y": 720 },
+  "requiredAbilities": [],
+  "challenge": { "type": "no_damage" }
+}
+```
+
+Codes de collision : `0` vide · `1` solide · `2` one-way · `3` danger · `4` grimpable · `5` eau · `6` mort (vide). Les collisions sont toujours définies dans les données, jamais déduites du dessin.
+
+## 10.7 Manifeste de sprite
+
+```json
+{
+  "id": "pl01_panda_run_r",
+  "texture": "characters/panda/panda_atlas.webp",
+  "frames": ["pl01_panda_run_r_00", "pl01_panda_run_r_01", "…"],
+  "frameSize": [256, 256],
+  "fps": 12,
+  "loop": true,
+  "pivot": { "x": 128, "y": 236 },
+  "facing": "right",
+  "collisionProfile": "panda_stand",
+  "attach": { "lantern": [150, 170] }
+}
+```
+
+**Échelle :** cellule exportée de 256 px, panda affiché à environ 72 unités de haut (sa hitbox fait 46 : la tête déborde). En 1080p, cela donne ≈ 145 px réels : la résolution 256 suffit.
+
+## 10.8 Caméra, rendu, parallaxe
+
+- Résolution logique **960 × 540** (20 × 11,25 tuiles), mise à l'échelle entière ou lissée selon l'écran.
+- Caméra : zone morte de 20 % de la largeur, avance de 64 u dans le sens du mouvement, amortissement 0,12 ; en vertical, suit au sol, ne descend en chute qu'au-delà d'un seuil.
+- Parallaxe en 4 couches : 0,15 / 0,35 / 0,65 / 1,0.
+- Tilemaps en chunks, culling caméra, atlas 2048 × 2048 max, padding 2–4 px avec extrusion, particules en pool.
+
+## 10.9 PWA, hors ligne, sauvegarde
+
+- Shell + W01 en cache au premier lancement ; autres mondes téléchargés à la demande (taille, progression, reprise).
+- Manifeste avec icônes normales, maskable, Apple ; `display: standalone` ; paysage préféré, avec repli si le verrouillage est refusé.
+- Sauvegarde locale transactionnelle : profil, niveaux, fragments, inventaire, monnaie, réglages, version de schéma ; export / import validé.
+- Défi du jour : niveau fixe versionné ; si vérification par rejeu, la même simulation TypeScript tourne côté serveur.
+
+## 10.10 Budgets
+
+| Mesure | Cible |
+|---|---|
+| Fluidité | 60 FPS sur Android milieu de gamme |
+| Simulation | 60 Hz indépendante de l'écran |
+| Premier téléchargement | ≤ 6 Mo compressés (shell + W01-01) |
+| Atlas | 2048² max |
+| Qualité graphique | 3 niveaux (particules, décor, résolution) |
+
+---
+
+# 11. Pipeline de production des assets
+
+## 11.1 États de suivi
+
+`à faire` → `généré` → `à corriger` / `validé graphiquement` → `découpé` → `intégré` → `testé en jeu`.
+Une image générée n'est pas validée tant qu'elle n'a pas été découpée et vue en jeu.
+
+## 11.2 Script de découpe et normalisation (premier livrable technique)
+
+`tools/slice-sprites` (Node + `sharp`, ou Python + Pillow) :
+
+1. **Détection** des poses par composantes connexes du canal alpha (seuil alpha > 40, petits îlots fusionnés avec la pose la plus proche).
+2. **Nettoyage** : alpha < 8 → 0 ; suppression des halos ; option de gommage des marques d'effet (traits jaunes, poussière) par masque manuel.
+3. **Normalisation d'échelle** : mesure de la hauteur de tête (ou de la hauteur totale en pose debout) sur une pose de référence par planche, puis mise à l'échelle commune entre toutes les planches.
+4. **Alignement** : pivot = milieu de l'appui au sol ; le bas des pieds de chaque pose est posé sur la même ligne (y = 236 dans une cellule de 256). Pour les poses en l'air (saut, plané), on garde le décalage vertical d'origine relatif à la pose de départ.
+5. **Export** : `pl05_panda_jump_r_00.png`… en 256 × 256 + masters en 512 × 512.
+6. **Atlas** : packing (free-tex-packer ou TexturePacker) avec extrusion de 2 px + JSON compatible Phaser.
+7. **Planche de contrôle** : génère une image où toutes les frames sont superposées en transparence pour vérifier pivot et échelle.
+8. **Correction de couleur (D10)** : pour les anciennes sources trop vives, baisser la saturation du pelage d'environ 8 % et rapprocher la teinte des anneaux de la queue de `#7B361C`. Mesure automatique : saturation moyenne des pixels orange du pelage, cible 0,76 à 0,80. Si l'écart reste visible en jeu entre deux animations, régénérer la planche en v2.
+9. **Découpe par composantes connexes, pas par grille** : sur `PL01_course_8_v2_src.png`, la queue d'une pose déborde dans la cellule voisine ; un découpage en cases régulières couperait des queues.
+
+## 11.3 Spécifications d'image
+
+| Type | Master | Export jeu |
+|---|---|---|
+| Panda | 512 × 512 par frame | 256 × 256 |
+| Ennemi | 384–512 par frame | 128–256 |
+| Gardien | 768 par frame | 384–512 |
+| Tuile | 192 × 192 (4×) | 96 (2×) / 48 (1×) |
+| Objet / décor | 512–1024 | selon emprise |
+| Icône UI | 256–512 | 48 / 96 / 192 |
+| FX | 256 par frame | 64–256 |
+| Couche de parallaxe | 2048 × 1152 min. | WebP |
+| Illustration | 1920 × 1080 et 1080 × 1920 | WebP |
+
+PNG RGBA sRGB, vraie transparence, pas de damier, pas de halo, pas d'ombre portée intégrée (sauf FX isolé), aucun élément coupé, marges ≥ 16 px.
+
+## 11.4 Nommage
+
+`pl01_panda_run_r_00.png` · `w01_ground_top_01.png` · `en01_roncebulle_idle_00.png` · `g01_sylvandre_pulse_00.png` · `fx01_firefly_collect_00.png` · `ui01_button_primary_pressed.png` · `o05_beacon_lit_00.png`.
+
+## 11.5 Outils de génération : bonnes pratiques
+
+- **Toujours joindre `REF01_M09_profils_droite_gauche.png`** comme image de référence pour tout lot montrant le panda. Pour une animation de gameplay, joindre aussi `REF06_profil-strict_course.png` (profil strict, bonne teinte). Joindre `REF02` seulement si la vue l'exige (dos, trois quarts).
+- **Régénérer une ancienne source en v2** : joindre `REF01` + `REF06` comme références de *style*, et l'ancienne planche du lot comme référence de *poses* seulement, en ajoutant au prompt : « Reprendre uniquement l'ordre et les attitudes des poses de la deuxième image ; couleurs, proportions, profil strict et rendu doivent suivre la première image. »
+- **Une planche = une famille, une action.** Jamais de prompt global.
+- Format conseillé : 1536 × 1024 en grille **3 × 2** (6 cellules de 512²) ou **4 × 2** (8 cellules de 384 × 512).
+- Si l'outil ne gère pas la transparence : générer sur **fond uni magenta #FF00FF** sans ombre, puis détourer. Ne pas utiliser de fond vert : il se confondrait avec le foulard et la végétation.
+- Rejeter immédiatement toute image hors sujet ; ne pas passer au lot suivant avec une planche défectueuse.
+
+---
+
+# 12. Inventaire des images existantes
+
+Légende : ✅ exploitable · ⚠️ exploitable après correction · ❌ à régénérer · 🗄️ référence seulement · ⛔ interdit
+
+## 12.1 Références (`references/00-reference-officielle/`)
+
+| Fichier | Contenu | Verdict |
+|---|---|---|
+| `REF01_M09_profils_droite_gauche.png` | Panda debout, profil droit et profil gauche | ✅ **référence principale** à joindre aux prompts ; vaut M09 |
+| `REF02_M02_rotation_12_vues.png` | Rotation complète 12 vues | 🗄️ M02 (alpha légèrement voilé) |
+| `REF03_M02-M03_rotation_et_expressions.png` | 5 vues + 5 expressions | 🗄️ M02 / M03 |
+| `REF04_M04_attitudes_10_poses.png` | 10 attitudes (salut, saut, course, accroupi) | 🗄️ M04 ; source possible pour PL18 |
+| `REF05_M05-M06_anatomie_et_accessoires.png` | Rotation, proportions, accessoires séparés | 🗄️ M05 / M06 (style intermédiaire) |
+| `REF06_profil-strict_course.png` | Copie de la course v2 : profil strict, teinte conforme | ✅ **référence secondaire** à joindre pour les animations de gameplay |
+
+## 12.2 Animations du panda (`references/01-animations-panda/`)
+
+Colonne **Teinte** : saturation moyenne du pelage orange mesurée sur la planche. Cible `REF01` = 0,78 ; ✔ = conforme (≤ 0,80), ✱ = trop vive (≥ 0,83), à corriger (D10).
+
+| Fichier | Lot | Poses | Teinte | Verdict |
+|---|---|---:|---|---|
+| **`PL01_course_8_v2_src.png`** | **PL01** | 8 | ✔ 0,76 | ✅ **source officielle de la course.** Profil strict, vraie transparence, une seule lanterne, sans poussière. La 2e ligne reprend presque la 1re (alternance des jambes peu marquée) : la boucle fonctionne, à juger en jeu. Poses 4 et 8 en suspension, c'est voulu |
+| `PL01_course_8_v2_variante-a_trop-saturee_src.png` | PL01 | 8 | ✱ 0,83 | 🗄️ alternative de course, trop vive, short rouille (voir note sous le tableau) |
+| **`PL03_marche_8_v2_src.png`** | **PL03** | 8 | ✔ 0,76 | ✅ **source officielle de la marche.** Profil strict, une lanterne, pas de poussière |
+| `PL03_marche_8_v2_variante-a_style-doux_src.png` | PL03 | 8 | ✔ 0,74 | 🗄️ variante au rendu plus doux et foulard flottant ; légèrement terne |
+| **`PL04_demarrage-freinage_6_v2_src.png`** | **PL04** | 6 | 0,81 (limite) | ✅ **source officielle du démarrage-freinage.** Teinte à la limite haute : petite correction de couleur au découpage ; short rouille |
+| `PL01-PL04_course4_freinage4_src.png` | PL04 (remplacé) | 4 + 4 | ✱ 0,87 | 🗄️ remplacé par la v2 |
+| `PL01-PL03_course4_marche4_src.png` | PL03 (remplacé) | 4 + 4 | ✱ 0,89 | 🗄️ remplacé par la v2 |
+| `PL02_attente_6_src.png` | PL02 | 6 | ✔ 0,78 | ✅ meilleure source d'attente |
+| `PL02_attente_6_variante-a/b/c_src.png` | PL02 | 6 | 0,80–0,82 | ✅ variantes (clignement, surprise) |
+| `PL02-PL15_poses-diverses_4_src.png` | PL02 / PL15 | 4 | ✱ 0,86 | 🗄️ poses grand format |
+| `PL20_attente-longue_6_src.png` + `variante-a` | PL20 | 6 | 0,80–0,81 | ⚠️ bâillement, marques à gommer |
+| **`PL05_saut_8_v2_src.png`** | **PL05** | 8 | ✔ 0,77 | ✅ **source officielle du saut.** Précompression, poussée, suspension, réception, profil strict. L'arc reste modeste (saut « sautillé ») : la hauteur vient de la physique, pas du sprite |
+| `PL05_saut_8_v2_variante-a_src.png` | PL05 | 8 | ✔ 0,80 | 🗄️ variante de saut v2, utilisable pour une pose de sommet différente |
+| `PL05-PL11_saut-accrochage_23_v2_plateforme-a-retirer_src.png` | PL05 / PL11 | 23 | ✔ 0,79 | ⚠️ ligne 1 saut, ligne 2 course-réception, ligne 3 **accrochage au rebord** avec un bloc de pierre peint dans l'image : à gommer, ou servir de référence de poses pour PL11 |
+| `PL05_saut_8_src.png` | PL05 (remplacé) | 8 | ✱ 0,85 | 🗄️ remplacé par la v2 |
+| `PL05_saut_8_variante-a_marques-a-retirer_src.png` | PL05 | 8 | ✱ 0,83 | ⚠️ |
+| `PL05_saut_8_variante-b_src.png` | PL05 | 8 | ✱ 0,85 | ⚠️ marques d'impact |
+| `PL05-PL06_saut-reception_8_poussiere-a-retirer_src.png` | PL05 / PL06 | 8 | ✱ 0,84 | ⚠️ |
+| **`PL06_reception_4_v2_src.png`** | **PL06** | 4 | ✔ 0,77 | ✅ **source officielle de la réception.** Contact, compression (−13 % de hauteur), redressement, retour. Profil strict, conforme. La pose 4 est 6 % plus grande que la pose 1 : l'échelle sera égalisée par le script de découpe. Ne remplace pas PL07 (accroupi trop peu marqué) |
+| `PL06_reception_4_src.png` | PL06 (remplacé) | 4 | ✱ 0,85 | 🗄️ remplacé par la v2 |
+| **`PL07_accroupi_4_v2_src.png`** | **PL07** | 4 | ✔ 0,77 | ✅ **source officielle de l'accroupi.** Debout, descente, accroupi tenu, redressement. La pose basse fait **64 % de la hauteur debout** (≈ 30 u pour 46), tête rentrée : compatible avec la règle des passages bas. Profil strict, une lanterne, pantalon brun foncé, mèches du front comme `REF01` |
+| `PL07_accroupi_4_v2_variante-a_src.png` | PL07 | 4 | ✔ 0,73 | 🗄️ variante, même hauteur (64 %), un peu terne |
+| `PL07_accroupi_8_v2_trop-haut_src.png` | PL07 (remplacé) | 8 | ✔ 0,80 | 🗄️ remplacé : pose basse à 69 % |
+| `PL07_esquive_8_v2_variante-a_trop-haut_src.png` | PL07 (remplacé) | 8 | 0,82 | 🗄️ esquive, pose basse à 75 % |
+| **`PL08_glissade_6_v2_src.png`** | **PL08** | 6 | ✔ 0,76 | ✅ **source officielle de la glissade.** Élan, abaissement, glissade jambes en avant (poses 3 et 4), relevé, retour debout. Profil strict, une lanterne, pas de poussière, pantalon brun foncé conforme. La pose la plus basse fait **79 % de la hauteur debout** (la tête reste droite) : voir la note « passages bas » sous le tableau |
+| `PL08_glissade_6_src.png` | PL08 (remplacé) | 6 | ✱ 0,83 | 🗄️ remplacé par la v2 |
+| `PL09_plane_6_src.png` | PL09 | 6 | ✔ 0,77 | ✅ bras ouverts, conforme |
+| `PL10_grimper_6_src.png` | PL10 | 6 | ✔ 0,76 | ✅ vue trois quarts dos (normal pour la grimpe) |
+| `PL11_accrochage_6_candidat-a/b_src.png` | PL11 | 6 | ✱ 0,83 | ⚠️ poses d'étirement vers le haut, à valider pour l'accrochage |
+| `PL11_se-hisser_6_v2_candidat_src.png` | PL11 | 6 | ✔ 0,73 | 🗄️ remplacé par `PL11_accrochage-hisser_6_v2`. Profil strict, bras tendus vers le haut, genou qui monte, retour debout : bon candidat pour **se hisser** sur un rebord ; il manque la pose suspendue (mains au rebord, corps pendant). Pas de rebord dessiné |
+| **`PL11_accrochage-hisser_6_v2_src.png`** | **PL11** | 6 | ✔ 0,76 | ✅ **source officielle de l'accrochage.** Saut bras tendu, **suspendu aux deux mains jambes pendantes**, genou qui monte, rétablissement, retour debout. Profil strict, une lanterne. Pas de rebord dessiné : aligner les mains sur le bord de tuile au découpage |
+| `PL14-P05_rebond-fleur_12_v2_fleur-et-fx-integres_src.png` | PL14 / P05 | 12 | ✔ 0,78 | ⚠️ course, appui sur la fleur, envol, retombée. **Fleur rose à gemme bleue et traits jaunes peints** : à séparer du panda. Sert de référence pour PL14 et pour la fleur P05 (repos, écrasée, détente) |
+| `PL14-P05_rebond-fleur_6_v2_variante-a/b_fleur-et-fx-integres_src.png` | PL14 / P05 | 6 | ✔ 0,75 | ⚠️ mêmes actions, fleur rose sans gemme, étincelles peintes ; expressions joyeuses (bouche ouverte, yeux fermés) |
+| **`PL14_rebond_4_v2_src.png`** | **PL14** | 4 | 0,72 (terne) | ✅ **source officielle du rebond**, conforme au prompt : réception compressée, extension bras levés, envol jambes repliées avec grand sourire, début de chute. **Pas de fleur ni d'effet** (la fleur P05 est un objet séparé). Un peu terne : remonter la saturation au découpage |
+| **`PL15_choc_4_v2-profil_src.png`** | **PL15** | 4 | ✔ 0,75 | ✅ **source officielle du choc**, conforme au prompt : surprise, recul bras levés, déséquilibre sur un pied, récupération debout souriante. Tête de profil, aucun symbole ni étoile, ton doux |
+| **`PL16_epuisement_6_v2_src.png`** | **PL16** | 6 | ✔ 0,77 | ✅ **source officielle de l'épuisement doux**, conforme au prompt : fatigue, épaules qui tombent, s'assoit, tête baissée, soupir, regard résolu vers le haut. Usage : vigueur à 0, avant la reprise à la balise (§ 4.5) |
+| `PL15_choc_4_v2_src.png` | PL15 (remplacé) | 4 | 0,81 (limite) | 🗄️ remplacé par `PL15_choc_4_v2-profil`. Ancienne source provisoire. Fond transparent, sans effet peint : 1) debout, 2) surprise et recul, 3) projeté en arrière, 4) à terre étourdi (yeux en spirale). Corps de profil mais **tête de trois quarts** (les deux yeux visibles) : écart à D11, acceptable pour une réaction de 0,3 s dans le prototype, à régénérer en profil strict ensuite. Usage : poses 2-3 pour la perte d'un pétale ; pose 4 seulement à 0 pétale, juste avant la reprise à la balise (§ 4.5) |
+| `PL15_choc_4_v2_variante-a_src.png` | PL15 | 4 | 0,81 | 🗄️ variante quasi identique, sans effet peint |
+| `PL15_choc_4_v2_variante-b_fx-a-retirer_src.png` | PL15 | 4 | 0,80 | 🗄️ même séquence avec traits d'impact et arcs de mouvement peints |
+| `PL18-A12_poses-expressives_4_v2_trois-quarts_src.png` | PL18 / A12 / PL02 | 4 | 0,82 (limite) | 🗄️ grand format, vue trois quarts face : debout, prêt, **saut de joie** (référence pour PL18 victoire et l'illustration A12), accroupi avec traits d'impact peints. Pas utilisable en jeu (pas de profil strict) |
+| **`PL17_reapparition_4_v2_src.png`** | **PL17** | 4 | 0,81 (limite) | ✅ **source officielle de la réapparition.** Accroupi en boule, se redresse, s'étire bras levé, prêt avec un sourire : conforme au prompt. Aucun effet peint (l'éclat de lumière est un FX séparé) |
+| **`PL18_victoire_8_v2_src.png`** | **PL18** | 8 | ✔ 0,80 | ✅ **source officielle de la victoire.** Les 8 poses du prompt : bond de joie, poing levé, lanterne brandie, sourire yeux fermés, salut, révérence, fierté, mains sur les hanches. Vue trois quarts face, acceptable pour une animation de fin de niveau (hors gameplay) |
+| `PL18_victoire_4_v2_variante-a_src.png` | PL18 | 4 | ✔ 0,77 | 🗄️ variante courte : prêt, poing levé, saut de joie, retombée |
+| `PL20-M03_expressions_12_v2_src.png` | PL20 / M03 | 12 | ✔ 0,77 | ✅ **12 expressions** : neutre, joie, surprise, colère, pouce levé, question, tristesse, cœur, étourdi, bouderie, cristal trouvé, **endormi** (pour PL20 attente longue). Symboles peints (étoiles, « ? », « zzz »). Usage : émoticônes d'interface, dialogues, boutique. Vue trois quarts |
+| `PL12_lanterne_6_sans-fx_src.png` | PL12 | 6 | ✱ 0,83 | 🗄️ remplacé par la v2 ; **lanterne en double** (sacoche + main) : à corriger (D9) |
+| `PL12_lanterne_6_fx-a-retirer_src.png` + `variante-a` | PL12 | 6 | ✱ 0,83–0,84 | 🗄️ remplacé par la v2 ; traînée dorée peinte sur 2 poses |
+| **`PL12_lanterne_6_v2_src.png`** | **PL12** | 6 | ✔ 0,76 | ✅ **source officielle de l'impulsion de lanterne.** La lanterne passe de la hanche à la main, est tendue, brandie, puis revient : **une seule lanterne sur chaque pose** (défaut D9 corrigé). Profil strict, aucun halo peint |
+| `PL12_lanterne_6_v2_variante-hors-modele_src.png` | PL12 | 6 | ✔ 0,77 | 🗄️ même action, mais **hors modèle** : oreilles pointues, bottes, grande sacoche ; ne pas utiliser |
+| `PL13_interaction_6_src.png` + `variante-a` | PL13 | 6 | ✱ 0,85–0,87 | ⚠️ main tendue, conforme ; marques jaunes à gommer |
+| `PL25_pousser_6_caisse-integree_src.png` + `variante-a` | PL25 (nouveau) | 6 | ✱ 0,82–0,83 | 🗄️ remplacé par la v2 ; caisse à séparer du panda (ou régénérer sans caisse) |
+| **`PL25_pousser_6_v2_caisse-a-separer_src.png`** | **PL25** | 6 | ✔ 0,77 | ✅ **source officielle de la poussée** : approche, contact, effort (dents serrées), poussée, relâche, retour debout. Profil strict, une lanterne. **Caisse en bois à feuille dessinée à côté** (le prompt demandait de ne pas la dessiner) : la séparer au découpage par une coupe verticale au niveau des mains ; elle peut servir de modèle pour O25 |
+| `PL25_pousser_6_v2_variante-a/b_caisse-a-separer_src.png` | PL25 | 6 | 0,73–0,78 | 🗄️ variantes : caisse moussue à feuille (a), caisse à croix (b, première pose sans caisse) |
+| `PL26_roulade_6_fx-a-retirer_src.png` | PL26 (action validée, D12) | 6 | ✱ 0,84 | 🗄️ remplacé par la v2 ; sert de référence de poses (mise en boule, déroulé). Arcs dorés et poussière peints sur les poses 3 à 5, trop vive : **à régénérer en v2** avec les prompts PL26-A et PL26-B |
+| **`PL26_roulade_6_v2_src.png`** | **PL26-A** | 6 | 0,70 (terne) | ✅ **source officielle de la roulade.** Course, mise en boule, boule (×2, tête qui dépasse, queue enroulée), déroulé, course. Profil strict, une lanterne, **aucun effet peint**. Un peu terne : remonter la saturation au découpage (cible 0,78) |
+| **`PL26-B_boule_2_v2_src.png`** | **PL26-B** | 2 | ✔ 0,80 | ✅ **boule de roulade grand format**, deux vues. À faire tourner par le moteur (rotation proportionnelle à la vitesse, § 4.3) plutôt que d'animer image par image |
+| `PL03-PL26_marche-course-saut-roulade_31_v2_fx-a-retirer_src.png` | PL03 / PL01 / PL05 / PL08 / PL26 | 31 | ✔ 0,79 | 🗄️ planche multi-actions v2. Utile surtout pour la **roulade en profil strict** (dernière ligne : mise en boule, boule rayée, déroulé), à joindre comme référence de poses aux prompts PL26-A et PL26-B. Arcs dorés et poussière peints |
+
+`a-nettoyer-ou-regenerer/` : `PL15_choc_4_v2_FOND-BRUME` (remplacé par `PL15_choc_4_v2_src`), `PL01-PL26_actions-roulade-caisse_37_v2_VOILE` (voile gris ; bonnes poses de roulade et de poussée de caisse en pierre), `PL14_rebond_4_v2_FOND-OPAQUE`, `PL05_saut_8_v2_fond-opaque` (fond de brume, détourage difficile), `PL01_course_8_FOND-OPAQUE`, `PL08_glissade_6_FOND-BRUME`, `PL05_saut_6_FOND-BRUME`, `PL01-PL03_course-marche_8_VOILE`, `PL02_attente_6_VOILE` → ❌ sauf détourage parfait.
+
+**Note de cohérence (planches v2) :** sur `PL04`, `PL07` et la variante de course, le bas du corps est un **short rouille** au lieu du pantalon brun foncé de `REF01`. Écart léger, accepté pour le prototype ; à corriger lors d'une régénération en ajoutant au prompt : « pantalon brun foncé comme sur la référence, pas de short orange ». Toutes les planches v2 ont une seule lanterne et aucun effet peint.
+
+**Note « passages bas » :** la hitbox de glissade fait 26 u de haut (57 % de 46), mais le sprite de glissade mesure environ 36 u (79 %), car la grosse tête reste droite. Pour que la tête ne traverse pas visuellement le plafond, donner aux passages bas une **hauteur libre de 38 à 44 u** : le panda debout (46 u) ne passe pas, le panda en glissade passe sans chevauchement visible. L'accroupi v2 (≈ 30 u) respecte la même règle.
+
+## 12.3 Objets, décors, FX, UI (`references/02-objets-decors-ui/`)
+
+Planches de l'ancien runner, en vue trois quarts, souvent avec halos lumineux. Les planches `OBJ03` et `OBJ04` sont plus récentes (v2), au style peluche du jeu.
+
+| Fichier | Contenu utile | Verdict |
+|---|---|---|
+| `OBJ01_lucioles_gemmes_bonus_coffres.png` | Lucioles (O01/O02), gemmes, aimant, bouclier, coffres (O07), badges | ⚠️ objets en jeu après détourage ; style à harmoniser |
+| `OBJ02_bonus_potions_recompenses_halo.png` | Bonus O19–O22, potions, récompenses, boussole, lanterne | ⚠️ halos forts : surtout pour l'UI |
+| `FX01_effets_pouvoirs_bonus.png` | Étincelles, ondes, tourbillons, traînées, portails | ⚠️ bonne base pour FX02, FX10, FX11, FX25 |
+| `OBS01_obstacles_foret_vue-3-4.png` | Souche, rondin, pics, rocher roulant, tornade, portail, cristaux | ⚠️ vue 3/4 : à régénérer de profil pour P07–P10 ; portail réutilisable pour O06 |
+| `DEC01` / `DEC02` | Décors (arches, barrières, chariots, ponts), collectibles, boutons UI verts | 🗄️ référence de style ; champignon rouge à pois **uniquement décoratif** |
+| `UI01_icones_badges_bandeaux.png` | Icônes de bonus, coffres, éléments, bandeaux, traînées | ⚠️ base pour I07, R, UI04 |
+| **`OBJ03_objets-tresors_31_v2.png`** | 31 objets détourés, vraie transparence, style peluche cohérent : **coffres fermé et ouvert** (O07), **caisse de bois et caisse à rune bleue** (O25, PL25), **bloc de pierre runique et bloc de pierre fissuré** (TL06), aimant et bulle (O19–O22), lanterne, cristaux, ressort, champignon-tremplin rouge à patte, pics, sacoche, carte, clé | ✅ référence de style des objets ; plusieurs objets utilisables après découpe. Pièces, cœurs, étoiles et gemmes : **seulement pour l'interface ou la boutique**, la collecte en jeu reste les lucioles (O01–O04). Le coffre est violet et or, le guide prévoit bois et bronze à feuille : à harmoniser |
+| `OBJ04_atlas-objets-terrain-ennemis_v2_plante-carnivore-interdite.png` | Atlas : 6 poses du panda (marche, saut, glissade, boule, pousser), ~30 objets, blocs de terrain (herbe, pierre, glace, fissuré, caisses, pics, ressort, pont de corde, ronces, tonneau), ~10 ennemis (escargot, hérisson, sanglier, abeille, oiseau, caméléon, boule à pics, scie, flamme) | ⚠️ référence seulement. ⛔ **Ne jamais reprendre la plante carnivore à dents** (trop proche d'un ennemi célèbre de Mario). L'escargot et le hérisson peuvent inspirer EN02–EN04 ; la boule à pics et la scie sont trop mécaniques pour la forêt |
+| **`TL01_terrain-W01_6_v2_voile-faible.png`** | **TL01** : bande d'herbe, bloc de terre à racines, coins avec feuilles pendantes, dessous à racines, vue de profil | ✅ **kit de terrain W01** conforme au prompt. Voile très faible sur le fond (alpha < 30) : le supprimer par seuillage au découpage. Vérifier le raccord gauche-droite de la bande en jeu |
+| **`TL02_plateformes-fines_6_v2.png`** | **TL02** : bois et branches moussues : extrémités, milieu, module court, variante fleurs, extrémité à champignon | ✅ **plateformes fines** : correspond exactement au prompt. Un peu vif (0,83) |
+| **`TL06_terre-cassable_v2.png`** | **TL06** : bloc intact, bloc fissuré à fissures ambre lumineuses, tas de gravats, 6 débris | ✅ **mur cassable par la roulade** : correspond au prompt ; les débris servent à l'effet de casse |
+| **`FX28_rafale-feuilles_6_v2.png`** | **FX28** : 6 images de rafale (traits de vent, feuilles, étincelles, petit nuage), intensité croissante | ✅ **traînée de roulade** ; aussi utilisable pour la glissade. Très saturée (0,93) : baisser l'opacité en jeu |
+| `OBJ05_objets-mecanismes_37_v2.png` | 37 objets : caisses (O25), tonneau, blocs fissuré et runique, glace, pics, ressort, téléporteur, **levier (O11)**, **plaque de pression (O12)**, brasero, poteau-lanterne (idée de balise O05), panneau (O17), cristal sur socle (O10), portail (O06), coffres (O07), fruits, champignons | ⚠️ bonne base pour les mécanismes, après découpe. Style plus « jeu mobile » brillant que le panda : à harmoniser. Le **drapeau rouge** ne remplace pas la balise lanterne (O05) |
+| `TL-DEC_elements-plateforme_46_v2_vue-plongeante.png` | Blocs de terrain, **pentes** (idée pour TL03), plateformes flottantes (herbe, cristal, glace, lave), plateformes fines, blocs, décors (buissons, cristaux, lanternes, arche, portail, cascade) | 🗄️ référence seulement : vue légèrement plongeante (on voit le dessus des blocs), alors que le terrain doit être de profil. ⛔ Champignon rouge à pois blancs : décoratif seulement |
+| `O06-W02_portails-decors-cristal_v2_vue-plongeante.png` | Portail cristallin (O06), plateforme de téléportation, autel, pont, cascades, cristaux, lanternes, bannières, arbre violet | 🗄️ référence de style pour **O06** et le monde **W02 Grottes de cristal** ; vue plongeante, à refaire de profil |
+| `UI-KIT_kit-interface_v2.png` | Cœurs, étoiles, pièces, gemmes, clés, cadenas, potions, bonus, barres de progression (dont une **barre verte à feuille**), boutons (jouer, pause, recommencer, accueil, carte, boutique, trophée, réglages, son, musique, plein écran), flèches, cadres, rubans, écussons | ✅ base pour l'interface (UI01–UI04, icônes). Très vif (0,85). La vigueur reste en **pétales** (UI07), pas en cœurs. Les cadres et rubans conviennent pour UI03 et UI04 |
+| `UI-KIT_coffres-recompenses-boutique_v2.png` | 5 niveaux de coffres fermés et ouverts, sacs, cadeau, piles de pièces, gemmes | ⚠️ pour la boutique et les récompenses seulement ; très vif (0,87). Le coffre en bois cerclé de fer est le plus proche du O07 en jeu |
+| `W01-13_couche1-sky_ciel-pastel_v2_non-raccordable.png` | Ciel de coucher de soleil pastel, nuages roses (1672 × 941, opaque) | ⚠️ couche la plus lointaine de la parallaxe W01-13 (ou W04). **Les bords gauche et droit ne se raccordent pas** : le dupliquer en miroir ou le régénérer en boucle horizontale. Résolution un peu juste |
+| **`W01-13_couche2-far_v2.png`** | Couche 2 « far » : collines bleu-vert brumeuses et silhouettes de grands arbres lointains, fond transparent au-dessus (1774 × 887) | ✅ conforme au prompt. Bords presque raccordables (même hauteur de relief) : fondu de 20 à 40 px pour boucler |
+| **`W01-13_couche3-mid-far_v2.png`** | Couche 3 « mid_far » : lisière de forêt avec points de lucioles, transparente au-dessus | ✅ plus détaillée que les « silhouettes » demandées, mais cohérente. Massif isolé avec marges transparentes : le répéter en le décalant pour éviter un motif visible |
+| **`W01-13_couche4-mid-near_v2.png`** | Couche 4 « mid_near » : deux grands troncs moussus en cadre, racine en arche, lanternes suspendues, champignons, cristaux | ✅ conforme au prompt. Ce n'est pas une bande continue : placer les deux troncs comme éléments espacés |
+| `W01-13_trois-plans_v2_a/b/c.png` | Trois planches de trois bandes chacune (lointain, forêt, sol avec accessoires) | 🗄️ variantes de parallaxe en basse résolution (≈ 200 px de haut par bande) : référence ou prototype rapide. La planche a contient une île de cristal flottante (plutôt W02/W04) |
+| **`O01-O02_lucioles_12_v2.png`** | 6 images de vol d'une luciole bleue, 6 d'une luciole dorée, collerette de pétales, visage souriant | ✅ **lucioles** : la dorée sert pour O01 (agrandie ×1,5 pour O02), la bleue pour W02. Écart au prompt : 6 images au lieu de 4 et léger halo dans la matière ; acceptable |
+| `O03-UI07_cristaux-et-lotus_v2.png` | 5 cristaux à symbole (spirale, feuille, soleil, lune, fleur) avec anneau doré ; **lotus en 5 états** (1 pétale → fleur épanouie lumineuse) | ✅ **référence officielle de la vigueur (D13)** : le lotus rose sert pour O04 (pétale à ramasser) et UI07 (HUD : 1, 2, 3 pétales). Les cristaux servent de référence pour O03 |
+| `O03-O15_fragments-et-orbes_v2.png` | 5 cristaux à symbole (spirale, goutte, feuille, soleil, fleur) et 5 tourbillons de couleur | ⚠️ très saturé (0,94). Remplacé pour O03 par `O03_fragments-lumiere_18_v2` ; reste une référence pour O15 emblèmes et les icônes de pouvoir |
+| **`O03_fragments-lumiere_18_v2.png`** | **O03** : feuille de cristal ambre, goutte de lumière bleue, éclat en pétale pêche ; 6 images de rotation chacun, une ligne par fragment | ✅ **conforme au prompt**, vraie transparence |
+| **`O04_petale-vigueur_3_v2.png`** | **O04** : pétale de lotus rose sur une monture dorée à gemme rose, en trois états : plein, vide gris translucide, en train de se remplir par la base | ✅ **pétale de vigueur (D13)** conforme au prompt. L'état vide est plus gris que gris-rose : acceptable |
+| **`UI07_lotus-vigueur_4-etats_6-recharge_v2.png`** | **UI07** : rangée du haut, lotus vide → rang bas allumé → deux rangs → lotus complet scintillant ; rangée du bas, 6 images de recharge avec un anneau et des pétales volants | ✅ **HUD de vigueur (D13)**. Les 4 états se lisent comme 0, 1, 2, 3 (rangs de pétales qui s'allument), pas pétale par pétale : acceptable. Effets peints dans la recharge, acceptables pour l'interface. Vérifier la lisibilité à 48 px |
+| **`O05_balise-checkpoint_9_v2.png`** | **O05** : poteau de bois sculpté et bronze avec lanterne suspendue ; éteinte, étincelle, flamme naissante, puis 6 images allumées | ✅ **balise de checkpoint** conforme (1 éteinte + allumage + boucle). La lanterne pend à une potence au lieu d'être au sommet : plus lisible, on garde |
+| **`O06_portail-cadre_v2.png`** | **O06** : arche de pierres et de branches entrelacées, rune de lanterne au sommet, bagues de bronze (1339 × 1174) | ✅ **cadre seul inactif** conforme au prompt. Reste à générer la surface d'ouverture (6 images) et la surface active (6 images) |
+| **`P05_fleur-elastique_6_v2_traits-a-retirer.png`** | **P05** : fleur orange et crème vue de profil, étamines dorées, feuilles et vrilles ; repos, deux compressions, extension sur tige, retour | ✅ **fleur élastique officielle**, couleur du prompt. Traits jaunes et traits de mouvement peints sur 3 images, **séparés de la fleur** : à effacer au découpage. Pas de cœur ressort en spirale : acceptable |
+| `P05_fleur-elastique_4_v2_variante-rose-a-eviter.png` | Même fleur en rose à gemme bleue : repos, compression, extension, retour | 🗄️ ne pas utiliser en jeu : le **rose se confondrait avec le lotus de vigueur** (D13) |
+| `TL-KIT_blocs-pentes-pont_18_v2.png` | Blocs herbe et pierre (fleurs, cristal, champignons, fissuré), rondin à lanterne, pont de corde, plateforme de lianes, île de cristal, **4 pentes**, piliers, cailloux | ⚠️ vue de profil, style cohérent mais vif (vert anis). Blocs isolés, pas des bandes (D8). **Référence pour TL03 pentes** et W01-09 passerelle ; l'île de cristal est pour W02 |
+| `DEC-W01_elements-feeriques_21_v2_a.png` | 21 décors : champignons violets lumineux, campanules, fleurs, cristaux, lucioles, rochers, arche à fleurs-lanternes, rondin creux, souche, fougères, buissons, poteau-lanterne | ⚠️ **décors W01** utilisables après détourage, lueurs dans la matière (21 % de semi-transparence). **Ne pas utiliser le lotus rose** (confusion avec la vigueur, D13) ni les lucioles peintes (on a O01) |
+| `DEC-W01_elements-feeriques_18_v2_b.png` | 18 décors : campanules, champignons bleus et **rouges à pois**, pierre runique, cristaux, rondin creux, marches de pierre, **arche en ruine** (W01-11), lanternes, boule de cristal, cascade | ⚠️ **décors W01** ; champignon rouge à pois **uniquement décoratif** (D2), loin des chemins du joueur |
+| `OBJ06_bonus-tresors_16_v2_coeurs-etoile-chrono-interdits.png` | Pièce à patte, gemmes, cristal arc-en-ciel, clé, coffres, étoile, bulle-bouclier, botte ailée, aimant rouge, chronomètre, cœurs, potion | ⚠️ très vif (0,91). **Cœurs** (la vigueur est un lotus), **étoile** (interdite pour les bonus, § 14.12) et **chronomètre** (pas de chrono éliminatoire) à exclure. La bulle-bouclier et la botte ailée peuvent inspirer O20 et O21 ; pièces, gemmes et coffres pour la boutique |
+| **`O06_portail-ouverture-boucle_12_v2_cadre-integre.png`** | **O06** : 12 images avec le cadre `O06_portail-cadre_v2` redessiné à l'identique ; point de lumière ambre → sphère → arche remplie (4 images), puis surface dorée qui ondule en boucle (8 images) | ✅ **animation du portail**, vraie transparence. Le cadre est intégré au lieu d'être un calque séparé : on utilise les 12 images telles quelles (le cadre seul reste l'état inactif). 4 images d'ouverture au lieu de 6 : acceptable |
+| **`P07_racines-epineuses_3_v2_filigrane-a-retirer.png`** | **P07** : trois racines noueuses en arc (petite, moyenne, longue rampante), écorce violet sombre fissurée, mousse, épines crème | ✅ **conforme au prompt**, vraie transparence. Rendu 3D plus réaliste et plus sombre que le reste : lisible comme danger. **Badge « AI » et logo Lumina** à recadrer |
+| `P08_ronces_4_v2_filigrane-a-retirer.png` | **P08** : trois blocs de ronces tressées violet et vert sur feuillage, épines crème, et un bloc vertical | ⚠️ belle matière, vraie transparence, mais les trois blocs horizontaux ont chacun **des bouts arrondis** : pas de bord gauche / milieu raccordable / bord droit. Les poser en blocs qui se chevauchent un peu. Haie haute (≈ 1 tuile) plutôt que basse. Badge et logo à recadrer |
+| **`W01-08_liane-grimpable_4_v2_filigrane-a-retirer.png`** | **W01-08** : attache enroulée sur une branche, segment torsadé à nœuds ambre lumineux, variante à fleur crème, extrémité à vrilles | ✅ **conforme au prompt**, vraie transparence. Raccord vertical du segment **presque bon** (brins décalés d'environ 12 px, bouts coupés) : chevaucher les segments de quelques pixels. Le badge « AI » recouvre le bout de la branche : retouche ou recadrage |
+| **`P08_ronces-verticales_v2.png`** | **P08** segment vertical : colonne de ronces tressées violet et vert, épines crème à droite, feuilles à gauche (≈ 185 × 1120 px) | ✅ vraie transparence. **Se répète parfaitement en hauteur** : période de 538 px à partir de y ≈ 201 (écart moyen 4,7 / 255). Tressage plus régulier (aspect natte) que la haie, acceptable. Résolution modeste |
+| **`UI17_controles-tactiles_21_v2.png`** | **UI17** : 7 boutons ronds bois et bronze (flèches gauche, droite, haut, bas ; saut à patte ; lanterne ; main ouverte) × 3 états (normal, pressé, désactivé gris) | ✅ **conforme au prompt**, vraie transparence, symboles lisibles. Boutons d'environ 140 px : suffisant pour le prototype, à régénérer plus grand pour les écrans très denses |
+| **`UI08-UI10_compteurs-anneau-lanterne_v2.png`** | **UI08** : cadre de compteur à luciole, cadre à feuille de cristal ambre (reprise d'O03) ; **UI10** : anneau vide, anneau rempli, lumière ambre seule | ✅ **conforme**, vraie transparence. La lumière seule se superpose à l'anneau vide ; le remplissage progressif se fait par masque circulaire dans le moteur |
+| **`FX06-FX07_poussiere-course-reception_8_v2_transparent.png`** | **FX06** : 4 images de nuage de poussière de course ; **FX07** : 4 images de réception (poussière et brins d'herbe qui s'écartent) | ✅ **conforme**. Généré sur fond noir (`…_fond-noir.png`), converti en transparence : alpha = luminosité × 1,6, couleurs restaurées. S'affiche en mélange normal ; lisible sur l'herbe et la terre. Aussi utilisable pour FX08 glissade (images 1–2) |
+| **`FX01-FX10_collecte-luciole-balise_12_v2_transparent.png`** | **FX01** : 6 images d'étincelle dorée qui éclate en étoile puis s'éteint ; **FX10** : 6 images de pétales ambre qui montent en spirale | ✅ **conforme**. Fond noir converti en transparence (alpha = luminosité, couleurs restaurées) ; on peut aussi utiliser `…_fond-noir.png` en mélange additif |
+| **`FX02-FX09_impulsion-lanterne-choc_11_v2_transparent.png`** | **FX02** : 6 images, noyau ambre puis anneau de lumière qui s'élargit en emportant des pétales, puis s'efface ; **FX09** : 5 images de feuilles vertes et d'étincelles dorées qui s'écartent | ✅ **conforme**. Fond noir converti en transparence ; original `…_fond-noir.png` pour le mélange additif |
+| **`UI01-UI02_boutons-menu_12_v2.png`** | **UI01** : bouton principal et bouton secondaire, 4 états (normal, pressé, focus à liseré ambre, désactivé gris) ; **UI02** : bouton rond et bouton carré vides, normal et pressé | ✅ **conforme**, vraie transparence, sans texte. Le bouton secondaire est plus petit mais du même bois (pas plus sombre) : acceptable |
+| **`UI03-UI04_cadres-9-slice-bandeaux_v2.png`** | **UI03** : 3 cadres bois et bronze, feuilles dorées aux 4 coins, bords unis, centre parchemin ; **UI04** : 3 bandeaux de tissu vert sur barre de bois | ✅ **conforme** : les bords unis permettent le 9-slice (coins ≈ 50 px). Vert des bandeaux un peu vif |
+| `TL03_pentes_8_v2_angles-15-29.png` | **TL03** : 8 pentes (4 montantes, 4 descendantes), même herbe feuillue, terre, cailloux et racines que TL01 | ⚠️ matière **parfaitement assortie à TL01**, vraie transparence, bords verticaux. Mais les angles mesurés vont de **15° à 29°** (pas de 45°, pas de 22,5° exact) et les paires ne sont pas symétriques ; pas de pièces de raccord. Utilisables comme **pentes douces** : étirer légèrement en largeur pour obtenir 22,5° et caler la collision sur la surface dessinée. Le 45° est à régénérer s'il est nécessaire |
+| `TL03_pentes_8_v2b_angles-17-34.png` | Second essai avec un prompt géométrique (carré coupé en diagonale, rectangle 2 × 1) : 4 paires symétriques | ⚠️ paires enfin symétriques, mais angles mesurés **33–34°** et **17°** au lieu de 45° et 26,6° ; chaque pente garde une épaisseur de terre au pied (pas un triangle) ; pas de vrais raccords. Les générateurs n'obéissent pas aux angles |
+| **`TL03_essai_pentes-exactes-depuis-TL01.jpg`** | Essai : bande d'herbe de TL01 décalée colonne par colonne (cisaillement vertical) + remplissage du bloc de terre de TL01 ; 45° (1 × 1) et 1 pour 2 | ✅ **méthode retenue pour TL03** : angles exacts, matière identique au sol plat, n'importe quelle pente. À faire dans l'outil de découpe ; utiliser un bloc de terre raccordable pour éviter les coutures visibles sur l'essai |
+| `TL03_raccords_4_v2_petites-marches.png` | 4 petits morceaux de sol (≈ 190 × 105 px) dont la surface monte ou descend en S, d'environ un tiers de tuile | 🗄️ ne répond pas à la demande : chaque morceau va du plat au plat (petite marche) au lieu de se raccorder à une pente à 45° ; résolution très faible. Au mieux, petites ondulations décoratives du sol |
+| **`TL03_essai_collines-raccords-depuis-TL01.jpg`** | Essai : plat → courbe douce → pente à 45° (haut) ou 1 pour 2 (bas) → courbe douce → plat, bande d'herbe de TL01 suivant un profil lissé | ✅ **méthode retenue pour les raccords** : courbes régulières, matière identique. Il reste à utiliser un bloc de terre raccordable (coutures visibles sur l'essai) |
+
+## 12.4 Cosmétiques, historique, écartés
+
+- `03-cosmetiques/T01_accessoires_a/b.png` : lunettes, foulards, sacoches, lanternes, chapeaux, capes → ✅ vignettes de boutique (T02–T04, T08) en Phase 5.
+- `04-historique-runner-lowpoly/` : ancien style low-poly (M01–M05, autocollants) → 🗄️ mémoire du projet, ne pas utiliser comme référence de style.
+- `99-ecartes-ne-pas-utiliser/X01`, `X02` → ⛔ contiennent des éléments de type Mario.
+- `99-ecartes-ne-pas-utiliser/X03`, `X04` → ⛔ atlas composites avec texte et fond opaque, panda coiffé d'un chapeau (hors modèle) ; X04 contient aussi un champignon rouge à pois blancs.
+- `99-ecartes-ne-pas-utiliser/X06` → ⛔ icônes de jeu de type « match-3 » (fusée, bombe, marteau, balai…), avec un **champignon rouge à pois blancs** et un **gant blanc**, trop proches de Mario ; hors genre.
+- `99-ecartes-ne-pas-utiliser/X05` → ⛔ « lot d'assets complet v2.7 » : le héros y est un **panda géant noir et blanc** avec chapeau et foulard rouge, pas le panda roux. Texte, fond opaque.
+- `02-objets-decors-ui/a-nettoyer-ou-regenerer/W01-14_avant-plan_5_v2_FOND-BRUME.png` → ⚠️ **W01-14 avant-plan** exactement demandé (fougère, branche, herbe haute, lierre, lys), sombre et désaturé comme prévu, mais **noyé dans une brume opaque** (alpha de 30 à 230 : pas de seuillage possible) et d'un style plus réaliste. À régénérer avec un fond transparent.
+- `02-objets-decors-ui/a-nettoyer-ou-regenerer/W01-14_avant-plan_5_v2b_FAUX-DAMIER.png` → ⚠️ **W01-14 avant-plan, meilleure version** : fougère, branche, herbe haute, lierre, fleurs à tige, sombres et désaturés comme demandé, style peint simple. Image **sans canal alpha** avec un **faux damier** blanc et gris très clair (luminosité 247 à 255) peint en fond : les plantes étant sombres, un détourage par la luminosité est faisable (vérifier les bords des fleurs). À nettoyer plutôt que régénérer.
+- `06-ennemis/EN01_roncebulle_concept-et-deplacement_8_v2_filigrane-a-retirer.png` → ⚠️ **EN01 Roncebulle** : boule de feuilles feutrées à graines dorées, yeux ambrés, petites pattes ; vue de face et de profil, puis 6 images. Style peluche très proche du panda, vraie transparence. Défauts : **badge « AI » en haut à gauche et logo du générateur en bas à droite** (à recadrer), petite ombre au sol, regard fâché plutôt qu'attachant, et les 6 images **ne roulent pas** (la boule se tourne vers la droite mais le visage reste à l'endroit). Le concept (sous-planche A) est retenu ; le déplacement (C) est à régénérer en précisant que la boule tourne sur elle-même et que le visage tourne avec elle.
+- `06-ennemis/EN01_roncebulle_8_v2_fond-blanc-ne-roule-pas.png` → 🗄️ 8 images censées rouler : **fond blanc opaque** (pas de canal alpha), badge « AI », et la boule **ne tourne pas** (le visage se déplace et change d'expression au hasard). Inutilisable pour le roulement, qui se fera **par rotation dans le moteur** (voir § 14.10). Deux images (yeux plissés, yeux fermés) peuvent inspirer l'avertissement et la mise à l'abri.
+- `06-ennemis/EN01_roncebulle_8_v2_angles-espiegles_filigrane-a-retirer.png` → ✅ **meilleure Roncebulle** : vraie transparence, même personnage sur les 8 images, **expression espiègle** (sourire en coin). Mais elle **tourne sur elle-même comme une toupie** (axe vertical : face, trois quarts, profil, dos), pas comme une roue : le visage ne passe jamais en haut ni en bas, et l'ordre des images saute (image 4). Usage : **image 3 ou 7 (profil droit, un œil visible) = sprite de roulement**, que le moteur fait tourner ; image 1 ou 6 (face souriante) = attente et icône ; image 8 (dos) = demi-tour. Badge « AI » et logo Lumina à recadrer.
+- `02-objets-decors-ui/a-nettoyer-ou-regenerer/P08_ronces_haie-longue_v2b_FOND-BLANC.png` → ⚠️ **P08, meilleure version** : une seule haie basse et continue (≈ 6 fois plus longue que haute), même matière que `P08_ronces_4_v2`, bout gauche et bout droit arrondis, milieu régulier. **Fond blanc opaque** (pas de canal alpha, blanc 250–254) mais uniforme : détourage par la couleur faisable, les épines étant beige et non blanches ; les jours entre les tiges deviendront transparents. Milieu raccordable à découper sur ≈ 960 px (de x ≈ 1396) avec un fondu de raccord. Badge « AI » à recadrer. Le segment vertical reste à générer.
+- **`06-ennemis/EN01_roncebulle_roulement_8_v2_detoure.png`** (2048 × 256, 8 cases de 256 px, boule de 220 px centrée) → ✅ **roulement officiel de la Roncebulle** : vraie rotation de roue, le visage passe par 3 h, 4 h 30, 6 h (à l'envers), 7 h 30, 9 h, 10 h 30, midi, 1 h 30 ; pattes rentrées. Lumière fixe en haut à gauche. Détouré à partir de `EN01_roncebulle_roulement_8_v2_FAUX-DAMIER_original.png` (miniature OpenArt 1024 px à faux damier et filigrane « OpenArt » entre les deux lignes, qui ne touchait pas les boules) : fond retiré par remplissage depuis les bords, contour érodé d'1 px et adouci, tailles égalisées. Aperçu animé : `EN01_roncebulle_roulement_apercu.gif`. Remplace la rotation par le moteur.
+- **`06-ennemis/EN02_escargot-mousse_8_v2_signes-a-retirer.png`** → ✅ **EN02 escargot de mousse** : coquille spirale de feuilles et de mousse, corps vert sauge, antennes à bourgeons, yeux ambrés ; 4 images de reptation, puis surprise, rentrée, caché dans la coquille, antenne qui ressort. Vraie transparence, même rendu feutre que la Roncebulle. **Deux petits signes jaunes de surprise** peints sur l'image 5, séparés : à effacer au découpage.
+- **`06-ennemis/EN03_papillon-crepusculaire_10_v2.png`** → ✅ **EN03 papillon crépusculaire** : ailes-pétales violet → orange, corps duveteux crème rayé de violet, antennes enroulées, yeux ambrés, même rendu feutre que l'escargot et la Roncebulle ; vraie transparence. Ligne 1 : 6 images de vol (l'image 6 ≈ l'image 1 : boucle sur les images 1 à 5, aperçu `EN03_papillon_vol_apercu.gif`) ; battement d'ailes de faible amplitude, lu comme un vol léger. Ligne 2 : 4 images d'envol (surprise, puis montée vers la droite en rapetissant) ; montée moins raide que demandé, le moteur ajoutera le déplacement. Papillons d'environ 120–170 px.
+- `06-ennemis/EN01_roncebulle_roulement_8_v2_variante-b_FAUX-DAMIER.png` → 🗄️ second essai OpenArt, même résolution (1024 px, maximum du forfait gratuit) et rotation aussi juste (écart moyen au cadran ≈ 7° contre 8°), mais **visage beaucoup plus petit** (un œil, bouche à peine visible) : moins lisible à petite taille et moins espiègle. On garde la première version.
+- **`06-ennemis/EN01_roncebulle_avertissement-mise-a-l-abri_8_v2_detoure.png`** (2560 × 320, 8 cases de 320 px, pieds sur la même ligne de sol) → ✅ **sous-planches D et F** conformes image par image : repos, ramassée, feuilles hérissées, penchée prête à bondir ; surprise (petit saut), œil fermé et pattes rentrées, fermée comme une pomme de pin sans visage, un œil qui se rouvre. Détourée depuis `EN01_roncebulle_reactions_8_v2_FAUX-DAMIER_original.png` (OpenArt) ; couleur ramenée sur celle du roulement (saturation −10 %, luminosité −8 %). Aperçu : `EN01_roncebulle_reactions_apercu.gif`. **La Roncebulle est complète pour la Phase 1** (roulement + réactions ; l'image 1 sert d'attente).
+- `99-ecartes-ne-pas-utiliser/X07_racines-P07_style-pate-a-modeler.png` → ⛔ trois racines violettes à épines crème : rendu pâte à modeler lisse sans matière (ni écorce ni détail), formes molles qui ne lisent pas comme des racines. Hors style.
+- `05-illustrations/A05_chargement_16x9_v2.png` (1672 × 941) et `A05_chargement_9x16_v2.png` (941 × 1672) → ✅ écrans de chargement : panda conforme à `REF01` sur un rocher moussu, forêt des lucioles, lanternes, cascade. Vue trois quarts, autorisée pour les illustrations. Résolution un peu juste pour un écran 1920 × 1080 : agrandissement ×1,15 acceptable, ou régénérer en plus grand pour la version finale. Garder une zone libre pour la barre de progression (le bas de l'image est chargé : la placer en haut ou en surimpression semi-transparente).
+
+## 12.5 Corrections à faire sur les originaux
+
+- `mario-concept/Sprite de panda roux en mouvement-2.png` est un doublon exact de `…en mouvement.png` (non copié).
+- `mario-concept/Mascotte panda roux en action erotikk.png` : nom à changer (copié sous `REF04_…`).
+- Deux fichiers `Planche de sprites _ saut du panda roux.png` ne diffèrent que par une espace insécable : renommés `PL05_saut_8_src` (07:25) et `PL05_saut_8_variante-a…` (07:24).
+
+## 12.6 Tri du 8 décembre 2026 — phase 2 (95 images)
+
+Sources : `last-assets/phase-2/` (85 images), `last-assets/phase-2/new-assets/` (5) et 5 planches de `new-planches/` qui n'avaient pas encore été rangées. Tout le reste de `new-planches/` et de `last-assets/` était déjà rangé (vérifié par empreinte des fichiers, écrans de chargement `A05` compris). Sauf mention, vraie transparence, aucun texte, aucun filigrane.
+
+**Conversions faites au tri :** les 9 planches sur fond noir existent en deux versions, `…_fond-noir.png` (original, pour le mélange additif) et `…_transparent.png` (alpha = luminosité × gain, couleurs restaurées ; contour érodé d'un pixel pour les objets pleins). `I09_donnees` avait un voile gris (alpha 50 à 110) : retiré par seuillage. Le coffre sur fond blanc est détouré par remplissage depuis les bords.
+
+### Gardien Sylvandre et ennemi (`06-ennemis/`)
+
+| Fichier | Contenu | Verdict |
+|---|---|---|
+| **`G01_sylvandre_concept_v2.png`** | **G01-A** : trois vues (face, profil droit, trois quarts) | ✅ **concept validé**, référence de toutes les planches G01 |
+| **`G01-B_sylvandre_attente_6_v2.png`** | 6 images d'attente | ✅ |
+| **`G01-C_sylvandre_marche_8_v2.png`** | 8 images de marche lourde | ✅ |
+| **`G01-D_sylvandre_avertissement_4_v2.png`** | 4 images : il se cabre, bois levés | ✅ |
+| **`G01-E_sylvandre_frappe-racine_6_v2.png`** | 6 images : frappe du sol avec une racine | ✅ |
+| **`G01-F_sylvandre_balayage_6_v2.png`** | 6 images : balayage au bras-branche | ✅ **source officielle** |
+| `G01-F_…_8_v2_variante-a_feuilles-integrees.png`, `G01-F_…_6_v2_variante-b_feuilles-integrees.png` | Variantes du balayage, 8 et 6 images | 🗄️ feuilles volantes peintes autour du corps |
+| **`G01-G_sylvandre_secoue-bois_6_v2_feuilles-integrees.png`** | 6 images : il secoue ses bois | ✅ les feuilles et graines qui tombent sont peintes dans l'image, comme demandé ; les projectiles réels (zone de danger) se dessinent à part avec les feuilles de `FX16-FX17-FX29` |
+| **`G01-H_sylvandre_recuperation_4_v2.png`** | 4 images : à genoux, essoufflé | ✅ |
+| **`G01-I_sylvandre_apaisement_6_v2.png`** | 6 images : le cœur d'ambre se rallume, il se redresse | ✅ |
+| **`G01-J_sylvandre_portrait_v2.png`** (1312 × 1199) | Portrait amical de face | ✅ pour les dialogues et l'écran de fin de monde |
+| `G01-I_sylvandre_restauration-de-face_10_v2_fond-noir.png` et `…_transparent.png` | 10 images de face, assis, anneaux de lumière dorée, cœur qui s'allume | ✅ bonus non demandé : scène de restauration pour la cinématique de fin de W01 (lumière intégrée) |
+| `G01-K_sylvandre_touche_6_v2_marques-a-retirer.png` | 6 images de recul quand il est touché | ⚠️ non demandé mais utile (réaction quand une balise s'allume) ; petites marques d'effet à effacer |
+| `G01-L_sylvandre_emotes_8_v2_symboles-a-retirer.png` | 8 expressions avec symboles (« ! », « zzz », bulle) | 🗄️ non demandé ; symboles interdits en jeu, visages réutilisables après retouche |
+| `G01_sylvandre_toutes-animations_apercu_trop-petit.png` | Toutes les animations sur une seule planche | 🗄️ poses trop petites : aperçu seulement |
+| **`EN04_branchotin_avertissement-marche_10_v2.png`** | **EN04** : 4 images d'avertissement (feuilles qui se soulèvent), 6 images de marche | ✅ **conforme**, même rendu feutré que les autres ennemis |
+
+### Décors et terrain (`02-objets-decors-ui/`)
+
+| Fichier | Contenu | Verdict |
+|---|---|---|
+| **`W01-03_arbres_6_v2.png`** | 6 arbres entiers avec racines | ✅ |
+| **`W01-02_plateformes-terre-branches_6_v2.png`** | 6 plateformes flottantes (terre, branche, souche, écorce) | ✅ matière de TL01 |
+| **`W01-04_vegetation-basse_10_v2.png`** | 10 plantes basses | ✅ |
+| `W01-04_vegetation-basse_12_v2_variante-a_avec-lanterne-et-cristal.png` | 12 petits décors (fougère, buisson, clochettes, baies…) | ✅ complément ; ne pas utiliser le poteau à lanterne (confusion avec la balise) |
+| **`W01-05_champignons_5_v2.png`** | 5 groupes de champignons beiges, sans pois | ✅ **version à utiliser** |
+| `W01-05_champignons_10_v2_variante-a_colores-certains-a-pois.png` | 10 champignons colorés | ⚠️ écarter ceux à chapeau rouge-orangé à pois clairs (trop proches de Mario) ; les bleus, mauves et bruns sont utilisables |
+| **`W01-09_ruisseau-passerelles_8_v2.png`** | Pierres de gué, tronc couché, passerelles de planches, berges | ✅ |
+| `W01-09_ponts-guirlandes-branches_11_v2_variante-a.png` | 3 ponts de corde, 4 guirlandes, 2 dalles flottantes, 2 branches | ✅ complément (ponts de corde pour W01-07) |
+| **`W01-11_ruines_6_v2.png`** | Colonnes, arche, stèles gravées, muret | ✅ |
+| **`W01-15_arene-sylvandre_fond_16x9_v2.png`** (1672 × 941, opaque) | Clairière, racines géantes, trois balises au loin | ✅ fond d'arène ; contraste encore un peu fort, à adoucir dans le moteur |
+| **`TL04_bords-de-vide_6_v2.png`** | 4 bords de falaise (lianes, racines, rochers, fleurs) et 2 blocs | ✅ |
+| **`TL05_eau_8_v2.png`** | 4 images de surface, masse d'eau, haut, corps et pied de cascade | ✅ raccord horizontal de la surface à vérifier en jeu |
+| **`TL07_dalles-lumineuses_3_v2.png`** | Dalle de pierre à feuille : éteinte, allumée, en extinction | ✅ ; `…_variante-a` : même dalle à volutes, 🗄️ |
+| **`TL08_brume_3-calques_v2.png`** | 3 bandes de brume turquoise, de claire à dense | ✅ semi-transparence voulue ; raccord horizontal à vérifier |
+| **`TL09_passage-secret_3_v2.png`** | Bloc de terre : normal, racines dorées (indice), ouvert | ✅ |
+| `DEC-W01_elements-feeriques_10_v2_c…`, `_d`, `_f`, `_g`, `_6_v2_e_grand-format` | 46 décors : arches, souches, troncs creux, rochers, glycines, pierres runiques, cristaux ambre, lanternes | ✅ réserve de décors. Écarter le **champignon rouge à pois blancs** de la planche c et les champignons orange à pois ; les poteaux à lanterne et les cristaux sont réservés aux zones sans balise ni fragment |
+| `DEC-W02_elements-cristal_10_v2_style-violet-or.png` | Portail, coffres, cristaux, bannière, pont, en violet et or | 🗄️ style plus clinquant que le reste : inspiration pour W02 seulement (phase 3) |
+| `ENV_animaux-decoratifs_12_v2.png` | Oiseau, papillon blanc, écureuil, 4 images chacun | ✅ conforme, paisibles, sans confusion avec les ennemis |
+
+### Objets, mécanismes, plateformes (`02-objets-decors-ui/`)
+
+| Fichier | Contenu | Verdict |
+|---|---|---|
+| **`O07_coffre_9_v2.png`** | Fermé, 6 images d'ouverture, plein de lumière, vide | ✅ **coffre officiel** |
+| `O07_coffre_10_v2_variante-a_detoure.png` | 10 images, coffre plus orné, rayons et gemmes | 🗄️ variante détourée (original sur fond blanc dans `a-nettoyer-ou-regenerer/`) ; restes clairs dans les rayons |
+| **`O25_caisse-runique_3_v2.png`** | Normale, penchée (poussée), rune vive (sur plaque) | ✅ rune violette : c'est une exception voulue à la règle « violet = danger » |
+| **`O08_sceau-lumiere_3_v2.png`** | Sceau de pierre : éteint, allumé, lié par des lianes | ✅ |
+| **`O09_relais-lanterne_3-mondes_9_v2.png`** | Relais en bois (W01), cristal (W02), bois et laiton (W03) × 3 états | ✅ couvre déjà W02 et W03 |
+| **`O10_prisme-resonant_6_v2.png`** | 6 images, du violet au turquoise | ✅ (phase 3) |
+| **`O11-O12_levier-plaque_5_v2.png`** | Levier en 3 positions, plaque relevée et enfoncée | ✅ remplace les versions d'`OBJ05` |
+| **`O13_poulie-corde_5_v2.png`** | 4 images de rotation (repère visible), corde | ✅ |
+| **`O14_porte-enchantee_8_v2.png`** | 8 images d'ouverture | ✅ |
+| **`O17-O18_panneaux-indices-secret_10_v2.png`** | 4 panneaux fléchés ; 3 pierres gravées (spirale, feuille, œil) éteintes et allumées | ✅ |
+| `OBJ07_coffre-caisse-tonneau-bocal_12_v2.png` | Coffre, caisse et tonneau intacts et cassés, bocal à lucioles, lanterne, plantes | ✅ réserve (objets cassables par la roulade) |
+| `OBJ08_blocs-cassables_glace-et-pierre_10_v2.png` | Bloc de glace et bloc de pierre runique, 5 stades de destruction | ✅ non demandé ; utile pour P14 (phase 3) et W04 |
+| **`P01-P02_plateformes-mobiles_7_v2.png`** | Bout gauche, milieu, bout droit, rail ; plateforme à cordes, poteau, poulie | ✅ |
+| **`P03_plateforme-fragile_6_v2.png`** | Intacte, fissurée, 4 images de chute | ✅ |
+| **`P04_plateforme-lumineuse_10_v2_transparent.png`** | Contour pointillé, 4 images d'apparition, pleine, 4 images d'extinction | ✅ original `…_fond-noir.png` |
+| **`P06_tronc-oscillant_6_v2.png`** | Branche-support, rondin moussu, 2 cordes, 2 attaches | ✅ |
+| `a-nettoyer-ou-regenerer/O-lanterne_allumage-envol_10_v2_FAUX-DAMIER.png` | Lanterne qui s'allume puis s'envole | ❌ non demandé, faux damier sous les halos : irrécupérable |
+
+### Panda (`01-animations-panda/`)
+
+| Fichier | Lot | Poses | Verdict |
+|---|---|---|---|
+| **`PL19_ouverture-coffre_6_v2_src.png`** | PL19 | 6 | ✅ profil strict, une lanterne, aucun objet dessiné |
+| **`PL23_celebration_8_v2_src.png`** | PL23 | 8 | ✅ avec réserve : la lanterne n'est pas visible sur les poses 2, 3 et 5 (cachée ou oubliée) ; sur la pose 6 elle est en main et absente de la sacoche, comme demandé |
+| **`PL13_interaction_4_v2_src.png`** | PL13 | 4 | ✅ remplace l'ancienne PL13 trop vive |
+| `PL01-PL05_course-saut_8_v2_src.png` | PL01 / PL05 | 8 | 🗄️ course puis saut, bonnes couleurs ; doublon des sources officielles |
+| `PL05_saut_8_v2_variante-b_src.png` | PL05 | 8 | 🗄️ variante du saut |
+| `PL01_course_8_v2_variante-b_trop-saturee_src.png` | PL01 | 8 | 🗄️ orange trop vif, short rouille, fleur au foulard |
+| `a-nettoyer-ou-regenerer/PL19_ouverture-coffre_6_v2_HALO-et-marques.png` | PL19 | 6 | ❌ vue trois quarts, halo clair, traits jaunes de surprise |
+| `a-nettoyer-ou-regenerer/PL03-PL01_marche-course_12_v2_VOILE.png` | PL03 / PL01 | 12 | ❌ voile léger ; les sources officielles existent déjà |
+
+### Effets (`02-objets-decors-ui/`, versions `_transparent` et `_fond-noir`)
+
+| Fichier | Contenu | Verdict |
+|---|---|---|
+| **`FX05-FX08_plane-glissade_8_v2`** | 4 images de brise à feuilles, 4 images de poussière rasante | ✅ |
+| **`FX11-FX12_portail-secret_14_v2`** | 8 images de spirale ambre, 6 images de poussière dorée qui monte | ✅ |
+| **`FX13_debris_18_v2`** | 6 éclats de bois, 6 de pierre, 6 de cristal | ✅ conforme |
+| `FX13_explosion-debris_8_v2` | 8 images d'éclatement avec poussière | ✅ bonus : terre cassable et caisses |
+| **`FX14-FX15_apaisement-restauration_14_v2`** | 7 images d'apaisement, 7 de restauration | ✅ sans cœurs |
+| **`FX16-FX17-FX29_victoire-coffre-abri_16_v2`** | 6 confettis (feuilles, pétales), 6 images d'éclats de coffre, 4 images de feuilles à goutte | ✅ |
+| `FX-KIT_effets-divers_16_v2` | 16 effets isolés (anneaux, feuilles, cristaux) | 🗄️ réserve ; ne pas utiliser la **croix de soin**, le signe infini, l'étoile filante ni l'emblème ailé violet |
+
+### Interface, icônes, carte (`02-objets-decors-ui/`)
+
+| Fichier | Contenu | Verdict |
+|---|---|---|
+| **`UI11-UI20_pouvoir-distinctions_9_v2.png`** | Lanterne verrouillée, prête, en recharge ; drapeau, fragments, médaille (pleins et vides) | ✅ |
+| **`I01_navigation_7_v2.png`** | Accueil, aventure, retour, pause, jouer, reprendre, quitter | ✅ |
+| **`I03_boutique_4_v2.png`** | Boutique, garde-robe, inventaire, traînées | ✅ |
+| `I03_boutique-articles_8_v2_variante-a_potion-coeur-interdite.png` | 8 articles en médaillon | ⚠️ utilisable sauf la **potion à cœur** (pas de cœurs dans le jeu) |
+| `I04_progression_4_v2_incomplet.png`, `…_variante-a` | Engrenage, trophée, livre, cadeau | ⚠️ **incomplet** : il manque missions et carte, l'engrenage est en trop |
+| **`I05_statistiques_5_v2.png`** | Distance, durée, fragments, lucioles, niveaux | ✅ |
+| `I08_reglages_6_v2_avec-curseurs-et-boutons.png` | Son, musique, manette, écran, langue, information ; 2 curseurs, 2 interrupteurs, 4 boutons colorés | ⚠️ **incomplet** : il manque thème et accessibilité ; le « i » est une lettre ; curseurs et interrupteurs très utiles pour l'écran Réglages |
+| **`I09_donnees_5_v2_detoure.png`** | Sauvegarde, export, import, cloud, hors ligne | ✅ **conforme** après retrait du voile |
+| `I09_donnees_5_v2_variante-a_fleurie.png`, `…_variante-b_couleurs-hors-palette.png` | Autres jeux d'icônes de données | 🗄️ a : avec profil, synchronisation, corbeille ; b : vert et bleu hors palette |
+| **`I10_controles_7_v2.png`** | 4 directions, saut, interaction, lumière | ✅ |
+| **`I11_biomes_5_v2.png`** | Feuille, cristal, maison perchée, nuage, lune | ✅ |
+| **`I12_aide_5_v2.png`** | Aide, information, installation, notification, téléchargement | ✅ |
+| `I01-I08_jouer-reglages-son-musique-accueil_5_v2_variante-feuillue.png` | 5 icônes à feuilles | 🗄️ mélange de deux familles |
+| **`C01-C03_emblemes-pastilles_10_v2.png`** | 5 blasons de monde ; pastille verrouillée, disponible, terminée, sélectionnée, gardien | ✅ |
+| **`C06_carte-foret_16x9_v2.png`** (1672 × 940, opaque) | Carte vue de haut, sentier, dix clairières de terre, porte du sanctuaire à droite | ✅ **carte retenue** (choix du 8 décembre, ancienne version b). `C06_carte-foret_16x9_v2_variante-a.png` : version plus douce aux clairières en herbe, 🗄️ |
+| `ICO_objets-recompenses_8_v2_etoile-interdite.png`, `ICO_objets-divers_8_v2.png` | 16 objets en icône (lanterne, luciole, gland, lotus, carte…) | 🗄️ non demandé ; écarter l'**étoile** |
+| `UI-KIT_boutique-objets_5_v2_…`, `UI-KIT_boutique-bandeau-offres_10_v2_…` | Étal, enseigne, sacs de cristaux, cartes d'offre | 🗄️ pour la phase 5 ; écarter la **potion à cœur** |
+
+**Écarté :** `99-ecartes-ne-pas-utiliser/X08_atlas-objets-v2-10_voile_pieces-coeur-etoile-scies.png` → ⛔ ancien atlas à voile gris avec pièces, cœur, étoile, drapeau à damier, scies et pics.
+
+### Illustrations (`05-illustrations/`, ajout du 8 décembre après-midi)
+
+| Fichier | Contenu | Verdict |
+|---|---|---|
+| **`A12-A14_reussite-reprise_2_v2.png`** | Panda victorieux bras levé ; panda qui se relève en souriant. Vraie transparence | ✅ conforme, une seule lanterne |
+| **`A19-1_intro_monde-illumine_16x9_v2.png`** | Forêt aux grandes lanternes allumées, lucioles, sentier, cascade | ✅ |
+| `A19-2_intro_lanternes-s-eteignent_16x9_v2_lanterne-deja-a-la-sacoche.png` | Forêt bleue, lanternes éteintes, lucioles qui s'enfuient, panda inquiet | ⚠️ belle image, mais **le panda porte déjà une lanterne à la sacoche**, alors qu'il la découvre à l'image 3 : à régénérer sans personnage (prompt corrigé), ou à garder en effaçant la lanterne |
+| **`A19-3_intro_decouverte-lanterne_16x9_v2.png`** | Le panda découvre la lanterne allumée dans le creux d'une racine | ✅ pas de lanterne à la sacoche, comme il faut |
+| **`A19-4_intro_depart-sentier_16x9_v2.png`** | Le panda de dos trois quarts, lanterne à la sacoche, part vers une lumière lointaine | ✅ |
+
+Sur les trois images A19 où il apparaît, le pelage du panda est **plus rouge** que l'orange cuivré de `REF01` : acceptable pour des illustrations, précisé dans le prompt pour les prochaines. Résolution 1672 × 940, comme `A05`.
+
+**Écarté :** `99-ecartes-ne-pas-utiliser/X09_pack-ui-succes_etoiles-et-coeur_fond-blanc.png` → ⛔ kit de fin de niveau sur fond blanc avec **trois étoiles** et un **cœur de pierre brisé** (étoiles et cœurs sont interdits) ; les boutons et bandeaux font doublon avec `UI01`–`UI04`.
+
+**Reste à générer pour la phase 2 :** icônes I02 modes, I06 social, I07 pouvoirs ; compléments d'I04 (missions, carte) et d'I08 (thème, accessibilité) ; illustrations A04 et A19 image 2. → **Fait le 8 décembre 2026, voir § 12.7.**
+
+## 12.7 Tri du 8 décembre 2026 — fin de la phase 2 (17 images, dossier `assets-v2.30/`)
+
+Toutes les planches ont une vraie transparence (27 à 46 % de pixels transparents, bords propres) ; les trois illustrations sont opaques, en 1672 × 941 ou 941 × 1672. Les originaux restent dans `assets-v2.30/` ; les copies nommées sont dans `references/`.
+
+**Icônes — `02-objets-decors-ui/`**
+
+| Fichier | Contenu | Verdict |
+|---|---|---|
+| **`I02_modes_5_v2.png`** | rejeu, défi quotidien, ami, mode zen, chronomètre | ✅ conforme (symboles dorés simples) ; rejeu et chronomètre utilisés dans le jeu |
+| **`I04_progression_missions-carte_2_v2.png`** | missions (parchemin coché), carte pliée | ✅ complète I04 ; carte utilisée dans le jeu |
+| **`I07_pouvoirs_6_v2.png`** | lanterne, plané (plume et vent), résonance de cristal, lien (maillons), aurore, lune | ✅ conforme ; pas encore utilisé |
+| **`I08_reglages-son_2_v2.png`** | engrenage, haut-parleur | ✅ version propre de réglages et son ; utilisés dans le jeu |
+| **`I08_theme-accessibilite-reglages_3_v2_illustre.png`** | thème (pinceau et feuilles), accessibilité, engrenage au cristal | ✅ retenue pour thème et accessibilité ; style illustré en couleurs, plus riche que les symboles dorés des autres familles |
+| `I08_theme-accessibilite-lanterne_3_v2_variante-a_accessibilite-bleue.png` | pousse, accessibilité en bleu, lanterne | 🗄️ réserve ; le bleu sort de la palette de l'interface |
+| `I08_foret-panda-tactile_3_v2_variante-b_panda-hors-modele.png` | forêt, panda, commande tactile | ⚠️ **panda hors modèle** (foulard rouge, pas de lunettes) : ne pas utiliser cette icône ; forêt et tactile en réserve |
+| `I06_social_5_v2_etoile-du-classement-a-retirer.png` | classement (podium), partage, code, copie, défi entre amis | ⚠️ conforme sauf le podium, surmonté d'une **étoile** : à refaire ou à retoucher avant usage ; les quatre autres sont bonnes |
+| `I04_carte-sac-lanterne_3_v2_illustre.png` et variantes a (lotus), b (grimoire) | carte au trésor, sac à dos, lanterne / lotus / grimoire, en couleurs | 🗄️ non demandé ; bon candidat pour de gros boutons de menu (aventure, inventaire, collection) |
+| `I04_carte-sac-lotus_3_v2_illustre_variante-c_etoile-sur-la-carte.png` | idem | ⚠️ **étoile** sur la carte : écarter cette icône |
+| `I04_reussites-coffre-sac_3_v2_etoile-du-trophee-a-retirer.png` | trophée, coffre, sac | ⚠️ **étoile** sur le trophée ; coffre et sac utilisables |
+| `I01-I12_accueil-aide-reussites_3_v2_etoile-du-trophee-a-retirer.png` | maison, point d'interrogation, trophée | ⚠️ **étoile** sur le trophée ; maison et aide en doublon d'I01 et d'I12 |
+
+**Illustrations — `05-illustrations/`**
+
+| Fichier | Contenu | Verdict |
+|---|---|---|
+| **`A04_accueil_16x9_v2.png`** | Le panda sur une racine au crépuscule, lanterne levée, ciel libre en haut à droite | ✅ conforme : une seule lanterne, lunettes, foulard vert, sacoche ; **écran de chargement du jeu** depuis la 0.3.1 (l'accueil garde A05) |
+| **`A04_accueil_9x16_v2.png`** | Même scène en portrait, grand ciel libre | ✅ pour les boutiques d'applications et un futur accueil en portrait |
+| **`A19-2_intro_lanternes-s-eteignent_16x9_v3.png`** | Lanternes qui s'éteignent, lucioles qui s'enfuient en traînée dorée, forêt bleue, **aucun personnage** | ✅ remplace la version où le panda portait déjà la lanterne ; l'introduction A19 est complète |
+
+**Règle rappelée :** pas d'étoile dans l'interface (ni trophée étoilé, ni podium étoilé) ; le prochain prompt d'icônes de réussite doit demander « un trophée à feuille » ou « une couronne de feuilles ».
+
+**Phase 2 : il ne reste rien à générer.** À reprendre seulement si on veut les utiliser : l'icône « classement » d'I06 et un trophée « réussites » sans étoile.
+
+## 12.8 Tri du 8 décembre 2026 — début de la phase 3, grottes de cristal (11 images, dossier `assets-v2.30/phase-3/`)
+
+Dix images ont un canal alpha, une est opaque (le ciel de la parallaxe). Comme pour les planches de la forêt, l'opacité plafonne à 250–254 au lieu de 255 et un halo très faible entoure certaines pièces : les deux sont corrigés au découpage (`alphaFloor`). Les originaux restent dans `assets-v2.30/phase-3/` ; les copies nommées sont dans `references/`.
+
+| Fichier (`02-objets-decors-ui/`) | Contenu | Verdict |
+|---|---|---|
+| **`W02-01_terrain-grottes_6_v2.png`** | bande de sol à liseré de cristaux turquoise, bloc de remplissage veiné, trois coins, dessous à stalactites | ✅ **kit retenu** ; les extrémités sont des coins arrondis : le morceau répétable sera pris au milieu de la bande, comme pour TL01 ; devient la référence **R-GROTTE** des prompts |
+| `W02-01_terrain-grottes_6_v2_variante-a_dessus-lilas.png` | même kit, dessus lilas plus clair | 🗄️ variante : surface de marche plus lisible, mais bande de sol en îlot, moins facile à répéter ; à départager à l'intégration |
+| **`W02-02-11_plateformes-voutes_12_v2.png`** | petite, moyenne et grande plateformes, dalle de quartz, pilier tronqué, pont de cristal ; arche, voûte, pilier, pan de mur veiné, colonne de cristal, passage bas | ✅ conforme, douze pièces |
+| `W02-11_architecture-ornee_10_v2_variante-violet-or_lanternes-a-retirer.png` | dix ruines ornées de bronze : arches, arcade, fenêtre, dôme, pilier, ruines moussues | 🗄️ hors commande, dans le style du portail ; réserve de décor de fond. ⚠️ l'arche à lanterne et le dôme à lampions portent des lumières ambre allumées : ne pas les utiliser tels quels |
+| **`W02-03-04-05_geodes-cristaux-stalactites_18_v2.png`** | quatre géodes, huit cristaux arrondis turquoise et lilas, trois stalactites sous leur plafond, trois stalagmites | ✅ conforme ; les pointes dangereuses sont framboise, distinctes des cristaux décoratifs ; teinte à tirer vers le pourpre au découpage si elle se confond avec le rose de la vigueur |
+| **`W02-12_portail-cristallin_cadre_v2.png`** | arche de pierre violette, cristaux, bandeaux de bronze, rune de lanterne en cristal au sommet, intérieur vide | ✅ conforme ; à hauteur égale, même largeur d'ouverture que le portail de la forêt (montants plus fins) : l'effet FX11 se pose sans retouche |
+| **`W02-13_couche1-sky_v2.png`** | cavité indigo et violette, lueurs turquoise lointaines, opaque | ✅ couche 1 ; raccord gauche-droite presque invisible |
+| **`W02-13_couche2-far_v2.png`** | collines rocheuses bleutées percées d'arches lumineuses, transparent au-dessus | ✅ couche 2 ; léger écart au raccord, à fondre au découpage ; devient la référence **R-GROTTE-FOND** |
+| **`W02-13_couche4-mid-near_piliers_3_v2.png`** | deux colonnes de roche à cristaux et une stalagmite, séparées | ✅ couche 4, à poser pièce par pièce plutôt qu'en bande répétée |
+| `W02_maquette-ambiance_16x9_v2_voile_non-decoupable.png` | scène complète : sol, arches, lanterne allumée, champignons dorés, lianes | 🗄️ non demandé, semi-transparent sur toute la surface : référence d'atmosphère seulement, ni couche de parallaxe ni arène |
+| `99-ecartes-ne-pas-utiliser/X10_terrain-W02_voile_ambre-fleurs-rune.png` | kit de terrain chargé | ❌ aucun pixel transparent (voile et halos), cristaux ambre, fleurs, rune en spirale sur le bloc |
+
+Les couches de parallaxe sont arrivées en 1672 × 941 au lieu de 2048 × 1152 : accepté pour un fond doux.
+
+**Constat :** sans consigne, le générateur ajoute aux grottes des lanternes allumées, des champignons dorés et des lianes vertes. Or l'ambre est réservé aux lucioles, à la lanterne du panda et aux relais : les prompts restants (`prompts-chatgpt.md` v1.5, § 3.1) l'interdisent explicitement et joignent le kit validé.
+
+**Reste à générer pour les grottes :** éboulis et eau souterraine (W02-08 + W02-09), couche 3 de la parallaxe, avant-plan (W02-14), arène de Prismal (W02-15) ; puis les ennemis EN05 à EN08, Prismal (G02), les pièges P09 et P10 et l'effet FX03.
+
+## 12.9 Tri du 8 décembre 2026 — icônes de l'application (2 images, dossier `last-assets/`)
+
+| Fichier (`05-illustrations/`) | Contenu | Verdict |
+|---|---|---|
+| **`A03_icone-application_v2.png`** | tête du panda souriant, de face, lunettes relevées, foulard vert, fond de forêt aux lucioles ; 1254 × 1254, opaque | ✅ conforme ; **icône du jeu** depuis la 0.6.0. Les oreilles touchent presque le bord : un masque rond les rogne un peu, le visage reste entier |
+| **`A03_icone-notification_silhouette-blanche_v2.png`** | la même tête en silhouette blanche sur fond transparent | ✅ pour la barre d'état du téléphone (notifications) et l'icône à thème d'Android ; léger voile au bord, retiré par `npm run icons` |
+
+Les originaux restent dans `last-assets/`.
+
+## 12.10 Tri du 8 décembre 2026 — suite de la phase 3, grottes et village (31 images, dossier `assets-v2.30/phase-3/new-assets/`)
+
+**Retenues et en jeu (0.9.0)**
+
+| Fichier | Contenu | Verdict |
+|---|---|---|
+| **`02-objets-decors-ui/W02-08-09_eboulis-eau_16_v2.png`** | bloc de roche en trois états, six débris, bassin, cascade, surface et corps d'eau | ✅ W02-08 + W02-09 ; en jeu : débris et eau |
+| **`W02-13_couche3-mid-far_v2.png`** | crête de roche à veines turquoise | ✅ couche 3, la parallaxe des grottes est complète |
+| **`W02-14_avant-plan_5_v2.png`** | cinq silhouettes indigo | ✅ premier plan de W02-01 |
+| **`W02-15_arene-prismal_fond_16x9_v2.png`** | intérieur de géode, trois socles éteints | ✅ arène de Prismal ; fond provisoire de la carte du monde 2 |
+| **`W03-01-02_terrain-passerelles_12_v2.png`** | plancher sur poutres, pierre, deux extrémités, dessous, coin, passerelles de corde, pont rompu | ✅ kit du village ; **nouvelle référence R-VILLAGE** |
+| **`W03-03-04-05_maisons-ateliers-ornements_21_v2.png`** | cinq maisons, huit éléments d'atelier, huit ornements | ✅ décor de W03-01 |
+| **`W03-06-07-08-11_mecanismes_24_v2.png`** | poulie, roue dentée, pont en trois états, corde, échelle, plateforme suspendue | ✅ images prêtes ; la corde et l'échelle attendent le code de grimpe |
+| **`W03-12_portail-bois_cadre_v2.png`** | cadre de portail en bois et laiton | ✅ en jeu, avec une lueur provisoire |
+| **`W03-13_couche1-sky`, `couche2-far`, `couche3-mid-far`, `couche4-mid-near`** | ciel pêche, montagnes, village lointain, troncs et ponts | ✅ quatre couches ; les couches 3 et 4 se raccordent presque seules (fondu de 1,2 % au découpage) |
+| **`W03-14_avant-plan_5_v2.png`** | cordes, feuillages et fanions qui pendent | ✅ premier plan de W03-01 |
+| **`W03-15_nid-brindacier_fond_16x9_v2.png`** | atelier circulaire au sommet d'un arbre | ✅ arène de Brindacier ; fond provisoire de la carte du monde 3 |
+| **`06-ennemis/EN05_eclatillon_A_face-profil-attente-abri_10_v2.png`** et **`EN05_eclatillon_B_elytres-bond_4_v2.png`** | Éclatillon : face, profil, attente, abri ; élytres qui s'illuminent et bond | ✅ premier ennemi des grottes, en jeu dans W02-01 |
+
+**Gardées en réserve (hors commande)** : `W02-02_plateformes-flottantes-ponts_19_v2_hors-commande.png`, `W02_charpentes-passerelles-bois_12_v2_hors-commande.png`, `W02_objets-decor-cristal_15_v2_hors-commande_lierre.png` (lierre vert à retirer), `W03_mecanismes-pieges_20_v2_hors-commande.png`, `W03_objets-decor-foret-mecanique_30_v2_hors-commande.png`, `06-ennemis/EN05_eclatillon_reactions_12_v2_hors-commande_signes-a-retirer.png` (étoiles et signes à retirer).
+
+**Écartées** (`99-ecartes-ne-pas-utiliser/`) : X11 et X12 (toits bleus, bannières violettes : le violet est réservé au danger), X13 (bannières violettes, portail plein), X14 et X15 (couches fondues en un panorama, percé de trous transparents), X16 et X17 (fond noir), X18 et X19 (fond blanc, doublon).
+
+**Leçons** : écrire « toits cuivre, fanions pêche, aucun violet » dans les prompts du village ; une couche de parallaxe par image ; demander les extrémités et le dessous dans un kit de terrain.
+
+**Bilan de la phase 3 :** décor des deux mondes **complet**. **Restent à générer** (prompts dans `prompts-chatgpt.md`) : ennemis EN06 à EN12 (§ 3.3), gardiens Prismal et Brindacier, concept puis planches B à J (§ 3.4), pièges P09 + P10, P11 à P13, P14 + P15 et effets FX03 + FX04 (§ 3.5), cartes C07 et C08 et voile de portail FX30 (§ 3.6, nouveaux).
+
+Les originaux restent dans `assets-v2.30/phase-3/new-assets/`.
+
+---
+
+# 13. Assets manquants, par priorité
+
+## Phase 0 — prototype gris
+
+Aucun asset : rectangles colorés.
+
+**État au 8 décembre 2026 : fait, directement avec les vrais graphismes** (dossier `jeu/`, version 0.1.0, React + Vite + TypeScript + Phaser 4). Moteur à pas fixe 60 Hz, collisions AABB, plateformes traversables, saut variable, coyote time, mémoire d'appui, glissade, roulade (sur le plat), plané (désactivé par défaut, débloqué en W01-06), lanterne, vigueur, balises, réapparition, caméra, parallaxe. Panneau de réglage en direct (touche T) pour valider les valeurs du § 5. Clavier et tactile ; écran « Tourne ton téléphone » ou « Agrandis la fenêtre » quand l'écran est trop petit.
+
+**Reste à valider par le jeu :** les valeurs du § 5 (mesuré : saut complet 93 u, 0,70 s, portée 158 u), la fluidité sur téléphone.
+
+## Phase 1 — tranche verticale W01 (à produire en premier)
+
+**Déjà disponible en v2 (§ 12) :** panda — PL01 course, PL03 marche, PL04 démarrage-freinage, PL05 saut, PL06 réception, PL07 accroupi, PL08 glissade, PL11 accrochage, PL12 lanterne, PL14 rebond, PL15 choc, PL16 épuisement, PL17 réapparition, PL18 victoire, PL25 pousser, PL26 roulade (A et B) ; terrain — TL01 kit W01, TL02 plateformes fines, TL06 terre cassable ; parallaxe W01-13 (4 couches) ; objets — O01/O02 lucioles, O03 fragments, O04 pétale de vigueur, O05 balise, O06 portail (cadre et animation), P05 fleur élastique ; interface — UI07 lotus de vigueur, UI08 compteurs, UI10 anneau de lanterne, UI17 contrôles tactiles ; effet — FX28 traînée de roulade ; illustration — A05 chargement.
+
+**État au 8 décembre 2026 :** le niveau W01-01 « Sentier des lucioles » est jouable du départ au portail, avec 14 animations du panda découpées (`jeu/tools/slice-sprites/`, lancé par `npm run assets`), le terrain TL01, les plateformes TL02, la parallaxe W01-13, les lucioles, les fragments, la balise, le portail, la fleur élastique, la terre cassable (passage secret révélé par la lanterne), la Roncebulle (avertissement, mise à l'abri) et le lotus de vigueur. Pas encore dans le jeu : escargot, papillon, ronces, liane, pentes, accrochage, grimpe, pousser (les sons sont arrivés avec la 0.3.0).
+
+| Ordre | Lot | Pourquoi |
+|---|---|---|
+| 1 | **Découpe** des sources v2 et de PL02, PL09, PL10 ; correction de teinte de PL26 ; seuillage du voile de TL01 | Tout est prêt pour un prototype jouable |
+| 2 | ✅ **EN01 Roncebulle** complète (roulement, avertissement, mise à l'abri, dans `06-ennemis/`) ; reste à recadrer les marques Lumina des autres planches | Fait |
+| 3 | **W01-13 parallaxe** : rendre le ciel et la couche 2 raccordables ; **W01-14 avant-plan** : détourer le faux damier de `W01-14_…_v2b_FAUX-DAMIER` | Presque complet |
+| 4 | O11 levier et O12 plaque (dans `OBJ05`) ; décors W01 à détourer dans `DEC-W01_…_a/b` | Partiellement disponibles |
+| 5 | Recadrer badge et logo de P07, P08, W01-08 ; vérifier le raccord de la liane | Disponibles (§ 12.3) |
+| 6 | ✅ EN02 escargot de mousse, EN03 papillon | Fait |
+| 7 | ✅ FX01, FX02, FX06, FX07, FX09, FX10 (FX08 glissade : reprendre FX06) | Fait |
+| 8 | ✅ UI01–UI04, UI08, UI10, UI17 | Partiels |
+| 9 | ✅ AU01 menu, AU02 musique W01, AU03 gardien, AU05–AU12 bruitages | Dans le jeu depuis la 0.3.0 (`npm run audio`) ; choix par défaut, **à écouter et à ajuster** (§ 14.20.4) |
+
+## Phase 2 — campagne W01
+
+**Prompts prêts à l'emploi, avec les images de référence : § 14.21, et pour toutes les phases 2 à 5 : `prompts-chatgpt.md` (fichier à donner tel quel à ChatGPT).**
+
+**État au 8 décembre 2026 (tri § 12.6) : presque tout est généré et validé.** Disponibles : G01 Sylvandre (concept et planches B à J), EN04 Branchotin, animaux décoratifs, W01-02, W01-03, W01-04, W01-05, W01-09, W01-11, W01-15, TL04, TL05, TL07, TL08, TL09, O07 à O14, O17, O18, O25, P01 à P04, P06, PL13, PL19, PL23, FX05, FX08, FX11 à FX17, FX29, UI11, UI20, icônes I01, I03, I05, I09 à I12, C01, C03, C06. **Plus rien à générer** depuis le tri du § 12.7 (I02, I04, I06, I07, I08, A04 et A19 image 2 sont là). **Reste à faire sans génération :** détourage de W01-14.
+
+**Intégration dans le jeu (`jeu/` version 0.2.0, 8 décembre 2026 ; 0.2.1 : titre « Red Panda & the Lost Lanterns » sur l'écran de chargement ; 0.2.2 : titre en haut de cet écran).** Les planches validées sont découpées par `npm run assets` et utilisées :
+
+- **Carte du monde 1** (C06 version b, pastilles C01 à C03) : dix clairières, niveaux 1, 2 et 10 jouables, déblocage en chaîne, distinctions UI20 et meilleur temps par niveau, progression gardée dans le navigateur.
+- **W01-01 habillé** : arbres W01-03 à l'arrière-plan, végétation W01-04, champignons W01-05, ruines W01-11, animaux décoratifs, brume TL08 au fond des vides, panneau O17, pierre-indice O18, coffre O07, blocs aux racines dorées TL09 pour le passage secret.
+- **W01-02 « Les racines dorées »** (nouveau) : coffre, îlot mobile P01 au-dessus d'un bassin TL05, Branchotin EN04 (avertit puis charge), plateformes fragiles P03, plateforme suspendue P02, levier O11 et porte O14, plateformes lumineuses P04 allumées par la lanterne, grotte secrète TL09 avec le coffre du fragment 3.
+- **W01-10 « Le sanctuaire de Sylvandre »** (nouveau) : arène W01-15, gardien G01 (marche, avertissement, frappe-racine, balayage, secoue-bois, récupération, apaisement), trois relais O09 à rallumer pendant qu'il reprend son souffle, portrait G01-J sur l'écran de fin. Ses images ne sont chargées qu'à l'entrée de l'arène.
+- **Panda** : PL13 (actionner), PL19 (ouvrir un coffre), PL23 (célébration d'une réussite sans faute).
+- **Effets** : FX05 (plané), FX08 (glissade), FX11 (portail), FX12 (passage secret), FX13 (explosion des blocs), FX14 et FX15 (apaisement, restauration), FX16 (confettis de feuilles), FX17 (coffre), FX29 (mise à l'abri).
+- **Interface** : écran de chargement A05 (16:9, et 9:16 derrière « Tourne ton téléphone »), numéro de version, icône de lanterne UI11, boutons I01, commandes tactiles I10 avec un bouton « interagir », A12 sur l'écran de résultats, A14 sur l'écran de pause.
+
+**Version 0.3.0 du jeu (8 décembre 2026) — accueil, histoire et sons :**
+
+- **Écran d'accueil** : titre, « Jouer », « Histoire », « Réglages ». Depuis la 0.3.1, à la demande de l'auteur, son fond est l'illustration **A05** (l'ancienne image de chargement) et l'écran de chargement montre **A04**.
+- **Introduction** (A19, quatre images en fondu, une phrase par image) : montrée au premier « Jouer », rejouable par « Histoire », passable à tout moment.
+- **Sons** : 37 effets (pas, saut, réception, glissade, roulade, lucioles dont le son monte quand on les enchaîne, fragment, balise, lanterne, coffre, levier, porte, plateformes fragiles et lumineuses, passage secret, mur brisé, chute, eau, choc, reprise, Branchotin, mise à l'abri, gestes de Sylvandre, relais, victoire, interface) et 3 musiques (menu AU01, forêt AU02, gardien AU03), préparés par `npm run audio` depuis `audio/` (M4A, effets à la même crête, musiques à −18 LUFS). La musique suit l'écran et baisse en pause et sur les résultats.
+- **Réglages** : volume de la musique et des effets, coupure du son, **crédits audio obligatoires** (Retro Indie Josh CC BY 4.0, SamWritesMusic, TimGM6mb, packs d'effets). Le réglage de la physique reste sur la touche T.
+- **Icônes** : engrenage et haut-parleur (I08), carte (I04), rejeu et chronomètre (I02).
+- **Finitions** : pourcentage sous la barre de chargement ; le panda des cartes Pause et Résultats est posé en bas de l'écran, à cheval sur le coin de la carte ; contour sombre sur les parois des blocs de terre ; l'herbe du fond d'un passage secret n'apparaît qu'une fois les blocs effrités.
+
+**Version 0.4.0 du jeu — habillage de l'interface.** Les fenêtres (pause, résultats, réglages, chargement d'un monde, erreur) sont des parchemins à cadre de bois (UI03, étiré en neuf morceaux) coiffés d'un bandeau vert (UI04) ; les boutons de l'accueil, de l'introduction, de la carte et des fenêtres sont les boutons de bois UI01 et UI02 (principal doré, secondaire brun, version grisée pour un bouton inactif). Tout passe par le composant `Card` et par cinq images découpées par `npm run assets` (`btn_primary`, `btn_secondary`, `btn_off`, `panel`, `ribbon`). Sur la carte des résultats, le panda est à gauche de la fenêtre. Nouvelle commande `npm run dev:tel` : le jeu est servi sur le Wi-Fi local (port 5184) pour l'essayer sur un téléphone.
+
+**Version 0.4.1 — porte du rempart (W01-02).** Le passage derrière une porte n'est plus un bandeau noir : son fond est la terre du rempart, dans l'ombre. Le levier est plus grand et une lueur ambre bat derrière lui tant qu'il n'a pas servi ; devant une porte fermée, le jeu affiche « Porte fermée : cherche le levier ». En 0.4.2, la porte est centrée sous le rempart, avec un renfoncement d'une tuile de chaque côté.
+
+**Version 0.5.0 — installation et plein écran.** Comme dans Gemmora Blast et Lumélia Tile, une fenêtre « Installe le jeu » est posée en bas de l'accueil jusqu'à ce que le joueur installe le jeu ou la ferme : bouton « Installer » sur Chrome et Edge, consigne « Partager puis Sur l'écran d'accueil » sur Safari (iPhone, iPad) ; les réglages gardent un bouton « Installer ». Le jeu installé s'ouvre en plein écran et en paysage (`public/manifest.webmanifest`). Sans installation : bouton rond « plein écran » sur l'accueil, case dans les réglages, et passage automatique au toucher de « Jouer » sur un écran tactile. L'installation n'est proposée par le navigateur que sur une adresse https (ou localhost).
+
+**Version 0.6.0 — hors ligne, icônes, téléphone.** Un service worker (`src/sw.ts`, vite-plugin-pwa et Workbox comme dans Gemmora Blast) garde tout le jeu sur l'appareil, environ 18 Mo : il se joue sans réseau, et une nouvelle version s'installe en recharge automatique hors d'un niveau. Les icônes viennent des deux images A03 (§ 12.9), fabriquées par `npm run icons` ; la silhouette blanche est prête pour les notifications, qui n'existent pas encore (il faudra un serveur de rappels). Sur téléphone, la caméra des niveaux se rapproche (× 1,3 dans cette version, × 1,6 depuis la 0.7.0) pour que le panda et le décor restent lisibles ; l'arène du gardien garde sa vue entière.
+
+**Version 0.7.0 — confort sur téléphone.** Après essai sur un téléphone Android couché (environ 915 × 412) : dans un niveau, la scène n'est plus limitée au 16:9, elle occupe toute la largeur de l'écran (jusqu'à 2,4:1) et la caméra se rapproche jusqu'à × 1,6 (`applyView` dans `LevelScene.ts`). Le bouton de saut est une flèche vers le haut ; chaque bouton tactile suit ses propres doigts (avancer et sauter ensemble), sa zone sensible dépasse son dessin, et un appui bref sur le saut donne un vrai saut. Les fenêtres (pause, résultats, réglages) passent en version compacte dès que l'écran est bas, et non plus seulement étroit : elles ne sont plus rognées, et le panda reste à côté de la fenêtre sur un téléphone couché. Le portail de fin de niveau descend derrière l'herbe (plus de bande de fond sous sa lueur). Règle à garder : tout élément posé par-dessus le jeu se mesure avec la hauteur de la scène autant qu'avec sa largeur.
+
+**Version 0.7.1 — plateformes lumineuses expliquées.** Devant le vide du niveau 2, les contours en pointillé ont été pris pour des îlots manquants : la pierre-indice gravée ne suffit pas. Quand une plateforme éteinte est à portée de lanterne, le jeu affiche « Lanterne : fais apparaître la plateforme » et, sur écran tactile, le bouton de la lanterne bat. Règle à garder : une mécanique nouvelle s'annonce par une invite écrite la première fois, pas seulement par un pictogramme.
+
+**Version 0.8.0 — herse et fenêtres de téléphone.** La porte O14 du niveau 2, dessinée de face, était prise pour une entrée : une herse (O26, deux états) barre maintenant le passage ; le levier allume son médaillon, puis elle monte dans le plafond du rempart. Sur un téléphone couché, les fenêtres (pause, résultats, réglages) étaient trop basses et leurs boutons trop minces : leurs tailles suivent la hauteur de la scène (`cqh`), pour garder l'épaisseur d'un pouce.
+
+**Version 0.9.0 — grottes de cristal et village perché.** Un système de thèmes (`THEMES` dans `LevelScene.ts`, champ `theme` du niveau) donne à chaque monde ses images : parallaxe, bande de sol, remplissage, embouts, dessous des blocs suspendus, planches, eau, bloc cassable, portail, teintes. Deux niveaux : **W02-01 « La galerie des échos »** (pointes au sol et au plafond, Éclatillon qui s'illumine puis bondit, bassin, plateformes lumineuses) et **W03-01 « Les passerelles du matin »** (passerelles sur le vide, planches fragiles, plateforme suspendue, décor qui pend au premier plan). La carte montre trois mondes, avec des flèches pour passer de l'un à l'autre ; le premier niveau de chaque monde est ouvert d'emblée tant que les mondes sont en construction. **Provisoire :** portails sans animation (cadre et lueur, en attendant FX30), cartes des mondes 2 et 3 posées sur le fond d'arène (C07, C08), musique de la forêt, Branchotin à la place des ennemis du village.
+Sur téléphone, le saut « ne répondait pas » une fois sur deux sur les plateformes fragiles : le pouce gauche débordait sur la flèche du bas, et bas + saut faisait traverser la plateforme. Les trois flèches forment maintenant une seule zone où « bas » ne se déclenche que si le doigt s'y pose ; bas + saut ne traverse plus que les vraies planches ; sur écran tactile, le saut est mémorisé 70 ms de plus et pardonné 50 ms de plus après un bord. La plateforme suspendue portait le panda 5 u au-dessus de sa mousse : ligne de marche corrigée. Au village, le bout arrondi des passerelles porte vraiment (20 u, `capStand`) et les planches fragiles sont séparées du plancher par un vide net : ce qu'on voit est ce sur quoi on marche. Le découpeur fond les raccords en couleurs prémultipliées (plus de voile sombre au bord des couches de fond).
+
+**Version 0.10.0 — plané dès le début.** Demande d'un « super saut » par double appui : un second appui arrive forcément en l'air, et le guide prévoyait déjà le plané pour aller plus loin. Décision du 8 décembre 2026 : le plané est ouvert dès le premier niveau (il l'était au niveau 6, § 4), et il n'y aura **pas de second saut en l'air**. En l'air, garder Saut appuyé : portée d'environ 290 u au lieu de 117 u pour un saut bref. Le jeu l'explique par écrit après le premier saut, et le bouton de saut bat, jusqu'à ce que le joueur ait plané une fois. Les vides des niveaux existants ont été réglés sans plané : ils restent franchissables sans lui, et sont plus faciles avec ; les prochains niveaux pourront en demander. Les cadres parchemin reçoivent un fond sous leurs raccords (filet visible de chaque côté sur téléphone) ; en 0.10.1, les boutons de bois et le bandeau de titre aussi (le milieu de leur image glissé sous le raccord).
+
+**Version 0.11.0 — planés comptés.** Pour garder leur difficulté aux premiers niveaux, le plané y est donné en petit nombre : **2 par niveau** dans W01-01 et W01-02 (et dans les niveaux 3 à 5 quand ils existeront), illimité à partir de W01-06 « Le vallon des vents », où le guide prévoyait son déblocage, et dans les mondes suivants. En nombre limité, il faut rappuyer sur Saut en l'air et garder appuyé (tenir le bouton depuis le sol ne dépense rien) ; la charge part après 0,2 s de plané et toutes sont rendues à chaque réapparition. Le HUD montre une plume par plané (icône I07), grisée une fois dépensée. Le panneau « Tourne ton téléphone » (ou « Agrandis la fenêtre ») n'apparaît plus qu'après le chargement ; pendant celui-ci, l'écran de chargement couvre toute la page.
+
+**Version 0.12.0 — plus de bandes noires sur téléphone.** Sur un téléphone couché (environ 2,2:1), les menus restaient en 16:9 entre deux bandes noires, et les niveaux s'arrêtaient avant l'encoche de la caméra. L'accueil, l'introduction, la carte et le chargement occupent maintenant toute la largeur, comme les niveaux, et la scène passe sous l'encoche ; seuls les boutons et compteurs proches d'un bord s'en écartent. Sur la carte, les pastilles restent sur leurs clairières (calque à la forme de l'image) et le titre passe au centre. L'arène du gardien reste en 16:9 (son décor est une illustration fixe) : son image floutée remplit les marges. Dans les menus, les illustrations sont donc environ 25 % plus grandes ; dans les niveaux, la taille du panda dépend de la hauteur de l'écran, déjà toute utilisée : on voit seulement un peu plus de décor sur le côté.
+
+**Version 0.13.0 — plus de bouton qui reste enfoncé, écran qui reste allumé.** Sur téléphone, la flèche pour avancer restait parfois enfoncée : le panda continuait tout seul. Chaque bouton attendait son propre « doigt levé », et le téléphone ne l'envoie pas toujours (deux pouces levés presque ensemble, geste du système au bord de l'écran). Les boutons relisent désormais, à chaque événement tactile de la page, la liste des doigts réellement posés : un doigt qui n'y est plus est relâché, même si son événement s'est perdu ; tout est relâché quand la page perd la main ou quand les boutons quittent l'écran. Même défaut au clavier sur Mac : une touche tenue pendant un raccourci avec Cmd (capture d'écran, changement de fenêtre) n'envoie jamais son relâchement ; dès que Cmd entre en jeu, toutes les touches sont lâchées. Enfin, le téléphone ne se met plus en veille tant que le jeu est affiché (« Screen Wake Lock » : Chrome et Edge sur Android, Safari à partir d'iOS 16.4). Cette fonction n'existe que sur une adresse sûre (https ou `localhost`) : elle n'agit donc pas sur l'adresse Wi-Fi de `npm run dev:tel`. La version 0.13.1 ajoute `npm run dev:tel:https` (port 5186, certificat fabriqué sur place, avertissement à accepter une fois sur le téléphone) pour essayer ces fonctions avant la publication. La version 0.13.2 fabrique ce certificat au nom de l'adresse Wi-Fi de l'ordinateur (le premier, au nom d'un autre site, restait bloqué sur l'avertissement de l'iPhone) et le sert à l'adresse `/certificat-test.crt` pour l'installer sur le téléphone. La version 0.13.3 agrandit le titre de l'écran de chargement (de 5 à 8,4 % de la largeur) et le descend dans le ciel vide, à droite du panda ; téléphone debout, il passe de 11 à 14,5 % de la largeur et descend dans la trouée de lumière, entre les lanternes et les oreilles du panda. La version 0.13.4 remonte la barre de chargement et son pourcentage, qui collaient au bas de l'écran ; téléphone debout, la barre est aussi plus large. La version 0.13.5 supprime pour de bon le trait de chaque côté des boutons de bois : le fond glissé sous les raccords en 0.10.1 était un élément à part, posé sous l'ombre du bouton, et l'ombre passait par la fente ; il fait maintenant partie de l'élément qui dessine le bouton (même remède pour le bandeau de titre). Contrôle fait sur des captures au pixel près, à six tailles et densités d'écran. À confirmer sur le téléphone : le bouton d'avance (le défaut ne se reproduit pas sur ordinateur) et, à l'adresse https, l'écran allumé.
+
+**Habillage restant (à générer) :** treize prompts dans `prompts-chatgpt.md` § 2.11 : fenêtres sombres étirables UI21, frontons et plaques UI22, bouton vedette UI23, curseurs et interrupteurs UI24, barre de progression UI25, touches et bulle d'action UI26, bandeau de récit UI27, jauge du gardien UI28, ornements UI29, emblèmes de réussite UI30, luciole d'attente UI31, icônes de fenêtre I13, logo-titre A02. D'ici là, curseurs, cases, barre de chargement et HUD restent dessinés par le code.
+
+**Validés mais pas encore utilisés :** caisse runique O25 (pousser n'existe pas encore), bords de vide TL04 (en surplomb : à poser seulement là où le sol s'arrête vraiment, pour ne pas tromper sur la collision), dalles TL07, sceau O08, prisme O10, poulie O13, tronc oscillant P06, ponts W01-09, icônes de boutique, de statistiques, de données, de pouvoirs (I07), de modes (défi, ami, zen), illustration A04 en portrait. Poids de `public/assets/` : 16 Mo, dont 5 Mo de sons (les musiques sont lues en flux, les images de l'introduction à la demande) ; le premier chargement reste au-dessus du budget de 6 Mo, à réduire avant publication (qualité WebP, chargement par monde). **Avant toute publication :** relire `audio/CREDITS.md` et ne jamais mettre le dossier `audio/` ni `jeu/public/assets/audio/` dans un dépôt public.
+
+**Liste d'origine :** **TL03 pentes** (fabriquées à partir de TL01 par cisaillement, angles exacts ; plus de génération nécessaire), W01-01 à W01-15 complets, EN02–EN04, G01 Sylvandre (10 lots), O07–O14, O17, O18, O25, P01–P04, P06, PL13, PL16, PL19, PL25, interface complète, carte C01–C06, A04, A05, A12, A19.
+
+## Phase 3 — W02 et W03
+
+Tilesets, décors, parallaxes, EN05–EN12, G02, G03, P09–P15, FX03, FX04.
+
+**État au 8 décembre 2026 (§ 12.8 et § 12.10) :** décor des grottes de cristal (W02) et du village perché (W03) complet, Éclatillon (EN05) validé ; premier niveau de chaque monde en jeu depuis la 0.9.0. Restent les ennemis EN06 à EN12, les gardiens Prismal et Brindacier, les pièges P09 à P15, les effets FX03 + FX04, les cartes C07 et C08 et le voile de portail FX30.
+
+## Phase 4–5
+
+Publication PWA (A01, A03, A23, icônes), puis W04, W05, EN13–EN20, G04, G05, tenues, saisons, ENV.
+
+---
+
+# 14. Prompts de génération
+
+## 14.1 Mode d'emploi
+
+1. Choisir le **préambule** adapté (§ 14.2) et le copier.
+2. Ajouter le **bloc de contenu** du lot.
+3. Joindre l'image de référence indiquée : `REF01` pour tout lot avec le panda, plus `REF06` pour une animation de gameplay (voir § 11.5).
+4. Générer une planche par lot, vérifier avec la check-list du § 16, puis découper.
+
+Les prompts sont en français ; si l'outil comprend mieux l'anglais, traduire le prompt complet sans rien retirer.
+
+## 14.2 Préambules
+
+### PRÉAMBULE-PANDA
+
+```text
+Créer uniquement la planche décrite ci-dessous pour un jeu de plateforme 2D original à défilement horizontal. Reprendre STRICTEMENT le personnage, les couleurs et le rendu des images de référence jointes : petit panda roux anthropomorphe chibi bipède, tête très volumineuse, corps compact, pelage orange cuivré chaud et doux (pas orange fluo), masque facial, joues et intérieur des oreilles crème, grands yeux bruns brillants, truffe noire ; lunettes d'aviateur en bronze à verres turquoise relevées sur le front avec sangle de cuir brun ; foulard vert mousse noué avec une petite feuille jaune brodée ; tunique crème courte, ceinture de cuir brun à boucle dorée, sacoche de cuir brun sur la hanche avec UNE SEULE petite lanterne dorée allumée accrochée ; bras, mains et jambes brun chocolat ; grande queue touffue annelée rouille et crème, aussi longue que le corps, même nombre d'anneaux sur chaque pose. Style 3D stylisé de figurine en peluche douce, fourrure fine et mate visible, volumes arrondis, couleurs chaudes à saturation modérée identiques à la référence, éclairage doux venant du haut à gauche, sans contour noir épais, sans facettes low-poly. Vue de profil strict orientée vers la droite, caméra orthographique identique pour toutes les poses, même échelle, pieds posés sur la même ligne horizontale invisible. Grille régulière de cellules identiques, un personnage entier par cellule, marges d'au moins 16 px, rien de coupé. PNG haute définition, vrai fond transparent, sans halo, sans ombre au sol, sans poussière, sans traits d'effet, sans symboles flottants, sans texte, sans décor, sans autre objet. Aucune ressemblance avec un personnage ou un élément de Super Mario Bros, Sonic ou d'une autre licence.
+```
+
+### PRÉAMBULE-OBJET
+
+```text
+Créer uniquement la planche décrite ci-dessous pour un jeu de plateforme 2D original à défilement horizontal, univers féerique « forêt des lucioles ». Style 3D stylisé doux assorti à un panda roux en peluche : volumes arrondis, matières lisibles (bois, mousse, pierre, bronze, cristal), couleurs saturées mais hiérarchisées, éclairage doux du haut à gauche, sans contour noir épais. Vue latérale stricte (profil), pas de perspective isométrique ni trois quarts. Chaque élément isolé, entier, centré dans une cellule identique d'une grille régulière, marges d'au moins 16 px. PNG haute définition, vrai fond transparent, sans halo externe, sans ombre portée, sans texte, sans décor de fond. Aucun bloc, champignon, tuyau, pièce, anneau ou étoile rappelant Super Mario Bros, Sonic ou une autre licence.
+```
+
+### PRÉAMBULE-TUILE
+
+```text
+Créer uniquement le kit de terrain décrit ci-dessous pour un jeu de plateforme 2D à défilement horizontal. Terrain vu strictement de profil, en coupe latérale, comme une tranche de sol : surface de marche parfaitement horizontale en haut, matière visible en dessous. Style 3D stylisé doux et peint, assorti à un panda roux en peluche, éclairage doux du haut à gauche, aucune perspective isométrique, aucune face supérieure visible en plongée. Les bords gauche et droit de chaque module répétable doivent se raccorder sans couture quand on les met bout à bout. Aucune ombre qui déborde, aucun élément qui dépasse de la cellule sauf indication. PNG haute définition, vrai fond transparent, sans texte, sans personnage, sans décor de fond.
+```
+
+### PRÉAMBULE-FOND
+
+```text
+Créer UNE seule couche de décor de fond pour la parallaxe d'un jeu de plateforme 2D à défilement horizontal. Format paysage large, horizon identique pour toutes les couches du même monde, aucun sol jouable, aucun personnage, aucun objet interactif, aucun texte. Style peint 3D stylisé doux, assorti à un panda roux en peluche, éclairage du haut à gauche. Les bords gauche et droit de l'image doivent se raccorder sans couture pour une répétition horizontale. Contraste et saturation réduits par rapport au premier plan pour que les plateformes restent lisibles.
+```
+
+### PRÉAMBULE-FX
+
+```text
+Créer uniquement la séquence d'effet visuel décrite ci-dessous pour un jeu de plateforme 2D. Effet isolé, sans personnage ni décor, centré sur le même point pivot dans chaque cellule d'une grille régulière, lecture de gauche à droite puis ligne suivante. Style lumineux doux et féerique assorti à un panda roux en peluche, couleurs ambre, or et crème sauf indication. PNG haute définition, fond réellement transparent ; les dégradés d'alpha font partie de l'effet mais aucun voile ou aplat ne remplit la cellule. Pas de flash plein écran, pas de texte.
+```
+
+### PRÉAMBULE-UI
+
+```text
+Créer uniquement les éléments d'interface décrits ci-dessous pour un jeu mobile de plateforme 2D féerique. Matières : bois miel, vert sapin, bronze patiné, ambre ; formes arrondies, rendu 3D stylisé doux, éclairage du haut à gauche. Éléments isolés, entiers, alignés sur une grille régulière, marges d'au moins 16 px. Aucun texte, aucun chiffre, aucune lettre. PNG haute définition, vrai fond transparent, sans ombre portée externe. Aucune ressemblance avec l'interface de Super Mario Bros, Sonic ou d'un autre jeu existant.
+```
+
+## 14.3 Mascotte et références (préambule PANDA, sauf mention)
+
+**M03 — Expressions**
+```text
+Planche de six têtes et bustes du panda, vue trois quarts face, grille 3×2 : neutre, heureux, déterminé, surpris, inquiet, triste. Même taille de tête, mêmes accessoires, aucun symbole flottant.
+```
+
+**M06 — Accessoires séparés** (préambule OBJET)
+```text
+Planche de huit accessoires du panda roux aventurier, SANS le personnage, grille 4×2, vue de face : lunettes d'aviateur bronze à verres turquoise avec sangle, foulard vert mousse à feuille jaune brodée, tunique crème courte, ceinture de cuir brun à boucle dorée, sacoche de cuir brun, petite lanterne dorée allumée, paire de gants brun chocolat, paire de pieds brun chocolat. Mêmes couleurs et matières que l'image de référence jointe.
+```
+
+**M08 — Poses promotionnelles**
+```text
+Deux illustrations séparées du panda en pied, vue trois quarts face : 1) salut de la main, grand sourire ; 2) explorateur qui tient sa lanterne en l'air et regarde au loin. Cette fois la vue trois quarts est autorisée. Fond transparent.
+```
+
+**M09 — Profils de gameplay** (déjà couvert par REF01 ; à régénérer seulement si besoin)
+```text
+Deux poses debout neutres du panda, profil strict droit et profil strict gauche, côte à côte, même hauteur, pieds sur la même ligne, sacoche et lanterne sur leur côté réel.
+```
+
+## 14.4 Animations du panda (préambule PANDA + bloc)
+
+> **État des lots :** ✅ v2 = fait, ne pas régénérer · 🔁 = source existante trop vive ou en trois quarts, à régénérer en v2 (méthode § 11.5, joindre l'ancienne planche comme référence de poses) · « source existante » = conforme, à régénérer seulement si la découpe échoue.
+
+**PL01 — Course, 8 phases** — ✅ v2 (`PL01_course_8_v2_src.png`). Prompt conservé pour mémoire ; si une nouvelle version est nécessaire, ajouter : « Sur la deuxième ligne, la jambe en avant est l'autre jambe que sur la première ligne : l'alternance gauche/droite doit être visible. »
+```text
+Exactement HUIT poses formant une boucle de course sur place, grille 4×2, lecture de gauche à droite puis deuxième ligne : 1 contact pied droit devant, 2 amorti, 3 passage de la jambe gauche, 4 poussée avec envol, 5 contact pied gauche devant, 6 amorti, 7 passage de la jambe droite, 8 poussée avec envol. Bras en opposition des jambes, tête stable, légère ondulation de la queue, du foulard et de la sacoche. La boucle doit être fluide entre la pose 8 et la pose 1.
+```
+
+**PL02 — Attente** (source existante)
+```text
+Six poses d'attente immobile, grille 3×2, boucle : respiration douce (le torse monte puis descend), un clignement sur la pose 4, léger balancement de la queue, pieds fixes, bouche neutre.
+```
+
+**PL03 — Marche** — ✅ v2 (`PL03_marche_8_v2_src.png`). Prompt conservé pour mémoire.
+```text
+Huit poses de marche, grille 4×2, boucle : contact, amorti, passage, poussée pour chaque jambe ; pas courts, bras opposés, queue qui équilibre.
+```
+
+**PL04 — Démarrage et freinage** — ✅ v2 (`PL04_demarrage-freinage_6_v2_src.png`). Prompt conservé pour mémoire ; en cas de nouvelle version, préciser « pantalon brun foncé, pas de short orange ».
+```text
+Six poses, grille 3×2. Ligne 1 démarrage : inclinaison vers l'avant, premier pas, accélération. Ligne 2 freinage : pieds en appui vers l'avant, corps penché en arrière, retour debout. Aucune poussière.
+```
+
+**PL05 — Saut** — ✅ v2 (`PL05_saut_8_v2_src.png`). Prompt conservé pour mémoire.
+```text
+Huit poses de saut, grille 4×2 : précompression, poussée, décollage, montée, sommet, début de descente, chute, pré-réception. Pas de sol, pas de traînée, pas de poussière. Le personnage reste à la même position dans chaque cellule.
+```
+
+**PL06 — Réception** — ✅ v2 (`PL06_reception_4_v2_src.png`). Prompt conservé pour mémoire.
+```text
+Quatre poses, grille 2×2 : contact au sol, compression des jambes, redressement, retour à la posture de course.
+```
+
+**PL07 — Accroupissement** — ✅ v2 (`PL07_accroupi_4_v2_src.png`, pose basse à 64 %). Prompt conservé pour mémoire ; « la moitié de la hauteur » est irréaliste avec une tête aussi grosse : viser 60 à 65 %.
+```text
+Quatre poses, grille 2×2 : 1) debout ; 2) en train de s'accroupir, genoux pliés ; 3) ACCROUPI TRÈS BAS : genoux complètement pliés, fesses presque au sol, buste penché en avant, tête rentrée dans les épaules, la silhouette totale fait seulement la MOITIÉ de la hauteur debout, queue plaquée contre le dos ; 4) début de redressement. La pose 3 est tenue en jeu pour passer sous un obstacle bas : elle doit être nettement plus basse qu'une simple flexion. Lunettes, sacoche et lanterne conservées.
+```
+
+**PL08 — Glissade** — ✅ v2 (`PL08_glissade_6_v2_src.png`). Prompt conservé pour mémoire.
+```text
+Six poses de glissade, grille 3×2 : élan, corps qui s'abaisse, glissade jambes en avant corps très bas, glissade tenue, ralentissement, retour debout. Aucune poussière (l'effet est séparé).
+```
+
+**PL09 — Plané** (source existante)
+```text
+Six poses de vol plané en boucle souple, grille 3×2 : bras ouverts, queue déployée à l'horizontale servant de balancier, foulard flottant vers l'arrière, léger battement de queue d'une pose à l'autre. Aucune aile ajoutée.
+```
+
+**PL10 — Grimper** (source existante)
+```text
+Six poses de grimpe en boucle, grille 3×2, vue de dos légèrement tournée vers la droite : mains et pieds alternés qui saisissent une prise invisible. Ne pas dessiner la liane (asset séparé).
+```
+
+**PL11 — Accrochage au rebord** — ✅ v2 (`PL11_accrochage-hisser_6_v2_src.png`). Prompt conservé pour mémoire.
+```text
+Six poses, grille 3×2 : saisie d'un rebord invisible au-dessus de la tête avec les deux mains, suspension avec jambes pendantes, traction, coude sur le rebord, jambe qui monte, debout sur le rebord. Mains toujours à la même hauteur dans les poses 1 à 4. Pas de plateforme dessinée.
+```
+
+**PL12 — Impulsion de lanterne** — ✅ v2 (`PL12_lanterne_6_v2_src.png`, une seule lanterne). Prompt conservé pour mémoire.
+```text
+Six poses, grille 3×2 : la main décroche la lanterne de la sacoche, la lève devant le visage, la tend vers l'avant bras tendu, la tient brandie (pose d'action), la ramène, la raccroche à la sacoche. UNE SEULE lanterne visible sur chaque pose : quand elle est dans la main, la sacoche n'en porte pas. Aucun rayon ni éclat dessiné (l'effet est séparé).
+```
+
+**PL13 — Interaction** (source existante)
+```text
+Quatre poses, grille 2×2 : regard vers l'avant, patte tendue vers l'avant à hauteur de poitrine, patte qui actionne, retour. Pas de levier ni d'objet dessiné, pas de symbole.
+```
+
+**PL14 — Rebond sur fleur** — ✅ v2 (`PL14_rebond_4_v2_src.png`, sans fleur). Prompt conservé pour mémoire.
+```text
+Quatre poses, grille 2×2 : réception accroupie compressée, extension explosive bras levés, envol jambes repliées et grand sourire, début de chute. Pas de fleur dessinée.
+```
+
+**PL15 — Choc** — ✅ v2 (`PL15_choc_4_v2-profil_src.png`). Prompt conservé pour mémoire.
+```text
+Quatre poses, grille 2×2 : surprise yeux grands ouverts, recul en arrière bras devant le visage, déséquilibre sur un pied, récupération debout. Ton doux, aucune blessure, aucun symbole ni étoile.
+```
+
+**PL16 — Épuisement doux** — ✅ v2 (`PL16_epuisement_6_v2_src.png`). Prompt conservé pour mémoire.
+```text
+Six poses, grille 3×2 : fatigue, épaules qui tombent, s'assoit lentement, assis la tête baissée, soupir, regard vers le haut résolu. Personnage entier, ton tendre, sans larmes appuyées.
+```
+
+**PL17 — Réapparition** — ✅ v2 (`PL17_reapparition_4_v2_src.png`). Prompt conservé pour mémoire.
+```text
+Quatre poses, grille 2×2 : accroupi en boule, se redresse, s'étire, prêt à repartir avec un sourire. Pas d'effet lumineux dessiné.
+```
+
+**PL18 — Victoire** — ✅ v2 (`PL18_victoire_8_v2_src.png`). Prompt conservé pour mémoire.
+```text
+Huit poses, grille 4×2 : bond de joie, poing levé, lanterne brandie vers le ciel, sourire yeux fermés, salut de la main vers l'avant, petite révérence, retour debout fier, pose finale mains sur les hanches. Pas de trophée, pas de confettis, pas de texte.
+```
+
+**PL19 — Ouverture de coffre**
+```text
+Six poses, grille 3×2 : s'accroupir devant un objet invisible, mains qui soulèvent un couvercle, émerveillement, mains qui prennent un objet invisible, le lève, sourire. Pas de coffre dessiné.
+```
+
+**PL20 — Attente longue** (source existante)
+```text
+Six poses, grille 3×2 : regarde à gauche puis à droite, bâille, s'étire, regarde la lanterne avec curiosité, retour à l'attente.
+```
+
+**PL21 — Courant ascendant**
+```text
+Six poses en boucle, grille 3×2 : porté vers le haut par un vent invisible, bras ouverts, queue et foulard soulevés vers le haut, jambes pendantes qui se balancent.
+```
+
+**PL22 — Activation lunaire**
+```text
+Six poses, grille 3×2 : lève la lanterne à deux mains au-dessus de la tête, yeux fermés concentré, la maintient, puis la redescend. Une seule lanterne. Aucun effet dessiné.
+```
+
+**PL23 — Célébration exceptionnelle**
+```text
+Huit poses, grille 4×2 : saut vrillé de joie, atterrissage, petite danse sur place, lanterne levée, clin d'œil final. Sans confettis ni texte.
+```
+
+**PL24 — Vues gauches** : uniquement si le miroir est refusé (D6). Reprendre chaque bloc PL ci-dessus en remplaçant « orientée vers la droite » par « orientée vers la gauche » et ajouter : « sacoche et lanterne restent du côté réel du corps du personnage ».
+
+**PL25 — Pousser** — ✅ v2 (`PL25_pousser_6_v2_caisse-a-separer_src.png` ; caisse à séparer). Prompt conservé pour mémoire.
+```text
+Six poses de poussée en boucle, grille 3×2 : corps penché en avant à 30°, deux mains tendues à plat contre une surface verticale invisible à droite, jambes en appui alternées qui poussent. Ne PAS dessiner la caisse : les mains s'arrêtent sur un plan vertical invisible au même endroit dans chaque cellule.
+```
+
+**PL26 — Roulade « Roulé-queue »** — ✅ v2 (`PL26_roulade_6_v2_src.png` pour PL26-A, `PL26-B_boule_2_v2_src.png` pour PL26-B). Prompts conservés pour mémoire.
+
+La roulade est produite en deux planches. La rotation de la boule n'est **pas dessinée image par image** : le moteur fait tourner le sprite de la boule en fonction de la vitesse, ce qui donne une rotation fluide à toutes les vitesses.
+
+*PL26-A — Entrée et sortie, 6 poses*
+```text
+Six poses, grille 3×2. Ligne 1, mise en boule : 1) course penchée en avant ; 2) le panda se recroqueville, menton rentré, bras serrés, la queue commence à s'enrouler autour du corps ; 3) boule complète : le corps est entièrement enveloppé par la grande queue annelée rouille et crème, seuls dépassent le haut de la tête avec les lunettes, les oreilles et le bout des pattes ; la lanterne brille au travers de la queue au centre de la boule. Ligne 2, déroulé : 4) même boule complète ; 5) la queue se déroule, le panda pose les pieds au sol accroupi ; 6) se relève en position de course. Profil strict vers la droite. Aucun arc d'effet, aucune poussière, aucune traînée.
+```
+
+*PL26-B — Boule, 2 poses*
+```text
+Deux poses, grille 2×1, de la boule de roulade seule, parfaitement circulaire, centrée sur le même point pivot au centre de chaque cellule : le panda est entièrement enroulé dans sa grande queue annelée rouille et crème ; on voit le haut de la tête avec les lunettes d'aviateur turquoise et les oreilles crème, le bout des pattes brun chocolat, et la lueur dorée de la lanterne au cœur de la boule. Pose 2 : même boule avec les anneaux de la queue légèrement décalés. La silhouette doit rester ronde pour pouvoir tourner sur elle-même dans le moteur. Aucun flou de mouvement, aucun arc d'effet, aucune poussière.
+```
+
+## 14.5 Terrain commun (préambule TUILE)
+
+**TL01 — Kit de terrain W01 en bandes (D8)** — ✅ v2 (`TL01_terrain-W01_6_v2_voile-faible.png`).
+```text
+Kit de terrain de la forêt des lucioles en six éléments séparés sur une même planche, alignés sur une grille : 1) bande de bord supérieur répétable horizontalement : herbe vert mousse et liseré de terre, 192 px de haut, raccord parfait à gauche et à droite ; 2) bloc de remplissage carré de terre brune avec petites racines et cailloux, répétable dans les deux directions ; 3) extrémité gauche du bord supérieur avec herbe qui retombe sur le flanc ; 4) extrémité droite symétrique ; 5) bande de bord inférieur (dessous de plateforme flottante) avec racines qui pendent ; 6) coin intérieur (herbe qui tourne vers le bas).
+```
+
+**TL02 — Plateformes fines traversables** — ✅ v2 (`TL02_plateformes-fines_6_v2.png`).
+```text
+Six modules de plateforme fine en bois et branches entrelacées avec mousse, même épaisseur (un tiers de tuile), surface plate : extrémité gauche, milieu répétable, extrémité droite, plateforme courte d'un seul module, milieu variante avec fleurs, extrémité alternative avec champignon décoratif blanc (pas rouge à pois).
+```
+
+**TL03 — Pentes** — ✅ fabriquées à partir de TL01 (voir `TL03_essai_pentes-exactes-depuis-TL01.jpg` ; pentes 45° et 1 pour 2) ; prompt conservé pour mémoire (Phase 2, nécessaire à la roulade) : « Quatre pentes de 45° et 22,5° montantes et descendantes et quatre raccords avec le kit TL01, même matière. »
+
+**TL04 — Bords de sécurité** : « Six éléments de bordure de vide : herbe qui pend, racines au bord, pierres de bord, fleurs de rebord ; ils signalent clairement la fin du sol. »
+
+**TL05 — Eau**
+```text
+Quatre images successives d'une surface d'eau claire de forêt vue de profil (vaguelettes animées), bande répétable horizontalement, puis un bloc de corps d'eau répétable, bleu-vert translucide avec reflets ambrés.
+```
+
+**TL06 — Terre cassable** — ✅ v2 (`TL06_terre-cassable_v2.png`) (cassée par la roulade) : « Bloc de terre et pierre en trois états : intact, nettement fissuré avec des fissures lumineuses ambre qui signalent qu'on peut le briser, brisé ; puis six débris séparés. »
+
+**TL07 — Dalles lumineuses** : « Dalle de pierre gravée d'une feuille, trois états : éteinte grise, allumée ambre, en extinction. »
+
+**TL08 — Vide et brume** : « Trois couches de brume non solide pour le fond des gouffres, bleu-vert sombre dégradé vers le bas, répétables horizontalement. »
+
+**TL09 — Passage secret** : « Mur de terre et racines en trois états : normal, légèrement brillant (indice), ouvert avec passage sombre. Le mur normal doit sembler identique au terrain TL01. »
+
+## 14.6 Monde W01 — Forêt des lucioles (préambule OBJET sauf mention)
+
+**W01-01 — Terre et herbe** → utiliser TL01.
+
+**W01-02 — Plateformes de terre et branches**
+```text
+Six plateformes flottantes de terre et branches vues de profil : petite (2 tuiles), moyenne (3 tuiles), grande (5 tuiles), branche horizontale épaisse, souche plate, écorce posée sur deux racines. Dessus plat et herbeux, racines qui pendent dessous.
+```
+
+**W01-03 — Arbres**
+```text
+Six arbres de décor isolés de profil : quatre silhouettes d'arbres de forêt dorée (chêne ample, arbre élancé, arbre aux feuilles ambrées, vieil arbre noueux) et deux troncs hauts sans couronne. Taille 3 à 6 fois le panda. Lucioles absentes.
+```
+
+**W01-04 — Végétation**
+```text
+Dix éléments de végétation basse : deux buissons ronds, deux fougères, deux touffes d'herbe haute, deux massifs de fleurs dorées, une fleur bleue isolée, une touffe de trèfles. Décoratifs, sans épines.
+```
+
+**W01-05 — Champignons décoratifs**
+```text
+Cinq groupes de champignons décoratifs crème, beige et ambre pâle, chapeaux lisses sans points blancs, de tailles différentes. Ils ne doivent pas ressembler à des champignons de pouvoir ni à des plateformes.
+```
+
+**W01-06 — Fleurs rebondissantes** → voir P05.
+
+**W01-07 — Racines et ronces dangereuses**
+```text
+Cinq dangers clairement marqués : ronces violettes à épines claires (bord gauche, milieu répétable, bord droit), touffe de ronces verticale, racine épineuse basse. Couleur violet-pourpre distincte de la végétation inoffensive.
+```
+
+**W01-08 — Lianes grimpables** — ✅ v2 (`W01-08_liane-grimpable_4_v2_filigrane-a-retirer.png`)
+```text
+Liane grimpable verticale en quatre modules : attache supérieure enroulée sur une branche, segment répétable verticalement avec feuilles régulières et petits nœuds de prise lumineux ambre, segment variante, extrémité inférieure. Lisible comme grimpable (nœuds ambre).
+```
+
+**W01-09 — Ruisseau et passerelles**
+```text
+Huit modules : pierre plate de gué, trois pierres alignées, rondin couché, passerelle de planches (gauche, milieu, droite), berge gauche, berge droite. Vue de profil, dessus plat.
+```
+
+**W01-10 — Lanternes et balises** → voir O05.
+
+**W01-11 — Ruines**
+```text
+Six éléments de ruines anciennes : pilier gravé d'une feuille, pilier brisé, arche partielle, bloc gravé de spirales, stèle avec rune de lanterne, muret moussu. Pierre grise chaude, mousse verte, runes ambre éteintes.
+```
+
+**W01-12 — Arche du sanctuaire et portail** → voir O06.
+
+**W01-13 — Parallaxe** — ✅ v2, 4 couches dans `references/02-objets-decors-ui/W01-13_couche1…4_*` (ciel et couche 2 à rendre raccordables). Prompts conservés pour mémoire.
+```text
+Couche 1 « sky » : ciel doré de fin d'après-midi, opaque, dégradé de l'ambre clair en bas au bleu tendre en haut, quelques nuages doux.
+```
+```text
+Couche 2 « far » : collines lointaines bleu-vert brumeuses et silhouettes de grands arbres très lointains, fond transparent au-dessus.
+```
+```text
+Couche 3 « mid_far » : lisière de forêt en silhouettes vert sombre avec quelques points lumineux de lucioles, fond transparent au-dessus.
+```
+```text
+Couche 4 « mid_near » : grands troncs d'arbres intermédiaires espacés, racines visibles en bas, feuillage partiel en haut, fond transparent entre les troncs.
+```
+
+**W01-14 — Avant-plan** — 🟡 v2b à détourer (faux damier) ; si on régénère : ajouter « fond transparent, aucune brume ni lueur autour des éléments »
+```text
+Cinq éléments d'avant-plan à placer devant l'action : grosse feuille de fougère, branche feuillue qui pend du haut, touffe d'herbe haute floue, rideau de lierre, fleurs hautes. Légèrement plus sombres et désaturés.
+```
+
+**W01-15 — Arène de Sylvandre** (préambule FOND)
+```text
+Décor de fond de l'arène du sanctuaire de Sylvandre : clairière circulaire entourée de racines géantes et d'arbres anciens, trois emplacements de balises visibles au loin, lumière dorée filtrée. Sans sol jouable, sans gardien.
+```
+
+## 14.7 Monde W02 — Grottes de cristal (préambule OBJET / TUILE / FOND)
+
+- **W02-01 Tuiles (TUILE)** : « Kit en bandes comme TL01 : bord supérieur de roche violette avec liseré de cristaux turquoise, remplissage de roche indigo veinée, extrémités gauche et droite, dessous avec petites stalactites, coin intérieur. »
+- **W02-02 Plateformes** : « Six plateformes de cristal et pierre : petite, moyenne, grande, dalle de quartz, pilier tronqué, pont de cristal fin. Dessus plat. »
+- **W02-03 Géodes** : « Quatre géodes ouvertes décoratives, intérieur de cristaux violets et turquoise. »
+- **W02-04 Cristaux** : « Huit cristaux décoratifs non dangereux, arrondis, couleurs douces turquoise et lilas. »
+- **W02-05 Stalactites dangereuses** : « Six stalactites et stalagmites dangereuses, pointes nettes, teinte rouge-violet distincte des cristaux décoratifs. »
+- **W02-06 Prismes** → O10.
+- **W02-07 Dalles de lumière** → P04 en version cristal.
+- **W02-08 Éboulis** : « Bloc fissuré en trois états : intact, fissuré, effondré ; six débris. »
+- **W02-09 Eau souterraine** : « Huit modules : bassin, cascade (haut, milieu répétable, bas), rochers de gué, surface d'eau sombre luminescente. »
+- **W02-10 Relais** → O09 version minérale.
+- **W02-11 Voûtes** : « Six éléments : arche de roche, voûte, pilier, mur veiné, colonne de cristal, passage bas. »
+- **W02-12 Portail** → O06 version arche cristalline.
+- **W02-13 Parallaxe (FOND, 4 couches)** : sky = « cavité sombre indigo avec lueurs lointaines » ; far = « masses rocheuses lointaines » ; mid_far = « veines de cristal lumineuses » ; mid_near = « colonnes de roche et cristaux intermédiaires ».
+- **W02-14 Avant-plan** : « Cinq cristaux et roches floues d'avant-plan. »
+- **W02-15 Arène de Prismal (FOND)** : « Grande salle de géode, trois socles de prismes au loin, lumière turquoise. »
+
+## 14.8 Monde W03 — Village perché
+
+- **W03-01 Tuiles (TUILE)** : « Kit en bandes : plancher de bois miel sur poutres, remplissage de pierre et planches, extrémités, dessous avec poutres et cordages, coin. »
+- **W03-02 Passerelles** : « Six modules de passerelle fine en planches et cordes : gauche, milieu, droite, court, avec rambarde, cassé. »
+- **W03-03 Maisons** : « Cinq maisons perchées sur pilotis et branches, toits de bardeaux cuivre, fenêtres rondes éclairées. »
+- **W03-04 Ateliers** : « Huit éléments : toits, fenêtres, volets, cheminée, enseigne sans texte, girouette, établi, tonneau. »
+- **W03-05 Ornements** : « Huit éléments : fanions sans motif licencié, pots de fleurs, lanternes en papier, guirlandes. »
+- **W03-06 Poulies (FX/OBJET)** : « Poulie et roue dentée, quatre images de rotation chacune. »
+- **W03-07 Pont fragile** : « Pont de planches en trois états : intact, craquant, rompu. »
+- **W03-08 Cordes et échelles** : « Corde et échelle grimpables : haut, milieu répétable, bas. »
+- **W03-09 Chariot** → P11.
+- **W03-10 Leviers et relais** → O09, O11.
+- **W03-11 Plateformes suspendues** : « Six modules : plateforme suspendue à deux cordes, rail aérien, crochet, contrepoids, nacelle, poulie fixe. »
+- **W03-12 Portail** → O06 version arche en bois.
+- **W03-13 Parallaxe (FOND)** : sky = « ciel pêche » ; far = « montagnes bleutées » ; mid_far = « village lointain sur arbres géants » ; mid_near = « troncs et ponts intermédiaires ».
+- **W03-14 Avant-plan** : « Cinq cordes, feuillages et fanions flous. »
+- **W03-15 Nid de Brindacier (FOND)** : « Grand atelier circulaire au sommet d'un arbre, engrenages arrêtés, ciel ouvert. »
+
+## 14.9 Mondes W04 et W05 (gabarit)
+
+Reprendre les 15 lots de W01 en substituant :
+- **W04 Îles-nuages** : terre pastel et roche légère, îlots flottants, nuages solides crème, moulins, arches de ciel, courants ascendants (spirales lilas), nuages d'orage télégraphiés ; ciel bleu pastel.
+- **W05 Marais lunaire** : terre humide, racines, pierre de nacre, nénuphars, saules, fleurs bioluminescentes, ombres bloquantes, eaux à reflets ; nuit bleue, argent.
+
+## 14.10 Ennemis (préambule OBJET + bloc)
+
+**Gabarit par ennemi** (générer chaque sous-planche séparément) :
+```text
+[Nom], petite créature fantastique originale : [description]. Sous-planche [A concept : vue de face et profil droit | B attente 4 poses grille 2×2 | C déplacement 6 poses grille 3×2 | D avertissement 3 poses grille 3×1, la créature se prépare visiblement | E action 6 poses grille 3×2 | F apaisement 4 poses grille 2×2, la créature se calme, sourit et s'endort ou se retire]. Silhouette lisible, yeux expressifs, aspect mignon mais clairement à éviter. Aucune ressemblance avec un ennemi Nintendo ou Sega.
+```
+
+| ID | [description] à insérer |
+|---|---|
+| EN01 Roncebulle — ✅ v2 (`06-ennemis/EN01_…_detoure`) | boule végétale ronde couverte d'écailles de feuilles et de graines, petits yeux ambrés, deux minuscules pattes ; elle roule. **Sous-planche C faite** (`EN01_roncebulle_roulement_8_v2_detoure`). La formule qui a marché : décrire la position du visage sur un cadran d'horloge à chaque image (3 h, 4 h 30, 6 h…), pattes rentrées, lumière fixe. En secours : rotation de la vue de profil dans le moteur |
+| EN02 Escargot de mousse — ✅ v2 | escargot dont la coquille est un enroulement de feuilles et de mousse, antennes à bourgeons |
+| EN03 Papillon crépusculaire — ✅ v2 | papillon aux ailes en pétales violets et orangés, corps duveteux, vol ondulant |
+| EN04 Branchotin | petit esprit fait de brindilles et de feuilles mortes, yeux de lueur verte |
+| EN05 Éclatillon | insecte minéral aux élytres de quartz qui s'illuminent avant de bondir |
+| EN06 Crabe-géode | crabe dont la carapace est une géode ouverte, pinces de pierre |
+| EN07 Luciole d'ombre | orbe sombre aux petites ailes translucides, regard doux et triste |
+| EN08 Toupie de quartz | toupie de cristal vivante à visage simple, pointe de rotation |
+| EN09 Poupon-poulie | petit automate de bois suspendu à une corde, bras articulés |
+| EN10 Scarabée de cuivre | scarabée mécanique de cuivre poli, rivets, pattes fines |
+| EN11 Oiseau de papier | oiseau origami mécanique, ailes en papier plié, bec en laiton |
+| EN12 Ballotin de vent | petit sac de toile vivant gonflé d'air, coutures en sourire |
+| EN13 Méduse de nuage | méduse faite de nuage crème, filaments de pluie fine |
+| EN14 Plumette d'orage | boule de plumes grises chargée, joues gonflées |
+| EN15 Poisson-volant céleste | poisson aux nageoires de voile translucides, bleu pastel |
+| EN16 Tourbillon de coton | petit tourbillon de coton vivant avec deux yeux |
+| EN17 Grenouille de nacre | grenouille à peau irisée de nacre, yeux de lune |
+| EN18 Mite lunaire | mite argentée aux ailes en croissant de lune |
+| EN19 Roseau marcheur | créature faite de roseaux et de jonc, longues jambes |
+| EN20 Lueur des profondeurs | créature aquatique timide avec une lueur sur la tête |
+
+## 14.11 Gardiens (préambule OBJET + bloc)
+
+**Gabarit :**
+```text
+Gardien [Nom], grande créature fantastique originale, 3 fois la taille d'un petit panda roux : [description]. Sous-planche [A concept : face, profil, trois quarts | B attente 6 poses | C mouvement 8 poses | D avertissement 4 poses, signal clair avant l'attaque | E phase 1, 6 poses | F phase 2, 6 poses | G phase 3, 6 poses | H récupération 4 poses, vulnérable et essoufflé | I apaisement 6 poses, il se calme et retrouve sa lumière | J portrait amical souriant]. Désorienté plutôt que méchant, majestueux, lisible. Aucun effet lumineux dessiné hors du corps.
+```
+
+| ID | [description] |
+|---|---|
+| G01 Sylvandre | grand esprit de la forêt fait de bois vivant, de fougères et de mousse, bois de cerf en branches, cœur d'ambre éteint au centre de la poitrine, yeux de lucioles |
+| G02 Prismal | grand lézard-géode aux plaques minérales violettes et turquoise, queue de cristaux, yeux prismatiques |
+| G03 Brindacier | automate de bois et de laiton à ailes de toile tendue, engrenages visibles, tête de chouette mécanique |
+| G04 Nimbélis | raie céleste immense aux nageoires de nuages, ventre nacré, motifs d'aurore |
+| G05 Sélunacre | grand amphibien lunaire à carapace de nacre, croissant de lune sur le front, reflets argentés |
+
+## 14.12 Objets et mécanismes (préambule OBJET)
+
+**O01 — Luciole normale** — ✅ v2 (`O01-O02_lucioles_12_v2.png`, rangée dorée).
+```text
+Quatre images de battement d'ailes d'une petite luciole, grille 2×2 : corps rond ambre doré lumineux dans sa matière, ailes translucides, yeux simples, même pivot. Aucun halo autour.
+```
+**O02 — Luciole dorée** — ✅ v2 (même planche, luciole dorée agrandie ×1,5) : « Même luciole, 1,5 fois plus grande, corps or vif avec une petite couronne de pétales ; quatre images de battement. »
+**O03 — Fragment de lumière** — ✅ v2 (`O03_fragments-lumiere_18_v2.png`) : « Trois fragments de lumière différents (feuille de cristal ambre, goutte de lumière, éclat en forme de pétale), six images de rotation chacun, une ligne par fragment. »
+**O04 — Pétale de vigueur** — ✅ v2 (`O04_petale-vigueur_3_v2.png`) (lotus rose, D13 ; joindre `O03-UI07_cristaux-et-lotus_v2.png` comme référence de style) : « Pétale de lotus rose lumineux, cœur doré, en trois états : plein lumineux, vide gris-rose translucide, en train de se remplir (lueur qui monte de la base). Même forme dans les trois états, fond transparent. »
+**O05 — Balise de checkpoint** — ✅ v2 (`O05_balise-checkpoint_9_v2.png`)
+```text
+Balise originale en bois sculpté et bronze, haute d'environ 1,5 fois un panda, sommet en lanterne avec une feuille ajourée. États sur une grille : éteinte ; allumage en 4 images (étincelle, flamme naissante, lumière, pleine) ; allumée en boucle de 4 images (flamme qui ondule). La lumière est dans la matière, pas de halo autour.
+```
+**O06 — Portail final** — ✅ v2 (`O06_portail-cadre_v2.png` inactif, `O06_portail-ouverture-boucle_12_v2_cadre-integre.png` ouverture et boucle)
+```text
+Portail de sortie fait de pierres anciennes et de branches entrelacées, en arche, avec une rune de lanterne au sommet. Planches séparées : cadre seul inactif ; surface énergétique d'ouverture en 6 images (cercle ambre qui s'étend) ; surface active en boucle de 6 images. La surface est un calque séparé du cadre.
+```
+**O07 — Coffre** : « Coffre de bois et bronze à motif de feuille : fermé, ouverture en 6 images, ouvert plein, ouvert vide. »
+**O08 — Sceau de lumière** : « Disque de pierre gravé : inactif gris, actif ambre, verrouillé avec chaîne de lianes. »
+**O09 — Relais de lanterne** : « Petit pilier relais en trois états (éteint, en charge, actif) avec un symbole de pouvoir gravé ; variantes forêt, cristal, bois-laiton. »
+**O10 — Prisme résonant** : « Prisme de cristal sur socle : éteint, activation en 4 images, actif. »
+**O11 — Levier** : « Levier de bois et bronze : penché à gauche, transition, penché à droite. »
+**O12 — Plaque de pression** : « Dalle de pierre gravée d'une feuille : au repos, enfoncée. »
+**O13 — Poulie et corde** : « Poulie en 4 images de rotation et segment de corde répétable verticalement. »
+**O14 — Porte enchantée** : « Porte de bois cintrée à ferrures de bronze : fermée, ouverture en 6 images, ouverte. »
+**O15 — Emblèmes** : « Cinq emblèmes de clé originaux (feuille, cristal, engrenage, nuage, lune), sans forme de clé connue. »
+**O16 — Souvenirs** : « Cinq reliques narratives, une par contrée : gland doré, géode miniature, rouage gravé, plume de nuage, perle de lune. »
+**O17 — Panneaux** : « Panneau de bois en flèche, quatre orientations, sans texte. »
+**O18 — Indices de secret** : « Trois symboles gravés discrets (spirale, feuille, œil) et leur version révélée lumineuse. »
+**O19–O22 — Bonus** : « Quatre objets à ramasser flottants, même taille : aimant en forme de fer à cheval de cuivre fleuri (aimant à lucioles), bulle de feuille translucide (voile protecteur), paire d'ailes de feuilles (ailes de brise), deux lucioles enlacées (luciole jumelle). Puis la version icône ronde de chacun. Pas d'étoile ni de champignon. »
+**O23 — Courant ascendant** : « Colonne de vent ascendant : spirales de feuilles et de traits clairs, 4 images en boucle, plus un socle émetteur. »
+**O24 — Miroir lunaire** : « Miroir rond sur pied d'argent : éteint, reflet, actif. »
+**O25 — Caisse runique** (nouveau, pour PL25)
+```text
+Caisse de bois carrée de la taille d'une tuile, coins de bronze, rune violette lumineuse en losange sur la face, vue strictement de profil. Trois états : normale, en mouvement (léger flou des bords), posée sur une plaque (rune plus lumineuse).
+```
+
+## 14.13 Plateformes mobiles et pièges (préambule OBJET)
+
+- **P01 Plateforme horizontale** : « Plateforme de bois et mousse, extrémités gauche et droite, milieu répétable, rail de guidage séparé. »
+- **P02 Plateforme verticale** : « Plateforme suspendue, guide vertical et poulie séparés. »
+- **P03 Plateforme fragile** : « Plateforme d'écorce : intacte, fissurée, rupture en 4 images. »
+- **P04 Plateforme lumineuse** : « Dalle de lumière ambre : inactive (contour pointillé), matérialisation en 4 images, active, extinction. »
+- **P05 Fleur élastique** — ✅ v2 (`P05_fleur-elastique_6_v2_traits-a-retirer.png`)
+```text
+Fleur élastique originale vue de profil, grosse corolle à pétales épais orange et crème, cœur ressort en spirale verte, tige courte et feuilles larges. Quatre états : repos, compression (pétales écrasés), extension (corolle étirée vers le haut), retour au repos. Aucune ressemblance avec un champignon ou une plante de Mario.
+```
+- **P06 Tronc oscillant** : « Rondin suspendu, rondin et cordes en éléments séparés. »
+- **P07 Racines dangereuses** — ✅ v2 (`P07_racines-epineuses_3_v2_…`) : « Trois racines épineuses basses, violet sombre. »
+- **P08 Ronces** — ✅ v2 (`P08_ronces_haie-longue_v2b_FOND-BLANC` haie à détourer ; `P08_ronces-verticales_v2` ; blocs `P08_ronces_4_v2_…`) : « Ronces : bord gauche, milieu répétable, bord droit, segment vertical. »
+- **P09 Stalactite tombante** : « Stalactite : au repos, tremblement d'avertissement, en chute ; impact séparé. »
+- **P10 Cristal mobile** : « Trois cristaux mobiles avec une pose d'anticipation lumineuse. »
+- **P11 Chariot** : « Chariot de bois, corps stable et roues en 4 images de rotation. »
+- **P12 Dalle basculante** : « Dalle et pivot séparés. »
+- **P13 Roue de mécanisme** : « Grande roue dentée, 4 images de rotation. »
+- **P14 Mur cassable** (cassé par la roulade) : « Mur de terre de la hauteur du panda : intact, fissuré avec des fissures ambre bien visibles, débris. »
+- **P15 Trappe** : « Trappe de bois : fermée, ouverture en 4 images, ouverte. »
+- **P16–P20 (W04–W05)** : zone venteuse à flèches-feuilles ; nuage instable en 3 densités ; nénuphar mobile 4 images ; ombre fermée / révélée / dissipée ; liane élastique en 4 phases de flexion.
+
+## 14.14 Effets visuels (préambule FX)
+
+| ID | Bloc de contenu |
+|---|---|
+| FX01 ✅ v2 | « Collecte de luciole : six images, petites étincelles dorées qui jaillissent puis s'éteignent. » |
+| FX02 ✅ v2 | « Impulsion de lanterne : six images, noyau ambre, onde circulaire qui s'étend, petits pétales lumineux, disparition. » |
+| FX03 | « Résonance cristalline : six images, onde turquoise et éclats de cristal. » |
+| FX04 | « Lien des sentiers : six images, ligne d'énergie ambre qui relie deux points. » |
+| FX05 | « Plané : quatre sprites de brise et de feuilles qui suivent le personnage. » |
+| FX06 ✅ v2 | « Poussière de course : quatre petits nuages de poussière beige. » |
+| FX07 ✅ v2 | « Réception : quatre images de particules qui s'écartent au sol. » |
+| FX08 | « Glissade : quatre sprites de poussière rasante. » |
+| FX09 ✅ v2 | « Choc doux : cinq images de petites feuilles et étincelles, sans flash. » |
+| FX10 ✅ v2 | « Activation de checkpoint : six images de pétales lumineux qui montent. » |
+| FX11 | « Transition de portail : huit images, spirale de lumière ambre qui remplit puis se dissipe. » |
+| FX12 | « Révélation de secret : six images de spirale de poussière dorée. » |
+| FX13 | « Débris : trois familles (bois, pierre, cristal) de six fragments. » |
+| FX14 | « Apaisement : six images de petites feuilles et de cœurs de lumière discrets. » |
+| FX15 | « Restauration du gardien : huit images de lumière qui remonte en spirale, sans éblouir. » |
+| FX16 | « Confettis de victoire : six formes de feuilles et pétales colorés. » |
+| FX17 | « Ouverture de coffre : six images d'éclats qui s'échappent vers le haut. » |
+| FX18–FX23 | Aimant (arcs fins), bouclier (apparition 6 / rupture 4), brise, luciole jumelle, souffle des aurores, lumière lunaire : six images chacun. |
+| FX24 | « Météo : quatre familles (pluie, neige, pétales, feuilles) de six sprites. » |
+| FX26 | « Eau : six images d'éclaboussure et gouttes. » |
+| FX27 | « Ambiance : six petits points de vent et poussières flottantes. » |
+| FX28 ✅ v2 (`FX28_rafale-feuilles_6_v2.png`) | « Traînée de roulade : six sprites de petites feuilles, de poussière dorée et de traits de vent courbes qui s'échappent derrière une boule en mouvement vers la droite ; intensité croissante du sprite 1 au sprite 6 pour suivre la vitesse. » |
+| FX29 | « Mise à l'abri d'un ennemi : quatre images d'un petit nuage de feuilles et d'une goutte de surprise, sans étoiles ni symbole de choc. » |
+
+## 14.15 Interface et icônes (préambule UI)
+
+- **UI01** — ✅ v2 : « Bouton principal et bouton secondaire, rectangles arrondis en bois et bronze, quatre états chacun : normal, pressé, focus (liseré ambre), désactivé (gris). »
+- **UI02** — ✅ v2 : « Boutons icônes ronds et carrés vides, quatre états. »
+- **UI03** — ✅ v2 : « Trois cadres de fenêtre (petit, moyen, large) en bois et bronze, coins décorés de feuilles, centres vides, conçus pour le 9-slice. »
+- **UI04** — ✅ v2 : « Trois bandeaux de titre en ruban vert et bois, sans texte. »
+- **UI07** — ✅ v2 (`UI07_lotus-vigueur_4-etats_6-recharge_v2.png`) (lotus rose, D13) : « HUD de vigueur : lotus rose vu de face en 4 états, 0, 1, 2 et 3 pétales lumineux ; les pétales perdus restent visibles en gris-rose translucide pour montrer le maximum ; plus une animation de 6 images d'un pétale qui se rallume. Lisible à 48 px, fond transparent. »
+- **UI08** — ✅ v2 (`UI08-UI10_compteurs-anneau-lanterne_v2.png`) : « Deux cadres de compteur vides : un avec luciole, un avec fragment de lumière. »
+- **UI10** — ✅ v2 (même planche) : « Anneau de recharge de lanterne : anneau vide et remplissage ambre séparés. »
+- **UI11** : « Indicateurs de pouvoirs : verrouillé, prêt, en recharge. »
+- **UI17 — Contrôles tactiles** — ✅ v2 (`UI17_controles-tactiles_21_v2.png`)
+```text
+Sept boutons tactiles ronds en bois et bronze, symboles clairs sans texte : flèche gauche, flèche droite, flèche haut, flèche bas, saut (patte qui bondit), lanterne (lanterne stylisée), action (main ouverte). Chaque bouton en trois états : normal, pressé (enfoncé, plus sombre), désactivé.
+```
+- **UI20** : « Trois distinctions de niveau (drapeau de fin, trois fragments, médaille de défi), pleine et vide. »
+- **I01–I12 Icônes** : « Planche de [12] icônes monochromes ambre sur pastille de bois : [liste de la famille, § 12.2 du plan v1]. Style simple et lisible à 48 px. »
+
+## 14.16 Carte des mondes (préambule UI ou FOND)
+
+- **C01** : « Cinq emblèmes de mondes : feuille de forêt, cristal, maison perchée, nuage, croissant de lune. »
+- **C03** : « Pastilles de niveau : verrouillée, disponible, terminée, sélectionnée, gardien. »
+- **C06** (FOND) : « Carte illustrée de la forêt des lucioles vue de haut en style peint, sentier sinueux avec dix emplacements vides, sans numéros ni texte. »
+- **C07**, **C08** (FOND) : cartes des grottes de cristal et du village perché, même principe que C06 (prompts complets : `prompts-chatgpt.md` § 3.6).
+- **C12** (FOND) : « Carte globale de cinq contrées reliées (forêt, grottes, village perché, îles-nuages, marais lunaire), sans texte. »
+
+## 14.17 Illustrations (préambule PANDA, vue trois quarts autorisée)
+
+- **A01 Logo** : « Logo sans texte : lanterne dorée et feuille jaune entrelacées, silhouette simple et originale, fond transparent. »
+- **A03 Icône d'app** : « Icône carrée : tête du panda souriant avec ses lunettes, fond vert forêt doré, lisible à 48 px, marge de sécurité pour masque circulaire. »
+- **A04 Accueil** : « Illustration du panda debout sur une racine au bord de la forêt des lucioles au crépuscule, lanterne levée, lucioles autour ; espace libre en haut pour le logo ; versions 16:9 et 9:16 recomposées. »
+- **A05 Chargement** — ✅ v2 (`references/05-illustrations/A05_chargement_16x9_v2.png` et `_9x16_v2.png`, panda sur un rocher dans la forêt des lucioles). Prompt d'origine, pour une 2e variante : « Le panda marche sur un sentier, de dos trois quarts, vers une lumière lointaine. »
+- **A12 Réussite** : « Panda victorieux isolé, bras levé, fond transparent ; décor séparé. »
+- **A14 Reprise** : « Panda qui se relève avec un sourire encourageant, fond transparent. »
+- **A19 Intro narrative** : « Quatre illustrations : 1) le monde illuminé de lanternes ; 2) les lanternes s'éteignent, les lucioles fuient (sans personnage) ; 3) le panda, qui n'a pas encore de lanterne, en trouve une petite encore allumée ; 4) il part sur le sentier, la lanterne à la sacoche. » Le panda ne porte la lanterne qu'à l'image 4.
+- **A23 Image de partage** : « Composition 1200 × 630 : panda en plané au-dessus de la forêt, espace pour le titre. »
+
+## 14.18 Tenues et saisons (préambule PANDA)
+
+- **T01** : « Trois variantes de couleur de la tenue de base (foulard bleu, rouge, violet) sur la pose d'attente. »
+- **T05** : « Une tenue thématique [botaniste / minéralogiste / artisan / navigateur du ciel / veilleur lunaire] : même silhouette, mêmes proportions, accessoires ajoutés ; pose d'attente de profil. »
+- **S01–S09** : « Six accessoires de décor, trois icônes, un bandeau sans texte et un portrait costumé du panda pour l'événement [nom] ; motifs originaux. »
+
+## 14.19 Audio (briefs pour compositeur ou générateur)
+
+Règle : aucune mélodie, aucun jingle, aucun son rappelant une licence existante.
+
+| ID | Brief |
+|---|---|
+| AU01 Menu | « Instrumental, folk féerique chaleureux, flûte, harpe celtique, cordes pizzicato, 90 BPM, boucle de 90 s sans coupure. » |
+| AU02 W01 | « Instrumental, aventure joyeuse en forêt enchantée, flûte en bois, ukulélé, glockenspiel, percussions légères, 110 BPM, boucle de 120 s. » |
+| AU02 W02 | « Instrumental, grotte de cristal mystérieuse, célesta, marimba, nappes réverbérées, 95 BPM, boucle de 120 s. » |
+| AU02 W03 | « Instrumental, village artisanal en altitude, accordéon, guitare acoustique, percussions de bois, 115 BPM. » |
+| AU03 Gardiens | « Version plus intense du thème du monde, cordes tendues, tambours profonds, montée en trois phases. » |
+| AU04 Ambiances | « Forêt : oiseaux, vent dans les feuilles, ruisseau. Grotte : gouttes, échos. Village : cloches lointaines, vent, bois qui craque. » |
+| AU05–AU13 | Bruitages courts, doux, non agressifs : pas, saut, réception, glissade, **roulade (mise en boule, roulement en boucle dont la hauteur suit la vitesse, déroulé, mur brisé)**, grimpe, plané, rebond, collecte (clochette), fragment, choc, checkpoint, lanterne, leviers, portes, UI, coffre, victoire. |
+| AU14 | Six vocalisations non verbales du panda : effort, joie, surprise, soupir, rire, bâillement. |
+
+Masters WAV 48 kHz ; export Opus/Ogg + AAC de repli ; boucles testées sans clic ; crédits par fichier.
+
+## 14.20 Sons déjà disponibles (dossier Téléchargements) et manques
+
+Inventaire du 7 décembre 2026 : 13 packs, environ 240 fichiers. Les choix ci-dessous reposent sur les noms, les durées, les descriptions et les licences des packs ; **chaque son est à écouter avant d'être retenu**.
+
+**Les 63 sons sélectionnés, puis les 76 sons ajoutés le 7 décembre (§ 14.20.4), sont copiés et renommés dans [audio/](audio/)** (par exemple `au06_luciole_coin.wav`). Correspondances dans [audio/README.md](audio/README.md), crédits dans [audio/CREDITS.md](audio/CREDITS.md). Après écoute, supprimer les alternatives (`_alt_`) non retenues et retirer leurs lignes de `CREDITS.md`.
+
+### 14.20.1 Packs et licences
+
+| Pack (`~/Downloads/…`) | Contenu | Licence | Crédit |
+|---|---|---|---|
+| `retroindiejosh_mp15-calm_wav` | 5 musiques calmes (forested, verdant-zen, water, the-sun-awoke, unbound-space), 96–187 s | CC BY 4.0 | **Obligatoire** : « Contains music (c)2025 Retro Indie Josh (https://retroindiejosh.itch.io) Licensed under Creative Commons Attribution 4.0 International » |
+| `midi madness 1` (sonatina) | 12 musiques (bouncy, gently jolly, sparkly, moody, zen, ooky spooky…), 48–113 s | Usage en jeu autorisé | **Obligatoire** : Sara Garrard, lien sonatina.itch.io |
+| `cute loops 2 [sonatina.itch.io] wavs` | 10 boucles courtes, 31–81 s | Usage en jeu autorisé | **Obligatoire** : Sara Garrard, lien sonatina.itch.io |
+| `all_in_1` (Music_Pack, SamWritesMusic) | 5 boucles de menu orchestrales (fantasy, happy, low key, smooth, scifi) | « completely free of restriction » | Non |
+| `Sunset Evening - Cute, Calm Music Pack` (MakiRose) | 10 musiques calmes et mignonnes, bouclables, 77–164 s | Usage en jeu autorisé (page itch.io, sans licence formelle) | Non requis, apprécié |
+| `seamless-ambient-loops-lite` | 2 nappes de synthèse de 30 s (dawn-calm, midnight-drift) | Libre de droits | Non |
+| `Triple Treat SFX` (Sable Bloom) | 61 bruitages de match-3 : pops, bulles, célébrations, power-up, transitions | ✅ Utilisable : le jeu est gratuit, sans pub ni achat ; l'auteur accepte même l'usage commercial (réponse en commentaire sur la page itch.io) | Apprécié : le créditer quand même (« Sound effects: Triple Treat by Sable Bloom ») |
+| `CrispPuzzle_Sampler` | 20 bruitages synthétisés (cristal, kalimba, cloche, pièce, niveau terminé) | Libre, pas de revente | Non |
+| `RawSignalPuzzleLite` | 12 bruitages (UI, cristal brisé, récompenses) | Libre, pas de revente | Non |
+| `free-puzzle-sounds-audio` | 8 bruitages (mécanisme, refus, rotation…) | Libre, dépôt public autorisé | Non |
+| `kenney_ui-pack.zip` (dossier `Sounds/`) | 6 clics et interrupteurs | CC0 | Non |
+| `my-meditation-time-main/src/sounds` | Ambiances naturelles (forêt, oiseaux, grotte, rivière, cascade, lac, nuit, orage, pluie, moulin, vent de montagne) | ✅ **Vos propres sons** (confirmé le 7 décembre 2026) : utilisables librement | Non requis |
+| `nostalgic music box3.mp3` (megumi-ryu, itch.io) | Boîte à musique, 104 s | ✅ Licence **non commerciale** : compatible tant que le jeu reste gratuit, sans pub, achat ni dons liés au jeu | À vérifier sur la page (les licences non commerciales exigent souvent un crédit) |
+| 4 MP3 Pixabay (`xtremefreddy…`, `cyberwave-orchestra…`, `alex-morgan…`) | Boucles de jeu génériques | Licence Pixabay | Non |
+
+**À écarter :**
+- `Cozy Café` (01 à 03) : ambiance de café, hors univers ; musique générée avec Suno.
+- `scifi menu loop` et `Lazer FX` : science-fiction.
+- `timer-urgent` : aucun chronomètre éliminatoire dans le jeu.
+- Fréquences et mantras de `my-meditation-time` : contenu de méditation, hors univers.
+- `bomb-blast` et `bomb_explode` : trop explosifs pour un jeu doux.
+
+**Attention** : aucune de ces licences n'autorise à redistribuer les fichiers seuls. Les intégrer au jeu est autorisé ; publier les fichiers bruts dans un dépôt public ne l'est que pour `free-puzzle-sounds-audio`, le pack Kenney et vos propres sons (`my-meditation-time`). Tenir le fichier `CREDITS` à jour (lot TECH16).
+
+**Licence non commerciale (boîte à musique de megumi-ryu)** : si le jeu devient un jour payant, ajoute de la publicité ou des dons, ce morceau devra être retiré ou sa licence achetée. La garder en tête au moment de la publication (Phase 4).
+
+### 14.20.2 Correspondance avec les lots AU
+
+✅ couvert · ◐ couvert en partie · ❌ manquant
+
+| Lot | Candidats (chemin relatif à `~/Downloads`) | État |
+|---|---|---|
+| AU01 Menu | `all_in_1/fantasy menu loop.wav` (orchestral fantasy, 101 s) ; alternative `nostalgic music box3.mp3` (licence non commerciale, voir § 14.20.1) | ✅ |
+| AU02 W01 Forêt | `retroindiejosh_mp15-calm_wav/forested.wav` ; alternatives `midi madness 1/gently jolly…`, `Sunset Evening…/Bright Days.wav` | ✅ à écouter |
+| AU02 W02 Grottes | `midi madness 1/sparkly…` ; `retroindiejosh…/water.wav` pour le lac souterrain | ◐ |
+| AU02 W03 Village | `midi madness 1/doo doo doo…` ou `Sunset Evening…/Afternoon.wav` | ◐ |
+| AU02 W04 Îles-nuages | `retroindiejosh…/unbound-space.wav` ou `the-sun-awoke.wav` | ◐ |
+| AU02 W05 Marais | `seamless-ambient-loops-lite/wav/midnight-drift-loop.wav`, `midi madness 1/moody…` | ◐ |
+| AU03 Gardiens | Aucun morceau assez intense dans les packs ; maquettes du pack complémentaire (voir § 14.20.4) | ◐ maquettes |
+| AU04 Ambiances | `my-meditation-time-main/src/sounds/` : `humming-forest-with-birds`, `forest` (W01), `cave` (W02), `mill`, `mountain` (W03), `river`, `waterfall` (eau), `orage` (W04), `night-forest`, `lake` (W05) | ✅ vos propres sons. Les MP3 ajoutent un court silence au début et à la fin : repartir des sources sans perte si vous les avez, sinon couper aux passages à zéro et réexporter en Ogg/Opus, puis tester chaque boucle sans clic |
+| AU05 Mouvements du panda | Seulement des sons de transition : `Triple Treat SFX/Transition SFX/Swipe FX 1` (glissade, plané), `Pop:Bubble SFX/Bloop FX` (rebond sur fleur) ; tout le reste dans le pack complémentaire (voir § 14.20.4) | ✅ |
+| AU06 Collecte | Luciole : `CrispPuzzle_Sampler/WAV/Rewards/coin_01.wav` ou `Triple Treat…/Pop FX 2` (hauteur variée par le moteur) · Fragment : `CrispPuzzle_Sampler/WAV/Combo Ladders/combo_kalimba_05.wav` · Pétale récupéré : `Triple Treat…/Success:Power-Up SFX/Notification FX 1` | ✅ |
+| AU07 Choc, chute, reprise, checkpoint | Choc : `free-puzzle-sounds-audio/piece-reject.wav` · Reprise : `Triple Treat…/Transition SFX/Slide Up FX` · Checkpoint : `Triple Treat…/Success:Power-Up SFX/Unlock FX 1` · Chute dans le vide et plouf : pack complémentaire (voir § 14.20.4) | ✅ |
+| AU08 Pouvoirs | Lanterne : `CrispPuzzle_Sampler/WAV/Specials/color_bomb.wav` ou `Triple Treat…/Mysterious SFX/Mysterious FX 1` (à raccourcir) · Résonance : `CrispPuzzle_Sampler/WAV/Combo Ladders/combo_bell_03.wav` · Lien : `CrispPuzzle_Sampler/WAV/Specials/line_blast_01.wav` · Lune : `my-meditation-time-main/src/sounds/bell-tone.mp3` (vos sons) | ◐ |
+| AU09 Mécanismes | Porte ou sceau : `free-puzzle-sounds-audio/mechanism-unlock.wav` · Levier : `CrispPuzzle_Sampler/WAV/Mahjong & Words/mahjong_clack_01.wav`, `free-puzzle-sounds-audio/piece-rotate.wav` · Cristal brisé : `RawSignalPuzzleLite/WAV/gem_shatter_01.wav` · Bois, poulie, pont, plateforme, murs brisés, stalactite : pack complémentaire (voir § 14.20.4) | ✅ |
+| AU10 Ennemis et gardiens | Ennemis W01 dans le pack complémentaire (voir § 14.20.4) ; cris des gardiens encore absents | ◐ |
+| AU11 Interface | `kenney_ui-pack.zip` (`click-a/b`, `switch-a/b`, `tap-a/b`), `RawSignalPuzzleLite/WAV/ui_button_tap_01.wav`, `ui_popup_open_01.wav`, `Triple Treat…/Transition SFX/Swipe FX 2` ; retour : `free-puzzle-sounds-audio/undo-move.wav` ; verrou : `free-puzzle-sounds-audio/move-denied.wav` | ✅ |
+| AU12 Jingles | Victoire : `CrispPuzzle_Sampler/WAV/Level Flow/level_complete_3star.wav` · Coffre : `Triple Treat…/Success:Power-Up SFX/Unlock FX 2` · Badge : `Simple Celebration FX1` · Record : `Celebration FX 3` · Fin de monde : `New Level FX 1` | ✅ |
+| AU13 Bonus temporaires | Activation : `Triple Treat…/Success:Power-Up SFX/Power Up FX 1` et `Power Up FX 2` · Aimant en boucle : `Pop:Bubble SFX/Bubble Loop FX` · Fin du bonus : pack complémentaire (voir § 14.20.4) | ✅ |
+| AU14 Vocalisations | 6 sons de synthèse dans le pack complémentaire (voir § 14.20.4) | ◐ à écouter |
+| AU15 Zen | `retroindiejosh…/verdant-zen.wav`, `midi madness 1/zen…`, `seamless-ambient-loops-lite/wav/dawn-calm-loop.wav` | ✅ |
+
+**Cohérence musicale.** Mélanger cinq compositeurs donnerait un jeu sans identité sonore. Recommandation : prendre **un seul compositeur pour les musiques des mondes**.
+- Retro Indie Josh : 5 titres dont les noms correspondent déjà aux mondes (forested, water, unbound-space, the-sun-awoke, verdant-zen).
+- Ou sonatina (Sara Garrard) : midi madness et cute loops partagent les mêmes instruments.
+
+Garder un autre compositeur seulement pour le menu. Écouter d'abord : si le rendu est trop « 8 bits », il jurera avec le style peluche.
+
+### 14.20.3 Sons manquants, par priorité
+
+> **Mise à jour v2.6 :** toute cette liste est couverte par le pack complémentaire (§ 14.20.4). Elle reste utile si un son est refusé à l'écoute.
+
+| Priorité | Lot | Sons à trouver ou produire |
+|---|---|---|
+| 1 — Phase 0/1 | AU05 Panda | Pas sur herbe, bois, pierre (3 surfaces × 3 variantes) ; saut ; réception légère et lourde ; glissade (frottement) ; **roulade : mise en boule, roulement en boucle dont la hauteur suit la vitesse, déroulé** ; grimpe sur liane (feuilles froissées) ; plané (vent doux en boucle) ; rebond sur fleur (« boing » végétal) ; pousser une caisse (frottement de bois en boucle) |
+| 1 — Phase 1 | Monde | Mur fissuré brisé (terre, pierre, bois) ; chute dans le vide (souffle qui descend) ; plouf dans l'eau ; fin d'un bonus |
+| 2 — Phase 1 | AU10 Ennemis W01 | Roncebulle qui roule ; escargot (glissement, rentre dans sa coquille) ; ailes de papillon ; craquement de brindilles (Branchotin) ; **« mise à l'abri » après une roulade** (petit souffle de feuilles) ; apaisement |
+| 2 — Phase 2 | AU09 Mécanismes | Bois qui grince, poulie, pont fragile qui craque puis cède, plateforme qui tombe, porte en bois, liane qui se balance, courant d'air, stalactite qui tremble puis tombe |
+| 3 — Phase 2 | AU03 Gardiens | 3 musiques plus intenses (W01–W03), du même compositeur que les mondes si possible |
+| 3 — Phase 2 | AU14 Vocalisations | 6 sons non verbaux du panda : effort, joie, surprise, soupir, rire, bâillement |
+
+**Où les trouver :**
+- **Kenney, « Impact Sounds »** (CC0) : pas sur herbe, bois et pierre ; impacts de bois et de planche ; mise à vérifier au téléchargement.
+- **Kenney, « RPG Audio »** (CC0) : portes, tissus, grincements, cliquetis.
+- **Sonniss, bundles « GDC Game Audio »** : libres de droits, sans crédit, très riches en bruitages de nature et de bois.
+- **Freesound.org** : vérifier la licence de chaque fichier (CC0 ou CC BY).
+- **Vocalisations** : à enregistrer ou à commander ; les banques génériques sonnent rarement juste pour une mascotte.
+- **Musiques de gardien** : à commander au compositeur retenu pour les mondes ; Retro Indie Josh et sonatina acceptent les commandes d'après leurs pages.
+
+### 14.20.4 Sons ajoutés le 7 décembre 2026
+
+Deux sources, copiées dans `audio/` (détail fichier par fichier dans [audio/README.md](audio/README.md)) :
+
+| Source | Contenu | Licence | Rangement |
+|---|---|---|---|
+| **Pack complémentaire** (`~/Downloads/panda-aventurier-audio-wav.zip`, généré pour le projet à partir de ce guide) | 43 effets (AU05, AU07, AU09, AU10, AU13), 6 vocalisations (AU14), 3 musiques de gardien (AU03). WAV 24 bits / 48 kHz, plus versions Ogg/M4A prêtes pour le jeu dans `panda-aventurier-audio-jeu/` | Effets et voix : synthèse procédurale sans échantillon externe → à vous. Musiques : rendues avec la banque TimGM6mb (GPL-2) → mention conseillée (voir `audio/CREDITS.md`) | `sfx/au05_panda/`, `au07_choc-reprise/`, `au09_mecanismes/`, `au10_ennemis/`, `au13_bonus/`, `au14_vocalisations/`, `musique/au03_*` |
+| **bobkingg — Footstep SFX Pack** | 24 pas : herbe, bois, pierre, neige, eau, métal × 4 | CC0 | `sfx/au05_panda/au05_pas_<surface>_alt_0N.wav` |
+
+**Contrôle technique (mesuré, pas encore écouté) :** aucune saturation ; crêtes entre −1,7 et −9 dBFS. Les pas de synthèse sont environ 8 dB plus faibles que les pas CC0 : normaliser au mixage.
+
+**Raccords de boucle :** roulade, caisse, courant d'air, escargot, Roncebulle et les 3 musiques se raccordent proprement. **Plané, liane, poulie et papillon** ont un petit saut d'amplitude au raccord (3 à 5 %) : risque de léger clic, à écouter en boucle et à corriger par un fondu enchaîné de 10 ms si besoin.
+
+**À écouter en priorité :**
+1. Les **pas** : comparer synthèse (`au05_pas_herbe_01`) et CC0 (`au05_pas_herbe_alt_01`), garder une seule famille par surface.
+2. La **roulade** : la boucle doit monter en hauteur avec la vitesse (`setRate` de 0,75 à 1,65 entre 120 et 380 u/s, § 4.3).
+3. Les **vocalisations** : sons de synthèse, souvent peu naturels. Si elles sonnent faux, les enregistrer ou les commander (§ 14.20.3).
+4. Les **musiques de gardien** : maquettes de 46 à 53 s en trois phases d'intensité (tempo 108, 116, 124), composées à part, sans reprendre les thèmes des mondes. À remplacer à terme par des commandes au compositeur retenu.
+
+**Encore absent :** cris des gardiens (AU10), sons des ennemis W02 à W05.
+
+## 14.21 Prompts prêts à l'emploi — Phase 2
+
+> **Version complète pour ChatGPT :** `prompts-chatgpt.md` reprend ces prompts et ajoute tous ceux des phases 2 à 5, chacun avec ses images à joindre et un statut à cocher. C'est ce fichier qu'il faut tenir à jour.
+
+Section autonome, à donner telle quelle à un générateur d'images (ChatGPT ou autre). Prompts en français : ChatGPT les suit aussi bien qu'en anglais. Pour un autre site (OpenArt, Lumina…), l'anglais donne de meilleurs résultats : demander une traduction. Les chemins des images de référence partent du dossier `references/` du projet.
+
+### 14.21.1 Règles communes
+
+- **Une seule image par prompt.** Joindre les images de référence indiquées **dans l'ordre donné** : les prompts parlent de « la première » et de « la seconde » image jointe.
+- Les références servent au **style** (matières, couleurs, rendu peluche doux, lumière venant du haut à gauche) : le générateur ne doit pas recopier leur contenu ni leur fond.
+- **Fond** : vraie transparence (canal alpha), sans damier dessiné. Si le site ne sait pas faire de transparence, accepter un fond uni : le détourage se fera au tri.
+- **Interdits** : texte, logo, filigrane, ombre portée, traits de vitesse, halo autour des objets, tout élément rappelant Mario ou Sonic (champignon rouge à pois, bloc « ? », tuyau, pièce, anneau, étoile de pouvoir).
+- Les résultats sont déposés dans `last-assets/` ou `test/` pour être triés (§ 12).
+
+### 14.21.2 Ordre conseillé
+
+| Ordre | Asset | Pourquoi |
+|---|---|---|
+| 1 | **G01 Sylvandre, concept** (sous-planche A) | Fixe l'apparence du gardien ; ses 9 autres planches s'appuient dessus |
+| 2 | **W01-03 Arbres**, **W01-02 Plateformes de terre et branches** | Les décors qui changent le plus l'allure des niveaux |
+| 3 | **O07 Coffre**, **O25 Caisse runique** | Objets simples, utilisés partout |
+| 4 | **EN04 Branchotin** | Dernier ennemi de la forêt |
+| 5 | **P01–P04 Plateformes** mobiles, fragile, lumineuse | Mécanismes des niveaux 2 à 10 |
+| 6 | **G01 Sylvandre, planches B à J** | Une fois le concept validé |
+
+### 14.21.3 G01 — Sylvandre, concept (sous-planche A) · ☑
+
+**Références :** 1. `00-reference-officielle/REF01_M09_profils_droite_gauche.png` (échelle du héros) · 2. `06-ennemis/EN02_escargot-mousse_8_v2_signes-a-retirer.png` (rendu feutré)
+
+```text
+La première image jointe montre le héros de mon jeu de plateforme 2D, un petit panda roux en peluche ; la seconde montre un ennemi escargot de mousse. Sers-t'en uniquement comme références d'échelle et de rendu 3D doux, peluche et feutré, avec une lumière venant du haut à gauche ; ne dessine ni le panda ni l'escargot, et ignore leur fond. Crée le gardien de la forêt des lucioles, Sylvandre : un grand esprit de la forêt majestueux, environ trois fois plus haut que le panda roux, fait de bois vivant, de fougères et de mousse, avec des bois de cerf en branches feuillues, un cœur d'ambre terne et éteint au milieu de la poitrine, et deux petits yeux lumineux comme des lucioles. Désorienté et triste plutôt que méchant, doux et lisible. Montre trois vues côte à côte à la même échelle, posées sur la même ligne de sol invisible : de face, de profil strict tourné vers la droite, et de trois quarts. Aucune lueur ni effet lumineux dessiné hors de son corps. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
+```
+
+### 14.21.4 W01-03 — Arbres · ☑
+
+**Référence :** `02-objets-decors-ui/W01-13_couche4-mid-near_v2.png`
+
+```text
+L'image jointe montre une couche de décor de la forêt des lucioles de mon jeu de plateforme 2D, avec de grands troncs moussus. Sers-t'en uniquement comme référence de style pour l'écorce, la mousse, les couleurs et le rendu 3D doux et peint ; ne recopie ni sa composition ni son fond. Crée six arbres de décor isolés, vus strictement de profil, tous posés sur la même ligne de sol invisible : un chêne large à couronne ronde, un arbre haut et élancé, un arbre aux feuilles ambre doré, un vieil arbre noueux aux racines tordues, et deux grands troncs nus sans couronne (à placer comme des colonnes). Chaque arbre est entier avec ses racines, et mesure trois à six fois la hauteur d'un petit panda roux. Pas de lucioles, pas de lanternes, pas de lueur. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
+```
+
+### 14.21.5 W01-02 — Plateformes de terre et branches · ☑
+
+**Référence :** `02-objets-decors-ui/TL01_terrain-W01_6_v2_voile-faible.png`
+
+```text
+L'image jointe est le kit de terrain de mon jeu de plateforme 2D, vu strictement de profil : une herbe feuillue vert vif sur une terre brun-rouge avec des cailloux et des racines. Garde exactement cette matière et ces couleurs ; ne recopie ni sa composition ni le léger voile de son fond. Crée six plateformes flottantes vues strictement de profil, chacune avec un dessus herbeux parfaitement plat et des racines qui pendent en dessous : une petite (deux tuiles de large), une moyenne (trois tuiles), une grande (cinq tuiles), une grosse branche d'arbre horizontale couverte de mousse, une souche au dessus plat, et un morceau d'écorce posé sur deux racines. Toutes à la même échelle que le terrain joint. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
+```
+
+### 14.21.6 O07 — Coffre · ☑
+
+**Référence :** `02-objets-decors-ui/O05_balise-checkpoint_9_v2.png` (bois sculpté et bronze)
+
+```text
+L'image jointe montre la balise de checkpoint de mon jeu de plateforme 2D, en bois sculpté et bronze. Sers-t'en uniquement comme référence de style pour le bois, le bronze, les touches dorées et le rendu 3D doux ; ne dessine ni le poteau ni la lanterne, et ignore son fond. Crée un coffre au trésor en bois sculpté, aux coins de bronze, avec un emblème de feuille en bronze sur la face avant, vu de profil avec un léger aperçu de la face, à la même taille dans chaque case. Ligne 1 : le coffre fermé, puis 6 images du couvercle qui s'ouvre, de fermé à grand ouvert. Ligne 2 : le coffre ouvert rempli d'une douce lumière dorée avec de petits fragments lumineux, puis le même coffre ouvert et vide. Grille régulière, le coffre au même endroit dans chaque case. Pas de rayons ni de lueur hors du coffre, pas de pièces. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
+```
+
+### 14.21.7 O25 — Caisse runique · ☑
+
+**Références :** 1. `02-objets-decors-ui/O05_balise-checkpoint_9_v2.png` (bois et bronze) · 2. `02-objets-decors-ui/TL01_terrain-W01_6_v2_voile-faible.png` (taille d'une tuile)
+
+```text
+La première image jointe montre un objet en bois sculpté et bronze de mon jeu de plateforme 2D ; la seconde montre ses tuiles de sol. Sers-toi de la première uniquement comme référence de style pour le bois, le bronze et le rendu 3D doux, et de la seconde uniquement pour l'échelle : la caisse doit être exactement aussi haute que l'épaisseur d'une tuile de sol. Ne recopie ni leur contenu ni leur fond. Crée une caisse en bois carrée que l'on peut pousser, avec des plaques de bronze aux coins et une rune violette lumineuse en forme de losange sur sa face, vue strictement de profil. Trois versions sur une ligne, la caisse à la même taille et au même endroit : normale (rune doucement allumée), en train d'être poussée (caisse très légèrement penchée vers l'avant), posée sur une plaque de pression (rune vivement allumée). Pas de lueur hors de la rune, pas de traits de mouvement. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
+```
+
+### 14.21.8 EN04 — Branchotin · ☑
+
+**Références :** 1. `06-ennemis/EN02_escargot-mousse_8_v2_signes-a-retirer.png` · 2. `06-ennemis/EN03_papillon-crepusculaire_10_v2.png` (rendu feutré commun aux ennemis)
+
+```text
+Les deux images jointes montrent des ennemis de mon jeu de plateforme 2D : un escargot de mousse et un papillon crépusculaire. Sers-t'en uniquement comme référence de style : même rendu feutré et peluche, mêmes grands yeux expressifs, même lumière venant du haut à gauche, même allure mignonne mais à éviter. Ne dessine ni l'escargot ni le papillon, et ignore leur fond. Crée un nouvel ennemi, le Branchotin : un petit esprit de la forêt fait de brindilles et de feuilles mortes, un corps rond de brindilles tressées, de fines pattes en brindilles, une petite couronne de feuilles sèches, et deux yeux d'un vert doux et lumineux. Vu strictement de profil, tourné vers la droite, même taille et même ligne de sol invisible dans chaque case. Ligne 1 : 4 images de l'avertissement, un frémissement de feuilles : les feuilles bruissent et se soulèvent, le corps tremble, les yeux se plissent. Ligne 2 : 6 images de marche rapide vers la droite sur ses pattes de brindilles. Grille régulière de 6 colonnes sur 2 lignes, la ligne 1 utilisant les 4 premières cases. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de traits de mouvement, pas de symboles, pas de texte, pas de logo.
+```
+
+### 14.21.9 P01 + P02 — Plateformes mobiles · ☑
+
+**Référence :** `02-objets-decors-ui/TL02_plateformes-fines_6_v2.png`
+
+```text
+L'image jointe montre les plateformes fines en bois de mon jeu de plateforme 2D, faites de bois moussu et de branches tressées, vues strictement de profil. Garde exactement cette matière, cette épaisseur et ce rendu ; ne recopie ni sa composition ni son fond. Crée les pièces de plateformes mobiles, toutes vues strictement de profil à la même échelle. Ligne 1, plateforme mobile horizontale : une extrémité gauche, un morceau du milieu dont les bords gauche et droit se raccordent sans couture pour être répété, une extrémité droite, et un rail de guidage fin en bois à ferrures de bronze, séparé. Ligne 2, plateforme mobile verticale : une courte plateforme suspendue du même bois tenue par deux cordes, un poteau de guidage vertical en bois séparé, et une poulie en bronze séparée. Chaque pièce isolée et entière. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
+```
+
+### 14.21.10 P03 — Plateforme fragile · ☑
+
+**Référence :** `02-objets-decors-ui/TL02_plateformes-fines_6_v2.png`
+
+```text
+L'image jointe montre les plateformes fines en bois de mon jeu de plateforme 2D, vues strictement de profil. Sers-t'en comme référence de style pour le bois, la mousse et le rendu 3D doux ; ne recopie ni sa composition ni son fond. Crée une plateforme fragile faite d'une épaisse plaque de vieille écorce avec un peu de mousse dessus, vue strictement de profil, à la même taille et au même endroit dans chaque case, sur une ligne de 6 images : intacte ; nettement fissurée avec des fentes visibles ; puis 4 images où elle se brise en quelques morceaux d'écorce qui tombent et s'écartent vers le bas. Pas de nuages de poussière, pas de traits de mouvement. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
+```
+
+### 14.21.11 P04 — Plateforme lumineuse · ☑
+
+**Références :** 1. `02-objets-decors-ui/O05_balise-checkpoint_9_v2.png` (couleur de la flamme ambre) · 2. `02-objets-decors-ui/TL02_plateformes-fines_6_v2.png` (taille et épaisseur)
+
+```text
+La première image jointe montre la lanterne de checkpoint de mon jeu de plateforme 2D : reprends uniquement la couleur ambre de sa flamme. La seconde montre ses plateformes fines : reprends uniquement leur taille et leur épaisseur. Ne recopie ni leur contenu ni leur fond. Crée une plateforme faite de lumière ambre solide, une dalle plate aux extrémités doucement arrondies avec un léger motif de feuille à l'intérieur, vue strictement de profil, à la même taille et au même endroit dans chaque case. Ligne 1 : inactive (seulement un fin contour ambre en pointillés, vide à l'intérieur), puis 4 images où elle se matérialise (le contour se remplit de lumière depuis le centre vers les bords), puis complètement active (dalle ambre pleine et lumineuse). Ligne 2 : 4 images où elle s'éteint jusqu'à revenir au contour en pointillés. Sur un fond noir uni parfait, sans aucun dégradé. Pas de lueur qui s'étale loin autour de la dalle, pas de texte, pas de logo.
+```
+
+*Effet lumineux : le fond noir est voulu (conversion en transparence au tri, voir § 12.3 FX01–FX10).*
+
+### 14.21.12 G01 — Sylvandre, planches B à J · ☑
+
+**Référence :** la planche de concept validée (à ranger dans `06-ennemis/` sous `G01_sylvandre_concept_v2.png`). Générer **une planche par ligne du tableau**, en remplaçant `[PLANCHE]` dans le prompt par le texte de la ligne.
+
+| Planche | `[PLANCHE]` |
+|---|---|
+| B | 6 images d'attente qui respire, debout, les fougères qui ondulent doucement |
+| C | 8 images de marche lente et lourde vers la droite |
+| D | 4 images d'avertissement clair avant une attaque : il se cabre, lève ses bois-branches, ses racines se tendent |
+| E | 6 images d'attaque de phase 1 : il frappe le sol devant lui avec une racine |
+| F | 6 images d'attaque de phase 2 : il balaie l'air horizontalement avec un long bras-branche |
+| G | 6 images d'attaque de phase 3 : il secoue ses bois et des feuilles et des graines tombent autour |
+| H | 4 images de récupération : à genoux, essoufflé, vulnérable |
+| I | 6 images d'apaisement : son cœur d'ambre se rallume lentement et il se redresse paisiblement |
+| J | 1 grand portrait amical et souriant, tête et épaules, son cœur d'ambre brillant chaleureusement |
+
+```text
+L'image jointe est le concept de Sylvandre, le gardien de mon jeu de plateforme 2D. Garde exactement ce personnage, ses proportions, ses couleurs et son rendu peluche feutré. Vu strictement de profil, tourné vers la droite, même taille et même ligne de sol invisible dans chaque case, grille régulière : [PLANCHE]. Majestueux, désorienté plutôt que méchant, lisible. Aucune lueur ni effet dessiné hors de son corps. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
+```
+
+*Pour la planche J (portrait), remplacer « Vu strictement de profil, tourné vers la droite, même taille et même ligne de sol invisible dans chaque case, grille régulière » par « Vue de face ».*
+
+### 14.21.13 Reste de la phase 2
+
+**Tous les prompts de cette section ont été générés et validés le 8 décembre 2026 (§ 12.6).** Le reste (I02, I06, I07, compléments d'I04 et d'I08, A04, A19 image 2) a été généré et trié le même jour (§ 12.7).
+
+*Liste d'origine :* W01-04 végétation, W01-05 champignons, W01-09 ruisseau et passerelles, W01-11 ruines, W01-15 arène de Sylvandre ; TL04 bords de vide, TL05 eau, TL07 dalles lumineuses, TL08 brume, TL09 passage secret ; O08–O14, O17, O18 ; P06 tronc oscillant ; PL19, PL21, PL23 et les versions v2 de PL02, PL09, PL10, PL13 ; UI11, UI20, I01–I12 ; carte C01–C06 ; A04, A12, A19.
+
+---
+
+# 15. Feuille de route
+
+| Phase | Contenu | Critère de sortie |
+|---|---|---|
+| **0 — Prototype gris** (1–2 sem.) | Vite + Phaser, boucle à pas fixe, physique § 5, one-way, caméra, checkpoint, lanterne, niveau gris de 2 min dans LDtk, clavier + tactile | Le saut est agréable ; 60 FPS sur Android milieu de gamme |
+| **0 bis — Outils** | Script de découpe § 11.2, convertisseur LDtk | Les sources PL01–PL10 sont découpées, alignées, en atlas |
+| **1 — Tranche verticale W01** | Lots de la Phase 1 (§ 13), un niveau complet avec son, balise, résultats | ≥ 5 testeurs externes, la majorité finit sans aide ; aucun bug bloquant |
+| **2 — Campagne W01 + méta** | 10 niveaux, G01, 4 ennemis, UI, sauvegarde, carte, récompenses | W01 jouable de bout en bout |
+| **3 — W02 et W03** | 20 niveaux, pouvoirs résonance et lien, G02, G03 | 30 niveaux, tests de mouvement automatisés |
+| **4 — Publication PWA** | Nom, logo, icônes, écrans, 16 langues, licences, hors ligne, QA appareils | Installation et hors ligne OK ; poids initial ≤ 6 Mo |
+| **5 — Extensions** | W04, W05, défis sociaux, Zen, tenues, saisons | Selon retours joueurs |
+
+---
+
+# 16. Contrôle qualité
+
+## 16.1 Par planche générée
+
+- [ ] Une seule famille d'assets, contenu exact, nombre de poses exact et dans l'ordre.
+- [ ] Fond réellement transparent : test sur fond blanc, noir et vert foncé ; pas de damier, pas de halo, pas de voile.
+- [ ] Grille régulière, aucun élément coupé, marges respectées.
+- [ ] Panda conforme : feuille jaune, lunettes, **une seule lanterne**, sacoche, anneaux de la queue, couleurs, proportions.
+- [ ] Teinte conforme à `REF01` : pelage orange cuivré, queue rouille et crème ; saturation du pelage entre 0,76 et 0,80 (§ 11.2, point 8). Comparer côte à côte avec `REF06`.
+- [ ] Profil strict pour une animation de gameplay (pas de trois quarts).
+- [ ] Pas d'effet, poussière ou symbole peint dans les sprites du personnage.
+- [ ] Aucune ressemblance avec Mario, Sonic ou une autre licence.
+
+## 16.2 Après découpe
+
+- [ ] Pivot identique sur toutes les frames (planche de superposition).
+- [ ] Échelle identique entre planches différentes.
+- [ ] Animation lue à vitesse normale et ralentie, boucle sans saut de silhouette.
+- [ ] Tuiles testées en répétition 3 × 3, raccords sans couture.
+
+## 16.3 En jeu
+
+- [ ] Hitbox et sprite cohérents (debout, accroupi, glissade, roulade).
+- [ ] La boule PL26-B tourne sans « sauter » : elle doit rester ronde et centrée sur son pivot.
+- [ ] Dangers lisibles et distincts du décor.
+- [ ] UI testée sur petit écran, desktop, chaînes longues et RTL.
+- [ ] Export optimisé, nommage et crédits enregistrés.
+
+---
+
+*Fin du guide — version 2.38.*

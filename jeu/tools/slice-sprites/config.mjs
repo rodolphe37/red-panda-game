@@ -1,0 +1,241 @@
+// Planches à découper pour la tranche verticale W01 (phase 1).
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const here = path.dirname(fileURLToPath(import.meta.url));
+export const REF_DIR = path.resolve(here, '../../../references');
+export const OUT_DIR = path.resolve(here, '../../public/assets');
+
+const PL = '01-animations-panda/';
+const OB = '02-objets-decors-ui/';
+const EN = '06-ennemis/';
+const IL = '05-illustrations/';
+
+// Panda : cellule 256 × 256, pieds sur y = 236 (guide § 10.7), échelle commune calculée sur l'aire de la silhouette.
+const panda = (key, src, fps, loop, extra = {}) => ({
+  key, src, out: 'characters/panda/' + key, cell: [256, 256], panda: true, anchor: 'feet', groundY: 236,
+  meta: { fps, loop }, ...extra,
+});
+
+export const SHEETS = [
+  panda('panda_idle', PL + 'PL02_attente_6_src.png', 6, true),
+  panda('panda_walk', PL + 'PL03_marche_8_v2_src.png', 10, true),
+  panda('panda_run', PL + 'PL01_course_8_v2_src.png', 14, true),
+  panda('panda_startstop', PL + 'PL04_demarrage-freinage_6_v2_src.png', 12, false),
+  panda('panda_jump', PL + 'PL05_saut_8_v2_src.png', 12, false),
+  panda('panda_land', PL + 'PL06_reception_4_v2_src.png', 16, false),
+  panda('panda_crouch', PL + 'PL07_accroupi_4_v2_src.png', 12, false),
+  panda('panda_slide', PL + 'PL08_glissade_6_v2_src.png', 12, false),
+  panda('panda_glide', PL + 'PL09_plane_6_src.png', 10, true),
+  panda('panda_lantern', PL + 'PL12_lanterne_6_v2_src.png', 14, false),
+  panda('panda_hurt', PL + 'PL15_choc_4_v2-profil_src.png', 10, false),
+  panda('panda_respawn', PL + 'PL17_reapparition_4_v2_src.png', 8, false),
+  panda('panda_victory', PL + 'PL18_victoire_8_v2_src.png', 10, false),
+  panda('panda_roll', PL + 'PL26_roulade_6_v2_src.png', 16, true),
+
+  { key: 'firefly', src: OB + 'O01-O02_lucioles_12_v2.png', out: 'shared/objects/firefly', cell: [128, 128], anchor: 'center', meta: { fps: 10, loop: true } },
+  { key: 'fragment', src: OB + 'O03_fragments-lumiere_18_v2.png', out: 'shared/objects/fragment', cell: [128, 128], anchor: 'center', meta: { fps: 10, loop: true } },
+  { key: 'checkpoint', src: OB + 'O05_balise-checkpoint_9_v2.png', out: 'shared/objects/checkpoint', cell: [192, 256], anchor: 'feet', groundY: 252, meta: { fps: 10, loop: false } },
+  { key: 'portal_loop', src: OB + 'O06_portail-ouverture-boucle_12_v2_cadre-integre.png', out: 'shared/objects/portal_loop', cell: [320, 320], grid: [4, 3], minArea: 2000, anchor: 'feet', groundY: 316, meta: { fps: 10, loop: true } },
+  { key: 'breakable', src: OB + 'TL06_terre-cassable_v2.png', out: 'worlds/w01/breakable', cell: [192, 192], anchor: 'center', minArea: 2000, meta: {} },
+  { key: 'flower', src: OB + 'P05_fleur-elastique_6_v2_traits-a-retirer.png', out: 'worlds/w01/flower', cell: [192, 192], anchor: 'feet', groundY: 188, meta: { fps: 16, loop: false } },
+  { key: 'lotus', src: OB + 'UI07_lotus-vigueur_4-etats_6-recharge_v2.png', out: 'shared/ui/lotus', cell: [192, 160], anchor: 'center', meta: {} },
+  { key: 'roncebulle_roll', src: EN + 'EN01_roncebulle_roulement_8_v2_detoure.png', out: 'characters/enemies/roncebulle_roll', cell: [192, 192], anchor: 'feet', groundY: 188, meta: { fps: 12, loop: true } },
+  { key: 'roncebulle_react', src: EN + 'EN01_roncebulle_avertissement-mise-a-l-abri_8_v2_detoure.png', out: 'characters/enemies/roncebulle_react', cell: [192, 192], anchor: 'feet', groundY: 188, meta: { fps: 10, loop: false } },
+];
+
+// Images simples : terrain et fonds. Les coordonnées viennent de l'analyse des composantes.
+const TL01 = OB + 'TL01_terrain-W01_6_v2_voile-faible.png';
+const TL02 = OB + 'TL02_plateformes-fines_6_v2.png';
+export const IMAGES = [
+  { key: 'ground_top', src: TL01, crop: { left: 25, top: 196, width: 503, height: 160 }, alphaFloor: 150, tileX: 0.18, height: 120, out: 'worlds/w01/ground_top' },
+  { key: 'ground_fill', src: TL01, crop: { left: 612, top: 114, width: 346, height: 338 }, tileX: 0.2, tileY: 0.2, height: 192, out: 'worlds/w01/ground_fill' },
+  { key: 'ground_cap_l', src: TL01, crop: { left: 1062, top: 168, width: 190, height: 266 }, alphaFloor: 70, height: 200, out: 'worlds/w01/ground_cap_l' },
+  { key: 'ground_cap_r', src: TL01, crop: { left: 300, top: 608, width: 192, height: 266 }, alphaFloor: 70, height: 200, out: 'worlds/w01/ground_cap_r' },
+  { key: 'ground_float', src: TL01, crop: { left: 555, top: 643, width: 495, height: 216 }, alphaFloor: 70, height: 160, out: 'worlds/w01/ground_float' },
+  { key: 'plank_mid', src: TL02, crop: { left: 600, top: 222, width: 500, height: 122 }, alphaFloor: 70, tileX: 0.15, height: 54, out: 'worlds/w01/plank_mid' },
+  { key: 'plank_l', src: TL02, crop: { left: 28, top: 152, width: 230, height: 200 }, alphaFloor: 70, height: 89, out: 'worlds/w01/plank_l' },
+  { key: 'plank_r', src: TL02, crop: { left: 1515, top: 150, width: 230, height: 200 }, alphaFloor: 70, height: 89, out: 'worlds/w01/plank_r' },
+  { key: 'bg_sky', src: OB + 'W01-13_couche1-sky_ciel-pastel_v2_non-raccordable.png', tileX: 0.15, height: 1080, jpg: true, out: 'worlds/w01/bg_sky' },
+  { key: 'bg_far', src: OB + 'W01-13_couche2-far_v2.png', tileX: 0.12, height: 1080, out: 'worlds/w01/bg_far' },
+  { key: 'bg_midfar', src: OB + 'W01-13_couche3-mid-far_v2.png', tileX: 0.12, height: 1080, out: 'worlds/w01/bg_midfar' },
+  { key: 'bg_midnear', src: OB + 'W01-13_couche4-mid-near_v2.png', tileX: 0.12, height: 1080, out: 'worlds/w01/bg_midnear' },
+  { key: 'portal_frame', src: OB + 'O06_portail-cadre_v2.png', height: 360, out: 'shared/objects/portal_frame' },
+];
+
+// ───────────────────────── Phase 2 (tri du 8 décembre 2026, guide § 12.6) ─────────────────────────
+// `pack` : 'boss' = chargé seulement dans l'arène ; 'dom' = utilisé par l'interface React, jamais chargé par Phaser.
+
+SHEETS.push(
+  panda('panda_chest', PL + 'PL19_ouverture-coffre_6_v2_src.png', 8, false),
+  panda('panda_party', PL + 'PL23_celebration_8_v2_src.png', 9, true),
+  panda('panda_interact', PL + 'PL13_interaction_4_v2_src.png', 10, false),
+
+  { key: 'branchotin', src: EN + 'EN04_branchotin_avertissement-marche_10_v2.png', out: 'characters/enemies/branchotin', cell: [160, 160], anchor: 'feet', groundY: 156, minArea: 20000, meta: { fps: 12, loop: true } },
+
+  // Objets et mécanismes.
+  { key: 'chest', src: OB + 'O07_coffre_9_v2.png', out: 'shared/objects/chest', cell: [192, 200], anchor: 'feet', groundY: 196, minArea: 20000, meta: { fps: 12, loop: false } },
+  // Herse du rempart (O26) : deux états, médaillon éteint puis allumé. Elle remplace la porte O14, qui se lisait comme une entrée.
+  { key: 'gate', src: OB + 'O26_herse-rempart_2_v2.png', out: 'shared/objects/gate', cell: [152, 232], anchor: 'feet', groundY: 228, minArea: 20000, meta: {} },
+  { key: 'lever', src: OB + 'O11-O12_levier-plaque_5_v2.png', out: 'shared/objects/lever', cell: [208, 192], pick: [0, 1, 2], anchor: 'feet', groundY: 188, minArea: 20000, meta: {} },
+  { key: 'relay', src: OB + 'O09_relais-lanterne_3-mondes_9_v2.png', out: 'shared/objects/relay', cell: [176, 240], pick: [0, 1, 2], anchor: 'feet', groundY: 236, minArea: 20000, meta: {} },
+  { key: 'sign', src: OB + 'O17-O18_panneaux-indices-secret_10_v2.png', out: 'shared/objects/sign', cell: [216, 200], pick: [0, 1, 2, 3], anchor: 'feet', groundY: 196, minArea: 20000, meta: {} },
+  { key: 'hint', src: OB + 'O17-O18_panneaux-indices-secret_10_v2.png', out: 'shared/objects/hint', cell: [144, 120], pick: [4, 5, 6, 7, 8, 9], anchor: 'feet', groundY: 116, minArea: 20000, meta: {} },
+  { key: 'secret', src: OB + 'TL09_passage-secret_3_v2.png', out: 'worlds/w01/secret', cell: [208, 208], anchor: 'center', minArea: 20000, meta: {} },
+  { key: 'fragile', src: OB + 'P03_plateforme-fragile_6_v2.png', out: 'worlds/w01/fragile', crop: { left: 0, top: 230, width: 2172, height: 330 }, grid: [6, 1], anchor: 'grid', cell: [240, 219], minArea: 300, meta: { fps: 12, loop: false } },
+  { key: 'lumi_on', src: OB + 'P04_plateforme-lumineuse_10_v2_transparent.png', out: 'worlds/w01/lumi_on', crop: { left: 0, top: 169, width: 2172, height: 110 }, grid: [6, 1], anchor: 'grid', cell: [300, 91], minArea: 6, alphaMin: 20, meta: { fps: 12, loop: false } },
+  { key: 'lumi_off', src: OB + 'P04_plateforme-lumineuse_10_v2_transparent.png', out: 'worlds/w01/lumi_off', crop: { left: 0, top: 438, width: 2172, height: 110 }, grid: [6, 1], anchor: 'grid', cell: [300, 91], minArea: 6, alphaMin: 20, meta: { fps: 10, loop: false } },
+
+  // Décor de la forêt.
+  { key: 'tree', src: OB + 'W01-03_arbres_6_v2.png', out: 'worlds/w01/tree', cell: [480, 544], anchor: 'feet', groundY: 540, minArea: 20000, meta: {} },
+  { key: 'veg', src: OB + 'W01-04_vegetation-basse_10_v2.png', out: 'worlds/w01/veg', cell: [176, 136], anchor: 'feet', groundY: 132, minArea: 8000, meta: {} },
+  { key: 'mushroom', src: OB + 'W01-05_champignons_5_v2.png', out: 'worlds/w01/mushroom', cell: [176, 136], anchor: 'feet', groundY: 132, minArea: 8000, meta: {} },
+  { key: 'ruin', src: OB + 'W01-11_ruines_6_v2.png', out: 'worlds/w01/ruin', cell: [296, 240], anchor: 'feet', groundY: 236, minArea: 20000, meta: {} },
+  { key: 'isle', src: OB + 'W01-02_plateformes-terre-branches_6_v2.png', out: 'worlds/w01/isle', cell: [448, 136], anchor: 'center', minArea: 20000, meta: {} },
+  { key: 'env_bird', src: OB + 'ENV_animaux-decoratifs_12_v2.png', out: 'worlds/w01/env_bird', cell: [128, 112], pick: [0, 1, 2, 3], anchor: 'center', minArea: 8000, meta: { fps: 9, loop: true } },
+  { key: 'env_butterfly', src: OB + 'ENV_animaux-decoratifs_12_v2.png', out: 'worlds/w01/env_butterfly', cell: [96, 96], pick: [4, 5, 6, 7], anchor: 'center', minArea: 8000, meta: { fps: 9, loop: true } },
+  { key: 'env_squirrel', src: OB + 'ENV_animaux-decoratifs_12_v2.png', out: 'worlds/w01/env_squirrel', cell: [128, 128], pick: [8, 9, 10, 11], anchor: 'feet', groundY: 124, minArea: 8000, meta: { fps: 5, loop: true } },
+
+  // Effets (planches sur fond noir converties en transparence au tri) : grille gardée telle quelle.
+  { key: 'fx_glide', src: OB + 'FX05-FX08_plane-glissade_8_v2_transparent.png', out: 'shared/fx/glide', crop: { left: 0, top: 130, width: 1774, height: 240 }, grid: [4, 1], anchor: 'grid', cell: [256, 139], minArea: 6, alphaMin: 12, meta: { fps: 10, loop: true } },
+  { key: 'fx_slide', src: OB + 'FX05-FX08_plane-glissade_8_v2_transparent.png', out: 'shared/fx/slide', crop: { left: 0, top: 560, width: 1774, height: 200 }, grid: [4, 1], anchor: 'grid', cell: [256, 116], minArea: 6, alphaMin: 12, meta: { fps: 12, loop: false } },
+  { key: 'fx_portal', src: OB + 'FX11-FX12_portail-secret_14_v2_transparent.png', out: 'shared/fx/portal', crop: { left: 0, top: 0, width: 2508, height: 310 }, grid: [8, 1], anchor: 'grid', cell: [256, 254], minArea: 6, alphaMin: 12, meta: { fps: 12, loop: false } },
+  { key: 'fx_secret', src: OB + 'FX11-FX12_portail-secret_14_v2_transparent.png', out: 'shared/fx/secret', crop: { left: 0, top: 350, width: 1881, height: 215 }, grid: [6, 1], anchor: 'grid', cell: [224, 154], minArea: 6, alphaMin: 12, meta: { fps: 12, loop: false } },
+  { key: 'fx_boom', src: OB + 'FX13_explosion-debris_8_v2_transparent.png', out: 'shared/fx/boom', grid: [4, 2], anchor: 'grid', cell: [256, 256], minArea: 6, alphaMin: 12, meta: { fps: 14, loop: false } },
+  { key: 'fx_calm', src: OB + 'FX14-FX15_apaisement-restauration_14_v2_transparent.png', out: 'shared/fx/calm', crop: { left: 0, top: 125, width: 1774, height: 270 }, grid: [7, 1], anchor: 'grid', cell: [192, 205], minArea: 6, alphaMin: 12, meta: { fps: 10, loop: false } },
+  { key: 'fx_restore', src: OB + 'FX14-FX15_apaisement-restauration_14_v2_transparent.png', out: 'shared/fx/restore', crop: { left: 0, top: 470, width: 1774, height: 280 }, grid: [7, 1], anchor: 'grid', cell: [192, 212], minArea: 6, alphaMin: 12, meta: { fps: 10, loop: false } },
+  { key: 'fx_confetti', src: OB + 'FX16-FX17-FX29_victoire-coffre-abri_16_v2_transparent.png', out: 'shared/fx/confetti', crop: { left: 0, top: 20, width: 1774, height: 230 }, grid: [6, 1], anchor: 'grid', cell: [96, 75], minArea: 6, alphaMin: 12, meta: {} },
+  { key: 'fx_chest', src: OB + 'FX16-FX17-FX29_victoire-coffre-abri_16_v2_transparent.png', out: 'shared/fx/chest', crop: { left: 0, top: 300, width: 1774, height: 270 }, grid: [6, 1], anchor: 'grid', cell: [192, 175], minArea: 6, alphaMin: 12, meta: { fps: 12, loop: false } },
+  { key: 'fx_shelter', src: OB + 'FX16-FX17-FX29_victoire-coffre-abri_16_v2_transparent.png', out: 'shared/fx/shelter', crop: { left: 0, top: 630, width: 1183, height: 205 }, grid: [4, 1], anchor: 'grid', cell: [160, 111], minArea: 6, alphaMin: 12, meta: { fps: 9, loop: false } },
+);
+
+// Sylvandre : hauteur debout ≈ 380 px dans toutes les planches (elles n'ont pas été générées à la même taille).
+const sylv = (key, src, scale, extra = {}) => ({
+  key, src: EN + src, out: 'characters/guardians/' + key, cell: [640, 460], anchor: 'feet', groundY: 452,
+  minArea: 20000, scale, pack: 'boss', meta: { fps: 8, loop: false }, ...extra,
+});
+SHEETS.push(
+  sylv('sylv_walk', 'G01-C_sylvandre_marche_8_v2.png', 0.90, { cell: [400, 460], meta: { fps: 7, loop: true } }),
+  sylv('sylv_warn', 'G01-D_sylvandre_avertissement_4_v2.png', 0.73, { cell: [480, 460] }),
+  sylv('sylv_strike', 'G01-E_sylvandre_frappe-racine_6_v2.png', 1.08, { cell: [800, 460], alignX: 'left0', dx: -90, meta: { fps: 8, loop: false, ox: 0.3875 } }),
+  sylv('sylv_sweep', 'G01-F_sylvandre_balayage_6_v2.png', 1.09, { cell: [800, 460], alignX: 'left0', dx: -90, meta: { fps: 8, loop: false, ox: 0.3875 } }),
+  sylv('sylv_shake', 'G01-G_sylvandre_secoue-bois_6_v2_feuilles-integrees.png', 1.14, { cell: [600, 460] }),
+  sylv('sylv_recover', 'G01-H_sylvandre_recuperation_4_v2.png', 0.6, { cell: [400, 460], meta: { fps: 5, loop: false } }),
+  sylv('sylv_appease', 'G01-I_sylvandre_apaisement_6_v2.png', 0.9, { cell: [480, 460], meta: { fps: 5, loop: false } }),
+);
+
+// Interface (React) : bandes d'icônes.
+const ui = (key, src, cell, extra = {}) => ({ key, src: OB + src, out: 'shared/ui/' + key, cell, anchor: 'center', minArea: 8000, pack: 'dom', meta: {}, ...extra });
+SHEETS.push(
+  ui('ui_lantern', 'UI11-UI20_pouvoir-distinctions_9_v2.png', [128, 128], { pick: [0, 1, 2], minArea: 60000 }),
+  ui('ui_dist', 'UI11-UI20_pouvoir-distinctions_9_v2.png', [110, 120], { crop: { left: 50, top: 556, width: 1668, height: 304 }, grid: [6, 1], anchor: 'grid', minArea: 300 }),
+  ui('ui_nav', 'I01_navigation_7_v2.png', [128, 128], { minArea: 30000 }),
+  // Pouvoirs (I07) : lanterne, plané, résonance, lien, aurore, lune. Le plané (image 1) compte les planés du HUD.
+  ui('ui_power', 'I07_pouvoirs_6_v2.png', [128, 128], { minArea: 30000 }),
+  ui('ui_pad', 'I10_controles_7_v2.png', [128, 128], { minArea: 30000, pack: undefined }),
+  ui('ui_node', 'C01-C03_emblemes-pastilles_10_v2.png', [128, 132], { pick: [5, 6, 7, 8, 9], minArea: 30000 }),
+  // Tri du 8 décembre (assets-v2.30) : réglages et son ; missions et carte ; rejeu, défi du jour, ami, zen, chronomètre.
+  ui('ui_set', 'I08_reglages-son_2_v2.png', [128, 128], { minArea: 30000 }),
+  ui('ui_prog', 'I04_progression_missions-carte_2_v2.png', [128, 128], { minArea: 30000 }),
+  ui('ui_modes', 'I02_modes_5_v2.png', [128, 128], { minArea: 30000 }),
+);
+
+IMAGES.push(
+  { key: 'vplat', src: OB + 'P01-P02_plateformes-mobiles_7_v2.png', crop: { left: 161, top: 391, width: 493, height: 399 }, height: 240, out: 'worlds/w01/vplat' },
+  { key: 'water_top', src: OB + 'TL05_eau_8_v2.png', crop: { left: 39, top: 155, width: 500, height: 85 }, tileX: 0.15, height: 44, out: 'worlds/w01/water_top' },
+  { key: 'water_body', src: OB + 'TL05_eau_8_v2.png', crop: { left: 70, top: 470, width: 620, height: 120 }, tileX: 0.15, tileY: 0.2, height: 96, out: 'worlds/w01/water_body' },
+  { key: 'mist', src: OB + 'TL08_brume_3-calques_v2.png', crop: { left: 5, top: 247, width: 2163, height: 166 }, tileX: 0.1, height: 150, out: 'worlds/w01/mist' },
+  { key: 'bg_arena', src: OB + 'W01-15_arene-sylvandre_fond_16x9_v2.png', height: 1080, jpg: true, pack: 'boss', out: 'worlds/w01/bg_arena' },
+  { key: 'map_w01', src: OB + 'C06_carte-foret_16x9_v2.png', height: 900, jpg: true, pack: 'dom', out: 'shared/ui/map_w01' },
+  { key: 'sylv_portrait', src: EN + 'G01-J_sylvandre_portrait_v2.png', height: 420, pack: 'dom', out: 'shared/ui/sylv_portrait' },
+  // Illustrations : écran de chargement (paysage et portrait), panda des écrans de réussite et de pause.
+  { key: 'loading_16x9', src: IL + 'A05_chargement_16x9_v2.png', height: 900, jpg: true, pack: 'dom', out: 'shared/ui/loading_16x9' },
+  { key: 'loading_9x16', src: IL + 'A05_chargement_9x16_v2.png', height: 1280, jpg: true, pack: 'dom', out: 'shared/ui/loading_9x16' },
+  // Habillage de l'interface : boutons UI01 (normal, sombre, désactivé), cadre parchemin UI03, bandeau vert UI04.
+  // Pièces étirées par le CSS (border-image) : garder ces tailles, les découpes de src/index.css en dépendent.
+  { key: 'btn_primary', src: OB + 'UI01-UI02_boutons-menu_12_v2.png', crop: { left: 14, top: 264, width: 204, height: 135 }, alphaFloor: 120, height: 135, pack: 'dom', out: 'shared/ui/btn_primary' },
+  { key: 'btn_secondary', src: OB + 'UI01-UI02_boutons-menu_12_v2.png', crop: { left: 225, top: 264, width: 204, height: 135 }, alphaFloor: 120, height: 135, pack: 'dom', out: 'shared/ui/btn_secondary' },
+  { key: 'btn_off', src: OB + 'UI01-UI02_boutons-menu_12_v2.png', crop: { left: 645, top: 264, width: 204, height: 135 }, alphaFloor: 120, height: 135, pack: 'dom', out: 'shared/ui/btn_off' },
+  { key: 'panel', src: OB + 'UI03-UI04_cadres-9-slice-bandeaux_v2.png', crop: { left: 462, top: 359, width: 386, height: 166 }, height: 166, pack: 'dom', out: 'shared/ui/panel' },
+  { key: 'ribbon', src: OB + 'UI03-UI04_cadres-9-slice-bandeaux_v2.png', crop: { left: 466, top: 671, width: 382, height: 102 }, height: 102, pack: 'dom', out: 'shared/ui/ribbon' },
+  // Écran d'accueil (A04) et introduction en quatre images (A19).
+  { key: 'home_16x9', src: IL + 'A04_accueil_16x9_v2.png', height: 900, jpg: true, pack: 'dom', out: 'shared/ui/home_16x9' },
+  { key: 'intro_1', src: IL + 'A19-1_intro_monde-illumine_16x9_v2.png', height: 900, jpg: true, pack: 'dom', out: 'shared/ui/intro_1' },
+  { key: 'intro_2', src: IL + 'A19-2_intro_lanternes-s-eteignent_16x9_v3.png', height: 900, jpg: true, pack: 'dom', out: 'shared/ui/intro_2' },
+  { key: 'intro_3', src: IL + 'A19-3_intro_decouverte-lanterne_16x9_v2.png', height: 900, jpg: true, pack: 'dom', out: 'shared/ui/intro_3' },
+  { key: 'intro_4', src: IL + 'A19-4_intro_depart-sentier_16x9_v2.png', height: 900, jpg: true, pack: 'dom', out: 'shared/ui/intro_4' },
+  { key: 'panda_success', src: IL + 'A12-A14_reussite-reprise_2_v2.png', crop: { left: 34, top: 7, width: 782, height: 864 }, height: 480, pack: 'dom', out: 'shared/ui/panda_success' },
+  { key: 'panda_retry', src: IL + 'A12-A14_reussite-reprise_2_v2.png', crop: { left: 889, top: 146, width: 816, height: 714 }, height: 420, pack: 'dom', out: 'shared/ui/panda_retry' },
+);
+
+// ───────────────────────── Phase 3 : grottes de cristal (W02) et village perché (W03) ─────────────────────────
+// Tris du 8 décembre 2026 (guide § 12.8 et § 12.10). Mêmes tailles de sortie que la forêt : le code des niveaux
+// ne change pas d'un monde à l'autre, seules les clés d'images changent (THEMES dans LevelScene.ts).
+const W2T = OB + 'W02-01_terrain-grottes_6_v2.png';
+const W2P = OB + 'W02-02-11_plateformes-voutes_12_v2.png';
+const W2D = OB + 'W02-03-04-05_geodes-cristaux-stalactites_18_v2.png';
+const W2E = OB + 'W02-08-09_eboulis-eau_16_v2.png';
+const W3T = OB + 'W03-01-02_terrain-passerelles_12_v2.png';
+const W3H = OB + 'W03-03-04-05_maisons-ateliers-ornements_21_v2.png';
+const EN05A = EN + 'EN05_eclatillon_A_face-profil-attente-abri_10_v2.png';
+const EN05B = EN + 'EN05_eclatillon_B_elytres-bond_4_v2.png';
+const w2 = 'worlds/w02/', w3 = 'worlds/w03/';
+
+IMAGES.push(
+  // Grottes : bande de sol à liseré turquoise, bloc veiné, extrémités arrondies de la bande.
+  { key: 'cv_ground_top', src: W2T, crop: { left: 142, top: 296, width: 440, height: 196 }, alphaFloor: 70, tileX: 0.18, height: 120, out: w2 + 'ground_top' },
+  // Dessous des blocs suspendus : le bas bosselé de la bande de sol, à la même échelle qu'elle.
+  { key: 'cv_ground_under', src: W2T, crop: { left: 142, top: 420, width: 440, height: 72 }, alphaFloor: 70, tileX: 0.18, height: 44, out: w2 + 'ground_under' },
+  { key: 'cv_ground_fill', src: W2T, crop: { left: 733, top: 219, width: 285, height: 270 }, tileX: 0.2, tileY: 0.2, height: 192, out: w2 + 'ground_fill' },
+  { key: 'cv_ground_cap_l', src: W2T, crop: { left: 30, top: 296, width: 112, height: 196 }, alphaFloor: 70, height: 120, out: w2 + 'ground_cap_l' },
+  { key: 'cv_ground_cap_r', src: W2T, crop: { left: 546, top: 296, width: 114, height: 196 }, alphaFloor: 70, height: 120, out: w2 + 'ground_cap_r' },
+  // Plateforme fine : la grande plateforme de roche, coupée en trois (bords à cristaux, milieu répété).
+  { key: 'cv_plank_mid', src: W2P, crop: { left: 650, top: 221, width: 180, height: 117 }, alphaFloor: 70, tileX: 0.15, height: 54, out: w2 + 'plank_mid' },
+  { key: 'cv_plank_l', src: W2P, crop: { left: 530, top: 221, width: 120, height: 117 }, alphaFloor: 70, height: 54, out: w2 + 'plank_l' },
+  { key: 'cv_plank_r', src: W2P, crop: { left: 830, top: 221, width: 92, height: 117 }, alphaFloor: 70, height: 54, out: w2 + 'plank_r' },
+  { key: 'cv_water_top', src: W2E, crop: { left: 1630, top: 556, width: 520, height: 56 }, tileX: 0.15, height: 44, out: w2 + 'water_top' },
+  { key: 'cv_water_body', src: W2E, crop: { left: 1630, top: 596, width: 520, height: 52 }, tileX: 0.15, tileY: 0.2, height: 96, out: w2 + 'water_body' },
+  { key: 'cv_bg_sky', src: OB + 'W02-13_couche1-sky_v2.png', tileX: 0.15, height: 1080, jpg: true, out: w2 + 'bg_sky' },
+  { key: 'cv_bg_far', src: OB + 'W02-13_couche2-far_v2.png', tileX: 0.12, height: 1080, out: w2 + 'bg_far' },
+  { key: 'cv_bg_midfar', src: OB + 'W02-13_couche3-mid-far_v2.png', tileX: 0.12, height: 1080, out: w2 + 'bg_midfar' },
+  { key: 'cv_portal_frame', src: OB + 'W02-12_portail-cristallin_cadre_v2.png', height: 360, out: w2 + 'portal_frame' },
+  // Village : plancher sur poutres, mur de pierre, planches fines sur consoles.
+  { key: 'vg_ground_top', src: W3T, crop: { left: 420, top: 68, width: 320, height: 104 }, tileX: 0.08, height: 96, out: w3 + 'ground_top' },
+  { key: 'vg_ground_fill', src: W3T, crop: { left: 855, top: 170, width: 160, height: 125 }, tileX: 0.2, tileY: 0.2, height: 150, out: w3 + 'ground_fill' },
+  // Embouts de passerelle : bout de planche arrondi, poteau et jambe de force. Même échelle que la bande (96 / 104).
+  { key: 'vg_ground_cap_l', src: W3T, crop: { left: 22, top: 58, width: 344, height: 266 }, alphaFloor: 70, height: 246, out: w3 + 'ground_cap_l' },
+  { key: 'vg_ground_cap_r', src: W3T, crop: { left: 1834, top: 58, width: 312, height: 266 }, alphaFloor: 70, height: 246, out: w3 + 'ground_cap_r' },
+  // Dessous de passerelle : la poutre horizontale de la pièce à arches, répétée sous la pierre.
+  { key: 'vg_ground_under', src: W3T, crop: { left: 440, top: 139, width: 275, height: 28 }, tileX: 0.1, height: 32, out: w3 + 'ground_under' },
+  { key: 'vg_plank_mid', src: W3T, crop: { left: 1050, top: 528, width: 314, height: 120 }, alphaFloor: 70, tileX: 0.1, height: 54, out: w3 + 'plank_mid' },
+  { key: 'vg_bg_sky', src: OB + 'W03-13_couche1-sky_v2.png', tileX: 0.15, height: 1080, jpg: true, out: w3 + 'bg_sky' },
+  { key: 'vg_bg_far', src: OB + 'W03-13_couche2-far_v2.png', tileX: 0.12, height: 1080, out: w3 + 'bg_far' },
+  { key: 'vg_bg_midfar', src: OB + 'W03-13_couche3-mid-far_v2.png', tileX: 0.012, height: 1080, out: w3 + 'bg_midfar' },
+  { key: 'vg_bg_midnear', src: OB + 'W03-13_couche4-mid-near_v2.png', tileX: 0.012, height: 1080, out: w3 + 'bg_midnear' },
+  // Cartes provisoires des mondes 2 et 3 (la vraie carte C06 de ces mondes n'existe pas encore) : leurs fonds d'arène.
+  { key: 'map_w02', src: OB + 'W02-15_arene-prismal_fond_16x9_v2.png', height: 900, jpg: true, pack: 'dom', out: 'shared/ui/map_w02' },
+  { key: 'map_w03', src: OB + 'W03-15_nid-brindacier_fond_16x9_v2.png', height: 900, jpg: true, pack: 'dom', out: 'shared/ui/map_w03' },
+  { key: 'vg_portal_frame', src: OB + 'W03-12_portail-bois_cadre_v2.png', height: 360, out: w3 + 'portal_frame' },
+);
+
+SHEETS.push(
+  // Grottes : décors, dangers (pointes framboise), éboulis, bloc fissuré, avant-plan, colonnes du fond.
+  { key: 'cv_geode', src: W2D, out: w2 + 'geode', cell: [300, 208], pick: [0, 1, 2, 3], anchor: 'feet', groundY: 204, minArea: 8000, meta: {} },
+  { key: 'cv_crystal', src: W2D, out: w2 + 'crystal', cell: [128, 112], pick: [4, 5, 6, 7, 8, 9, 10, 11], anchor: 'feet', groundY: 108, minArea: 8000, meta: {} },
+  { key: 'cv_spike_down', src: W2D, out: w2 + 'spike_down', cell: [184, 184], pick: [12, 13, 14], anchor: 'top', topY: 4, minArea: 8000, meta: {} },
+  { key: 'cv_spike_up', src: W2D, out: w2 + 'spike_up', cell: [176, 184], pick: [15, 16, 17], anchor: 'feet', groundY: 180, minArea: 8000, meta: {} },
+  { key: 'cv_rock', src: W2E, out: w2 + 'rock', cell: [240, 144], pick: [2, 3, 4, 5, 6, 7, 8], anchor: 'feet', groundY: 140, minArea: 600, scale: 0.5, meta: {} },
+  { key: 'cv_breakable', src: W2E, out: w2 + 'breakable', cell: [192, 192], pick: [1, 0], anchor: 'center', minArea: 20000, meta: {} },
+  { key: 'cv_fg', src: OB + 'W02-14_avant-plan_5_v2.png', out: w2 + 'fg', cell: [380, 260], pick: [0, 1, 2, 3], anchor: 'feet', groundY: 256, minArea: 8000, meta: {} },
+  { key: 'cv_pillar', src: OB + 'W02-13_couche4-mid-near_piliers_3_v2.png', out: w2 + 'pillar', cell: [280, 460], anchor: 'feet', groundY: 456, minArea: 8000, meta: {} },
+  // Éclatillon (EN05) : les deux planches n'ont pas la même taille, d'où les échelles imposées.
+  { key: 'eclat_idle', src: EN05A, out: 'characters/enemies/eclat_idle', cell: [200, 176], pick: [2, 3, 4, 5], anchor: 'feet', groundY: 170, minArea: 8000, scale: 0.62, meta: { fps: 6, loop: true } },
+  { key: 'eclat_shelter', src: EN05A, out: 'characters/enemies/eclat_shelter', cell: [200, 176], pick: [6, 7, 8, 9], anchor: 'feet', groundY: 170, minArea: 8000, scale: 0.62, meta: { fps: 8, loop: false } },
+  { key: 'eclat_hop', src: EN05B, out: 'characters/enemies/eclat_hop', cell: [200, 176], anchor: 'feet', groundY: 170, minArea: 8000, scale: 0.394, meta: { fps: 10, loop: false } },
+  // Village : maisons, objets d'atelier, ornements suspendus, passerelles de corde, avant-plan.
+  { key: 'vg_house', src: W3H, out: w3 + 'house', cell: [300, 388], pick: [0, 1, 2, 3, 4], anchor: 'feet', groundY: 384, minArea: 3000, meta: {} },
+  { key: 'vg_item', src: W3H, out: w3 + 'item', cell: [240, 184], pick: [5, 6, 9, 10, 11, 12, 13], anchor: 'feet', groundY: 180, minArea: 3000, meta: {} },
+  { key: 'vg_ornament', src: W3H, out: w3 + 'ornament', cell: [244, 236], pick: [14, 15, 16, 17, 18, 19, 20, 21], anchor: 'top', topY: 4, minArea: 3000, meta: {} },
+  { key: 'vg_bridge', src: W3T, out: w3 + 'bridge', cell: [345, 256], pick: [6, 7, 8, 10], anchor: 'feet', groundY: 252, minArea: 3000, meta: {} },
+  { key: 'vg_fg', src: OB + 'W03-14_avant-plan_5_v2.png', out: w3 + 'fg', cell: [480, 264], anchor: 'top', topY: 4, minArea: 8000, meta: {} },
+);

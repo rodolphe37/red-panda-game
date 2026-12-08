@@ -1,0 +1,88 @@
+import { commands, hud, useHud } from '../game/store';
+import { Sprite } from './Sprite';
+
+const base = import.meta.env.BASE_URL;
+
+/** Lotus de vigueur (D13) : une image par nombre de pétales, de 0 à 3. */
+function Lotus({ vigour }: { vigour: number }) {
+  const frame = Math.max(0, Math.min(3, vigour));
+  return (
+    <div
+      className="lotus"
+      role="img"
+      aria-label={`Vigueur : ${frame} sur 3`}
+      style={{ backgroundImage: `url(${base}assets/shared/ui/lotus.webp)`, backgroundPositionX: `calc(var(--u) * ${-frame * 96})` }}
+    />
+  );
+}
+
+export function Hud() {
+  const vigour = useHud(s => s.vigour);
+  const fireflies = useHud(s => s.fireflies);
+  const total = useHud(s => s.firefliesTotal);
+  const fragments = useHud(s => s.fragments);
+  const lantern = useHud(s => s.lanternReady);
+  const glides = useHud(s => s.glides);
+  const glidesMax = useHud(s => s.glidesMax);
+  const boss = useHud(s => s.boss);
+  const prompt = useHud(s => s.prompt);
+  const promptKey = useHud(s => s.promptKey);
+  const ready = lantern >= 1;
+
+  return (
+    <div className="hud">
+      <div className="hud-left">
+        <Lotus vigour={vigour} />
+        {!boss && (
+          <div className="counter" aria-label={`Lucioles : ${fireflies} sur ${total}`}>
+            <span className="firefly-icon" style={{ backgroundImage: `url(${base}assets/shared/objects/firefly.webp)` }} />
+            <b>{fireflies}</b><small>/ {total}</small>
+          </div>
+        )}
+        {!boss && (
+          <div className="fragments" aria-label={`Fragments : ${fragments.filter(Boolean).length} sur 3`}>
+            {fragments.map((got, i) => (
+              <span key={i} className={got ? 'frag got' : 'frag'} style={{ backgroundImage: `url(${base}assets/shared/objects/fragment.webp)` }} />
+            ))}
+          </div>
+        )}
+        {/* Premiers niveaux : planés comptés. Une plume par plané, grisée une fois dépensée. */}
+        {!boss && glidesMax > 0 && (
+          <div className="glides" aria-label={`Planés : ${glides} sur ${glidesMax}`} title="Planés restants">
+            {Array.from({ length: glidesMax }, (_, i) => (
+              <Sprite key={i} sheet="ui_power" frames={6} frame={1} className={i < glides ? 'glide-pip' : 'glide-pip spent'} />
+            ))}
+          </div>
+        )}
+      </div>
+
+      {boss && (
+        <div className="boss" aria-label={`${boss.name} : ${boss.lit} relais rallumés sur ${boss.total}`}>
+          <b>{boss.name}</b>
+          <span className="boss-pips">
+            {Array.from({ length: boss.total }, (_, i) => <i key={i} className={i < boss.lit ? 'lit' : ''} />)}
+          </span>
+        </div>
+      )}
+
+      <div className="hud-right">
+        <div
+          className={`lantern-ring${ready ? ' ready' : ''}`}
+          role="img"
+          aria-label={ready ? 'Lanterne prête (E)' : 'Lanterne en recharge'}
+          style={{ ['--p' as string]: Math.round(Math.max(0, Math.min(1, lantern)) * 100) }}
+        >
+          <Sprite sheet="ui_lantern" frames={3} frame={ready ? 1 : 2} />
+        </div>
+        <button className="hud-icon" onClick={e => { e.currentTarget.blur(); hud.set({ settings: true }); }} title="Réglages" aria-label="Réglages">
+          <Sprite sheet="ui_set" frames={2} frame={0} />
+        </button>
+        <button className="hud-icon" onClick={e => { e.currentTarget.blur(); commands.send('pause'); }} title="Pause (Échap)" aria-label="Pause">
+          <Sprite sheet="ui_nav" frames={7} frame={3} />
+        </button>
+      </div>
+
+      {prompt && <div className="prompt" role="status">{promptKey && <kbd>{promptKey}</kbd>}{prompt}</div>}
+    </div>
+  );
+}

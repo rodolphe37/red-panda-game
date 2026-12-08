@@ -1,0 +1,5 @@
+[ { "t": 0, "down": "ArrowRight" },
+  { "x": 1862, "jump": 20, "ground": true },
+  { "x": 2000, "jump": 22, "ground": true },
+  { "x": 2168, "jump": 22, "ground": true },
+  { "x": 2336, "jump": 22, "ground": true } ]

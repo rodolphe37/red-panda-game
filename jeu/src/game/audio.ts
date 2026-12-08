@@ -1,0 +1,202 @@
+// Sons du jeu. Les effets passent par Web Audio (tampons décodés, sans latence) ; la musique est lue en flux
+// par une balise <audio> branchée sur le même graphe, pour que le volume se règle aussi sur iOS.
+// Les fichiers viennent de `npm run audio` (tools/audio/build.mjs). Rien ne joue avant le premier geste du joueur.
+import { useSyncExternalStore } from 'react';
+import { levelInfo } from './level';
+import { commands, hud } from './store';
+
+const base = `${import.meta.env.BASE_URL}assets/audio/`;
+
+/** Mixage : volume propre à chaque effet (les fichiers sont tous à la même crête). */
+const SFX = {
+  jump: 0.3, land: 0.3, land_heavy: 0.45, slide: 0.35, roll: 0.35, bounce: 0.5,
+  step1: 0.14, step2: 0.14, step3: 0.14,
+  firefly: 0.3, fragment: 0.55, checkpoint: 0.5,
+  hurt: 0.55, fall: 0.45, splash: 0.5, respawn: 0.4, lantern: 0.5,
+  lever: 0.5, door: 0.5, crack: 0.4, collapse: 0.45, wall: 0.55, secret: 0.5, lumi: 0.35,
+  creak: 0.5, thud: 0.5, swipe: 0.45, twigs: 0.4, shelter: 0.45, appease: 0.55,
+  chest: 0.5, victory: 0.6,
+  ui_click: 0.35, ui_tap: 0.3, ui_back: 0.35, ui_open: 0.35, ui_start: 0.4,
+} as const;
+export type SfxId = keyof typeof SFX;
+
+const MUSIC = { menu: 0.5, w01: 0.5, boss: 0.55 } as const;
+export type Track = keyof typeof MUSIC;
+
+// ── Réglages du joueur ──
+export type AudioSettings = { music: number; sfx: number; muted: boolean };
+const KEY = 'panda-aventurier.audio.v1';
+const clamp01 = (v: unknown, d: number) => (typeof v === 'number' && v >= 0 && v <= 1 ? v : d);
+
+function readSettings(): AudioSettings {
+  try {
+    const s = JSON.parse(localStorage.getItem(KEY) ?? '{}') ?? {};
+    return { music: clamp01(s.music, 0.7), sfx: clamp01(s.sfx, 0.8), muted: s.muted === true };
+  } catch {
+    return { music: 0.7, sfx: 0.8, muted: false };
+  }
+}
+
+let settings = readSettings();
+const settingsListeners = new Set<() => void>();
+
+export function setAudioSettings(patch: Partial<AudioSettings>) {
+  settings = { ...settings, ...patch };
+  try { localStorage.setItem(KEY, JSON.stringify(settings)); } catch { /* stockage refusé : réglage gardé pour la session */ }
+  applyVolumes();
+  settingsListeners.forEach(l => l());
+}
+
+export function useAudioSettings(): AudioSettings {
+  return useSyncExternalStore(l => { settingsListeners.add(l); return () => { settingsListeners.delete(l); }; }, () => settings);
+}
+
+// ── Graphe audio ──
+let ctx: AudioContext | null = null;
+let sfxGain: GainNode | null = null;
+let musicGain: GainNode | null = null;
+const buffers = new Map<SfxId, AudioBuffer>();
+const lastPlayed = new Map<SfxId, number>();
+
+type Player = { el: HTMLAudioElement; gain: GainNode; stop: number };
+const players = new Map<Track, Player>();
+let wanted: Track | null = null;
+let current: Track | null = null;
+let ducked = false;
+
+const FADE = 0.6;
+
+function applyVolumes() {
+  if (!ctx || !sfxGain || !musicGain) return;
+  const t = ctx.currentTime;
+  sfxGain.gain.setTargetAtTime(settings.muted ? 0 : settings.sfx, t, 0.03);
+  musicGain.gain.setTargetAtTime(settings.muted ? 0 : settings.music * (ducked ? 0.35 : 1), t, 0.12);
+}
+
+async function loadSfx(id: SfxId) {
+  try {
+    const data = await (await fetch(`${base}sfx/${id}.m4a`)).arrayBuffer();
+    buffers.set(id, await ctx!.decodeAudioData(data));
+  } catch { /* un son manquant ne doit jamais bloquer le jeu */ }
+}
+
+/** Au premier geste : crée le contexte audio, charge les effets, lance la musique attendue. */
+function unlock() {
+  if (!ctx) {
+    const AC = window.AudioContext ?? (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
+    if (!AC) return;
+    ctx = new AC();
+    sfxGain = ctx.createGain();
+    musicGain = ctx.createGain();
+    sfxGain.connect(ctx.destination);
+    musicGain.connect(ctx.destination);
+    applyVolumes();
+    (Object.keys(SFX) as SfxId[]).forEach(loadSfx);
+  }
+  if (ctx.state === 'suspended' && !document.hidden) void ctx.resume().then(syncMusic);
+  else syncMusic();
+}
+
+function player(track: Track): Player {
+  let p = players.get(track);
+  if (!p) {
+    const el = new Audio(`${base}music/${track}.m4a`);
+    el.loop = true;
+    el.preload = 'auto';
+    const gain = ctx!.createGain();
+    gain.gain.value = 0;
+    ctx!.createMediaElementSource(el).connect(gain).connect(musicGain!);
+    p = { el, gain, stop: 0 };
+    players.set(track, p);
+  }
+  return p;
+}
+
+/** Fondu enchaîné vers la piste attendue. */
+function syncMusic() {
+  if (!ctx || ctx.state !== 'running' || wanted === current) return;
+  const t = ctx.currentTime;
+  if (current) {
+    const old = players.get(current)!;
+    old.gain.gain.cancelScheduledValues(t);
+    old.gain.gain.setTargetAtTime(0, t, FADE / 3);
+    window.clearTimeout(old.stop);
+    old.stop = window.setTimeout(() => old.el.pause(), FADE * 1500);
+  }
+  current = wanted;
+  if (current) {
+    const p = player(current);
+    window.clearTimeout(p.stop);
+    if (p.el.paused) p.el.currentTime = 0;
+    p.gain.gain.cancelScheduledValues(t);
+    p.gain.gain.setTargetAtTime(MUSIC[current], t, FADE / 3);
+    void p.el.play().catch(() => { current = null; /* lecture refusée : nouvel essai au prochain geste */ });
+  }
+}
+
+/** Joue un effet. `rate` change la hauteur (1 = normal), `vol` multiplie le volume de mixage. */
+export function sfx(id: SfxId, opts: { rate?: number; vol?: number } = {}) {
+  if (!ctx || ctx.state !== 'running' || settings.muted || settings.sfx <= 0) return;
+  const buffer = buffers.get(id);
+  if (!buffer) return;
+  // Le même son ne se superpose pas à lui-même à moins de 45 ms.
+  const now = performance.now();
+  if (now - (lastPlayed.get(id) ?? -1000) < 45) return;
+  lastPlayed.set(id, now);
+  const src = ctx.createBufferSource();
+  src.buffer = buffer;
+  src.playbackRate.value = opts.rate ?? 1;
+  const g = ctx.createGain();
+  g.gain.value = SFX[id] * (opts.vol ?? 1);
+  src.connect(g).connect(sfxGain!);
+  src.start();
+}
+
+export function setMusic(track: Track | null) {
+  wanted = track;
+  syncMusic();
+}
+
+// ── Chef d'orchestre : la musique suit l'écran, et baisse en pause ou sur les résultats ──
+function follow() {
+  const s = hud.get();
+  const track: Track | null = !s.ready ? null : s.screen !== 'game' ? 'menu' : levelInfo(s.levelId)?.guardian ? 'boss' : 'w01';
+  const duck = s.screen === 'game' && (s.paused || s.results !== null);
+  if (duck !== ducked) { ducked = duck; applyVolumes(); }
+  if (track !== wanted) setMusic(track);
+}
+
+let started = false;
+/** À appeler une fois au démarrage de l'application. */
+export function startAudio() {
+  if (started) return;
+  started = true;
+  hud.subscribe(follow);
+  follow();
+  for (const type of ['pointerdown', 'keydown', 'touchend'] as const) window.addEventListener(type, unlock, { passive: true });
+  document.addEventListener('visibilitychange', () => {
+    if (!ctx) return;
+    if (document.hidden) {
+      void ctx.suspend();
+      players.forEach(p => p.el.pause());
+    } else {
+      current = null; // la piste est relancée par syncMusic
+      void ctx.resume().then(syncMusic);
+    }
+  });
+  // Tous les boutons de l'interface cliquent, sauf les commandes tactiles du jeu.
+  document.addEventListener('click', e => {
+    const b = (e.target as HTMLElement).closest?.('button');
+    if (!b || b.closest('.touch')) return;
+    sfx(b.dataset.sfx === 'back' ? 'ui_back' : 'ui_click');
+  });
+  commands.on(c => { if (c === 'start' || c === 'next') sfx('ui_start'); });
+  if (import.meta.env.DEV) {
+    (window as unknown as { __audio: unknown }).__audio = {
+      state: () => ({
+        ctx: ctx?.state ?? 'none', sfx: buffers.size, sfxTotal: Object.keys(SFX).length, wanted, current, ducked, settings,
+        music: [...players].map(([k, p]) => ({ k, paused: p.el.paused, t: Math.round(p.el.currentTime * 10) / 10, gain: Math.round(p.gain.gain.value * 100) / 100 })),
+      }),
+    };
+  }
+}

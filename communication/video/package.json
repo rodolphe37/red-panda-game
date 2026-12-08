@@ -1,0 +1,26 @@
+{
+  "name": "panda-bande-annonce",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Bande-annonce de Red Panda & the Lost Lanterns, montée avec Remotion",
+  "type": "module",
+  "scripts": {
+    "studio": "remotion studio",
+    "assets": "node scripts/prepare.mjs",
+    "capture": "node capture/tout.mjs",
+    "render:fr": "remotion render AnnonceFR out/brut-fr.mp4 && node scripts/master.mjs fr",
+    "render:en": "remotion render AnnonceEN out/brut-en.mp4 && node scripts/master.mjs en",
+    "render": "npm run render:fr && npm run render:en",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.549",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "remotion": "4.0.549"
+  },
+  "devDependencies": {
+    "@types/react": "^19.2.0",
+    "typescript": "^5.9.0"
+  }
+}

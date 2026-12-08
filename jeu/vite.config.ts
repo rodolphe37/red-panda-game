@@ -1,0 +1,95 @@
+import react from '@vitejs/plugin-react'
+import { execFileSync } from 'node:child_process'
+import { existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from 'node:fs'
+import { networkInterfaces } from 'node:os'
+import { fileURLToPath } from 'node:url'
+import { defineConfig, type Plugin } from 'vite'
+import { VitePWA } from 'vite-plugin-pwa'
+
+// La version affichée dans le jeu vient de package.json : une seule source.
+const pkgPath = fileURLToPath(new URL('./package.json', import.meta.url))
+const { version } = JSON.parse(readFileSync(pkgPath, 'utf8'))
+
+/** En développement, un changement de version dans package.json relance le serveur pour que l'écran l'affiche. */
+const restartOnVersionChange: Plugin = {
+  name: 'restart-on-version-change',
+  configureServer(server) {
+    server.watcher.add(pkgPath)
+    server.watcher.on('change', file => { if (file === pkgPath) void server.restart() })
+  },
+}
+
+/**
+ * `npm run dev:tel:https` : le test sur téléphone en https, pour les fonctions réservées aux adresses sûres (écran qui
+ * reste allumé, src/game/wakeLock.ts). Le certificat est fabriqué ici avec openssl, au nom de l'adresse Wi-Fi de
+ * l'ordinateur : le téléphone affiche un avertissement à accepter, ou bien on installe le certificat sur le téléphone
+ * (README, « Essayer sur un téléphone »). Un certificat tout fait, au nom d'un autre site, est refusé par l'iPhone.
+ * Refait quand l'adresse Wi-Fi change ou au bout de dix mois. Dossier `certificat-test/`, jamais publié.
+ */
+const certDir = fileURLToPath(new URL('./certificat-test/', import.meta.url))
+const certFile = certDir + 'red-panda-test.crt'
+function testCertificate() {
+  const keyFile = certDir + 'cle.pem'
+  const memoFile = certDir + 'adresses.txt'
+  const ips = Object.values(networkInterfaces()).flat().filter(n => n?.family === 'IPv4' && !n.internal).map(n => n!.address).sort()
+  const names = ['127.0.0.1', ...ips].map(ip => `IP:${ip}`).concat('DNS:localhost').join(',')
+  const fresh = [keyFile, certFile, memoFile].every(f => existsSync(f))
+    && readFileSync(memoFile, 'utf8') === names
+    && Date.now() - statSync(certFile).mtimeMs < 300 * 24 * 3600 * 1000
+  if (!fresh) {
+    mkdirSync(certDir, { recursive: true })
+    execFileSync('openssl', [
+      'req', '-x509', '-newkey', 'rsa:2048', '-nodes', '-sha256', '-days', '397',
+      '-keyout', keyFile, '-out', certFile,
+      '-subj', '/CN=Red Panda - test local',
+      '-addext', `subjectAltName=${names}`,
+      '-addext', 'basicConstraints=critical,CA:TRUE',
+      '-addext', 'keyUsage=critical,digitalSignature,keyEncipherment,keyCertSign',
+      '-addext', 'extendedKeyUsage=serverAuth',
+    ], { stdio: 'ignore' })
+    writeFileSync(memoFile, names)
+  }
+  return { key: readFileSync(keyFile), cert: readFileSync(certFile) }
+}
+
+/** En développement, `/certificat-test.crt` donne le certificat au téléphone, pour l'installer (adresse http de `dev:tel`). */
+const serveTestCertificate: Plugin = {
+  name: 'serve-test-certificate',
+  configureServer(server) {
+    server.middlewares.use('/certificat-test.crt', (_req, res) => {
+      if (!existsSync(certFile)) { res.statusCode = 404; res.end('Lancer une fois : npm run dev:tel:https'); return }
+      res.setHeader('Content-Type', 'application/x-x509-ca-cert')
+      res.setHeader('Content-Disposition', 'attachment; filename="red-panda-test.crt"')
+      res.end(readFileSync(certFile))
+    })
+  },
+}
+
+// https://vite.dev/config/
+export default defineConfig({
+  plugins: [
+    react(),
+    restartOnVersionChange,
+    serveTestCertificate,
+    VitePWA({
+      // Service worker écrit à la main (src/sw.ts) : tout le jeu est gardé sur l'appareil pour se jouer sans réseau.
+      // Il n'existe que dans la version construite ; l'enregistrement est fait par src/game/appUpdate.ts.
+      strategies: 'injectManifest',
+      srcDir: 'src',
+      filename: 'sw.ts',
+      injectRegister: false,
+      // Le manifeste d'installation est écrit à la main : public/manifest.webmanifest.
+      manifest: false,
+      injectManifest: {
+        globPatterns: ['**/*.{js,css,html,svg,png,webp,json,m4a,webmanifest}'],
+        // Les sources des sons ne servent qu'à la préparation.
+        globIgnores: ['**/audio/sources.json'],
+        maximumFileSizeToCacheInBytes: 6 * 1024 * 1024,
+      },
+    }),
+  ],
+  define: { __APP_VERSION__: JSON.stringify(version) },
+  server: process.env.VITE_TEL === 'https' ? { https: testCertificate() } : undefined,
+  // `npm run dev:tel` (test sur téléphone, même Wi-Fi) tourne à côté du serveur habituel : chacun son cache.
+  cacheDir: process.env.VITE_TEL === 'https' ? 'node_modules/.vite-tel-https' : process.env.VITE_TEL ? 'node_modules/.vite-tel' : 'node_modules/.vite',
+})

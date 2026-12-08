@@ -1,0 +1,440 @@
+:root {
+  --bois: #c98a3c;
+  --bois-fonce: #7a4a1e;
+  --sapin: #1f3b2c;
+  --ambre: #ffcf70;
+  --creme: #fff4dc;
+  --brun: #3b2508;       /* texte sur parchemin */
+  --brun-vif: #9c4c0c;   /* valeurs et accents sur parchemin */
+  font-family: 'Trebuchet MS', 'Segoe UI', system-ui, sans-serif;
+  color: var(--creme);
+  background: #0f1713;
+}
+
+* { box-sizing: border-box; }
+html, body, #root { height: 100%; margin: 0; overflow: hidden; overscroll-behavior: none; }
+body { -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; }
+
+.app {
+  height: 100dvh; display: flex; align-items: center; justify-content: center;
+  /* Pas de marge à gauche ni à droite : la scène passe sous l'encoche de la caméra, seuls les boutons s'en écartent. */
+  padding: env(safe-area-inset-top) 0 env(safe-area-inset-bottom);
+}
+
+.stage {
+  position: relative;
+  width: min(100vw - env(safe-area-inset-left) - env(safe-area-inset-right), calc((100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom)) * 16 / 9));
+  aspect-ratio: 16 / 9;
+  /* `size` : les règles des petits écrans regardent aussi la hauteur de la scène (téléphone couché : large mais bas). */
+  container-type: size;
+  /* Retrait des boutons près des bords, pour l'encoche de la caméra ; nul en 16:9, où des marges existent déjà. */
+  --sl: 0px; --sr: 0px;
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+}
+/* Partout sauf dans l'arène du gardien, la scène remplit un écran plus allongé que le 16:9 (téléphones), jusqu'à 2,4:1
+   (MAX_ASPECT de LevelScene.ts), d'un bord à l'autre : menus, carte et niveaux n'ont plus de bandes noires. */
+.stage.wide {
+  width: min(100vw, calc((100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom)) * 2.4));
+  height: min(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom), calc(100vw * 9 / 16));
+  aspect-ratio: auto;
+  --sl: env(safe-area-inset-left, 0px); --sr: env(safe-area-inset-right, 0px);
+}
+.game-host { position: absolute; inset: 0; touch-action: none; }
+.game-host canvas { display: block; }
+
+/* ── HUD ── Toutes les tailles suivent la scène : 1 --u = 1/960 de sa largeur, avec un plancher pour rester lisible. */
+.hud { --u: max(0.5px, min(calc(100cqw / 960), calc(100dvh / 540))); position: absolute; inset: 0; pointer-events: none; padding: calc(var(--u) * 12) calc(var(--u) * 16); display: flex; justify-content: space-between; align-items: flex-start; }
+.hud-left, .hud-right { display: flex; align-items: center; gap: calc(var(--u) * 12); }
+.hud-right { pointer-events: auto; }
+.lotus { width: calc(var(--u) * 96); height: calc(var(--u) * 80); background-size: calc(var(--u) * 960) calc(var(--u) * 80); background-repeat: no-repeat; filter: drop-shadow(0 2px 3px rgb(0 0 0 / .45)); }
+.counter, .fragments { display: flex; align-items: center; gap: calc(var(--u) * 6); padding: calc(var(--u) * 4) calc(var(--u) * 14) calc(var(--u) * 4) calc(var(--u) * 6); border-radius: 999px; background: rgb(31 59 44 / .78); border: max(1px, calc(var(--u) * 2)) solid var(--bois); font-size: calc(var(--u) * 20); }
+.counter b { font-size: calc(var(--u) * 24); color: var(--ambre); }
+.counter small { opacity: .75; font-size: calc(var(--u) * 15); }
+.firefly-icon { width: calc(var(--u) * 40); height: calc(var(--u) * 40); background-size: calc(var(--u) * 480) calc(var(--u) * 40); background-position: calc(var(--u) * -240) 0; }
+.fragments { padding: calc(var(--u) * 4) calc(var(--u) * 10); }
+.glides { display: flex; align-items: center; gap: calc(var(--u) * 5); padding: calc(var(--u) * 4) calc(var(--u) * 8); border-radius: 999px; background: rgb(31 59 44 / .78); border: max(1px, calc(var(--u) * 2)) solid var(--bois); }
+.glide-pip { width: calc(var(--u) * 32); height: calc(var(--u) * 32); background-size: 600% 100%; transition: filter .25s, opacity .25s, transform .25s; }
+.glide-pip.spent { filter: grayscale(1) brightness(.5); opacity: .6; transform: scale(.86); }
+.frag { width: calc(var(--u) * 32); height: calc(var(--u) * 32); background-size: calc(var(--u) * 576) calc(var(--u) * 32); filter: grayscale(1) brightness(.45); opacity: .7; }
+.frag.got { filter: none; opacity: 1; }
+.spr { display: block; background-repeat: no-repeat; }
+/* Lanterne : l'icône du pouvoir, entourée de l'anneau de recharge. */
+.lantern-ring {
+  width: calc(var(--u) * 58); height: calc(var(--u) * 58); border-radius: 50%; display: grid; place-items: center;
+  background: conic-gradient(var(--ambre) calc(var(--p) * 1%), rgb(255 255 255 / .18) 0);
+}
+.lantern-ring .spr { width: 88%; height: 88%; }
+.lantern-ring.ready { filter: drop-shadow(0 0 calc(var(--u) * 6) rgb(255 207 112 / .8)); }
+.hud-icon { width: max(34px, calc(var(--u) * 54)); height: max(34px, calc(var(--u) * 54)); padding: 0; border: 0; background: none; cursor: pointer; filter: drop-shadow(0 2px 3px rgb(0 0 0 / .45)); }
+.hud-icon .spr { width: 100%; height: 100%; }
+.hud-icon:hover { filter: brightness(1.1) drop-shadow(0 2px 3px rgb(0 0 0 / .45)); }
+/* Gardien : son nom et les relais rallumés, en haut au centre. */
+.boss { position: absolute; left: 50%; top: calc(var(--u) * 14); transform: translateX(-50%); display: flex; align-items: center; gap: calc(var(--u) * 12); padding: calc(var(--u) * 6) calc(var(--u) * 18); border-radius: 999px; background: rgb(31 59 44 / .82); border: max(1px, calc(var(--u) * 2)) solid var(--bois); font-size: calc(var(--u) * 20); }
+.boss b { color: var(--ambre); }
+.boss-pips { display: flex; gap: calc(var(--u) * 8); }
+.boss-pips i { width: calc(var(--u) * 18); height: calc(var(--u) * 18); border-radius: 50%; background: rgb(255 255 255 / .18); border: max(1px, calc(var(--u) * 2)) solid rgb(255 244 220 / .5); }
+.boss-pips i.lit { background: var(--ambre); box-shadow: 0 0 calc(var(--u) * 10) var(--ambre); border-color: var(--creme); }
+/* Action proposée près d'un objet. */
+.prompt { position: absolute; left: 50%; bottom: calc(var(--u) * 26); transform: translateX(-50%); display: flex; align-items: center; gap: calc(var(--u) * 8); padding: calc(var(--u) * 6) calc(var(--u) * 16); border-radius: 999px; background: rgb(31 59 44 / .88); border: max(1px, calc(var(--u) * 2)) solid var(--ambre); font-size: max(12px, calc(var(--u) * 18)); font-weight: 700; white-space: nowrap; }
+.prompt kbd { font: inherit; min-width: 1.5em; text-align: center; padding: 0 .35em; border-radius: .35em; background: var(--creme); color: var(--sapin); }
+@media (pointer: coarse) { .prompt kbd { display: none; } .prompt { bottom: auto; top: calc(var(--u) * 86); } }
+.hud-btn, .tuning button {
+  font: inherit; font-weight: 700; color: var(--creme); cursor: pointer;
+  background: linear-gradient(#d99a48, #a9692a); border: 2px solid var(--bois-fonce); border-radius: 12px;
+  padding: 8px 14px; min-height: 44px;
+}
+/* Boutons en bois (planche UI01) : l'image est étirée par son milieu, les bouts arrondis gardent leur forme.
+   --bh est la hauteur du bouton ; le bouton sombre est le bouton ordinaire, le clair (.primary) l'action principale. */
+.card button, .home-menu button, .intro button, .map-card button, .install-cta {
+  --bh: 46px; --img: url(/assets/shared/ui/btn_secondary.webp);
+  position: relative; isolation: isolate; height: var(--bh); min-height: 0; padding: 0 calc(var(--bh) * .34);
+  font: inherit; font-weight: 700; color: var(--creme); text-shadow: 0 1px 2px rgb(50 24 4 / .9); white-space: nowrap;
+  cursor: pointer; background: none; border: 0;
+}
+.card button::before, .home-menu button::before, .intro button::before, .map-card button::before, .install-cta::before {
+  content: ''; position: absolute; inset: 0; z-index: -1;
+  /* Les trois morceaux de l'image (bout, milieu étiré, bout) ne se touchent pas toujours au pixel près : il reste une
+     fente d'une fraction de pixel, par où passait l'ombre portée (un trait sombre ou clair de chaque côté). Le fond de ce
+     même élément, le milieu de l'image glissé 3 px sous chaque bout, bouche la fente AVANT l'ombre : la bordure est donc
+     3 px plus étroite que le bout dessiné. 318,75 % = 204 / 64 (image / milieu). */
+  border-style: solid; border-color: transparent; border-width: 0 calc(var(--bh) * .519 - 3px);
+  border-image: var(--img) 0 70 0 70 fill / 0 calc(var(--bh) * .519) stretch;
+  background: var(--img) center / 318.75% 100% no-repeat padding-box padding-box;
+  filter: drop-shadow(0 2px 3px rgb(0 0 0 / .35));
+}
+.card button:active, .home-menu button:active, .intro button:active, .map-card button:active, .install-cta:active { transform: translateY(1px); filter: brightness(.92); }
+.card button:disabled, .home-menu button:disabled { --img: url(/assets/shared/ui/btn_off.webp); color: #4a4a4a; text-shadow: none; cursor: default; }
+.card button:focus-visible, .home-menu button:focus-visible, .intro button:focus-visible, .map-card button:focus-visible, .install-cta:focus-visible { outline: none; }
+.card button:focus-visible::before, .home-menu button:focus-visible::before, .intro button:focus-visible::before, .map-card button:focus-visible::before, .install-cta:focus-visible::before { filter: drop-shadow(0 0 3px var(--ambre)) drop-shadow(0 0 7px var(--ambre)); }
+.hud-btn { font-size: max(12px, calc(var(--u) * 16)); padding: calc(var(--u) * 8) calc(var(--u) * 14); min-height: max(32px, calc(var(--u) * 44)); border-radius: calc(var(--u) * 12); }
+.hud-btn:hover, .card button:hover, .tuning button:hover, .home-menu button:hover, .intro button:hover, .map-card button:hover, .install-cta:hover { filter: brightness(1.08); }
+button:focus-visible { outline: 3px solid var(--ambre); outline-offset: 2px; }
+
+/* ── Écrans ── */
+.overlay { position: absolute; inset: 0; display: grid; place-items: center; background: rgb(10 20 15 / .62); }
+/* Fenêtre : cadre parchemin (UI03) étiré par ses bords, feuilles dorées dans les coins. */
+.card {
+  --frame: 30px;
+  min-width: 360px; max-width: 540px; max-height: 88%; display: flex; flex-direction: column; text-align: center; color: var(--brun);
+  border: var(--frame) solid transparent; border-image: url(/assets/shared/ui/panel.webp) 58 fill / var(--frame) stretch;
+  padding: 0 8px; filter: drop-shadow(0 12px 22px rgb(0 0 0 / .5));
+}
+.card-body { min-height: 0; overflow: auto; display: flex; flex-direction: column; gap: 10px; padding: 2px 4px 4px; }
+.card p { margin: 0; }
+/* Titre : bandeau vert (UI04) à cheval sur le haut du cadre. */
+.card-title {
+  --rh: 66px;
+  align-self: center; flex: none; position: relative; isolation: isolate; height: var(--rh); min-width: 62%;
+  margin: calc(var(--frame) * -1 - 24px) 0 0; padding: 0 calc(var(--rh) * .74);
+  font-size: 26px; line-height: calc(var(--rh) * .7); color: var(--creme); text-shadow: 0 2px 2px rgb(40 52 0 / .75); white-space: nowrap;
+}
+.card-title::before {
+  content: ''; position: absolute; inset: 0; z-index: -1;
+  /* Même remède que les boutons contre le trait aux raccords : le milieu du bandeau en fond, 3 px sous chaque bout.
+     152,8 % = 382 / 250 (image / milieu). */
+  border-style: solid; border-color: transparent; border-width: 0 calc(var(--rh) * .647 - 3px);
+  border-image: url(/assets/shared/ui/ribbon.webp) 0 66 0 66 fill / 0 calc(var(--rh) * .647) stretch;
+  background: url(/assets/shared/ui/ribbon.webp) center / 152.8% 100% no-repeat padding-box padding-box;
+  filter: drop-shadow(0 3px 4px rgb(0 0 0 / .35));
+}
+.card .sub { margin: 2px 0 2px; opacity: .8; }
+.card button.primary, .home-menu button.primary, .intro button.primary, .map-card button, .install-cta { --bh: 54px; --img: url(/assets/shared/ui/btn_primary.webp); color: var(--brun); text-shadow: 0 1px 0 rgb(255 236 180 / .7); font-size: 20px; }
+.bar { height: 14px; border-radius: 8px; background: rgb(255 255 255 / .15); overflow: hidden; }
+.bar span { display: block; height: 100%; background: var(--ambre); transition: width .15s; }
+.results, .distinctions { list-style: none; margin: 0; padding: 0; text-align: left; }
+.results li { display: flex; justify-content: space-between; padding: 5px 0; border-bottom: 1px solid rgb(90 50 10 / .22); font-size: 18px; }
+.results b { color: var(--brun-vif); }
+.distinctions li { padding: 3px 0 3px 30px; position: relative; opacity: .55; }
+.distinctions li::before { content: '○'; position: absolute; left: 6px; }
+.distinctions li.ok { opacity: 1; }
+.distinctions li.ok::before { content: '●'; color: var(--brun-vif); }
+.keys { font-size: 14px; text-align: left; border-collapse: collapse; margin-top: 6px; }
+.keys td { padding: 3px 8px; border-top: 1px solid rgb(90 50 10 / .2); }
+.keys td:first-child { color: var(--brun-vif); font-weight: 700; white-space: nowrap; }
+.card .row { display: flex; gap: 10px; }
+.card .row button { flex: 1; }
+/* Cartes illustrées : le panda (ou le gardien) est posé en bas de l'écran et chevauche le coin de la carte.
+   .card-wrap a la largeur de la carte et la hauteur de l'écran : l'image s'y ancre en bas à droite. */
+.card-wrap { position: relative; align-self: stretch; display: grid; place-items: center; }
+.card-art { position: absolute; z-index: 1; left: 100%; bottom: 0; height: min(270px, 44%); width: auto; margin-left: -4px; pointer-events: none; filter: drop-shadow(0 6px 10px rgb(0 0 0 / .45)); }
+/* Résultats : l'image passe à gauche de la carte, la queue vers l'extérieur. */
+.card-art.left { left: auto; right: 100%; margin-left: 0; margin-right: -22px; }
+.card-art.small { height: min(200px, 34%); margin-left: -46px; }
+.dists { display: inline-flex; gap: 6px; align-items: center; justify-content: center; }
+.dist { width: 34px; height: 37px; }
+.dists.big .dist { width: 58px; height: 63px; }
+
+/* Icône d'une planche dans un bouton, un titre ou une ligne de texte. */
+.spr.ico { display: inline-block; flex: none; width: 1.5em; height: 1.5em; vertical-align: -.42em; margin-right: .4em; }
+.with-ico { display: inline-flex; align-items: center; justify-content: center; }
+.card { position: relative; }
+.card .hud-icon.card-corner { position: absolute; top: -20px; right: -18px; width: 46px; height: 46px; padding: 0; text-shadow: none; }
+.card .hud-icon.card-corner::before { content: none; }
+
+/* ── Titre du jeu ── */
+.game-title { margin: 0; font-size: max(26px, 5.8cqw); line-height: 1.05; color: var(--ambre); text-shadow: 0 2px 4px rgb(0 0 0 / .85), 0 0 22px rgb(0 0 0 / .55); }
+.game-title small { display: block; font-size: 54%; color: var(--creme); letter-spacing: .05em; }
+
+/* ── Accueil : l'illustration A04, le titre dans le ciel, le menu dessous ── */
+.home { position: absolute; inset: 0; background: #16241d center / cover no-repeat; }
+.home-panel { position: absolute; inset: 3.4cqw 5cqw 5.5cqw 44cqw; display: flex; flex-direction: column; align-items: center; justify-content: space-between; text-align: center; }
+.home-menu { display: flex; flex-direction: column; gap: 1.1cqw; width: max(190px, 25cqw); }
+.home-menu button { --bh: max(40px, 5cqw); font-size: max(14px, 1.9cqw); }
+.home-menu button.primary { --bh: max(48px, 6.6cqw); font-size: max(18px, 2.7cqw); }
+
+/* ── Introduction : quatre images en fondu, le texte en bas ── */
+.intro { position: absolute; inset: 0; background: #0c1611; }
+.intro-img { position: absolute; inset: 0; background: center / cover no-repeat; opacity: 0; transition: opacity .7s; }
+.intro-img.on { opacity: 1; }
+.intro-box { position: absolute; inset: auto 0 0 0; padding: 8cqw 8cqw 2.4cqw; display: flex; flex-direction: column; align-items: center; gap: 1.4cqw; text-align: center; background: linear-gradient(transparent, rgb(8 16 12 / .9) 58%); }
+.intro-box p { margin: 0; max-width: 72cqw; font-size: max(15px, 2.3cqw); line-height: 1.35; color: var(--creme); text-shadow: 0 2px 4px rgb(0 0 0 / .9); animation: intro-text .6s ease-out; }
+@keyframes intro-text { from { opacity: 0; transform: translateY(.6em); } }
+.intro-nav { display: flex; align-items: center; gap: 2.4cqw; }
+.intro-dots { display: flex; gap: .8cqw; }
+.intro-dots i { width: max(8px, 1cqw); height: max(8px, 1cqw); border-radius: 50%; background: rgb(255 255 255 / .3); }
+.intro-dots i.on { background: var(--ambre); }
+.intro button { --bh: max(38px, 4.4cqw); font-size: max(13px, 1.7cqw); }
+.intro button.primary { --bh: max(42px, 5cqw); font-size: max(15px, 2.1cqw); }
+.intro button.intro-skip { position: absolute; top: 2cqw; right: 2cqw; opacity: .9; }
+@media (prefers-reduced-motion: reduce) { .intro-img { transition: none; } .intro-box p { animation: none; } }
+
+/* ── Réglages : volumes et crédits ── */
+.overlay.settings { z-index: 30; }
+.settings .card { width: min(470px, 92%); }
+.vol { display: grid; grid-template-columns: auto 4.6em 1fr 2.2em; align-items: center; gap: 8px; text-align: left; }
+.vol .ico { margin: 0; width: 34px; height: 34px; }
+.vol input { width: 100%; min-height: 32px; accent-color: #c9781a; }
+.vol b { text-align: right; color: var(--brun-vif); font-variant-numeric: tabular-nums; }
+.check { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 36px; cursor: pointer; }
+.check input { width: 22px; height: 22px; accent-color: #c9781a; }
+.checks { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 26px; }
+.card-body > * { flex-shrink: 0; }
+.credits { text-align: left; font-size: 13px; }
+.credits summary { cursor: pointer; color: var(--brun-vif); font-weight: 700; padding: 6px 0; }
+.credits p { margin: 4px 0; opacity: .9; overflow-wrap: anywhere; }
+
+/* ── Chargement : l'illustration A05, le titre en haut, la barre en bas ── */
+.loading { position: absolute; inset: 0; background: #16241d center / cover no-repeat; display: flex; align-items: flex-end; justify-content: center; }
+.loading.full { position: fixed; inset: 0; z-index: 4; }
+.loading-box { width: 100%; padding: 6cqw 22cqw 4.5cqw; text-align: center; background: linear-gradient(transparent, rgb(10 20 15 / .86) 62%); }
+/* Titre en haut, sur deux lignes : « Red Panda », puis « & the Lost Lanterns » en plus petit. Décalé à droite pour ne pas toucher les lunettes du panda. */
+.loading-pct { display: inline-block; min-width: 3.2em; text-align: right; color: var(--ambre); font-variant-numeric: tabular-nums; }
+/* Titre posé dans le ciel, à droite du panda : le milieu de l'image A04 est vide, le haut est pris par les feuilles. */
+.loading-title { position: absolute; left: 41cqw; right: 12cqw; top: 17cqh; margin: 0; text-align: center; font-size: max(28px, min(8.4cqw, 15.5cqh)); line-height: 1.05; color: var(--ambre); text-shadow: 0 2px 4px rgb(0 0 0 / .85), 0 0 24px rgb(0 0 0 / .7); }
+/* Téléphone debout (image A05 en hauteur) : le titre va dans la trouée de lumière, entre les lanternes du haut et les oreilles du panda. */
+@media (orientation: portrait) { .loading.full .loading-title { left: 0; right: 0; top: 18.5%; padding: 3vw 2vw; font-size: max(28px, min(14.5vw, 8.5vh)); text-shadow: 0 2px 4px rgb(0 0 0 / .9), 0 0 18px rgb(0 0 0 / .75), 0 0 40px rgb(0 0 0 / .5); background: radial-gradient(closest-side, rgb(10 20 15 / .42), transparent); } }
+/* Téléphone debout : barre plus large et remontée, pour ne pas coller au bas de l'écran ni au numéro de version. */
+@media (orientation: portrait) { .loading.full .loading-box { padding: 16vw 13vw calc(11vw + env(safe-area-inset-bottom)); } .loading.full .loading-box p { margin-top: 2vw; font-size: max(13px, 3.8vw); } .loading.full .loading-box .bar { height: max(9px, 2.6vw); } }
+.loading-title small { display: block; font-size: 54%; color: var(--creme); letter-spacing: .05em; }
+.loading-box p { margin: .8cqw 0 0; font-size: max(12px, 1.6cqw); opacity: .9; }
+.loading-box .bar { height: max(8px, 1.3cqw); border: 2px solid var(--bois); }
+
+/* Numéro de version : coin bas-droit du chargement et de la carte. */
+.version { position: absolute; right: 1.4cqw; bottom: 1cqw; font-size: max(10px, 1.3cqw); color: var(--creme); opacity: .75; text-shadow: 0 1px 3px rgb(0 0 0 / .8); font-variant-numeric: tabular-nums; pointer-events: none; }
+
+/* ── Carte du monde ── */
+.map { --u: max(0.5px, min(calc(100cqw / 960), calc(100cqh / 540))); position: absolute; inset: 0; background: #16241d center / cover no-repeat; }
+.map-title { position: absolute; left: calc(var(--u) * 18); top: calc(var(--u) * 14); display: flex; flex-direction: column; --frame: max(12px, calc(var(--u) * 22)); padding: 0 calc(var(--u) * 8); color: var(--brun); border: var(--frame) solid transparent; border-image: url(/assets/shared/ui/panel.webp) 58 fill / var(--frame) stretch; filter: drop-shadow(0 4px 10px rgb(0 0 0 / .45)); }
+.map-tools { position: absolute; right: calc(var(--u) * 18); top: calc(var(--u) * 14); display: flex; gap: calc(var(--u) * 10); }
+.map-title small { font-size: max(10px, calc(var(--u) * 13)); opacity: .8; text-transform: uppercase; letter-spacing: .08em; }
+.map-title b { font-size: max(14px, calc(var(--u) * 24)); color: var(--brun-vif); }
+.map-world { position: absolute; top: 46%; transform: translateY(-50%); z-index: 2; }
+.map-world.prev { left: calc(var(--u) * 10); }
+.map-world.next { right: calc(var(--u) * 10); }
+.map-world.next .spr { transform: scaleX(-1); }
+.map-card.closed { padding: 0 calc(var(--u) * 10); }
+.node { position: absolute; width: calc(var(--u) * 64); height: calc(var(--u) * 66); min-width: 30px; min-height: 31px; transform: translate(-50%, -50%); padding: 0; border: 0; background: none; cursor: pointer; border-radius: 50%; }
+.node .spr { position: absolute; inset: 0; }
+.node .node-img { filter: drop-shadow(0 3px 4px rgb(0 0 0 / .5)); }
+.node .node-glow { inset: -22%; animation: node-pulse 1.6s ease-in-out infinite; }
+.node:not(:disabled):hover .node-img { filter: brightness(1.12) drop-shadow(0 3px 4px rgb(0 0 0 / .5)); }
+.node.locked { cursor: default; }
+.node.soon { opacity: .6; transform: translate(-50%, -50%) scale(.78); }
+.node-num { position: absolute; inset: 0; display: grid; place-items: center; font-weight: 800; font-size: max(12px, calc(var(--u) * 24)); color: #5a3210; text-shadow: 0 1px 0 rgb(255 244 220 / .6); }
+.node-panda { position: absolute; left: 50%; bottom: 62%; width: calc(var(--u) * 66); height: calc(var(--u) * 66); transform: translateX(-50%); background-size: 600% 100%; background-position: 0 0; pointer-events: none; filter: drop-shadow(0 3px 4px rgb(0 0 0 / .5)); animation: node-bob 1.8s ease-in-out infinite; }
+@keyframes node-pulse { 0%, 100% { opacity: .55; transform: scale(.94); } 50% { opacity: 1; transform: scale(1.06); } }
+@keyframes node-bob { 0%, 100% { transform: translate(-50%, 0); } 50% { transform: translate(-50%, -6%); } }
+.map-card { position: absolute; left: 50%; bottom: calc(var(--u) * 16); transform: translateX(-50%); display: flex; align-items: center; gap: calc(var(--u) * 22); --frame: max(14px, calc(var(--u) * 26)); padding: 0 calc(var(--u) * 2) 0 calc(var(--u) * 10); color: var(--brun); border: var(--frame) solid transparent; border-image: url(/assets/shared/ui/panel.webp) 58 fill / var(--frame) stretch; filter: drop-shadow(0 8px 16px rgb(0 0 0 / .5)); }
+.map-card-text { display: flex; flex-direction: column; gap: calc(var(--u) * 2); text-align: left; }
+.map-card-text small { font-size: max(10px, calc(var(--u) * 13)); opacity: .8; text-transform: uppercase; letter-spacing: .08em; }
+.map-card-text b { font-size: max(14px, calc(var(--u) * 24)); color: var(--brun-vif); white-space: nowrap; }
+.map-card-meta { display: flex; align-items: center; gap: calc(var(--u) * 12); }
+.map-card-meta em { font-style: normal; font-size: max(10px, calc(var(--u) * 14)); opacity: .85; white-space: nowrap; }
+.map-card .dist { width: calc(var(--u) * 30); height: calc(var(--u) * 33); min-width: 18px; min-height: 20px; }
+.map-card button { --bh: max(38px, calc(var(--u) * 58)); font-size: max(14px, calc(var(--u) * 24)); }
+
+/* ── Tactile ── */
+.touch { position: absolute; inset: auto 0 0 0; display: flex; justify-content: space-between; align-items: flex-end; padding: 0 2.5cqw 3cqw; pointer-events: none; }
+.touch-left, .touch-right { display: flex; align-items: flex-end; gap: 1.6cqw; pointer-events: auto; }
+/* Deux doigts à la fois (avancer et sauter) : aucun geste du navigateur ne doit s'en mêler, même entre deux boutons. */
+.touch, .touch-left, .touch-right { touch-action: none; }
+.pad { width: min(10.5cqw, 19dvh); height: min(10.5cqw, 19dvh); min-width: 56px; min-height: 56px; position: relative; border: 0; background: none; touch-action: none; padding: 0; opacity: .82; -webkit-tap-highlight-color: transparent; }
+/* Zone sensible plus grande que le dessin : un pouce posé au bord du bouton compte, jusqu'aux bords de l'écran. */
+.pad::after { content: ''; position: absolute; inset: -0.7cqw; }
+/* Croix directionnelle : toute la zone est sensible, jusqu'aux bords de l'écran (marges négatives = même place). */
+.touch-left { padding: 3cqw 3cqw 3cqw 2.5cqw; margin: -3cqw -3cqw -3cqw -2.5cqw; }
+.touch-left .pad { display: block; pointer-events: none; }
+.touch-left .pad::after { content: none; }
+.touch-right .pad:last-child::after { right: -6cqw; bottom: -8cqw; top: -2.4cqw; }
+.touch-right .pad:not(:last-child)::after { bottom: -8cqw; }
+.pad .spr { width: 100%; height: 100%; pointer-events: none; }
+.pad.small { width: min(8.4cqw, 15dvh); height: min(8.4cqw, 15dvh); min-width: 48px; min-height: 48px; }
+.pad.down { opacity: 1; filter: brightness(1.25); transform: scale(.94); }
+/* Bouton que le jeu conseille (la lanterne devant une plateforme lumineuse) : il bat, auréolé d'ambre. */
+.pad.call:not(.down) { opacity: 1; animation: pad-call 1s ease-in-out infinite; }
+@keyframes pad-call {
+  0%, 100% { transform: scale(1); filter: drop-shadow(0 0 0 rgb(255 207 112 / 0)); }
+  50% { transform: scale(1.14); filter: brightness(1.2) drop-shadow(0 0 1.6cqw rgb(255 207 112 / .95)); }
+}
+
+/* ── Panneau de réglage ── */
+.tuning { position: fixed; top: 0; right: 0; bottom: 0; width: min(360px, 92vw); background: rgb(22 36 29 / .96); border-left: 3px solid var(--bois); padding: 12px 14px; overflow-y: auto; font-size: 13px; z-index: 10; }
+.tuning header { display: flex; justify-content: space-between; align-items: center; }
+.tuning h2 { margin: 0; font-size: 18px; color: var(--ambre); }
+.tuning h3 { margin: 14px 0 4px; font-size: 13px; text-transform: uppercase; letter-spacing: .06em; opacity: .7; }
+.tuning header button { min-height: 32px; padding: 0 10px; font-size: 20px; }
+.tuning .summary { background: rgb(255 255 255 / .07); border-radius: 8px; padding: 8px; line-height: 1.45; }
+.tuning .summary b { color: var(--ambre); }
+.tuning .toggles { display: flex; flex-direction: column; gap: 4px; }
+.tuning .row { display: grid; grid-template-columns: 1fr 110px 44px; gap: 8px; align-items: center; padding: 2px 0; }
+.tuning .row.changed span { color: var(--ambre); }
+.tuning output { text-align: right; font-variant-numeric: tabular-nums; }
+.tuning input[type='range'] { width: 100%; accent-color: var(--ambre); }
+.tuning footer { display: flex; flex-direction: column; gap: 8px; margin-top: 16px; }
+.tuning footer button { min-height: 36px; font-size: 13px; }
+
+/* Petite scène : les boutons du HUD deviennent des pictogrammes. */
+.hud-btn .ico { display: none; }
+@container (max-width: 560px) {
+  .hud-btn .txt { display: none; }
+  .hud-btn .ico { display: inline; font-size: 16px; }
+  .hud-btn { padding: 0 10px; }
+}
+
+/* ── Écrans : cartes compactes quand la scène est petite ── */
+@container (max-width: 700px) or (max-height: 470px) {
+  /* Les tailles suivent la hauteur de la scène : sur un téléphone couché (environ 410 px de haut), les boutons
+     gardent l'épaisseur d'un pouce ; sur une scène vraiment petite, ils retombent au minimum. */
+  .card { --frame: clamp(20px, 6cqh, 28px); padding: 0 clamp(4px, 1.6cqh, 8px); min-width: 0; width: min(540px, 80cqw); max-height: 86cqh; }
+  .card-body { gap: clamp(6px, 3cqh, 13px); padding-top: clamp(2px, 1.6cqh, 8px); padding-bottom: clamp(4px, 1.6cqh, 8px); }
+  .card .row { gap: clamp(8px, 3cqh, 13px); }
+  .card-title { --rh: clamp(46px, 13cqh, 58px); font-size: clamp(18px, 5.4cqh, 23px); margin-top: calc(var(--frame) * -1 - 16px); }
+  .card button { --bh: clamp(36px, 12cqh, 50px); font-size: clamp(14px, 4.3cqh, 18px); }
+  .card button.primary { --bh: clamp(40px, 13.6cqh, 56px); font-size: clamp(16px, 4.9cqh, 20px); }
+  .card .hud-icon.card-corner { width: 38px; height: 38px; top: -12px; right: -8px; }
+  .results li { font-size: 14px; padding: 3px 0; }
+  .distinctions li { font-size: 13px; }
+  .keys { display: none; }
+  /* L'image garde sa place à côté de la carte : jamais plus large que la marge (plus le chevauchement). */
+  .card-art { --side: calc((100cqw - min(540px, 80cqw)) / 2); height: 50%; max-width: calc(var(--side) + 18px); object-fit: contain; object-position: right bottom; }
+  .card-art.small { height: 44%; margin-left: -34px; max-width: calc(var(--side) + 30px); object-position: left bottom; }
+  .dists.big .dist { width: 38px; height: 41px; }
+  .results li:nth-child(n + 2), .distinctions { display: none; }
+}
+
+
+/* Scène étroite : plus de place à côté de la carte pour le panda (sur un téléphone couché, il reste). */
+@container (max-width: 700px) {
+  .card-art { display: none; }
+}
+
+/* ── Portrait : la scène en haut, les commandes dessous, sous les pouces ── */
+@media (orientation: portrait) {
+  .app { align-items: flex-start; padding-top: max(env(safe-area-inset-top), 8px); }
+  .touch { position: fixed; inset: auto 0 0 0; padding: 0 3vw calc(env(safe-area-inset-bottom) + 6vh); }
+  .touch-left, .touch-right { gap: 2vw; }
+  .pad { width: 17vw; height: 17vw; min-width: 0; min-height: 0; }
+  .pad.small { width: 13vw; height: 13vw; min-width: 0; min-height: 0; }
+}
+
+/* ── Téléphone debout ou fenêtre trop étroite : la partie attend derrière ce panneau (ui/RotateHint.tsx, ui/rotate.ts) ── */
+.rotate-hint {
+  position: fixed; inset: 0; z-index: 90;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
+  padding: max(24px, env(safe-area-inset-top)) 24px max(24px, env(safe-area-inset-bottom));
+  background: rgb(12 26 19 / .92); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+  color: #fff; text-align: center; animation: rotate-hint-fade .2s ease-out;
+}
+.rotate-hint { background-size: cover; background-position: center; }
+.rotate-hint strong { color: var(--ambre); font-size: 1.5rem; font-weight: 700; line-height: 1.15; }
+.rotate-hint p { max-width: 34ch; margin: 0; color: rgb(255 255 255 / .88); font-size: .98rem; line-height: 1.35; text-wrap: balance; }
+.rotate-hint-icon { width: auto; height: min(132px, 30dvh); margin-bottom: 8px; filter: drop-shadow(0 8px 16px rgb(0 0 0 / .35)); }
+/* Le téléphone se couche puis se redresse ; la fenêtre respire en largeur. */
+.rotate-hint-icon.phone { animation: rotate-hint-turn 2.8s ease-in-out infinite; }
+.rotate-hint-icon.window { animation: rotate-hint-grow 2.6s ease-in-out infinite; }
+@keyframes rotate-hint-turn { 0%, 18% { transform: rotate(0deg); } 55%, 82% { transform: rotate(-90deg); } 100% { transform: rotate(0deg); } }
+@keyframes rotate-hint-grow { 0%, 100% { transform: scaleX(.9); } 50% { transform: scaleX(1.12); } }
+@keyframes rotate-hint-fade { from { opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .bar span { transition: none; }
+  .rotate-hint, .rotate-hint-icon.phone, .rotate-hint-icon.window, .node .node-glow, .node-panda { animation: none; }
+  .rotate-hint-icon.phone { transform: rotate(-90deg); }
+}
+
+/* Fenêtre d'installation (accueil) et plein écran. */
+.install { position: absolute; left: 2cqw; bottom: 2cqw; z-index: 3; display: flex; align-items: center; gap: 12px; max-width: min(430px, 46cqw); color: var(--brun);
+  --frame: 18px; border: var(--frame) solid transparent; border-image: url(/assets/shared/ui/panel.webp) 58 fill / var(--frame) stretch; padding: 0 16px 0 2px;
+  filter: drop-shadow(0 8px 14px rgb(0 0 0 / .5)); animation: install-in .45s .8s both cubic-bezier(.2, .9, .3, 1.2); }
+@keyframes install-in { from { opacity: 0; transform: translateY(24px) scale(.96); } }
+.install-icon { flex: none; width: 52px; height: 52px; border-radius: 12px; box-shadow: 0 2px 5px rgb(0 0 0 / .35); }
+.install-body { min-width: 0; text-align: left; }
+.install-title { margin: 0; font-weight: 800; font-size: 17px; line-height: 1.15; }
+.install-text { margin: 2px 0 0; font-size: 13.5px; line-height: 1.25; }
+.install-glyph { vertical-align: -3px; color: var(--brun-vif); }
+.nowrap { white-space: nowrap; }
+.install .install-cta { flex: none; --bh: 44px; font-size: 16px; display: inline-flex; align-items: center; gap: 6px; }
+.install-close { position: absolute; top: -26px; right: -24px; width: 30px; height: 30px; padding: 0; border: 2px solid #5a3410; border-radius: 50%; background: #c9862f; color: var(--creme);
+  font: 800 20px/1 inherit; cursor: pointer; box-shadow: 0 2px 4px rgb(0 0 0 / .4); }
+.install-close:hover { filter: brightness(1.1); }
+.install-ios { margin: 0; font-size: 14px; line-height: 1.35; text-align: left; }
+.card .with-ico svg { flex: none; margin-right: 6px; }
+.fs-btn { position: absolute; left: 1.6cqw; top: 1.6cqw; z-index: 3; width: max(38px, 4.4cqw); height: max(38px, 4.4cqw); display: grid; place-items: center; padding: 0;
+  border: 2px solid rgb(255 240 200 / .55); border-radius: 50%; background: rgb(20 32 26 / .62); color: var(--creme); cursor: pointer; backdrop-filter: blur(3px); }
+.fs-btn:hover { background: rgb(20 32 26 / .8); }
+.fs-btn svg { width: 56%; height: 56%; }
+@media (prefers-reduced-motion: reduce) { .install { animation: none; } }
+@container (max-width: 700px) or (max-height: 470px) {
+  .install { --frame: 13px; gap: 8px; max-width: 52cqw; padding: 0 10px 0 0; }
+  .install-icon { width: 38px; height: 38px; border-radius: 9px; }
+  .install-title { font-size: 14px; }
+  .install-text { font-size: 11.5px; }
+  .install .install-cta { --bh: 34px; font-size: 13px; }
+  .install-close { top: -20px; right: -18px; width: 26px; height: 26px; font-size: 17px; }
+}
+
+/* Cadres parchemin : sur téléphone, le bord et le centre de l'image de cadre ne tombent pas sur des pixels entiers
+   et laissent voir un filet de décor entre eux. Un fond couleur parchemin, glissé sous le raccord (il s'arrête au
+   milieu de l'épaisseur du cadre, donc sous sa partie pleine), rend ce filet invisible. */
+.card, .map-title, .map-card, .install {
+  background: linear-gradient(#fbde98, #fbde98) center / calc(100% - var(--frame)) calc(100% - var(--frame)) no-repeat border-box;
+}
+
+/* Scène allongée : ce qui est ancré à un bord s'écarte de l'encoche de la caméra (--sl à gauche, --sr à droite). */
+.hud { padding-left: calc(var(--u) * 16 + var(--sl)); padding-right: calc(var(--u) * 16 + var(--sr)); }
+.touch { padding-left: calc(2.5cqw + var(--sl)); padding-right: calc(2.5cqw + var(--sr)); }
+.map-title { left: calc(var(--u) * 18 + var(--sl)); }
+.map-tools { right: calc(var(--u) * 18 + var(--sr)); }
+.map-world.prev { left: calc(var(--u) * 10 + var(--sl)); }
+.map-world.next { right: calc(var(--u) * 10 + var(--sr)); }
+.version { right: calc(1.4cqw + var(--sr)); }
+.fs-btn { left: calc(1.6cqw + var(--sl)); }
+.install { left: calc(2cqw + var(--sl)); }
+.intro button.intro-skip { right: calc(2cqw + var(--sr)); }
+/* Carte : les emplacements sont donnés en pourcentage de l'image. L'image couvre la scène (elle déborde en haut et en
+   bas quand la scène est plus allongée qu'elle) ; ce calque a exactement sa forme, les pastilles restent donc sur
+   leurs clairières. */
+.map-board { position: absolute; left: 0; width: 100%; aspect-ratio: 16 / 9; top: 50%; transform: translateY(-50%); pointer-events: none; }
+.map-board > * { pointer-events: auto; }
+/* Scène plus allongée que la carte : l'image est rognée en haut, la première clairière remonte sous le titre.
+   Le titre passe alors au centre, où aucune clairière n'arrive. */
+@container (min-aspect-ratio: 17 / 9) {
+  .map-title { left: 50%; transform: translateX(-50%); align-items: center; text-align: center; }
+}
+
+/* Arène du gardien : elle reste en 16:9 ; sur un écran plus allongé, son illustration floutée et assombrie remplit
+   les marges à la place du noir. */
+.app { position: relative; isolation: isolate; }
+.app.arena::before { content: ''; position: fixed; inset: -48px; z-index: -1; background: var(--arena) center / cover no-repeat; filter: blur(22px) brightness(.5) saturate(.9); }

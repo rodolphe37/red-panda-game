@@ -1,0 +1,83 @@
+// État partagé entre la scène Phaser et l'interface React (carte, HUD, résultats, réglages).
+import { useSyncExternalStore } from 'react';
+
+export type Results = {
+  levelId: string; levelName: string;
+  time: number; fireflies: number; firefliesTotal: number; fragments: number; hurts: number;
+  /** Niveau de gardien : pas de fragments, la troisième distinction change. */
+  guardian: boolean;
+  /** Niveau suivant débloqué, s'il existe. */
+  next: string | null;
+};
+
+export type HudState = {
+  loading: number; // 0 → 1
+  ready: boolean;
+  /** Écran affiché : l'accueil, l'introduction, la carte du monde ou un niveau. */
+  screen: 'home' | 'intro' | 'map' | 'game';
+  /** Panneau des réglages (son, crédits) ouvert par-dessus l'écran. */
+  settings: boolean;
+  levelId: string;
+  levelName: string;
+  /** Vrai pendant le chargement des images propres à un niveau (gardien). */
+  packLoading: boolean;
+  /** Niveau en cours affiché sur toute la largeur de l'écran (tout sauf l'arène du gardien). */
+  wide: boolean;
+  vigour: number;
+  fireflies: number;
+  firefliesTotal: number;
+  fragments: boolean[];
+  lanternReady: number; // 0 → 1
+  /** Planés restants et planés du niveau ; `glidesMax` à 0 quand le plané est illimité. */
+  glides: number;
+  glidesMax: number;
+  /** Action proposée près d'un objet : « Ouvrir », « Actionner ». */
+  prompt: string | null;
+  /** Touche de cette action : F pour interagir, E pour la lanterne. */
+  promptKey: 'F' | 'E' | 'Espace' | null;
+  /** Gardien : relais rallumés. */
+  boss: { name: string; lit: number; total: number } | null;
+  paused: boolean;
+  results: Results | null;
+  /** Change à chaque écriture de la sauvegarde, pour rafraîchir la carte. */
+  saveTick: number;
+  debug: string;
+};
+
+let state: HudState = {
+  loading: 0, ready: false, screen: 'home', settings: false, levelId: 'w01-01', levelName: '', packLoading: false, wide: false,
+  vigour: 3, fireflies: 0, firefliesTotal: 0, fragments: [false, false, false],
+  lanternReady: 1, glides: 0, glidesMax: 0, prompt: null, promptKey: 'F', boss: null, paused: false, results: null, saveTick: 0, debug: '',
+};
+const listeners = new Set<() => void>();
+
+export const hud = {
+  get: () => state,
+  set(patch: Partial<HudState>) {
+    const cur = state as Record<string, unknown>;
+    const p = patch as Record<string, unknown>;
+    if (!Object.keys(p).some(k => p[k] !== cur[k])) return;
+    state = { ...state, ...patch };
+    listeners.forEach(l => l());
+  },
+  subscribe(l: () => void) { listeners.add(l); return () => { listeners.delete(l); }; },
+};
+
+export function useHud<T>(select: (s: HudState) => T): T {
+  return useSyncExternalStore(hud.subscribe, () => select(hud.get()));
+}
+
+/**
+ * Commandes envoyées par l'interface au jeu.
+ * `start` lance le niveau `hud.levelId` ; `next` lance le niveau suivant des résultats ; `map` revient à la carte.
+ */
+export type Command = 'restart' | 'resume' | 'pause' | 'respawn' | 'start' | 'next' | 'map';
+const commandListeners = new Set<(c: Command) => void>();
+export const commands = {
+  send: (c: Command) => [...commandListeners].forEach(l => l(c)),
+  on: (l: (c: Command) => void) => { commandListeners.add(l); return () => { commandListeners.delete(l); }; },
+};
+
+// En développement : si ce module est rechargé à chaud, son état repart de zéro alors que le jeu Phaser continue
+// d'écrire dans l'ancien (écran de chargement figé). On recharge donc la page entière.
+if (import.meta.hot) import.meta.hot.accept(() => location.reload());

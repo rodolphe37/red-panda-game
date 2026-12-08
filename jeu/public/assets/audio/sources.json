@@ -1,0 +1,246 @@
+{
+ "sfx": {
+  "jump": {
+   "file": "assets/audio/sfx/jump.m4a",
+   "seconds": 0.26,
+   "bytes": 3560,
+   "source": "sfx/au05_panda/au05_saut.wav"
+  },
+  "land": {
+   "file": "assets/audio/sfx/land.m4a",
+   "seconds": 0.22,
+   "bytes": 3210,
+   "source": "sfx/au05_panda/au05_reception_legere.wav"
+  },
+  "land_heavy": {
+   "file": "assets/audio/sfx/land_heavy.m4a",
+   "seconds": 0.35,
+   "bytes": 4311,
+   "source": "sfx/au05_panda/au05_reception_lourde.wav"
+  },
+  "slide": {
+   "file": "assets/audio/sfx/slide.m4a",
+   "seconds": 0.46,
+   "bytes": 5340,
+   "source": "sfx/au05_panda/au05_glissade.wav"
+  },
+  "roll": {
+   "file": "assets/audio/sfx/roll.m4a",
+   "seconds": 0.29,
+   "bytes": 3900,
+   "source": "sfx/au05_panda/au05_roulade_entree.wav"
+  },
+  "bounce": {
+   "file": "assets/audio/sfx/bounce.m4a",
+   "seconds": 0.48,
+   "bytes": 5567,
+   "source": "sfx/au05_panda/au05_rebond_fleur.wav"
+  },
+  "step1": {
+   "file": "assets/audio/sfx/step1.m4a",
+   "seconds": 0.18,
+   "bytes": 2898,
+   "source": "sfx/au05_panda/au05_pas_herbe_01.wav"
+  },
+  "step2": {
+   "file": "assets/audio/sfx/step2.m4a",
+   "seconds": 0.2,
+   "bytes": 3094,
+   "source": "sfx/au05_panda/au05_pas_herbe_02.wav"
+  },
+  "step3": {
+   "file": "assets/audio/sfx/step3.m4a",
+   "seconds": 0.21,
+   "bytes": 3021,
+   "source": "sfx/au05_panda/au05_pas_herbe_03.wav"
+  },
+  "firefly": {
+   "file": "assets/audio/sfx/firefly.m4a",
+   "seconds": 0.53,
+   "bytes": 6048,
+   "source": "sfx/au06_collecte/au06_luciole_coin.wav"
+  },
+  "fragment": {
+   "file": "assets/audio/sfx/fragment.m4a",
+   "seconds": 2.05,
+   "bytes": 20151,
+   "source": "sfx/au06_collecte/au06_fragment_kalimba.wav"
+  },
+  "checkpoint": {
+   "file": "assets/audio/sfx/checkpoint.m4a",
+   "seconds": 2.73,
+   "bytes": 21681,
+   "source": "sfx/au07_choc-reprise/au07_checkpoint.wav"
+  },
+  "hurt": {
+   "file": "assets/audio/sfx/hurt.m4a",
+   "seconds": 0.48,
+   "bytes": 5544,
+   "source": "sfx/au07_choc-reprise/au07_choc.wav"
+  },
+  "fall": {
+   "file": "assets/audio/sfx/fall.m4a",
+   "seconds": 0.85,
+   "bytes": 9030,
+   "source": "sfx/au07_choc-reprise/au07_chute_vide.wav"
+  },
+  "splash": {
+   "file": "assets/audio/sfx/splash.m4a",
+   "seconds": 0.86,
+   "bytes": 9070,
+   "source": "sfx/au07_choc-reprise/au07_plouf_eau.wav"
+  },
+  "respawn": {
+   "file": "assets/audio/sfx/respawn.m4a",
+   "seconds": 1.37,
+   "bytes": 12202,
+   "source": "sfx/au07_choc-reprise/au07_reprise.wav"
+  },
+  "lantern": {
+   "file": "assets/audio/sfx/lantern.m4a",
+   "seconds": 1.63,
+   "bytes": 16120,
+   "source": "sfx/au08_pouvoirs/au08_lanterne.wav"
+  },
+  "lever": {
+   "file": "assets/audio/sfx/lever.m4a",
+   "seconds": 0.29,
+   "bytes": 3902,
+   "source": "sfx/au09_mecanismes/au09_levier.wav"
+  },
+  "door": {
+   "file": "assets/audio/sfx/door.m4a",
+   "seconds": 0.95,
+   "bytes": 9826,
+   "source": "sfx/au09_mecanismes/au09_porte_bois.wav"
+  },
+  "crack": {
+   "file": "assets/audio/sfx/crack.m4a",
+   "seconds": 0.9,
+   "bytes": 9436,
+   "source": "sfx/au09_mecanismes/au09_pont_craque.wav"
+  },
+  "collapse": {
+   "file": "assets/audio/sfx/collapse.m4a",
+   "seconds": 1.1,
+   "bytes": 11360,
+   "source": "sfx/au09_mecanismes/au09_pont_cede.wav"
+  },
+  "wall": {
+   "file": "assets/audio/sfx/wall.m4a",
+   "seconds": 0.78,
+   "bytes": 8334,
+   "source": "sfx/au09_mecanismes/au09_mur_brise_terre.wav"
+  },
+  "secret": {
+   "file": "assets/audio/sfx/secret.m4a",
+   "seconds": 1.48,
+   "bytes": 14782,
+   "source": "sfx/au09_mecanismes/au09_porte-sceau.wav"
+  },
+  "creak": {
+   "file": "assets/audio/sfx/creak.m4a",
+   "seconds": 0.72,
+   "bytes": 7694,
+   "source": "sfx/au09_mecanismes/au09_bois_grince.wav"
+  },
+  "thud": {
+   "file": "assets/audio/sfx/thud.m4a",
+   "seconds": 0.86,
+   "bytes": 8984,
+   "source": "sfx/au09_mecanismes/au09_plateforme_tombe.wav"
+  },
+  "lumi": {
+   "file": "assets/audio/sfx/lumi.m4a",
+   "seconds": 2.05,
+   "bytes": 19858,
+   "source": "sfx/au13_bonus/au13_activation.wav"
+  },
+  "twigs": {
+   "file": "assets/audio/sfx/twigs.m4a",
+   "seconds": 0.4,
+   "bytes": 4269,
+   "source": "sfx/au10_ennemis/au10_branchotin_brindilles.wav"
+  },
+  "shelter": {
+   "file": "assets/audio/sfx/shelter.m4a",
+   "seconds": 0.34,
+   "bytes": 4277,
+   "source": "sfx/au10_ennemis/au10_mise_abri.wav"
+  },
+  "appease": {
+   "file": "assets/audio/sfx/appease.m4a",
+   "seconds": 0.95,
+   "bytes": 9132,
+   "source": "sfx/au10_ennemis/au10_apaisement.wav"
+  },
+  "swipe": {
+   "file": "assets/audio/sfx/swipe.m4a",
+   "seconds": 0.68,
+   "bytes": 7853,
+   "source": "sfx/au05_panda/au05_glissade-plane_swipe.wav"
+  },
+  "chest": {
+   "file": "assets/audio/sfx/chest.m4a",
+   "seconds": 3.41,
+   "bytes": 31721,
+   "source": "sfx/au12_jingles/au12_coffre.wav"
+  },
+  "victory": {
+   "file": "assets/audio/sfx/victory.m4a",
+   "seconds": 3.89,
+   "bytes": 36961,
+   "source": "sfx/au12_jingles/au12_victoire.wav"
+  },
+  "ui_click": {
+   "file": "assets/audio/sfx/ui_click.m4a",
+   "seconds": 0.37,
+   "bytes": 4737,
+   "source": "sfx/au11_ui/au11_clic-a.ogg"
+  },
+  "ui_tap": {
+   "file": "assets/audio/sfx/ui_tap.m4a",
+   "seconds": 0.09,
+   "bytes": 1924,
+   "source": "sfx/au11_ui/au11_tap-a.ogg"
+  },
+  "ui_back": {
+   "file": "assets/audio/sfx/ui_back.m4a",
+   "seconds": 0.6,
+   "bytes": 6720,
+   "source": "sfx/au11_ui/au11_retour.wav"
+  },
+  "ui_open": {
+   "file": "assets/audio/sfx/ui_open.m4a",
+   "seconds": 0.59,
+   "bytes": 6719,
+   "source": "sfx/au11_ui/au11_fenetre-ouverture.wav"
+  },
+  "ui_start": {
+   "file": "assets/audio/sfx/ui_start.m4a",
+   "seconds": 1.37,
+   "bytes": 14006,
+   "source": "sfx/au11_ui/au11_transition.wav"
+  }
+ },
+ "music": {
+  "menu": {
+   "file": "assets/audio/music/menu.m4a",
+   "seconds": 100.6,
+   "bytes": 1438281,
+   "source": "musique/au01_menu_fantasy-loop.wav"
+  },
+  "w01": {
+   "file": "assets/audio/music/w01.m4a",
+   "seconds": 132.2,
+   "bytes": 1882798,
+   "source": "musique/au02_w01_forested.wav"
+  },
+  "boss": {
+   "file": "assets/audio/music/boss.m4a",
+   "seconds": 53.4,
+   "bytes": 762441,
+   "source": "musique/au03_w01_sylvandre.wav"
+  }
+ }
+}
