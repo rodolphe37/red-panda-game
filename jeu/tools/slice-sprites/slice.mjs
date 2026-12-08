@@ -54,9 +54,28 @@ const MAX_TEX = 4096;
 async function sliceSheet(sheet) {
   const file = path.join(REF_DIR, sheet.src);
   const img = await loadRGBA(file, sheet.crop);
+  // Feuilles prises dans un effet à halo : seuls les pixels vifs (saturés et assez clairs) restent, le halo pâle part.
+  if (sheet.satKey) {
+    const [s0, s1, v0, v1] = sheet.satKey;
+    const ss = (e0, e1, x) => { const t = Math.max(0, Math.min(1, (x - e0) / (e1 - e0))); return t * t * (3 - 2 * t); };
+    for (let k = 0; k < img.data.length; k += 4) {
+      const mx = Math.max(img.data[k], img.data[k + 1], img.data[k + 2]), mn = Math.min(img.data[k], img.data[k + 1], img.data[k + 2]);
+      img.data[k + 3] = Math.round(255 * ss(s0, s1, mx ? (mx - mn) / mx : 0) * ss(v0, v1, mx / 255));
+    }
+  }
+  // Zones à effacer avant le découpage (signes peints par le générateur, ex. surprise de l'escargot).
+  // Effacement des seuls pixels chauds (écorce, bois) d'une zone : les lianes vertes qui passent devant restent.
+  for (const [x0, y0, x1, y1] of sheet.eraseWarm ?? []) {
+    for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) {
+      const k = (y * img.width + x) * 4;
+      if (img.data[k] > img.data[k + 1] + 6) img.data[k + 3] = 0;
+    }
+  }
+  for (const [x0, y0, x1, y1] of sheet.erase ?? []) {
+    for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) img.data[(y * img.width + x) * 4 + 3] = 0;
+  }
   const { labels, comps } = components(img, { alphaMin: sheet.alphaMin ?? 40, minArea: sheet.minArea ?? 4000 });
   let poses = sheet.grid ? gridPoses(img, comps, sheet.grid) : readingOrder(comps);
-  // Planches en grille sans ancrage « grid » (portail) : les cases vides ne comptent pas.
   if (sheet.grid && sheet.anchor !== 'grid') poses = poses.filter(p => !p.empty);
   if (sheet.pick) poses = sheet.pick.map(i => poses[i]);
   const [cw, ch] = sheet.cell;
@@ -86,6 +105,17 @@ async function sliceSheet(sheet) {
     const sw = Math.max(1, Math.round(e.w * scale)), sh = Math.max(1, Math.round(e.h * scale));
     const resized = await sharp(e.buf, { raw: { width: e.w, height: e.h, channels: 4 } })
       .resize(sw, sh, { kernel: 'lanczos3' }).raw().toBuffer();
+    // Pièces mises bout à bout (tronçons de liane) : le haut et/ou le bas s'effacent en dégradé, pour que deux pièces qui
+    // se chevauchent se fondent l'une dans l'autre au lieu de montrer une coupe nette.
+    const index = frames.length;
+    for (const [edge, opt] of [['top', sheet.fadeTop], ['bottom', sheet.fadeBottom]]) {
+      if (!opt || !opt.frames.includes(index)) continue;
+      const span = Math.min(opt.px, sh);
+      for (let i = 0; i < span; i++) {
+        const t = i / span, a = t * t * (3 - 2 * t), y = edge === 'top' ? i : sh - 1 - i;
+        for (let x = 0; x < sw; x++) resized[(y * sw + x) * 4 + 3] = Math.round(resized[(y * sw + x) * 4 + 3] * a);
+      }
+    }
     let left, top;
     if (sheet.anchor === 'grid') {
       left = Math.round((pose.x0 - pose.cellX) * scale + (cw - pose.cellW * scale) / 2);
@@ -169,6 +199,17 @@ async function processImage(im) {
     if (data[i] < im.alphaFloor) data[i] = 0;
   }
   let w = info.width, h = info.height;
+  // Extrémité de sol : ni sa terre ni son herbe ne viennent du même endroit de la planche que le remplissage et la bande
+  // d'herbe, posés dessous. Du côté qui recouvre le bloc, elle s'efface en dégradé (`width` : part de la largeur) pour
+  // s'y fondre ; elle reste entière sur sa part qui dépasse du bloc, où rien n'est dessous.
+  if (im.fadeInner) {
+    const { side, width } = im.fadeInner, span = Math.round(w * width);
+    for (let y = 0; y < h; y++) for (let x = 0; x < span; x++) {
+      const px = side === 'left' ? x : w - 1 - x, k = (y * w + px) * 4;
+      const t = x / span, ease = t * t * (3 - 2 * t);
+      data[k + 3] = Math.round(data[k + 3] * ease);
+    }
+  }
   if (im.tileX || im.tileY) {
     const t = await makeTileable(data, w, h, im.tileX ? Math.round(w * im.tileX) : 0, im.tileY ? Math.round(h * im.tileY) : 0);
     data = t.buf; w = t.w; h = t.h;

@@ -11,7 +11,7 @@ export type LevelSave = {
   bestTime: number;
   bestFireflies: number;
 };
-type Save = { levels: Record<string, LevelSave>; /** L'introduction a déjà été montrée. */ intro?: boolean; /** Le joueur a déjà plané : on ne lui explique plus. */ glide?: boolean };
+type Save = { levels: Record<string, LevelSave>; /** L'introduction a déjà été montrée. */ intro?: boolean; /** Le joueur a déjà plané : on ne lui explique plus. */ glide?: boolean; /** Il a déjà rebondi sur la coquille d'un escargot. */ shell?: boolean; /** Il a déjà sauté d'une liane. */ vine?: boolean; /** Il est déjà monté dans un courant ascendant. */ wind?: boolean; /** Il a déjà fait un rebond appuyé sur une fleur. */ spring?: boolean; /** Il a déjà poussé une caisse. */ push?: boolean; /** Il a déjà évité une stalactite qui tombe. */ drop?: boolean; /** Il a déjà fait résonner des prismes. */ prism?: boolean; /** Il est déjà passé sous des cristaux-pilons. */ crusher?: boolean; /** Il a déjà actionné un levier à distance (lien des sentiers). */ link?: boolean };
 
 const KEY = 'panda-aventurier.save.v1';
 /** En développement, « ?tout=1 » ouvre tous les niveaux pour les essayer sans refaire la chaîne. */
@@ -20,7 +20,7 @@ const ALL_OPEN = import.meta.env.DEV && new URLSearchParams(window.location.sear
 function read(): Save {
   try {
     const s = JSON.parse(localStorage.getItem(KEY) ?? '{}');
-    return { levels: s && typeof s.levels === 'object' && s.levels ? s.levels : {}, intro: s?.intro === true, glide: s?.glide === true };
+    return { levels: s && typeof s.levels === 'object' && s.levels ? s.levels : {}, intro: s?.intro === true, glide: s?.glide === true, shell: s?.shell === true, vine: s?.vine === true, wind: s?.wind === true, spring: s?.spring === true, push: s?.push === true, drop: s?.drop === true, prism: s?.prism === true, crusher: s?.crusher === true, link: s?.link === true };
   } catch {
     return { levels: {} };
   }
@@ -70,6 +70,69 @@ export function glideKnown(): boolean { return save.glide === true; }
 export function markGlideKnown() {
   if (save.glide) return;
   save.glide = true;
+  write();
+}
+
+export function shellKnown(): boolean { return save.shell === true; }
+export function markShellKnown() {
+  if (save.shell) return;
+  save.shell = true;
+  write();
+}
+
+export function vineKnown(): boolean { return save.vine === true; }
+export function markVineKnown() {
+  if (save.vine) return;
+  save.vine = true;
+  write();
+}
+
+export function windKnown(): boolean { return save.wind === true; }
+export function markWindKnown() {
+  if (save.wind) return;
+  save.wind = true;
+  write();
+}
+
+export function springKnown(): boolean { return save.spring === true; }
+export function markSpringKnown() {
+  if (save.spring) return;
+  save.spring = true;
+  write();
+}
+
+export function pushKnown(): boolean { return save.push === true; }
+export function markPushKnown() {
+  if (save.push) return;
+  save.push = true;
+  write();
+}
+
+export function dropKnown(): boolean { return save.drop === true; }
+export function markDropKnown() {
+  if (save.drop) return;
+  save.drop = true;
+  write();
+}
+
+export function prismKnown(): boolean { return save.prism === true; }
+export function markPrismKnown() {
+  if (save.prism) return;
+  save.prism = true;
+  write();
+}
+
+export function crusherKnown(): boolean { return save.crusher === true; }
+export function markCrusherKnown() {
+  if (save.crusher) return;
+  save.crusher = true;
+  write();
+}
+
+export function linkKnown(): boolean { return save.link === true; }
+export function markLinkKnown() {
+  if (save.link) return;
+  save.link = true;
   write();
 }
 

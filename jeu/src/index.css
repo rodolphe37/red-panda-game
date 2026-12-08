@@ -13,6 +13,14 @@
 
 * { box-sizing: border-box; }
 html, body, #root { height: 100%; margin: 0; overflow: hidden; overscroll-behavior: none; }
+/*
+ * Jeu installé sur l'écran d'accueil d'un iPhone ou d'un iPad (classe posée par main.tsx). Tant que le document n'est pas
+ * plus haut que l'écran, iOS 26 lui retire la hauteur de la barre d'état : tout s'arrête avant le bas de l'écran, et il
+ * reste dessous une bande de la couleur du fond (WebKit 301108). Dès que le document a la vraie hauteur de l'écran, la
+ * zone visible la retrouve aussi, et avec elle `100dvh`. `min()` : jamais plus haut que l'écran (`100lvh`), donc rien à
+ * faire défiler ; sur un iPhone qui mesure juste, la règle ne change rien. Même correctif que Gemmora Blast.
+ */
+html.ios-app { min-height: min(100lvh, calc(100% + env(safe-area-inset-top))); }
 body { -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; }
 
 .app {
@@ -40,6 +48,18 @@ body { -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; }
   height: min(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom), calc(100vw * 9 / 16));
   aspect-ratio: auto;
   --sl: env(safe-area-inset-left, 0px); --sr: env(safe-area-inset-right, 0px);
+}
+/*
+ * Téléphone couché : la scène descend jusqu'au bas de l'écran, sous le trait de la barre d'accueil de l'iPhone (21 pt) ;
+ * sinon cette marge restait une bande sombre sous le jeu. Seuls les boutons posés en bas s'en écartent (`--sb`).
+ */
+@media (orientation: landscape) {
+  .app:has(.stage.wide) { padding-bottom: 0; }
+  .stage.wide {
+    width: min(100vw, calc((100dvh - env(safe-area-inset-top)) * 2.4));
+    height: min(100dvh - env(safe-area-inset-top), calc(100vw * 9 / 16));
+    --sb: env(safe-area-inset-bottom, 0px);
+  }
 }
 .game-host { position: absolute; inset: 0; touch-action: none; }
 .game-host canvas { display: block; }
@@ -232,17 +252,20 @@ button:focus-visible { outline: 3px solid var(--ambre); outline-offset: 2px; }
 .loading-box .bar { height: max(8px, 1.3cqw); border: 2px solid var(--bois); }
 
 /* Numéro de version : coin bas-droit du chargement et de la carte. */
-.version { position: absolute; right: 1.4cqw; bottom: 1cqw; font-size: max(10px, 1.3cqw); color: var(--creme); opacity: .75; text-shadow: 0 1px 3px rgb(0 0 0 / .8); font-variant-numeric: tabular-nums; pointer-events: none; }
+.version { position: absolute; right: 1.4cqw; bottom: calc(1cqw + var(--sb, 0px)); font-size: max(10px, 1.3cqw); color: var(--creme); opacity: .75; text-shadow: 0 1px 3px rgb(0 0 0 / .8); font-variant-numeric: tabular-nums; pointer-events: none; }
 
 /* ── Carte du monde ── */
-.map { --u: max(0.5px, min(calc(100cqw / 960), calc(100cqh / 540))); position: absolute; inset: 0; background: #16241d center / cover no-repeat; }
+.map { --u: max(0.5px, min(calc(100cqw / 960), calc(100cqh / 540))); --aw: max(34px, calc(var(--u) * 54)); position: absolute; inset: 0; background: #16241d center / cover no-repeat; }
 .map-title { position: absolute; left: calc(var(--u) * 18); top: calc(var(--u) * 14); display: flex; flex-direction: column; --frame: max(12px, calc(var(--u) * 22)); padding: 0 calc(var(--u) * 8); color: var(--brun); border: var(--frame) solid transparent; border-image: url(/assets/shared/ui/panel.webp) 58 fill / var(--frame) stretch; filter: drop-shadow(0 4px 10px rgb(0 0 0 / .45)); }
 .map-tools { position: absolute; right: calc(var(--u) * 18); top: calc(var(--u) * 14); display: flex; gap: calc(var(--u) * 10); }
 .map-title small { font-size: max(10px, calc(var(--u) * 13)); opacity: .8; text-transform: uppercase; letter-spacing: .08em; }
 .map-title b { font-size: max(14px, calc(var(--u) * 24)); color: var(--brun-vif); }
-.map-world { position: absolute; top: 46%; transform: translateY(-50%); z-index: 2; }
-.map-world.prev { left: calc(var(--u) * 10); }
-.map-world.next { right: calc(var(--u) * 10); }
+/* Flèches de monde en bas, de part et d'autre du panneau du niveau : au milieu des bords, elles mordaient sur les
+   pastilles 1 et 10. Le numéro de version se range à gauche de la flèche droite. */
+.map-world { position: absolute; bottom: calc(var(--u) * 16 + var(--sb, 0px)); z-index: 2; }
+.map-world.prev { left: calc(var(--u) * 18); }
+.map-world.next { right: calc(var(--u) * 18); }
+.map .version { right: calc(var(--u) * 30 + var(--aw, 0px) + var(--sr, 0px)); }
 .map-world.next .spr { transform: scaleX(-1); }
 .map-card.closed { padding: 0 calc(var(--u) * 10); }
 .node { position: absolute; width: calc(var(--u) * 64); height: calc(var(--u) * 66); min-width: 30px; min-height: 31px; transform: translate(-50%, -50%); padding: 0; border: 0; background: none; cursor: pointer; border-radius: 50%; }
@@ -256,7 +279,7 @@ button:focus-visible { outline: 3px solid var(--ambre); outline-offset: 2px; }
 .node-panda { position: absolute; left: 50%; bottom: 62%; width: calc(var(--u) * 66); height: calc(var(--u) * 66); transform: translateX(-50%); background-size: 600% 100%; background-position: 0 0; pointer-events: none; filter: drop-shadow(0 3px 4px rgb(0 0 0 / .5)); animation: node-bob 1.8s ease-in-out infinite; }
 @keyframes node-pulse { 0%, 100% { opacity: .55; transform: scale(.94); } 50% { opacity: 1; transform: scale(1.06); } }
 @keyframes node-bob { 0%, 100% { transform: translate(-50%, 0); } 50% { transform: translate(-50%, -6%); } }
-.map-card { position: absolute; left: 50%; bottom: calc(var(--u) * 16); transform: translateX(-50%); display: flex; align-items: center; gap: calc(var(--u) * 22); --frame: max(14px, calc(var(--u) * 26)); padding: 0 calc(var(--u) * 2) 0 calc(var(--u) * 10); color: var(--brun); border: var(--frame) solid transparent; border-image: url(/assets/shared/ui/panel.webp) 58 fill / var(--frame) stretch; filter: drop-shadow(0 8px 16px rgb(0 0 0 / .5)); }
+.map-card { position: absolute; left: 50%; bottom: calc(var(--u) * 16 + var(--sb, 0px)); transform: translateX(-50%); display: flex; align-items: center; gap: calc(var(--u) * 22); --frame: max(14px, calc(var(--u) * 26)); padding: 0 calc(var(--u) * 2) 0 calc(var(--u) * 10); color: var(--brun); border: var(--frame) solid transparent; border-image: url(/assets/shared/ui/panel.webp) 58 fill / var(--frame) stretch; filter: drop-shadow(0 8px 16px rgb(0 0 0 / .5)); }
 .map-card-text { display: flex; flex-direction: column; gap: calc(var(--u) * 2); text-align: left; }
 .map-card-text small { font-size: max(10px, calc(var(--u) * 13)); opacity: .8; text-transform: uppercase; letter-spacing: .08em; }
 .map-card-text b { font-size: max(14px, calc(var(--u) * 24)); color: var(--brun-vif); white-space: nowrap; }
@@ -264,6 +287,22 @@ button:focus-visible { outline: 3px solid var(--ambre); outline-offset: 2px; }
 .map-card-meta em { font-style: normal; font-size: max(10px, calc(var(--u) * 14)); opacity: .85; white-space: nowrap; }
 .map-card .dist { width: calc(var(--u) * 30); height: calc(var(--u) * 33); min-width: 18px; min-height: 20px; }
 .map-card button { --bh: max(38px, calc(var(--u) * 58)); font-size: max(14px, calc(var(--u) * 24)); }
+/*
+ * Carte sur écran tactile : sur un téléphone couché, l'unité tombe vers 0,75 px et les pastilles faisaient moins de 50 px,
+ * les boutons 41 px. On grossit au doigt : pastilles d'au moins 66 px avec une zone sensible qui déborde encore du
+ * dessin, boutons ronds d'au moins 62 px, bouton Jouer d'au moins 54 px de haut.
+ */
+@media (pointer: coarse) {
+  .map { --aw: max(62px, calc(var(--u) * 76)); }
+  .map .hud-icon { width: var(--aw); height: var(--aw); }
+  .map-tools { gap: max(10px, calc(var(--u) * 14)); }
+  .node { min-width: 66px; min-height: 68px; }
+  .node::after { content: ''; position: absolute; inset: -18%; border-radius: 50%; }
+  .node-num { font-size: max(19px, calc(var(--u) * 26)); }
+  .node-panda { min-width: 58px; min-height: 58px; }
+  .map-card button { --bh: max(54px, calc(var(--u) * 66)); font-size: max(19px, calc(var(--u) * 28)); }
+  .map-card-text b { font-size: max(16px, calc(var(--u) * 24)); }
+}
 
 /* ── Tactile ── */
 .touch { position: absolute; inset: auto 0 0 0; display: flex; justify-content: space-between; align-items: flex-end; padding: 0 2.5cqw 3cqw; pointer-events: none; }
@@ -375,7 +414,7 @@ button:focus-visible { outline: 3px solid var(--ambre); outline-offset: 2px; }
 }
 
 /* Fenêtre d'installation (accueil) et plein écran. */
-.install { position: absolute; left: 2cqw; bottom: 2cqw; z-index: 3; display: flex; align-items: center; gap: 12px; max-width: min(430px, 46cqw); color: var(--brun);
+.install { position: absolute; left: 2cqw; bottom: calc(2cqw + var(--sb, 0px)); z-index: 3; display: flex; align-items: center; gap: 12px; max-width: min(430px, 46cqw); color: var(--brun);
   --frame: 18px; border: var(--frame) solid transparent; border-image: url(/assets/shared/ui/panel.webp) 58 fill / var(--frame) stretch; padding: 0 16px 0 2px;
   filter: drop-shadow(0 8px 14px rgb(0 0 0 / .5)); animation: install-in .45s .8s both cubic-bezier(.2, .9, .3, 1.2); }
 @keyframes install-in { from { opacity: 0; transform: translateY(24px) scale(.96); } }
@@ -415,10 +454,11 @@ button:focus-visible { outline: 3px solid var(--ambre); outline-offset: 2px; }
 /* Scène allongée : ce qui est ancré à un bord s'écarte de l'encoche de la caméra (--sl à gauche, --sr à droite). */
 .hud { padding-left: calc(var(--u) * 16 + var(--sl)); padding-right: calc(var(--u) * 16 + var(--sr)); }
 .touch { padding-left: calc(2.5cqw + var(--sl)); padding-right: calc(2.5cqw + var(--sr)); }
+@media (orientation: landscape) { .touch { padding-bottom: calc(3cqw + var(--sb, 0px) / 2); } }
 .map-title { left: calc(var(--u) * 18 + var(--sl)); }
 .map-tools { right: calc(var(--u) * 18 + var(--sr)); }
-.map-world.prev { left: calc(var(--u) * 10 + var(--sl)); }
-.map-world.next { right: calc(var(--u) * 10 + var(--sr)); }
+.map-world.prev { left: calc(var(--u) * 18 + var(--sl)); }
+.map-world.next { right: calc(var(--u) * 18 + var(--sr)); }
 .version { right: calc(1.4cqw + var(--sr)); }
 .fs-btn { left: calc(1.6cqw + var(--sl)); }
 .install { left: calc(2cqw + var(--sl)); }

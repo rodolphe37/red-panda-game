@@ -20,7 +20,7 @@ export type EntityType =
   | 'firefly' | 'gold' | 'fragment' | 'checkpoint' | 'flower' | 'roncebulle' | 'exit'
   | 'branchotin' | 'chest' | 'mover' | 'fragile' | 'lumi' | 'lever' | 'door'
   | 'sign' | 'hint' | 'decor' | 'animal' | 'water' | 'relay'
-  | 'eclatillon' | 'spikes';
+  | 'eclatillon' | 'snail' | 'slab' | 'seal' | 'spikes' | 'vine' | 'wind' | 'crate' | 'prism' | 'bridge' | 'crusher';
 
 export type EntityDef = {
   id: string;
@@ -28,19 +28,22 @@ export type EntityDef = {
   /** Collectibles : centre. Objets posés : milieu de la base. Plateformes : milieu du dessus. Eau : coin haut-gauche. */
   x: number;
   y: number;
+  /** Caisse : milieu de la base, une tuile de côté ; on la pousse en avançant contre elle. */
   /** Ennemis : limites de patrouille. */
   minX?: number;
   maxX?: number;
   /** Fragment : numéro 0 à 2. */
   index?: number;
-  /** Eau, plateformes : taille en unités. */
+  /** Eau, plateformes : taille en unités. Liane : `y` est le haut de la branche, `h` sa longueur.
+   * Courant ascendant : `x` milieu, `y` bas de la colonne, `w` largeur, `h` hauteur. */
   w?: number;
   h?: number;
   /** Plateforme mobile : déplacement total et durée d'un aller-retour (s). */
   dx?: number;
   dy?: number;
   period?: number;
-  /** Plateforme mobile : 0 petite, 1 moyenne, 2 grande, 3 suspendue à des cordes. */
+  /** Plateforme mobile : 0 petite, 1 moyenne, 2 grande, 3 suspendue à des cordes, 4 nacelle. `h` (3 et 4) : poulie
+   * ou câble `h` u au-dessus du départ ; `phase` (0 à 1) : avance dans l'aller-retour au départ. */
   kind?: number;
   /** Décor, panneau, indice, animal : planche et image. */
   sheet?: string;
@@ -51,8 +54,15 @@ export type EntityDef = {
   layer?: 'far' | 'back' | 'front';
   /** Pointes : accrochées au plafond (sinon posées au sol). */
   down?: boolean;
-  /** Levier : identifiant de la porte ouverte. */
+  /** Stalactite (pointes `down`) qui se détache : elle tremble quand le panda passe dessous, puis tombe et se brise.
+   * En touchant la roche fissurée, elle la brise. */
+  fall?: boolean;
+  /** Levier, sceau : identifiant de la porte ouverte. Dalle : identifiant du sceau qu'elle réveille. */
   target?: string;
+  /** Prisme : durée de la résonance (s) ; absent, il reste allumé. Pont de cristal : `target` est l'identifiant du
+   * prisme, `x` le milieu, `y` le dessus, `w` la largeur (u), `kind` 0 dalle de quartz, 1 pont. */
+  /** Cristal-pilon : `y` bas du plafond, `h` course (u), `period` cycle (s), `phase` décalage dans le cycle (0 à 1). */
+  phase?: number;
   /** Coffre : récompense. */
   reward?: 'fireflies' | 'fragment';
 };

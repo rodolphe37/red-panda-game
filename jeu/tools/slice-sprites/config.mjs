@@ -32,6 +32,13 @@ export const SHEETS = [
   panda('panda_respawn', PL + 'PL17_reapparition_4_v2_src.png', 8, false),
   panda('panda_victory', PL + 'PL18_victoire_8_v2_src.png', 10, false),
   panda('panda_roll', PL + 'PL26_roulade_6_v2_src.png', 16, true),
+  panda('panda_climb', PL + 'PL10_grimper_6_src.png', 9, true),
+  // Pousser (PL25 v2) : la caisse peinte est effacée de chaque image ; celle du jeu (O25) se pose à l'endroit des mains.
+  // Seules les trois images d'appui (effort) sont gardées, en boucle.
+  panda('panda_push', PL + 'PL25_pousser_6_v2_caisse-a-separer_src.png', 8, true, {
+    erase: [[336, 240, 505, 438], [822, 236, 1006, 440], [1347, 236, 1535, 440], [343, 734, 530, 940], [865, 736, 1027, 938], [1360, 736, 1535, 940]],
+    pick: [1, 2, 3],
+  }),
 
   { key: 'firefly', src: OB + 'O01-O02_lucioles_12_v2.png', out: 'shared/objects/firefly', cell: [128, 128], anchor: 'center', meta: { fps: 10, loop: true } },
   { key: 'fragment', src: OB + 'O03_fragments-lumiere_18_v2.png', out: 'shared/objects/fragment', cell: [128, 128], anchor: 'center', meta: { fps: 10, loop: true } },
@@ -50,8 +57,8 @@ const TL02 = OB + 'TL02_plateformes-fines_6_v2.png';
 export const IMAGES = [
   { key: 'ground_top', src: TL01, crop: { left: 25, top: 196, width: 503, height: 160 }, alphaFloor: 150, tileX: 0.18, height: 120, out: 'worlds/w01/ground_top' },
   { key: 'ground_fill', src: TL01, crop: { left: 612, top: 114, width: 346, height: 338 }, tileX: 0.2, tileY: 0.2, height: 192, out: 'worlds/w01/ground_fill' },
-  { key: 'ground_cap_l', src: TL01, crop: { left: 1062, top: 168, width: 190, height: 266 }, alphaFloor: 70, height: 200, out: 'worlds/w01/ground_cap_l' },
-  { key: 'ground_cap_r', src: TL01, crop: { left: 300, top: 608, width: 192, height: 266 }, alphaFloor: 70, height: 200, out: 'worlds/w01/ground_cap_r' },
+  { key: 'ground_cap_l', src: TL01, crop: { left: 1062, top: 168, width: 190, height: 266 }, alphaFloor: 70, fadeInner: { side: 'right', width: 0.5 }, height: 200, out: 'worlds/w01/ground_cap_l' },
+  { key: 'ground_cap_r', src: TL01, crop: { left: 300, top: 608, width: 192, height: 266 }, alphaFloor: 70, fadeInner: { side: 'left', width: 0.46 }, height: 200, out: 'worlds/w01/ground_cap_r' },
   { key: 'ground_float', src: TL01, crop: { left: 555, top: 643, width: 495, height: 216 }, alphaFloor: 70, height: 160, out: 'worlds/w01/ground_float' },
   { key: 'plank_mid', src: TL02, crop: { left: 600, top: 222, width: 500, height: 122 }, alphaFloor: 70, tileX: 0.15, height: 54, out: 'worlds/w01/plank_mid' },
   { key: 'plank_l', src: TL02, crop: { left: 28, top: 152, width: 230, height: 200 }, alphaFloor: 70, height: 89, out: 'worlds/w01/plank_l' },
@@ -72,13 +79,21 @@ SHEETS.push(
   panda('panda_interact', PL + 'PL13_interaction_4_v2_src.png', 10, false),
 
   { key: 'branchotin', src: EN + 'EN04_branchotin_avertissement-marche_10_v2.png', out: 'characters/enemies/branchotin', cell: [160, 160], anchor: 'feet', groundY: 156, minArea: 20000, meta: { fps: 12, loop: true } },
+  // Escargot de mousse (EN02) : 0–3 reptation, 4 surprise, 5 rentrée, 6 caché, 7 antenne qui ressort.
+  // Les deux signes jaunes de surprise peints à droite de l'image 5 sont effacés avant le découpage.
+  { key: 'snail', src: EN + 'EN02_escargot-mousse_8_v2_signes-a-retirer.png', out: 'characters/enemies/snail', cell: [216, 184], anchor: 'feet', groundY: 180, minArea: 8000, erase: [[188, 752, 220, 796]], meta: { fps: 6, loop: true } },
 
   // Objets et mécanismes.
+  // Caisse runique O25 : fermée, penchée, gemme allumée.
+  { key: 'crate', src: OB + 'O25_caisse-runique_3_v2.png', out: 'shared/objects/crate', cell: [200, 200], anchor: 'feet', groundY: 196, minArea: 20000, meta: {} },
   { key: 'chest', src: OB + 'O07_coffre_9_v2.png', out: 'shared/objects/chest', cell: [192, 200], anchor: 'feet', groundY: 196, minArea: 20000, meta: { fps: 12, loop: false } },
   // Herse du rempart (O26) : deux états, médaillon éteint puis allumé. Elle remplace la porte O14, qui se lisait comme une entrée.
   { key: 'gate', src: OB + 'O26_herse-rempart_2_v2.png', out: 'shared/objects/gate', cell: [152, 232], anchor: 'feet', groundY: 228, minArea: 20000, meta: {} },
   { key: 'lever', src: OB + 'O11-O12_levier-plaque_5_v2.png', out: 'shared/objects/lever', cell: [208, 192], pick: [0, 1, 2], anchor: 'feet', groundY: 188, minArea: 20000, meta: {} },
   { key: 'relay', src: OB + 'O09_relais-lanterne_3-mondes_9_v2.png', out: 'shared/objects/relay', cell: [176, 240], pick: [0, 1, 2], anchor: 'feet', groundY: 236, minArea: 20000, meta: {} },
+  // Relais des grottes (deuxième ligne de O09) et du village (troisième) : éteint, s'allumant, allumé.
+  { key: 'relay_w2', src: OB + 'O09_relais-lanterne_3-mondes_9_v2.png', out: 'worlds/w02/relay', cell: [176, 240], pick: [3, 4, 5], anchor: 'feet', groundY: 236, minArea: 20000, meta: {} },
+  { key: 'relay_w3', src: OB + 'O09_relais-lanterne_3-mondes_9_v2.png', out: 'worlds/w03/relay', cell: [176, 240], pick: [6, 7, 8], anchor: 'feet', groundY: 236, minArea: 20000, meta: {} },
   { key: 'sign', src: OB + 'O17-O18_panneaux-indices-secret_10_v2.png', out: 'shared/objects/sign', cell: [216, 200], pick: [0, 1, 2, 3], anchor: 'feet', groundY: 196, minArea: 20000, meta: {} },
   { key: 'hint', src: OB + 'O17-O18_panneaux-indices-secret_10_v2.png', out: 'shared/objects/hint', cell: [144, 120], pick: [4, 5, 6, 7, 8, 9], anchor: 'feet', groundY: 116, minArea: 20000, meta: {} },
   { key: 'secret', src: OB + 'TL09_passage-secret_3_v2.png', out: 'worlds/w01/secret', cell: [208, 208], anchor: 'center', minArea: 20000, meta: {} },
@@ -91,12 +106,24 @@ SHEETS.push(
   { key: 'veg', src: OB + 'W01-04_vegetation-basse_10_v2.png', out: 'worlds/w01/veg', cell: [176, 136], anchor: 'feet', groundY: 132, minArea: 8000, meta: {} },
   { key: 'mushroom', src: OB + 'W01-05_champignons_5_v2.png', out: 'worlds/w01/mushroom', cell: [176, 136], anchor: 'feet', groundY: 132, minArea: 8000, meta: {} },
   { key: 'ruin', src: OB + 'W01-11_ruines_6_v2.png', out: 'worlds/w01/ruin', cell: [296, 240], anchor: 'feet', groundY: 236, minArea: 20000, meta: {} },
+  // Liane grimpable (W01-08) : 0 attache sur une branche, 1–2 tronçons du milieu, 3 bout. Filigranes « AI » et « Lumina » effacés,
+  // ainsi que le bout de branche à gauche du nœud : la branche sort d'un tronc à droite, et finit dans le nœud.
+  { key: 'vine', src: OB + 'W01-08_liane-grimpable_4_v2_filigrane-a-retirer.png', out: 'worlds/w01/vine', cell: [448, 768], anchor: 'top', topY: 0, minArea: 20000, scale: 0.5, erase: [[0, 0, 236, 205], [0, 205, 186, 720], [2440, 1490, 2640, 1584]], eraseWarm: [[186, 205, 262, 720]], fadeTop: { frames: [1, 2, 3], px: 110 }, fadeBottom: { frames: [0, 1, 2], px: 40 }, meta: {} },
+  // Dalles lumineuses (TL07) : 0 éteinte, 1 allumée, 2 en extinction. Sceau de lumière (O08) : 0 endormi, 1 éveillé, 2 pris dans les lianes.
+  { key: 'slab', src: OB + 'TL07_dalles-lumineuses_3_v2.png', out: 'worlds/w01/slab', cell: [240, 136], anchor: 'feet', groundY: 132, minArea: 20000, scale: 0.5, meta: {} },
+  { key: 'seal', src: OB + 'O08_sceau-lumiere_3_v2.png', out: 'shared/objects/seal', cell: [304, 344], anchor: 'feet', groundY: 340, minArea: 20000, scale: 0.52, meta: {} },
+  // Ruisseau et passerelles (W01-09) : 0 pierre, 1 trois pierres, 2 tronc, 3–5 pont (gauche, milieu, droite), 6–7 berges.
+  // Échelle fixe 0,5 : la taille relative des pièces est gardée, les pieds de chaque pièce sur y = 142.
+  { key: 'creek', src: OB + 'W01-09_ruisseau-passerelles_8_v2.png', out: 'worlds/w01/creek', cell: [336, 144], anchor: 'feet', groundY: 142, minArea: 20000, scale: 0.5, meta: {} },
   { key: 'isle', src: OB + 'W01-02_plateformes-terre-branches_6_v2.png', out: 'worlds/w01/isle', cell: [448, 136], anchor: 'center', minArea: 20000, meta: {} },
   { key: 'env_bird', src: OB + 'ENV_animaux-decoratifs_12_v2.png', out: 'worlds/w01/env_bird', cell: [128, 112], pick: [0, 1, 2, 3], anchor: 'center', minArea: 8000, meta: { fps: 9, loop: true } },
   { key: 'env_butterfly', src: OB + 'ENV_animaux-decoratifs_12_v2.png', out: 'worlds/w01/env_butterfly', cell: [96, 96], pick: [4, 5, 6, 7], anchor: 'center', minArea: 8000, meta: { fps: 9, loop: true } },
   { key: 'env_squirrel', src: OB + 'ENV_animaux-decoratifs_12_v2.png', out: 'worlds/w01/env_squirrel', cell: [128, 128], pick: [8, 9, 10, 11], anchor: 'feet', groundY: 124, minArea: 8000, meta: { fps: 5, loop: true } },
 
   // Effets (planches sur fond noir converties en transparence au tri) : grille gardée telle quelle.
+  // Feuilles détachées de la rafale FX28 (fond noir à halo) : seule la feuille verte la plus nette est gardée
+  // (les autres gardent un halo ou des trous, et l'orange est réservé à la lumière) ; elle monte en tournoyant dans les courants.
+  { key: 'fx_leaf', src: OB + 'FX28_rafale-feuilles_6_v2.png', out: 'shared/fx/leaf', crop: { left: 0, top: 200, width: 1536, height: 160 }, satKey: [0.6, 0.75, 0.45, 0.6], cell: [64, 64], scale: 1, anchor: 'center', minArea: 250, alphaMin: 60, pick: [6], meta: {} },
   { key: 'fx_glide', src: OB + 'FX05-FX08_plane-glissade_8_v2_transparent.png', out: 'shared/fx/glide', crop: { left: 0, top: 130, width: 1774, height: 240 }, grid: [4, 1], anchor: 'grid', cell: [256, 139], minArea: 6, alphaMin: 12, meta: { fps: 10, loop: true } },
   { key: 'fx_slide', src: OB + 'FX05-FX08_plane-glissade_8_v2_transparent.png', out: 'shared/fx/slide', crop: { left: 0, top: 560, width: 1774, height: 200 }, grid: [4, 1], anchor: 'grid', cell: [256, 116], minArea: 6, alphaMin: 12, meta: { fps: 12, loop: false } },
   { key: 'fx_portal', src: OB + 'FX11-FX12_portail-secret_14_v2_transparent.png', out: 'shared/fx/portal', crop: { left: 0, top: 0, width: 2508, height: 310 }, grid: [8, 1], anchor: 'grid', cell: [256, 254], minArea: 6, alphaMin: 12, meta: { fps: 12, loop: false } },
@@ -177,6 +204,7 @@ const W2D = OB + 'W02-03-04-05_geodes-cristaux-stalactites_18_v2.png';
 const W2E = OB + 'W02-08-09_eboulis-eau_16_v2.png';
 const W3T = OB + 'W03-01-02_terrain-passerelles_12_v2.png';
 const W3H = OB + 'W03-03-04-05_maisons-ateliers-ornements_21_v2.png';
+const W3M = OB + 'W03-06-07-08-11_mecanismes_24_v2.png';
 const EN05A = EN + 'EN05_eclatillon_A_face-profil-attente-abri_10_v2.png';
 const EN05B = EN + 'EN05_eclatillon_B_elytres-bond_4_v2.png';
 const w2 = 'worlds/w02/', w3 = 'worlds/w03/';
@@ -213,8 +241,9 @@ IMAGES.push(
   { key: 'vg_bg_midfar', src: OB + 'W03-13_couche3-mid-far_v2.png', tileX: 0.012, height: 1080, out: w3 + 'bg_midfar' },
   { key: 'vg_bg_midnear', src: OB + 'W03-13_couche4-mid-near_v2.png', tileX: 0.012, height: 1080, out: w3 + 'bg_midnear' },
   // Cartes provisoires des mondes 2 et 3 (la vraie carte C06 de ces mondes n'existe pas encore) : leurs fonds d'arène.
-  { key: 'map_w02', src: OB + 'W02-15_arene-prismal_fond_16x9_v2.png', height: 900, jpg: true, pack: 'dom', out: 'shared/ui/map_w02' },
-  { key: 'map_w03', src: OB + 'W03-15_nid-brindacier_fond_16x9_v2.png', height: 900, jpg: true, pack: 'dom', out: 'shared/ui/map_w03' },
+  // Cartes C07 (grottes) et C08 (village), triées le 8 déc. 2026. C08 ne dessine que huit emplacements : deux pastilles sont posées sur le sentier.
+  { key: 'map_w02', src: OB + 'C07_carte-grottes_16x9_v2.png', height: 900, jpg: true, pack: 'dom', out: 'shared/ui/map_w02' },
+  { key: 'map_w03', src: OB + 'C08_carte-village_16x9_v3.png', height: 900, jpg: true, pack: 'dom', out: 'shared/ui/map_w03' },
   { key: 'vg_portal_frame', src: OB + 'W03-12_portail-bois_cadre_v2.png', height: 360, out: w3 + 'portal_frame' },
 );
 
@@ -227,6 +256,13 @@ SHEETS.push(
   { key: 'cv_rock', src: W2E, out: w2 + 'rock', cell: [240, 144], pick: [2, 3, 4, 5, 6, 7, 8], anchor: 'feet', groundY: 140, minArea: 600, scale: 0.5, meta: {} },
   { key: 'cv_breakable', src: W2E, out: w2 + 'breakable', cell: [192, 192], pick: [1, 0], anchor: 'center', minArea: 20000, meta: {} },
   { key: 'cv_fg', src: OB + 'W02-14_avant-plan_5_v2.png', out: w2 + 'fg', cell: [380, 260], pick: [0, 1, 2, 3], anchor: 'feet', groundY: 256, minArea: 8000, meta: {} },
+  // Résonance (W02-03) : prisme O10, éteint puis s'allumant en six images ; pont de cristal et dalle de quartz qu'il fait apparaître.
+  { key: 'prism', src: OB + 'O10_prisme-resonant_6_v2.png', out: w2 + 'prism', cell: [160, 260], anchor: 'feet', groundY: 256, minArea: 20000, meta: {} },
+  // Plateformes mobiles des grottes : petite, moyenne et grande plateformes de roche (W02-02), le dessus en haut de la cellule.
+  { key: 'cv_isle', src: W2P, out: w2 + 'isle', cell: [400, 130], pick: [0, 1, 2], anchor: 'top', topY: 4, minArea: 8000, scale: 0.9, meta: {} },
+  // Cristal-pilon (W02-07) : la colonne de cristal, qui descend du plafond et remonte.
+  { key: 'cv_column', src: W2P, out: w2 + 'column', cell: [140, 280], pick: [10], anchor: 'feet', groundY: 276, minArea: 8000, meta: {} },
+  { key: 'cv_bridge', src: W2P, out: w2 + 'bridge', cell: [300, 120], pick: [3, 5], anchor: 'top', topY: 4, minArea: 8000, scale: 1, meta: {} },
   { key: 'cv_pillar', src: OB + 'W02-13_couche4-mid-near_piliers_3_v2.png', out: w2 + 'pillar', cell: [280, 460], anchor: 'feet', groundY: 456, minArea: 8000, meta: {} },
   // Éclatillon (EN05) : les deux planches n'ont pas la même taille, d'où les échelles imposées.
   { key: 'eclat_idle', src: EN05A, out: 'characters/enemies/eclat_idle', cell: [200, 176], pick: [2, 3, 4, 5], anchor: 'feet', groundY: 170, minArea: 8000, scale: 0.62, meta: { fps: 6, loop: true } },
@@ -238,4 +274,12 @@ SHEETS.push(
   { key: 'vg_ornament', src: W3H, out: w3 + 'ornament', cell: [244, 236], pick: [14, 15, 16, 17, 18, 19, 20, 21], anchor: 'top', topY: 4, minArea: 3000, meta: {} },
   { key: 'vg_bridge', src: W3T, out: w3 + 'bridge', cell: [345, 256], pick: [6, 7, 8, 10], anchor: 'feet', groundY: 252, minArea: 3000, meta: {} },
   { key: 'vg_fg', src: OB + 'W03-14_avant-plan_5_v2.png', out: w3 + 'fg', cell: [480, 264], anchor: 'top', topY: 4, minArea: 8000, meta: {} },
+  // Mécanismes du village (W03-06 à 11) : poulies et roues dentées (4 images de rotation), pont en trois états,
+  // corde (haut, milieu répétable, bout), échelle (haut, deux milieux), plateforme suspendue, contrepoids, nacelle, moufle.
+  { key: 'vg_pulley', src: W3M, out: w3 + 'pulley', cell: [232, 240], pick: [0, 1, 2, 3], anchor: 'top', topY: 4, minArea: 3000, scale: 1, meta: {} },
+  { key: 'vg_gear', src: W3M, out: w3 + 'gear', cell: [232, 240], pick: [4, 5, 6, 7], anchor: 'top', topY: 4, minArea: 3000, scale: 1, meta: {} },
+  { key: 'vg_rbridge', src: W3M, out: w3 + 'rbridge', crop: { left: 30, top: 245, width: 1722, height: 204 }, grid: [3, 1], anchor: 'grid', cell: [574, 204], minArea: 3000, meta: {} },
+  { key: 'vg_rope', src: W3M, out: w3 + 'rope', cell: [150, 212], pick: [12, 13, 14], anchor: 'top', topY: 4, minArea: 3000, scale: 1, meta: {} },
+  { key: 'vg_ladder', src: W3M, out: w3 + 'ladder', cell: [212, 204], pick: [15, 16, 17], anchor: 'top', topY: 4, minArea: 3000, scale: 1, meta: {} },
+  { key: 'vg_mech', src: W3M, out: w3 + 'mech', cell: [320, 232], pick: [18, 21, 22, 23], anchor: 'top', topY: 4, minArea: 3000, scale: 1, meta: {} },
 );

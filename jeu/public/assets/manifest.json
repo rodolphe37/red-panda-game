@@ -640,6 +640,138 @@
       "frameHeight": 128,
       "frames": 6,
       "pack": "dom"
+    },
+    "snail": {
+      "file": "assets/characters/enemies/snail.webp",
+      "frameWidth": 216,
+      "frameHeight": 184,
+      "frames": 8,
+      "fps": 6,
+      "loop": true
+    },
+    "creek": {
+      "file": "assets/worlds/w01/creek.webp",
+      "frameWidth": 336,
+      "frameHeight": 144,
+      "frames": 8
+    },
+    "slab": {
+      "file": "assets/worlds/w01/slab.webp",
+      "frameWidth": 240,
+      "frameHeight": 136,
+      "frames": 3
+    },
+    "seal": {
+      "file": "assets/shared/objects/seal.webp",
+      "frameWidth": 304,
+      "frameHeight": 344,
+      "frames": 3
+    },
+    "panda_climb": {
+      "file": "assets/characters/panda/panda_climb.webp",
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "frames": 6,
+      "fps": 9,
+      "loop": true
+    },
+    "vine": {
+      "file": "assets/worlds/w01/vine.webp",
+      "frameWidth": 448,
+      "frameHeight": 768,
+      "frames": 4
+    },
+    "fx_leaf": {
+      "file": "assets/shared/fx/leaf.webp",
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "frames": 1
+    },
+    "panda_push": {
+      "file": "assets/characters/panda/panda_push.webp",
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "frames": 3,
+      "fps": 8,
+      "loop": true
+    },
+    "crate": {
+      "file": "assets/shared/objects/crate.webp",
+      "frameWidth": 200,
+      "frameHeight": 200,
+      "frames": 3
+    },
+    "prism": {
+      "file": "assets/worlds/w02/prism.webp",
+      "frameWidth": 160,
+      "frameHeight": 260,
+      "frames": 6
+    },
+    "cv_bridge": {
+      "file": "assets/worlds/w02/bridge.webp",
+      "frameWidth": 300,
+      "frameHeight": 120,
+      "frames": 2
+    },
+    "cv_isle": {
+      "file": "assets/worlds/w02/isle.webp",
+      "frameWidth": 400,
+      "frameHeight": 130,
+      "frames": 3
+    },
+    "cv_column": {
+      "file": "assets/worlds/w02/column.webp",
+      "frameWidth": 140,
+      "frameHeight": 280,
+      "frames": 1
+    },
+    "relay_w2": {
+      "file": "assets/worlds/w02/relay.webp",
+      "frameWidth": 176,
+      "frameHeight": 240,
+      "frames": 3
+    },
+    "relay_w3": {
+      "file": "assets/worlds/w03/relay.webp",
+      "frameWidth": 176,
+      "frameHeight": 240,
+      "frames": 3
+    },
+    "vg_pulley": {
+      "file": "assets/worlds/w03/pulley.webp",
+      "frameWidth": 232,
+      "frameHeight": 240,
+      "frames": 4
+    },
+    "vg_gear": {
+      "file": "assets/worlds/w03/gear.webp",
+      "frameWidth": 232,
+      "frameHeight": 240,
+      "frames": 4
+    },
+    "vg_rbridge": {
+      "file": "assets/worlds/w03/rbridge.webp",
+      "frameWidth": 574,
+      "frameHeight": 204,
+      "frames": 3
+    },
+    "vg_rope": {
+      "file": "assets/worlds/w03/rope.webp",
+      "frameWidth": 150,
+      "frameHeight": 212,
+      "frames": 3
+    },
+    "vg_ladder": {
+      "file": "assets/worlds/w03/ladder.webp",
+      "frameWidth": 212,
+      "frameHeight": 204,
+      "frames": 3
+    },
+    "vg_mech": {
+      "file": "assets/worlds/w03/mech.webp",
+      "frameWidth": 320,
+      "frameHeight": 232,
+      "frames": 4
     }
   },
   "images": {
@@ -937,13 +1069,13 @@
     },
     "map_w02": {
       "file": "assets/shared/ui/map_w02.webp",
-      "width": 1599,
+      "width": 1600,
       "height": 900,
       "pack": "dom"
     },
     "map_w03": {
       "file": "assets/shared/ui/map_w03.webp",
-      "width": 1599,
+      "width": 1600,
       "height": 900,
       "pack": "dom"
     },

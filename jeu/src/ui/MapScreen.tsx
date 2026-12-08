@@ -13,9 +13,17 @@ const W01_SLOTS: [number, number][] = [
   [12.5, 30.2], [11.2, 48.9], [25.5, 59.1], [37.5, 42.3], [45.8, 58.4],
   [56.2, 44.1], [70, 29.9], [71, 51.6], [85.3, 59.6], [89.3, 37.7],
 ];
-/** Mondes 2 et 3 : pas encore de carte dessinée, un sentier provisoire en vague sur l'image de fond. */
-const WAVE_SLOTS: [number, number][] = Array.from({ length: 10 }, (_, i) => [15 + i * 7.8, 50 + (i % 2 ? 9 : -7)]);
-const SLOTS: Record<number, [number, number][]> = { 1: W01_SLOTS, 2: WAVE_SLOTS, 3: WAVE_SLOTS };
+/** Monde 2 : les dalles rondes de la carte C07 ; la dixième est au cœur de la géode. Même tracé que C06. */
+const W02_SLOTS: [number, number][] = [
+  [11.1, 27.1], [13.6, 43.8], [25.5, 54.3], [37.1, 39.8], [46.4, 53.6],
+  [56.6, 41.7], [69.9, 30.1], [71.3, 50.3], [85.9, 56.5], [89.5, 31.2],
+];
+/** Monde 3 : les neuf plateformes rondes de la carte C08, puis le balcon de l'atelier du gardien. */
+const W03_SLOTS: [number, number][] = [
+  [14.6, 45.9], [24.3, 54.4], [33.1, 40.3], [41.3, 51.1], [50.3, 41.5],
+  [58.5, 50.4], [65.3, 38.2], [74.4, 46.2], [79.8, 31.9], [89.6, 29.6],
+];
+const SLOTS: Record<number, [number, number][]> = { 1: W01_SLOTS, 2: W02_SLOTS, 3: W03_SLOTS };
 
 /** Carte du monde : choisir un niveau débloqué, voir ses distinctions, jouer. */
 export function MapScreen() {

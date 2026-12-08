@@ -10,10 +10,28 @@ export const STAND_W = 30;
 export const STAND_H = 46;
 export const LOW_H = 26;
 
-export type PlayerState = 'normal' | 'crouch' | 'slide' | 'roll' | 'hurt' | 'respawn' | 'victory' | 'busy';
+export type PlayerState = 'normal' | 'crouch' | 'slide' | 'roll' | 'hurt' | 'respawn' | 'victory' | 'busy' | 'climb';
+
+/** Liane grimpable : axe vertical (u), haut et bas de la partie où l'on peut s'agripper. */
+/** Liane, corde ou échelle. `exit` (échelle) : dessus du plancher où elle mène ; arrivé en haut, le panda y pose les pieds. */
+export type Vine = { x: number; top: number; bottom: number; exit?: number };
+/** Courant ascendant : une colonne d'air (u). */
+export type Wind = { x0: number; x1: number; top: number; bottom: number };
+/**
+ * Courant ascendant : vitesse de montée en plané (u/s), et sa force ; poussée qui freine la chute sans plané (u/s²) ;
+ * hauteur sous le haut de la colonne où la montée s'amortit jusqu'au surplace.
+ */
+const WIND_RISE = 250, WIND_PULL = 2200, WIND_SOFT = 900, WIND_EASE = 90;
+/** Grimpe : vitesse de montée et de descente (u/s), demi-largeur de prise autour de l'axe (u). */
+const CLIMB_SPEED = 120, CLIMB_REACH = 30;
+/** Fleur : délai pour appuyer sur Saut après l'avoir touchée et partir quand même en rebond appuyé (s). */
+const SPRING_LATE = 0.2;
+/** Retombée en boule : part de la vitesse de chute rendue vers l'avant. */
+const ROLL_LAND_GAIN = 0.35;
 
 export type PlayerEvent =
   | { type: 'jump' }
+  | { type: 'spring' }
   | { type: 'land'; speed: number }
   | { type: 'pulse' }
   | { type: 'hurt' }
@@ -68,6 +86,26 @@ export class Player implements Body {
   rollAngle = 0;
 
   events: PlayerEvent[] = [];
+  /** Lianes du niveau, données par la scène. */
+  vines: Vine[] = [];
+  winds: Wind[] = [];
+  /** Fleurs élastiques (milieu de la base). Debout sur l'une d'elles, Saut ne fait pas sauter : il garde l'appui pour
+   * le rebond appuyé, que la scène donne juste après. */
+  pads: { x: number; y: number }[] = [];
+  /** Courant où se trouve le panda en l'air ; `windRide` : temps passé à y monter en plané (s). */
+  wind: Wind | null = null;
+  windRide = 0;
+  /** Liane tenue, et la dernière lâchée (on ne la rattrape pas aussitôt). */
+  vine: Vine | null = null;
+  private lastVine: Vine | null = null;
+  private regrab = 0;
+  /** Montée (−1), descente (1) ou arrêt (0) sur la liane, lu par le rendu. */
+  climbDir = 0;
+  /** Sauts faits depuis une liane : la scène cesse d'expliquer la liane après le premier. */
+  vineJumps = 0;
+  /** Rebonds appuyés réussis sur une fleur ; temps restant pour appuyer sur Saut juste après en avoir touché une. */
+  springs = 0;
+  private springLate = 0;
 
   private world: World;
 
@@ -85,6 +123,8 @@ export class Player implements Body {
     this.vx = 0; this.vy = 0;
     this.onGround = true;
     this.gliding = false; this.jumping = false;
+    this.vine = null; this.lastVine = null;
+    if (this.state === 'climb') this.setState('normal');
   }
 
   private setState(s: PlayerState) {
@@ -108,6 +148,7 @@ export class Player implements Body {
   hurt(fromX: number): boolean {
     if (this.invulnerable > 0 || this.state === 'respawn' || this.state === 'victory') return false;
     this.setLow(false);
+    this.vine = null;
     this.setState('hurt');
     this.vx = (this.centerX >= fromX ? 1 : -1) * tuning.hurtKnockX;
     this.vy = -tuning.hurtKnockY;
@@ -126,6 +167,19 @@ export class Player implements Body {
     this.coyote = 0;
     this.glideLeft = eff.glideDuration();
     if (this.state === 'crouch' || this.state === 'slide') { if (this.setLow(false)) this.setState('normal'); }
+  }
+
+  /**
+   * Rebond sur une fleur. Saut tenu ou appuyé juste avant de la toucher : rebond appuyé, plus haut. Sinon, un appui
+   * dans les 0,2 s qui suivent le donne encore. Rend vrai pour un rebond appuyé.
+   */
+  springBounce(): boolean {
+    const high = input.held('jump') || this.jumpBuffer > 0;
+    this.bounce(high ? tuning.flowerBounceHigh : tuning.flowerBounce);
+    this.jumpBuffer = 0;
+    this.springLate = high ? 0 : SPRING_LATE;
+    if (high) { this.springs++; this.events.push({ type: 'spring' }); }
+    return high;
   }
 
   respawnAt(feetX: number, feetY: number) {
@@ -177,6 +231,13 @@ export class Player implements Body {
     this.downWasHeld = down;
     const dir = (right ? 1 : 0) - (left ? 1 : 0);
     if (input.consume('jump')) { this.jumpBuffer = eff.jumpBuffer(); if (!this.onGround) this.glideArmed = true; }
+    // Saut appuyé juste après avoir touché une fleur : le rebond part plus haut.
+    this.springLate = Math.max(0, this.springLate - dt);
+    if (this.springLate > 0 && this.jumpBuffer > 0 && this.vy < 0) {
+      this.vy -= tuning.flowerBounceHigh - tuning.flowerBounce;
+      this.springLate = 0; this.jumpBuffer = 0; this.springs++;
+      this.events.push({ type: 'spring' });
+    }
     const wantsPulse = input.consume('lantern');
 
     // États sans commandes.
@@ -206,6 +267,26 @@ export class Player implements Body {
       this.move(dt);
       if (this.stateTime > 0.35 && (this.onGround || this.stateTime > 0.6)) this.setState('normal');
       this.checkFall();
+      return;
+    }
+
+    // Liane : en l'air, le panda l'attrape en la touchant (sauf s'il tient Bas) ; au sol, en appuyant sur Haut.
+    this.regrab = Math.max(0, this.regrab - dt);
+    if (this.state === 'normal' || this.state === 'roll') {
+      const up = input.held('up');
+      const v = this.vines.find(v => Math.abs(this.centerX - v.x) < CLIMB_REACH && this.y + 8 < v.bottom && this.bottom > v.top + 24
+        && !(v === this.lastVine && this.regrab > 0));
+      // Échelle : debout à son sommet, Bas fait redescendre.
+      const ladderTop = !!v && v.exit !== undefined && this.onGround && down && Math.abs(this.bottom - v.exit) < 4;
+      if (v && ((!this.onGround && !down) || up || ladderTop) && this.setLow(false)) {
+        this.vine = v; this.setState('climb');
+        this.vx = 0; this.vy = 0; this.gliding = false; this.jumping = false; this.onGround = false;
+        this.x = v.x - this.w / 2;
+        if (ladderTop) this.y += 28;
+      }
+    }
+    if (this.state === 'climb' && this.vine) {
+      this.stepClimb(dt, dir, down, jumpHeld);
       return;
     }
 
@@ -283,7 +364,8 @@ export class Player implements Body {
     }
 
     // Saut : au sol, pendant le coyote time, ou appui mémorisé juste avant l'atterrissage.
-    if (this.jumpBuffer > 0 && (this.onGround || this.coyote > 0)) {
+    const onPad = this.pads.some(f => this.x < f.x + 20 && this.x + this.w > f.x - 20 && this.bottom > f.y - 36 && this.bottom <= f.y + 1);
+    if (this.jumpBuffer > 0 && (this.onGround || this.coyote > 0) && !onPad) {
       // Seulement sur une vraie planche : sur une plateforme fragile, lumineuse ou mobile, « bas » ne doit jamais
       // transformer le saut en chute (un pouce qui déborde sur le bouton Bas faisait tomber le panda).
       if (down && this.onPlatform && this.platform?.style !== 'none' && this.state !== 'roll') {
@@ -307,7 +389,10 @@ export class Player implements Body {
     if (!jumpHeld || this.onGround) { this.glideArmed = false; this.glidePaid = false; this.glideRun = 0; }
     const limited = Number.isFinite(this.glideCharges);
     const allowed = !limited || (this.glideArmed && (this.glidePaid || this.glideCharges > 0));
-    if (allowed && this.state === 'normal' && !this.onGround && this.vy > 0 && jumpHeld && t.glideUnlocked && this.glideLeft > 0 && this.dropTime <= 0) {
+    // Dans un courant ascendant, on plane aussi en montant : c'est lui qui porte.
+    this.wind = this.state === 'normal' && !this.onGround
+      ? this.winds.find(w => this.centerX > w.x0 && this.centerX < w.x1 && this.bottom > w.top && this.y < w.bottom) ?? null : null;
+    if (allowed && this.state === 'normal' && !this.onGround && (this.vy > 0 || this.wind) && jumpHeld && t.glideUnlocked && this.glideLeft > 0 && this.dropTime <= 0) {
       this.gliding = true;
       this.glideLeft -= dt;
       if (limited && !this.glidePaid) {
@@ -318,6 +403,16 @@ export class Player implements Body {
 
     this.applyGravity(dt, jumpHeld);
     if (this.gliding && this.vy > t.glideFallSpeed) this.vy = approach(this.vy, t.glideFallSpeed, 2600 * dt);
+    if (this.wind) {
+      const w = this.wind;
+      if (this.gliding) {
+        // Le courant emporte vers le haut, puis tient le panda en surplace en haut de la colonne ; le plané ne s'épuise pas.
+        const rise = WIND_RISE * Math.min(1, Math.max(0, (this.y - w.top) / WIND_EASE));
+        this.vy = approach(this.vy, -rise, WIND_PULL * dt);
+        this.glideLeft = Math.max(this.glideLeft, eff.glideDuration());
+        this.windRide += dt;
+      } else if (this.vy > 0) this.vy = Math.max(0, this.vy - WIND_SOFT * dt);
+    }
 
     const fallSpeed = this.vy;
     this.move(dt);
@@ -326,11 +421,59 @@ export class Player implements Body {
     if (this.onGround && !wasOnGround) {
       this.landTime = 0.14;
       this.events.push({ type: 'land', speed: fallSpeed });
+      // Retombée en boule : une part de la vitesse de chute part vers l'avant. Un saut sur le plat suffit à dépasser le
+      // seuil de casse de la terre fissurée (220 + 0,35 × 540 ≈ 380 u/s).
+      if (this.state === 'roll' && down && fallSpeed > 150) {
+        const s = Math.sign(this.vx || dir || this.facing);
+        this.vx = s * Math.min(t.rollMaxSpeed, Math.abs(this.vx) + fallSpeed * ROLL_LAND_GAIN);
+      }
       if (this.state === 'roll' && (!down || Math.abs(this.vx) < t.rollMinSpeed)) this.endLowState(down, 0);
     }
     if (this.state === 'roll' && this.onGround && this.hitWall) this.endLowState(false, 0);
 
     this.checkFall();
+  }
+
+  /**
+   * Sur la liane : Haut ou Saut tenu pour monter, Bas pour descendre ; une direction avec Saut fait sauter de côté.
+   * Sur écran tactile, il n'y a pas de bouton Haut : c'est le bouton de saut qui fait monter.
+   */
+  private stepClimb(dt: number, dir: number, down: boolean, jumpHeld: boolean) {
+    const v = this.vine!;
+    const up = input.held('up') || (jumpHeld && !dir);
+    if (dir) this.facing = dir;
+    // Saut de côté : un appui sur Saut avec une direction.
+    if (this.jumpBuffer > 0 && dir) {
+      this.leaveVine(0.35);
+      this.vineJumps++;
+      this.vx = dir * tuning.maxSpeed;
+      this.glideLeft = eff.glideDuration();
+      this.doJump(tuning.jumpSpeed * 0.82);
+      this.move(dt);
+      return;
+    }
+    if (!dir) this.jumpBuffer = 0;
+    this.climbDir = up && !down ? -1 : down && !up ? 1 : 0;
+    this.vx = 0;
+    this.vy = this.climbDir * CLIMB_SPEED;
+    this.x = v.x - this.w / 2;
+    // Les mains ne dépassent pas le haut de la liane.
+    if (this.y + this.vy * dt < v.top - 6) {
+      this.y = v.top - 6; this.vy = 0; this.climbDir = 0;
+      // Haut d'une échelle : le panda prend pied sur le plancher.
+      if (v.exit !== undefined && up) { this.y = v.exit - this.h - 0.5; this.leaveVine(0.5); return; }
+    }
+    this.move(dt);
+    // En bas : pieds au sol, ou bout de la liane dépassé, on la lâche.
+    if (this.onGround) { this.leaveVine(0.25); this.setState('normal'); return; }
+    if (this.y + 10 > v.bottom) { this.leaveVine(0.35); return; }
+    this.checkFall();
+  }
+
+  private leaveVine(regrab: number) {
+    this.lastVine = this.vine; this.regrab = regrab;
+    this.vine = null; this.climbDir = 0;
+    this.setState('normal');
   }
 
   private startSlide() {

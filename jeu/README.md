@@ -2,7 +2,7 @@
 
 Nom de travail : Panda aventurier (c'est encore le nom des dossiers et du paquet).
 
-Version 0.13.5 · React + Vite (TypeScript) + Phaser 4 · écran d'accueil, introduction, monde 1 « Forêt des lucioles » (carte, deux niveaux et le gardien), premiers niveaux des mondes 2 « Grottes de cristal » et 3 « Village perché », sons et musiques, fenêtres et boutons habillés, plein écran, fenêtre d'installation, jeu hors ligne (phases 0 à 2 du guide, en partie).
+Version 0.36.0 · React + Vite (TypeScript) + Phaser 4 · écran d'accueil, introduction, monde 1 « Forêt des lucioles » (carte, ses neuf niveaux et le gardien), neuf niveaux du monde 2 « Grottes de cristal », neuf niveaux du monde 3 « Village perché », sons et musiques, fenêtres et boutons habillés, plein écran, fenêtre d'installation, jeu hors ligne (phases 0 à 2 du guide, en partie).
 
 ## Lancer
 
@@ -45,7 +45,7 @@ cache à part : la commande peut tourner à côté des deux autres. Deux façons
 
 L'installation du jeu, elle, demande un vrai certificat : elle reste réservée à la version publiée.
 
-En développement, `?niveau=w01-02` dans l'adresse ouvre directement un niveau (`w01-01`, `w01-02`, `w01-10`).
+En développement, `?niveau=w01-02` dans l'adresse ouvre directement un niveau (`w01-01` à `w01-04`, `w01-10`, `w02-01`, `w03-01`).
 
 ## Contenu
 
@@ -53,9 +53,32 @@ En développement, `?niveau=w01-02` dans l'adresse ouvre directement un niveau (
 |---|---|---|
 | W01-01 | Sentier des lucioles | Saut, plateformes fines, Roncebulle, fleur élastique, passage secret, premier coffre |
 | W01-02 | Les racines dorées | Îlot mobile et bassin, Branchotin, plateformes fragiles, plateforme suspendue, levier et porte, plateformes lumineuses, grotte secrète |
+| W01-03 | Le ruisseau des feuilles | Gué de pierres et de troncs, pont de corde, îlot mobile, escargot de mousse (il s'arrête surpris, rentre dans sa coquille sous la lanterne ou une roulade, et sa coquille fermée fait rebondir), mur secret |
+| W01-04 | La clairière des lanternes | Impulsion de lanterne : sceaux de lumière qui lèvent les herses, dalles à feuille à allumer toutes ensemble avant qu'elles s'éteignent, plateformes lumineuses, cabane fermée (fragment), mur secret |
+| W01-05 | Les lianes suspendues | Grimper : falaises à monter par une liane, vides franchis de liane en liane, puits à descendre jusqu'à l'entrée d'un tunnel, coffre au fond du puits (fragment), fragments en haut des lianes |
+| W01-06 | Le vallon des vents | Plané sans compte ; courants ascendants qui portent le panda en planant, vallon de trois courants, abri au mur fissuré (coffre), longue descente relancée par un courant |
+| W01-07 | Les fleurs de ressort | Enchaînements de rebonds : piliers fleuris au-dessus du vide, rebond appuyé (Saut en touchant la fleur) pour les falaises de cinq tuiles, île au coffre, fleur sur une planche basse |
+| W01-08 | Le chemin des lucioles | Caisses à pousser sous une planche trop haute, tunnel fermé de terre fissurée à ouvrir en roulade, niche fissurée (fragment), abri au mur fissuré (coffre) |
+| W01-09 | L'arbre aux mille balises | Combinaison, une balise par épreuve : plateformes lumineuses, liane, piliers fleuris, tunnel en roulade, caisse, courants, dalles et sceau, niche secrète |
 | W01-10 | Le sanctuaire de Sylvandre | Gardien à apaiser : esquiver ses gestes, puis rallumer trois relais avec la lanterne |
 | W02-01 | La galerie des échos | Grottes de cristal : pointes au sol et au plafond, Éclatillon (il s'illumine puis bondit), bassin souterrain, plateformes lumineuses |
+| W02-02 | Le tunnel des reflets | Stalactites qui se détachent (gravillons qui les annoncent, tremblement quand le panda passe dessous, chute), cheminée aux trois dalles (fragment), voûte basse aux pointes et Éclatillon (ne pas sauter), plateformes lumineuses sous une stalactite, salle secrète ouverte par une stalactite qui brise la roche fissurée (fragment) |
+| W02-03 | La chambre des prismes | Résonance : la lanterne réveille les prismes (O10), qui font apparaître des ponts de cristal et réveillent en chaîne les prismes voisins ; prismes permanents ou à durée (ponts qui clignotent avant de disparaître), gouffre en chaîne de trois prismes, îlot en cinq secondes (fragment), lac aux trois prismes, chambre secrète en hauteur (fragment) |
+| W02-04 | Les dalles de lumière | Plateformes temporaires : escalier de plateformes lumineuses, ponts de prisme de cinq secondes au-dessus du vide, lac aux plateformes lumineuses sous une stalactite, montée au fragment en rallumant les plateformes, gouffre trop long pour le plané, cabane au mur secret (fragment) |
+| W02-05 | Le lac souterrain | Sauts au-dessus de l'eau : dalles et îlots, plateformes mobiles de roche (horizontales, grande sous une stalactite, ascenseurs), pont de prisme et plateformes lumineuses, dalle sous la corniche (fragment), corniche de l'ascenseur (fragment), alcôve secrète en hauteur (fragment) |
+| W02-06 | La faille violette | Plané et balises : vides à planer, courants ascendants de la faille (traits turquoise et éclats de cristal), grande traversée relancée par un courant (fragment en haut), ponts de prisme séparés par un vide, montée par deux courants le long de piliers (fragment au sommet), traversée sous les stalactites, rocher secret (fragment) |
+| W02-07 | Le couloir des échos | Cristaux-pilons (la colonne de cristal retournée, teintée framboise) : ils s'illuminent, tombent jusqu'au sol, remontent ; couloir en vague (fragment d'un saut sous un cristal au repos), pont de prisme sous un cristal, grande plateforme mobile sous deux cristaux, dalles sous un cristal, salle sous un sol secret (fragment) |
+| W02-08 | Le réseau des veines | Relais de lumière (le socle à lanterne du monde 2) : la lanterne les allume, une veine turquoise court jusqu'au prisme qui s'éveille quand tous ses relais brillent ; relais en hauteur atteints par les dalles lumineuses (fragment sur un bloc flottant), relais entre trois cristaux-pilons, salle sous un sol secret avec un relais (fragment), relais facultatif vers des dalles et une corniche (fragment) |
+| W02-09 | La cathédrale minérale | Séquence mixte avant le gardien : galerie de stalactites et Éclatillon, lac à la plateforme mobile (fragment d'un saut depuis elle) et pont de prisme, couloir de cristaux-pilons et ses deux relais, courant ascendant jusqu'à un plateau (fragment par une plateforme lumineuse) et vide à planer, salle ouverte par une stalactite (fragment), deux relais pour le dernier pont |
 | W03-01 | Les passerelles du matin | Village perché : passerelles de bois sur le vide, planches fragiles, plateforme suspendue, décor qui pend au premier plan |
+| W03-02 | Les ateliers du vent | Leviers et poulies : la plateforme suspendue à sa poulie attend son levier, puis monte ; nacelle qui roule sous un câble (moufle) ; échelle vers un grenier (fragment ; en haut, le panda prend pied, Bas le fait redescendre) ; corde jusqu'à une planche haute (fragment) ; longue nacelle ; plancher sous l'atelier (coffre du fragment) et échelle pour remonter ; roues dentées qui tournent |
+| W03-03 | Le marché suspendu | Nacelles qui roulent seules sous leurs câbles ; deux fois deux chemins : allée haute par une échelle (fragment) ou allée basse au Branchotin, corde et planches fragiles en haut (fragment) ou nacelle en bas ; nacelle qui monte au grenier (coffre du fragment) |
+| W03-04 | La tour des relais | Déblocage du lien des sentiers : l'onde de la lanterne actionne les leviers à portée (posés sur des planches trop hautes pour la main) ; relais du village (veine ambre) qui mettent les poulies en marche ; plané depuis le sommet vers la planche d'un fragment, échelle pour redescendre, nacelle, coffre du plancher haut (fragment), second plané (fragment) |
+| W03-05 | Les plateformes de l'horloger | Plateformes qui montent et descendent seules, réglées en décalé (phase) : escalier de trois plateformes sous une poutre à poulies, plateforme qui plonge vers l'atelier du bas (coffre du fragment), échelle, deux plateformes en opposition jusqu'au sommet (fragment), vague de trois plateformes (fragment au-dessus de la dernière) |
+| W03-06 | Les greniers fleuris | Trois greniers, trois énigmes : fleur vers la soupente du levier qui lève la herse (fragment) ; caisse contre un seuil, sous l'étagère d'un fragment, à pousser vers l'étagère de la sortie haute ; échelle vers une soupente (coffre du fragment) et levier enfermé dans un placard, actionné à travers la cloison par l'onde de la lanterne |
+| W03-07 | Le pont des rubans | Ponts de cordes du village (trois états : intact, craquant, rompu) : ils craquent sous le panda, cèdent 0,9 s plus tard et se raccrochent ; chaîne de trois ponts, corde vers un pont haut (fragment), plateforme de l'horloger vers les ponts du haut, fragment au-dessus d'un pont, échelle vers le plancher du bas (coffre du fragment) |
+| W03-08 | Les toits d'ambre | Toits à différentes hauteurs : vides de cinq tuiles à planer, marche d'où l'on retombe en boule dans le mur fissuré sous une maison, fleurs vers le toit haut et la cheminée (fragment), niche fissurée au pied d'un toit, en roulade vers la gauche (fragment), fleur vers le dernier toit, plané au-dessus de la planche d'un fragment |
+| W03-09 | Le grand atelier | Séquence mixte avant le gardien : levier haut perché et poulie, deux ponts de cordes, deux relais pour la poulie du sommet, échelle dans un trou du plancher vers l'atelier du bas (coffre du fragment), vague de trois plateformes qui descendent, herse levée par un levier haut perché, deux ponts, fleur vers la soupente (fragment), plané vers la planche d'un fragment |
 
 Le jeu s'ouvre sur l'écran d'accueil ; le premier « Jouer » montre l'introduction en quatre images (rejouable par « Histoire »).
 La carte débloque les niveaux dans cet ordre ; ses flèches passent d'un monde à l'autre (pour l'instant, le premier niveau de chaque monde est ouvert d'emblée, le temps de construire les mondes). En développement, `?tout=1` ouvre tous les niveaux et `?niveau=w02-01` lance un niveau directement. La progression (niveaux terminés, distinctions, meilleur temps) est gardée
@@ -148,7 +171,7 @@ l'arène seulement ; `dom`, jamais par Phaser, car seule l'interface React l'uti
   (`LevelScene.ts`) les images du monde : couches de parallaxe, bande de sol, remplissage, embouts, dessous des
   blocs suspendus, planches, eau, bloc cassable, portail, teintes. Au village, le bout de planche qui dépasse d'une passerelle porte le panda (`capStand`). Les images d'un monde sont découpées aux mêmes
   tailles que celles de la forêt, le code du terrain est donc commun. Provisoire dans les mondes 2 et 3 : portail
-  sans animation (cadre et lueur), carte posée sur le fond d'arène, musique de la forêt, Branchotin comme ennemi du
+  sans animation (cadre et lueur), musique de la forêt, Branchotin comme ennemi du
   village.
 - **Éclatillon** (grottes) : immobile, il s'illumine 0,65 s quand le panda approche sur son palier, bondit en arc
   vers lui, puis se repose ; un coup de lanterne le met à l'abri. **Pointes** (`spikes`, option `down` pour le
@@ -159,6 +182,55 @@ l'arène seulement ; `dom`, jamais par Phaser, car seule l'interface React l'uti
 - **Herse du rempart** (niveau 2) : la porte O14, dessinée de face, se lisait comme une entrée ; une herse (O26,
   planche `gate`, deux états) barre maintenant le passage. Le levier allume son médaillon, puis elle monte dans le
   plafond du rempart (`openDoor`, course `GATE_LIFT`) : elle est dessinée derrière la terre, qui la masque.
+- **Escargot de mousse** (EN02, 0.14.0) : il rampe lentement, s'arrête surpris 0,75 s quand le panda approche, puis
+  repart. Lanterne ou roulade rapide : il rentre dans sa coquille 4,5 s (son antenne ressort juste avant la fin) ; sa
+  coquille fermée ne blesse plus et fait rebondir le panda (`SNAIL_*` dans `LevelScene.ts`). Tant que le joueur n'a
+  jamais rebondi sur une coquille (`shell` dans la sauvegarde), le jeu l'explique par écrit. Les signes jaunes de
+  surprise peints sur la planche sont effacés à la découpe (option `erase` de `tools/slice-sprites/config.mjs`).
+- **Ruisseau** (W01-09, 0.14.0) : pierres, tronc, pont de corde (extrémités et travées) et berges, posés par le niveau
+  au-dessus de l'eau avec une ligne de marche invisible calculée sur chaque pièce (`piece`, `bridge` dans `w01-03.ts`).
+- **Blocs fissurés** (0.14.0) : près d'un passage secret, le jeu écrit « Lanterne : le mur fissuré s'effrite » ; près
+  d'une terre fissurée, « Roulade : en l'air, garde Bas, le panda retombe en boule et brise la terre fissurée ». Jusque-là, seule la pierre-indice le dessinait.
+- **Cartes des mondes 2 et 3** (0.15.1, C08 définitive en 0.16.0) : C07 (grottes) et C08 (village) remplacent les fonds
+  d'arène ; les pastilles suivent leurs emplacements (`W02_SLOTS`, `W03_SLOTS` dans `MapScreen.tsx`) : neuf plateformes
+  rondes et le balcon de l'atelier pour le gardien.
+- **Lianes** (W01-08, PL10, 0.16.0) : en l'air, le panda attrape une liane en la touchant (sauf s'il tient Bas) ; au sol,
+  Haut l'y accroche. Saut tenu ou Haut : il grimpe (le téléphone n'a pas de bouton Haut) ; Bas : il descend ; une
+  direction avec Saut : il saute de côté. Il lâche la liane en touchant le sol ou en passant son bout. Une liane
+  accrochée (`flip` : branche vers la gauche) pend de la branche d'un tronc mort planté au bord du sol (`branchVine` dans
+  `w01-05.ts`) ; une liane commencée hors de l'écran tombe de la canopée. Le dernier tronçon est rogné, le bout tassé et
+  son haut coupé net caché dans le nœud. Tant que le joueur n'a jamais sauté d'une liane (`vine` dans la sauvegarde),
+  le jeu écrit comment grimper. Le bout de branche à gauche du nœud est effacé à la découpe (`eraseWarm` : seuls les
+  pixels chauds, l'écorce, partent ; la liane verte reste).
+- **Bords des blocs** (0.16.0) : l'extrémité d'herbe (TL01) ne vient pas du même endroit de la planche que la bande
+  d'herbe et le remplissage posés dessous ; du côté qui recouvre le bloc, elle s'efface en dégradé (herbe et terre) pour
+  s'y fondre, sans trait vertical (`fadeInner` dans la découpe). Sous un bloc d'une seule tuile d'épaisseur, elle est
+  tassée en hauteur pour finir avec lui (`capDirt` dans `LevelScene.ts`).
+- **Tronçons de liane** (0.16.0) : le haut de chaque tronçon s'efface en dégradé et recouvre le bas du précédent
+  (`fadeTop`, `fadeBottom` dans la découpe, `VINE_FADE_PX` dans `LevelScene.ts`) : pas de raccord net le long d'une liane.
+- **Courants ascendants** (W01-06, 0.17.0) : `wind` (x milieu, y bas, `w`, `h`). En plané dans la colonne, le panda
+  monte jusqu'à son haut et y reste ; il a toujours du plané tant qu'il y est. Hors plané, la chute y est freinée.
+  Dessin : colonne d'air pâle qui respire, traits de vent du plané tournés vers le haut et feuilles vertes (`fx_leaf`,
+  tirée de FX28 : seuls les pixels vifs sont gardés, `satKey` dans la découpe, le halo de la planche disparaît).
+- **Rebond appuyé** (W01-07, 0.18.0) : Saut tenu ou appuyé juste avant de toucher une fleur, ou dans les 0,2 s qui
+  suivent, et la fleur renvoie à 307 u au lieu de 203 (`flowerBounceHigh`). Debout sur une fleur, Saut ne fait pas
+  sauter (le panda connaît les fleurs, `pads`) : l'appui sert au rebond. Consigne écrite tant que ce n'est pas fait.
+- **Caisse à pousser** (O25, PL25, W01-08, 0.19.0) : `crate`, une tuile de côté. Au sol, en avançant contre elle, le
+  panda la pousse à 95 u/s ; elle s'arrête contre un mur ou une autre caisse, tombe quand rien ne la porte, et son
+  dessus se marche. À la réapparition, les caisses au-delà de la balise reviennent à leur place. Pose de poussée :
+  trois images de PL25 v2, la caisse peinte effacée ; la caisse du jeu passe devant les mains coupées.
+- **Roulade qui brise** (0.19.0) : retombé en boule (Bas tenu en l'air), le panda rend 35 % de sa vitesse de chute vers
+  l'avant (380 u/s après un saut sur le plat) ; la roulade freine de 120 u/s² au lieu de 250. La terre fissurée cède
+  au-dessus de 260 u/s : jusqu'ici, aucune roulade ne l'atteignait.
+- **Écran du téléphone** (0.17.0) : sur iPhone, l'application installée corrige la bande noire en bas (bogue WebKit
+  301108, classe `ios-app`, comme Gemmora Blast) ; couché, la scène descend sous la barre d'accueil et les boutons du
+  bas s'en écartent (`--sb`). Sur la carte, au doigt, pastilles de 66 px, boutons ronds de 62 px, bouton Jouer de 54 px ;
+  les flèches de monde sont en bas, de part et d'autre du panneau du niveau.
+- **Dalles lumineuses et sceaux** (TL07, O08, 0.15.0) : la lanterne allume une dalle six secondes (la feuille pâlit
+  et clignote 1,6 s avant de s'éteindre) ; on peut monter dessus. Un sceau visé par des dalles (`target`) reste pris
+  dans les lianes tant qu'elles ne sont pas toutes allumées ensemble ; il s'éveille alors seul. Un sceau libre
+  s'éveille d'un coup de lanterne. Éveillé, il lève la herse qu'il vise (même `target` qu'un levier). Le jeu écrit
+  quoi faire près d'un sceau ou de ses dalles.
 - **Fenêtres sur écran bas** : la scène est un conteneur CSS mesuré en largeur et en hauteur ; les fenêtres passent en
   version compacte sous 700 px de large ou 470 px de haut ; leurs boutons, espaces et cadres suivent alors la
   hauteur de la scène (`cqh`), pour garder l'épaisseur d'un pouce sur un téléphone couché. Le panda de la pause et des résultats reste à côté de la
@@ -199,9 +271,9 @@ pause et sur les résultats. Volumes et coupure du son se règlent dans Réglage
 
 ## Pas encore fait
 
-Pentes, pousser une caisse, grimpe, accrochage, niveaux 3 à 9 de la forêt, boutique, notifications (l'icône de la barre d'état est prête), manette, tests automatisés,
+Pentes, accrochage, plaques de pression (O12, la caisse pourra s'y poser), boutique, notifications (l'icône de la barre d'état est prête), manette, tests automatisés,
 traduction (l'interface est en français), reste de l'habillage de l'interface (curseurs, barre de chargement, HUD,
-logo-titre : prompts dans `../prompts-chatgpt.md` § 2.11), suite des mondes 2 et 3 (un niveau chacun ; restent les ennemis EN06 à EN12, les gardiens Prismal et Brindacier, les pièges, les cartes et l'animation des portails : guide § 12.10), mécanismes du village (corde, échelle, poulie : images triées, code à écrire).
+logo-titre : prompts dans `../prompts-chatgpt.md`, partie commune C.1), suite des mondes 2 et 3 (neuf niveaux aux grottes, neuf au village ; restent les ennemis EN06 à EN12, les gardiens Prismal et Brindacier, les pièges, les cartes et l'animation des portails : guide § 12.10), mécanismes du village (poulies, nacelles, cordes, échelles, ponts de cordes : en jeu depuis W03-02).
 Les sons retenus sont un premier choix : à écouter en jouant et à ajuster.
 Le poids de `public/assets/` (19 Mo, dont 5 Mo de sons lus à la demande) dépasse le budget de 6 Mo du premier chargement :
 à réduire avant publication.

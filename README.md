@@ -1,22 +1,168 @@
 # Red Panda & the Lost Lanterns
 
-Jeu de plateforme en 2D (application web installable) : un petit panda roux part rallumer les lanternes d'une forêt qui
-s'est éteinte. Nom de travail : « Panda aventurier ». Jeu en cours de développement.
+Jeu de plateforme en 2D à défilement horizontal, en application web installable (PWA) qui fonctionne sur ordinateur, téléphone et tablette, même hors ligne. Un petit panda roux en peluche traverse des contrées dont les lanternes se sont éteintes : il rallume les balises, trouve les chemins cachés et **apaise** les gardiens au lieu de les combattre.
+
+- **Nom de travail :** « Panda aventurier ». C'est encore le nom des dossiers, du paquet npm et des clés de sauvegarde.
+- **Modèle :** gratuit, sans publicité ni achat réel.
+- **État :** en développement, version **0.36.0** du jeu (`jeu/package.json`).
+
+---
+
+## Démarrer le jeu
+
+Les commandes se lancent dans le dossier `jeu/`.
+
+### Prérequis
+
+| Outil | Pourquoi | Version |
+| --- | --- | --- |
+| Node.js + npm | Tout le projet | Node 20.19 ou plus, ou 22.12 ou plus (Vite 8) |
+| openssl | Seulement pour le mode https (certificat de test) | Celui de macOS suffit |
+| ffmpeg | Seulement pour `npm run audio` | Toute version récente |
+
+```bash
+cd jeu
+```
+
+```bash
+npm install
+```
+
+### Lancer
+
+| Mode | Commande | Adresse | Usage |
+| --- | --- | --- | --- |
+| **http**, sur l'ordinateur | `npm run dev` | http://localhost:5173 | Le développement habituel. `localhost` compte comme adresse sûre : l'installation et l'écran allumé y fonctionnent aussi. |
+| **http**, sur un téléphone (même Wi-Fi) | `npm run dev:tel` | http://192.168.1.127:5184 sur le téléphone (http://localhost:5184 sur le Mac) | Essai sur le téléphone, tenu à l'horizontale. Les fonctions réservées au https n'y marchent pas. |
+| **https**, sur l'ordinateur et le téléphone | `npm run dev:tel:https` | https://192.168.1.127:5186 sur le téléphone, https://localhost:5186 sur le Mac | Pour l'écran qui reste allumé et les autres fonctions réservées aux adresses sûres. Certificat de test fabriqué sur place. |
+| Version construite (hors ligne) | `npm run build`, puis `npm run preview` | http://localhost:4173 | Seule version qui a le service worker, donc le jeu hors ligne. |
+| Certificat à installer sur l'iPhone | `npm run dev:tel` (après un premier `dev:tel:https`) | http://192.168.1.127:5184/certificat-test.crt, à ouvrir dans Safari | Supprime l'avertissement du https (marche à suivre plus bas). |
+
+**192.168.1.127** est l'adresse Wi-Fi du Mac sur la box de la maison, relevée le 8 décembre 2026. Elle peut changer, par exemple après un redémarrage de la box ou sur un autre réseau. Les commandes `dev:tel` et `dev:tel:https` affichent toujours la bonne adresse à la ligne `Network:`. On peut aussi la retrouver avec cette commande :
+
+```bash
+ipconfig getifaddr en0
+```
+
+Si elle a changé, remplacer 192.168.1.127 par la nouvelle dans les adresses ci-dessus. Le certificat https est refait tout seul au lancement suivant de `dev:tel:https`, mais il faut alors le réinstaller sur l'iPhone.
+
+Commande http, sur l'ordinateur :
+
+```bash
+npm run dev
+```
+
+Commande http, pour le téléphone :
+
+```bash
+npm run dev:tel
+```
+
+Commande https (ordinateur et téléphone) :
+
+```bash
+npm run dev:tel:https
+```
+
+Version construite :
+
+```bash
+npm run build
+```
+
+```bash
+npm run preview
+```
+
+Les trois serveurs de développement ont chacun leur port et leur cache Vite : ils peuvent tourner en même temps. Si la page ne s'ouvre pas sur le téléphone, vérifier trois choses : que le téléphone est sur le même Wi-Fi, que le pare-feu du Mac laisse passer Node, et que le Wi-Fi n'isole pas les appareils (réseau « invité »).
+
+**Certificat https.** `vite.config.ts` le fabrique avec openssl au nom de `localhost` et des adresses du Mac, dans `jeu/certificat-test/`. Ce dossier ne doit jamais être publié, car il contient une clé privée. Le certificat est refait quand l'adresse Wi-Fi change. Le navigateur affiche un avertissement qu'il faut accepter :
+- **Chrome :** « Paramètres avancés », puis « Continuer vers le site ».
+- **Safari :** « Afficher les détails », puis « consulter ce site web ».
+
+Sur iPhone, on peut aussi installer le certificat pour ne plus avoir d'avertissement : la marche à suivre est dans [jeu/README.md](jeu/README.md#essayer-sur-un-téléphone). Pour installer le jeu comme une application, il faut un vrai certificat : ce n'est possible que sur la version publiée.
+
+Avec Claude Code, la configuration `.claude/launch.json` (dossier parent) lance le jeu sur le port 5183 (`panda-aventurier`) et la version construite sur le port 4183 (`panda-construit`).
+
+### Raccourcis de développement
+
+| Dans l'adresse ou au clavier | Effet |
+| --- | --- |
+| `?niveau=w01-02` | Ouvre directement un niveau (`w01-01`, `w01-02`, `w01-10`, `w02-01`, `w03-01`) |
+| `?tout=1` | Débloque tous les niveaux de la carte |
+| `?zoom=1.6` | Force le zoom de la caméra des téléphones sur l'ordinateur |
+| `?installer=android` ou `?installer=ios` | Affiche la fenêtre d'installation sans rien installer |
+| Touche **T** | Panneau de réglage de la physique, en direct |
+| Console : `window.__level.stepSim(1/60)`, `window.__audio.state()` | Avancer la simulation pas à pas, lire l'état du son |
+
+### Autres commandes (dans `jeu/`)
+
+| Commande | Rôle |
+| --- | --- |
+| `npm run assets` | Découpe les planches de `../references/` en images WebP dans `public/assets/`, avec leur manifeste. Les images du jeu ne se retouchent jamais à la main : on modifie la planche ou `tools/slice-sprites/config.mjs`, puis on relance. |
+| `npm run audio` | Prépare les sons et les musiques à partir de `../audio/` (demande ffmpeg). |
+| `npm run icons` | Fabrique les icônes de l'application à partir des images A03. |
+| `npm run lint` | Vérifie le code (oxlint). |
+| `npm run build` | Vérifie les types et construit la version publiable dans `dist/`. |
+
+---
+
+## Jouer
+
+| Action | Clavier | Tactile |
+| --- | --- | --- |
+| Marcher, courir | Flèches ou Q / D | Flèches gauche et droite |
+| Sauter (maintenir pour monter plus haut) | Espace | Patte |
+| Planer | Garder Espace en l'air | Garder la patte en l'air |
+| Glissade / roulade | Bas en courant / bas en l'air | Flèche bas |
+| Traverser une plateforme fine | Bas + Espace | Flèche bas + patte |
+| Lanterne | E | Lanterne |
+| Coffre, levier | F ou Haut | Main |
+| Pause | Échap | Bouton Pause |
+
+**Ce qui est jouable :** l'écran d'accueil, l'introduction, la carte à trois mondes, les niveaux W01-01 à W01-09, l'arène du gardien Sylvandre (W01-10), les neuf niveaux des grottes de cristal (W02-01 à W02-09) et les neuf du village perché (W03-01 à W03-09). Le jeu a aussi les sons et les musiques, les réglages, le plein écran, l'installation et le mode hors ligne.
+
+---
+
+## Le projet en bref
+
+| Sujet | Résumé | Détail |
+| --- | --- | --- |
+| Pile technique | React 19, Vite 8, TypeScript, Phaser 4 ; physique écrite à la main, à pas fixe de 60 Hz, déterministe ; vite-plugin-pwa + Workbox pour le hors-ligne | Guide § 10, `jeu/README.md` |
+| Campagne visée | **500 niveaux** : 10 mondes de 5 chapitres de 10 niveaux. Le lancement compte 30 niveaux (chapitre 1 des mondes 1 à 3). | Guide § 7, § 8 |
+| Fabrication des niveaux | Les niveaux clés sont faits à la main. Les autres sont assemblés par un générateur à partir de tronçons dessinés à la main, puis gardés seulement si un robot panda les finit (méthode de Gemmora Blast). | Guide § 8.4, § 10.11 |
+| Mondes | Forêt des lucioles, Grottes de cristal, Village perché, Îles-nuages, Marais lunaire, puis cinq mondes proposés (Dunes chantantes, Cimes de givre, Lagune des coraux, Forges endormies, Sanctuaire des lanternes perdues) | Guide § 8.1 |
+| Images | Générées avec ChatGPT à partir des prompts, triées, puis découpées par `npm run assets`. `prompts-chatgpt.md` range tout ce qu'il faut générer **par monde**, avec un prompt complet par planche et le niveau qui en a besoin. | `prompts-chatgpt.md` (tableau de bord au § 4), guide § 12 à § 14 |
+| Sons | Packs libres, préparés par `npm run audio` ; crédits dans Réglages → Crédits | `audio/CREDITS.md` |
+
+### Règles du projet
+
+- **Version :** à chaque changement du jeu, monter la version dans `jeu/package.json` et `jeu/package-lock.json` (correctif → patch, fonctionnalité → mineure). Le jeu l'affiche à partir de `package.json`.
+- **Ordinateur et téléphone :** tout écran doit fonctionner sur ordinateur et sur un téléphone couché (environ 915 × 412). Pas de bandes noires, et aucun bouton ne doit rester enfoncé.
+- **Interface :** pas d'étoile, de cœur ni de pièce. La vigueur est un lotus rose, la monnaie ce sont les lucioles.
+- **Aucune ressemblance** avec Mario, Sonic ou une autre licence : seul le genre est repris.
+- **Niveaux publiés :** un niveau publié ne change plus (records, défis).
+
+---
+
+## Dossiers
 
 | Dossier ou fichier | Contenu |
 | --- | --- |
-| `jeu/` | Le jeu : React, Vite, TypeScript, Phaser. Voir `jeu/README.md`. |
-| `GUIDE-COMPLET-panda-aventurier.md` | Le guide de conception : univers, règles, niveaux, liste des images et des sons, journal des versions. |
-| `prompts-chatgpt.md`, `prompts-reference/` | Les prompts des images du jeu, et les images de référence à leur joindre. |
-| `docs/` | Les plans d'origine. |
-| `communication/` | Les textes d'annonce et la bande-annonce (projet Remotion dans `communication/video/`). |
+| `jeu/` | Le jeu. Son fonctionnement détaillé est dans [jeu/README.md](jeu/README.md). |
+| `GUIDE-COMPLET-panda-aventurier.md` | Le guide de conception, qui fait foi : univers, règles, physique, mondes et niveaux, technique, inventaire des images, ce qui manque, journal des versions |
+| `prompts-chatgpt.md`, `prompts-reference/` | Les prompts des images du jeu et les images de référence à leur joindre |
+| `docs/` | Les plans d'origine |
+| `communication/` | Les textes d'annonce et la bande-annonce (projet Remotion dans `communication/video/`, voir son README) |
+
+**Bande-annonce.** Les commandes se lancent dans `communication/video/` : `npm run studio` pour la monter, `npm run render` pour fabriquer les deux vidéos (français et anglais).
 
 ## Ce qui n'est pas dans le dépôt
 
-- Les **sources de design** (`references/`, `assets-v2.30/`, `last-assets/`, `new-planches/`) : plus d'un gigaoctet de
-  planches. Les images du jeu en sont découpées par `npm run assets` (dans `jeu/`), et le résultat, lui, est versionné
-  dans `jeu/public/assets`. Sans ces dossiers, on ne peut pas refaire le découpage : en garder une sauvegarde.
-- Les **packs de sons d'origine** (`audio/`) : leurs licences n'autorisent pas à les redistribuer tels quels.
+Le dépôt est privé (GitHub `rodolphe37/red-panda-game`) et sa racine est ce dossier.
 
-**Avant de rendre ce dépôt public** : retirer aussi `jeu/public/assets/audio/` (les sons du jeu), historique compris,
-pour la même raison.
+- **Les sources de design** (`references/`, `assets-v2.30/`, `last-assets/`, `new-planches/`) pèsent plus d'un gigaoctet de planches. Les images découpées, elles, sont versionnées dans `jeu/public/assets`. Sans ces dossiers, on ne peut pas refaire le découpage : il faut en garder une sauvegarde.
+- **Les packs de sons d'origine** (`audio/`) ne sont pas versionnés : leurs licences n'autorisent pas à les redistribuer tels quels.
+- **Le certificat de test** (`jeu/certificat-test/`) est propre à cet ordinateur.
+
+**Avant de rendre ce dépôt public :** retirer aussi `jeu/public/assets/audio/` (les sons du jeu), y compris de l'historique git, pour la même raison de licences.

@@ -5,8 +5,8 @@ import { levelInfo, nextLevel, type LevelInfo } from '../level';
 import { sfx } from '../audio';
 import { BREAKABLE, DOOR, EMPTY, SECRET, SOLID, TILE, type EntityDef, type LevelData, type Platform } from '../level/types';
 import { overlaps, World } from '../physics';
-import { LOW_H, Player } from '../player';
-import { glideKnown, markGlideKnown, recordResult } from '../save';
+import { LOW_H, Player, type Vine, type Wind } from '../player';
+import { glideKnown, markGlideKnown, markShellKnown, markVineKnown, markPushKnown, markSpringKnown, markDropKnown, dropKnown, markPrismKnown, prismKnown, markCrusherKnown, crusherKnown, linkKnown, markLinkKnown, markWindKnown, pushKnown, recordResult, shellKnown, springKnown, vineKnown, windKnown } from '../save';
 import { commands, hud } from '../store';
 import { tuning } from '../tuning';
 import { readScreenProblem } from '../../ui/rotate';
@@ -19,6 +19,12 @@ const MAX_STEPS = 5;
 /** Hauteur affichée du panda debout, en unités (guide § 10.7). */
 const PANDA_SCALE = (72 * RS) / 196;
 const PANDA_ORIGIN_Y = 236 / 256;
+/**
+ * Caisse : côté (u), vitesse de poussée (u/s). La caisse passe devant le panda : sur la pose de poussée, les mains
+ * (coupées net là où était la caisse peinte) entrent sous sa face. PUSH_HANDS : décalage de la pose vers la caisse (u),
+ * négatif : la coupe tombe sinon au tiers de la caisse et la tête du panda passe derrière.
+ */
+const CRATE = 48, PUSH_SPEED = 95, PUSH_HANDS = -9;
 
 /** Ordre d'affichage, du fond vers l'avant. */
 /** Écran le plus allongé que la scène remplit (au-delà, des bandes noires) et rapprochement maximal de la caméra. */
@@ -30,6 +36,15 @@ const ZOOM_REF_HEIGHT = 660;
 const GATE_LIFT = 84;
 /** Éclatillon : échelle d'affichage, durée, portée et hauteur de son bond. */
 const ECLAT_SCALE = 0.5, ECLAT_HOP_TIME = 0.72, ECLAT_HOP_SPEED = 165, ECLAT_HOP_HEIGHT = 62;
+/** Escargot de mousse : échelle, vitesse de reptation (u/s), durée à l'abri (s), hauteur de sa coquille fermée (u). */
+const SNAIL_SCALE = 0.5, SNAIL_SPEED = 22, SNAIL_HIDE = 4.5, SNAIL_SHELL = 30;
+/** Dalle lumineuse : échelle, largeur et hauteur de la ligne de marche (u), durée allumée et part d'extinction (s). */
+const SLAB_SCALE = 0.6, SLAB_W = 60, SLAB_H = 35, SLAB_TIME = 6, SLAB_FADE = 1.6;
+/**
+ * Liane : échelle d'affichage ; hauteur (pixels de la planche) du milieu du nœud, du fondu entre deux tronçons, d'un tronçon, du bout ; hauteur de la branche (u),
+ * que les mains ne dépassent pas. Dans la pose de grimpe, les mains sont à 24 u devant le centre du panda.
+ */
+const VINE_SCALE = 0.75, VINE_KNOT_PX = 170, VINE_FADE_PX = 110, VINE_MID_PX = 744, VINE_END_PX = 755, VINE_BRANCH = 96, CLIMB_HANDS = 24;
 const Z = { far: -20, shade: -1, water: -0.5, ground: 0, decor: 0.5, grass: 1, plank: 3, object: 5, block: 6, item: 7, enemy: 8, glow: 9, panda: 10, fx: 11, top: 12, front: 13, mist: 14, debug: 50 };
 
 /**
@@ -45,6 +60,11 @@ type ThemeArt = {
   /** Extrémités de la bande, avec leur décalage par rapport au bord du sol (px). */
   /** Embouts de sol : image, décalage horizontal, décalage vertical (px du canevas). */
   capL?: [string, number, number?]; capR?: [string, number, number?];
+  /**
+   * Ligne (pixels de l'image) où finit la terre des extrémités. Sous un bloc d'une seule tuile d'épaisseur, l'extrémité
+   * est tassée en hauteur pour que sa terre finisse avec le bloc, au lieu de déborder en dessous.
+   */
+  capDirt?: number;
   /** Largeur (u) du bout de planche qui dépasse du bloc et sur lequel on peut marcher : ce qu'on voit porte. */
   capStand?: number;
   /** Plateforme fine : milieu répété ; bords facultatifs [image, décalage x, décalage y] (px). */
@@ -58,6 +78,20 @@ type ThemeArt = {
   water: { top: string; body: string; back: number };
   /** Portail de fin : null = portail animé de la forêt ; sinon cadre fixe et lueur (provisoire, sans animation). */
   portal: { frame: string; glow: number } | null;
+  /** Plateformes mobiles propres au monde (petite, moyenne, grande) ; sinon les îlots de terre de la forêt. */
+  movers?: MoverKind[];
+  /** Ce que les courants ascendants soulèvent : planche, images, échelle (sinon les feuilles vertes FX28). */
+  windBits?: { sheet: string; frames: number; scale: number };
+  /** Teinte des traits de vent des courants (l'effet du plané porte des feuilles vertes). */
+  windTint?: number;
+  /** Relais allumés par la lanterne (O09 du monde) ; absent : pas de relais hors de l'arène. */
+  relay?: string;
+  /** Plateforme suspendue à des cordes (mobile de type 3) et nacelle (type 4), propres au monde. */
+  hang?: MoverKind; nacelle?: MoverKind;
+  /** Planche fragile propre au monde : planche, largeur (u), échelle, repère de l'image, délai avant de céder (s). */
+  fragile?: { sheet: string; w: number; scale: number; ox: number; oy: number; shake: number };
+  /** Lianes dessinées en cordes (`kind` 0) et en échelles (`kind` 1). */
+  climb?: boolean;
 };
 type ThemeKey = Exclude<LevelData['theme'], 'arena'>;
 const THEMES: Record<ThemeKey, ThemeArt> = {
@@ -65,7 +99,7 @@ const THEMES: Record<ThemeKey, ThemeArt> = {
     // Les plans du fond sont assombris et bleutés pour que l'action reste lisible devant (guide § 8.3).
     layers: [['bg_sky', 0.04, 0xffffff], ['bg_far', 0.15, 0xdfe8f2], ['bg_midfar', 0.35, 0xc3d2e0], ['bg_midnear', 0.65, 0xa9bccb]],
     top: 'ground_top', topH: 120, lift: 7, fill: 'ground_fill',
-    capL: ['ground_cap_l', -58], capR: ['ground_cap_r', -80],
+    capL: ['ground_cap_l', -58], capR: ['ground_cap_r', -80], capDirt: 134,
     plank: { mid: 'plank_mid', l: ['plank_l', -26, -32], r: ['plank_r', -76, -32] },
     edge: '58,26,12', shade: 0x64505c, farTint: 0xb9cbc4, mist: 0xffffff,
     breakable: { sheet: 'breakable', frame: 0, size: 150, debris: ['breakable', [6, 7, 8]] },
@@ -81,6 +115,12 @@ const THEMES: Record<ThemeKey, ThemeArt> = {
     breakable: { sheet: 'cv_breakable', frame: 0, size: 184, debris: ['cv_rock', [3, 4, 5]] },
     water: { top: 'cv_water_top', body: 'cv_water_body', back: 0x0b4a6e },
     portal: { frame: 'cv_portal_frame', glow: 0x7fe9ff },
+    windBits: { sheet: 'cv_crystal', frames: 8, scale: 0.28 }, windTint: 0x8fe6ff, relay: 'relay_w2',
+    movers: [
+      { sheet: 'cv_isle', frame: 0, oy: 9 / 130, w: 62, scale: 1 },
+      { sheet: 'cv_isle', frame: 1, oy: 9 / 130, w: 98, scale: 1 },
+      { sheet: 'cv_isle', frame: 2, oy: 9 / 130, w: 166, scale: 1 },
+    ],
   },
   village: {
     layers: [['vg_bg_sky', 0.04, 0xffffff], ['vg_bg_far', 0.12, 0xffffff], ['vg_bg_midfar', 0.3, 0xf2e6e0], ['vg_bg_midnear', 0.6, 0xc8b8b4]],
@@ -91,6 +131,11 @@ const THEMES: Record<ThemeKey, ThemeArt> = {
     breakable: { sheet: 'breakable', frame: 0, size: 150, debris: ['breakable', [6, 7, 8]] },
     water: { top: 'water_top', body: 'water_body', back: 0x0e5c68 },
     portal: { frame: 'vg_portal_frame', glow: 0xffd27a },
+    relay: 'relay_w3',
+    hang: { sheet: 'vg_mech', frame: 0, oy: 138 / 232, w: 104, scale: 0.8, ropeX: 94 },
+    nacelle: { sheet: 'vg_mech', frame: 2, oy: 150 / 232, w: 110, scale: 1.45, hook: 4 },
+    fragile: { sheet: 'vg_rbridge', w: 150, scale: 0.78, ox: 262 / 574, oy: 104 / 204, shake: 0.9 },
+    climb: true,
   },
 };
 
@@ -98,18 +143,27 @@ const THEMES: Record<ThemeKey, ThemeArt> = {
 const FOOT: Record<string, [number, number]> = {
   tree: [540 / 544, 1], veg: [132 / 136, 0.5], mushroom: [132 / 136, 0.5], ruin: [236 / 240, 0.6],
   sign: [196 / 200, 0.5], hint: [116 / 120, 0.5], env_squirrel: [124 / 128, 0.42],
+  // Ruisseau : pierres, tronc, pont, berges (W01-09). Même échelle partout, la ligne de marche est calculée par le niveau.
+  creek: [142 / 144, 1],
   // Grottes de cristal.
   cv_geode: [204 / 208, 0.56], cv_crystal: [108 / 112, 0.5], cv_rock: [140 / 144, 0.62], cv_fg: [256 / 260, 0.7],
   cv_pillar: [456 / 460, 1.05],
   // Village perché. Les ornements et l'avant-plan pendent : leur repère est en haut de la cellule.
   vg_house: [384 / 388, 0.66], vg_item: [180 / 184, 0.42], vg_bridge: [252 / 256, 0.5],
   vg_ornament: [4 / 236, 0.42], vg_fg: [4 / 264, 0.8],
+  // Roues dentées et poulies du décor : accrochées par le haut, elles tournent.
+  vg_gear: [4 / 240, 0.5], vg_pulley: [4 / 240, 0.5],
 };
 /** Pointes dangereuses : boîte de contact (u), plus petite que le dessin pour rester juste. */
 const SPIKE_W = 30, SPIKE_H = 34;
 
 /** Plateformes mobiles : planche, image, ligne de marche dans la cellule, largeur de collision (u), échelle. */
-const MOVER_KINDS: { sheet: string; frame: number; oy: number; w: number; scale: number }[] = [
+type MoverKind = {
+  sheet: string; frame: number; oy: number; w: number; scale: number;
+  /** Plateforme suspendue : écart des cordes au milieu (px de l'image). Nacelle : ligne de son crochet (px de l'image). */
+  ropeX?: number; hook?: number;
+};
+const MOVER_KINDS: MoverKind[] = [
   { sheet: 'isle', frame: 0, oy: 26 / 136, w: 70, scale: 0.9 },
   { sheet: 'isle', frame: 1, oy: 24 / 136, w: 116, scale: 0.9 },
   { sheet: 'isle', frame: 2, oy: 20 / 136, w: 168, scale: 0.9 },
@@ -121,8 +175,10 @@ const LUMI_W = 104;
 type Collectible = { def: EntityDef; sprite: Phaser.GameObjects.Sprite; taken: boolean; value: number; baseY: number; phase: number };
 type Checkpoint = { def: EntityDef; sprite: Phaser.GameObjects.Sprite; lit: boolean };
 type Flower = { def: EntityDef; sprite: Phaser.GameObjects.Sprite; cooldown: number };
+/** Caisse à pousser : milieu de la base (x, y), dessus marchable (plateforme qui la suit). */
+type Crate = { def: EntityDef; x: number; y: number; vy: number; sprite: Phaser.GameObjects.Image; plat: Platform; pushed: number };
 type Enemy = {
-  kind: 'roncebulle' | 'branchotin' | 'eclatillon'; def: EntityDef; sprite: Phaser.GameObjects.Sprite;
+  kind: 'roncebulle' | 'branchotin' | 'eclatillon' | 'snail'; def: EntityDef; sprite: Phaser.GameObjects.Sprite;
   x: number; prevX: number; dir: number;
   /** Éclatillon : hauteur du bond au-dessus du sol (u), et la même au pas précédent. */
   hop: number; prevHop: number;
@@ -134,14 +190,41 @@ type Chest = { def: EntityDef; sprite: Phaser.GameObjects.Sprite; state: 'closed
 type Mover = {
   def: EntityDef; plat: Platform; sprite: Phaser.GameObjects.Image; ropes: Phaser.GameObjects.Rectangle[];
   w: number; t: number; x: number; y: number; prevX: number; prevY: number;
+  /** Poulie (`def.h` : elle est `h` u au-dessus du départ) ou moufle sur son câble, et les cordes qui y montent. */
+  pulley?: Phaser.GameObjects.Sprite; block?: Phaser.GameObjects.Image; lines?: Phaser.GameObjects.Graphics;
+  /** Arrêtée tant que son levier ou ses relais ne l'ont pas mise en marche. */
+  asleep: boolean;
 };
+/** Roues dentées et poulies du décor : elles tournent. */
+type Spinner = { sprite: Phaser.GameObjects.Image; phase: number; dir: number };
 type Fragile = { def: EntityDef; plat: Platform; sprite: Phaser.GameObjects.Sprite; state: 'idle' | 'shake' | 'gone'; timer: number };
+type Slab = { def: EntityDef; sprite: Phaser.GameObjects.Image; glow: Phaser.GameObjects.Image; plat: Platform; lit: boolean; timer: number; done: boolean };
+/** Sceau : `locked` tant que ses dalles ne sont pas toutes allumées ensemble. */
+type Seal = { def: EntityDef; sprite: Phaser.GameObjects.Image; glow: Phaser.GameObjects.Image; awake: boolean; locked: boolean };
+/** Prisme résonant : `timer` restant (Infinity : allumé pour de bon), `wake` délai avant de s'allumer (réveil en chaîne). */
+type Prism = { def: EntityDef; sprite: Phaser.GameObjects.Sprite; glow: Phaser.GameObjects.Image; on: boolean; timer: number; wake: number };
+type Bridge = { def: EntityDef; plat: Platform; sprite: Phaser.GameObjects.Image; ghost: Phaser.GameObjects.Graphics; on: boolean };
+/** Résonance : un prisme allumé réveille ceux à moins de PRISM_CHAIN u, après PRISM_DELAY s ; ses ponts clignotent les PRISM_FADE dernières s. */
+const PRISM_CHAIN = 340, PRISM_DELAY = 0.35, PRISM_FADE = 1.6;
+/** Cristal-pilon : pend sous le plafond, s'illumine CRUSH_WARN s, tombe, reste CRUSH_HOLD s, remonte. `drop` : descente actuelle (u). */
+type Crusher = { def: EntityDef; sprite: Phaser.GameObjects.Image; glow: Phaser.GameObjects.Image; rod: Phaser.GameObjects.Rectangle; t: number; drop: number; mode: 'up' | 'warn' | 'down' | 'hold' | 'rise' };
+const CRUSH_WARN = 0.65, CRUSH_HOLD = 0.5, CRUSH_FALL = 900, CRUSH_RISE = 130, CRUSH_LEN = 126, CRUSH_W = 40;
+/** Relais de résonance : allumé pour de bon par la lanterne ; sa veine court jusqu'au prisme `def.target`, qui
+ * s'éveille quand tous ses relais sont allumés. */
+type Relay = { def: EntityDef; sprite: Phaser.GameObjects.Sprite; vein: Phaser.GameObjects.Graphics; lit: boolean };
 type Lumi = { def: EntityDef; plat: Platform; sprite: Phaser.GameObjects.Sprite; ghost: Phaser.GameObjects.Graphics; on: boolean; timer: number };
 type Lever = { def: EntityDef; sprite: Phaser.GameObjects.Sprite; halo: Phaser.GameObjects.Image; used: boolean; timer: number };
 type Door = { def: EntityDef; sprite: Phaser.GameObjects.Sprite; open: boolean };
 type Hint = { def: EntityDef; sprite: Phaser.GameObjects.Sprite; timer: number };
 type Animal = { def: EntityDef; sprite: Phaser.GameObjects.Sprite; kind: string; phase: number };
-type Spike = { def: EntityDef; x: number; y: number };
+type Spike = {
+  /** Boîte de contact : `x`, `y` coin haut-gauche, `h` hauteur (SPIKE_H × échelle). */
+  def: EntityDef; x: number; y: number; h: number; img: Phaser.GameObjects.Image;
+  /** Stalactite qui se détache : accrochée, tremble, tombe, brisée. `trickle` : prochaine pluie de gravillons. */
+  drop?: { mode: 'hang' | 'shake' | 'fall' | 'gone'; t: number; vy: number; trickle: number };
+};
+/** Stalactite qui se détache : tremblement avant la chute (s), panda « dessous » à moins de DROP_NEAR u. */
+const DROP_SHAKE = 0.65, DROP_NEAR = 40;
 type Water = { def: EntityDef; body: Phaser.GameObjects.TileSprite; top: Phaser.GameObjects.TileSprite };
 type Target = { x: number; y: number; label: string; chest?: Chest; lever?: Lever; locked?: boolean };
 
@@ -176,8 +259,27 @@ export class LevelScene extends Phaser.Scene {
   private grassUnder = new Map<number, Phaser.GameObjects.TileSprite>();
   private chests: Chest[] = [];
   private movers: Mover[] = [];
+  private spinners: Spinner[] = [];
+  /** Leviers actionnés à distance par l'onde de la lanterne (lien des sentiers). */
+  private linkUses = 0;
   private fragiles: Fragile[] = [];
   private lumis: Lumi[] = [];
+  private prisms: Prism[] = [];
+  private crushers: Crusher[] = [];
+  private relays: Relay[] = [];
+  /** Cristaux-pilons passés sans dommage : à trois, la consigne est comprise. */
+  private crushPassed = new Set<Crusher>();
+  private bridges: Bridge[] = [];
+  /** Prismes réveillés : à trois, la consigne est comprise. */
+  private prismWakes = 0;
+  private slabs: Slab[] = [];
+  private vines: Vine[] = [];
+  private crates: Crate[] = [];
+  private pushing = false;
+  /** Stalactites tombées sans toucher le panda : à deux, la consigne est comprise. */
+  private drops = 0;
+  private winds: Wind[] = [];
+  private seals: Seal[] = [];
   private levers: Lever[] = [];
   private doors: Door[] = [];
   private hints: Hint[] = [];
@@ -249,10 +351,11 @@ export class LevelScene extends Phaser.Scene {
     this.world = new World(this.level);
     this.parallax = []; this.fireflies = []; this.fragments = []; this.checkpoints = [];
     this.flowers = []; this.enemies = []; this.blocks = []; this.grassUnder.clear(); this.exit = null;
-    this.chests = []; this.movers = []; this.fragiles = []; this.lumis = []; this.levers = []; this.doors = [];
+    this.chests = []; this.movers = []; this.spinners = []; this.linkUses = 0; this.fragiles = []; this.lumis = []; this.prisms = []; this.crushers = []; this.relays = []; this.crushPassed.clear(); this.bridges = []; this.prismWakes = 0; this.slabs = []; this.vines = []; this.crates = []; this.winds = []; this.seals = []; this.levers = []; this.doors = [];
     this.hasJumped = false; this.glideTime = 0;
     this.hints = []; this.animals = []; this.waters = []; this.fight = null; this.target = null; this.mist = null;
     this.spikes = [];
+    this.drops = 0;
     this.art = THEMES[this.level.theme === 'arena' ? 'forest' : this.level.theme];
     this.acc = 0; this.vigour = 3; this.collected = 0; this.bonusTotal = 0; this.hurts = 0; this.elapsed = 0;
     this.paused = false; this.finished = false; this.perfect = false; this.pendingRespawn = 0; this.lookAhead = 0;
@@ -260,9 +363,14 @@ export class LevelScene extends Phaser.Scene {
     this.buildBackground();
     this.buildTerrain();
     this.buildEntities();
+    // Plateforme reliée à un levier ou à des relais : elle attend qu'on la mette en marche.
+    for (const m of this.movers) m.asleep = this.level.entities.some(e => (e.type === 'lever' || e.type === 'relay') && e.target === m.def.id);
 
     this.player = new Player(this.world);
     this.player.glideCharges = this.info.glides ?? Infinity;
+    this.player.vines = this.vines;
+    this.player.winds = this.winds;
+    this.player.pads = this.flowers.map(f => f.def);
     this.respawnPoint = { ...this.level.spawn };
     this.player.placeAt(this.level.spawn.x, this.level.spawn.y);
     this.prev = { x: this.player.x, y: this.player.y };
@@ -450,12 +558,14 @@ export class LevelScene extends Phaser.Scene {
         while (c < cols && isGround(c, r) && free(c, r - 1)) c++;
         const x0 = c0 * TILE * RS, x1 = c * TILE * RS, y = (r * TILE - GRASS_LIFT) * RS;
         this.add.tileSprite(x0, y, x1 - x0, art.topH, art.top).setOrigin(0).setTilePosition(x0, 0).setDepth(1);
+        // Bloc d'une tuile d'épaisseur sous ce bord : l'extrémité est tassée à sa hauteur.
+        const squash = (col: number) => art.capDirt && !isGround(col, r + 1) ? ((TILE + GRASS_LIFT) * RS - 2) / art.capDirt : 1;
         if (art.capL && !this.world.solid(c0 - 1, r)) {
-          this.add.image(x0 + art.capL[1], y + (art.capL[2] ?? 0), art.capL[0]).setOrigin(0).setDepth(2);
+          this.add.image(x0 + art.capL[1], y + (art.capL[2] ?? 0), art.capL[0]).setOrigin(0).setScale(1, squash(c0)).setDepth(2);
           if (art.capStand) this.world.platforms.push({ x: c0 * TILE - art.capStand, y: r * TILE, w: art.capStand, style: 'none' });
         }
         if (art.capR && !this.world.solid(c, r)) {
-          this.add.image(x1 + art.capR[1], y + (art.capR[2] ?? 0), art.capR[0]).setOrigin(0).setDepth(2);
+          this.add.image(x1 + art.capR[1], y + (art.capR[2] ?? 0), art.capR[0]).setOrigin(0).setScale(1, squash(c - 1)).setDepth(2);
           if (art.capStand) this.world.platforms.push({ x: c * TILE, y: r * TILE, w: art.capStand, style: 'none' });
         }
       }
@@ -551,12 +661,28 @@ export class LevelScene extends Phaser.Scene {
           this.enemies.push({ kind: 'eclatillon', def, sprite, x: def.x, prevX: def.x, dir: -1, mode: 'move', timer: 0, warned: false, cool: 0, hop: 0, prevHop: 0 });
           break;
         }
+        case 'snail': {
+          // Dessiné tourné vers la droite ; il rampe lentement entre minX et maxX.
+          const sprite = this.add.sprite(x, y, 'snail', 0).setOrigin(0.5, 180 / 184).setScale(SNAIL_SCALE).setDepth(Z.enemy);
+          sprite.play({ key: 'snail_crawl', startFrame: Math.floor(Math.random() * 4) });
+          this.enemies.push({ kind: 'snail', def, sprite, x: def.x, prevX: def.x, dir: def.flip ? 1 : -1, mode: 'move', timer: 0, warned: false, cool: 0, hop: 0, prevHop: 0 });
+          break;
+        }
         case 'spikes': {
           // Pointes framboise : au sol (pied en y) ou au plafond (`down`, haut en y). Dessin seul, la boîte est à part.
           const down = !!def.down;
-          this.add.image(x, y + (down ? -6 : 6), down ? 'cv_spike_down' : 'cv_spike_up', def.frame ?? 0)
+          const img = this.add.image(x, y + (down ? -6 : 6), down ? 'cv_spike_down' : 'cv_spike_up', def.frame ?? 0)
             .setOrigin(0.5, down ? 4 / 184 : 180 / 184).setScale(0.5 * (def.scale ?? 1)).setFlipX(!!def.flip).setDepth(Z.object);
-          this.spikes.push({ def, x: def.x - SPIKE_W / 2, y: down ? def.y + 14 : def.y - SPIKE_H });
+          const drop = down && def.fall ? { mode: 'hang' as const, t: 0, vy: 0, trickle: Math.random() * 2 } : undefined;
+          const k = def.scale ?? 1;
+          this.spikes.push({ def, x: def.x - SPIKE_W / 2, y: down ? def.y + 14 * k : def.y - SPIKE_H * k, h: SPIKE_H * k, img, drop });
+          break;
+        }
+        case 'crate': {
+          const sprite = this.add.image(x, y, 'crate', 0).setOrigin(0.5, 196 / 200).setScale(CRATE * RS / 184).setDepth(Z.panda + 0.3);
+          const plat: Platform = { x: def.x - CRATE / 2, y: def.y - CRATE, w: CRATE, style: 'none' };
+          this.world.platforms.push(plat);
+          this.crates.push({ def, x: def.x, y: def.y, vy: 0, sprite, plat, pushed: 0 });
           break;
         }
         case 'chest': {
@@ -566,22 +692,189 @@ export class LevelScene extends Phaser.Scene {
           break;
         }
         case 'mover': {
-          const k = MOVER_KINDS[def.kind ?? 1];
+          const own = def.kind === 3 ? this.art.hang : def.kind === 4 ? this.art.nacelle : undefined;
+          const k = own ?? ((def.kind !== 3 && this.art.movers?.[def.kind ?? 1]) || MOVER_KINDS[Math.min(def.kind ?? 1, 3)]);
           const sprite = this.add.image(x, y, k.sheet, k.frame).setOrigin(0.5, k.oy).setScale(k.scale).setDepth(Z.plank);
           const plat: Platform = { x: def.x - k.w / 2, y: def.y, w: k.w, style: 'none' };
           this.world.platforms.push(plat);
-          // Plateforme suspendue : ses cordes montent jusqu'en haut du niveau.
-          const ropes = def.kind === 3
-            ? [-1, 1].map(s => this.add.rectangle(x + s * 101 * k.scale, 0, 7, 10, 0xb98a4e).setOrigin(0.5, 0).setDepth(Z.plank - 0.1))
-            : [];
-          this.movers.push({ def, plat, sprite, ropes, w: k.w, t: 0, x: def.x, y: def.y, prevX: def.x, prevY: def.y });
+          // `phase` (0 à 1) : où en est la plateforme de son aller-retour au départ (horloges réglées en décalé).
+          const t0 = (def.phase ?? 0) * (def.period ?? 5), k0 = 0.5 - 0.5 * Math.cos((def.phase ?? 0) * Math.PI * 2);
+          const x0 = def.x + (def.dx ?? 0) * k0, y0 = def.y + (def.dy ?? 0) * k0;
+          if (y0 !== def.y || x0 !== def.x) { sprite.setPosition(x0 * RS, y0 * RS); plat.x = x0 - k.w / 2; plat.y = y0; }
+          const m: Mover = { def, plat, sprite, ropes: [], w: k.w, t: t0, x: x0, y: y0, prevX: x0, prevY: y0, asleep: false };
+          const hanging = def.kind === 3 || def.kind === 4;
+          if (hanging && def.h !== undefined) {
+            // Cordes tendues vers une poulie accrochée `h` u plus haut ; nacelle qui roule : moufle sur un câble.
+            m.lines = this.add.graphics().setDepth(Z.plank - 0.1);
+            const ay = (def.y - def.h) * RS;
+            if (def.kind === 4 && def.dx) {
+              const x0 = Math.min(def.x, def.x + def.dx) * RS - 90, x1 = Math.max(def.x, def.x + def.dx) * RS + 90;
+              this.add.graphics().setDepth(Z.plank - 0.2).lineStyle(6, 0x6e4a2a, 1).lineBetween(x0, ay, x1, ay)
+                .fillStyle(0x8a5a30, 1).fillCircle(x0, ay, 9).fillCircle(x1, ay, 9);
+              m.block = this.add.image(x, ay, 'vg_mech', 3).setOrigin(0.5, 0.06).setScale(0.42).setDepth(Z.plank - 0.05);
+            } else {
+              m.pulley = this.add.sprite(x, ay, 'vg_pulley', 0).setOrigin(0.5, 135 / 240).setScale(0.5).setDepth(Z.plank - 0.05);
+            }
+          } else if (hanging) {
+            // Sans poulie : les cordes montent jusqu'en haut du niveau.
+            const rx = (k.ropeX ?? 101) * k.scale;
+            m.ropes = (k.hook !== undefined ? [0] : [-1, 1]).map(s => this.add.rectangle(x + s * rx, 0, 7, 10, 0xb98a4e).setOrigin(0.5, 0).setDepth(Z.plank - 0.1));
+          }
+          this.movers.push(m);
           break;
         }
         case 'fragile': {
-          const sprite = this.add.sprite(x, y, 'fragile', 0).setOrigin(0.5, 22 / 219).setScale(0.8).setDepth(Z.plank);
-          const plat: Platform = { x: def.x - FRAGILE_W / 2, y: def.y, w: FRAGILE_W, style: 'none' };
+          // `kind` 1 : le pont de cordes du monde, s'il en a un ; sinon la planche fragile de la forêt.
+          const fa = def.kind === 1 ? this.art.fragile : undefined;
+          const sprite = (fa ? this.add.sprite(x, y, fa.sheet, 0).setOrigin(fa.ox, fa.oy).setScale(fa.scale)
+            : this.add.sprite(x, y, 'fragile', 0).setOrigin(0.5, 22 / 219).setScale(0.8)).setDepth(Z.plank);
+          const fw = fa?.w ?? FRAGILE_W;
+          const plat: Platform = { x: def.x - fw / 2, y: def.y, w: fw, style: 'none' };
           this.world.platforms.push(plat);
           this.fragiles.push({ def, plat, sprite, state: 'idle', timer: 0 });
+          break;
+        }
+        case 'slab': {
+          // Dalle de pierre à feuille : on peut monter dessus ; la lanterne l'allume quelques secondes.
+          const sprite = this.add.image(x, y + 4, 'slab', 0).setOrigin(0.5, 132 / 136).setScale(SLAB_SCALE).setDepth(Z.object);
+          const glow = this.add.image(x, y - 14 * RS, 'glow').setScale(0.5).setTint(0xffc45a)
+            .setBlendMode(Phaser.BlendModes.ADD).setAlpha(0).setDepth(Z.object - 0.1);
+          const plat: Platform = { x: def.x - SLAB_W / 2, y: def.y - SLAB_H, w: SLAB_W, style: 'none' };
+          this.world.platforms.push(plat);
+          this.slabs.push({ def, sprite, glow, plat, lit: false, timer: 0, done: false });
+          break;
+        }
+        case 'vine': {
+          if (this.art.climb) { this.addClimb(def); break; }
+          // Liane : l'attache sur sa branche, des tronçons, puis le bout ; le dernier tronçon est rogné à la bonne longueur.
+          // Elle passe derrière le décor : la branche sort d'un tronc posé au bord du sol (voir w01-05.ts), et ses feuilles
+          // se glissent sous l'herbe des bords.
+          const len = def.h ?? 240, z = Z.decor - 0.2, k = VINE_SCALE / RS;
+          const top = def.y, end = top + len;
+          const endTop = Math.max(end - VINE_END_PX * k, top + VINE_KNOT_PX * k);
+          // Liane courte : le haut du bout, coupé net, ne doit pas se voir. Il remonte se cacher dans le nœud, et le bout
+          // est tassé en hauteur s'il le faut.
+          const tipH = Math.min(768 * k, end - (top + VINE_KNOT_PX * k));
+          this.add.image(x, end * RS, 'vine', 3).setOrigin(0.5, 1).setScale(VINE_SCALE, VINE_SCALE * tipH / (768 * k)).setFlipX(!!def.flip).setDepth(z + 0.03);
+          // Tronçons : chacun recouvre le bas du précédent, et son haut s'efface en dégradé (découpe) : pas de raccord net.
+          // Le dernier s'arrête là où le bout, posé par-dessus, est devenu opaque.
+          const fade = VINE_FADE_PX * k, stopAt = endTop + fade;
+          for (let yy = top + VINE_KNOT_PX * k, n = 0; yy < stopAt; yy += (VINE_MID_PX - VINE_FADE_PX) * k) {
+            const part = this.add.image(x, yy * RS, 'vine', 1 + (n++ % 2)).setOrigin(0.5, 0).setScale(VINE_SCALE).setFlipX(!!def.flip).setDepth(z + 0.02);
+            const room = (stopAt - yy) / k;
+            if (room < VINE_MID_PX) part.setCrop(0, 0, 448, room);
+          }
+          this.add.image(x, top * RS, 'vine', 0).setOrigin(0.5, 0).setScale(VINE_SCALE).setFlipX(!!def.flip).setDepth(z + 0.04);
+          // Une liane tombée de la canopée commence hors de l'écran : on n'y grimpe que jusqu'en haut de la vue.
+          this.vines.push({ x: def.x, top: Math.max(top + VINE_BRANCH, 30), bottom: end });
+          break;
+        }
+        case 'wind': {
+          // Courant ascendant : une colonne d'air pâle qui respire, où montent des traits de vent et des feuilles
+          // (rafale FX28 et effet du plané, tournés à la verticale).
+          const w = def.w ?? 96, h = def.h ?? 320, top = def.y - h;
+          this.winds.push({ x0: def.x - w / 2, x1: def.x + w / 2, top, bottom: def.y });
+          if (!this.textures.exists('wind_column')) {
+            const t = this.textures.createCanvas('wind_column', 64, 256)!;
+            const c = t.context;
+            const gx = c.createLinearGradient(0, 0, 64, 0);
+            gx.addColorStop(0, 'rgba(225,255,236,0)'); gx.addColorStop(0.5, 'rgba(225,255,236,1)'); gx.addColorStop(1, 'rgba(225,255,236,0)');
+            c.fillStyle = gx; c.fillRect(0, 0, 64, 256);
+            // Fondu en haut et en bas : la colonne n'a pas de bord net.
+            c.globalCompositeOperation = 'destination-in';
+            const gy = c.createLinearGradient(0, 0, 0, 256);
+            gy.addColorStop(0, 'rgba(0,0,0,0)'); gy.addColorStop(0.2, 'rgba(0,0,0,1)'); gy.addColorStop(0.85, 'rgba(0,0,0,1)'); gy.addColorStop(1, 'rgba(0,0,0,0)');
+            c.fillStyle = gy; c.fillRect(0, 0, 64, 256);
+            t.refresh();
+          }
+          const column = this.add.image(x, (def.y - h / 2) * RS, 'wind_column').setDisplaySize(w * RS * 1.2, h * RS)
+            .setAlpha(0.32).setDepth(Z.plank + 0.5);
+          this.tweens.add({ targets: column, alpha: 0.48, duration: 1100, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' });
+          // Traits de vent (l'effet du plané, tourné vers le haut) et feuilles vertes (FX28) qui montent en
+          // tournoyant : de loin, la colonne se lit comme un souffle qui emporte des feuilles.
+          const rise = h / 170, count = Math.max(4, Math.round(h / 40));
+          const y0 = y + 40, y1 = top * RS + 80;
+          const climb = (obj: Phaser.GameObjects.Components.Alpha & Phaser.GameObjects.Components.Transform, i: number, n: number,
+            dur: number, sway: number, peak: number) => {
+            const dx = ((i * 37) % 100 / 100 - 0.5) * w * 0.6 * RS;
+            // Une seule horloge : position et opacité (vite visible en bas, effacée sur le dernier tiers).
+            this.tweens.addCounter({
+              from: 0, to: 1, duration: dur, delay: (i / n) * dur, repeat: -1,
+              onUpdate: tw => {
+                const t = tw.getValue() ?? 0;
+                obj.setPosition(x + dx - dx * 1.6 * t + Math.sin(t * 9 + i) * sway, y0 + (y1 - y0) * t);
+                obj.setAlpha(peak * Math.min(1, t / 0.12, (1 - t) / 0.3));
+              },
+            });
+          };
+          for (let i = 0; i < count; i++) {
+            const gust = this.add.sprite(x, y, 'fx_glide', i % 4).setAngle(-90).setScale(0.9).setFlipY(i % 2 === 1)
+              .setAlpha(0).setDepth(Z.plank + 0.6);
+            gust.play({ key: 'fx_glide', startFrame: i % 4 });
+            if (this.art.windTint) gust.setTint(this.art.windTint).setTintMode(Phaser.TintModes.FILL);
+            climb(gust, i, count, rise * 1000, 0, this.art.windTint ? 0.7 : 1);
+          }
+          const leaves = Math.max(3, Math.round(h / 60));
+          for (let i = 0; i < leaves; i++) {
+            const bits = this.art.windBits;
+            const leaf = bits
+              ? this.add.image(x, y, bits.sheet, i % bits.frames).setScale(bits.scale * (0.8 + (i % 3) * 0.25)).setAlpha(0).setDepth(Z.plank + 0.65)
+              : this.add.image(x, y, 'fx_leaf', 0).setScale(0.9 + (i % 3) * 0.2).setAlpha(0).setDepth(Z.plank + 0.65)
+                .setTint([0xffffff, 0xd8f0b0, 0xf2ffd8][i % 3]);
+            climb(leaf, i + 0.5, leaves, rise * 1150, 18 * RS, 1);
+            this.tweens.add({ targets: leaf, angle: { from: -40 + i * 50, to: 320 + i * 50 }, duration: 1400 + (i % 4) * 300, repeat: -1 });
+            this.tweens.add({ targets: leaf, scaleX: { from: leaf.scaleX, to: -leaf.scaleX }, duration: 600 + (i % 3) * 200, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' });
+          }
+          break;
+        }
+        case 'seal': {
+          const sprite = this.add.image(x, y + 4, 'seal', 0).setOrigin(0.5, 340 / 344).setScale(0.42).setDepth(Z.object);
+          const glow = this.add.image(x, y - 34 * RS, 'glow').setScale(0.9).setTint(0xffc45a)
+            .setBlendMode(Phaser.BlendModes.ADD).setAlpha(0).setDepth(Z.object - 0.1);
+          this.seals.push({ def, sprite, glow, awake: false, locked: false });
+          break;
+        }
+        case 'prism': {
+          const glow = this.add.image(x, y - 44 * RS, 'glow').setBlendMode(Phaser.BlendModes.ADD).setDepth(Z.object - 0.1).setTint(0x7fe9ff).setAlpha(0).setScale(1.1);
+          const sprite = this.add.sprite(x, y + 2, 'prism', 0).setOrigin(0.5, 256 / 260).setScale(0.62).setDepth(Z.object);
+          this.prisms.push({ def, sprite, glow, on: false, timer: 0, wake: 0 });
+          break;
+        }
+        case 'relay': {
+          // Dans l'arène, les relais sont ceux du gardien (SylvandreFight).
+          if (this.level.theme === 'arena' || !this.art.relay) break;
+          const sprite = this.add.sprite(x, y + 4, this.art.relay, 0).setOrigin(0.5, 236 / 240).setScale(0.5).setDepth(Z.object);
+          const vein = this.add.graphics().setDepth(Z.decor + 0.2);
+          this.relays.push({ def, sprite, vein, lit: false });
+          break;
+        }
+        case 'crusher': {
+          // La colonne de cristal retournée : sa base de roche contre le plafond, la pointe en bas. Teintée framboise :
+          // c'est un danger, pas un cristal de décor.
+          const sprite = this.add.image(x, y - 4 * RS, 'cv_column', 0).setOrigin(0.5, 4 / 280).setFlipY(true)
+            .setScale(CRUSH_LEN * RS / 272).setTint(0xff9ccf).setDepth(Z.object + 0.2);
+          const glow = this.add.image(x, (def.y + CRUSH_LEN - 30) * RS, 'glow').setBlendMode(Phaser.BlendModes.ADD)
+            .setTint(0xff5fae).setAlpha(0).setScale(0.8).setDepth(Z.object + 0.1);
+          // Tige qui le relie au plafond : sans elle, le cristal descendu semble flotter.
+          const rod = this.add.rectangle(x, y - 8 * RS, 10, 0, 0x3c2a63).setOrigin(0.5, 0).setStrokeStyle(2, 0x8b6fc4, 0.8).setDepth(Z.object + 0.15);
+          const period = def.period ?? 3;
+          this.crushers.push({ def, sprite, glow, rod, t: ((def.phase ?? 0) * period) % period, drop: 0, mode: 'up' });
+          break;
+        }
+        case 'bridge': {
+          // Pont de cristal : absent (contour pointillé turquoise) tant que son prisme ne résonne pas.
+          const w = def.w ?? 3 * TILE, kind = def.kind ?? 1;
+          const srcW = kind === 0 ? 270 : 296;
+          const sprite = this.add.image(x, y - 3 * RS, 'cv_bridge', kind).setOrigin(0.5, 4 / 120)
+            .setScale((w + 14) * RS / srcW, Math.min(1, (w + 14) * RS / srcW) * 0.8).setDepth(Z.plank).setVisible(false);
+          const plat: Platform = { x: def.x - w / 2, y: def.y, w, style: 'none', off: true };
+          this.world.platforms.push(plat);
+          const ghost = this.add.graphics({ x, y }).setDepth(Z.plank - 0.1);
+          ghost.fillStyle(0x7fe9ff, 1);
+          const hw = (w - 8) * RS / 2;
+          for (let gx = -hw; gx < hw; gx += 22) { ghost.fillRect(gx, -3, 12, 5); ghost.fillRect(gx, 33, 12, 5); }
+          ghost.fillRect(-hw - 10, 4, 5, 24).fillRect(hw + 2, 4, 5, 24);
+          this.bridges.push({ def, plat, sprite, ghost, on: false });
           break;
         }
         case 'lumi': {
@@ -626,6 +919,7 @@ export class LevelScene extends Phaser.Scene {
           const img = this.add.image(x, y + 5, sheet, def.frame ?? 0).setOrigin(0.5, oy).setScale(sc * (def.scale ?? 1)).setFlipX(!!def.flip);
           if (def.layer === 'far') img.setDepth(Z.far).setTint(this.art.farTint);
           else img.setDepth(def.layer === 'front' ? Z.front : Z.decor);
+          if (sheet === 'vg_gear' || sheet === 'vg_pulley') this.spinners.push({ sprite: img, phase: Math.random() * 4, dir: def.flip ? -1 : 1 });
           break;
         }
         case 'animal': {
@@ -649,6 +943,11 @@ export class LevelScene extends Phaser.Scene {
           break;
         }
       }
+    }
+    // Un sceau visé par des dalles reste pris dans les lianes tant qu'elles ne sont pas toutes allumées ensemble.
+    for (const s of this.seals) {
+      s.locked = this.slabs.some(sl => sl.def.target === s.def.id);
+      if (s.locked) s.sprite.setFrame(2);
     }
   }
 
@@ -685,10 +984,14 @@ export class LevelScene extends Phaser.Scene {
 
     this.stepPlatforms(dt);
     p.step(dt);
+    this.stepCrates(dt);
+    this.stepDrops(dt);
+    this.stepCrushers(dt);
 
     for (const ev of p.events) {
       switch (ev.type) {
         case 'jump': this.puff(p.centerX, p.bottom, 5); sfx('jump'); break;
+        case 'spring': this.puff(p.centerX, p.bottom, 10); break;
         case 'land':
           if (ev.speed > 260) { this.puff(p.centerX, p.bottom, 8); sfx('land_heavy'); }
           else if (ev.speed > 90) sfx('land');
@@ -761,11 +1064,12 @@ export class LevelScene extends Phaser.Scene {
       if (f.cooldown > 0 || p.vy < 0) continue;
       // Les pieds touchent la corolle : en retombant dessus ou en marchant dedans.
       if (overlaps(p.x, p.bottom - 12, p.w, 12, f.def.x - 20, f.def.y - 24, 40, 24)) {
-        p.bounce(tuning.flowerBounce);
+        // Saut tenu ou appuyé en touchant la corolle : rebond appuyé, nettement plus haut.
+        const high = p.springBounce();
         sfx('bounce');
         f.cooldown = 0.25;
         f.sprite.play('flower_bounce');
-        this.puff(f.def.x, f.def.y - 20, 6);
+        this.puff(f.def.x, f.def.y - 20, high ? 12 : 6);
       }
     }
 
@@ -790,13 +1094,99 @@ export class LevelScene extends Phaser.Scene {
     const lcx = p.centerX, lcy = p.y + p.h / 2;
     const lumiHint = this.lumis.some(l => !l.on && Math.hypot(l.def.x - lcx, l.def.y - lcy) <= tuning.lanternRadius + 70)
       ? 'Lanterne : fais apparaître la plateforme' : null;
+    // Blocs fissurés : la lanterne effrite les passages secrets, la roulade rapide brise la terre fissurée.
+    // Rien ne le disait par écrit : seule la pierre-indice le dessinait.
+    // Dalles et sceaux : ce qu'il faut faire, écrit, tant que ce n'est pas fait.
+    let sealHint: string | null = null;
+    const close = (d: EntityDef, dx: number) => Math.abs(d.x - lcx) < dx && Math.abs(d.y - p.bottom) < 160;
+    const nearSeal = this.seals.find(se => !se.awake
+      && (close(se.def, 300) || this.slabs.some(sl => sl.def.target === se.def.id && close(sl.def, 220))));
+    if (nearSeal) {
+      const mine = this.slabs.filter(sl => sl.def.target === nearSeal.def.id);
+      sealHint = !nearSeal.locked ? 'Lanterne : réveille le sceau'
+        : mine.some(sl => sl.lit) ? `Allume les ${mine.length} dalles avant qu'elles s'éteignent`
+        : 'Lanterne : allume les dalles à feuille pour libérer le sceau';
+    }
+    let crackHint: string | null = null;
+    for (const b of this.blocks) {
+      const code = this.world.code(b.col, b.row);
+      if (code !== SECRET && code !== BREAKABLE) continue;
+      if (Math.hypot((b.col + 0.5) * TILE - lcx, (b.row + 0.5) * TILE - lcy) > tuning.lanternRadius + 90) continue;
+      // Roche fissurée sous une stalactite qui se détache : c'est elle qui la brise.
+      const above = code === BREAKABLE && this.spikes.some(sp => sp.drop?.mode === 'hang' && Math.abs(sp.def.x - (b.col + 0.5) * TILE) < TILE && sp.y < b.row * TILE);
+      crackHint = code === SECRET ? 'Lanterne : le mur fissuré s\'effrite'
+        : above ? 'Arrête-toi sous la stalactite puis écarte-toi : en tombant, elle brise la roche fissurée'
+        : 'Roulade : en l\'air, garde Bas, le panda retombe en boule et brise la terre fissurée';
+      break;
+    }
 
     // Plané : expliqué par écrit après le premier saut, jusqu'à ce que le joueur ait vraiment plané une fois.
     if (!p.onGround && p.vy < -50) this.hasJumped = true;
     if (p.gliding) { this.glideTime += dt; if (this.glideTime > 0.4) markGlideKnown(); }
     const glideHint = tuning.glideUnlocked && this.hasJumped && !this.fight && !glideKnown()
       ? (this.info.glides ? 'En l\'air, rappuie sur Saut et garde appuyé : le panda plane' : 'En l\'air, garde Saut appuyé : le panda plane') : null;
-    const other = this.fight?.hint ?? lumiHint;
+    // Escargot : tant que le joueur n'a jamais rebondi sur une coquille, on explique comment faire.
+    let shellHint: string | null = null;
+    if (!shellKnown()) {
+      const near = this.enemies.find(e => e.kind === 'snail' && Math.abs(e.x - p.centerX) < 260 && Math.abs(e.def.y - p.bottom) < 140);
+      if (near) shellHint = near.mode === 'shelter' ? 'Saute sur la coquille : elle te fait rebondir' : 'Lanterne : l\'escargot rentre dans sa coquille';
+    }
+    // Liane : comment grimper et comment en partir, tant que le joueur n'en a jamais sauté.
+    if (p.vineJumps > 0) markVineKnown();
+    let vineHint: string | null = null;
+    if (!vineKnown()) {
+      if (p.state === 'climb') vineHint = 'Saut tenu : grimpe · Bas : descends · Direction + Saut : saute';
+      else if (this.vines.some(v => Math.abs(v.x - p.centerX) < 200 && p.bottom > v.top && p.y < v.bottom + 60)) vineHint = 'Saute sur la liane pour t\'y accrocher';
+    }
+    // Debout en haut d'une échelle : comment la redescendre.
+    if (!vineHint && p.onGround && this.vines.some(v => v.exit !== undefined && Math.abs(v.x - p.centerX) < 26 && Math.abs(v.exit - p.bottom) < 3)) {
+      vineHint = 'Bas : descends l\'échelle';
+    }
+    // Courant ascendant : comment s'en servir, tant que le joueur n'y est jamais vraiment monté.
+    if (p.windRide > 0.6) markWindKnown();
+    let windHint: string | null = null;
+    if (!windKnown() && this.winds.some(w => p.centerX > w.x0 - 200 && p.centerX < w.x1 + 60 && p.bottom > w.top && p.y < w.bottom)) {
+      windHint = 'Saut tenu dans le courant : le panda plane et monte';
+    }
+    // Fleur : le rebond appuyé, tant que le joueur ne l'a jamais fait.
+    if (p.springs > 0) markSpringKnown();
+    let springHint: string | null = null;
+    if (!springKnown() && this.flowers.some(f => Math.abs(f.def.x - p.centerX) < 220 && Math.abs(f.def.y - p.bottom) < 220)) {
+      springHint = 'Saut en touchant la fleur : le rebond monte bien plus haut';
+    }
+    // Caisse : comment la pousser, tant que le joueur ne l'a jamais fait.
+    const pushHint = !pushKnown() && this.crates.some(c => Math.abs(c.x - p.centerX) < 200 && Math.abs(c.y - p.bottom) < 100)
+      ? 'Avance contre la caisse : le panda la pousse' : null;
+    // Ce que le niveau apporte de nouveau, écrit au départ.
+    // Prismes : à expliquer tant que le joueur n'en a pas réveillé trois.
+    const prismHint = !prismKnown() && this.prisms.some(pr => !pr.on && pr.wake <= 0 && !this.prismLocked(pr) && Math.abs(pr.def.x - lcx) < 260 && Math.abs(pr.def.y - p.bottom) < 200)
+      ? 'Lanterne : fais résonner le prisme, il fait apparaître les ponts de cristal' : null;
+    const nearRelay = this.relays.find(rl => !rl.lit && Math.abs(rl.def.x - lcx) < 220 && Math.abs(rl.def.y - p.bottom) < 160);
+    const relayHint = !nearRelay ? null : this.prisms.some(pr => pr.def.id === nearRelay.def.target)
+      ? 'Lanterne : allume le relais ; quand tous ses relais brillent, le prisme s\'éveille'
+      : 'Lanterne : allume le relais ; quand tous ses relais brillent, le mécanisme se met en marche';
+    const linkHint = this.info.link && !linkKnown() && this.levers.some(l => !l.used && Math.abs(l.def.x - lcx) < 300 && Math.abs(l.def.y - p.bottom) < 220)
+      ? 'Lanterne : son onde actionne les leviers à distance' : null;
+    // Plateforme encore arrêtée : dire ce qui la met en marche.
+    const sleeper = this.movers.find(m => m.asleep && Math.abs(m.def.x - p.centerX) < 320 && Math.abs(m.def.y - p.bottom) < 260);
+    const liftHint = !sleeper ? null : this.levers.some(l => !l.used && l.def.target === sleeper.def.id)
+      ? (this.info.link ? 'Lanterne : son onde actionne le levier, la poulie met la plateforme en marche' : 'Actionne le levier : la poulie met la plateforme en marche')
+      : this.relays.some(rl => !rl.lit && rl.def.target === sleeper.def.id) ? 'Lanterne : allume les relais, ils mettent la plateforme en marche' : null;
+    const crushHint = !crusherKnown() && this.crushers.some(c => c.def.x - p.centerX < 260 && c.def.x - p.centerX > -30 && Math.abs(c.def.y + (c.def.h ?? 150) + CRUSH_LEN - p.bottom) < 120)
+      ? 'Le cristal s\'illumine puis tombe : passe dessous pendant qu\'il remonte' : null;
+    // Stalactites qui se détachent : écrit tant que le joueur n'en a pas évité deux.
+    let dropHint: string | null = null;
+    if (!dropKnown()) {
+      if (this.spikes.some(sp => sp.drop?.mode === 'shake' && Math.abs(sp.def.x - p.centerX) < 160)) dropHint = 'La stalactite tremble : ne reste pas dessous !';
+      else if (this.spikes.some(sp => sp.drop?.mode === 'hang' && sp.def.x - p.centerX < 260 && sp.def.x - p.centerX > -40 && p.y > sp.y && p.y - sp.y < 300)) {
+        dropHint = 'Des gravillons tombent : la stalactite va se détacher, passe dessous sans t\'arrêter';
+      }
+    }
+    const introHint = this.info.intro && p.centerX < this.level.spawn.x + 10 * TILE ? this.info.intro : null;
+    const other = this.fight?.hint ?? vineHint ?? windHint ?? springHint ?? pushHint ?? dropHint ?? crushHint ?? linkHint ?? liftHint ?? relayHint ?? prismHint ?? lumiHint ?? crackHint ?? sealHint ?? shellHint ?? introHint;
+    // Touche affichée devant la consigne : Espace pour un saut, E pour la lanterne, rien pour le reste (roulade, texte
+    // d'introduction du niveau).
+    const otherKey = !other ? null : other.startsWith('Saut') ? 'Espace' : /lanterne/i.test(other) ? 'E' : null;
 
     hud.set({
       vigour: this.vigour, fireflies: this.collected,
@@ -804,8 +1194,149 @@ export class LevelScene extends Phaser.Scene {
       glides: this.info.glides ? Math.max(0, p.glideCharges) : 0,
       glidesMax: tuning.glideUnlocked ? this.info.glides ?? 0 : 0,
       prompt: this.target?.label ?? other ?? glideHint,
-      promptKey: this.target ? (this.target.locked ? null : 'F') : other ? 'E' : glideHint ? 'Espace' : 'E',
+      promptKey: this.target ? (this.target.locked ? null : 'F') : other ? otherKey : glideHint ? 'Espace' : 'E',
     });
+  }
+
+  /**
+   * Caisses : elles tombent quand rien ne les porte et le panda les pousse en avançant contre elles, au sol, à
+   * PUSH_SPEED au plus. Une caisse s'arrête contre un mur ou une autre caisse ; le panda est alors bloqué contre elle.
+   */
+  private stepCrates(dt: number) {
+    const p = this.player, w = this.world;
+    this.pushing = false;
+    const blocked = (c: Crate, x: number, y: number) => w.rectHitsSolid(x - CRATE / 2, y - CRATE + 1, CRATE, CRATE - 2)
+      || this.crates.some(o => o !== c && Math.abs(o.x - x) < CRATE - 0.5 && Math.abs(o.y - y) < CRATE - 0.5);
+    for (const c of this.crates) {
+      // Chute : rien sous la caisse (tuile pleine ou autre caisse).
+      const below = w.rectHitsSolid(c.x - CRATE / 2 + 2, c.y, CRATE - 4, 1)
+        || this.crates.some(o => o !== c && Math.abs(o.x - c.x) < CRATE - 4 && Math.abs(o.y - CRATE - c.y) < 1);
+      if (!below || c.vy < 0) {
+        c.vy = Math.min(c.vy + tuning.gravity * dt, tuning.terminalSpeed);
+        let ny = c.y + c.vy * dt;
+        if (blocked(c, c.x, ny)) {
+          // Posée : sur le haut de la tuile ou de la caisse rencontrée.
+          ny = Math.floor(ny / TILE) * TILE;
+          for (const o of this.crates) if (o !== c && Math.abs(o.x - c.x) < CRATE - 4 && ny > o.y - CRATE) ny = o.y - CRATE;
+          c.vy = 0;
+        }
+        c.y = ny;
+        if (c.y > w.height + 200) { c.y = w.height + 200; c.vy = 0; }
+      }
+      // Poussée : le panda, au sol, entre dans le flanc de la caisse.
+      const l = c.x - CRATE / 2, r = c.x + CRATE / 2;
+      if (p.bottom > c.y - CRATE + 6 && p.y < c.y && p.x + p.w > l && p.x < r) {
+        const fromLeft = p.centerX < c.x;
+        const want = fromLeft ? p.x + p.w - l : p.x - r;
+        let moved = 0;
+        if (p.onGround && c.vy === 0 && Math.sign(p.vx) === Math.sign(want)) {
+          const step = Math.sign(want) * Math.min(Math.abs(want), PUSH_SPEED * dt);
+          if (!blocked(c, c.x + step, c.y)) moved = step;
+          c.x += moved;
+          if (moved) { c.pushed += Math.abs(moved); this.pushing = true; }
+          else if (Math.abs(p.vx) > 5) this.pushing = true;
+        }
+        // Le reste du recouvrement repousse le panda.
+        if (fromLeft) p.x = Math.min(p.x, c.x - CRATE / 2 - p.w); else p.x = Math.max(p.x, c.x + CRATE / 2);
+        if (Math.abs(p.vx) > PUSH_SPEED) p.vx = Math.sign(p.vx) * PUSH_SPEED;
+        p.facing = fromLeft ? 1 : -1;
+      }
+      c.plat.x = c.x - CRATE / 2; c.plat.y = c.y - CRATE;
+      c.sprite.setPosition(c.x * RS, c.y * RS);
+      if (c.pushed > 60) markPushKnown();
+    }
+  }
+
+  /**
+   * Stalactites qui se détachent. Une pluie de gravillons les signale de loin ; quand le panda passe dessous, elles
+   * tremblent DROP_SHAKE s puis tombent : qui avance passe, qui s'arrête dessous est touché. En se brisant au sol,
+   * elles cassent la roche fissurée qu'elles touchent.
+   */
+  private stepDrops(dt: number) {
+    const p = this.player, w = this.world;
+    for (const sp of this.spikes) {
+      const d = sp.drop;
+      if (!d || d.mode === 'gone') continue;
+      const cx = sp.def.x;
+      if (d.mode === 'hang') {
+        d.trickle -= dt;
+        if (d.trickle <= 0) {
+          d.trickle = 1.6 + Math.random() * 1.4;
+          if (Math.abs(cx - p.centerX) < 600) this.pebbles(cx, sp.y + 30, 1);
+        }
+        if (Math.abs(cx - p.centerX) < DROP_NEAR && p.y > sp.y && p.state !== 'respawn') {
+          d.mode = 'shake'; d.t = DROP_SHAKE;
+          sfx('crack');
+          this.pebbles(cx, sp.y + 30, 3);
+        }
+      } else if (d.mode === 'shake') {
+        d.t -= dt;
+        sp.img.x = cx * RS + Math.sin(d.t * 70) * 3;
+        if (d.t <= 0) { d.mode = 'fall'; d.vy = 0; sp.img.x = cx * RS; }
+      } else {
+        d.vy = Math.min(d.vy + tuning.gravity * 1.2 * dt, tuning.terminalSpeed * 1.2);
+        sp.y += d.vy * dt;
+        sp.img.y = (sp.y - 14 * (sp.def.scale ?? 1)) * RS - 6;
+        // Au sol : sur une tuile pleine ou fissurée sous la pointe, ou sur une plateforme.
+        const tip = sp.y + sp.h;
+        const onPlat = w.platforms.some(pl => !pl.off && tip >= pl.y && tip - d.vy * dt <= pl.y && cx > pl.x && cx < pl.x + pl.w);
+        if (w.rectHitsSolid(sp.x, tip - 2, SPIKE_W, 2) || onPlat || tip > w.height) {
+          d.mode = 'gone';
+          sp.img.setVisible(false);
+          sfx('collapse');
+          this.cameras.main.shake(90, 0.003);
+          this.shatter(cx, tip);
+          const row = Math.floor(tip / TILE);
+          for (let c = Math.floor((cx - 40) / TILE); c <= Math.floor((cx + 40) / TILE); c++) {
+            if (w.code(c, row) === BREAKABLE) this.breakBlock(c, row);
+          }
+          if (!overlaps(p.x, p.y, p.w, p.h, sp.x - 30, sp.y - 40, SPIKE_W + 60, sp.h + 80)) this.drops++;
+          if (this.drops >= 2) markDropKnown();
+        }
+      }
+    }
+  }
+
+  /** Éclats d'une stalactite brisée. */
+  private shatter(x: number, y: number) {
+    for (let k = 0; k < 5; k++) {
+      const d = this.add.image(x * RS, (y - 10) * RS, 'cv_spike_down', k % 3).setScale(0.12 + Math.random() * 0.08).setDepth(Z.fx)
+        .setTint(0xe6a0d8).setAngle(Math.random() * 360);
+      this.tweens.add({
+        targets: d, x: d.x + (Math.random() - 0.5) * 200, y: d.y - 40 - Math.random() * 50, angle: d.angle + (Math.random() - 0.5) * 300,
+        alpha: 0, duration: 420, ease: 'Quad.easeOut', onComplete: () => d.destroy(),
+      });
+    }
+    this.puff(x, y, 10);
+  }
+
+  /** Gravillons qui tombent du plafond. */
+  private pebbles(x: number, y: number, n: number) {
+    for (let k = 0; k < n; k++) {
+      const g = this.add.image((x + (Math.random() - 0.5) * 22) * RS, y * RS, 'cv_rock', 6).setScale(0.09 + Math.random() * 0.06).setDepth(Z.object - 0.1);
+      this.tweens.add({ targets: g, y: g.y + (70 + Math.random() * 40) * RS, alpha: 0, delay: k * 90, duration: 520, ease: 'Quad.easeIn', onComplete: () => g.destroy() });
+    }
+  }
+
+  /** Stalactites à raccrocher à la réapparition : celles au-delà de la balise. */
+  private resetDrops() {
+    for (const sp of this.spikes) {
+      const d = sp.drop;
+      if (!d || d.mode === 'hang' || sp.def.x < this.respawnPoint.x) continue;
+      d.mode = 'hang'; d.vy = 0;
+      sp.y = sp.def.y + 14 * (sp.def.scale ?? 1);
+      sp.img.setPosition(sp.def.x * RS, sp.def.y * RS - 6).setVisible(true);
+    }
+  }
+
+  /** Caisses à remettre en place à la réapparition : celles qui sont au-delà de la balise, et celles tombées dans un vide. */
+  private resetCrates() {
+    for (const c of this.crates) {
+      if (c.def.x < this.respawnPoint.x && c.y < this.world.height) continue;
+      c.x = c.def.x; c.y = c.def.y; c.vy = 0;
+      c.plat.x = c.x - CRATE / 2; c.plat.y = c.y - CRATE;
+      c.sprite.setPosition(c.x * RS, c.y * RS);
+    }
   }
 
   /** Plateformes mobiles, fragiles et lumineuses. À faire avant le pas du panda, pour qu'il soit emporté avec elles. */
@@ -813,6 +1344,7 @@ export class LevelScene extends Phaser.Scene {
     const p = this.player;
     for (const m of this.movers) {
       m.prevX = m.x; m.prevY = m.y;
+      if (m.asleep) continue;
       m.t += dt;
       const k = 0.5 - 0.5 * Math.cos((m.t / (m.def.period ?? 5)) * Math.PI * 2);
       const nx = m.def.x + (m.def.dx ?? 0) * k, ny = m.def.y + (m.def.dy ?? 0) * k;
@@ -827,14 +1359,20 @@ export class LevelScene extends Phaser.Scene {
 
     for (const f of this.fragiles) {
       if (f.state === 'idle') {
-        if (p.platform === f.plat && p.onGround) { f.state = 'shake'; f.timer = 0.45; f.sprite.setFrame(1); sfx('crack'); }
+        if (p.platform === f.plat && p.onGround) { f.state = 'shake'; f.timer = f.def.kind === 1 ? this.art.fragile?.shake ?? 0.45 : 0.45; f.sprite.setFrame(1); sfx('crack'); }
       } else if (f.state === 'shake') {
         f.timer -= dt;
         if (f.timer <= 0) {
           f.state = 'gone'; f.timer = 3.5; f.plat.off = true;
           sfx('collapse');
-          f.sprite.play('fragile_break');
-          this.tweens.add({ targets: f.sprite, alpha: 0, delay: 380, duration: 400 });
+          if (f.def.kind === 1 && this.art.fragile) {
+            // Pont de cordes : il se rompt en deux, les moitiés tombent.
+            f.sprite.setFrame(2);
+            this.tweens.add({ targets: f.sprite, y: f.sprite.y + 60, alpha: 0, delay: 200, duration: 600, ease: 'Quad.easeIn' });
+          } else {
+            f.sprite.play('fragile_break');
+            this.tweens.add({ targets: f.sprite, alpha: 0, delay: 380, duration: 400 });
+          }
           this.puff(f.def.x, f.def.y + 10, 6);
         }
       } else {
@@ -842,6 +1380,16 @@ export class LevelScene extends Phaser.Scene {
         if (f.timer <= 0) this.restoreFragile(f);
       }
     }
+
+    for (const sl of this.slabs) {
+      if (!sl.lit || sl.done) continue;
+      sl.timer -= dt;
+      // Fin de la lueur annoncée : la feuille pâlit et clignote avant de s'éteindre.
+      if (sl.timer <= SLAB_FADE) { sl.sprite.setFrame(2); sl.glow.setAlpha(0.18 + 0.2 * Math.max(0, Math.sin(sl.timer * 14))); }
+      if (sl.timer <= 0) { sl.lit = false; sl.sprite.setFrame(0); sl.glow.setAlpha(0); }
+    }
+
+    this.stepPrisms(dt);
 
     for (const l of this.lumis) {
       if (!l.on) continue;
@@ -853,11 +1401,191 @@ export class LevelScene extends Phaser.Scene {
     }
   }
 
+  /** Prismes : réveil en chaîne, durée de résonance, ponts de cristal qui apparaissent et disparaissent. */
+  private stepPrisms(dt: number) {
+    for (const pr of this.prisms) {
+      if (pr.wake > 0) { pr.wake -= dt; if (pr.wake <= 0) this.wakePrism(pr); continue; }
+      if (!pr.on || pr.timer === Infinity) continue;
+      pr.timer -= dt;
+      if (pr.timer <= 0) {
+        pr.on = false;
+        pr.sprite.playReverse('prism_wake');
+        this.tweens.add({ targets: pr.glow, alpha: 0, duration: 300 });
+        sfx('collapse', { vol: 0.5, rate: 1.4 });
+      }
+    }
+    for (const b of this.bridges) {
+      const pr = this.prisms.find(q => q.def.id === b.def.target);
+      const on = !!pr?.on;
+      if (on === b.on) continue;
+      b.on = on;
+      if (on) {
+        b.plat.off = false;
+        b.sprite.setVisible(true).setAlpha(0);
+        this.tweens.add({ targets: b.sprite, alpha: 1, duration: 260 });
+        this.sparks.explode(10, b.def.x * RS, b.def.y * RS);
+      } else {
+        b.plat.off = true;
+        this.tweens.add({ targets: b.sprite, alpha: 0, duration: 200, onComplete: () => { if (!b.on) b.sprite.setVisible(false); } });
+        this.sparks.explode(6, b.def.x * RS, b.def.y * RS);
+      }
+    }
+  }
+
+  /**
+   * Cristaux-pilons : au repos en haut, ils s'illuminent CRUSH_WARN s (et tremblent), tombent à CRUSH_FALL u/s jusqu'au
+   * bout de leur course, y restent CRUSH_HOLD s, puis remontent lentement. La pointe (les CRUSH_LEN / 2 derniers u)
+   * blesse, en haut comme en bas.
+   */
+  private stepCrushers(dt: number) {
+    const p = this.player;
+    for (const c of this.crushers) {
+      const period = c.def.period ?? 3, travel = c.def.h ?? 150;
+      const fallT = travel / CRUSH_FALL, riseT = travel / CRUSH_RISE;
+      const upT = Math.max(0.2, period - CRUSH_WARN - fallT - CRUSH_HOLD - riseT);
+      c.t = (c.t + dt) % period;
+      const near = Math.abs(c.def.x - p.centerX) < 520;
+      let mode: Crusher['mode'];
+      if (c.t < upT) { mode = 'up'; c.drop = 0; }
+      else if (c.t < upT + CRUSH_WARN) mode = 'warn';
+      else if (c.t < upT + CRUSH_WARN + fallT) { mode = 'down'; c.drop = travel * (c.t - upT - CRUSH_WARN) / fallT; }
+      else if (c.t < upT + CRUSH_WARN + fallT + CRUSH_HOLD) { mode = 'hold'; c.drop = travel; }
+      else { mode = 'rise'; c.drop = travel * (1 - (c.t - upT - CRUSH_WARN - fallT - CRUSH_HOLD) / riseT); }
+      if (mode !== c.mode) {
+        if (mode === 'warn' && near) sfx('crack', { vol: 0.6 });
+        if (mode === 'hold') {
+          if (near) { sfx('land_heavy', { vol: 0.7 }); this.cameras.main.shake(80, 0.0025); }
+          this.puff(c.def.x, c.def.y + travel + CRUSH_LEN, 8);
+        }
+        // Passé dessous sans dommage pendant un cycle : compte pour la consigne.
+        if (mode === 'up' && Math.abs(c.def.x - p.centerX) > 60 && p.centerX > c.def.x && !p.invulnerable) this.crushPassed.add(c);
+        c.mode = mode;
+      }
+      const shake = mode === 'warn' ? Math.sin(c.t * 80) * 2.5 : 0;
+      c.sprite.setPosition((c.def.x + shake) * RS, (c.def.y + c.drop - 4) * RS);
+      c.rod.setPosition((c.def.x + shake) * RS, (c.def.y - 8) * RS).setSize(10, Math.max(0, (c.drop + 14) * RS));
+      c.glow.setPosition(c.def.x * RS, (c.def.y + c.drop + CRUSH_LEN - 30) * RS)
+        .setAlpha(mode === 'warn' ? 0.35 + 0.35 * Math.sin(c.t * 30) : mode === 'down' || mode === 'hold' ? 0.5 : 0);
+      if (this.finished || this.pendingRespawn > 0) continue;
+      const tip = c.def.y + c.drop + CRUSH_LEN;
+      if (overlaps(p.x, p.y, p.w, p.h, c.def.x - CRUSH_W / 2, tip - CRUSH_LEN / 2, CRUSH_W, CRUSH_LEN / 2)) p.hurt(c.def.x);
+    }
+    if (this.crushPassed.size >= 3) markCrusherKnown();
+  }
+
+  /**
+   * Un relais s'allume : sa veine se dessine jusqu'au prisme (pâle tant que d'autres relais du même prisme sont
+   * éteints), et quand tous sont allumés, le prisme s'éveille pour de bon et les veines brillent.
+   */
+  private lightRelay(rl: Relay) {
+    rl.lit = true;
+    rl.sprite.setFrame(1);
+    this.time.delayedCall(180, () => rl.sprite.setFrame(2));
+    sfx('lumi');
+    this.sparks.explode(8, rl.def.x * RS, (rl.def.y - 40) * RS);
+    const group = this.relays.filter(o => o.def.target === rl.def.target);
+    const done = group.every(o => o.lit);
+    const pr = this.prisms.find(q => q.def.id === rl.def.target);
+    // Au village, un relais met en marche une plateforme ou lève une herse.
+    const mv = this.movers.find(m => m.def.id === rl.def.target);
+    const door = this.doors.find(d => d.def.id === rl.def.target);
+    const to = pr?.def ?? mv?.def ?? door?.def;
+    for (const o of group) if (o.lit) this.drawVein(o, to, done);
+    if (!done) return;
+    if (pr) {
+      pr.def.period = undefined;
+      this.time.delayedCall(500, () => this.wakePrism(pr));
+    }
+    if (mv) this.time.delayedCall(500, () => this.wakeMover(mv));
+    if (door) this.time.delayedCall(500, () => this.openDoor(door));
+  }
+
+  /** Plateforme mise en marche par son levier ou ses relais. */
+  private wakeMover(m: Mover) {
+    if (!m.asleep) return;
+    m.asleep = false;
+    sfx('lever');
+    this.puff(m.def.x, m.def.y + 4, 5);
+  }
+
+  /** Prisme relié à des relais : seuls ses relais, tous allumés, l'éveillent (ni la lanterne, ni un autre prisme). */
+  private prismLocked(pr: Prism) {
+    const mine = this.relays.filter(rl => rl.def.target === pr.def.id);
+    return mine.length > 0 && mine.some(rl => !rl.lit);
+  }
+
+  /** Veine de lumière : le long du sol depuis le relais, puis droit vers le pied du prisme. */
+  private drawVein(rl: Relay, to: EntityDef | undefined, bright: boolean) {
+    if (!to) return;
+    const g = rl.vein, tint = this.level.theme === 'village' ? 0xffd27a : 0x7fe9ff;
+    const x0 = rl.def.x * RS, y0 = (rl.def.y - 4) * RS, x1 = to.x * RS, y1 = (to.y - 4) * RS;
+    this.tweens.addCounter({
+      from: 0, to: 1, duration: bright ? 450 : 700,
+      onUpdate: tw => {
+        const t = tw.getValue() ?? 0;
+        g.clear();
+        g.lineStyle(bright ? 7 : 5, tint, bright ? 0.85 : 0.4);
+        g.beginPath(); g.moveTo(x0, y0); g.lineTo(x0 + (x1 - x0) * t, y0 + (y1 - y0) * t); g.strokePath();
+      },
+    });
+  }
+
+  /** Un prisme s'allume : ses ponts apparaissent, et il réveille les prismes éteints à portée. */
+  private wakePrism(pr: Prism) {
+    pr.wake = 0;
+    const period = pr.def.period;
+    pr.timer = period ? (tuning.assisted ? period * 1.5 : period) : Infinity;
+    if (pr.on) return;
+    pr.on = true;
+    pr.sprite.play('prism_wake');
+    this.tweens.add({ targets: pr.glow, alpha: 0.55, duration: 400 });
+    sfx('lumi', { rate: 0.8 + 0.1 * (this.prismWakes % 4) });
+    if (++this.prismWakes >= 3) markPrismKnown();
+    // L'onde de résonance, visible : un anneau turquoise jusqu'à la portée de la chaîne.
+    const ring = this.add.circle(pr.def.x * RS, (pr.def.y - 40) * RS, PRISM_CHAIN * RS, 0x7fe9ff, 0).setStrokeStyle(5, 0x7fe9ff, 0.8).setDepth(Z.fx).setScale(0.1);
+    this.tweens.add({ targets: ring, scale: 1, alpha: 0, duration: 520, ease: 'Cubic.easeOut', onComplete: () => ring.destroy() });
+    for (const q of this.prisms) {
+      if (q === pr || q.on || q.wake > 0 || this.prismLocked(q)) continue;
+      if (Math.hypot(q.def.x - pr.def.x, q.def.y - pr.def.y) <= PRISM_CHAIN) q.wake = PRISM_DELAY;
+    }
+  }
+
+  /**
+   * Corde (`kind` 0) ou échelle (`kind` 1) du village : `y` est le haut, `h` la longueur. La corde pend sous sa barre ;
+   * l'échelle part du dessus d'un plancher : arrivé en haut, le panda y pose les pieds (petite planche invisible au
+   * sommet), et Bas, debout là-haut, le fait redescendre.
+   */
+  private addClimb(def: EntityDef) {
+    const x = def.x * RS, len = def.h ?? 240, top = def.y, end = top + len, z = Z.decor - 0.2;
+    if (def.kind === 1) {
+      const s = 0.5, step = 180 * s / RS;
+      for (let yy = top + (170 * s - 16) / RS; yy < end - 2; yy += step) {
+        const part = this.add.image(x, yy * RS, 'vg_ladder', 1).setOrigin(0.5, 10 / 204).setScale(s).setDepth(z);
+        const room = (end - yy) * RS / s + 10;
+        if (room < 204) part.setCrop(0, 0, 212, room);
+      }
+      this.add.image(x, top * RS - 16, 'vg_ladder', 0).setOrigin(0.5, 0).setScale(s).setDepth(z + 0.01);
+      this.world.platforms.push({ x: def.x - 26, y: top, w: 52, style: 'none' });
+      this.vines.push({ x: def.x, top: top - 40, bottom: end, exit: top });
+      return;
+    }
+    const s = 0.6;
+    const endTop = end - 196 * s / RS;
+    for (let yy = top + 190 * s / RS; yy < endTop + 20; yy += 188 * s / RS) {
+      const part = this.add.image(x, yy * RS, 'vg_rope', 1).setOrigin(0.5, 8 / 212).setScale(s).setDepth(z);
+      const room = (endTop + 20 - yy) * RS / s + 8;
+      if (room < 212) part.setCrop(0, 0, 150, room);
+    }
+    this.add.image(x, end * RS, 'vg_rope', 2).setOrigin(0.5, 204 / 212).setScale(s).setDepth(z + 0.01);
+    this.add.image(x, top * RS, 'vg_rope', 0).setOrigin(0.5, 6 / 212).setScale(s).setDepth(z + 0.02);
+    this.vines.push({ x: def.x, top: Math.max(top + 30, 30), bottom: end });
+  }
+
   private restoreFragile(f: Fragile) {
     f.state = 'idle'; f.timer = 0; f.plat.off = false;
     this.tweens.killTweensOf(f.sprite);
     f.sprite.anims.stop();
-    f.sprite.setFrame(0).setAlpha(0);
+    f.sprite.setFrame(0).setAlpha(0).setY(f.def.y * RS);
     this.tweens.add({ targets: f.sprite, alpha: 1, duration: 300 });
   }
 
@@ -917,6 +1645,8 @@ export class LevelScene extends Phaser.Scene {
         l.timer = -1;
         const door = this.doors.find(d => d.def.id === l.def.target);
         if (door) this.openDoor(door);
+        const mv = this.movers.find(m => m.def.id === l.def.target);
+        if (mv) this.wakeMover(mv);
       }
     }
 
@@ -947,6 +1677,29 @@ export class LevelScene extends Phaser.Scene {
         onComplete: () => s.destroy(),
       });
     }
+  }
+
+  /** Toutes les dalles d'un sceau allumées en même temps : les lianes tombent et le sceau s'éveille. */
+  private checkSeals() {
+    for (const se of this.seals) {
+      if (!se.locked) continue;
+      const mine = this.slabs.filter(sl => sl.def.target === se.def.id);
+      if (!mine.every(sl => sl.lit)) continue;
+      se.locked = false;
+      for (const sl of mine) { sl.done = true; sl.sprite.setFrame(1); sl.glow.setAlpha(0.55); }
+      this.fx('fx_calm', se.def.x, se.def.y - 70, 0.8);
+      this.wakeSeal(se);
+    }
+  }
+
+  private wakeSeal(se: Seal) {
+    se.awake = true;
+    se.sprite.setFrame(1);
+    sfx('appease');
+    this.tweens.add({ targets: se.glow, alpha: 0.7, duration: 400 });
+    this.sparks.explode(14, se.def.x * RS, (se.def.y - 60) * RS);
+    const door = this.doors.find(d => d.def.id === se.def.target);
+    if (door) this.time.delayedCall(450, () => this.openDoor(door));
   }
 
   private openDoor(d: Door) {
@@ -993,6 +1746,34 @@ export class LevelScene extends Phaser.Scene {
           e.mode = 'move';
           e.sprite.play('roncebulle_roll');
         }
+      } else if (e.kind === 'snail') {
+        // Escargot : il rampe ; surpris de voir le panda, il s'arrête un instant (avertissement), puis repart.
+        // À l'abri, sa coquille fermée ne blesse plus et fait rebondir le panda (§ 8.2, W01-03 : rebonds).
+        if (e.mode === 'move') {
+          if (!e.warned && dist < 200 && sameFloor) {
+            e.warned = true; e.mode = 'warn'; e.timer = 0.75;
+            e.sprite.anims.stop(); e.sprite.setFrame(4);
+            e.dir = p.centerX < e.x ? -1 : 1;
+          } else {
+            patrol(SNAIL_SPEED);
+            if (dist > 420) e.warned = false;
+          }
+        } else if (e.mode === 'warn') {
+          if (e.timer <= 0) { e.mode = 'move'; e.sprite.play('snail_crawl'); }
+        } else if (e.mode === 'shelter') {
+          // L'antenne ressort juste avant qu'il ne reparte : on voit venir la fin de l'abri.
+          if (e.timer < 0.7 && e.sprite.frame.name !== '7') { e.sprite.anims.stop(); e.sprite.setFrame(7); }
+          if (e.timer <= 0) { e.mode = 'move'; e.warned = true; e.sprite.play('snail_crawl'); }
+          const shellTop = e.def.y - SNAIL_SHELL;
+          if (!this.finished && p.vy > 0 && p.bottom >= shellTop - 4 && p.bottom <= shellTop + 16 && Math.abs(p.centerX - e.x) < 24 + p.w / 2) {
+            p.y = shellTop - p.h;
+            p.bounce(tuning.flowerBounce * 0.86);
+            sfx('bounce');
+            markShellKnown();
+            this.tweens.add({ targets: e.sprite, scaleY: SNAIL_SCALE * 0.78, duration: 70, yoyo: true });
+            e.timer = Math.max(e.timer, 1.2);
+          }
+        }
       } else if (e.kind === 'eclatillon') {
         // Éclatillon : immobile, il se ramasse en voyant le panda (ses élytres s'allument), puis bondit en arc vers lui.
         e.prevHop = e.hop;
@@ -1036,7 +1817,7 @@ export class LevelScene extends Phaser.Scene {
       }
 
       if (this.finished || this.pendingRespawn > 0) continue;
-      const half = e.kind === 'roncebulle' ? 17 : 15;
+      const half = e.kind === 'roncebulle' ? 17 : e.kind === 'snail' ? 16 : 15;
       if (e.mode !== 'shelter' && overlaps(p.x, p.y, p.w, p.h, e.x - half, e.def.y - e.hop - half * 2 - 2, half * 2, half * 2)) {
         if (p.state === 'roll' && Math.abs(p.vx) >= tuning.rollShelterSpeed) this.shelter(e);
         else p.hurt(e.x);
@@ -1045,16 +1826,19 @@ export class LevelScene extends Phaser.Scene {
     // Pointes : un contact blesse, sans jamais tuer d'un coup (même règle que les ennemis).
     if (!this.finished && this.pendingRespawn <= 0) {
       for (const sp of this.spikes) {
-        if (overlaps(p.x, p.y, p.w, p.h, sp.x, sp.y, SPIKE_W, SPIKE_H)) { p.hurt(sp.x + SPIKE_W / 2); break; }
+        if (sp.drop?.mode === 'gone') continue;
+        if (overlaps(p.x, p.y, p.w, p.h, sp.x, sp.y, SPIKE_W, sp.h)) { p.hurt(sp.x + SPIKE_W / 2); break; }
       }
     }
   }
 
   /** Lanterne ou roulade : l'ennemi se calme trois secondes et ne blesse plus. */
   private shelter(e: Enemy) {
-    if (e.mode === 'shelter') { e.timer = 3; return; }
-    e.mode = 'shelter'; e.timer = 3;
-    if (e.kind === 'roncebulle') e.sprite.play('roncebulle_shelter');
+    const hide = e.kind === 'snail' ? SNAIL_HIDE : 3;
+    if (e.mode === 'shelter') { e.timer = hide; if (e.kind === 'snail') e.sprite.setFrame(6); return; }
+    e.mode = 'shelter'; e.timer = hide;
+    if (e.kind === 'snail') e.sprite.play('snail_hide');
+    else if (e.kind === 'roncebulle') e.sprite.play('roncebulle_shelter');
     else if (e.kind === 'eclatillon') { e.hop = 0; e.sprite.play('eclat_shelter'); }
     else {
       e.sprite.anims.timeScale = 1;
@@ -1092,11 +1876,42 @@ export class LevelScene extends Phaser.Scene {
       if (e.mode !== 'shelter') this.fx('fx_calm', e.x, e.def.y - 30, 0.5);
       this.shelter(e);
     }
+    // Lien des sentiers : l'onde actionne les leviers à portée.
+    if (this.info.link) {
+      for (const l of this.levers) {
+        if (l.used || Math.hypot(l.def.x - cx, l.def.y - 40 - cy) > r + 40) continue;
+        l.used = true; l.timer = 0;
+        this.tweens.killTweensOf(l.halo);
+        this.tweens.add({ targets: l.halo, alpha: 0, duration: 300 });
+        sfx('lever');
+        if (++this.linkUses >= 2) markLinkKnown();
+      }
+    }
+    // Relais à portée : ils s'allument pour de bon.
+    for (const rl of this.relays) {
+      if (!rl.lit && Math.hypot(rl.def.x - cx, rl.def.y - 40 - cy) <= r + 40) this.lightRelay(rl);
+    }
+    // Prismes à portée : ils résonnent (et relancent leur durée s'ils résonnaient déjà).
+    for (const pr of this.prisms) {
+      if (!this.prismLocked(pr) && Math.hypot(pr.def.x - cx, pr.def.y - 40 - cy) <= r + 40) this.wakePrism(pr);
+    }
     // Plateformes lumineuses : elles prennent corps quelques secondes.
     for (const l of this.lumis) {
       if (Math.hypot(l.def.x - cx, l.def.y - cy) > r + 70) continue;
       if (!l.on) { l.on = true; l.plat.off = false; l.sprite.setAlpha(1).play('lumi_on'); sfx('lumi'); }
       l.timer = tuning.assisted ? 9 : 6;
+    }
+    // Dalles : la feuille s'allume quelques secondes. Sceaux libres : ils s'éveillent et ouvrent leur herse.
+    for (const sl of this.slabs) {
+      if (sl.done || Math.hypot(sl.def.x - cx, sl.def.y - 18 - cy) > r + 30) continue;
+      if (!sl.lit) { sl.lit = true; sfx('lumi'); this.sparks.explode(8, sl.def.x * RS, (sl.def.y - 20) * RS); }
+      sl.timer = tuning.assisted ? SLAB_TIME * 1.5 : SLAB_TIME;
+      sl.sprite.setFrame(1); sl.glow.setAlpha(0.55);
+    }
+    this.checkSeals();
+    for (const se of this.seals) {
+      if (se.awake || se.locked || Math.hypot(se.def.x - cx, se.def.y - 34 - cy) > r + 30) continue;
+      this.wakeSeal(se);
     }
     // Pierres-indices : leur gravure s'allume.
     for (const h of this.hints) {
@@ -1158,6 +1973,8 @@ export class LevelScene extends Phaser.Scene {
   private respawn(fromDamage: boolean) {
     if (!fromDamage || this.vigour <= 0) this.vigour = 3;
     for (const f of this.fragiles) if (f.state !== 'idle') this.restoreFragile(f);
+    this.resetCrates();
+    this.resetDrops();
     this.fight?.onRespawn();
     this.player.respawnAt(this.respawnPoint.x, this.respawnPoint.y);
     this.player.glideCharges = this.info.glides ?? Infinity; // les planés sont rendus à chaque réapparition
@@ -1241,6 +2058,10 @@ export class LevelScene extends Phaser.Scene {
         e.sprite.setFlipX(e.dir < 0).setScale(ECLAT_SCALE);
         if (e.mode === 'warn') { e.sprite.x += Math.sin(t * 60) * 2; e.sprite.setTint(Math.sin(t * 24) > 0 ? 0xffffff : 0xbff6ff); }
         else if (e.mode !== 'shelter') e.sprite.clearTint();
+      } else if (e.kind === 'snail') {
+        // Petit sursaut pendant la surprise ; la coquille ne se retourne pas quand il est caché.
+        if (e.mode !== 'shelter') e.sprite.setFlipX(e.dir < 0);
+        if (e.mode === 'warn') e.sprite.y -= Math.max(0, Math.sin((0.75 - e.timer) * 14)) * 5;
       } else if (e.kind === 'branchotin') {
         // Tremblement pendant l'avertissement, tassé quand il est apaisé.
         e.sprite.setFlipX(e.dir < 0).setScale(0.56, e.mode === 'shelter' ? 0.48 : 0.56);
@@ -1253,9 +2074,34 @@ export class LevelScene extends Phaser.Scene {
       const mx = Phaser.Math.Linear(m.prevX, m.x, alpha) * RS, my = Phaser.Math.Linear(m.prevY, m.y, alpha) * RS;
       m.sprite.setPosition(mx, my);
       const ropeTop = my - m.sprite.displayHeight * m.sprite.originY;
-      m.ropes.forEach((r, i) => r.setPosition(mx + (i ? 101 : -101) * m.sprite.scaleX, 0).setSize(7, Math.max(0, ropeTop + 6)));
+      const k = m.def.kind === 3 ? this.art.hang : m.def.kind === 4 ? this.art.nacelle : undefined;
+      const rx = (k?.ropeX ?? 101) * m.sprite.scaleX, hookY = ropeTop + (k?.hook ?? 6) * m.sprite.scaleY;
+      if (m.ropes.length === 1) m.ropes[0].setPosition(mx, 0).setSize(7, Math.max(0, hookY));
+      else m.ropes.forEach((r, i) => r.setPosition(mx + (i ? rx : -rx), 0).setSize(7, Math.max(0, ropeTop + 6)));
+      if (m.lines) {
+        const ay = ((m.def.y - (m.def.h ?? 0)) * RS), g = m.lines.clear().lineStyle(6, 0xc39a5c, 1);
+        if (m.block) {
+          // Nacelle : la moufle roule sur le câble au-dessus d'elle, une corde descend jusqu'au crochet.
+          m.block.setPosition(mx, ay);
+          g.lineBetween(mx, ay + m.block.displayHeight * 0.9, mx, hookY);
+        } else if (m.pulley) {
+          // Les cordes montent vers la poulie, qui tourne quand la plateforme bouge.
+          const px = m.pulley.x;
+          if (m.def.kind === 4) g.lineBetween(mx, hookY, px, ay + 40);
+          else { g.lineBetween(mx - rx, ropeTop + 6, px - 40, ay); g.lineBetween(mx + rx, ropeTop + 6, px + 40, ay); }
+          m.pulley.setFrame(Math.floor(((my / 14) % 4 + 4) % 4));
+        }
+      }
     }
+    for (const sp of this.spinners) sp.sprite.setFrame(Math.floor(((t * 5 * sp.dir + sp.phase) % 4 + 4) % 4));
     for (const f of this.fragiles) f.sprite.x = (f.def.x + (f.state === 'shake' ? Math.sin(t * 70) * 1.5 : 0)) * RS;
+    for (const b of this.bridges) {
+      const pr = this.prisms.find(q => q.def.id === b.def.target);
+      if (b.on && pr && pr.timer < PRISM_FADE) b.sprite.setAlpha(0.55 + 0.45 * Math.sin(t * 22));
+      else if (b.on && b.sprite.alpha < 1 && !this.tweens.isTweening(b.sprite)) b.sprite.setAlpha(1);
+      b.ghost.setVisible(!b.on).setAlpha(0.45 + 0.25 * Math.sin(t * 3 + b.def.x));
+    }
+    for (const pr of this.prisms) if (pr.on) pr.glow.setScale(1.1 + 0.08 * Math.sin(t * 4 + pr.def.x));
     for (const l of this.lumis) {
       if (l.on) l.sprite.setAlpha(l.timer < 1.5 ? 0.6 + 0.4 * Math.sin(t * 20) : 1);
       l.ghost.setVisible(!l.on).setAlpha(0.5 + 0.25 * Math.sin(t * 3 + l.def.x));
@@ -1307,6 +2153,10 @@ export class LevelScene extends Phaser.Scene {
       }
       case 'slide': pose('panda_slide', p.slideProgress < 0.12 ? 1 : p.slideProgress < 0.55 ? 2 : p.slideProgress < 0.85 ? 3 : 4); break;
       case 'crouch': pose('panda_crouch', p.timeInState < 0.06 ? 1 : 2); break;
+      case 'climb':
+        if (p.climbDir) loop('panda_climb', p.climbDir < 0 ? 1 : 0.8);
+        else pose('panda_climb', 0);
+        break;
       default:
         if (!p.onGround) {
           if (p.gliding) loop('panda_glide');
@@ -1317,13 +2167,17 @@ export class LevelScene extends Phaser.Scene {
           pose('panda_land', p.landTime > 0.07 ? 1 : 2);
         } else {
           const speed = Math.abs(p.vx);
-          if (speed < 8) loop('panda_idle');
+          if (this.pushing) {
+            loop('panda_push', 0.5 + speed / PUSH_SPEED * 0.6);
+          } else if (speed < 8) loop('panda_idle');
           else if (speed < 150) loop('panda_walk', 0.6 + speed / 150);
           else loop('panda_run', 0.7 + 0.3 * speed / tuning.maxSpeed);
         }
     }
 
-    s.setPosition(px * RS, y * RS);
+    // Sur la liane, ce sont les mains qui la tiennent, pas le centre du corps. En poussant, les mains sont sur la caisse.
+    const handX = p.state === 'climb' ? -p.facing * CLIMB_HANDS : this.pushing && p.state === 'normal' ? p.facing * PUSH_HANDS : 0;
+    s.setPosition((px + handX) * RS, y * RS);
     // Clignotement pendant l'invulnérabilité.
     s.setAlpha(p.invulnerable > 0 && p.state !== 'respawn' && Math.floor(this.time.now / 70) % 2 === 0 ? 0.45 : 1);
     this.lanternGlow.setPosition(px * RS, (py - p.h / 2) * RS);
@@ -1406,7 +2260,7 @@ export class LevelScene extends Phaser.Scene {
     g.lineStyle(2, 0x00ff88, 1).strokeRect(p.x * RS, p.y * RS, p.w * RS, p.h * RS);
     g.lineStyle(2, 0xff4466, 1);
     for (const e of this.enemies) {
-      const half = e.kind === 'roncebulle' ? 17 : 15;
+      const half = e.kind === 'roncebulle' ? 17 : e.kind === 'snail' ? 16 : 15;
       g.strokeRect((e.x - half) * RS, (e.def.y - half * 2 - 2) * RS, half * 2 * RS, half * 2 * RS);
     }
     this.fight?.debug(g);

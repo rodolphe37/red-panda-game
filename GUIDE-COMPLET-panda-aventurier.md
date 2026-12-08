@@ -1,6 +1,6 @@
 # Panda aventurier — Guide complet de réalisation et prompts d'assets
 
-**Version 2.39 — 8 décembre 2026** (v2.39 : `jeu/` en version 0.13.0 à 0.13.5 : boutons tactiles et touches qui ne restent plus enfoncés, écran qui reste allumé pendant le jeu, test sur téléphone en https par `npm run dev:tel:https`, titre de l'écran de chargement agrandi et posé dans le ciel · v2.38 : deuxième tri de la phase 3 (§ 12.10, 31 images : décor des grottes et du village complet, Éclatillon) ; `jeu/` en version 0.8.0 à 0.12.0 : plus de bandes noires sur téléphone, planés comptés avant le niveau 6, plané ouvert dès le premier niveau, herse du rempart, fenêtres plus hautes sur téléphone, premiers niveaux des grottes (W02-01) et du village (W03-01), carte à trois mondes, croix de direction tactile en une seule zone ; `prompts-chatgpt.md` en v1.8 · v2.37 : `jeu/` en version 0.7.1 : niveaux sur toute la largeur du téléphone, caméra jusqu'à × 1,6, commandes tactiles à deux doigts, fenêtres compactes sur écran bas · v2.36 : icône d'application A03 et sa silhouette de notification triées (§ 12.9) ; `jeu/` en version 0.6.0 : fenêtre d'installation, plein écran, jeu hors ligne, caméra rapprochée sur téléphone · v2.35 : premier tri de la phase 3 (§ 12.8, 11 images des grottes de cristal : terrain, plateformes, cristaux, portail, trois couches de parallaxe) ; `jeu/` en version 0.4.0 à 0.5.0 : fenêtres et boutons habillés avec UI01 à UI04, test sur téléphone par `npm run dev:tel`, porte du rempart plus lisible, plein écran et fenêtre d'installation · v2.34 : tri des 17 images du dossier `assets-v2.30/` (§ 12.7) : toute la phase 2 est générée ; `jeu/` en version 0.3.2 : écran d'accueil, introduction A19, sons et musiques, réglages du volume et crédits · v2.33 : nom commercial retenu, « Red Panda & the Lost Lanterns », `jeu/` en version 0.2.1 · v2.32 : planches de la phase 2 intégrées au jeu, `jeu/` en version 0.2.0 : carte du monde, niveau W01-02, arène de Sylvandre, écran de chargement A05 · v2.31 : illustrations A12, A14 et A19 triées, carte C06 retenue (version b), dossier `prompts-reference/` · v2.30 : tri de 95 images de la phase 2, Sylvandre complet, décors, terrain, objets, mécanismes, Branchotin, effets, icônes, carte de la forêt, § 12.6 · v2.29 : le jeu démarre, dossier `jeu/` en version 0.1.0, moteur et tranche verticale W01-01 · v2.28 : fichier `prompts-chatgpt.md`, tous les prompts des phases 2 à 5 · v2.27 : prompts de la phase 2 avec images de référence, § 14.21 · v2.26 : papillon crépusculaire · v2.25 : raccords de pente fabriqués à partir de TL01 · v2.24 : pentes exactes fabriquées à partir de TL01 · v2.23 : impulsion de lanterne et choc, boutons de menu, cadres et bandeaux, pentes, escargot de mousse · v2.22 : contrôles tactiles, compteurs, anneau de lanterne, effets de poussière, de collecte et de balise, ronces verticales · v2.21 : Roncebulle complète, avertissement et mise à l'abri · v2.20 : variante b du roulement comparée · v2.19 : vrai roulement de la Roncebulle, détouré · v2.18 : haie de ronces longue · v2.17 : Roncebulle espiègle sous plusieurs angles · v2.16 : racines, ronces, liane grimpable ; roulement de la Roncebulle par rotation dans le moteur · v2.15 : test d'autres générateurs : animation du portail, Roncebulle, avant-plan à nettoyer · v2.14 : fleur élastique, balise, lotus de vigueur (pétale et HUD), fragments, cadre du portail, kit de blocs et pentes, décors féeriques W01 · v2.13 : vigueur en lotus rose, D13 · v2.12 : rebond, choc de profil, épuisement, pousser, parallaxe W01 complète, lucioles · v2.11 : roulade, lanterne, accrochage, réapparition, victoire, terrain W01, plateformes fines, terre cassable, traînée de roulade · v2.10 : choc v2 provisoire · v2.9 : objets et trésors v2, choc, poses expressives · v2.8 : accroupi v2, rebond sur fleur, se hisser, écrans de chargement · v2.7 : glissade v2 · v2.6 : sons manquants ajoutés, pack complémentaire et pas CC0, § 14.20.4 · v2.5 : planches v2 marche, démarrage-freinage, saut, accroupi · v2.1 : planches PL01 et PL06 v2 · v2.2 : roulade en plus de la glissade · v2.3 : inventaire des sons disponibles, § 14.20 · v2.4 : sons copiés dans `audio/`)
+**Version 2.44 — 8 décembre 2026** (v2.44 : `jeu/` en version 0.21.0 à 0.36.0 : les neuf niveaux des grottes de cristal (W02-02 à W02-09 : stalactites qui se détachent, prismes et ponts de cristal, plateformes lumineuses, lac et plateformes mobiles de roche, courants de la faille, cristaux-pilons, relais de résonance, séquence mixte) et du village perché (W03-02 à W03-09 : poulies et leviers, nacelles sous câble, cordes et échelles grimpables, lien des sentiers débloqué en W03-04 (l'onde de la lanterne actionne les leviers à portée), relais du village, plateformes de l'horloger en décalé, greniers à énigmes, ponts de cordes fragiles, toits et roulade, séquence mixte) ; planche des mécanismes du village découpée · v2.43 : `jeu/` en version 0.17.0 à 0.20.0 : niveaux W01-06 « Le vallon des vents » (courants ascendants), W01-07 « Les fleurs de ressort » (rebond appuyé), W01-08 « Le chemin des lucioles » (caisse O25 à pousser, poses PL25 ; terre fissurée enfin cassable en roulade) et W01-09 « L'arbre aux mille balises » : toute la forêt est jouable ; bande noire en bas sur iPhone corrigée, boutons de la carte agrandis au doigt, flèches de monde en bas · v2.42 : `jeu/` en version 0.16.0 : grimpe (liane W01-08, poses PL10), niveau W01-05 « Les lianes suspendues », carte C08 définitive à dix emplacements, extrémités d'herbe fondues dans le sol et tronçons de liane fondus l'un dans l'autre (plus de raccord net) · v2.41 : cartes C07 (validée) et C08 (provisoire : huit emplacements, à refaire) en jeu, `jeu/` 0.15.1 ; `jeu/` en version 0.14.0 et 0.15.0 : niveaux W01-03 « Le ruisseau des feuilles » (escargot de mousse EN02 dont la coquille fermée fait rebondir, ruisseau W01-09) et W01-04 « La clairière des lanternes » (dalles TL07 et sceaux O08) ; consigne écrite près des blocs fissurés · v2.40 : objectif de **500 niveaux** : 10 mondes de 5 chapitres de 10 niveaux (§ 7, § 8.1, § 8.4, D14), cinq mondes proposés (W06 à W10) avec leurs pouvoirs et gardiens, mini-gardiens (§ 9.2), générateur de niveaux par tronçons et robot panda sur le modèle de Gemmora Blast (§ 10.11), feuille de route prolongée (§ 13, § 15) ; `prompts-chatgpt.md` en v2.1, réorganisé par monde, chaque fiche marquée « ✅ DÉJÀ FAIT ET VALIDÉ » ou « ☐ À FAIRE » avec un prompt complet pour chaque planche des dix mondes (ennemis EN41 à EN60, mini-gardiens MG01 à MG30, pouvoirs FX31 à FX35, météo FX36 à FX45, cœur du monde {monde}-16 et arène finale {monde}-17, cartes C09 à C16) · v2.39 : `jeu/` en version 0.13.0 à 0.13.5 : boutons tactiles et touches qui ne restent plus enfoncés, écran qui reste allumé pendant le jeu, test sur téléphone en https par `npm run dev:tel:https`, titre de l'écran de chargement agrandi et posé dans le ciel · v2.38 : deuxième tri de la phase 3 (§ 12.10, 31 images : décor des grottes et du village complet, Éclatillon) ; `jeu/` en version 0.8.0 à 0.12.0 : plus de bandes noires sur téléphone, planés comptés avant le niveau 6, plané ouvert dès le premier niveau, herse du rempart, fenêtres plus hautes sur téléphone, premiers niveaux des grottes (W02-01) et du village (W03-01), carte à trois mondes, croix de direction tactile en une seule zone ; `prompts-chatgpt.md` en v1.8 · v2.37 : `jeu/` en version 0.7.1 : niveaux sur toute la largeur du téléphone, caméra jusqu'à × 1,6, commandes tactiles à deux doigts, fenêtres compactes sur écran bas · v2.36 : icône d'application A03 et sa silhouette de notification triées (§ 12.9) ; `jeu/` en version 0.6.0 : fenêtre d'installation, plein écran, jeu hors ligne, caméra rapprochée sur téléphone · v2.35 : premier tri de la phase 3 (§ 12.8, 11 images des grottes de cristal : terrain, plateformes, cristaux, portail, trois couches de parallaxe) ; `jeu/` en version 0.4.0 à 0.5.0 : fenêtres et boutons habillés avec UI01 à UI04, test sur téléphone par `npm run dev:tel`, porte du rempart plus lisible, plein écran et fenêtre d'installation · v2.34 : tri des 17 images du dossier `assets-v2.30/` (§ 12.7) : toute la phase 2 est générée ; `jeu/` en version 0.3.2 : écran d'accueil, introduction A19, sons et musiques, réglages du volume et crédits · v2.33 : nom commercial retenu, « Red Panda & the Lost Lanterns », `jeu/` en version 0.2.1 · v2.32 : planches de la phase 2 intégrées au jeu, `jeu/` en version 0.2.0 : carte du monde, niveau W01-02, arène de Sylvandre, écran de chargement A05 · v2.31 : illustrations A12, A14 et A19 triées, carte C06 retenue (version b), dossier `prompts-reference/` · v2.30 : tri de 95 images de la phase 2, Sylvandre complet, décors, terrain, objets, mécanismes, Branchotin, effets, icônes, carte de la forêt, § 12.6 · v2.29 : le jeu démarre, dossier `jeu/` en version 0.1.0, moteur et tranche verticale W01-01 · v2.28 : fichier `prompts-chatgpt.md`, tous les prompts des phases 2 à 5 · v2.27 : prompts de la phase 2 avec images de référence, § 14.21 · v2.26 : papillon crépusculaire · v2.25 : raccords de pente fabriqués à partir de TL01 · v2.24 : pentes exactes fabriquées à partir de TL01 · v2.23 : impulsion de lanterne et choc, boutons de menu, cadres et bandeaux, pentes, escargot de mousse · v2.22 : contrôles tactiles, compteurs, anneau de lanterne, effets de poussière, de collecte et de balise, ronces verticales · v2.21 : Roncebulle complète, avertissement et mise à l'abri · v2.20 : variante b du roulement comparée · v2.19 : vrai roulement de la Roncebulle, détouré · v2.18 : haie de ronces longue · v2.17 : Roncebulle espiègle sous plusieurs angles · v2.16 : racines, ronces, liane grimpable ; roulement de la Roncebulle par rotation dans le moteur · v2.15 : test d'autres générateurs : animation du portail, Roncebulle, avant-plan à nettoyer · v2.14 : fleur élastique, balise, lotus de vigueur (pétale et HUD), fragments, cadre du portail, kit de blocs et pentes, décors féeriques W01 · v2.13 : vigueur en lotus rose, D13 · v2.12 : rebond, choc de profil, épuisement, pousser, parallaxe W01 complète, lucioles · v2.11 : roulade, lanterne, accrochage, réapparition, victoire, terrain W01, plateformes fines, terre cassable, traînée de roulade · v2.10 : choc v2 provisoire · v2.9 : objets et trésors v2, choc, poses expressives · v2.8 : accroupi v2, rebond sur fleur, se hisser, écrans de chargement · v2.7 : glissade v2 · v2.6 : sons manquants ajoutés, pack complémentaire et pas CC0, § 14.20.4 · v2.5 : planches v2 marche, démarrage-freinage, saut, accroupi · v2.1 : planches PL01 et PL06 v2 · v2.2 : roulade en plus de la glissade · v2.3 : inventaire des sons disponibles, § 14.20 · v2.4 : sons copiés dans `audio/`)
 **Nom commercial :** Red Panda & the Lost Lanterns (retenu le 8 décembre 2026) · **nom de travail :** Panda aventurier, gardé pour les dossiers, le paquet et ce guide
 **Genre :** plateforme 2D à défilement horizontal (famille Mario / Sonic), aventure et exploration
 **Support :** PWA mobile, tablette, desktop — hors ligne, 16 langues, gratuit, sans publicité ni achat réel
@@ -79,13 +79,14 @@ Les nouveaux assets générés suivront la convention du § 11.4 et iront dans l
 | D4 | Le moteur de rendu est Phaser ; **la physique du joueur est codée à la main** (pas fixe 60 Hz), pour être déterministe (rejeux, défi du jour). | Recommandé |
 | D5 | Les niveaux sont dessinés dans **LDtk**, puis convertis vers le contrat JSON du § 10.6. | Recommandé |
 | D6 | L'orientation gauche est obtenue par miroir (`flipX`) en Phase 0–1. Le lot PL24 (vues gauches redessinées) n'est produit que si le miroir choque. | Recommandé |
-| D7 | Deux actions nouvelles issues des planches existantes : **PL25 pousser une caisse** (avec l'objet O25 caisse runique) et **PL26 roulade « Roulé-queue »**, action de vitesse à part entière (§ 4.3). | Pousser : proposé · **Roulade : validé** |
+| D7 | Deux actions nouvelles issues des planches existantes : **PL25 pousser une caisse** (avec l'objet O25 caisse runique) et **PL26 roulade « Roulé-queue »**, action de vitesse à part entière (§ 4.3). | **Pousser : fait** (0.19.0 du jeu, W01-08) · **Roulade : validé** |
 | D12 | **La glissade et la roulade coexistent** avec des rôles distincts : la glissade est un passage bas court qui freine ; la roulade garde et gagne de la vitesse (pentes, murs fissurés). Pas de bouton supplémentaire (commandes § 4.3). | Validé |
 | D13 | **La vigueur est un lotus rose** : chaque point de vigueur est un pétale de lotus rose lumineux (3 pétales = lotus complet), au lieu du pétale de lanterne ambre. Référence : `O03-UI07_cristaux-et-lotus_v2.png`. Le rose distingue la vigueur de l'ambre des lucioles et de la lanterne | Validé |
 | D8 | Le terrain utilise un **kit de bandes simplifié** (§ 14.5) plutôt qu'un autotile complet, plus fiable avec la génération d'images. | Recommandé |
 | D9 | Le panda tient sa lanterne **soit** à la sacoche **soit** à la main, jamais les deux sur une même image (défaut vu sur `PL12_lanterne_6_sans-fx_src.png`). | Obligatoire |
 | D10 | **Teinte de référence = celle de `REF01`** (pelage orange cuivré, queue rouille et crème, saturation moyenne du pelage ≈ 0,78). Les planches v2 la respectent. Plusieurs anciennes sources sont plus vives (≈ 0,83 à 0,89, voir § 12.2) : elles servent au prototype avec une correction de couleur automatique, puis sont régénérées en v2. | Obligatoire |
 | D11 | **Profil strict** pour toutes les animations de gameplay. Les planches v2 sont en profil strict, alors que beaucoup d'anciennes sources sont en trois quarts : en cas de doute, la v2 l'emporte. | Obligatoire |
+| D14 | **500 niveaux à terme** : 10 mondes de 5 chapitres de 10 niveaux (§ 7, § 8.4). Les niveaux clés sont faits à la main ; les autres sont assemblés par un générateur à partir de tronçons faits à la main et vérifiés par un robot (§ 10.11), sur le modèle de Gemmora Blast. Les mondes W06 à W10 (§ 8.1) sont des propositions. | Validé le 8 décembre 2026 (découpage et fabrication) |
 
 ---
 
@@ -93,7 +94,7 @@ Les nouveaux assets générés suivront la convention du § 11.4 et iront dans l
 
 ## 3.1 Pitch
 
-Un petit panda roux aventurier découvre que les lanternes ancestrales qui entretiennent la lumière du monde s'éteignent. Les lucioles se dispersent, les chemins enchantés se referment. Il traverse cinq contrées, rallume leurs balises, découvre des chemins cachés et **apaise** les gardiens désorientés au lieu de les détruire. Sa petite lanterne est le cœur narratif et mécanique du jeu.
+Un petit panda roux aventurier découvre que les lanternes ancestrales qui entretiennent la lumière du monde s'éteignent. Les lucioles se dispersent, les chemins enchantés se referment. Il traverse dix contrées, rallume leurs balises, découvre des chemins cachés et **apaise** les gardiens désorientés au lieu de les détruire. Sa petite lanterne est le cœur narratif et mécanique du jeu.
 
 **En une phrase :** courir, sauter, planer et explorer des paysages féeriques en réactivant des mécanismes de lumière.
 
@@ -192,9 +193,14 @@ Action signature de vitesse, dans l'esprit des jeux de plateforme rapides, mais 
 | Étincelle de lanterne | Début | Active les mécanismes de lumière, repousse une brume légère |
 | Queue des vents | W01-06 pour le plané illimité ; avant, 2 planés par niveau (depuis la 0.11.0 du jeu) | Vol plané limité, franchissements horizontaux |
 | Résonance cristalline | W02-03 | Active ponts de cristal, matérialise des plateformes temporaires |
-| Lien des sentiers | W03-04 | Active poulies, leviers et relais lumineux à portée |
+| Lien des sentiers | W03-04 (fait : 0.31.0 du jeu) | Active poulies, leviers et relais lumineux à portée (l'onde de la lanterne actionne les leviers dans son rayon + 40 u, même hors d'atteinte ou derrière une cloison) |
 | Souffle des aurores | W04-04 | Utilise des courants ascendants balisés |
 | Lumière lunaire | W05-04 | Dissipe certaines ombres, révèle les chemins cachés |
+| Écho des dunes | W06-04 | Une impulsion fait monter le sable chantant en plateformes temporaires |
+| Chaleur de lanterne | W07-04 | Fait fondre la glace mince, dégèle les mécanismes |
+| Bulle d'air | W08-04 | Le panda s'enferme dans une bulle pour remonter ou traverser une courte nappe d'eau |
+| Cœur de braise | W09-04 | Rallume les forges, déclenche les geysers à portée |
+| Mémoire des lanternes | W10-03 | Rallume les ponts de lumière des anciennes lanternes |
 
 Les pouvoirs indispensables sont acquis automatiquement, jamais achetés. Aucun pouvoir de combat obligatoire contre un ennemi ordinaire : on évite, attire, désactive ou apaise.
 
@@ -287,8 +293,9 @@ Reconnexion de manette, zones mortes, pause automatique en arrière-plan avec re
 
 # 7. Progression, économie et modes
 
-- **Campagne : 5 mondes × 10 niveaux = 50 niveaux**, dont 30 au lancement (W01 à W03).
-- Par monde : 9 niveaux d'exploration + 1 niveau de gardien. Le premier niveau enseigne une mécanique, le dernier combine les acquis.
+- **Campagne : 10 mondes × 50 niveaux = 500 niveaux** (objectif à terme, décidé le 8 décembre 2026 ; le plan précédent en prévoyait 50). Le lancement garde 30 niveaux : le chapitre 1 des mondes W01 à W03. Les mises à jour ajoutent ensuite des chapitres (§ 8.4).
+- Par monde : **5 chapitres de 10 niveaux**. Chaque chapitre se termine par un gardien : au niveau 10, la première rencontre avec le grand gardien du monde ; aux niveaux 20, 30 et 40, un mini-gardien ; au niveau 50, le grand gardien, qu'on apaise pour de bon. Le premier niveau d'un chapitre enseigne sa nouveauté, le dernier niveau d'exploration combine les acquis (déroulé au § 8.4).
+- Fabrication : un niveau sur trois environ est fait à la main (niveaux de découverte, niveaux signature, gardiens), les autres sont assemblés par un générateur à partir de tronçons faits à la main, puis vérifiés par un robot qui doit les finir (§ 10.11). Méthode reprise de Gemmora Blast (`sandbox/jewel-blast`, `scripts/make-levels.ts`).
 - Par niveau : **3 distinctions** (terminer, trouver les 3 fragments, réussir le défi propre au niveau). Aucune n'est requise pour avancer.
 - **Lucioles** normales (1) et dorées (5) : monnaie pour les cosmétiques et le confort facultatif.
 - Cosmétiques : foulards, lunettes, sacoches, tenues, traînées. Aucun bonus de puissance payant, aucun achat réel.
@@ -307,7 +314,9 @@ Reconnexion de manette, zones mortes, pause automatique en arrière-plan avec re
 
 # 8. Mondes, campagne et level design
 
-## 8.1 Les cinq contrées
+## 8.1 Les dix contrées
+
+Les mondes W06 à W10 sont ajoutés le 8 décembre 2026 pour atteindre 500 niveaux. Leurs noms, palettes et gardiens sont des propositions, à valider avant d'en générer les images. Le dernier monde ramène au titre du jeu : c'est là que se trouvent les lanternes perdues.
 
 | Monde | Palette | Mécanique distinctive | Gardien |
 |---|---|---|---|
@@ -316,8 +325,15 @@ Reconnexion de manette, zones mortes, pause automatique en arrière-plan avec re
 | **W03 Village perché** | Bois miel, cuivre, ciel pêche | Poulies, plateformes suspendues, relais | **Brindacier**, automate de bois à ailes de toile |
 | W04 Îles-nuages | Bleu pastel, lilas, crème | Courants d'air, voiles, îlots flottants | Nimbélis, raie céleste à nageoires nuageuses |
 | W05 Marais lunaire | Bleu nuit, vert d'eau, argent | Reflets, nénuphars mobiles, ombres révélées | Sélunacre, amphibien lunaire à carapace de nacre |
+| W06 Dunes chantantes | Sable doré, terre cuite, turquoise d'oasis | Sables qui s'écoulent, dunes-tremplins, tempêtes de sable annoncées | Dunaroc, tortue de grès qui porte une oasis sur sa carapace |
+| W07 Cimes de givre | Blanc neige, bleu glacier, rose d'aube | Glace glissante, ponts de neige qui cèdent, avalanches télégraphiées | Givrelune, grand hibou des neiges aux plumes de givre |
+| W08 Lagune des coraux | Corail, turquoise, sable rose | Marées qui montent et descendent, bulles porteuses, courants | Corallène, hippocampe géant couronné de coraux |
+| W09 Forges endormies | Basalte, braise, laiton | Geysers de vapeur, roches qui durcissent en refroidissant, coulées télégraphiées | Braséole, salamandre de basalte aux veines de braise |
+| W10 Sanctuaire des lanternes perdues | Ivoire, or pâle, bleu nuit, lueurs de toutes les contrées | Ponts de lumière à rallumer, lanternes-souvenirs à replacer, tous les pouvoirs combinés | Lumaëlle, esprit-lanterne ancestral qui a perdu ses lueurs |
 
 ## 8.2 Campagne détaillée
+
+Les tableaux ci-dessous décrivent le **chapitre 1** (niveaux 01 à 10) de chaque monde : c'est le chapitre d'apprentissage, entièrement fait à la main. Le niveau 10 est la première rencontre avec le grand gardien : il se retire plus loin dans son monde une fois en partie apaisé, et on le retrouve au niveau 50. Les chapitres 2 à 5 suivent le déroulé du § 8.4.
 
 **W01 — Forêt des lucioles**
 | # | Titre | Objectif de conception |
@@ -331,7 +347,7 @@ Reconnexion de manette, zones mortes, pause automatique en arrière-plan avec re
 | 07 | Les fleurs de ressort | Enchaînements de rebonds |
 | 08 | Le chemin des lucioles | Détours, secrets derrière des murs fissurés à briser en roulade, caisse à pousser |
 | 09 | L'arbre aux mille balises | Combinaison |
-| 10 | Le sanctuaire de Sylvandre | Gardien : éclairer trois racines |
+| 10 | Le sanctuaire de Sylvandre | Gardien, première rencontre : éclairer trois racines |
 
 **W02 — Grottes de cristal**
 | # | Titre | Objectif |
@@ -365,6 +381,16 @@ Reconnexion de manette, zones mortes, pause automatique en arrière-plan avec re
 
 **W05 — Marais lunaire** : berge argentée · saules de brume · miroir des eaux · lampe de lune (déblocage lumière lunaire) · îlots mouvants · bois des murmures · pierres de nacre · chemin invisible · cinq lanternes · repos de Sélunacre (restaurer la source).
 
+**W06 — Dunes chantantes** : porte de l'oasis · sables qui s'écoulent · dunes-tremplins · écho des dunes (déblocage) · tempête annoncée · caravane endormie · roulade sur les dunes · puits des échos · mirages · rencontre de Dunaroc (rendre l'eau à trois puits).
+
+**W07 — Cimes de givre** : sentier enneigé · lac gelé · ponts de neige · chaleur de lanterne (déblocage) · grottes de glace · avalanches · forêt de sapins blancs · glissades en chaîne · col des vents · rencontre de Givrelune (dégeler trois nids).
+
+**W08 — Lagune des coraux** : plage rose · marée basse · bulles porteuses · bulle d'air (déblocage) · courants · récif aux arches · marée haute · jardin d'anémones · épave fleurie · rencontre de Corallène (rallumer trois coraux).
+
+**W09 — Forges endormies** : pied du volcan · geysers · roches tièdes · cœur de braise (déblocage) · coulées annoncées · forges éteintes · tapis de laiton · cheminées · grande enclume · rencontre de Braséole (rallumer trois forges).
+
+**W10 — Sanctuaire des lanternes perdues** : seuil du sanctuaire · ponts de lumière · mémoire des lanternes (déblocage) · salle des souvenirs · échos de la forêt · échos des grottes · échos du village · galerie des contrées · escalier des lueurs · rencontre de Lumaëlle (lui rendre trois lueurs).
+
 ## 8.3 Règles de level design
 
 1. Entrée calme → démonstration sûre de la mécanique → pratique → combinaison → secret facultatif → **balise avant la séquence la plus dure** → portail final.
@@ -372,6 +398,50 @@ Reconnexion de manette, zones mortes, pause automatique en arrière-plan avec re
 3. Chemin principal toujours faisable sans achat ni bonus.
 4. Gardiens : 3 phases télégraphiées avec pauses de récupération ; le but est de restaurer un dispositif et d'apaiser, pas de frapper.
 5. Gabarit d'un niveau W01 : 120 × 24 tuiles, 2 balises, 60 à 100 lucioles, 3 fragments (1 visible mais difficile, 1 derrière un passage secret, 1 en hauteur via la nouvelle mécanique).
+
+## 8.4 Chapitres, déroulé et calendrier des 500 niveaux
+
+Méthode reprise de Gemmora Blast : un déroulé fixe par chapitre, des niveaux générés à partir d'une graine liée à leur numéro, un robot qui vérifie chaque niveau, une difficulté qui monte avec la position dans l'aventure. Différence avec Gemmora : un niveau de plateforme ne se tire pas case par case, il s'assemble à partir de tronçons dessinés à la main (§ 10.11).
+
+**Les cinq chapitres d'un monde**
+
+| Chapitre | Niveaux | Ambiance du décor | Contenu | Fin de chapitre |
+|---|---|---|---|---|
+| 1 | 01 – 10 | Jour (décor de base) | Apprentissage des mécaniques du monde (§ 8.2) | Première rencontre avec le grand gardien |
+| 2 | 11 – 20 | Crépuscule | Pratique, un ennemi nouveau, mécaniques du chapitre 1 dans d'autres agencements | Mini-gardien |
+| 3 | 21 – 30 | Météo propre au monde (pluie, vent, brume, neige…) | Une variante d'une mécanique (fleurs mobiles, cristaux qui s'éteignent…) | Mini-gardien |
+| 4 | 31 – 40 | Nuit : la lanterne éclaire le chemin | Passages sombres, lumière comme mécanique principale | Mini-gardien |
+| 5 | 41 – 50 | Cœur du monde, lieu sacré | Maîtrise : mécaniques du monde mêlées à celles des mondes précédents | Grand gardien, apaisement final |
+
+Les ambiances 2 à 4 sont d'abord obtenues **dans le moteur**, à partir du décor de jour : teinte, luminosité, particules (pluie, neige, brume), halo de la lanterne. On ne génère de parallaxes dédiées que si cet étalonnage ne suffit pas. Le chapitre 5 a son propre décor.
+
+**Les dix places d'un chapitre** (chapitres 2 à 5 ; le chapitre 1 est entièrement fait à la main)
+
+| Place | Contenu | Fabrication |
+|---|---|---|
+| 1 | Découverte de la nouveauté du chapitre : passage sans danger, consigne écrite à l'écran | Main |
+| 2 – 4 | Pratique de la nouveauté, difficulté qui monte | Générateur |
+| 5 | Niveau signature : un parcours remarquable, un grand secret | Main |
+| 6 – 8 | La nouveauté plus un élément déjà connu, qui change d'un niveau à l'autre | Générateur |
+| 9 | Épreuve : la combinaison la plus dure du chapitre, balise juste avant | Générateur, retouché à la main |
+| 10 | Arène du gardien ou du mini-gardien | Main |
+
+Par monde : 22 niveaux faits main (les 10 du chapitre 1, puis 3 par chapitre), 4 retouchés et 24 générés. Sur les 10 mondes : **220 faits main, 40 retouchés, 240 générés**.
+
+**Difficulté.** Un indice global `d = (n − 1) / 499` (n = rang du niveau dans les 500) règle la longueur du niveau, la difficulté des tronçons autorisés, le nombre d'ennemis et la largeur des vides ; la place dans le chapitre ajoute une rampe locale (places 2 → 9). Les niveaux de découverte et les places 2 restent doux, quel que soit `d`.
+
+**Carte.** La carte générale montre les 10 mondes ; un monde s'ouvre sur ses 5 chapitres ; un chapitre montre ses 10 niveaux (le jeu actuel n'a qu'un écran par monde, avec 10 emplacements : il faudra ajouter l'écran des chapitres).
+
+**Calendrier**
+
+| Étape | Contenu | Niveaux cumulés |
+|---|---|---|
+| Lancement | Chapitre 1 de W01, W02, W03 | 30 |
+| Mises à jour 1 à 3 | Chapitres 2 à 5 de W01, puis de W02, puis de W03 | 150 |
+| Mises à jour 4 et 5 | W04, puis W05 (5 chapitres chacun) | 250 |
+| Mises à jour 6 à 10 | W06 à W10 | 500 |
+
+**Règle de Gemmora reprise telle quelle :** un niveau publié ne change plus (records, défis entre amis, défi du jour). Relancer le générateur redonne exactement les mêmes niveaux, et ceux qui sont publiés sont écrits en entier dans les fichiers générés, jamais recalculés au chargement.
 
 ---
 
@@ -405,6 +475,10 @@ Chaque ennemi : concept 2 vues, attente (4 frames), déplacement (6), avertissem
 | EN18 | Mite lunaire | Suit la lumière puis s'apaise | W05 | M |
 | EN19 | Roseau marcheur | Patrouille sur la berge | W05 | M |
 | EN20 | Lueur des profondeurs | Émerge par intermittence | W05 | M |
+| EN21 – EN40 | Quatre ennemis par monde pour W06 à W10 (noms, descriptions et prompts dans `prompts-chatgpt.md`, partie de chaque monde) | — | W06 – W10 | B |
+| EN41 – EN60 | Deux ennemis de plus par monde pour le chapitre 2, de W01 (EN41, EN42) à W10 (EN59, EN60) | — | W01 – W10 | B |
+
+Pour 50 niveaux par monde, 4 ennemis ne suffisent pas : chaque monde reçoit 2 ennemis de plus au chapitre 2 (EN41 à EN60).
 
 Les animaux décoratifs inoffensifs (papillons clairs, oiseaux, lucioles de fond) forment la famille ENV et ne doivent jamais ressembler aux ennemis.
 
@@ -417,8 +491,17 @@ Les animaux décoratifs inoffensifs (papillons clairs, oiseaux, lucioles de fond
 | G03 | Brindacier | Ailes de toile ; restaurer plateformes et engrenages | L |
 | G04 | Nimbélis | Stabiliser courants et voiles | M |
 | G05 | Sélunacre | Ombres et reflets ; restaurer cinq lanternes | M |
+| G06 | Dunaroc | Sable qui s'écoule ; rendre l'eau à trois puits | B |
+| G07 | Givrelune | Rafales de neige ; dégeler trois nids | B |
+| G08 | Corallène | Marées ; rallumer trois coraux | B |
+| G09 | Braséole | Coulées et geysers ; rallumer trois forges | B |
+| G10 | Lumaëlle | Toutes les mécaniques ; lui rendre trois lueurs | B |
 
 Lots par gardien : A concept 3 vues · B attente 6 · C mouvement 8 · D avertissement 4 · E phase 1 (6) · F phase 2 (6) · G phase 3 (6) · H récupération 4 · I apaisement 6 · J portrait amical. Taille : 2 à 4 fois le panda.
+
+Chaque grand gardien apparaît deux fois : au niveau 10 (première rencontre, deux phases, il se retire à moitié apaisé) et au niveau 50 (trois phases, apaisement final). Même jeu d'images, arène différente.
+
+**Mini-gardiens** (niveaux 20, 30 et 40 de chaque monde, soit 30 au total) : une version grandie et transformée d'un ennemi du monde, ou une créature propre au chapitre. Deux phases au lieu de trois. Lots allégés : A concept 2 vues · B attente 4 · D avertissement 4 · E action 6 · I apaisement 4 · J portrait. Taille : 1,5 à 2 fois le panda. Codes MG01 à MG30, trois par monde dans l'ordre (MG01 à MG03 pour W01…) ; noms, concepts et prompts dans `prompts-chatgpt.md`.
 
 ---
 
@@ -478,7 +561,7 @@ tools/
   ldtk-convert/   LDtk → contrat de niveau
 public/assets/
   characters/panda/  characters/enemies/  characters/guardians/
-  worlds/w01/ … w05/
+  worlds/w01/ … w10/
   shared/objects/  shared/fx/  shared/ui/
   illustrations/  audio/  manifests/
 ```
@@ -590,6 +673,45 @@ Codes de collision : `0` vide · `1` solide · `2` one-way · `3` danger · `4` 
 | Premier téléchargement | ≤ 6 Mo compressés (shell + W01-01) |
 | Atlas | 2048² max |
 | Qualité graphique | 3 niveaux (particules, décor, résolution) |
+
+## 10.11 Générateur de niveaux et robot panda
+
+Pour les 240 niveaux générés et les 40 retouchés (§ 8.4). Modèle : `scripts/make-levels.ts` et `scripts/tune.ts` de Gemmora Blast.
+
+**Tronçons.** Un tronçon est un morceau de parcours dessiné à la main avec le même `LevelBuilder` que les niveaux (`jeu/src/game/level/builder.ts`), décalé d'une colonne de départ. Largeur : 8 à 24 tuiles. Chaque tronçon porte une fiche :
+
+| Champ | Rôle |
+|---|---|
+| `worlds` | Mondes où il peut servir (un tronçon de forêt peut servir au chapitre 5 d'un autre monde) |
+| `mechanics` | Mécaniques demandées (rebond, plané, lanterne, résonance…) et pouvoirs requis |
+| `difficulty` | 1 à 5 |
+| `in` / `out` | Hauteur du sol à l'entrée et à la sortie, pour que deux tronçons se raccordent |
+| `slots` | Emplacements possibles de balise, de fragment, de secret, de lucioles |
+| `calm` | Tronçon de repos (entrée, avant une balise, avant le portail) |
+
+Objectif : environ 40 tronçons par monde, dont une quinzaine communs à tous les mondes (mêmes formes, décor du monde posé par le thème).
+
+**Assemblage d'un niveau n.**
+1. Graine fixée par le numéro et l'essai : `mulberry32(n × 7919 + essai × 104729)`. Même graine, même niveau.
+2. Le déroulé du chapitre (§ 8.4) donne la place, donc les mécaniques voulues et la rampe de difficulté.
+3. Ordre imposé par le § 8.3 : entrée calme → démonstration sûre → pratique → combinaison → balise → séquence la plus dure → portail. Le générateur choisit 6 à 10 tronçons compatibles (mécaniques, difficulté ≤ plafond fixé par `d` et la place, raccord `out` → `in`, sinon un tronçon de liaison).
+4. Lucioles, fragments (3, dont 1 dans un secret) et balises (2 ou 3) sont posés dans les `slots`.
+5. Décor posé par règles à partir du thème du monde (`THEMES` dans `LevelScene.ts`) et de l'ambiance du chapitre.
+
+**Robot panda.** La simulation est déjà déterministe à 60 Hz sans rendu (`stepSim`). Le robot cherche une suite d'entrées (gauche, droite, saut, bas, plané, impulsion) qui mène au portail : recherche en faisceau sur l'état du panda (position arrondie, vitesse, au sol, planés restants), tronçon par tronçon. Un niveau n'est gardé que si :
+- le robot l'a fini ;
+- un robot « imprécis » rejoue la solution avec des retards de 2 à 4 pas tirés au hasard et la finit au moins 8 fois sur 10 (aucun saut au pas près sur le chemin principal) ;
+- les 3 fragments sont atteignables ;
+- sa durée (temps du robot × 1,8 environ pour un joueur) reste dans la plage de sa place : 60 à 150 s pour un niveau de pratique, jusqu'à 240 s pour une épreuve ;
+- les règles vérifiables du § 8.3 passent : danger annoncé au moins 0,6 s avant contact, pas de vide hors caméra au moment du saut, sauts obligatoires dans les limites du monde.
+
+Sinon le générateur tire un autre essai (jusqu'à 30), plus léger s'il était trop dur ou trop long, plus chargé s'il était trop court ; s'il n'y arrive pas, le script s'arrête et dit quel niveau bloque.
+
+**Sorties.**
+- `npm run niveaux` écrit `jeu/src/game/level/generated/wXX.ts` (« Généré par `npm run niveaux` — ne pas modifier à la main ») et un rapport : essai retenu, durée du robot, tronçons utilisés.
+- Les niveaux faits main passent aussi par le robot (`npm run niveaux -- --verifier`) : c'est le test de mouvement automatisé prévu à la phase 3 de la feuille de route.
+- Les niveaux retouchés (place 9) sont copiés du fichier généré dans un fichier à eux, puis modifiés à la main ; le robot les vérifie comme les autres.
+- Poids : chaque monde est chargé à la demande (§ 10.9) ; les niveaux d'un monde ne pèsent que quelques centaines de Ko, ce sont les images qui comptent.
 
 ---
 
@@ -1032,7 +1154,7 @@ Les originaux restent dans `last-assets/`.
 | **`W02-15_arene-prismal_fond_16x9_v2.png`** | intérieur de géode, trois socles éteints | ✅ arène de Prismal ; fond provisoire de la carte du monde 2 |
 | **`W03-01-02_terrain-passerelles_12_v2.png`** | plancher sur poutres, pierre, deux extrémités, dessous, coin, passerelles de corde, pont rompu | ✅ kit du village ; **nouvelle référence R-VILLAGE** |
 | **`W03-03-04-05_maisons-ateliers-ornements_21_v2.png`** | cinq maisons, huit éléments d'atelier, huit ornements | ✅ décor de W03-01 |
-| **`W03-06-07-08-11_mecanismes_24_v2.png`** | poulie, roue dentée, pont en trois états, corde, échelle, plateforme suspendue | ✅ images prêtes ; la corde et l'échelle attendent le code de grimpe |
+| **`W03-06-07-08-11_mecanismes_24_v2.png`** | poulie, roue dentée, pont en trois états, corde, échelle, plateforme suspendue | ✅ en jeu depuis la 0.29.0 du jeu : poulie et roue dentée qui tournent, plateforme suspendue, nacelle et moufle sur câble, corde et échelle grimpables, pont de cordes qui cède (W03-02 à W03-09) |
 | **`W03-12_portail-bois_cadre_v2.png`** | cadre de portail en bois et laiton | ✅ en jeu, avec une lueur provisoire |
 | **`W03-13_couche1-sky`, `couche2-far`, `couche3-mid-far`, `couche4-mid-near`** | ciel pêche, montagnes, village lointain, troncs et ponts | ✅ quatre couches ; les couches 3 et 4 se raccordent presque seules (fondu de 1,2 % au découpage) |
 | **`W03-14_avant-plan_5_v2.png`** | cordes, feuillages et fanions qui pendent | ✅ premier plan de W03-01 |
@@ -1045,7 +1167,7 @@ Les originaux restent dans `last-assets/`.
 
 **Leçons** : écrire « toits cuivre, fanions pêche, aucun violet » dans les prompts du village ; une couche de parallaxe par image ; demander les extrémités et le dessous dans un kit de terrain.
 
-**Bilan de la phase 3 :** décor des deux mondes **complet**. **Restent à générer** (prompts dans `prompts-chatgpt.md`) : ennemis EN06 à EN12 (§ 3.3), gardiens Prismal et Brindacier, concept puis planches B à J (§ 3.4), pièges P09 + P10, P11 à P13, P14 + P15 et effets FX03 + FX04 (§ 3.5), cartes C07 et C08 et voile de portail FX30 (§ 3.6, nouveaux).
+**Bilan de la phase 3 :** décor des deux mondes **complet**. **Restent à générer** (prompts dans `prompts-chatgpt.md`) : ennemis EN06 à EN12, gardiens Prismal et Brindacier, concept puis planches B à J, pièges P09 + P10, P11 à P13, P14 + P15 et effets FX03 + FX04, cartes C07 et C08 (parties « Monde 2 » et « Monde 3 » ; P14 + P15 dans « Monde 1 ») et voile de portail FX30 (partie commune C.3).
 
 Les originaux restent dans `assets-v2.30/phase-3/new-assets/`.
 
@@ -1129,9 +1251,9 @@ Sur téléphone, le saut « ne répondait pas » une fois sur deux sur les plate
 
 **Version 0.13.0 — plus de bouton qui reste enfoncé, écran qui reste allumé.** Sur téléphone, la flèche pour avancer restait parfois enfoncée : le panda continuait tout seul. Chaque bouton attendait son propre « doigt levé », et le téléphone ne l'envoie pas toujours (deux pouces levés presque ensemble, geste du système au bord de l'écran). Les boutons relisent désormais, à chaque événement tactile de la page, la liste des doigts réellement posés : un doigt qui n'y est plus est relâché, même si son événement s'est perdu ; tout est relâché quand la page perd la main ou quand les boutons quittent l'écran. Même défaut au clavier sur Mac : une touche tenue pendant un raccourci avec Cmd (capture d'écran, changement de fenêtre) n'envoie jamais son relâchement ; dès que Cmd entre en jeu, toutes les touches sont lâchées. Enfin, le téléphone ne se met plus en veille tant que le jeu est affiché (« Screen Wake Lock » : Chrome et Edge sur Android, Safari à partir d'iOS 16.4). Cette fonction n'existe que sur une adresse sûre (https ou `localhost`) : elle n'agit donc pas sur l'adresse Wi-Fi de `npm run dev:tel`. La version 0.13.1 ajoute `npm run dev:tel:https` (port 5186, certificat fabriqué sur place, avertissement à accepter une fois sur le téléphone) pour essayer ces fonctions avant la publication. La version 0.13.2 fabrique ce certificat au nom de l'adresse Wi-Fi de l'ordinateur (le premier, au nom d'un autre site, restait bloqué sur l'avertissement de l'iPhone) et le sert à l'adresse `/certificat-test.crt` pour l'installer sur le téléphone. La version 0.13.3 agrandit le titre de l'écran de chargement (de 5 à 8,4 % de la largeur) et le descend dans le ciel vide, à droite du panda ; téléphone debout, il passe de 11 à 14,5 % de la largeur et descend dans la trouée de lumière, entre les lanternes et les oreilles du panda. La version 0.13.4 remonte la barre de chargement et son pourcentage, qui collaient au bas de l'écran ; téléphone debout, la barre est aussi plus large. La version 0.13.5 supprime pour de bon le trait de chaque côté des boutons de bois : le fond glissé sous les raccords en 0.10.1 était un élément à part, posé sous l'ombre du bouton, et l'ombre passait par la fente ; il fait maintenant partie de l'élément qui dessine le bouton (même remède pour le bandeau de titre). Contrôle fait sur des captures au pixel près, à six tailles et densités d'écran. À confirmer sur le téléphone : le bouton d'avance (le défaut ne se reproduit pas sur ordinateur) et, à l'adresse https, l'écran allumé.
 
-**Habillage restant (à générer) :** treize prompts dans `prompts-chatgpt.md` § 2.11 : fenêtres sombres étirables UI21, frontons et plaques UI22, bouton vedette UI23, curseurs et interrupteurs UI24, barre de progression UI25, touches et bulle d'action UI26, bandeau de récit UI27, jauge du gardien UI28, ornements UI29, emblèmes de réussite UI30, luciole d'attente UI31, icônes de fenêtre I13, logo-titre A02. D'ici là, curseurs, cases, barre de chargement et HUD restent dessinés par le code.
+**Habillage restant (à générer) :** treize prompts dans `prompts-chatgpt.md`, partie commune C.1 : fenêtres sombres étirables UI21, frontons et plaques UI22, bouton vedette UI23, curseurs et interrupteurs UI24, barre de progression UI25, touches et bulle d'action UI26, bandeau de récit UI27, jauge du gardien UI28, ornements UI29, emblèmes de réussite UI30, luciole d'attente UI31, icônes de fenêtre I13, logo-titre A02. D'ici là, curseurs, cases, barre de chargement et HUD restent dessinés par le code.
 
-**Validés mais pas encore utilisés :** caisse runique O25 (pousser n'existe pas encore), bords de vide TL04 (en surplomb : à poser seulement là où le sol s'arrête vraiment, pour ne pas tromper sur la collision), dalles TL07, sceau O08, prisme O10, poulie O13, tronc oscillant P06, ponts W01-09, icônes de boutique, de statistiques, de données, de pouvoirs (I07), de modes (défi, ami, zen), illustration A04 en portrait. Poids de `public/assets/` : 16 Mo, dont 5 Mo de sons (les musiques sont lues en flux, les images de l'introduction à la demande) ; le premier chargement reste au-dessus du budget de 6 Mo, à réduire avant publication (qualité WebP, chargement par monde). **Avant toute publication :** relire `audio/CREDITS.md` et ne jamais mettre le dossier `audio/` ni `jeu/public/assets/audio/` dans un dépôt public.
+**Validés mais pas encore utilisés :** bords de vide TL04 (en surplomb : à poser seulement là où le sol s'arrête vraiment, pour ne pas tromper sur la collision), prisme O10, poulie O13, tronc oscillant P06, ponts-guirlandes W01-09 variante a, icônes de boutique, de statistiques, de données, de pouvoirs (I07), de modes (défi, ami, zen), illustration A04 en portrait. Poids de `public/assets/` : 16 Mo, dont 5 Mo de sons (les musiques sont lues en flux, les images de l'introduction à la demande) ; le premier chargement reste au-dessus du budget de 6 Mo, à réduire avant publication (qualité WebP, chargement par monde). **Avant toute publication :** relire `audio/CREDITS.md` et ne jamais mettre le dossier `audio/` ni `jeu/public/assets/audio/` dans un dépôt public.
 
 **Liste d'origine :** **TL03 pentes** (fabriquées à partir de TL01 par cisaillement, angles exacts ; plus de génération nécessaire), W01-01 à W01-15 complets, EN02–EN04, G01 Sylvandre (10 lots), O07–O14, O17, O18, O25, P01–P04, P06, PL13, PL16, PL19, PL25, interface complète, carte C01–C06, A04, A05, A12, A19.
 
@@ -1139,11 +1261,17 @@ Sur téléphone, le saut « ne répondait pas » une fois sur deux sur les plate
 
 Tilesets, décors, parallaxes, EN05–EN12, G02, G03, P09–P15, FX03, FX04.
 
-**État au 8 décembre 2026 (§ 12.8 et § 12.10) :** décor des grottes de cristal (W02) et du village perché (W03) complet, Éclatillon (EN05) validé ; premier niveau de chaque monde en jeu depuis la 0.9.0. Restent les ennemis EN06 à EN12, les gardiens Prismal et Brindacier, les pièges P09 à P15, les effets FX03 + FX04, les cartes C07 et C08 et le voile de portail FX30.
+**État au 8 décembre 2026 (§ 12.8 et § 12.10) :** décor des grottes de cristal (W02) et du village perché (W03) complet, Éclatillon (EN05) validé ; premier niveau de chaque monde en jeu depuis la 0.9.0, **les neuf niveaux de chaque monde depuis la 0.36.0** (W02-01 à W02-09, W03-01 à W03-09 ; seuls manquent les gardiens W02-10 et W03-10, faute d'images). Les ennemis du village (EN09 à EN12) n'étant pas générés, le Branchotin et l'escargot de la forêt les remplacent. Restent les ennemis EN06 à EN12, les gardiens Prismal et Brindacier, les pièges P09 à P15, les effets FX03 + FX04, et le voile de portail FX30 (les cartes C07 et C08 sont en jeu, C08 définitive depuis la 0.16.0).
 
 ## Phase 4–5
 
 Publication PWA (A01, A03, A23, icônes), puis W04, W05, EN13–EN20, G04, G05, tenues, saisons, ENV.
+
+## Phases 6 et suivantes — vers 500 niveaux (§ 8.4)
+
+- Pour chacun des 10 mondes : décor du chapitre 5 (cœur du monde), 2 ennemis de plus, 3 mini-gardiens (lots allégés, § 9.2), particules de météo du chapitre 3.
+- Pour W06 à W10 : tout le kit d'un monde (tuiles, parallaxes, objets, pièges, portail, carte), 4 ennemis (EN21 à EN40), le grand gardien (G06 à G10).
+- Les prompts seront écrits monde par monde dans `prompts-chatgpt.md`, une fois les mondes W06 à W10 validés.
 
 ---
 
@@ -1657,8 +1785,8 @@ Sept boutons tactiles ronds en bois et bronze, symboles clairs sans texte : flè
 - **C01** : « Cinq emblèmes de mondes : feuille de forêt, cristal, maison perchée, nuage, croissant de lune. »
 - **C03** : « Pastilles de niveau : verrouillée, disponible, terminée, sélectionnée, gardien. »
 - **C06** (FOND) : « Carte illustrée de la forêt des lucioles vue de haut en style peint, sentier sinueux avec dix emplacements vides, sans numéros ni texte. »
-- **C07**, **C08** (FOND) : cartes des grottes de cristal et du village perché, même principe que C06 (prompts complets : `prompts-chatgpt.md` § 3.6).
-- **C12** (FOND) : « Carte globale de cinq contrées reliées (forêt, grottes, village perché, îles-nuages, marais lunaire), sans texte. »
+- **C07**, **C08** (FOND) : cartes des grottes de cristal et du village perché, même principe que C06 (prompts complets : `prompts-chatgpt.md`, parties « Monde 2 » et « Monde 3 »).
+- **C12** (FOND) : « Carte globale de dix contrées reliées (forêt, grottes, village perché, îles-nuages, marais lunaire, dunes, cimes de givre, lagune des coraux, forges endormies, sanctuaire des lanternes perdues), sans texte. » Prompt complet dans `prompts-chatgpt.md`.
 
 ## 14.17 Illustrations (préambule PANDA, vue trois quarts autorisée)
 
@@ -1943,7 +2071,9 @@ L'image jointe est le concept de Sylvandre, le gardien de mon jeu de plateforme 
 | **2 — Campagne W01 + méta** | 10 niveaux, G01, 4 ennemis, UI, sauvegarde, carte, récompenses | W01 jouable de bout en bout |
 | **3 — W02 et W03** | 20 niveaux, pouvoirs résonance et lien, G02, G03 | 30 niveaux, tests de mouvement automatisés |
 | **4 — Publication PWA** | Nom, logo, icônes, écrans, 16 langues, licences, hors ligne, QA appareils | Installation et hors ligne OK ; poids initial ≤ 6 Mo |
-| **5 — Extensions** | W04, W05, défis sociaux, Zen, tenues, saisons | Selon retours joueurs |
+| **5 — Extensions** | Chapitres 2 à 5 de W01 à W03, W04, W05, défis sociaux, Zen, tenues, saisons | Selon retours joueurs |
+| **5 bis — Générateur** (avant les chapitres 2 à 5) | Tronçons, `npm run niveaux`, robot panda, écran des chapitres sur la carte (§ 10.11) | Le robot finit tous les niveaux faits main ; un chapitre généré est jugé agréable par des testeurs |
+| **6 — Vers 500 niveaux** | W06 à W10, une mise à jour par monde (§ 8.4) | 500 niveaux, tous vérifiés par le robot |
 
 ---
 
