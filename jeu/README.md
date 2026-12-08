@@ -2,7 +2,7 @@
 
 Nom de travail : Panda aventurier (c'est encore le nom des dossiers et du paquet).
 
-Version 0.36.0 · React + Vite (TypeScript) + Phaser 4 · écran d'accueil, introduction, monde 1 « Forêt des lucioles » (carte, ses neuf niveaux et le gardien), neuf niveaux du monde 2 « Grottes de cristal », neuf niveaux du monde 3 « Village perché », sons et musiques, fenêtres et boutons habillés, plein écran, fenêtre d'installation, jeu hors ligne (phases 0 à 2 du guide, en partie).
+Version 0.37.0 · React + Vite (TypeScript) + Phaser 4 · écran d'accueil, introduction, monde 1 « Forêt des lucioles » (carte, ses neuf niveaux et le gardien), monde 2 « Grottes de cristal » (ses neuf niveaux et le gardien Prismal), neuf niveaux du monde 3 « Village perché », sons et musiques, fenêtres et boutons habillés, plein écran, fenêtre d'installation, jeu hors ligne (phases 0 à 2 du guide, en partie).
 
 ## Lancer
 
@@ -70,6 +70,7 @@ En développement, `?niveau=w01-02` dans l'adresse ouvre directement un niveau (
 | W02-07 | Le couloir des échos | Cristaux-pilons (la colonne de cristal retournée, teintée framboise) : ils s'illuminent, tombent jusqu'au sol, remontent ; couloir en vague (fragment d'un saut sous un cristal au repos), pont de prisme sous un cristal, grande plateforme mobile sous deux cristaux, dalles sous un cristal, salle sous un sol secret (fragment) |
 | W02-08 | Le réseau des veines | Relais de lumière (le socle à lanterne du monde 2) : la lanterne les allume, une veine turquoise court jusqu'au prisme qui s'éveille quand tous ses relais brillent ; relais en hauteur atteints par les dalles lumineuses (fragment sur un bloc flottant), relais entre trois cristaux-pilons, salle sous un sol secret avec un relais (fragment), relais facultatif vers des dalles et une corniche (fragment) |
 | W02-09 | La cathédrale minérale | Séquence mixte avant le gardien : galerie de stalactites et Éclatillon, lac à la plateforme mobile (fragment d'un saut depuis elle) et pont de prisme, couloir de cristaux-pilons et ses deux relais, courant ascendant jusqu'à un plateau (fragment par une plateforme lumineuse) et vide à planer, salle ouverte par une stalactite (fragment), deux relais pour le dernier pont |
+| W02-10 | Le cœur de Prismal | Gardien à apaiser : sauter son coup de queue et sa roulade, s'écarter des stalactites qu'il fait tomber, puis faire résonner trois prismes avec la lanterne quand il s'effondre |
 | W03-01 | Les passerelles du matin | Village perché : passerelles de bois sur le vide, planches fragiles, plateforme suspendue, décor qui pend au premier plan |
 | W03-02 | Les ateliers du vent | Leviers et poulies : la plateforme suspendue à sa poulie attend son levier, puis monte ; nacelle qui roule sous un câble (moufle) ; échelle vers un grenier (fragment ; en haut, le panda prend pied, Bas le fait redescendre) ; corde jusqu'à une planche haute (fragment) ; longue nacelle ; plancher sous l'atelier (coffre du fragment) et échelle pour remonter ; roues dentées qui tournent |
 | W03-03 | Le marché suspendu | Nacelles qui roulent seules sous leurs câbles ; deux fois deux chemins : allée haute par une échelle (fragment) ou allée basse au Branchotin, corde et planches fragiles en haut (fragment) ou nacelle en bas ; nacelle qui monte au grenier (coffre du fragment) |

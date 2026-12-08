@@ -12,6 +12,7 @@ import { tuning } from '../tuning';
 import { readScreenProblem } from '../../ui/rotate';
 import { ensureAnims } from './anims';
 import { SylvandreFight } from './SylvandreFight';
+import { PrismalFight } from './PrismalFight';
 
 const DT = 1 / 60;
 const MAX_STEPS = 5;
@@ -291,7 +292,7 @@ export class LevelScene extends Phaser.Scene {
   private exit: { def: EntityDef; sprite: Phaser.GameObjects.Sprite; open: boolean; glow?: Phaser.GameObjects.Image } | null = null;
   private spikes: Spike[] = [];
   private art: ThemeArt = THEMES.forest;
-  private fight: SylvandreFight | null = null;
+  private fight: SylvandreFight | PrismalFight | null = null;
   private target: Target | null = null;
 
   private acc = 0;
@@ -356,7 +357,7 @@ export class LevelScene extends Phaser.Scene {
     this.hints = []; this.animals = []; this.waters = []; this.fight = null; this.target = null; this.mist = null;
     this.spikes = [];
     this.drops = 0;
-    this.art = THEMES[this.level.theme === 'arena' ? 'forest' : this.level.theme];
+    this.art = THEMES[this.level.theme === 'arena' ? this.level.arena?.art ?? 'forest' : this.level.theme];
     this.acc = 0; this.vigour = 3; this.collected = 0; this.bonusTotal = 0; this.hurts = 0; this.elapsed = 0;
     this.paused = false; this.finished = false; this.perfect = false; this.pendingRespawn = 0; this.lookAhead = 0;
 
@@ -398,13 +399,15 @@ export class LevelScene extends Phaser.Scene {
     this.debug = this.add.graphics().setDepth(Z.debug);
 
     if (this.level.boss) {
-      this.fight = new SylvandreFight(this, this.level, this.player, {
-        fx: (key, x, y, scale) => { this.fx(key, x, y, scale); },
-        sparks: (x, y, n) => this.sparks.explode(n, x * RS, y * RS),
-        puff: (x, y, n) => this.puff(x, y, n),
-        onProgress: (lit, total) => hud.set({ boss: { name: 'Sylvandre', lit, total } }),
+      const prismal = this.level.boss.kind === 'prismal';
+      const host = {
+        fx: (key: string, x: number, y: number, scale?: number) => { this.fx(key, x, y, scale); },
+        sparks: (x: number, y: number, n: number) => this.sparks.explode(n, x * RS, y * RS),
+        puff: (x: number, y: number, n: number) => this.puff(x, y, n),
+        onProgress: (lit: number, total: number) => hud.set({ boss: { name: prismal ? 'Prismal' : 'Sylvandre', lit, total } }),
         onAppeased: () => this.win(),
-      });
+      };
+      this.fight = prismal ? new PrismalFight(this, this.level, this.player, host) : new SylvandreFight(this, this.level, this.player, host);
     } else hud.set({ boss: null });
 
     this.applyView();
@@ -451,8 +454,8 @@ export class LevelScene extends Phaser.Scene {
 
   private buildBackground() {
     if (this.level.theme === 'arena') {
-      // Arène : une seule illustration, le pré sert de sol.
-      this.add.image(0, 0, 'bg_arena').setOrigin(0).setScrollFactor(0).setDisplaySize(VIEW_W * RS, VIEW_H * RS).setDepth(-100);
+      // Arène : une seule illustration ; le pré de Sylvandre sert de sol, les autres arènes dessinent le leur.
+      this.add.image(0, 0, this.level.arena?.bg ?? 'bg_arena').setOrigin(0).setScrollFactor(0).setDisplaySize(VIEW_W * RS, VIEW_H * RS).setDepth(-100);
       return;
     }
     const art = this.art;
@@ -485,7 +488,7 @@ export class LevelScene extends Phaser.Scene {
     const { cols, rows } = this.world;
     const art = this.art;
     const arena = this.level.theme === 'arena';
-    const isGround = (c: number, r: number) => !arena && c >= 0 && c < cols && r >= 0 && r < rows && this.world.code(c, r) === SOLID;
+    const isGround = (c: number, r: number) => (!arena || !!this.level.arena?.ground) && c >= 0 && c < cols && r >= 0 && r < rows && this.world.code(c, r) === SOLID;
 
     // Terre : rectangles les plus grands possibles, texture alignée sur le monde pour ne pas voir de coupure.
     const done = new Uint8Array(cols * rows);
@@ -835,6 +838,8 @@ export class LevelScene extends Phaser.Scene {
           break;
         }
         case 'prism': {
+          // Dans l'arène de Prismal, les prismes sont ceux du gardien (PrismalFight).
+          if (this.level.theme === 'arena') break;
           const glow = this.add.image(x, y - 44 * RS, 'glow').setBlendMode(Phaser.BlendModes.ADD).setDepth(Z.object - 0.1).setTint(0x7fe9ff).setAlpha(0).setScale(1.1);
           const sprite = this.add.sprite(x, y + 2, 'prism', 0).setOrigin(0.5, 256 / 260).setScale(0.62).setDepth(Z.object);
           this.prisms.push({ def, sprite, glow, on: false, timer: 0, wake: 0 });

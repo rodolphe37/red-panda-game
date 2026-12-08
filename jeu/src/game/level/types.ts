@@ -80,6 +80,9 @@ export type LevelData = {
   theme: 'forest' | 'caves' | 'village' | 'arena';
   /** Zones sombres derrière le décor : tunnels et grottes. */
   shades: { x: number; y: number; w: number; h: number }[];
-  /** Arène : le gardien à apaiser. */
-  boss?: { x: number; minX: number; maxX: number; groundY: number };
+  /** Arène : le gardien à apaiser (Sylvandre si `kind` est absent). */
+  boss?: { x: number; minX: number; maxX: number; groundY: number; kind?: 'sylvandre' | 'prismal' };
+  /** Arène d'un autre monde que la forêt : son illustration, le décor de son monde, et un sol dessiné si
+   *  l'illustration n'en montre pas. */
+  arena?: { bg: string; art: 'forest' | 'caves' | 'village'; ground?: boolean };
 };

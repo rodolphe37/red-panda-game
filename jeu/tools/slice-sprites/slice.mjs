@@ -16,7 +16,8 @@ function extract(img, labels, comp) {
   const w = comp.x1 - comp.x0 + 1, h = comp.y1 - comp.y0 + 1;
   const out = Buffer.alloc(w * h * 4);
   const members = new Set(comp.members);
-  let sx = 0, sw = 0;
+  let sx = 0, sw = 0, fx = 0, fw = 0;
+  const footY = h * 0.88;
   for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
     const p = (comp.y0 + y) * img.width + comp.x0 + x;
     // Les pixels faiblement opaques n'ont pas de label : on les garde s'ils touchent la pose (anti-crénelage).
@@ -26,8 +27,9 @@ function extract(img, labels, comp) {
     if (a < 8) continue;
     out.set(img.data.subarray(p * 4, p * 4 + 4), (y * w + x) * 4);
     sx += x * a; sw += a;
+    if (y >= footY) { fx += x * a; fw += a; }
   }
-  return { buf: out, w, h, cx: sw ? sx / sw : w / 2 };
+  return { buf: out, w, h, cx: sw ? sx / sw : w / 2, feetX: fw ? fx / fw : (sw ? sx / sw : w / 2) };
 }
 
 /** Mode grille : chaque case régulière devient une pose, avec toutes les composantes dont le centre y tombe.
@@ -54,6 +56,8 @@ const MAX_TEX = 4096;
 async function sliceSheet(sheet) {
   const file = path.join(REF_DIR, sheet.src);
   const img = await loadRGBA(file, sheet.crop);
+  // Voile presque invisible laissé par le générateur autour des poses : effacé sous ce seuil d'opacité.
+  if (sheet.alphaFloor) for (let k = 3; k < img.data.length; k += 4) if (img.data[k] < sheet.alphaFloor) img.data[k] = 0;
   // Feuilles prises dans un effet à halo : seuls les pixels vifs (saturés et assez clairs) restent, le halo pâle part.
   if (sheet.satKey) {
     const [s0, s1, v0, v1] = sheet.satKey;
@@ -125,7 +129,9 @@ async function sliceSheet(sheet) {
       left = Math.round(cw / 2 - e.cx * scale + (sheet.dx ?? 0));
       top = sheet.topY ?? 4;
     } else if (sheet.anchor === 'feet') {
-      left = sheet.alignX === 'left0' ? Math.round(cw / 2 - w0 / 2 + (sheet.dx ?? 0)) : Math.round(cw / 2 - e.cx * scale + (sheet.dx ?? 0));
+      // « feet » : les pieds (bas de la pose) restent au milieu de la case, même quand la queue ou les bras s'étirent.
+      const cx = sheet.alignX === 'feet' ? e.feetX : e.cx;
+      left = sheet.alignX === 'left0' ? Math.round(cw / 2 - w0 / 2 + (sheet.dx ?? 0)) : Math.round(cw / 2 - cx * scale + (sheet.dx ?? 0));
       top = Math.round((sheet.groundY ?? ch - 20) - sh);
     } else {
       left = Math.round((cw - sw) / 2); top = Math.round((ch - sh) / 2);

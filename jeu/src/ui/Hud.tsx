@@ -57,7 +57,7 @@ export function Hud() {
       </div>
 
       {boss && (
-        <div className="boss" aria-label={`${boss.name} : ${boss.lit} relais rallumés sur ${boss.total}`}>
+        <div className="boss" aria-label={`${boss.name} : ${boss.lit} ${boss.name === 'Prismal' ? 'prismes rallumés' : 'relais rallumés'} sur ${boss.total}`}>
           <b>{boss.name}</b>
           <span className="boss-pips">
             {Array.from({ length: boss.total }, (_, i) => <i key={i} className={i < boss.lit ? 'lit' : ''} />)}

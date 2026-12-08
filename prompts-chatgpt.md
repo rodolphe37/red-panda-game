@@ -1,6 +1,6 @@
 # Panda aventurier — Prompts de génération d'images, rangés par monde
 
-**Version 2.1 — 8 décembre 2026** · Compagnon du `GUIDE-COMPLET-panda-aventurier.md` (v2.40). v2.1 : chaque fiche porte en clair « ✅ DÉJÀ FAIT ET VALIDÉ » ou « ☐ À FAIRE », et la consigne 6 demande au générateur de ne jamais refaire une fiche validée · v2.0 : fichier réorganisé **par monde** pour l'objectif de 500 niveaux (guide § 8.4) : pour chaque monde, tout ce qu'il faut générer, dans l'ordre, avec un prompt complet par planche et le niveau qui en a besoin ; prompts complets des mondes 4 et 5 (jusqu'ici résumés) et des mondes 6 à 10 ; ennemis EN21 à EN60, gardiens G06 à G10, mini-gardiens MG01 à MG30, météo FX36 à FX45, pouvoirs FX31 à FX35, cœur du monde et arène finale de chaque monde · v1.9 : objectif de 500 niveaux sur dix mondes (guide § 8) : la carte globale C12 montre désormais dix contrées · v1.8 : deuxième tri de la phase 3 (§ 12.10 du guide, 31 images) : décor des grottes complet, décor du village perché complet, Éclatillon validé ; trois nouvelles références (R-VILLAGE, R-VILLAGE-FOND, R-CARTE) ; nouveaux prompts § 3.6 (cartes des mondes 2 et 3, voile de portail) ; trois leçons ajoutées · v1.7 : nouveau prompt O26, herse du rempart, pour remplacer la porte O14 du niveau 2 (§ 2.4) · v1.6 : icône d'application A03 validée, avec sa silhouette blanche pour les notifications (§ 12.9 du guide) · v1.5 : premier tri de la phase 3 (§ 12.8 du guide, 11 images des grottes de cristal) : terrain, plateformes, cristaux, portail et trois couches de parallaxe validés ; deux nouvelles références R-GROTTE et R-GROTTE-FOND ; prompts restants des grottes renforcés · v1.4 : § 2.11, treize prompts pour habiller toute l'interface (fenêtres, boutons, curseurs, barres, logo-titre) · v1.3 : la phase 2 est entièrement générée (tri du § 12.7 du guide : I02, I04, I06, I07, I08, A04, A19 image 2) · v1.2 : dossier `prompts-reference/` avec les 17 images à joindre, A12 + A14 validés, A19 corrigé (le panda ne porte la lanterne qu'à la dernière image), carte C06 retenue · v1.1 : statuts de la phase 2 mis à jour après le tri de 95 images (détail au § 12.6 du guide). Ce fichier ne contient que ce qu'il faut pour générer les images : les règles, puis un prompt complet par planche.
+**Version 2.3 — 8 décembre 2026** · Compagnon du `GUIDE-COMPLET-panda-aventurier.md` (v2.46). v2.3 : Prismal complet (G02-B à G02-J validés) ; prompts anglais complets de Brindacier G03-B à G03-J · v2.2 : concepts G02-A (Prismal) et G03-A (Brindacier) validés ; références R-PRISMAL et R-BRINDACIER pour leurs planches B à J · v2.1 : chaque fiche porte en clair « ✅ DÉJÀ FAIT ET VALIDÉ » ou « ☐ À FAIRE », et la consigne 6 demande au générateur de ne jamais refaire une fiche validée · v2.0 : fichier réorganisé **par monde** pour l'objectif de 500 niveaux (guide § 8.4) : pour chaque monde, tout ce qu'il faut générer, dans l'ordre, avec un prompt complet par planche et le niveau qui en a besoin ; prompts complets des mondes 4 et 5 (jusqu'ici résumés) et des mondes 6 à 10 ; ennemis EN21 à EN60, gardiens G06 à G10, mini-gardiens MG01 à MG30, météo FX36 à FX45, pouvoirs FX31 à FX35, cœur du monde et arène finale de chaque monde · v1.9 : objectif de 500 niveaux sur dix mondes (guide § 8) : la carte globale C12 montre désormais dix contrées · v1.8 : deuxième tri de la phase 3 (§ 12.10 du guide, 31 images) : décor des grottes complet, décor du village perché complet, Éclatillon validé ; trois nouvelles références (R-VILLAGE, R-VILLAGE-FOND, R-CARTE) ; nouveaux prompts § 3.6 (cartes des mondes 2 et 3, voile de portail) ; trois leçons ajoutées · v1.7 : nouveau prompt O26, herse du rempart, pour remplacer la porte O14 du niveau 2 (§ 2.4) · v1.6 : icône d'application A03 validée, avec sa silhouette blanche pour les notifications (§ 12.9 du guide) · v1.5 : premier tri de la phase 3 (§ 12.8 du guide, 11 images des grottes de cristal) : terrain, plateformes, cristaux, portail et trois couches de parallaxe validés ; deux nouvelles références R-GROTTE et R-GROTTE-FOND ; prompts restants des grottes renforcés · v1.4 : § 2.11, treize prompts pour habiller toute l'interface (fenêtres, boutons, curseurs, barres, logo-titre) · v1.3 : la phase 2 est entièrement générée (tri du § 12.7 du guide : I02, I04, I06, I07, I08, A04, A19 image 2) · v1.2 : dossier `prompts-reference/` avec les 17 images à joindre, A12 + A14 validés, A19 corrigé (le panda ne porte la lanterne qu'à la dernière image), carte C06 retenue · v1.1 : statuts de la phase 2 mis à jour après le tri de 95 images (détail au § 12.6 du guide). Ce fichier ne contient que ce qu'il faut pour générer les images : les règles, puis un prompt complet par planche.
 
 ---
 
@@ -66,6 +66,8 @@
 | R-VILLAGE | `R-VILLAGE__W03-01-02_terrain-passerelles_12_v2.png` | Tout ce qui reste à générer pour le village perché : bois miel, laiton, cordages, échelle | `02-objets-decors-ui/W03-01-02_terrain-passerelles_12_v2.png` |
 | R-VILLAGE-FOND | `R-VILLAGE-FOND__W03-13_couche3-mid-far_v2.png` | Ambiance et couleurs du village : carte du monde 3 | `02-objets-decors-ui/W03-13_couche3-mid-far_v2.png` |
 | R-CARTE | `R-CARTE__C06_carte-foret_16x9_v2.png` | Cartes des mondes 2 et 3 : même vue, même sentier à dix emplacements | `02-objets-decors-ui/C06_carte-foret_16x9_v2.png` |
+| R-PRISMAL | `R-PRISMAL__G02_prismal_concept_v2.png` | Planches G02-B à G02-J | `06-ennemis/G02_prismal_concept_v2.png` |
+| R-BRINDACIER | `R-BRINDACIER__G03_brindacier_concept_v2.png` | Planches G03-B à G03-J | `06-ennemis/G03_brindacier_concept_v2.png` |
 
 **R-ENNEMI** désigne les deux images R-ENNEMI-1 puis R-ENNEMI-2, dans cet ordre.
 
@@ -89,8 +91,8 @@ Compte des fiches (une fiche = une ou plusieurs demandes) : « Validées » = �
 | Monde | Validées | À faire, chapitre 1 | À faire, chapitres 2 à 5 |
 |---|---|---|---|
 | Monde 1 — Forêt des lucioles (W01) | 45 | 1 | 8 |
-| Monde 2 — Grottes de cristal (W02) | 9 | 7 | 8 |
-| Monde 3 — Village perché (W03) | 7 | 7 | 8 |
+| Monde 2 — Grottes de cristal (W02) | 11 | 5 | 8 |
+| Monde 3 — Village perché (W03) | 8 | 6 | 8 |
 | Monde 4 — Îles-nuages (W04) | 0 | 20 | 8 |
 | Monde 5 — Marais lunaire (W05) | 0 | 18 | 8 |
 | Monde 6 — Dunes chantantes (W06) | 0 | 19 | 8 |
@@ -1011,28 +1013,29 @@ L'image jointe montre des effets lumineux de mon jeu de plateforme 2D sur fond n
 
 L'arène (W02-15) est déjà validée : voir le décor du chapitre 1 plus haut.
 
-### G02-A — Prismal, concept · ☐ À FAIRE
+### G02-A — Prismal, concept · ✅ DÉJÀ FAIT ET VALIDÉ
+**Résultat (tri du 8 déc. 2026, § 12.11 du guide) :** `06-ennemis/G02_prismal_concept_v2.png`, devenu la référence R-PRISMAL. Généré avec la version anglaise du prompt, en joignant R-PANDA, R-SYLVANDRE puis le kit du monde.
 **Sert à :** W02-10 (première rencontre) et W02-50 (apaisement final)
 **Joindre :** R-PANDA, puis R-ENNEMI-1
 ```text
 La première image jointe montre le héros de mon jeu de plateforme 2D, un petit panda roux en peluche ; la seconde montre un ennemi escargot de mousse. Sers-t'en uniquement comme références d'échelle et de rendu 3D doux, peluche et feutré, avec une lumière venant du haut à gauche ; ne dessine ni le panda ni l'escargot, et ignore leur fond. Crée le gardien du monde des grottes de cristal, Prismal : un grand lézard-géode aux plaques minérales violettes et turquoise, une queue de cristaux, des yeux prismatiques, un cœur de cristal éteint dans la poitrine, environ trois fois plus haut que le panda roux. Désorienté et triste plutôt que méchant, doux et lisible. Montre trois vues côte à côte à la même échelle, posées sur la même ligne de sol invisible : de face, de profil strict tourné vers la droite, et de trois quarts. Aucune lueur ni effet lumineux dessiné hors de son corps. Aucune ressemblance avec un personnage de Nintendo ou de Sega. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
 ```
 
-### G02-B à G02-J — Prismal, animations · ☐ À FAIRE (une planche par ligne)
+### G02-B à G02-J — Prismal, animations · ✅ DÉJÀ FAIT ET VALIDÉ (une planche par ligne)
 **Sert à :** W02-10 (première rencontre) et W02-50 (apaisement final)
-**Joindre :** le concept G02-A validé. Remplacer `[PLANCHE]` par le texte de la ligne (pour J, remplacer aussi « Vu strictement de profil… grille régulière » par « Vue de face »).
+**Joindre :** R-PRISMAL (le concept G02-A validé). Remplacer `[PLANCHE]` par le texte de la ligne (pour J, remplacer aussi « Vu strictement de profil… grille régulière » par « Vue de face »).
 
 | Planche | `[PLANCHE]` | Statut |
 |---|---|---|
-| B | 6 images d'attente qui respire, en boucle | ☐ à faire |
-| C | 8 images de marche lente et lourde vers la droite | ☐ à faire |
-| D | 4 images d'avertissement clair avant une attaque : il se cabre et ses plaques se hérissent | ☐ à faire |
-| E | 6 images d'attaque de phase 1 : il balaie le sol de sa queue de cristaux | ☐ à faire |
-| F | 6 images d'attaque de phase 2 : il frappe le sol et fait jaillir des cristaux | ☐ à faire |
-| G | 6 images d'attaque de phase 3 : il se roule en boule et roule vers l'avant | ☐ à faire |
-| H | 4 images de récupération : allongé, essoufflé, plaques ternies | ☐ à faire |
-| I | 6 images d'apaisement : son cœur de cristal se rallume et ses plaques brillent doucement | ☐ à faire |
-| J | 1 grand portrait amical et souriant, tête et épaules, apaisé | ☐ à faire |
+| B | 6 images d'attente qui respire, en boucle | ✅ `G02-B_prismal_attente_6_v2.gif` (GIF animé, 482 × 543, 0,4 s par image) et sa planche `…_v2.png` (6 images sur une ligne) |
+| C | 8 images de marche lente et lourde vers la droite | ✅ `G02-C_prismal_marche_8_v2.png` (2e essai, grille 4 × 2 en 1280 × 720 ; le prompt anglais décrit la position des jambes image par image) |
+| D | 4 images d'avertissement clair avant une attaque : il se cabre et ses plaques se hérissent | ✅ `G02-D_prismal_avertissement_4_v2.png` (1280 × 720, une ligne) |
+| E | 6 images d'attaque de phase 1 : il balaie le sol de sa queue de cristaux | ✅ `G02-E_prismal_balayage-queue_6_v2.png` (1280 × 720, grille 3 × 2 ; la queue balaie derrière lui, le jeu le fait se retourner) |
+| F | 6 images d'attaque de phase 2 : il frappe le sol et fait jaillir des cristaux | ✅ `G02-F_prismal_frappe-sol_6_v2.png` (1280 × 720, grille 3 × 2 ; Prismal seul, le jeu dessine les cristaux qui jaillissent ; image 2 écartée) |
+| G | 6 images d'attaque de phase 3 : il se roule en boule et roule vers l'avant | ✅ `G02-G_prismal_roulade_6_v2.png` (1280 × 720, grille 3 × 2 ; seules les quatre boules, images 2 à 5, servent) |
+| H | 4 images de récupération : allongé, essoufflé, plaques ternies | ✅ `G02-H_prismal_recuperation_4_v2.gif` (GIF animé, 418 × 941, 0,3 s par image) et sa planche `…_v2.png` (4 images sur une ligne) |
+| I | 6 images d'apaisement : son cœur de cristal se rallume et ses plaques brillent doucement | ✅ `G02-I_prismal_apaisement_6_v2.png` (1280 × 720, grille 3 × 2 ; cœur turquoise ; il finit debout sur ses quatre pattes) |
+| J | 1 grand portrait amical et souriant, tête et épaules, apaisé | ✅ `G02-J_prismal_portrait_v2.png` (1024 × 1024, de face, cœur turquoise) |
 
 ```text
 L'image jointe est le concept de Prismal, un gardien de mon jeu de plateforme 2D. Garde exactement ce personnage, ses proportions, ses couleurs et son rendu peluche feutré. Vu strictement de profil, tourné vers la droite, même taille et même ligne de sol invisible dans chaque case, grille régulière : [PLANCHE]. Majestueux, désorienté plutôt que méchant, lisible. Aucune lueur ni effet dessiné hors de son corps. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
@@ -1283,7 +1286,8 @@ L'image jointe montre un objet en bois et bronze de mon jeu de plateforme 2D ; s
 
 L'arène (W03-15) est déjà validée : voir le décor du chapitre 1 plus haut.
 
-### G03-A — Brindacier, concept · ☐ À FAIRE
+### G03-A — Brindacier, concept · ✅ DÉJÀ FAIT ET VALIDÉ
+**Résultat (tri du 8 déc. 2026, § 12.11 du guide) :** `06-ennemis/G03_brindacier_concept_v2.png`, devenu la référence R-BRINDACIER. Généré avec la version anglaise du prompt, en joignant R-PANDA, R-SYLVANDRE puis le kit du monde.
 **Sert à :** W03-10 (première rencontre) et W03-50 (apaisement final)
 **Joindre :** R-PANDA, puis R-ENNEMI-1
 ```text
@@ -1292,7 +1296,7 @@ La première image jointe montre le héros de mon jeu de plateforme 2D, un petit
 
 ### G03-B à G03-J — Brindacier, animations · ☐ À FAIRE (une planche par ligne)
 **Sert à :** W03-10 (première rencontre) et W03-50 (apaisement final)
-**Joindre :** le concept G03-A validé. Remplacer `[PLANCHE]` par le texte de la ligne (pour J, remplacer aussi « Vu strictement de profil… grille régulière » par « Vue de face »).
+**Joindre :** R-BRINDACIER (le concept G03-A validé). Remplacer `[PLANCHE]` par le texte de la ligne (pour J, remplacer aussi « Vu strictement de profil… grille régulière » par « Vue de face »).
 
 | Planche | `[PLANCHE]` | Statut |
 |---|---|---|
@@ -1309,6 +1313,28 @@ La première image jointe montre le héros de mon jeu de plateforme 2D, un petit
 ```text
 L'image jointe est le concept de Brindacier, un gardien de mon jeu de plateforme 2D. Garde exactement ce personnage, ses proportions, ses couleurs et son rendu peluche feutré. Vu strictement de profil, tourné vers la droite, même taille et même ligne de sol invisible dans chaque case, grille régulière : [PLANCHE]. Majestueux, désorienté plutôt que méchant, lisible. Aucune lueur ni effet dessiné hors de son corps. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
 ```
+
+**Version anglaise, prompt complet par planche** (8 déc. 2026 ; à utiliser sur les autres sites, en joignant R-BRINDACIER ; format paysage 16:9, sauf J en carré 1:1). Toutes commencent par ce préambule, à recopier tel quel :
+
+```text
+The attached image is the concept of Brindacier, a guardian of my 2D platformer, shown in three views. Keep exactly this character: an automaton owl of honey-coloured wood and brass, its proportions, its mechanical owl head, its cream canvas wings on wooden frames, its brass rivets, the visible gears in its body and its heart-shaped lantern with a brass grid, with the same soft plush felted rendering and light coming from the top left. Draw it only in strict profile facing right, like the middle view, and ignore the background.
+```
+
+et finissent par : « The head stays in strict profile and never turns toward the viewer. Majestic, disoriented and sad rather than mean. Its lantern heart stays dull and unlit. No glow or effect drawn outside its body, no violet, no bright blue. True transparent background (alpha channel), no drawn checkerboard, no shadow, no motion lines, no text, no logo. » Entre les deux :
+
+| Planche | Partie propre |
+|---|---|
+| B | Create a sheet of 6 frames of a looping idle animation: Brindacier stands still and breathes slowly like a machine, its chest rising and falling, the gears in its body turning a little from frame to frame, the tips of its folded wings lifting very slightly, its head tilting gently; the last frame leads smoothly back to the first. Its feet stay in place. Same size and same invisible ground line in every cell, regular grid of 3 columns and 2 rows. |
+| C | Create a looping flight cycle of 8 frames: Brindacier flies slowly to the right, legs tucked under its body, with big, clearly visible wing beats. The wings must be in a different position in every frame: 1. wings raised high above its back; 2. wings coming down, halfway; 3. wings level, spread wide; 4. wings at their lowest, below its body; 5. wings starting to rise, folded a little; 6. wings rising, halfway; 7. wings nearly at the top; 8. wings at the top, leading back to frame 1. The body bobs up slightly when the wings push down and the gears keep turning. It flies in place: it does not move across the frame. Regular grid of 4 columns and 2 rows. No feathers flying off. |
+| D | Create a sheet of 4 frames of a clear warning before an attack: 1. it notices something ahead, its head lifting, its ear tufts rising; 2. it starts to open its canvas wings; 3. its wings spread wide open and raised, the gears clearly turning faster; 4. the full pose held at its peak, wings fully spread, body leaning forward, eyes wide open, beak open in a silent cry. Its feet stay in place, same ground line, grid of 4 columns and 1 row. No symbols. |
+| E | Create a sheet of 6 frames of an attack: Brindacier dives down in a glide. 1. flying, wings raised, it looks down ahead; 2. it folds its wings halfway back and tips its body forward; 3. it dives steeply down to the right, wings swept back, legs tucked, body tilted about 45 degrees; 4. bottom of the dive, body almost level, wings spread wide, talons stretched forward, the moment of impact; 5. it pulls up, body tilted upward, wings beating down hard; 6. flying level again, wings raised. It dives in place: its body stays near the centre of each cell. Grid of 3 columns and 2 rows. No wind, no feathers flying off. (Ici « profile facing right » sans « strict ».) |
+| F | Create a sheet of 6 frames of an attack: it stands firmly and blows a gust forward with one huge wing beat. 1. it plants its feet and leans back; 2. both wings raised high behind its back, fully open; 3. it starts to sweep its wings forward; 4. wings sweep hard forward in front of its body, fully stretched toward the right, the moment of the gust; 5. wings stay forward, the canvas still billowing; 6. it folds its wings back to rest. Feet planted, same ground line, grid of 3 columns and 2 rows. Draw only Brindacier: no wind, no air swirls, no leaves, no dust. |
+| G | Create a sheet of 6 frames of an attack: it throws a brass gear that will roll along the ground. 1. it reaches to its side, where a spare brass gear hangs; 2. it holds the gear, a brass wheel the size of its head, and brings its arm back; 3. arm pulled far back, body twisted, the gear behind it; 4. it swings its arm forward and down, the gear about to leave its hand; 5. the hand open and empty at the end of the throw, no gear visible anymore; 6. it straightens back up. Feet planted, same ground line, grid of 3 columns and 2 rows. Do not draw the thrown gear after it leaves the hand: the game draws it. |
+| H | Create a looping sheet of 4 frames of recovery: it is exhausted and has slumped down, sitting on the ground, legs folded, wings drooping open on the ground on each side, head hanging low, eyes half closed; its gears have stopped and its wood looks dull. Its chest rises and falls slowly, its head nods a little; the last frame leads back to the first. Same place, same ground line, grid of 4 columns and 1 row. Vulnerable and sad, not mean. No sweat drops, no symbols, no smoke. |
+| I | Create a sheet of 6 frames of appeasement: 1. it sits slumped, wings drooping, gears stopped, lantern heart dull; 2. a soft warm amber light appears inside its lantern heart; 3. the light grows, the gears start turning again, it lifts its head; 4. it rises onto its feet; 5. it stands upright and folds its wings neatly; 6. it stands calm and peaceful, eyes gentle, a small smile, its lantern heart glowing warm amber. The light stays inside its lantern heart, behind the brass grid. Grid of 3 columns and 2 rows. Gentle and relieved. No rays, no sparkles. (Ici le cœur s'allume : retirer « Its lantern heart stays dull and unlit ».) |
+| J | Portrait, carré 1:1, sans le préambule de profil : « Create one large friendly portrait of Brindacier, seen from the front: head and shoulders, centred, a warm and peaceful smile, gentle eyes, the tops of its cream canvas wings visible behind its shoulders, a few gears turning in its chest, and its heart-shaped lantern glowing a soft warm amber behind its brass grid. Appeased and kind, no longer sad. The light stays inside its lantern heart. No rays, no sparkles, no glow outside its body, no violet, no bright blue. True transparent background, no shadow, no text, no logo. » |
+
+**Leçons de Prismal reprises ici :** garder exactement les détails du concept (sinon ils s'aplatissent), tête toujours de profil, chaque image décrite une par une (sinon la marche ne fait qu'un pas), gardien sur place, aucun effet hors du corps (le jeu dessine projectiles et zones de danger).
 
 ### C08 — Carte du village perché · ✅ DÉJÀ FAIT ET VALIDÉ
 **Résultat (8 déc. 2026) :** `02-objets-decors-ui/C08_carte-village_16x9_v3.png`, en jeu depuis la 0.16.0 : neuf plateformes rondes et l'atelier du gardien, faite avec le prompt « C08 bis » ci-dessous. Le premier essai, `C08_carte-village_16x9_v2_8-emplacements.png`, n'avait que huit emplacements.

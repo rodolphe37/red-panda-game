@@ -151,6 +151,25 @@ SHEETS.push(
   sylv('sylv_appease', 'G01-I_sylvandre_apaisement_6_v2.png', 0.9, { cell: [480, 460], meta: { fps: 5, loop: false } }),
 );
 
+// Prismal : hauteur debout ≈ 350 px. Les pieds restent au milieu de la case (« feet ») : la queue s'étire vers l'arrière
+// sans faire glisser le corps. Voile presque invisible autour des poses : effacé sous 40 d'opacité.
+const prism = (key, src, scale, extra = {}) => ({
+  key, src: EN + src, out: 'characters/guardians/' + key, cell: [640, 460], anchor: 'feet', alignX: 'feet', groundY: 452,
+  minArea: 20000, alphaFloor: 40, scale, pack: 'boss2', meta: { fps: 8, loop: false }, ...extra,
+});
+SHEETS.push(
+  prism('prism_idle', 'G02-B_prismal_attente_6_v2.png', 0.707),
+  prism('prism_walk', 'G02-C_prismal_marche_8_v2.png', 1.136),
+  prism('prism_warn', 'G02-D_prismal_avertissement_4_v2.png', 0.956),
+  prism('prism_tail', 'G02-E_prismal_balayage-queue_6_v2.png', 1.07),
+  // Image 2 écartée : le corps y pivote de trois quarts.
+  prism('prism_slam', 'G02-F_prismal_frappe-sol_6_v2.png', 1.06, { pick: [0, 2, 3, 4, 5] }),
+  // Seules les quatre boules ; accroupi et assis de trois quarts (images 1 et 6) écartés.
+  prism('prism_roll', 'G02-G_prismal_roulade_6_v2.png', 1.06, { pick: [1, 2, 3, 4], cell: [400, 460] }),
+  prism('prism_recover', 'G02-H_prismal_recuperation_4_v2.png', 0.945),
+  prism('prism_appease', 'G02-I_prismal_apaisement_6_v2.png', 1.06),
+);
+
 // Interface (React) : bandes d'icônes.
 const ui = (key, src, cell, extra = {}) => ({ key, src: OB + src, out: 'shared/ui/' + key, cell, anchor: 'center', minArea: 8000, pack: 'dom', meta: {}, ...extra });
 SHEETS.push(
@@ -175,6 +194,8 @@ IMAGES.push(
   { key: 'bg_arena', src: OB + 'W01-15_arene-sylvandre_fond_16x9_v2.png', height: 1080, jpg: true, pack: 'boss', out: 'worlds/w01/bg_arena' },
   { key: 'map_w01', src: OB + 'C06_carte-foret_16x9_v2.png', height: 900, jpg: true, pack: 'dom', out: 'shared/ui/map_w01' },
   { key: 'sylv_portrait', src: EN + 'G01-J_sylvandre_portrait_v2.png', height: 420, pack: 'dom', out: 'shared/ui/sylv_portrait' },
+  { key: 'prism_portrait', src: EN + 'G02-J_prismal_portrait_v2.png', height: 420, pack: 'dom', out: 'shared/ui/prism_portrait' },
+  { key: 'bg_arena_w02', src: OB + 'W02-15_arene-prismal_fond_16x9_v2.png', height: 1080, jpg: true, pack: 'boss2', out: 'worlds/w02/bg_arena' },
   // Illustrations : écran de chargement (paysage et portrait), panda des écrans de réussite et de pause.
   { key: 'loading_16x9', src: IL + 'A05_chargement_16x9_v2.png', height: 900, jpg: true, pack: 'dom', out: 'shared/ui/loading_16x9' },
   { key: 'loading_9x16', src: IL + 'A05_chargement_9x16_v2.png', height: 1280, jpg: true, pack: 'dom', out: 'shared/ui/loading_9x16' },

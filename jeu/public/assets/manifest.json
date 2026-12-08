@@ -772,6 +772,78 @@
       "frameWidth": 320,
       "frameHeight": 232,
       "frames": 4
+    },
+    "prism_idle": {
+      "file": "assets/characters/guardians/prism_idle.webp",
+      "frameWidth": 640,
+      "frameHeight": 460,
+      "frames": 6,
+      "pack": "boss2",
+      "fps": 8,
+      "loop": false
+    },
+    "prism_walk": {
+      "file": "assets/characters/guardians/prism_walk.webp",
+      "frameWidth": 640,
+      "frameHeight": 460,
+      "frames": 8,
+      "pack": "boss2",
+      "fps": 8,
+      "loop": false
+    },
+    "prism_warn": {
+      "file": "assets/characters/guardians/prism_warn.webp",
+      "frameWidth": 640,
+      "frameHeight": 460,
+      "frames": 4,
+      "pack": "boss2",
+      "fps": 8,
+      "loop": false
+    },
+    "prism_tail": {
+      "file": "assets/characters/guardians/prism_tail.webp",
+      "frameWidth": 640,
+      "frameHeight": 460,
+      "frames": 6,
+      "pack": "boss2",
+      "fps": 8,
+      "loop": false
+    },
+    "prism_slam": {
+      "file": "assets/characters/guardians/prism_slam.webp",
+      "frameWidth": 640,
+      "frameHeight": 460,
+      "frames": 5,
+      "pack": "boss2",
+      "fps": 8,
+      "loop": false
+    },
+    "prism_roll": {
+      "file": "assets/characters/guardians/prism_roll.webp",
+      "frameWidth": 400,
+      "frameHeight": 460,
+      "frames": 4,
+      "pack": "boss2",
+      "fps": 8,
+      "loop": false
+    },
+    "prism_recover": {
+      "file": "assets/characters/guardians/prism_recover.webp",
+      "frameWidth": 640,
+      "frameHeight": 460,
+      "frames": 4,
+      "pack": "boss2",
+      "fps": 8,
+      "loop": false
+    },
+    "prism_appease": {
+      "file": "assets/characters/guardians/prism_appease.webp",
+      "frameWidth": 640,
+      "frameHeight": 460,
+      "frames": 6,
+      "pack": "boss2",
+      "fps": 8,
+      "loop": false
     }
   },
   "images": {
@@ -1098,6 +1170,18 @@
       "file": "assets/worlds/w02/ground_under.webp",
       "width": 221,
       "height": 44
+    },
+    "prism_portrait": {
+      "file": "assets/shared/ui/prism_portrait.webp",
+      "width": 420,
+      "height": 420,
+      "pack": "dom"
+    },
+    "bg_arena_w02": {
+      "file": "assets/worlds/w02/bg_arena.webp",
+      "width": 1919,
+      "height": 1080,
+      "pack": "boss2"
     }
   }
 }

@@ -9,6 +9,7 @@ export class LevelBuilder {
   spawn = { x: 0, y: 0 };
   theme: LevelData['theme'] = 'forest';
   boss: LevelData['boss'];
+  arena: LevelData['arena'];
   readonly shades: LevelData['shades'] = [];
 
   readonly id: string;
@@ -149,7 +150,7 @@ export class LevelBuilder {
   build(): LevelData {
     return {
       id: this.id, name: this.name, cols: this.cols, rows: this.rows, grid: this.grid,
-      platforms: this.platforms, entities: this.entities, spawn: this.spawn, theme: this.theme, shades: this.shades, boss: this.boss,
+      platforms: this.platforms, entities: this.entities, spawn: this.spawn, theme: this.theme, shades: this.shades, boss: this.boss, arena: this.arena,
     };
   }
 }

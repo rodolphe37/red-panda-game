@@ -20,6 +20,7 @@ import { buildW0206 } from './w02-06';
 import { buildW0207 } from './w02-07';
 import { buildW0208 } from './w02-08';
 import { buildW0209 } from './w02-09';
+import { buildW0210 } from './w02-10';
 import { buildW0301 } from './w03-01';
 import { buildW0302 } from './w03-02';
 import { buildW0303 } from './w03-03';
@@ -81,6 +82,8 @@ export const LEVELS: LevelInfo[] = [
     intro: 'Allume les relais : leurs veines de lumière réveillent les prismes au loin' },
   { id: 'w02-09', name: 'La cathédrale minérale', world: 2, slot: 9, build: buildW0209,
     intro: 'Tout ce que les grottes t\'ont appris : stalactites, prismes, relais, courants et cristaux' },
+  { id: 'w02-10', name: 'Le cœur de Prismal', world: 2, slot: 10, build: buildW0210, packs: ['boss2'], guardian: true,
+    intro: 'Esquive ses gestes ; quand Prismal s\'effondre, fais résonner un prisme avec la lanterne' },
   { id: 'w03-01', name: 'Les passerelles du matin', world: 3, slot: 1, build: buildW0301 },
   { id: 'w03-02', name: 'Les ateliers du vent', world: 3, slot: 2, build: buildW0302,
     intro: 'Actionne les leviers : les poulies mettent plateformes et nacelles en marche' },

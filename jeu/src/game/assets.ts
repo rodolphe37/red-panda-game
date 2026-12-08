@@ -1,7 +1,7 @@
 // Manifeste produit par tools/slice-sprites (public/assets/manifest.json).
 
-/** `boss` : chargé seulement à l'entrée de l'arène. `dom` : utilisé par l'interface React, jamais chargé par Phaser. */
-export type Pack = 'boss' | 'dom';
+/** `boss`, `boss2` : chargés seulement à l'entrée de l'arène (Sylvandre, Prismal). `dom` : utilisé par l'interface React, jamais chargé par Phaser. */
+export type Pack = 'boss' | 'boss2' | 'dom';
 export type SpriteEntry = {
   file: string; frameWidth: number; frameHeight: number; frames: number; fps?: number; loop?: boolean; pack?: Pack;
   /** Position horizontale du corps dans la cellule (0 à 1) quand il n'est pas au centre. */

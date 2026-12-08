@@ -62,6 +62,17 @@ const ANIMS: [string, string, number[], number, boolean][] = [
   ['sylv_recover', 'sylv_recover', range(0, 3), 6, false],
   ['sylv_rise', 'sylv_recover', [3, 2, 1, 0], 9, false],
   ['sylv_appease', 'sylv_appease', range(0, 5), 4, false],
+  ['prism_idle', 'prism_idle', range(0, 5), 5, true],
+  ['prism_walk', 'prism_walk', range(0, 7), 8, true],
+  ['prism_warn', 'prism_warn', range(0, 3), 6, false],
+  ['prism_tail', 'prism_tail', range(0, 5), 8, false],
+  ['prism_slam', 'prism_slam', range(0, 4), 8, false],
+  ['prism_curl', 'prism_slam', [1, 2], 10, false],
+  ['prism_roll', 'prism_roll', range(0, 3), 12, true],
+  ['prism_uncurl', 'prism_slam', [3, 4], 9, false],
+  ['prism_recover', 'prism_recover', [0, 1, 2, 3, 2, 1], 4, true],
+  ['prism_rise', 'prism_slam', [2, 3, 4], 9, false],
+  ['prism_appease', 'prism_appease', range(0, 5), 4, false],
 ];
 
 /** Crée les animations dont la planche est chargée. Rappelée après le chargement d'un lot (gardien). */

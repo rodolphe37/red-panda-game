@@ -69,8 +69,9 @@ export class SylvandreFight {
     this.width = level.cols * 48;
     this.manifest = scene.registry.get('manifest') as Manifest;
     this.x = this.prevX = this.boss.x;
+    // Le gardien passe derrière les plateformes (profondeur 3) : le panda qui s'y tient reste devant lui, comme elles.
     this.marker = scene.add.graphics().setDepth(7);
-    this.sprite = scene.add.sprite(this.x * RS, this.boss.groundY * RS, 'sylv_walk', 0).setOrigin(0.5, FOOT).setScale(SCALE).setDepth(8);
+    this.sprite = scene.add.sprite(this.x * RS, this.boss.groundY * RS, 'sylv_walk', 0).setOrigin(0.5, FOOT).setScale(SCALE).setDepth(2.5);
     for (const def of level.entities) {
       if (def.type !== 'relay') continue;
       const glow = scene.add.image(def.x * RS, (def.y - 40) * RS, 'glow').setBlendMode(Phaser.BlendModes.ADD).setDepth(4).setAlpha(0);

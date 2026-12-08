@@ -2,6 +2,13 @@ import { commands, hud, useHud } from '../game/store';
 import { Card } from './Card';
 import { Distinctions, Sprite } from './Sprite';
 import { formatTime, uiUrl } from './util';
+import { levelInfo } from '../game/level';
+
+/** Gardien de chaque monde : nom et portrait de l'écran de fin. */
+const GUARDIANS: Record<number, { name: string; portrait: string }> = {
+  1: { name: 'Sylvandre', portrait: 'sylv_portrait' },
+  2: { name: 'Prismal', portrait: 'prism_portrait' },
+};
 
 export function Overlays() {
   const paused = useHud(s => s.paused);
@@ -14,15 +21,16 @@ export function Overlays() {
 
   if (results) {
     const g = results.guardian;
+    const guardian = GUARDIANS[levelInfo(results.levelId)?.world ?? 1] ?? GUARDIANS[1];
     const got = [true, g ? results.hurts <= 1 : results.fragments === 3, results.hurts === 0];
     const labels = g
-      ? ['Apaiser Sylvandre', 'Un dégât au plus', 'Défi : sans dégât']
+      ? [`Apaiser ${guardian.name}`, 'Un dégât au plus', 'Défi : sans dégât']
       : ['Terminer le niveau', 'Trouver les 3 fragments', 'Défi : sans dégât'];
     return (
       <div className="overlay">
         <div className="card-wrap">
-        <img className="card-art left" src={uiUrl(g ? 'sylv_portrait' : 'panda_success')} alt="" />
-        <Card title={g ? 'Sylvandre est apaisé' : 'Niveau terminé'}>
+        <img className="card-art left" src={uiUrl(g ? guardian.portrait : 'panda_success')} alt="" />
+        <Card title={g ? `${guardian.name} est apaisé` : 'Niveau terminé'}>
           <p className="sub">{results.levelName}</p>
           <Distinctions got={got} className="big" />
           <ul className="results">
