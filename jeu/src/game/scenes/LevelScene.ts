@@ -1373,10 +1373,16 @@ export class LevelScene extends Phaser.Scene {
 
   // ───────────────────────── Boucle ─────────────────────────
 
-  update(_time: number, deltaMs: number) {
+  update(_time: number, smoothedMs: number) {
     if (input.consume('pause') && !this.finished) this.setPaused(!this.paused);
     if (this.paused) { input.clearPresses(); return; }
 
+    // Temps réellement écoulé depuis l'image précédente, pas la moyenne des dix dernières que Phaser donne par défaut :
+    // un téléphone (90 ou 120 images/s) saute des images de temps en temps, et avec la moyenne le décor avançait d'autant
+    // à une image en retard qu'à une image à l'heure, puis rattrapait, d'où une saccade du défilement (jusqu'à 9,6 px
+    // d'écart, contre 1,4 px avec le temps réel). La moyenne ne sert que si le temps réel manque.
+    const raw = this.game.loop.rawDelta;
+    const deltaMs = raw > 0 ? raw : smoothedMs;
     this.acc += Math.min(deltaMs, 100) / 1000;
     let steps = 0;
     while (this.acc >= DT && steps < MAX_STEPS) {
