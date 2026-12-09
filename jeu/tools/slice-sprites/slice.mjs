@@ -106,7 +106,8 @@ async function sliceSheet(sheet) {
   // Retouches de teinte (HSV) faites avant le découpage.
   // `eraseHue` [h0, h1] : efface les pixels de cette plage de teinte (la pointe framboise d'une stalactite, pour ne garder
   // que son morceau de plafond). `recolor` : fait tourner la teinte d'une plage vers `to`, en gardant clair et ombre
-  // (cristal turquoise passé au framboise des dangers), avec saturation et clarté multipliées au besoin.
+  // (cristal turquoise passé au framboise des dangers), avec saturation et clarté multipliées au besoin. Avec `shift` au
+  // lieu de `to`, la teinte tourne de tant de degrés et garde ses nuances (une planche plus jaune remise au vert des autres).
   if (sheet.eraseHue || sheet.recolor) {
     const inHue = (h, [h0, h1]) => (h0 <= h1 ? h >= h0 && h <= h1 : h >= h0 || h <= h1);
     for (let k = 0; k < img.data.length; k += 4) {
@@ -121,7 +122,7 @@ async function sliceSheet(sheet) {
       for (const rc of sheet.recolor ?? []) {
         if (!inHue(h, rc.hue) || sat < (rc.sat?.[0] ?? 0.2) || sat > (rc.sat?.[1] ?? 1) || val < (rc.val?.[0] ?? 0) || val > (rc.val?.[1] ?? 1)) continue;
         const s2 = Math.min(1, sat * (rc.satMul ?? 1)), v2 = Math.min(1, val * (rc.valMul ?? 1));
-        const c = v2 * s2, hh = rc.to / 60, x = c * (1 - Math.abs(hh % 2 - 1)), m = v2 - c;
+        const c = v2 * s2, hh = (rc.shift !== undefined ? (h + rc.shift + 360) % 360 : rc.to) / 60, x = c * (1 - Math.abs(hh % 2 - 1)), m = v2 - c;
         const [r1, g1, b1] = hh < 1 ? [c, x, 0] : hh < 2 ? [x, c, 0] : hh < 3 ? [0, c, x] : hh < 4 ? [0, x, c] : hh < 5 ? [x, 0, c] : [c, 0, x];
         img.data[k] = Math.round((r1 + m) * 255); img.data[k + 1] = Math.round((g1 + m) * 255); img.data[k + 2] = Math.round((b1 + m) * 255);
         break;

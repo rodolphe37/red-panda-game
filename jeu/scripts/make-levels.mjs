@@ -11,8 +11,12 @@
 import { writeFileSync, mkdirSync } from 'node:fs';
 import { createServer } from 'vite';
 
-/** Réglages possibles d'un tronçon, et ce qu'ils ajoutent à sa difficulté. */
-const VARIANTS = {
+/**
+ * Jeux de tronçons, un par monde : le module qui les exporte, le décor des niveaux, la salle secrète (toujours posée, elle
+ * porte un fragment), les tronçons qui portent toujours le leur, ceux qui en portent un quand `frag` est demandé, et les
+ * réglages possibles de chaque tronçon avec ce qu'ils ajoutent à sa difficulté.
+ */
+const CAVES = {
   limaces: [{ o: {}, d: 0 }, { o: { n: 2 }, d: 1 }],
   falaise: [{ o: {}, d: 0 }],
   taupes: [{ o: {}, d: 0 }, { o: { n: 2 }, d: 1 }],
@@ -31,6 +35,31 @@ const VARIANTS = {
   eclats: [{ o: {}, d: 0 }, { o: { n: 2 }, d: 1 }],
   dalles: [{ o: {}, d: 0 }],
 };
+const SETS = {
+  caves: {
+    module: 'caves', list: 'CAVE_CHUNKS', theme: 'caves', secret: 'salleSecrete', always: ['salleSecrete', 'taupeLumi'],
+    withFragment: ['limaces', 'falaise', 'pilons', 'pontPrisme', 'relais', 'lumis', 'courant', 'stalactites', 'dalles'],
+    variants: CAVES,
+  },
+  forest: {
+    module: 'forest', list: 'FOREST_CHUNKS', theme: 'forest', secret: 'terrier', always: ['terrier'],
+    withFragment: ['lumis', 'courant', 'rondins', 'trouees', 'planches'],
+    variants: {
+      herissons: [{ o: {}, d: 0 }, { o: { n: 2 }, d: 1 }],
+      corbeaux: [{ o: {}, d: 0 }, { o: { n: 2 }, d: 1 }],
+      corbeauVide: [{ o: {}, d: 0 }],
+      garde: [{ o: {}, d: 0 }],
+      branchotins: [{ o: {}, d: 0 }, { o: { n: 2 }, d: 1 }],
+      lumis: [{ o: {}, d: 0 }],
+      courant: [{ o: {}, d: 0 }],
+      rondins: [{ o: {}, d: 0 }],
+      trouees: [{ o: {}, d: 0 }],
+      planches: [{ o: {}, d: 0 }],
+      radeau: [{ o: {}, d: 0 }],
+      terrier: [{ o: {}, d: 0 }],
+    },
+  },
+};
 
 /**
  * Déroulé du chapitre (guide § 8.4). `rank` : rang du niveau dans les 500 ; `trials` : nombre d'épreuves ; `cap` :
@@ -39,7 +68,26 @@ const VARIANTS = {
  */
 const CHAPITRES = [
   {
-    file: 'w02', world: 2, chapter: 2, mood: 'dusk',
+    file: 'w01', world: 1, chapter: 2, mood: 'dusk', set: 'forest',
+    levels: [
+      { id: 'w01-12', rank: 12, name: 'Les châtaigniers du soir', trials: 6, cap: 3, essai: 0,
+        must: ['herissons', 'corbeaux'], pool: ['rondins', 'trouees', 'lumis', 'planches', 'branchotins', 'radeau'] },
+      { id: 'w01-13', rank: 13, name: 'La mare aux corbeaux', trials: 7, cap: 3, essai: 0,
+        must: ['corbeaux', 'radeau', 'herissons'], pool: ['rondins', 'lumis', 'trouees', 'corbeauVide', 'planches', 'branchotins'] },
+      { id: 'w01-14', rank: 14, name: 'Les buttes hérissées', trials: 7, cap: 4, essai: 0,
+        must: ['herissons', 'herissons', 'corbeauVide'], pool: ['trouees', 'courant', 'planches', 'lumis', 'branchotins', 'rondins'] },
+      { id: 'w01-16', rank: 16, name: 'Le vent des souches', trials: 7, cap: 4, essai: 0,
+        must: ['courant', 'corbeaux', 'herissons'], pool: ['trouees', 'lumis', 'rondins', 'radeau', 'corbeauVide', 'branchotins', 'planches'] },
+      { id: 'w01-17', rank: 17, name: 'Le gué des lucioles', trials: 8, cap: 5, essai: 0,
+        must: ['lumis', 'garde', 'corbeauVide'], pool: ['rondins', 'radeau', 'herissons', 'courant', 'trouees', 'branchotins', 'corbeaux'] },
+      { id: 'w01-18', rank: 18, name: 'Le bois des sentinelles', trials: 8, cap: 5, essai: 0,
+        must: ['garde', 'herissons', 'corbeaux', 'branchotins'], pool: ['courant', 'lumis', 'trouees', 'rondins', 'corbeauVide', 'planches'] },
+      { id: 'w01-19', rank: 19, name: 'La dernière clairière', trials: 8, cap: 5, essai: 0, draft: true,
+        must: ['garde', 'corbeauVide', 'herissons', 'courant', 'lumis', 'corbeaux'], pool: ['branchotins', 'trouees', 'rondins', 'radeau'] },
+    ],
+  },
+  {
+    file: 'w02', world: 2, chapter: 2, mood: 'dusk', set: 'caves',
     levels: [
       { id: 'w02-12', rank: 62, name: 'Les galeries creusées', trials: 6, cap: 3, essai: 0,
         must: ['limaces', 'taupes'], pool: ['falaise', 'stalactites', 'toupies', 'dalles', 'lac', 'pontPrisme', 'eclats'] },
@@ -59,8 +107,6 @@ const CHAPITRES = [
   },
 ];
 
-/** Tronçons qui portent un fragment quand `frag` est demandé ; `taupeLumi` et `salleSecrete` en portent toujours un. */
-const WITH_FRAGMENT = ['limaces', 'falaise', 'pilons', 'pontPrisme', 'relais', 'lumis', 'courant', 'stalactites', 'dalles'];
 
 function mulberry32(a) {
   return () => {
@@ -72,13 +118,14 @@ function mulberry32(a) {
 }
 
 /** Tire un niveau. Rend la liste de ses tronçons (`[id, réglages]`), ou `null` si ce tirage ne tient pas les règles. */
-function draw(level, chunks) {
+function draw(level, chunks, set) {
+  const VARIANTS = set.variants;
   const rnd = mulberry32(level.rank * 7919 + level.essai * 104729);
   const pick = list => list[Math.floor(rnd() * list.length)];
   const diff = (id, v) => Math.min(5, chunks[id].fiche.difficulty + v.d);
 
   // 1. Les épreuves : les tronçons imposés, un secret, puis le reste tiré dans le lot (deux fois le même au plus).
-  const ids = [...level.must, 'salleSecrete'];
+  const ids = [...level.must, set.secret];
   const pool = [...level.pool];
   while (ids.length < level.trials && pool.length) {
     const id = pool.splice(Math.floor(rnd() * pool.length), 1)[0];
@@ -96,9 +143,9 @@ function draw(level, chunks) {
     taken.add(id + JSON.stringify(v.o));
     return { id, o: { ...v.o }, d: diff(id, v) };
   });
-  // 3. Fragments : trois, dont celui du secret. `taupeLumi` porte toujours le sien ; les autres sont tirés.
-  let frags = trials.filter(t => t.id === 'salleSecrete' || t.id === 'taupeLumi').length;
-  const able = trials.filter(t => WITH_FRAGMENT.includes(t.id));
+  // 3. Fragments : trois, dont celui du secret (et de ceux qui portent toujours le leur) ; les autres sont tirés.
+  let frags = trials.filter(t => set.always.includes(t.id)).length;
+  const able = trials.filter(t => set.withFragment.includes(t.id));
   while (frags < 3 && able.length) {
     able.splice(Math.floor(rnd() * able.length), 1)[0].o.frag = true;
     frags++;
@@ -106,10 +153,10 @@ function draw(level, chunks) {
   if (frags !== 3) return null;
   // 4. Ordre (guide § 8.3) : du plus doux au plus dur, avec un peu de hasard ; la séquence la plus dure en dernier.
   // La salle secrète est un répit : elle se place n'importe où avant la dernière épreuve.
-  trials.forEach(t => { t.key = t.id === 'salleSecrete' ? 2 + rnd() * 4 : t.d + rnd() * 1.5; });
+  trials.forEach(t => { t.key = t.id === set.secret ? 2 + rnd() * 4 : t.d + rnd() * 1.5; });
   trials.sort((a, b) => a.key - b.key);
   const last = trials.length - 1;
-  if (trials[last].id === 'salleSecrete') [trials[last], trials[last - 1]] = [trials[last - 1], trials[last]];
+  if (trials[last].id === set.secret) [trials[last], trials[last - 1]] = [trials[last - 1], trials[last]];
   for (let i = 1; i < trials.length; i++) {
     if (trials[i].id !== trials[i - 1].id) continue;
     const j = trials.findIndex((t, k) => k > i && t.id !== trials[i].id);
@@ -138,25 +185,26 @@ const vite = await createServer({
   cacheDir: 'node_modules/.vite-scripts', optimizeDeps: { noDiscovery: true, include: [] },
 });
 try {
-  const { CAVE_CHUNKS } = await vite.ssrLoadModule('/src/game/level/chunks/caves.ts');
   const { assemble } = await vite.ssrLoadModule('/src/game/level/chunks/kit.ts');
-  const chunks = Object.fromEntries(CAVE_CHUNKS.map(c => [c.id, c]));
   for (const chap of CHAPITRES) {
+    const set = SETS[chap.set];
+    const mod = await vite.ssrLoadModule(`/src/game/level/chunks/${set.module}.ts`);
+    const chunks = Object.fromEntries(mod[set.list].map(c => [c.id, c]));
     const used = new Set();
     const blocks = [];
     for (const level of chap.levels) {
       // Un tirage qui ne tient pas les règles passe à l'essai suivant, jusqu'à 30 (guide § 10.11).
       let res = null;
       const first = level.essai;
-      for (; level.essai < first + 30 && !res; level.essai++) res = draw(level, chunks);
+      for (; level.essai < first + 30 && !res; level.essai++) res = draw(level, chunks, set);
       if (!res) throw new Error(`${level.id} : aucun tirage valable en 30 essais`);
       const essai = level.essai - 1;
       const seed = 20000 + (level.rank % 50) + 200 * chap.world;
       // Le niveau doit se construire (trois fragments, largeur) avant d'être écrit.
-      assemble(level.id, level.name, seed, res.parts.map(([id, o]) => [chunks[id], o]), chap.mood);
+      assemble(level.id, level.name, seed, res.parts.map(([id, o]) => [chunks[id], o]), chap.mood, set.theme);
       const body = res.parts.map(([id, o]) => `  [${id}${lit(o) ? `, ${lit(o)}` : ''}],`).join('\n');
       const text = `/** ${level.id.toUpperCase()} « ${level.name} » : rang ${level.rank}, essai ${essai}, ${res.cols} colonnes, difficulté ${res.difficulty}. */\n`
-        + `export const ${fn(level.id)} = () => assemble('${level.id}', '${level.name.replaceAll('\'', '\\\'')}', ${seed}, [\n${body}\n], '${chap.mood}');\n`;
+        + `export const ${fn(level.id)} = () => assemble('${level.id}', '${level.name.replaceAll('\'', '\\\'')}', ${seed}, [\n${body}\n], '${chap.mood}'${set.theme === 'caves' ? '' : `, '${set.theme}'`});\n`;
       console.log(`${level.draft ? '✎' : '✓'} ${level.id} ${level.name} : essai ${essai}, ${res.cols} colonnes, difficulté ${res.difficulty}`);
       console.log(`    ${res.parts.map(([id, o]) => id + (lit(o) ? ` ${lit(o)}` : '')).join(' → ')}`);
       if (level.draft) { if (brouillon === level.id) console.log(`\n${text}`); continue; }
@@ -166,7 +214,7 @@ try {
     const head = `// Généré par \`npm run niveaux\` (scripts/make-levels.mjs) — ne pas modifier à la main.\n`
       + `// Monde ${chap.world}, chapitre ${chap.chapter} : les niveaux des places 2 à 4 et 6 à 8, assemblés à partir des tronçons faits main\n`
       + `// (guide § 8.4 et § 10.11). Le tirage est figé ici : la liste des tronçons de chaque niveau et leurs réglages.\n`
-      + `import { ${[...used].sort().join(', ')} } from '../chunks/caves';\n`
+      + `import { ${[...used].sort().join(', ')} } from '../chunks/${set.module}';\n`
       + `import { assemble } from '../chunks/kit';\n\n`;
     mkdirSync('src/game/level/generated', { recursive: true });
     writeFileSync(`src/game/level/generated/${chap.file}.ts`, head + blocks.join('\n'));

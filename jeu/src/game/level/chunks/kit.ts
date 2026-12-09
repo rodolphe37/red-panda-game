@@ -99,11 +99,13 @@ export class Section {
   rise(col: number, wind: number, y: number, to: number) { this.step({ do: 'rise', x: this.x(col), y, to: this.x(to), t: this.x(wind) }); }
 }
 
-/** Largeur totale et pose bout à bout : un niveau des grottes de 14 lignes, sol à la ligne 10. */
-export function assemble(id: string, name: string, seed: number, parts: [Chunk, Opts?][], mood?: LevelData['mood']): LevelData {
+/** Largeur totale et pose bout à bout : un niveau de 14 lignes, sol à la ligne 10, dans le décor `theme` (grottes par défaut). */
+export function assemble(
+  id: string, name: string, seed: number, parts: [Chunk, Opts?][], mood?: LevelData['mood'], theme: LevelData['theme'] = 'caves',
+): LevelData {
   const cols = parts.reduce((n, [ch, o]) => n + ch.width(o ?? {}), 0);
   const b = new LevelBuilder(id, name, cols, 14);
-  b.theme = 'caves';
+  b.theme = theme;
   b.mood = mood;
   const shared: Shared = { frags: 0 };
   let c = 0;

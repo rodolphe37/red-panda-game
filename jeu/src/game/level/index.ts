@@ -21,6 +21,11 @@ import { buildW0207 } from './w02-07';
 import { buildW0208 } from './w02-08';
 import { buildW0209 } from './w02-09';
 import { buildW0210 } from './w02-10';
+import { buildW0111 } from './w01-11';
+import { buildW0115 } from './w01-15';
+import { buildW0119 } from './w01-19';
+import { buildW0120 } from './w01-20';
+import { buildW0112, buildW0113, buildW0114, buildW0116, buildW0117, buildW0118 } from './generated/w01';
 import { buildW0211 } from './w02-11';
 import { buildW0215 } from './w02-15';
 import { buildW0219 } from './w02-19';
@@ -78,6 +83,21 @@ export const LEVELS: LevelInfo[] = [
   { id: 'w01-09', name: 'L\'arbre aux mille balises', world: 1, slot: 9, build: buildW0109,
     intro: 'Tout ce que la forêt t\'a appris, à la suite : une balise à chaque épreuve' },
   { id: 'w01-10', name: 'Le sanctuaire de Sylvandre', world: 1, slot: 10, build: buildW0110, packs: ['boss'], guardian: true },
+  // Chapitre 2 de la forêt, au crépuscule (guide § 8.4) : 11, 15, 19 et 20 faits main, les autres par `npm run niveaux`.
+  { id: 'w01-11', name: 'Le sentier des bogues', world: 1, chapter: 2, slot: 1, build: buildW0111,
+    intro: 'Le soir tombe sur la forêt : deux habitants nouveaux, à regarder d\'abord depuis les planches' },
+  { id: 'w01-12', name: 'Les châtaigniers du soir', world: 1, chapter: 2, slot: 2, build: buildW0112 },
+  { id: 'w01-13', name: 'La mare aux corbeaux', world: 1, chapter: 2, slot: 3, build: buildW0113 },
+  { id: 'w01-14', name: 'Les buttes hérissées', world: 1, chapter: 2, slot: 4, build: buildW0114 },
+  { id: 'w01-15', name: 'Le grand châtaignier', world: 1, chapter: 2, slot: 5, build: buildW0115,
+    intro: 'Le courant monte le long du grand châtaignier ; on dit que son tronc est creux' },
+  { id: 'w01-16', name: 'Le vent des souches', world: 1, chapter: 2, slot: 6, build: buildW0116 },
+  { id: 'w01-17', name: 'Le gué des lucioles', world: 1, chapter: 2, slot: 7, build: buildW0117 },
+  { id: 'w01-18', name: 'Le bois des sentinelles', world: 1, chapter: 2, slot: 8, build: buildW0118 },
+  { id: 'w01-19', name: 'La dernière clairière', world: 1, chapter: 2, slot: 9, build: buildW0119,
+    intro: 'Tout le crépuscule à la suite : une balise avant chaque épreuve, la plus dure pour finir' },
+  { id: 'w01-20', name: 'Le roncier de la Roncemère', world: 1, chapter: 2, slot: 10, build: buildW0120, packs: ['mini1'], extra: ['bg_arena'], guardian: true,
+    intro: 'Monte sur une branche quand elle roule ; étourdie contre le mur, calme la Roncemère avec la lanterne' },
   { id: 'w02-01', name: 'La galerie des échos', world: 2, slot: 1, build: buildW0201 },
   { id: 'w02-02', name: 'Le tunnel des reflets', world: 2, slot: 2, build: buildW0202,
     intro: 'Des stalactites se détachent du plafond : passe dessous sans t\'arrêter' },

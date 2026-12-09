@@ -51,6 +51,17 @@ const ANIMS: [string, string, number[], number, boolean][] = [
   ['mole_shelter', 'mole_shelter', range(0, 3), 7, false],
   ['mole_dig', 'mole_move', [0, 1, 2], 10, false],
   ['mole_rise', 'mole_move', [3, 4, 5], 14, false],
+  // Chapitre 2 de la forêt. Hérisson-bogues : mise en boule (avertissement) et retour debout ; la roulade tourne la boule.
+  ['hog_idle', 'hog_idle', range(0, 3), 6, true],
+  ['hog_shelter', 'hog_shelter', range(0, 3), 7, false],
+  ['hog_curl', 'hog_ball', [0, 1, 2], 4.3, false],
+  ['hog_uncurl', 'hog_ball', [2, 1, 5], 4, false],
+  // Corbeau-brindilles : posé sur sa souche, il bat des ailes pendant l'avertissement, puis pique.
+  ['crow_idle', 'crow_idle', range(0, 3), 6, true],
+  ['crow_shelter', 'crow_shelter', range(0, 3), 8, false],
+  ['crow_fly', 'crow_fly', [0, 1, 2, 1], 12, true],
+  ['crow_dive', 'crow_fly', [3], 1, false],
+  ['crow_rise', 'crow_fly', [4, 5, 0, 1, 2, 1], 12, true],
   ['snail_crawl', 'snail', range(0, 3), 5, true],
   ['snail_hide', 'snail', [4, 5, 6], 9, false],
 
@@ -102,6 +113,13 @@ const ANIMS: [string, string, number[], number, boolean][] = [
   ['mg04_strike', 'mg04_strike', range(0, 5), 11, false],
   ['mg04_tired', 'mg04_appease', [0, 1, 2, 2, 1], 3, true],
   ['mg04_appease', 'mg04_appease', range(0, 3), 3, false],
+
+  // Roncemère (MG01, W01-20) : l'œil se plisse et elle bascule (avertissement), roule, puis s'essouffle, l'œil mi-clos.
+  ['mg01_idle', 'mg01_idle', range(0, 3), 5, true],
+  ['mg01_warn', 'mg01_warn', range(0, 3), 6, false],
+  ['mg01_roll', 'mg01_roll', range(0, 7), 16, true],
+  ['mg01_tired', 'mg01_appease', [0, 1, 2, 2, 1], 3, true],
+  ['mg01_appease', 'mg01_appease', range(0, 3), 3, false],
 
   ['brind_idle', 'brind_idle', range(0, 5), 5, true],
   ['brind_fly', 'brind_fly', range(0, 7), 11, true],

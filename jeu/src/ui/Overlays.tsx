@@ -13,6 +13,7 @@ const GUARDIANS: Record<number, { name: string; portrait: string }> = {
 
 /** Mini-gardiens des chapitres 2 à 4 (guide § 9.2), par niveau. */
 const MINI_GUARDIANS: Record<string, { name: string; portrait: string }> = {
+  'w01-20': { name: 'la Roncemère', portrait: 'mg01_portrait' },
   'w02-20': { name: 'le crabe-géode royal', portrait: 'mg04_portrait' },
 };
 const capital = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);

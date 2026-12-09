@@ -23,7 +23,7 @@ const DT = 1 / 60;
 const TILE = 48;
 const SPEED = 220;
 const KEYS = { left: 'ArrowLeft', right: 'ArrowRight', down: 'ArrowDown', jump: 'Space', lantern: 'KeyE', interact: 'KeyF' };
-const FOE_HALF = { roncebulle: 17, snail: 16, branchotin: 15, eclatillon: 15, crab: 17, shade: 14, top: 15, slug: 14, mole: 17 };
+const FOE_HALF = { roncebulle: 17, snail: 16, branchotin: 15, eclatillon: 15, crab: 17, shade: 14, top: 15, slug: 14, mole: 17, hog: 16, crow: 14 };
 
 const scene = () => window.__level;
 const sleep = ms => new Promise(r => setTimeout(r, ms));
@@ -316,6 +316,20 @@ class Robot {
       this.holdAt(this.safeHold(f.x - dir * 170, dir));
       return 'hold';
     }
+    // Corbeau-brindilles : il pique là où il a vu le panda ; on ne s'arrête jamais sous lui. Pendant le piqué, on attend
+    // en retrait s'il va raser le sol juste devant. Style lanterne (ou fonceur, lanterne prête) : on le calme au passage.
+    if (f.kind === 'crow') {
+      if (f.mode === 'dash') {
+        // Le point le plus bas du piqué est encore devant, à venir : on s'arrête sur place le temps qu'il passe. Déjà
+        // derrière ou sous nos pieds : on file, on sera loin quand il y arrivera.
+        const low = ((f.to ?? f.x) - cx) * dir;
+        if (low > 20 && low < 140 && f.timer > 0.3) { this.note = 'le corbeau pique'; this.keys({}); return 'hold'; }
+        return null;
+      }
+      const calm = this.style === 'lanterne' || (this.style === 'fonceur' && this.lanternReady());
+      if (calm && (f.mode === 'move' || f.mode === 'warn') && d <= 100 && d > -30 && this.lanternReady()) { this.press('lantern'); this.note = 'lanterne'; }
+      return null;
+    }
     // Chacun son style, mais personne ne s'entête : là où il n'y a pas la place d'attendre ni de prendre son élan
     // (un ennemi juste derrière un cristal-pilon), tout joueur sort la lanterne si elle est prête.
     const lantern = this.style === 'lanterne' || (this.style === 'fonceur' && this.lanternReady() && f.kind !== 'top' && f.kind !== 'slug')
@@ -333,6 +347,21 @@ class Robot {
         if (far && d < far + 30) { this.note = 'lanterne en recharge'; this.holdAt(this.safeHold(f.x - dir * far, dir)); return 'hold'; }
       }
       if (f.kind !== 'shade') return null;
+    }
+
+    if (f.kind === 'hog') {
+      // Hérisson-bogues : il ne voit que devant lui. Tourné vers nous, on l'appâte hors de son chemin : il se met en boule,
+      // roule jusqu'au bout et s'y relève ; on saute alors par-dessus. Tourné de l'autre côté, ou arrivé au bout de son
+      // chemin, il ne bougera plus.
+      const room = dir > 0 ? f.x - za : zb - f.x;
+      const facing = f.dir === -dir && (room > 24 || f.mode !== 'move'), edge = dir > 0 ? za : zb, spot = this.safeHold(edge - dir * 72, dir);
+      if (facing && (f.mode === 'warn' || f.mode === 'dash' || (f.mode === 'move' && f.cool <= 0.3))) {
+        if ((f.x - spot) * dir > 205 && f.mode === 'move') return null; // trop loin encore pour qu'il nous voie
+        this.note = f.mode === 'move' ? 'appâte le hérisson' : 'le hérisson roule';
+        this.holdAt(spot);
+        return 'hold';
+      }
+      return this.jumpOver(f, dir);
     }
 
     if (f.kind === 'shade') {
@@ -528,6 +557,11 @@ class Robot {
       if (!dir) m.hold = true;
       const lag = this.delayed ? 0.07 : 0;
       const off = dir ? (p.centerX - st.x) * dir : 0;
+      // Déjà passé de l'autre côté du vide (repoussé en plein saut par un coup, par exemple) : le saut est fait, revenir
+      // prendre son élan voudrait dire retraverser le vide.
+      if (dir && p.onGround && off > Math.abs(st.to - st.x) / 2) {
+        for (let x = st.x; (x - p.centerX) * dir < 0; x += dir * 8) if (e.support(x) === null) { next(); return; }
+      }
       const settled = this.kb.settled();
       const running = dir && p.vx * dir > 205 && settled && this.kb.down[dir > 0 ? 'right' : 'left'];
       const standing = Math.abs(p.vx) < 30 && settled && !this.kb.down.left && !this.kb.down.right
@@ -720,11 +754,79 @@ class ArenaRobot extends Robot {
   }
 }
 
+/**
+ * Arène de la Roncemère : pendant qu'elle se prépare et roule, on attend sur une branche haute (on y monte par sa
+ * marche : un saut sur la marche, un autre sur la branche) ; étourdie contre le mur, on s'approche et on la calme.
+ */
+class RoncemereRobot extends Robot {
+  /** Branches hautes de W01-20 et leur marche (en unités : bords gauche et droit, hauteur des pieds). */
+  routes() {
+    const L = this.L, G = L.level.boss.groundY, T = 48;
+    const planks = [[0.6, 3.6], [4.1, 5.7], [8.5, 11.5], [6.4, 8.0], [16.4, 19.4], [14.3, 15.9]];
+    const r = [];
+    for (let i = 0; i < planks.length; i += 2) {
+      const [a, b] = planks[i], [c, d] = planks[i + 1];
+      r.push({ branch: { a: a * T, b: b * T, y: G - 128 }, step: { a: c * T, b: d * T, y: G - 64 } });
+    }
+    return r;
+  }
+
+  decide() {
+    const L = this.L, p = this.p, f = L.fight;
+    if (L.finished || !f) return;
+    if (L.pendingRespawn > 0 || p.state === 'respawn') { if (!this.respawning) { this.respawning = true; this.deaths++; } this.keys({}); return; }
+    this.respawning = false;
+    if (p.state === 'hurt') { this.keys({}); return; }
+    const cx = p.centerX, feet = p.bottom, G = f.boss.groundY;
+    const k = {};
+    const near = y => Math.abs(feet - y) < 4 && p.onGround;
+    if (f.state === 'recover' || f.state === 'crash') {
+      // Étourdie : la lanterne porte jusqu'à elle même depuis une branche ; sinon on descend s'approcher.
+      this.route = null;
+      const dist = Math.hypot(f.x - cx, G - 40 - (feet - 23));
+      if (f.state === 'recover' && dist < 150 && this.lanternReady()) this.press('lantern');
+      if (dist > 110) { const goal = f.x + (f.x < cx ? 70 : -70); if (Math.abs(goal - cx) > 10) { k.left = goal < cx; k.right = goal > cx; } }
+      this.keys(k);
+      return;
+    }
+    // Sinon : une branche haute. On garde celle choisie ; on prend la plus proche dont la marche est de notre côté.
+    if (!this.route || f.state === 'hit' && !near(this.route.branch.y)) {
+      const side = x => Math.sign(x - f.x);
+      const all = this.routes(), mid = r => (r.step.a + r.step.b) / 2;
+      const ok = all.filter(r => side(mid(r)) === side(cx) || Math.abs(cx - f.x) < 30);
+      this.route = (ok.length ? ok : all).reduce((b, r) => (!b || Math.abs(mid(r) - cx) < Math.abs(mid(b) - cx) ? r : b), null);
+    }
+    const { branch, step } = this.route;
+    const toBranch = branch.a > step.b ? 1 : -1;
+    if (p.onGround) this.fromStep = false;
+    if (near(branch.y) && cx > branch.a && cx < branch.b) {
+      // Sur la branche : on s'éloigne du bout d'où l'on est monté, pour ne pas en retomber.
+      const goal = (branch.a + branch.b) / 2;
+      if (Math.abs(goal - cx) > 12) { k.left = goal < cx; k.right = goal > cx; }
+    } else if (near(step.y) && cx > step.a - 4 && cx < step.b + 4) {
+      // Sur la marche : élan vers la branche, saut au bord.
+      k.left = toBranch < 0; k.right = toBranch > 0;
+      const edge = toBranch > 0 ? step.b : step.a;
+      if ((edge - cx) * toBranch < 30) { k.jump = true; this.fromStep = true; }
+    } else if (!p.onGround) {
+      // En l'air : parti du sol, on vise la marche ; parti de la marche, la branche.
+      const goal = this.fromStep ? (toBranch > 0 ? branch.a + 30 : branch.b - 30) : (step.a + step.b) / 2;
+      if (Math.abs(goal - cx) > 6) { k.left = goal < cx; k.right = goal > cx; }
+      k.jump = p.vy < 0;
+    } else {
+      // Au sol : sous la marche, puis un saut droit (les planches se traversent par-dessous).
+      const goal = (step.a + step.b) / 2;
+      if (Math.abs(goal - cx) > 8) { k.left = goal < cx; k.right = goal > cx; } else k.jump = true;
+    }
+    this.keys(k);
+  }
+}
+
 /** Une partie du niveau affiché. `style` : lanterne, sauteur ou fonceur ; `delay` : graine des réactions retardées. */
 export async function run(opts = {}) {
   const L = scene();
   if (!L) throw new Error('Aucun niveau affiché');
-  const robot = L.level.boss ? new ArenaRobot(opts) : new Robot(opts);
+  const robot = L.level.boss?.kind === 'roncemere' ? new RoncemereRobot(opts) : L.level.boss ? new ArenaRobot(opts) : new Robot(opts);
   const max = (opts.max ?? 420) / DT;
   // Le jeu en pause : seul le robot fait avancer la simulation, pas à pas, comme le ferait la boucle du jeu.
   L.paused = true;

@@ -405,3 +405,37 @@ SHEETS.push(
   // chaque voile tombe au même endroit de sa case (sinon il tremble d'une image à l'autre).
   { key: 'fx_veil', src: OB + 'FX30_voile-portail_12_v2_fond-noir.png', out: 'shared/fx/veil', crop: { left: 37, top: 7, width: 1372, height: 1059 }, grid: [4, 3], cellCut: true, feather: 6, blackKey: { gain: 1.6, floor: 6 }, desaturate: 1, anchor: 'grid', cell: [256, 256], minArea: 6, alphaMin: 12, meta: { fps: 10, loop: true } },
 );
+
+// Chapitre 2 de la forêt (W01-11 à W01-20, guide § 12.17 et § 12.18). Planche A : 0 face, 1 profil, 2–5 attente, 6–9 abri.
+// Hérisson-bogues (EN41) : la planche B est la mise en boule, 6 images (0 debout, 1 tête rentrée, 2 en boule, 3–4 boule
+// tournée, 5 de nouveau debout) ; la roulade se fait en tournant la boule dans le jeu. Dessinée 7 % plus grande que la A.
+const EN41A = EN + 'EN41_herisson-bogues_A_face-profil-attente-abri_10_v2.png', EN41B = EN + 'EN41_herisson-bogues_B_boule-roulade_6_v2.png';
+// Corbeau-brindilles (EN42) : la planche B est le vol, 6 images (0–1 ailes levées, 2 à plat, 3 piqué, 4–5 remontée) ;
+// chaque image est centrée sur sa boîte (le piqué est dessiné 60 px plus bas), la trajectoire vient du jeu.
+const EN42A = EN + 'EN42_corbeau-brindilles_A_face-profil-attente-abri_10_v2.png', EN42B = EN + 'EN42_corbeau-brindilles_B_vol-pique_6_v2.png';
+/** Roncemère (MG01) : mini-gardien de W01-20, lot `mini1`. La roulade (E) est dessinée 1,85 fois plus petite. */
+const ronce = (key, file, scale, fps, loop = false) => ({
+  key, src: EN + file, out: 'characters/guardians/' + key, cell: [300, 290], anchor: 'feet', groundY: 284,
+  minArea: 20000, scale, pack: 'mini1', meta: { fps, loop },
+});
+SHEETS.push(
+  { key: 'hog_idle', src: EN41A, out: 'characters/enemies/hog_idle', pick: [2, 3, 4, 5], cell: [220, 180], anchor: 'feet', groundY: 174, minArea: 8000, scale: 0.6, meta: { fps: 6, loop: true } },
+  { key: 'hog_shelter', src: EN41A, out: 'characters/enemies/hog_shelter', pick: [6, 7, 8, 9], cell: [220, 180], anchor: 'feet', groundY: 174, minArea: 8000, scale: 0.6, meta: { fps: 8, loop: false } },
+  { key: 'hog_ball', src: EN41B, out: 'characters/enemies/hog_ball', cell: [220, 180], anchor: 'feet', groundY: 174, minArea: 8000, scale: 0.56, meta: { fps: 10, loop: false } },
+  { key: 'crow_idle', src: EN42A, out: 'characters/enemies/crow_idle', pick: [2, 3, 4, 5], cell: [220, 190], anchor: 'feet', groundY: 184, minArea: 8000, scale: 0.6, meta: { fps: 6, loop: true } },
+  { key: 'crow_shelter', src: EN42A, out: 'characters/enemies/crow_shelter', pick: [6, 7, 8, 9], cell: [220, 190], anchor: 'feet', groundY: 184, minArea: 8000, scale: 0.6, meta: { fps: 8, loop: false } },
+  { key: 'crow_fly', src: EN42B, out: 'characters/enemies/crow_fly', cell: [230, 190], anchor: 'center', minArea: 8000, scale: 0.6, meta: { fps: 10, loop: true } },
+  // L'attente est dessinée plus jaune que les trois autres planches (feuilles vers 55° au lieu de 70°, épines mauve pâle au
+  // lieu de magenta) : ses teintes sont remises au vert et au magenta des autres, pour qu'elle ne change pas de couleur en
+  // passant de l'attente à l'avertissement. Baies, œil et cœurs des fleurs (plus clairs) ne sont pas touchés.
+  { ...ronce('mg01_idle', 'MG01-B_roncemere_attente_4_v2.png', 0.53, 5, true), recolor: [
+    { hue: [38, 68], sat: [0.3, 1], val: [0, 0.85], shift: 15, satMul: 0.97 },
+    { hue: [322, 10], sat: [0.2, 1], val: [0, 1], shift: -10, satMul: 1.6, valMul: 0.92 },
+  ] },
+  ronce('mg01_warn', 'MG01-D_roncemere_avertissement_4_v2.png', 0.5, 6),
+  ronce('mg01_roll', 'MG01-E_roncemere_roulade_8_v2_plus-petite.png', 0.925, 14, true),
+  ronce('mg01_appease', 'MG01-I_roncemere_apaisement_4_v2.png', 0.5, 4),
+);
+IMAGES.push(
+  { key: 'mg01_portrait', src: EN + 'MG01-J_roncemere_portrait_v2.png', height: 420, pack: 'dom', out: 'shared/ui/mg01_portrait' },
+);

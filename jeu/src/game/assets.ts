@@ -2,7 +2,7 @@
 
 /** `boss`, `boss2`, `boss3` : chargés seulement à l'entrée de l'arène (Sylvandre, Prismal, Brindacier) ; `mini2` : le
  *  mini-gardien des grottes (crabe-géode royal, W02-20). `dom` : utilisé par l'interface React, jamais chargé par Phaser. */
-export type Pack = 'boss' | 'boss2' | 'boss3' | 'mini2' | 'dom';
+export type Pack = 'boss' | 'boss2' | 'boss3' | 'mini1' | 'mini2' | 'dom';
 export type SpriteEntry = {
   file: string; frameWidth: number; frameHeight: number; frames: number; fps?: number; loop?: boolean; pack?: Pack;
   /** Position horizontale du corps dans la cellule (0 à 1) quand il n'est pas au centre. */

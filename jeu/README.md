@@ -2,7 +2,7 @@
 
 Nom de travail : Panda aventurier (c'est encore le nom des dossiers et du paquet).
 
-Version 0.44.0 · React + Vite (TypeScript) + Phaser 4 · écran d'accueil, introduction, monde 1 « Forêt des lucioles » (carte, ses neuf niveaux et le gardien), monde 2 « Grottes de cristal » (ses neuf niveaux et le gardien Prismal, puis le chapitre 2 « Crépuscule » : neuf niveaux et le mini-gardien, le crabe-géode royal), monde 3 « Village perché » (ses neuf niveaux et le gardien Brindacier), cartes des mondes 4 à 6 (leurs niveaux arrivent), sons et musiques, fenêtres et boutons habillés, plein écran, fenêtre d'installation, jeu hors ligne, réglages en onglets, accueil des nouveaux joueurs et niveau d'entraînement sur le modèle de Gemmora Blast, petit serveur (sauvegarde automatique en ligne chiffrée, rappel du jour par notification push), mise à jour automatique (phases 0 à 2 du guide, en partie).
+Version 0.45.0 · React + Vite (TypeScript) + Phaser 4 · écran d'accueil, introduction, monde 1 « Forêt des lucioles » (carte, ses neuf niveaux et le gardien, puis le chapitre 2 « Crépuscule » : neuf niveaux et le mini-gardien, la Roncemère), monde 2 « Grottes de cristal » (ses neuf niveaux et le gardien Prismal, puis le chapitre 2 « Crépuscule » : neuf niveaux et le mini-gardien, le crabe-géode royal), monde 3 « Village perché » (ses neuf niveaux et le gardien Brindacier), cartes des mondes 4 à 6 (leurs niveaux arrivent), sons et musiques, fenêtres et boutons habillés, plein écran, fenêtre d'installation, jeu hors ligne, réglages en onglets, accueil des nouveaux joueurs et niveau d'entraînement sur le modèle de Gemmora Blast, petit serveur (sauvegarde automatique en ligne chiffrée, rappel du jour par notification push), mise à jour automatique (phases 0 à 2 du guide, en partie).
 
 ## Lancer
 
@@ -61,6 +61,16 @@ En développement, `?niveau=w01-02` dans l'adresse ouvre directement un niveau (
 | W01-08 | Le chemin des lucioles | Caisses à pousser sous une planche trop haute, tunnel fermé de terre fissurée à ouvrir en roulade, niche fissurée (fragment), abri au mur fissuré (coffre) |
 | W01-09 | L'arbre aux mille balises | Combinaison, une balise par épreuve : plateformes lumineuses, liane, piliers fleuris, tunnel en roulade, caisse, courants, dalles et sceau, niche secrète |
 | W01-10 | Le sanctuaire de Sylvandre | Gardien à apaiser : esquiver ses gestes, puis rallumer trois relais avec la lanterne |
+| W01-11 | Le sentier des bogues | Chapitre 2, au crépuscule (ciel doré, sous-bois bleu-violet). Deux nouveaux habitants, vus d'abord sans danger depuis des planches, chacun avec sa consigne : le hérisson-bogues (il se met en boule et fonce une fois droit devant, puis reste au bout de son chemin ; on saute par-dessus) et le corbeau-brindilles (perché sur sa souche, il pique là où est le panda passé sous lui ; il ne blesse que pendant le piqué : ne pas s'arrêter). Trouées (fragment), terrier secret (fragment), plateformes lumineuses (fragment) |
+| W01-12 | Les châtaigniers du soir | Trouées (fragment), plateformes lumineuses (fragment), deux corbeaux, île de terre mobile, terrier secret, deux hérissons. Générateur |
+| W01-13 | La mare aux corbeaux | Île mobile, planches en escalier (fragment), deux branchotins, deux hérissons, plateformes lumineuses (fragment), terrier secret, deux corbeaux. Générateur |
+| W01-14 | Les buttes hérissées | Planches, trouées (fragment), hérisson, corbeau après une trouée, courant et plané (fragment), terrier secret, deux hérissons. Générateur |
+| W01-15 | Le grand châtaignier | Niveau spécial, fait main : deux hérissons, plateformes lumineuses (fragment), puis le grand châtaignier : un courant monte à une galerie haute gardée par un hérisson et un corbeau ; le tronc est creux, fermé par une paroi fissurée que la lanterne effrite (lucioles dorées, coffre du fragment) ; courant (fragment), corbeau après une trouée, la garde de la clairière, deux branchotins |
+| W01-16 | Le vent des souches | Terrier secret, trouées (fragment), courant (fragment), corbeau après une trouée, hérisson, deux corbeaux, plateformes lumineuses. Générateur |
+| W01-17 | Le gué des lucioles | Rondins sur la mare (fragment), île mobile, hérisson, plateformes lumineuses (fragment), deux branchotins, corbeau après une trouée, terrier secret, la garde de la clairière. Générateur |
+| W01-18 | Le bois des sentinelles | Branchotin, planches (fragment), courant (fragment), deux corbeaux, la garde, deux hérissons, terrier secret, corbeau après une trouée. Générateur |
+| W01-19 | La dernière clairière | Épreuve du chapitre : trouées (fragment), corbeau après une trouée, deux hérissons, terrier secret, plateformes lumineuses, courant, deux corbeaux, la garde, puis « la lisière » : une trouée et son fragment au-dessus du vide, le pré d'un corbeau à la retombée, un hérisson plus loin |
+| W01-20 | Le roncier de la Roncemère | Mini-gardien à apaiser : elle se ramasse (son couloir s'allume au sol) puis roule d'un mur à l'autre ; on l'esquive sur les branches hautes (une marche pour chacune). Étourdie contre le mur, elle se calme à la lanterne ; à la seconde manche elle roule aller et retour, plus vite |
 | W02-01 | La galerie des échos | Grottes de cristal : pointes au sol et au plafond, Éclatillon (il s'illumine puis bondit), bassin souterrain, plateformes lumineuses |
 | W02-02 | Le tunnel des reflets | Stalactites qui se détachent (gravillons qui les annoncent, tremblement quand le panda passe dessous, chute), cheminée aux trois dalles (fragment), voûte basse aux pointes et Éclatillon (ne pas sauter), plateformes lumineuses sous une stalactite, salle secrète ouverte par une stalactite qui brise la roche fissurée (fragment), premier crabe-géode avant le portail |
 | W02-03 | La chambre des prismes | Résonance : la lanterne réveille les prismes (O10), qui font apparaître des ponts de cristal et réveillent en chaîne les prismes voisins ; prismes permanents ou à durée (ponts qui clignotent avant de disparaître), gouffre en chaîne de trois prismes, îlot en cinq secondes (fragment) et crabe-géode que la résonance du prisme fait rentrer sous sa carapace, lac aux trois prismes, chambre secrète en hauteur (fragment) |
@@ -113,17 +123,21 @@ dans le navigateur ; « Effacer la progression de la carte » est dans le pannea
 
 ## Niveaux en tronçons, générateur et robot
 
-Le chapitre 2 des grottes est le premier construit en tronçons (guide § 8.4 et § 10.11) :
+Les chapitres 2 des grottes (0.43.0) et de la forêt (0.45.0) sont construits en tronçons (guide § 8.4 et § 10.11) :
 
 - **Tronçons** (`src/game/level/chunks/`) : des morceaux de niveau faits main (`caves.ts` : limaces, corniche de gelée,
   taupes, cristaux-pilons, pont de prisme, relais, plateformes lumineuses, lac, courant, stalactites, salle secrète,
-  toupies, lucioles d'ombre, crabes, Éclatillons, dalles), chacun avec sa fiche (mécaniques, difficulté, emplacements
-  de fragment) et le parcours qu'un joueur y suit (`plan`). `kit.ts` les assemble bout à bout (`assemble`).
+  toupies, lucioles d'ombre, crabes, Éclatillons, dalles ; `forest.ts` : hérissons, corbeaux, corbeau après une
+  trouée, la garde de la clairière, branchotins, plateformes lumineuses, courant, rondins, trouées, planches en
+  escalier, île mobile, terrier secret), chacun avec sa fiche (mécaniques, difficulté, emplacements de fragment) et le
+  parcours qu'un joueur y suit (`plan`). `kit.ts` les assemble bout à bout (`assemble`, dans le décor demandé).
 - **Générateur** : `npm run niveaux` (`scripts/make-levels.mjs`) tire les niveaux des places 2 à 4 et 6 à 8 d'un
-  chapitre (graine fixe : même graine, même niveau) et écrit `src/game/level/generated/w02.ts`, où le tirage est figé :
+  chapitre (graine fixe : même graine, même niveau) et écrit `src/game/level/generated/w01.ts` et `w02.ts`, où le
+  tirage est figé (chaque chapitre dit son jeu de tronçons : `SETS` dans le script) :
   la liste des tronçons de chaque niveau et leurs réglages. Ce fichier ne se modifie pas à la main. Les places 1
   (découverte), 5 (niveau spécial) et 10 (mini-gardien) sont faites main ; la place 9 est tirée
-  (`npm run niveaux -- --brouillon w02-19`), puis retouchée dans son propre fichier.
+  (`npm run niveaux -- --brouillon w02-19`), puis retouchée dans son propre fichier. Ajouter un chapitre ne change
+  pas les niveaux déjà tirés.
 - **Robot clavier** (`tools/robot/robot.js`) : il joue comme un joueur. Il n'envoie que des touches, lit ce qu'un
   joueur voit et suit le parcours des tronçons ; la simulation est celle du jeu (`stepSim(1/60)`), rien n'est modifié.
   Trois styles (« lanterne », « sauteur », « fonceur ») et des parties aux réactions retardées de 2 à 4 pas. Il tourne
@@ -141,9 +155,18 @@ Le chapitre 2 des grottes est le premier construit en tronçons (guide § 8.4 et
   terminées, 450 sans dégât, les trois fragments pris par « lanterne » et « sauteur » (« fonceur » laisse les détours).
   Durées du robot : 32 à 62 s par niveau, 21 à 24 s pour le crabe royal.
 
+  Chapitre 2 de la forêt (0.45.0), même campagne sur W01-11 à W01-20 : 450 parties, 450 terminées, aucune vie
+  perdue, les trois fragments pris par « lanterne » et « sauteur » ; 2 parties avec un dégât (W01-18,
+  « sauteur », un seul des trois réglages de retard : il retombe sur un branchotin qui se remet à marcher dans son sens). Durées du
+  robot : 36 à 72 s par niveau, 19 s pour la Roncemère (le robot a sa conduite à lui dans l'arène : marche, branche
+  haute, lanterne quand elle est étourdie).
+
 Ce que le robot a fait corriger dans le jeu : l'îlot du lac n'atteignait aucune des deux rives ; au bord du relais, un
 saut en courant tombait à l'eau ; au pied de la corniche de gelée, un panda tombé contre le mur restait à portée de
-la limace ; et un relais n'éveillait pas son prisme au rythme de la simulation (il comptait à l'horloge de l'écran).
+la limace ; et un relais n'éveillait pas son prisme au rythme de la simulation (il comptait à l'horloge de l'écran). Dans la forêt : le corbeau ne
+part plus que lorsque le panda passe sous lui (il piquait en travers d'un panda qui venait vers lui, et touchait sa
+tête depuis un perchoir trop bas) ; le hérisson ne fait plus demi-tour après sa roulade ; et la trouée passe avant le
+corbeau, qui plongeait juste au bord du vide, là où l'on s'arrête pour viser son saut.
 
 ## Images
 
@@ -364,7 +387,7 @@ mkdir -p data && scripts/deploy.sh
 Publier une version (un numéro neuf à chaque fois, jamais un tag réutilisé) : même numéro dans `package.json` et `server/package.json`, commit et push sur `main`, puis
 
 ```bash
-git tag -a v0.44.0 -m "Red Panda v0.44.0" && git push origin v0.44.0
+git tag -a v0.45.0 -m "Red Panda v0.45.0" && git push origin v0.45.0
 ```
 
 Redéployer à la main : `ssh -i ~/.ssh/id_ed25519_deploy deploy@164.132.79.143 /opt/panda-dev/jeu/scripts/deploy.sh`.
@@ -424,7 +447,10 @@ Brindacier). Le menu et la carte gardent leur musique. Sons, musique, leurs volu
 Pentes, accrochage, plaques de pression (O12, la caisse pourra s'y poser), boutique, manette, tests automatisés,
 traduction (l'interface est en français ; Réglages et accueil montrent déjà la langue), reste de l'habillage de l'interface (curseurs, barre de chargement, HUD,
 logo-titre : prompts dans `../prompts-chatgpt.md`, partie commune C.1), suite du monde 3 (ennemis EN10 à EN12 et pièges P11 à P13 à générer ; le Poupon-poulie EN09 attend d'être découpé), mécanismes du village (poulies, nacelles, cordes, échelles, ponts de cordes : en jeu depuis W03-02).
-Chapitres : seul le chapitre 2 des grottes existe (W02-11 à W02-20) ; son décor est celui du chapitre 1 teinté par le jeu (les couches W02-16 et W02-17, le mini-gardien MG05 et ses effets attendent d'être découpés), sa carte la carte du monde 2 teintée. Le robot clavier ne tourne que dans l'aperçu : le robot sans navigateur du guide (§ 10.11, recherche en faisceau, lancé par le générateur et par la CI) reste à écrire, `npm test` ne rejoue donc pas les niveaux.
+Chapitres : seuls les chapitres 2 de la forêt (W01-11 à W01-20) et des grottes (W02-11 à W02-20) existent ; la
+forêt au crépuscule est son décor de jour teinté par le jeu, sans musique à elle (la mare cassable et la trappe P14 +
+P15 attendent un usage) ; chapitres 3 à 5 de la forêt : météo FX36 et Hulotte des averses MG02, nuit et Phalène MG03,
+cœur du monde W01-16 et W01-17, à faire. Grottes : décor du chapitre 1 teinté par le jeu (les couches W02-16 et W02-17, le mini-gardien MG05 et ses effets attendent d'être découpés), sa carte la carte du monde 2 teintée. Le robot clavier ne tourne que dans l'aperçu : le robot sans navigateur du guide (§ 10.11, recherche en faisceau, lancé par le générateur et par la CI) reste à écrire, `npm test` ne rejoue donc pas les niveaux.
 Les sons retenus sont un premier choix : à écouter en jouant et à ajuster.
 Le poids de `public/assets/` (19 Mo, dont 5 Mo de sons lus à la demande) dépasse le budget de 6 Mo du premier chargement :
 à réduire avant publication.

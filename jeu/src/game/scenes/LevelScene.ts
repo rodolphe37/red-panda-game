@@ -15,6 +15,7 @@ import { ensureAnims } from './anims';
 import { SylvandreFight } from './SylvandreFight';
 import { PrismalFight } from './PrismalFight';
 import { BrindacierFight } from './BrindacierFight';
+import { RoncemereFight } from './RoncemereFight';
 import { RoyalCrabFight } from './RoyalCrabFight';
 
 const DT = 1 / 60;
@@ -130,6 +131,9 @@ const THEMES: Record<ThemeKey, ThemeArt> = {
     portal: null,
     secret: 'secret',
     lumi: { on: 'lumi_on', off: 'lumi_off', oy: 29 / 91, ghostH: 27 },
+    // Crépuscule : un ciel encore doré au loin, des sous-bois qui passent au bleu-violet ; les poussières sont des
+    // pollens dorés (ni rose ni framboise, qui restent la vigueur et le danger).
+    dusk: { layers: [0xffb27e, 0x8d82bc, 0x6c68a2, 0x55578a], farTint: 0x625f8e, mist: 0x8f84c4, arena: 0xb09ccf, motes: [0xffe39a, 0xffcf7a, 0xfff3c8] },
   },
   caves: {
     layers: [['cv_bg_sky', 0.04, 0xffffff], ['cv_bg_far', 0.15, 0xc9c6e6], ['cv_bg_midfar', 0.4, 0x8f8fc0]],
@@ -210,19 +214,21 @@ type Flower = { def: EntityDef; sprite: Phaser.GameObjects.Sprite; cooldown: num
 /** Caisse à pousser : milieu de la base (x, y), dessus marchable (plateforme qui la suit). */
 type Crate = { def: EntityDef; x: number; y: number; vy: number; sprite: Phaser.GameObjects.Image; plat: Platform; pushed: number };
 type Enemy = {
-  kind: 'roncebulle' | 'branchotin' | 'eclatillon' | 'snail' | 'crab' | 'shade' | 'top' | 'slug' | 'mole'; def: EntityDef; sprite: Phaser.GameObjects.Sprite;
+  kind: 'roncebulle' | 'branchotin' | 'eclatillon' | 'snail' | 'crab' | 'shade' | 'top' | 'slug' | 'mole' | 'hog' | 'crow'; def: EntityDef; sprite: Phaser.GameObjects.Sprite;
   x: number; prevX: number; dir: number;
   /** Éclatillon : hauteur du bond au-dessus du sol (u), et la même au pas précédent. Luciole d'ombre : hauteur de vol. */
   hop: number; prevHop: number;
   mode: 'move' | 'warn' | 'dash' | 'rest' | 'shelter'; timer: number; warned: boolean; cool: number;
   /** Taupe de géode : sortie du sol (elle ne blesse que dehors) ; distance faite sous le sol depuis le dernier nuage de poussière. */
   up?: boolean; trail?: number;
+  /** Corbeau-brindilles : départ et point visé de son piqué ; `calm` : apaisé en vol, il se tassera une fois sur sa souche. */
+  from?: number; to?: number; calm?: boolean;
 };
 /** Demi-largeur de la boîte de contact de chaque ennemi (u) : un carré posé sur sa ligne de sol, ou de vol. */
-const FOE_HALF: Record<Enemy['kind'], number> = { roncebulle: 17, snail: 16, branchotin: 15, eclatillon: 15, crab: 17, shade: 14, top: 15, slug: 14, mole: 17 };
-/** Ennemis des grottes dont la consigne est écrite tant que le joueur n'en a pas passé deux. */
-const CAVE_FOES = ['crab', 'shade', 'top', 'slug', 'mole'] as const;
-const isCaveFoe = (k: Enemy['kind']): k is CaveFoe => (CAVE_FOES as readonly string[]).includes(k);
+const FOE_HALF: Record<Enemy['kind'], number> = { roncebulle: 17, snail: 16, branchotin: 15, eclatillon: 15, crab: 17, shade: 14, top: 15, slug: 14, mole: 17, hog: 16, crow: 14 };
+/** Ennemis (grottes, chapitre 2 de la forêt) dont la consigne est écrite tant que le joueur n'en a pas passé deux. */
+const HINTED_FOES = ['crab', 'shade', 'top', 'slug', 'mole', 'hog', 'crow'] as const;
+const isHintedFoe = (k: Enemy['kind']): k is CaveFoe => (HINTED_FOES as readonly string[]).includes(k);
 const STEPS = ['step1', 'step2', 'step3'] as const;
 type Block = { col: number; row: number; sprite: Phaser.GameObjects.Image };
 type Chest = { def: EntityDef; sprite: Phaser.GameObjects.Sprite; state: 'closed' | 'opening' | 'open' | 'empty'; timer: number };
@@ -295,6 +301,27 @@ const SLUG_SPEED = 20, SLUG_CRAWL = 1.5, SLUG_WARN = 0.7, SLUG_LUNGE = 0.32, SLU
  * surgit et reste dressée MOLE_UP s : elle ne blesse que dehors. Elle replonge (MOLE_DIG s) et attend MOLE_COOL s.
  */
 const MOLE_SPEED = 120, MOLE_WARN = 0.75, MOLE_UP = 1.2, MOLE_DIG = 0.35, MOLE_COOL = 0.9;
+/**
+ * Hérisson-bogues (EN41, chapitre 2 de la forêt) : assis, il regarde devant lui. Le panda à moins de HOG_SEE u devant, il
+ * se met en boule (HOG_WARN s, avertissement), puis roule droit devant à HOG_SPEED jusqu'au bout de son chemin, où il se
+ * relève (HOG_REST s). Il ne voit pas derrière lui : passé par-dessus, on ne l'a plus à ses trousses ; et au bout de son
+ * chemin, il n'a plus la place de foncer.
+ * HOG_GROUND et HOG_BALL : pieds et centre de la boule dans la case de sa planche (px), pour la faire tourner sur elle-même.
+ */
+const HOG_SEE = 210, HOG_WARN = 0.7, HOG_SPEED = 240, HOG_REST = 0.75, HOG_COOL = 1, HOG_GROUND = 174, HOG_BALL = 93;
+/**
+ * Corbeau-brindilles (EN42, chapitre 2 de la forêt) : perché sur sa souche (CROW_PERCH u du sol, au-dessus de la tête du
+ * panda), il bat des ailes quand le panda passe sous lui (à moins de CROW_SEE u ; CROW_WARN s, avertissement), puis
+ * pique là où il le voit à la fin de l'avertissement : il rase le sol à CROW_LOW u au milieu de son piqué (CROW_DIVE s),
+ * remonte d'autant plus loin et revient à sa souche à CROW_BACK. Il ne blesse que pendant le piqué, et pique toujours
+ * derrière un panda qui continue sa route : qui s'arrête ou revient sur ses pas est touché. (Réagir de loin ne va pas :
+ * il piquait alors à la rencontre d'un panda qui court vers lui.) Dessiné plus petit que les
+ * autres (CROW_SCALE) ; en vol, l'image est centrée sur le corps, CROW_BODY u au-dessus de son bas.
+ */
+const CROW_SEE = 36, CROW_WARN = 0.7, CROW_DIVE = 0.8, CROW_LOW = 3, CROW_BACK = 130, CROW_COOL = 1.3, CROW_SCALE = 0.44, CROW_BODY = 16;
+/** Souche du corbeau (W01-02, image 4) : échelle, pied et dessus de la planche (px) ; le corbeau se pose sur le dessus. */
+const STUMP_SCALE = 1, STUMP_FOOT = 126, STUMP_TOP = 20;
+const CROW_PERCH = ((STUMP_FOOT - STUMP_TOP) * STUMP_SCALE) / RS;
 type Water = { def: EntityDef; body: Phaser.GameObjects.TileSprite; top: Phaser.GameObjects.TileSprite };
 type Target = { x: number; y: number; label: string; chest?: Chest; lever?: Lever; locked?: boolean };
 
@@ -365,7 +392,7 @@ export class LevelScene extends Phaser.Scene {
   private exit: { def: EntityDef; sprite: Phaser.GameObjects.Sprite; open: boolean; glow?: Phaser.GameObjects.Image; veil?: Phaser.GameObjects.Sprite } | null = null;
   private spikes: Spike[] = [];
   private art: ThemeArt = THEMES.forest;
-  private fight: SylvandreFight | PrismalFight | BrindacierFight | RoyalCrabFight | null = null;
+  private fight: SylvandreFight | PrismalFight | BrindacierFight | RoyalCrabFight | RoncemereFight | null = null;
   /** Suites de gestes en attente, comptées par la simulation (`after`). */
   private timers: { t: number; run: () => void }[] = [];
   /** Teinte des décors lointains : celle du monde, ou celle de l'ambiance du chapitre. */
@@ -483,7 +510,7 @@ export class LevelScene extends Phaser.Scene {
 
     if (this.level.boss) {
       const kind = this.level.boss.kind ?? 'sylvandre';
-      const name = kind === 'prismal' ? 'Prismal' : kind === 'brindacier' ? 'Brindacier' : kind === 'royalcrab' ? 'Crabe-géode royal' : 'Sylvandre';
+      const name = kind === 'prismal' ? 'Prismal' : kind === 'brindacier' ? 'Brindacier' : kind === 'royalcrab' ? 'Crabe-géode royal' : kind === 'roncemere' ? 'Roncemère' : 'Sylvandre';
       const host = {
         fx: (key: string, x: number, y: number, scale?: number) => { this.fx(key, x, y, scale); },
         sparks: (x: number, y: number, n: number) => this.sparks.explode(n, x * RS, y * RS),
@@ -492,6 +519,7 @@ export class LevelScene extends Phaser.Scene {
         onAppeased: () => this.win(),
       };
       this.fight = kind === 'royalcrab' ? new RoyalCrabFight(this, this.level, this.player, host)
+        : kind === 'roncemere' ? new RoncemereFight(this, this.level, this.player, host)
         : kind === 'prismal' ? new PrismalFight(this, this.level, this.player, host)
         : kind === 'brindacier' ? new BrindacierFight(this, this.level, this.player, host)
         : new SylvandreFight(this, this.level, this.player, host);
@@ -825,6 +853,21 @@ export class LevelScene extends Phaser.Scene {
           // Taupe de géode : elle commence sous le sol, où seuls ses cristaux dépassent (image 2 de la planche).
           const sprite = this.add.sprite(x, y, 'mole_move', 2).setOrigin(0.5, 184 / 190).setScale(FOE_SCALE).setDepth(Z.enemy);
           this.enemies.push({ kind: 'mole', def, sprite, x: def.x, prevX: def.x, dir: def.flip ? -1 : 1, mode: 'move', timer: 0, warned: false, cool: 0, hop: 0, prevHop: 0, up: false, trail: 0 });
+          break;
+        }
+        case 'hog': {
+          // Hérisson-bogues : dessiné tourné vers la droite ; il regarde le chemin d'où vient le panda (`flip` : l'inverse).
+          const sprite = this.add.sprite(x, y, 'hog_idle', 0).setOrigin(0.5, HOG_GROUND / 180).setScale(FOE_SCALE).setDepth(Z.enemy);
+          sprite.play({ key: 'hog_idle', startFrame: Math.floor(def.x / 11) % 4 });
+          this.enemies.push({ kind: 'hog', def, sprite, x: def.x, prevX: def.x, dir: def.flip ? 1 : -1, mode: 'move', timer: 0, warned: false, cool: 0, hop: 0, prevHop: 0 });
+          break;
+        }
+        case 'crow': {
+          // Corbeau-brindilles : sa souche est un décor (on passe devant), il se pose sur son dessus.
+          this.add.image(x, y, 'isle', 4).setOrigin(222 / 448, STUMP_FOOT / 136).setScale(STUMP_SCALE).setFlipX(!!def.flip).setDepth(Z.decor);
+          const sprite = this.add.sprite(x, y - CROW_PERCH * RS, 'crow_idle', 0).setOrigin(0.5, 184 / 190).setScale(CROW_SCALE).setDepth(Z.enemy);
+          sprite.play({ key: 'crow_idle', startFrame: Math.floor(def.x / 13) % 4 });
+          this.enemies.push({ kind: 'crow', def, sprite, x: def.x, prevX: def.x, dir: def.flip ? 1 : -1, mode: 'move', timer: 0, warned: false, cool: 0, hop: CROW_PERCH, prevHop: CROW_PERCH });
           break;
         }
         case 'snail': {
@@ -1367,7 +1410,7 @@ export class LevelScene extends Phaser.Scene {
         dropHint = 'Des gravillons tombent : la stalactite va se détacher, passe dessous sans t\'arrêter';
       }
     }
-    // Ennemis des grottes : ce que fait chacun, écrit tant que le joueur n'en a pas passé deux.
+    // Ennemis des grottes et du crépuscule de la forêt : ce que fait chacun, écrit tant que le joueur n'en a pas passé deux.
     let foeHint: string | null = null;
     for (const e of this.enemies) {
       if (e.mode === 'shelter' || Math.abs(e.def.y - p.bottom) > 140) continue;
@@ -1389,6 +1432,14 @@ export class LevelScene extends Phaser.Scene {
         foeHint = e.mode === 'warn' ? 'Le monticule tremble : écarte-toi, la taupe de géode surgit !'
           : e.mode === 'dash' ? 'La taupe de géode est sortie : saute par-dessus, ou calme-la avec la lanterne'
           : 'Taupe de géode : ses cristaux te suivent sous le sol ; ne reste pas sur place, elle surgit sous toi';
+      }
+      else if (e.kind === 'hog' && !foeKnown('hog')) {
+        foeHint = e.mode === 'warn' ? 'Le hérisson se met en boule : il va foncer droit devant, saute par-dessus !'
+          : e.mode === 'rest' ? 'Le hérisson se relève au bout de sa course : saute par-dessus maintenant'
+          : 'Hérisson-bogues : en boule, il fonce droit devant ; saute par-dessus, ou calme-le avec la lanterne';
+      } else if (e.kind === 'crow' && !foeKnown('crow')) {
+        foeHint = e.mode === 'warn' ? 'Le corbeau bat des ailes : il va piquer là où tu es, ne t\'arrête pas !'
+          : 'Corbeau-brindilles : passé sous sa souche, il pique là où tu es ; ne t\'arrête pas, ou calme-le avec la lanterne';
       }
       if (foeHint) break;
     }
@@ -2162,6 +2213,77 @@ export class LevelScene extends Phaser.Scene {
           if (e.mode === 'shelter' && e.up) { e.mode = 'rest'; e.timer = MOLE_DIG; e.up = false; e.sprite.play('mole_dig'); }
           else { e.mode = 'move'; e.cool = MOLE_COOL; e.sprite.anims.stop(); e.sprite.clearTint().setTexture('mole_move', 2); }
         }
+      } else if (e.kind === 'hog') {
+        // Hérisson-bogues : il ne regarde que devant lui ; il se met en boule, roule jusqu'au bout de son chemin et s'y
+        // relève, toujours tourné du même côté. Rien ne l'arrête en route, sauf la lanterne ou une roulade du panda.
+        if (e.mode === 'move') {
+          const ahead = (p.centerX - e.x) * e.dir, room = e.dir > 0 ? maxX - e.x : e.x - minX;
+          if (e.cool <= 0 && sameFloor && ahead > -10 && ahead < HOG_SEE && room > 24) {
+            e.mode = 'warn'; e.timer = HOG_WARN;
+            e.sprite.play('hog_curl');
+            if (dist < 520) sfx('twigs');
+          }
+        } else if (e.mode === 'warn') {
+          if (e.timer <= 0) { e.mode = 'dash'; e.sprite.anims.stop(); e.sprite.setTexture('hog_ball', 3); }
+        } else if (e.mode === 'dash') {
+          e.x += e.dir * HOG_SPEED * dt;
+          if (e.x <= minX || e.x >= maxX) {
+            e.x = Phaser.Math.Clamp(e.x, minX, maxX);
+            e.mode = 'rest'; e.timer = HOG_REST;
+            e.sprite.play('hog_uncurl');
+            this.puff(e.x + e.dir * 16, e.def.y, 4);
+            if (dist < 520) sfx('thud', { vol: 0.45, rate: 1.4 });
+          }
+        } else if (e.timer <= 0) {
+          // Relevé au bout de sa course, ou à la fin de l'apaisement : il se rassoit là où il est.
+          e.mode = 'move'; e.cool = HOG_COOL;
+          e.sprite.clearTint().play('hog_idle');
+        }
+      } else if (e.kind === 'crow') {
+        // Corbeau-brindilles : il guette depuis sa souche, bat des ailes (avertissement), pique là où il a vu le panda en
+        // dernier, remonte et revient se poser.
+        e.prevHop = e.hop;
+        const home = e.def.x;
+        if (e.mode === 'move') {
+          // Il guette aussi le panda passé sur des planches au-dessus de lui : il pique alors dessous, sans l'atteindre.
+          const below = p.bottom > e.def.y - 130 && p.bottom < e.def.y + 40;
+          if (e.cool <= 0 && below && dist < CROW_SEE) {
+            e.mode = 'warn'; e.timer = CROW_WARN;
+            e.dir = p.centerX < e.x ? -1 : 1;
+            e.sprite.play('crow_fly');
+            if (dist < 520) sfx('twigs', { vol: 0.7, rate: 1.3 });
+          }
+        } else if (e.mode === 'warn') {
+          e.dir = p.centerX < e.x ? -1 : 1;
+          if (e.timer <= 0) {
+            // Le point visé est fixé maintenant : il ne corrige plus sa trajectoire.
+            let to = Phaser.Math.Clamp(p.centerX, minX, maxX);
+            if (Math.abs(to - e.x) < 30) to = Phaser.Math.Clamp(e.x + e.dir * 30, minX, maxX);
+            e.from = e.x; e.to = to; e.dir = to < e.x ? -1 : 1;
+            e.mode = 'dash'; e.timer = CROW_DIVE;
+            e.sprite.play('crow_dive');
+          }
+        } else if (e.mode === 'dash') {
+          const k = 1 - e.timer / CROW_DIVE, from = e.from ?? home, to = e.to ?? home;
+          e.x = Phaser.Math.Clamp(from + 2 * (to - from) * k, minX, maxX);
+          e.hop = CROW_LOW + (CROW_PERCH - CROW_LOW) * (1 - 2 * k) ** 2;
+          if (k > 0.5 && e.sprite.anims.currentAnim?.key !== 'crow_rise') e.sprite.play('crow_rise');
+          if (e.timer <= 0) { e.mode = 'rest'; e.hop = CROW_PERCH; }
+        } else if (e.mode === 'rest') {
+          // Retour à la souche, à hauteur de perchoir : il ne blesse plus.
+          const gap = home - e.x;
+          if (Math.abs(gap) > 1) e.dir = Math.sign(gap);
+          e.x += Math.sign(gap) * Math.min(Math.abs(gap), CROW_BACK * dt);
+          e.hop = Math.min(CROW_PERCH, e.hop + 120 * dt);
+          if (Math.abs(home - e.x) < 1 && e.hop >= CROW_PERCH) {
+            e.x = home;
+            if (e.calm) { e.calm = false; e.mode = 'shelter'; e.timer = 3; e.sprite.play('crow_shelter'); }
+            else { e.mode = 'move'; e.cool = CROW_COOL; e.sprite.play('crow_idle'); }
+          }
+        } else if (e.timer <= 0) {
+          e.mode = 'move'; e.cool = CROW_COOL / 2;
+          e.sprite.clearTint().play('crow_idle');
+        }
       } else if (e.mode === 'move') {
         // Branchotin : il trottine, se fige en voyant le panda, puis charge droit devant.
         if (e.cool <= 0 && dist < 190 && sameFloor) {
@@ -2186,12 +2308,14 @@ export class LevelScene extends Phaser.Scene {
       const half = FOE_HALF[e.kind];
       // Passé sans dommage au-delà de sa zone : à la deuxième fois, la consigne de cette espèce n'est plus écrite.
       const kind = e.kind;
-      if (isCaveFoe(kind) && !this.foesPassed.has(e) && !p.invulnerable && p.centerX > maxX + 50 && sameFloor) {
+      if (isHintedFoe(kind) && !this.foesPassed.has(e) && !p.invulnerable && p.centerX > maxX + 50 && sameFloor) {
         this.foesPassed.add(e);
         if ([...this.foesPassed].filter(o => o.kind === kind).length >= 2) markFoeKnown(kind);
       }
       // La taupe ne blesse que sortie du sol : ses cristaux qui filent sous la roche se traversent.
       if (e.kind === 'mole' && e.mode !== 'dash') continue;
+      // Le corbeau ne blesse que pendant son piqué.
+      if (e.kind === 'crow' && e.mode !== 'dash') continue;
       if (e.mode !== 'shelter' && overlaps(p.x, p.y, p.w, p.h, e.x - half, e.def.y - e.hop - half * 2 - 2, half * 2, half * 2)) {
         if (p.state === 'roll' && Math.abs(p.vx) >= tuning.rollShelterSpeed) this.shelter(e);
         else p.hurt(e.x);
@@ -2209,6 +2333,13 @@ export class LevelScene extends Phaser.Scene {
   /** Lanterne ou roulade : l'ennemi se calme trois secondes et ne blesse plus. */
   private shelter(e: Enemy) {
     const hide = e.kind === 'snail' ? SNAIL_HIDE : e.kind === 'slug' ? SLUG_HIDE : 3;
+    if (e.kind === 'crow' && (e.mode === 'dash' || e.mode === 'rest')) {
+      // Apaisé en vol : il remonte sans blesser et se tassera sur sa souche.
+      if (!e.calm) { this.fx('fx_shelter', e.x, e.def.y - e.hop - 40, 0.7); sfx('shelter'); }
+      if (e.mode === 'dash') e.sprite.play('crow_rise');
+      e.mode = 'rest'; e.calm = true;
+      return;
+    }
     if (e.mode === 'shelter') {
       e.timer = hide;
       if (e.kind === 'snail') e.sprite.setFrame(6);
@@ -2221,6 +2352,7 @@ export class LevelScene extends Phaser.Scene {
     else if (e.kind === 'eclatillon') { e.hop = 0; e.sprite.play('eclat_shelter'); }
     else if (e.kind === 'crab' || e.kind === 'shade' || e.kind === 'top') { e.sprite.anims.timeScale = 1; e.sprite.clearTint().play(e.kind + '_shelter'); }
     else if (e.kind === 'slug') { e.sprite.anims.timeScale = 1; e.sprite.clearTint().setScale(FOE_SCALE).play('slug_shelter'); }
+    else if (e.kind === 'hog' || e.kind === 'crow') { e.sprite.clearTint().setRotation(0).play(e.kind + '_shelter'); }
     else if (e.kind === 'mole') {
       // Dehors, elle se couche et s'endort ; sous le sol, ses cristaux s'arrêtent.
       e.sprite.clearTint();
@@ -2480,6 +2612,27 @@ export class LevelScene extends Phaser.Scene {
         // Dessinée tournée vers la droite. Pendant l'avertissement, le monticule tremble et ses cristaux rosissent.
         e.sprite.setFlipX(e.dir < 0).setScale(FOE_SCALE);
         if (e.mode === 'warn') { e.sprite.x += Math.sin(t * 60) * 3; e.sprite.setTint(Math.sin(t * 24) > 0 ? 0xffffff : 0xffb8f0); }
+        else if (e.mode !== 'shelter') e.sprite.clearTint();
+      } else if (e.kind === 'hog') {
+        // Dessiné tourné vers la droite. En roulade, la boule tourne sur elle-même autour de son centre.
+        e.sprite.setScale(FOE_SCALE);
+        if (e.mode === 'dash') {
+          const r = (HOG_GROUND - HOG_BALL) * FOE_SCALE;
+          e.sprite.setOrigin(0.5, HOG_BALL / 180).setFlipX(false).setRotation((ex * RS) / r);
+          e.sprite.y -= r;
+        } else {
+          e.sprite.setOrigin(0.5, HOG_GROUND / 180).setRotation(0);
+          if (e.mode !== 'shelter') e.sprite.setFlipX(e.dir < 0);
+        }
+        if (e.mode === 'warn') { e.sprite.x += Math.sin(t * 60) * 2; e.sprite.setTint(Math.sin(t * 24) > 0 ? 0xffffff : 0xffc890); }
+        else if (e.mode !== 'shelter') e.sprite.clearTint();
+      } else if (e.kind === 'crow') {
+        // Dessiné tourné vers la droite. Posé, l'image tient par les pattes ; en vol, par le milieu du corps.
+        e.sprite.setScale(CROW_SCALE);
+        if (e.sprite.texture.key === 'crow_fly') { e.sprite.setOrigin(0.5, 0.5); e.sprite.y -= CROW_BODY * RS; }
+        else e.sprite.setOrigin(0.5, 184 / 190);
+        if (e.mode !== 'shelter') e.sprite.setFlipX(e.dir < 0);
+        if (e.mode === 'warn') { e.sprite.y -= Math.abs(Math.sin(t * 14)) * 6; e.sprite.setTint(Math.sin(t * 24) > 0 ? 0xffffff : 0xffc890); }
         else if (e.mode !== 'shelter') e.sprite.clearTint();
       } else if (e.kind === 'branchotin') {
         // Tremblement pendant l'avertissement, tassé quand il est apaisé.
