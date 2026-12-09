@@ -1108,6 +1108,48 @@
       "pack": "mini2",
       "fps": 4,
       "loop": false
+    },
+    "cv_secret": {
+      "file": "assets/worlds/w02/secret.webp",
+      "frameWidth": 208,
+      "frameHeight": 208,
+      "frames": 3
+    },
+    "vg_secret": {
+      "file": "assets/worlds/w03/secret.webp",
+      "frameWidth": 208,
+      "frameHeight": 208,
+      "frames": 3
+    },
+    "vg_breakable": {
+      "file": "assets/worlds/w03/breakable.webp",
+      "frameWidth": 192,
+      "frameHeight": 192,
+      "frames": 9
+    },
+    "cv_lumi_on": {
+      "file": "assets/worlds/w02/lumi_on.webp",
+      "frameWidth": 300,
+      "frameHeight": 120,
+      "frames": 6,
+      "fps": 12,
+      "loop": false
+    },
+    "cv_lumi_off": {
+      "file": "assets/worlds/w02/lumi_off.webp",
+      "frameWidth": 300,
+      "frameHeight": 120,
+      "frames": 4,
+      "fps": 10,
+      "loop": false
+    },
+    "fx_veil": {
+      "file": "assets/shared/fx/veil.webp",
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "frames": 12,
+      "fps": 10,
+      "loop": true
     }
   },
   "images": {

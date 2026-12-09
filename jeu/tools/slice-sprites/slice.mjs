@@ -22,7 +22,7 @@ function extract(img, labels, comp) {
     const p = (comp.y0 + y) * img.width + comp.x0 + x;
     // Les pixels faiblement opaques n'ont pas de label : on les garde s'ils touchent la pose (anti-crénelage).
     const lab = labels[p];
-    if (lab !== -1 && !members.has(lab)) continue;
+    if (!comp.all && lab !== -1 && !members.has(lab)) continue;
     const a = img.data[p * 4 + 3];
     if (a < 8) continue;
     out.set(img.data.subarray(p * 4, p * 4 + 4), (y * w + x) * 4);
@@ -34,9 +34,15 @@ function extract(img, labels, comp) {
 
 /** Mode grille : chaque case régulière devient une pose, avec toutes les composantes dont le centre y tombe.
  *  Les cases vides sont gardées (pose vide) pour que les numéros d'image suivent la grille. */
-function gridPoses(img, comps, [cols, rows]) {
+function gridPoses(img, comps, [cols, rows], cellCut = false) {
   const cw = img.width / cols, ch = img.height / rows, out = [];
   for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
+    if (cellCut) {
+      // Case prise en entier (effets sur fond noir dont les lueurs se touchent d'une case à l'autre) : pas de composantes.
+      const x0 = Math.round(c * cw), y0 = Math.round(r * ch), x1 = Math.round((c + 1) * cw) - 1, y1 = Math.round((r + 1) * ch) - 1;
+      out.push({ cellX: c * cw, cellY: r * ch, cellW: cw, cellH: ch, x0, y0, x1, y1, area: 1, members: [], all: true });
+      continue;
+    }
     const inside = comps.filter(k => Math.floor((k.x0 + k.x1) / 2 / cw) === c && Math.floor((k.y0 + k.y1) / 2 / ch) === r);
     const cell = { cellX: c * cw, cellY: r * ch, cellW: cw, cellH: ch };
     if (!inside.length) { out.push({ ...cell, empty: true, area: 0 }); continue; }
@@ -58,6 +64,36 @@ async function sliceSheet(sheet) {
   const img = await loadRGBA(file, sheet.crop);
   // Voile presque invisible laissé par le générateur autour des poses : effacé sous ce seuil d'opacité.
   if (sheet.alphaFloor) for (let k = 3; k < img.data.length; k += 4) if (img.data[k] < sheet.alphaFloor) img.data[k] = 0;
+  // Planche sur fond noir : l'opacité suit la luminosité (au-dessus de `floor`, multipliée par `gain`), et les couleurs
+  // sont rendues à leur intensité (division par l'opacité). Gain fort pour un objet plein, environ 1,6 pour une lueur.
+  if (sheet.blackKey) {
+    const { gain, floor = 0 } = sheet.blackKey;
+    for (let k = 0; k < img.data.length; k += 4) {
+      const mx = Math.max(img.data[k], img.data[k + 1], img.data[k + 2]);
+      const a = Math.max(0, Math.min(255, (mx - floor) * gain));
+      if (a <= 0) { img.data[k + 3] = 0; continue; }
+      for (let c = 0; c < 3; c++) img.data[k + c] = Math.min(255, Math.round(img.data[k + c] * 255 / Math.max(a, mx)));
+      img.data[k + 3] = Math.round(a);
+    }
+  }
+  // Passage en blanc (`desaturate` : 1 = gris complet) : un effet que le jeu teinte selon le monde ; teinter une lueur
+  // dorée en turquoise la rendrait verte.
+  if (sheet.desaturate) {
+    const d = sheet.desaturate;
+    for (let k = 0; k < img.data.length; k += 4) {
+      const y = 0.299 * img.data[k] + 0.587 * img.data[k + 1] + 0.114 * img.data[k + 2];
+      for (let c = 0; c < 3; c++) img.data[k + c] = Math.round(img.data[k + c] * (1 - d) + y * d);
+    }
+  }
+  // Fondu sur les bords de chaque case (`feather` px) : une lueur coupée par la case ne laisse pas de bord net.
+  if (sheet.feather && sheet.grid) {
+    const [gc, gr] = sheet.grid, cw = img.width / gc, ch = img.height / gr, F = sheet.feather;
+    for (let y = 0; y < img.height; y++) for (let x = 0; x < img.width; x++) {
+      const dx = Math.min(x % cw, cw - 1 - (x % cw)), dy = Math.min(y % ch, ch - 1 - (y % ch));
+      const t = Math.min(1, Math.min(dx, dy) / F);
+      if (t < 1) img.data[(y * img.width + x) * 4 + 3] = Math.round(img.data[(y * img.width + x) * 4 + 3] * t * t * (3 - 2 * t));
+    }
+  }
   // Feuilles prises dans un effet à halo : seuls les pixels vifs (saturés et assez clairs) restent, le halo pâle part.
   if (sheet.satKey) {
     const [s0, s1, v0, v1] = sheet.satKey;
@@ -104,7 +140,7 @@ async function sliceSheet(sheet) {
     for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) img.data[(y * img.width + x) * 4 + 3] = 0;
   }
   const { labels, comps } = components(img, { alphaMin: sheet.alphaMin ?? 40, minArea: sheet.minArea ?? 4000 });
-  let poses = sheet.grid ? gridPoses(img, comps, sheet.grid) : readingOrder(comps);
+  let poses = sheet.grid ? gridPoses(img, comps, sheet.grid, sheet.cellCut) : readingOrder(comps);
   if (sheet.grid && sheet.anchor !== 'grid') poses = poses.filter(p => !p.empty);
   if (sheet.pick) poses = sheet.pick.map(i => poses[i]);
   const [cw, ch] = sheet.cell;
@@ -114,7 +150,7 @@ async function sliceSheet(sheet) {
   let scale;
   if (sheet.anchor === 'grid') {
     // La case d'origine est gardée telle quelle : l'effet ne bouge pas d'une image à l'autre.
-    scale = Math.min(cw / poses[0].cellW, ch / poses[0].cellH);
+    scale = sheet.scale ?? Math.min(cw / poses[0].cellW, ch / poses[0].cellH);
   } else if (sheet.scale) {
     scale = sheet.scale;
   } else if (sheet.panda) {

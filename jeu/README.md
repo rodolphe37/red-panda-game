@@ -2,7 +2,7 @@
 
 Nom de travail : Panda aventurier (c'est encore le nom des dossiers et du paquet).
 
-Version 0.43.0 · React + Vite (TypeScript) + Phaser 4 · écran d'accueil, introduction, monde 1 « Forêt des lucioles » (carte, ses neuf niveaux et le gardien), monde 2 « Grottes de cristal » (ses neuf niveaux et le gardien Prismal, puis le chapitre 2 « Crépuscule » : neuf niveaux et le mini-gardien, le crabe-géode royal), monde 3 « Village perché » (ses neuf niveaux et le gardien Brindacier), cartes des mondes 4 à 6 (leurs niveaux arrivent), sons et musiques, fenêtres et boutons habillés, plein écran, fenêtre d'installation, jeu hors ligne, réglages en onglets, accueil des nouveaux joueurs et niveau d'entraînement sur le modèle de Gemmora Blast, petit serveur (sauvegarde automatique en ligne chiffrée, rappel du jour par notification push), mise à jour automatique (phases 0 à 2 du guide, en partie).
+Version 0.44.0 · React + Vite (TypeScript) + Phaser 4 · écran d'accueil, introduction, monde 1 « Forêt des lucioles » (carte, ses neuf niveaux et le gardien), monde 2 « Grottes de cristal » (ses neuf niveaux et le gardien Prismal, puis le chapitre 2 « Crépuscule » : neuf niveaux et le mini-gardien, le crabe-géode royal), monde 3 « Village perché » (ses neuf niveaux et le gardien Brindacier), cartes des mondes 4 à 6 (leurs niveaux arrivent), sons et musiques, fenêtres et boutons habillés, plein écran, fenêtre d'installation, jeu hors ligne, réglages en onglets, accueil des nouveaux joueurs et niveau d'entraînement sur le modèle de Gemmora Blast, petit serveur (sauvegarde automatique en ligne chiffrée, rappel du jour par notification push), mise à jour automatique (phases 0 à 2 du guide, en partie).
 
 ## Lancer
 
@@ -152,6 +152,11 @@ Les images du jeu sont découpées depuis `../references/` par `npm run assets` 
 `tools/slice-sprites/config.mjs`, puis `npm run assets` (ou `node tools/slice-sprites/slice.mjs clé1 clé2` pour ne
 redécouper que certaines planches).
 
+Options utiles du découpeur : `blackKey` (planche sur fond noir : l'opacité suit la luminosité, couleurs rendues),
+`cellCut` + `feather` (grille découpée case par case, bords fondus, pour les lueurs qui se touchent), `scale` imposé en
+mode grille (deux lignes dessinées à des tailles différentes), `desaturate` (effet passé en blanc que le jeu teinte),
+`alphaFloor` (voile presque transparent à retirer).
+
 Chaque image du manifeste peut porter un lot (`pack`) : sans lot, elle est chargée au démarrage ; `boss`, à l'entrée de
 l'arène seulement ; `dom`, jamais par Phaser, car seule l'interface React l'utilise (carte, icônes, illustrations).
 
@@ -215,10 +220,12 @@ l'arène seulement ; `dom`, jamais par Phaser, car seule l'interface React l'uti
   fois (mémorisé dans la sauvegarde). Pas de second saut en l'air : décision du 8 décembre 2026.
 - **Mondes et thèmes** : `LevelData.theme` (`forest`, `caves`, `village`, `arena`) choisit dans `THEMES`
   (`LevelScene.ts`) les images du monde : couches de parallaxe, bande de sol, remplissage, embouts, dessous des
-  blocs suspendus, planches, eau, bloc cassable, portail, teintes. Au village, le bout de planche qui dépasse d'une passerelle porte le panda (`capStand`). Les images d'un monde sont découpées aux mêmes
-  tailles que celles de la forêt, le code du terrain est donc commun. Provisoire dans les mondes 2 et 3 : portail
-  sans animation (cadre et lueur), musique de la forêt, Branchotin comme ennemi du
-  village.
+  blocs suspendus, planches, eau, bloc cassable, bloc du passage secret, plateformes lumineuses, portail, teintes. Au village, le bout de planche qui dépasse d'une passerelle porte le panda (`capStand`), et le
+  plancher reste visible sous un bloc fissuré ou secret (`keepTop`). Les images d'un monde sont découpées aux mêmes
+  tailles que celles de la forêt, le code du terrain est donc commun. Depuis la 0.44.0, grottes et village ont leurs
+  propres blocs secrets (W02-18, W03-18), le village son bloc cassable (W03-18, montré fissuré), les grottes leurs
+  dalles de quartz (W02-07) ; dans leur portail, le voile FX30 s'ouvre à l'approche, teinté turquoise ou doré, en
+  mélange additif. Provisoire : Branchotin et escargot comme ennemis du village.
 - **Éclatillon** (grottes) : immobile, il s'illumine 0,65 s quand le panda approche sur son palier, bondit en arc
   vers lui, puis se repose ; un coup de lanterne le met à l'abri.
 - **Crabe-géode** (`crab`, EN06) : il marche de côté entre `minX` et `maxX` ; à moins de 150 u du panda il se fige et
@@ -357,7 +364,7 @@ mkdir -p data && scripts/deploy.sh
 Publier une version (un numéro neuf à chaque fois, jamais un tag réutilisé) : même numéro dans `package.json` et `server/package.json`, commit et push sur `main`, puis
 
 ```bash
-git tag -a v0.43.0 -m "Red Panda v0.43.0" && git push origin v0.43.0
+git tag -a v0.44.0 -m "Red Panda v0.44.0" && git push origin v0.44.0
 ```
 
 Redéployer à la main : `ssh -i ~/.ssh/id_ed25519_deploy deploy@164.132.79.143 /opt/panda-dev/jeu/scripts/deploy.sh`.
@@ -388,8 +395,10 @@ Les sons sont préparés par `npm run audio` (`tools/audio/build.mjs`, qui deman
 `public/assets/audio/` (`sfx/`, `music/`, et `sources.json` qui garde la provenance de chaque fichier). Pour changer un
 son : modifier la table du script, relancer, puis ajuster son volume de mixage dans `src/game/audio.ts`.
 
-Les effets sont décodés au premier geste du joueur ; les musiques sont lues en flux (menu, forêt, gardien), baissent en
-pause et sur les résultats. Sons, musique, leurs volumes et les vibrations (Android) se règlent dans Réglages et sont gardés dans le navigateur.
+Les effets sont décodés au premier geste du joueur ; les musiques sont lues en flux, baissent en pause et sur les
+résultats. Chaque monde a la sienne : forêt « Forested », grottes « Sparkly » (« Lac water » au crépuscule du chapitre 2),
+village « Doo doo doo » ; chaque arène, mini-gardiens compris, joue le thème du gardien de son monde (Sylvandre, Prismal,
+Brindacier). Le menu et la carte gardent leur musique. Sons, musique, leurs volumes et les vibrations (Android) se règlent dans Réglages et sont gardés dans le navigateur.
 
 **Licences :** les crédits obligatoires (`../audio/CREDITS.md`) sont affichés dans Réglages → À propos. Ne pas publier
 `../audio/` ni `public/assets/audio/` dans un dépôt public.
@@ -414,7 +423,7 @@ pause et sur les résultats. Sons, musique, leurs volumes et les vibrations (And
 
 Pentes, accrochage, plaques de pression (O12, la caisse pourra s'y poser), boutique, manette, tests automatisés,
 traduction (l'interface est en français ; Réglages et accueil montrent déjà la langue), reste de l'habillage de l'interface (curseurs, barre de chargement, HUD,
-logo-titre : prompts dans `../prompts-chatgpt.md`, partie commune C.1), suite des mondes 2 et 3 (neuf niveaux aux grottes, neuf au village ; restent les ennemis EN06 à EN12, les gardiens Prismal et Brindacier, les pièges, les cartes et l'animation des portails : guide § 12.10), mécanismes du village (poulies, nacelles, cordes, échelles, ponts de cordes : en jeu depuis W03-02).
+logo-titre : prompts dans `../prompts-chatgpt.md`, partie commune C.1), suite du monde 3 (ennemis EN10 à EN12 et pièges P11 à P13 à générer ; le Poupon-poulie EN09 attend d'être découpé), mécanismes du village (poulies, nacelles, cordes, échelles, ponts de cordes : en jeu depuis W03-02).
 Chapitres : seul le chapitre 2 des grottes existe (W02-11 à W02-20) ; son décor est celui du chapitre 1 teinté par le jeu (les couches W02-16 et W02-17, le mini-gardien MG05 et ses effets attendent d'être découpés), sa carte la carte du monde 2 teintée. Le robot clavier ne tourne que dans l'aperçu : le robot sans navigateur du guide (§ 10.11, recherche en faisceau, lancé par le générateur et par la CI) reste à écrire, `npm test` ne rejoue donc pas les niveaux.
 Les sons retenus sont un premier choix : à écouter en jouant et à ajuster.
 Le poids de `public/assets/` (19 Mo, dont 5 Mo de sons lus à la demande) dépasse le budget de 6 Mo du premier chargement :

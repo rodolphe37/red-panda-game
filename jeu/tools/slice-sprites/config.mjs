@@ -385,3 +385,23 @@ SHEETS.push(
   { key: 'vg_ladder', src: W3M, out: w3 + 'ladder', cell: [212, 204], pick: [15, 16, 17], anchor: 'top', topY: 4, minArea: 3000, scale: 1, meta: {} },
   { key: 'vg_mech', src: W3M, out: w3 + 'mech', cell: [320, 232], pick: [18, 21, 22, 23], anchor: 'top', topY: 4, minArea: 3000, scale: 1, meta: {} },
 );
+
+// Objets propres aux grottes et au village, qui remplacent ceux de la forêt (0.44.0) : bloc du passage secret (W02-18,
+// W03-18 : 0 normal, 1 indice, 2 ouvert), bloc cassable du village (W03-18 : 0 intact, 1 fissuré, 2 éboulé, 3–5 pierres,
+// 6–8 planches ; voile blanchâtre retiré par le seuil d'opacité), plateformes lumineuses de quartz (W02-07, sur fond noir :
+// ligne 1, six images d'allumage ; ligne 2, quatre d'extinction, espacées autrement et dessinées 8 % plus grandes, d'où une
+// échelle imposée par ligne : la dalle fait la largeur de celle de la forêt, son dessus tombe à y = 37 de la case).
+const W2Q = OB + 'W02-07_plateformes-lumineuses-quartz_10_v2_fond-noir.png';
+const QUARTZ = { grid: [6, 1], cellCut: true, feather: 10, blackKey: { gain: 4, floor: 8 }, anchor: 'grid', scale: 1.05, cell: [300, 120], minArea: 6, alphaMin: 12 };
+SHEETS.push(
+  { key: 'cv_secret', src: OB + 'W02-18_bloc-secret-grottes_3_v2.png', out: w2 + 'secret', cell: [208, 208], anchor: 'center', minArea: 20000, meta: {} },
+  { key: 'vg_secret', src: OB + 'W03-18_bloc-secret-village_3_v2.png', out: w3 + 'secret', cell: [208, 208], anchor: 'center', minArea: 20000, meta: {} },
+  { key: 'vg_breakable', src: OB + 'W03-18_bloc-cassable-village_9_v2_voile-a-couper.png', out: w3 + 'breakable', alphaFloor: 110, cell: [192, 192], anchor: 'center', minArea: 2000, meta: {} },
+  { key: 'cv_lumi_on', src: W2Q, out: w2 + 'lumi_on', crop: { left: 14, top: 225, width: 1750, height: 110 }, ...QUARTZ, meta: { fps: 12, loop: false } },
+  { key: 'cv_lumi_off', src: W2Q, out: w2 + 'lumi_off', crop: { left: 146, top: 549, width: 1485, height: 110 }, ...QUARTZ, grid: [4, 1], scale: 0.973, meta: { fps: 10, loop: false } },
+  // Voile du portail (FX30, sur fond noir) : 0–3 ouverture, 4–11 boucle. Dessiné blanc doré, passé en blanc à la découpe :
+  // le jeu le teinte selon le monde.
+  // Les images ne sont pas espacées de 362 px comme la planche le laisse croire, mais de 343 × 353 : recadrage pour que
+  // chaque voile tombe au même endroit de sa case (sinon il tremble d'une image à l'autre).
+  { key: 'fx_veil', src: OB + 'FX30_voile-portail_12_v2_fond-noir.png', out: 'shared/fx/veil', crop: { left: 37, top: 7, width: 1372, height: 1059 }, grid: [4, 3], cellCut: true, feather: 6, blackKey: { gain: 1.6, floor: 6 }, desaturate: 1, anchor: 'grid', cell: [256, 256], minArea: 6, alphaMin: 12, meta: { fps: 10, loop: true } },
+);

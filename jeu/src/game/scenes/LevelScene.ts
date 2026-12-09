@@ -83,8 +83,16 @@ type ThemeArt = {
   /** Bloc fissuré : planche, image, taille du bloc dans la cellule (px), images des débris. */
   breakable: { sheet: string; frame: number; size: number; debris: [string, number[]] };
   water: { top: string; body: string; back: number };
-  /** Portail de fin : null = portail animé de la forêt ; sinon cadre fixe et lueur (provisoire, sans animation). */
-  portal: { frame: string; glow: number } | null;
+  /**
+   * Portail de fin : null = portail animé de la forêt ; sinon le cadre du monde, sa lueur, et le voile animé FX30 posé
+   * dans l'arche (teinte, échelles x et y, hauteur du bas de l'ouverture au-dessus du pied du cadre, px).
+   */
+  portal: { frame: string; glow: number; veil: { tint: number; sx: number; sy: number; lift: number } } | null;
+  /** Bloc du passage secret (trois images : normal, indice, ouvert ; le jeu montre l'indice). */
+  secret: string;
+  /** Plateformes lumineuses : planches d'allumage et d'extinction (animations du même nom), repère vertical du dessus de
+   *  la dalle dans la case, et ligne basse du contour en pointillé (px sous le dessus). */
+  lumi: { on: string; off: string; oy: number; ghostH: number };
   /** Plateformes mobiles propres au monde (petite, moyenne, grande) ; sinon les îlots de terre de la forêt. */
   movers?: MoverKind[];
   /** Ce que les courants ascendants soulèvent : planche, images, échelle (sinon les feuilles vertes FX28). */
@@ -99,6 +107,9 @@ type ThemeArt = {
   fragile?: { sheet: string; w: number; scale: number; ox: number; oy: number; shake: number };
   /** Lianes dessinées en cordes (`kind` 0) et en échelles (`kind` 1). */
   climb?: boolean;
+  /** La bande du dessus est le plancher lui-même (village) : elle reste visible sous un bloc fissuré ou secret, sinon
+   *  la colonne du bloc laisse un trou aux bords coupés net. Ailleurs, l'herbe n'apparaît qu'une fois le bloc parti. */
+  keepTop?: boolean;
   /**
    * Crépuscule (chapitre 2, guide § 8.4) : le décor de jour, assombri et refroidi dans le moteur. Teinte de chaque plan
    * du fond, des décors lointains, de la brume et de l'illustration d'arène ; couleurs des poussières qui flottent.
@@ -117,6 +128,8 @@ const THEMES: Record<ThemeKey, ThemeArt> = {
     breakable: { sheet: 'breakable', frame: 0, size: 150, debris: ['breakable', [6, 7, 8]] },
     water: { top: 'water_top', body: 'water_body', back: 0x0e5c68 },
     portal: null,
+    secret: 'secret',
+    lumi: { on: 'lumi_on', off: 'lumi_off', oy: 29 / 91, ghostH: 27 },
   },
   caves: {
     layers: [['cv_bg_sky', 0.04, 0xffffff], ['cv_bg_far', 0.15, 0xc9c6e6], ['cv_bg_midfar', 0.4, 0x8f8fc0]],
@@ -126,7 +139,9 @@ const THEMES: Record<ThemeKey, ThemeArt> = {
     edge: '24,12,48', shade: 0x4a4470, farTint: 0x7f7aa8, mist: 0x8f7ae0,
     breakable: { sheet: 'cv_breakable', frame: 0, size: 184, debris: ['cv_rock', [3, 4, 5]] },
     water: { top: 'cv_water_top', body: 'cv_water_body', back: 0x0b4a6e },
-    portal: { frame: 'cv_portal_frame', glow: 0x7fe9ff },
+    portal: { frame: 'cv_portal_frame', glow: 0x7fe9ff, veil: { tint: 0x9ee6ff, sx: 0.84, sy: 0.92, lift: 13 } },
+    secret: 'cv_secret',
+    lumi: { on: 'cv_lumi_on', off: 'cv_lumi_off', oy: 41 / 120, ghostH: 35 },
     windBits: { sheet: 'cv_crystal', frames: 8, scale: 0.28 }, windTint: 0x8fe6ff, relay: 'relay_w2',
     movers: [
       { sheet: 'cv_isle', frame: 0, oy: 9 / 130, w: 62, scale: 1 },
@@ -142,14 +157,17 @@ const THEMES: Record<ThemeKey, ThemeArt> = {
     capL: ['vg_ground_cap_l', -111, -9], capR: ['vg_ground_cap_r', -179, -9], capStand: 20, under: ['vg_ground_under', 32, 32],
     plank: { mid: 'vg_plank_mid' },
     edge: '70,36,14', shade: 0x6a5648, farTint: 0xd9c6bc, mist: 0xffe6d2,
-    breakable: { sheet: 'breakable', frame: 0, size: 150, debris: ['breakable', [6, 7, 8]] },
+    breakable: { sheet: 'vg_breakable', frame: 1, size: 140, debris: ['vg_breakable', [4, 7, 5, 8]] },
     water: { top: 'water_top', body: 'water_body', back: 0x0e5c68 },
-    portal: { frame: 'vg_portal_frame', glow: 0xffd27a },
+    portal: { frame: 'vg_portal_frame', glow: 0xffd27a, veil: { tint: 0xffe2a8, sx: 1.02, sy: 0.98, lift: 7 } },
+    secret: 'vg_secret',
+    lumi: { on: 'lumi_on', off: 'lumi_off', oy: 29 / 91, ghostH: 27 },
     relay: 'relay_w3',
     hang: { sheet: 'vg_mech', frame: 0, oy: 138 / 232, w: 104, scale: 0.8, ropeX: 94 },
     nacelle: { sheet: 'vg_mech', frame: 2, oy: 150 / 232, w: 110, scale: 1.45, hook: 4 },
     fragile: { sheet: 'vg_rbridge', w: 150, scale: 0.78, ox: 262 / 574, oy: 104 / 204, shake: 0.9 },
     climb: true,
+    keepTop: true,
   },
 };
 
@@ -344,7 +362,7 @@ export class LevelScene extends Phaser.Scene {
   private glideTime = 0;
   private animals: Animal[] = [];
   private waters: Water[] = [];
-  private exit: { def: EntityDef; sprite: Phaser.GameObjects.Sprite; open: boolean; glow?: Phaser.GameObjects.Image } | null = null;
+  private exit: { def: EntityDef; sprite: Phaser.GameObjects.Sprite; open: boolean; glow?: Phaser.GameObjects.Image; veil?: Phaser.GameObjects.Sprite } | null = null;
   private spikes: Spike[] = [];
   private art: ThemeArt = THEMES.forest;
   private fight: SylvandreFight | PrismalFight | BrindacierFight | RoyalCrabFight | null = null;
@@ -671,7 +689,7 @@ export class LevelScene extends Phaser.Scene {
       for (let k = 0; k < cols; k++) {
         if (!(isGround(k, r) && covered(k, r - 1))) continue;
         const x0 = k * TILE * RS;
-        const grass = this.add.tileSprite(x0, (r * TILE - GRASS_LIFT) * RS, TILE * RS, art.topH, art.top).setOrigin(0).setTilePosition(x0, 0).setDepth(1).setVisible(false);
+        const grass = this.add.tileSprite(x0, (r * TILE - GRASS_LIFT) * RS, TILE * RS, art.topH, art.top).setOrigin(0).setTilePosition(x0, 0).setDepth(1).setVisible(!!art.keepTop);
         this.grassUnder.set((r - 1) * cols + k, grass);
       }
     }
@@ -690,9 +708,9 @@ export class LevelScene extends Phaser.Scene {
     for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
       const code = this.world.code(c, r);
       if (code !== BREAKABLE && code !== SECRET) continue;
-      // Passage secret : un bloc de terre aux racines dorées, que la lanterne effrite.
+      // Passage secret : un bloc du monde aux veines qui luisent, que la lanterne effrite.
       const sprite = code === SECRET
-        ? this.add.image((c + 0.5) * TILE * RS, (r + 0.5) * TILE * RS - 4, 'secret', 1).setScale((TILE * RS) / 192).setDepth(Z.block)
+        ? this.add.image((c + 0.5) * TILE * RS, (r + 0.5) * TILE * RS - 4, art.secret, 1).setScale((TILE * RS) / 192).setDepth(Z.block)
         : this.add.image((c + 0.5) * TILE * RS, (r + 0.5) * TILE * RS, art.breakable.sheet, art.breakable.frame).setScale((TILE * RS) / art.breakable.size).setDepth(Z.block);
       this.blocks.push({ col: c, row: r, sprite });
     }
@@ -737,11 +755,15 @@ export class LevelScene extends Phaser.Scene {
           // l'herbe (profondeur 1), qui recouvre ses pieds. Sinon le fond se voit dans une bande, entre la lueur et l'herbe.
           const portal = this.art.portal;
           if (portal) {
-            // Grottes et village : le cadre validé, et une lueur en attendant l'animation d'ouverture de ces portails.
+            // Grottes et village : le cadre du monde ; derrière lui, une lueur et le voile FX30 teinté, qui s'ouvre à l'approche.
+            // Le voile s'ajoute à la lumière (mélange additif) : en mélange normal, il paraît terne sur le fond clair du village.
             const glow = this.add.image(x, y - 62 * RS, 'glow').setScale(0.72, 0.98).setTint(portal.glow)
               .setBlendMode(Phaser.BlendModes.ADD).setAlpha(0).setDepth(0.85);
             const sprite = this.add.sprite(x, y + 6 * RS, portal.frame).setOrigin(0.5, 1).setScale(0.78).setDepth(0.9);
-            this.exit = { def, sprite, open: false, glow };
+            const v = portal.veil;
+            const veil = this.add.sprite(x, y + 6 * RS - v.lift, 'fx_veil', 0).setOrigin(0.5, 227 / 256).setScale(v.sx, v.sy)
+              .setTint(v.tint).setBlendMode(Phaser.BlendModes.ADD).setAlpha(0.9).setVisible(false).setDepth(0.87);
+            this.exit = { def, sprite, open: false, glow, veil };
             break;
           }
           const sprite = this.add.sprite(x, y + 6 * RS, 'portal_loop', 0).setOrigin(0.5, 314 / 320).setScale(0.86).setDepth(0.9);
@@ -1034,15 +1056,16 @@ export class LevelScene extends Phaser.Scene {
         }
         case 'lumi': {
           // Éteinte : un contour en pointillé, sans collision.
-          const sprite = this.add.sprite(x, y, 'lumi_on', 0).setOrigin(0.5, 29 / 91).setScale(0.8).setDepth(Z.plank);
+          const look = this.art.lumi;
+          const sprite = this.add.sprite(x, y, look.on, 0).setOrigin(0.5, look.oy).setScale(0.8).setDepth(Z.plank);
           const plat: Platform = { x: def.x - LUMI_W / 2, y: def.y, w: LUMI_W, style: 'none', off: true };
           this.world.platforms.push(plat);
           // Le pointillé de la planche est fin : un contour ambré le double pour qu'on devine la plateforme de loin.
           const ghost = this.add.graphics({ x, y }).setDepth(Z.plank - 0.1);
           ghost.fillStyle(0xffcf70, 1);
           const hw = (LUMI_W - 8) * RS / 2;
-          for (let gx = -hw; gx < hw; gx += 22) { ghost.fillRect(gx, -3, 12, 5); ghost.fillRect(gx, 27, 12, 5); }
-          ghost.fillRect(-hw - 10, 4, 5, 20).fillRect(hw + 2, 4, 5, 20);
+          for (let gx = -hw; gx < hw; gx += 22) { ghost.fillRect(gx, -3, 12, 5); ghost.fillRect(gx, look.ghostH, 12, 5); }
+          ghost.fillRect(-hw - 10, 4, 5, look.ghostH - 7).fillRect(hw + 2, 4, 5, look.ghostH - 7);
           this.lumis.push({ def, plat, sprite, ghost, on: false, timer: 0 });
           break;
         }
@@ -1244,7 +1267,8 @@ export class LevelScene extends Phaser.Scene {
         this.exit.open = true;
         const glow = this.exit.glow;
         if (glow) {
-          this.tweens.add({ targets: glow, alpha: 0.85, duration: 600 });
+          this.exit.veil?.setVisible(true).play('veil_open').chain('veil_idle');
+          this.tweens.add({ targets: glow, alpha: 0.6, duration: 600 });
           this.tweens.add({ targets: glow, scaleX: 0.8, scaleY: 1.04, duration: 900, delay: 600, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' });
         } else this.exit.sprite.play('portal_open').chain('portal_idle');
       }
@@ -1601,7 +1625,7 @@ export class LevelScene extends Phaser.Scene {
       l.timer -= dt;
       if (l.timer <= 0) {
         l.on = false; l.plat.off = true;
-        l.sprite.setAlpha(1).play('lumi_off');
+        l.sprite.setAlpha(1).play(this.art.lumi.off);
       }
     }
   }
@@ -2264,7 +2288,7 @@ export class LevelScene extends Phaser.Scene {
     // Plateformes lumineuses : elles prennent corps quelques secondes.
     for (const l of this.lumis) {
       if (Math.hypot(l.def.x - cx, l.def.y - cy) > r + 70) continue;
-      if (!l.on) { l.on = true; l.plat.off = false; l.sprite.setAlpha(1).play('lumi_on'); sfx('lumi'); }
+      if (!l.on) { l.on = true; l.plat.off = false; l.sprite.setAlpha(1).play(this.art.lumi.on); sfx('lumi'); }
       l.timer = tuning.assisted ? 9 : 6;
     }
     // Dalles : la feuille s'allume quelques secondes. Sceaux libres : ils s'éveillent et ouvrent leur herse.

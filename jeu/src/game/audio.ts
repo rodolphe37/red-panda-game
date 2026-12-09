@@ -20,7 +20,7 @@ const SFX = {
 } as const;
 export type SfxId = keyof typeof SFX;
 
-const MUSIC = { menu: 0.5, w01: 0.5, boss: 0.55 } as const;
+const MUSIC = { menu: 0.5, w01: 0.5, w02: 0.5, w02_dusk: 0.5, w03: 0.5, boss: 0.55, boss2: 0.55, boss3: 0.55 } as const;
 export type Track = keyof typeof MUSIC;
 
 // ── Réglages du joueur ──
@@ -177,10 +177,20 @@ export function setMusic(track: Track | null) {
   syncMusic();
 }
 
+/** Musique d'un niveau : celle de son monde (le crépuscule des grottes a la sienne), ou le thème du gardien du monde
+ *  pour les arènes, mini-gardiens compris. L'entraînement et les mondes sans musique propre gardent celle de la forêt. */
+function levelTrack(id: string): Track {
+  const info = levelInfo(id);
+  const world = info?.world ?? 1;
+  if (info?.guardian) return world === 2 ? 'boss2' : world === 3 ? 'boss3' : 'boss';
+  if (world === 2) return (info?.chapter ?? 1) >= 2 ? 'w02_dusk' : 'w02';
+  return world === 3 ? 'w03' : 'w01';
+}
+
 // ── Chef d'orchestre : la musique suit l'écran, et baisse en pause ou sur les résultats ──
 function follow() {
   const s = hud.get();
-  const track: Track | null = !s.ready ? null : s.screen !== 'game' ? 'menu' : levelInfo(s.levelId)?.guardian ? 'boss' : 'w01';
+  const track: Track | null = !s.ready ? null : s.screen !== 'game' ? 'menu' : levelTrack(s.levelId);
   const duck = s.screen === 'game' && (s.paused || s.results !== null);
   if (duck !== ducked) { ducked = duck; applyVolumes(); }
   if (track !== wanted) setMusic(track);

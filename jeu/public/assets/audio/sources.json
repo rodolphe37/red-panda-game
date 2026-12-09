@@ -241,6 +241,36 @@
    "seconds": 53.4,
    "bytes": 762441,
    "source": "musique/au03_w01_sylvandre.wav"
+  },
+  "w02": {
+   "file": "assets/audio/music/w02.m4a",
+   "seconds": 113.5,
+   "bytes": 1627674,
+   "source": "musique/au02_w02_sparkly.wav"
+  },
+  "w02_dusk": {
+   "file": "assets/audio/music/w02_dusk.m4a",
+   "seconds": 187.4,
+   "bytes": 2665846,
+   "source": "musique/au02_w02_lac_water.wav"
+  },
+  "w03": {
+   "file": "assets/audio/music/w03.m4a",
+   "seconds": 79.3,
+   "bytes": 1151820,
+   "source": "musique/au02_w03_doo-doo-doo.wav"
+  },
+  "boss2": {
+   "file": "assets/audio/music/boss2.m4a",
+   "seconds": 49.7,
+   "bytes": 710265,
+   "source": "musique/au03_w02_prismal.wav"
+  },
+  "boss3": {
+   "file": "assets/audio/music/boss3.m4a",
+   "seconds": 46.5,
+   "bytes": 666317,
+   "source": "musique/au03_w03_brindacier.wav"
   }
  }
 }
