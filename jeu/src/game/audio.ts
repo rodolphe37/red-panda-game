@@ -7,20 +7,24 @@ import { commands, hud } from './store';
 
 const base = `${import.meta.env.BASE_URL}assets/audio/`;
 
-/** Mixage : volume propre à chaque effet (les fichiers sont tous à la même crête). */
+/**
+ * Mixage : volume propre à chaque effet (les fichiers sont tous à la même crête, mais pas au même volume perçu).
+ * Revu le 9 déc. 2026 à l'oreille et au sonomètre (EBU R128, crête sur 400 ms) : les récompenses vers −16 LUFS, les
+ * mécanismes et le choc vers −20 à −26, les gestes du panda vers −29, les pas vers −40.
+ */
 const SFX = {
   jump: 0.3, land: 0.3, land_heavy: 0.45, slide: 0.35, roll: 0.35, bounce: 0.5,
   step1: 0.14, step2: 0.14, step3: 0.14,
   firefly: 0.3, fragment: 0.55, checkpoint: 0.5,
-  hurt: 0.55, fall: 0.45, splash: 0.5, respawn: 0.4, lantern: 0.5,
-  lever: 0.5, door: 0.5, crack: 0.4, collapse: 0.45, wall: 0.55, secret: 0.5, lumi: 0.35,
-  creak: 0.5, thud: 0.5, swipe: 0.45, twigs: 0.4, shelter: 0.45, appease: 0.55,
+  hurt: 0.9, fall: 0.45, splash: 0.5, respawn: 0.4, lantern: 0.5,
+  lever: 0.7, door: 0.5, crack: 0.4, collapse: 0.45, wall: 0.55, secret: 0.8, lumi: 0.35,
+  creak: 0.5, thud: 0.5, swipe: 0.45, twigs: 0.5, shelter: 0.45, appease: 0.55,
   chest: 0.5, victory: 0.6,
-  ui_click: 0.35, ui_tap: 0.3, ui_back: 0.35, ui_open: 0.35, ui_start: 0.4,
+  ui_click: 0.35, ui_tap: 0.6, ui_back: 0.35, ui_open: 0.35, ui_start: 0.4,
 } as const;
 export type SfxId = keyof typeof SFX;
 
-const MUSIC = { menu: 0.5, w01: 0.5, w02: 0.5, w02_dusk: 0.5, w03: 0.5, boss: 0.55, boss2: 0.55, boss3: 0.55 } as const;
+const MUSIC = { menu: 0.5, w01: 0.5, w01_dusk: 0.5, w02: 0.5, w02_dusk: 0.5, w03: 0.5, w03_dusk: 0.5, boss: 0.55, boss2: 0.55, boss3: 0.55 } as const;
 export type Track = keyof typeof MUSIC;
 
 // ── Réglages du joueur ──
@@ -177,14 +181,16 @@ export function setMusic(track: Track | null) {
   syncMusic();
 }
 
-/** Musique d'un niveau : celle de son monde (le crépuscule des grottes a la sienne), ou le thème du gardien du monde
+/** Musique d'un niveau : celle de son monde (chaque crépuscule a la sienne), ou le thème du gardien du monde
  *  pour les arènes, mini-gardiens compris. L'entraînement et les mondes sans musique propre gardent celle de la forêt. */
 function levelTrack(id: string): Track {
   const info = levelInfo(id);
   const world = info?.world ?? 1;
   if (info?.guardian) return world === 2 ? 'boss2' : world === 3 ? 'boss3' : 'boss';
-  if (world === 2) return (info?.chapter ?? 1) >= 2 ? 'w02_dusk' : 'w02';
-  return world === 3 ? 'w03' : 'w01';
+  const dusk = (info?.chapter ?? 1) >= 2;
+  if (world === 2) return dusk ? 'w02_dusk' : 'w02';
+  if (world === 3) return dusk ? 'w03_dusk' : 'w03';
+  return dusk && world === 1 ? 'w01_dusk' : 'w01';
 }
 
 // ── Chef d'orchestre : la musique suit l'écran, et baisse en pause ou sur les résultats ──

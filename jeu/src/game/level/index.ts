@@ -50,6 +50,8 @@ import { buildTraining, TRAINING_ID } from './training';
 
 export { TRAINING_ID };
 
+import type { WeatherId } from '../weather';
+
 export type LevelInfo = {
   id: string;
   name: string;
@@ -71,6 +73,8 @@ export type LevelInfo = {
   link?: boolean;
   /** Consigne écrite au départ, tant que le panda n'a pas fait dix tuiles (ce que le niveau apporte de nouveau). */
   intro?: string;
+  /** Météo de décor (FX36 à FX38, `game/weather.ts`). */
+  weather?: WeatherId;
 };
 
 export const LEVELS: LevelInfo[] = [
@@ -91,12 +95,12 @@ export const LEVELS: LevelInfo[] = [
   // Chapitre 2 de la forêt, au crépuscule (guide § 8.4) : 11, 15, 19 et 20 faits main, les autres par `npm run niveaux`.
   { id: 'w01-11', name: 'Le sentier des bogues', world: 1, chapter: 2, slot: 1, build: buildW0111,
     intro: 'Le soir tombe sur la forêt : deux habitants nouveaux, à regarder d\'abord depuis les planches' },
-  { id: 'w01-12', name: 'Les châtaigniers du soir', world: 1, chapter: 2, slot: 2, build: buildW0112 },
-  { id: 'w01-13', name: 'La mare aux corbeaux', world: 1, chapter: 2, slot: 3, build: buildW0113 },
+  { id: 'w01-12', name: 'Les châtaigniers du soir', world: 1, chapter: 2, slot: 2, build: buildW0112, weather: 'leaves' },
+  { id: 'w01-13', name: 'La mare aux corbeaux', world: 1, chapter: 2, slot: 3, build: buildW0113, weather: 'rain' },
   { id: 'w01-14', name: 'Les buttes hérissées', world: 1, chapter: 2, slot: 4, build: buildW0114 },
   { id: 'w01-15', name: 'Le grand châtaignier', world: 1, chapter: 2, slot: 5, build: buildW0115,
     intro: 'Le courant monte le long du grand châtaignier ; on dit que son tronc est creux' },
-  { id: 'w01-16', name: 'Le vent des souches', world: 1, chapter: 2, slot: 6, build: buildW0116 },
+  { id: 'w01-16', name: 'Le vent des souches', world: 1, chapter: 2, slot: 6, build: buildW0116, weather: 'gust' },
   { id: 'w01-17', name: 'Le gué des lucioles', world: 1, chapter: 2, slot: 7, build: buildW0117 },
   { id: 'w01-18', name: 'Le bois des sentinelles', world: 1, chapter: 2, slot: 8, build: buildW0118 },
   { id: 'w01-19', name: 'La dernière clairière', world: 1, chapter: 2, slot: 9, build: buildW0119,
@@ -126,11 +130,11 @@ export const LEVELS: LevelInfo[] = [
   { id: 'w02-11', name: 'Le sentier des limaces', world: 2, chapter: 2, slot: 1, build: buildW0211,
     intro: 'Le soir tombe sur les grottes : deux habitants nouveaux, à regarder d\'abord depuis la passerelle' },
   { id: 'w02-12', name: 'Les galeries creusées', world: 2, chapter: 2, slot: 2, build: buildW0212 },
-  { id: 'w02-13', name: 'Le lac au crépuscule', world: 2, chapter: 2, slot: 3, build: buildW0213 },
+  { id: 'w02-13', name: 'Le lac au crépuscule', world: 2, chapter: 2, slot: 3, build: buildW0213, weather: 'drips' },
   { id: 'w02-14', name: 'Les corniches de gelée', world: 2, chapter: 2, slot: 4, build: buildW0214 },
   { id: 'w02-15', name: 'Le puits des mille reflets', world: 2, chapter: 2, slot: 5, build: buildW0215,
     intro: 'Le courant du puits monte vers la galerie haute ; on dit qu\'une autre dort dessous' },
-  { id: 'w02-16', name: 'La veine endormie', world: 2, chapter: 2, slot: 6, build: buildW0216 },
+  { id: 'w02-16', name: 'La veine endormie', world: 2, chapter: 2, slot: 6, build: buildW0216, weather: 'drips' },
   { id: 'w02-17', name: 'Les pilons du soir', world: 2, chapter: 2, slot: 7, build: buildW0217 },
   { id: 'w02-18', name: 'La faille aux taupes', world: 2, chapter: 2, slot: 8, build: buildW0218 },
   { id: 'w02-19', name: 'Le dernier écho', world: 2, chapter: 2, slot: 9, build: buildW0219,
@@ -144,7 +148,7 @@ export const LEVELS: LevelInfo[] = [
     intro: 'Les nacelles du marché roulent seules ; en haut ou en bas, choisis ton chemin' },
   { id: 'w03-04', name: 'La tour des relais', world: 3, slot: 4, build: buildW0304, link: true,
     intro: 'Lien des sentiers : l\'onde de la lanterne actionne désormais les leviers à distance' },
-  { id: 'w03-05', name: 'Les plateformes de l\'horloger', world: 3, slot: 5, build: buildW0305, link: true,
+  { id: 'w03-05', name: 'Les plateformes de l\'horloger', world: 3, slot: 5, weather: 'petals', build: buildW0305, link: true,
     intro: 'Les plateformes de l\'horloger montent et descendent en décalé : attends la bonne' },
   { id: 'w03-06', name: 'Les greniers fleuris', world: 3, slot: 6, build: buildW0306, link: true,
     intro: 'Dans les greniers, cherche comment passer : fleurs, caisses et leviers' },
@@ -159,14 +163,14 @@ export const LEVELS: LevelInfo[] = [
   // Chapitre 2 du village, au crépuscule (guide § 8.4) : 11, 15, 19 et 20 faits main, les autres par `npm run niveaux`.
   { id: 'w03-11', name: 'Les ressorts du couchant', world: 3, chapter: 2, slot: 1, build: buildW0311, link: true,
     intro: 'Le soir tombe sur le village : deux habitants nouveaux, chacun seul d\'abord sur un long plancher' },
-  { id: 'w03-12', name: 'Les ressorts du soir', world: 3, chapter: 2, slot: 2, build: buildW0312, link: true },
+  { id: 'w03-12', name: 'Les ressorts du soir', world: 3, chapter: 2, slot: 2, build: buildW0312, link: true, weather: 'petals' },
   { id: 'w03-13', name: 'Les nacelles du couchant', world: 3, chapter: 2, slot: 3, build: buildW0313, link: true },
   { id: 'w03-14', name: 'Les ponts aux araignées', world: 3, chapter: 2, slot: 4, build: buildW0314, link: true },
   { id: 'w03-15', name: 'La tour du sonneur', world: 3, chapter: 2, slot: 5, build: buildW0315, link: true,
     intro: 'Les planches montent à la galerie du sonneur ; son araignée guette sous la charpente' },
-  { id: 'w03-16', name: 'Les greniers à ressorts', world: 3, chapter: 2, slot: 6, build: buildW0316, link: true },
+  { id: 'w03-16', name: 'Les greniers à ressorts', world: 3, chapter: 2, slot: 6, build: buildW0316, link: true, weather: 'shavings' },
   { id: 'w03-17', name: 'Les poutres de l\'horloger', world: 3, chapter: 2, slot: 7, build: buildW0317, link: true },
-  { id: 'w03-18', name: 'Le guet des toits', world: 3, chapter: 2, slot: 8, build: buildW0318, link: true },
+  { id: 'w03-18', name: 'Le guet des toits', world: 3, chapter: 2, slot: 8, build: buildW0318, link: true, weather: 'village-rain' },
   { id: 'w03-19', name: 'Le dernier atelier', world: 3, chapter: 2, slot: 9, build: buildW0319, link: true,
     intro: 'Tout le crépuscule à la suite : une balise avant chaque épreuve, la plus dure pour finir' },
   { id: 'w03-20', name: 'L\'atelier du Grand Poupon-poulie', world: 3, chapter: 2, slot: 10, build: buildW0320, packs: ['mini3'], extra: ['bg_arena_w03'], guardian: true,

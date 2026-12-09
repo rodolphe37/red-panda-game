@@ -315,6 +315,7 @@ function AboutTab() {
           <p><b>Musique</b></p>
           <p>Contains music ©2025 Retro Indie Josh (https://retroindiejosh.itch.io)<br />Licensed under Creative Commons Attribution 4.0 International</p>
           <p>Music by Sara Garrard — https://sonatina.itch.io</p>
+          <p>Music: Sunset Evening by MakiRose — https://makirose.itch.io/sunset-evening</p>
           <p>Menu Music Loops by SamWritesMusic</p>
           <p>Guardian themes rendered with the TimGM6mb soundfont by Tim Brechbill</p>
           <p><b>Effets sonores</b></p>

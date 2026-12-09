@@ -271,6 +271,18 @@
    "seconds": 46.5,
    "bytes": 666317,
    "source": "musique/au03_w03_brindacier.wav"
+  },
+  "w01_dusk": {
+   "file": "assets/audio/music/w01_dusk.m4a",
+   "seconds": 128,
+   "bytes": 1907071,
+   "source": "musique/au02_w01_alt_bright-days.wav"
+  },
+  "w03_dusk": {
+   "file": "assets/audio/music/w03_dusk.m4a",
+   "seconds": 76.8,
+   "bytes": 1153024,
+   "source": "musique/au02_w03_alt_afternoon.wav"
   }
  }
 }

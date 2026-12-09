@@ -4,7 +4,6 @@ import { CHAPTERS, LEVELS, WORLDS, levelNumber } from '../game/level';
 import { isUnlocked, levelSave } from '../game/save';
 import { commands, hud, useHud } from '../game/store';
 import { openCarnet } from './settings/openCarnet';
-import { Pic } from './Rules';
 import { Distinctions, Sprite } from './Sprite';
 import { formatTime, uiUrl } from './util';
 
@@ -123,6 +122,9 @@ export function MapScreen() {
   return (
     <div className={`map w${world.n} ch${chapter}`} style={{ backgroundImage: `url(${uiUrl(world.map)})` }}>
       <div className="map-tools">
+        <button className="hud-icon" onClick={openCarnet} title="Carnet des rencontres" aria-label="Carnet des rencontres">
+          <Sprite sheet="ui_carnet" frames={3} frame={0} />
+        </button>
         <button className="hud-icon" data-sfx="back" onClick={() => hud.set({ screen: 'home' })} title="Accueil" aria-label="Accueil">
           <Sprite sheet="ui_nav" frames={7} frame={0} />
         </button>
@@ -130,11 +132,6 @@ export function MapScreen() {
           <Sprite sheet="ui_set" frames={2} frame={0} />
         </button>
       </div>
-      {/* Hors de la barre : sur écran tactile, il descend au-dessus de la flèche du monde suivant (voir index.css). */}
-      <button className="hud-icon carnet-btn" onClick={openCarnet} title="Carnet des rencontres" aria-label="Carnet des rencontres">
-        <Sprite sheet="ui_node" frames={5} frame={1} />
-        <Pic file="characters/enemies/roncebulle_roll" frames={8} frame={0} />
-      </button>
       <header className="map-title">
         <small>Monde {world.n}</small>
         <b>{world.name}</b>

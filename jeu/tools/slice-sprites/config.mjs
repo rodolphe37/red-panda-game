@@ -202,6 +202,8 @@ SHEETS.push(
   ui('ui_set', 'I08_reglages-son_2_v2.png', [128, 128], { minArea: 30000 }),
   ui('ui_prog', 'I04_progression_missions-carte_2_v2.png', [128, 128], { minArea: 30000 }),
   ui('ui_modes', 'I02_modes_5_v2.png', [128, 128], { minArea: 30000 }),
+  // Carnet des rencontres (I14) : carnet ouvert à l'empreinte, carnet à la feuille, loupe sur l'empreinte.
+  ui('ui_carnet', 'I14_carnet-rencontres_3_v2.png', [128, 128], { minArea: 30000 }),
 );
 
 IMAGES.push(
@@ -512,3 +514,17 @@ IMAGES.push(
   { key: 'vg_tilt_pivot', src: P1X, crop: { left: 1072, top: 396, width: 200, height: 154 }, alphaFloor: 40, height: 77, out: w3 + 'tilt_pivot' },
   { key: 'vg_bigwheel', src: P1X, crop: { left: 140, top: 590, width: 308, height: 304 }, alphaFloor: 40, height: 152, out: w3 + 'bigwheel' },
 );
+
+// Météo des chapitres 2 (FX36 forêt, FX37 grottes, FX38 village) : 6 particules par ligne, une sorte par ligne.
+// Forêt : feuilles mortes, gouttes, graines duveteuses, brindilles ; grottes : gouttes du plafond, poussière de cristal,
+// éclats qui tombent (la 4e ligne, brume, n'est pas prise) ; village : pétales, feuilles, copeaux, gouttes.
+const wx = (key, src, extra) => ({ key, src: OB + src, out: 'shared/fx/' + key, grid: [6, 4], cellCut: true, anchor: 'center', cell: [72, 72], minArea: 150, alphaMin: 40, meta: {}, ...extra });
+SHEETS.push(
+  wx('wx_forest', 'FX36_meteo-foret_24_v2_fond-noir.png', { blackKey: { gain: 4, floor: 14 } }),
+  wx('wx_caves', 'FX37_meteo-grottes_24_v2_transparent.png', { crop: { left: 0, top: 0, width: 1536, height: 768 }, grid: [6, 3] }),
+  wx('wx_village', 'FX38_meteo-village_24_v2_fond-noir.png', { blackKey: { gain: 4, floor: 14 } }),
+);
+
+// Mur cassable de la forêt (P14, ligne 1) : intact, fissuré, six débris. Le jeu le met là où un bloc cassable barre un
+// passage ; l'ancien bloc de terre TL06 reste pour les blocs pris dans la terre.
+SHEETS.push({ key: 'wall_break', src: OB + 'P14-P15_mur-cassable-trappe_9_v2_terre-sous-trappe-images-2-3.png', out: 'worlds/w01/wall_break', crop: { left: 0, top: 0, width: 1774, height: 440 }, cell: [192, 192], anchor: 'center', minArea: 3000, alphaFloor: 40, meta: {} });

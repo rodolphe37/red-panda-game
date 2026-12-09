@@ -715,9 +715,13 @@ button:focus-visible { outline: 3px solid var(--ambre); outline-offset: 2px; }
 /* Écran tactile : boutons grossis au doigt. Plaque et boutons Accueil et Réglages côte à côte au milieu du haut, où aucune
    carte n'a de clairière : dans les coins, les boutons recouvraient la clairière du gardien (en haut à droite des mondes
    2, 3, 5 et 6) ou la première (en haut à gauche des mondes 1 et 2). */
+/* Avec le bouton du carnet, trois boutons, plus serrés : l'ensemble glisse de 15 px vers la gauche, juste entre la
+   première clairière des mondes 1 et 2 (sous la plaque) et leur septième (sous le troisième bouton) ; un nom de monde
+   trop long passe sur deux lignes plutôt que de sortir de l'écran. */
 @media (pointer: coarse) {
-  .map-title { left: auto; right: calc(58.5% + 6px); transform: none; align-items: center; text-align: center; }
-  .map-tools { right: auto; left: calc(41.5% + 6px); }
+  .map-title { left: auto; right: calc(58.5% + 21px); max-width: calc(41.5% - 33px); transform: none; align-items: center; text-align: center; }
+  .map-title b { text-wrap: balance; }
+  .map-tools { right: auto; left: calc(41.5% - 15px); gap: 6px; }
 }
 
 /* Arène du gardien : elle reste en 16:9 ; sur un écran plus allongé, son illustration floutée et assombrie remplit
@@ -733,12 +737,3 @@ button:focus-visible { outline: 3px solid var(--ambre); outline-offset: 2px; }
 .bestiary-pic .rule-pic.unknown { filter: brightness(0) opacity(.3); }
 .bestiary li.unknown b { opacity: .6; }
 .bestiary-more { margin-top: 8px; opacity: .75; }
-/* Bouton du carnet sur la carte : un médaillon de bois et la Roncebulle dedans. À gauche des boutons Accueil et Réglages ;
-   sur écran tactile (boutons grossis, posés au milieu du haut), un troisième bouton y couvrait la septième clairière des
-   mondes 1 et 2 : il descend au-dessus de la flèche du monde suivant, où aucune carte n'a de clairière. */
-.hud-icon.carnet-btn { position: absolute; z-index: 2; top: calc(var(--u) * 14);
-  right: calc(var(--u) * 18 + var(--sr, 0px) + 2 * max(34px, calc(var(--u) * 54)) + var(--u) * 20); }
-@media (pointer: coarse) {
-  .hud-icon.carnet-btn { top: auto; right: calc(var(--u) * 18 + var(--sr, 0px)); bottom: calc(var(--u) * 16 + var(--sb, 0px) + var(--aw) + 10px); }
-}
-.hud-icon.carnet-btn .rule-pic { position: absolute; left: 27%; top: 24%; width: 46%; height: 46%; }

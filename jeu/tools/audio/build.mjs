@@ -61,11 +61,14 @@ export const SFX = {
 export const MUSIC = {
   music_menu: 'musique/au01_menu_fantasy-loop.wav',
   music_w01: 'musique/au02_w01_forested.wav',
+  // Crépuscules de la forêt et du village : deux morceaux calmes du pack « Sunset Evening » de MakiRose.
+  music_w01_dusk: 'musique/au02_w01_alt_bright-days.wav',
   music_boss: 'musique/au03_w01_sylvandre.wav',
   // Grottes : « Sparkly » au chapitre 1, « Lac water » au crépuscule (chapitre 2) ; village : « Doo doo doo ».
   music_w02: 'musique/au02_w02_sparkly.wav',
   music_w02_dusk: 'musique/au02_w02_lac_water.wav',
   music_w03: 'musique/au02_w03_doo-doo-doo.wav',
+  music_w03_dusk: 'musique/au02_w03_alt_afternoon.wav',
   music_boss2: 'musique/au03_w02_prismal.wav',
   music_boss3: 'musique/au03_w03_brindacier.wav',
 };

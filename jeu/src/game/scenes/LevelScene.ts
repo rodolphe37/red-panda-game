@@ -8,6 +8,7 @@ import { overlaps, World } from '../physics';
 import { LOW_H, Player, type Vine, type Wind } from '../player';
 import type { CaveFoe } from '../save';
 import { foeTip } from '../bestiary';
+import { Weather, WEATHER } from '../weather';
 import { getSave, glideKnown, markGlideKnown, markShellKnown, markVineKnown, markPushKnown, markSpringKnown, markDropKnown, dropKnown, markPrismKnown, prismKnown, markCrusherKnown, crusherKnown, markTiltKnown, tiltKnown, foeKnown, markFoeKnown, markFoeSeen, jellyKnown, markJellyKnown, linkKnown, markLinkKnown, markTrained, markWindKnown, pushKnown, recordResult, shellKnown, springKnown, vineKnown, windKnown } from '../save';
 import { commands, hud } from '../store';
 import { eff, tuning } from '../tuning';
@@ -88,6 +89,11 @@ type ThemeArt = {
   edge: string; shade: number; farTint: number; mist: number;
   /** Bloc fissuré : planche, image, taille du bloc dans la cellule (px), images des débris. */
   breakable: { sheet: string; frame: number; size: number; debris: [string, number[]] };
+  /**
+   * Bloc fissuré qui barre un passage, coiffé de feuilles (P14 dans la forêt) : planche, image, échelle, bas de la
+   * terre dans la cellule (px, posé sur le bas de la tuile), images des débris. Absent : le bloc ordinaire partout.
+   */
+  wall?: { sheet: string; frame: number; scale: number; foot: number; debris: [string, number[]] };
   water: { top: string; body: string; back: number };
   /**
    * Portail de fin : null = portail animé de la forêt ; sinon le cadre du monde, sa lueur, et le voile animé FX30 posé
@@ -132,6 +138,7 @@ const THEMES: Record<ThemeKey, ThemeArt> = {
     plank: { mid: 'plank_mid', l: ['plank_l', -26, -32], r: ['plank_r', -76, -32] },
     edge: '58,26,12', shade: 0x64505c, farTint: 0xb9cbc4, mist: 0xffffff,
     breakable: { sheet: 'breakable', frame: 0, size: 150, debris: ['breakable', [6, 7, 8]] },
+    wall: { sheet: 'wall_break', frame: 1, scale: 0.67, foot: 185, debris: ['wall_break', [3, 4, 5, 6, 7]] },
     water: { top: 'water_top', body: 'water_body', back: 0x0e5c68 },
     portal: null,
     secret: 'secret',
@@ -248,7 +255,7 @@ const HINTED_FOES = ['crab', 'shade', 'top', 'slug', 'mole', 'hog', 'crow', 'squ
 const FOE_SHEET: Partial<Record<Enemy['kind'], string>> = { puppet: 'poupon' };
 const isHintedFoe = (k: Enemy['kind']): k is CaveFoe => (HINTED_FOES as readonly string[]).includes(k);
 const STEPS = ['step1', 'step2', 'step3'] as const;
-type Block = { col: number; row: number; sprite: Phaser.GameObjects.Image };
+type Block = { col: number; row: number; sprite: Phaser.GameObjects.Image; debris?: [string, number[]] };
 type Chest = { def: EntityDef; sprite: Phaser.GameObjects.Sprite; state: 'closed' | 'opening' | 'open' | 'empty'; timer: number };
 type Mover = {
   def: EntityDef; plat: Platform; sprite: Phaser.GameObjects.Image; ropes: Phaser.GameObjects.Rectangle[];
@@ -443,6 +450,8 @@ export class LevelScene extends Phaser.Scene {
   private crushPassed = new Set<Crusher>();
   /** Ennemis déjà inscrits au carnet des rencontres (voir `markFoeSeen`). */
   private seenFoes = new Set<string>();
+  /** Météo de décor du niveau (`LevelInfo.weather`). */
+  private weather: Weather | null = null;
   /** Ennemis des grottes déjà passés sans dommage (voir `markFoeKnown`). */
   private foesPassed = new Set<Enemy>();
   private bridges: Bridge[] = [];
@@ -543,7 +552,7 @@ export class LevelScene extends Phaser.Scene {
     this.world = new World(this.level);
     this.parallax = []; this.fireflies = []; this.fragments = []; this.checkpoints = [];
     this.flowers = []; this.enemies = []; this.blocks = []; this.grassUnder.clear(); this.exit = null;
-    this.chests = []; this.movers = []; this.spinners = []; this.linkUses = 0; this.fragiles = []; this.lumis = []; this.prisms = []; this.crushers = []; this.relays = []; this.crushPassed.clear(); this.foesPassed.clear(); this.bridges = []; this.prismWakes = 0; this.slabs = []; this.tilts = []; this.seenFoes = new Set(getSave().seen); this.vines = []; this.crates = []; this.winds = []; this.seals = []; this.levers = []; this.doors = [];
+    this.chests = []; this.movers = []; this.spinners = []; this.linkUses = 0; this.fragiles = []; this.lumis = []; this.prisms = []; this.crushers = []; this.relays = []; this.crushPassed.clear(); this.foesPassed.clear(); this.bridges = []; this.prismWakes = 0; this.slabs = []; this.tilts = []; this.weather = null; this.seenFoes = new Set(getSave().seen); this.vines = []; this.crates = []; this.winds = []; this.seals = []; this.levers = []; this.doors = [];
     this.hasJumped = false; this.glideTime = 0;
     this.tutoHand = this.level.lessons ? this.add.image(0, 0, 'tuto_hand').setOrigin(0.17, 0.08).setScale(64 * RS / 210).setDepth(Z.top).setVisible(false) : null;
     this.hints = []; this.animals = []; this.waters = []; this.fight = null; this.target = null; this.mist = null;
@@ -614,6 +623,8 @@ export class LevelScene extends Phaser.Scene {
     } else hud.set({ boss: null });
 
     this.applyView();
+    // Après la caméra : la météo se répartit dans ce qu'elle montre.
+    if (this.info.weather) this.weather = new Weather(this, WEATHER[this.info.weather], Z.decor + 0.3, Z.front + 0.5, RS);
     // La place offerte change sans que la fenêtre change (la scène s'élargit en entrant dans un niveau) : on l'observe.
     this.viewObserver?.disconnect();
     this.viewObserver = new ResizeObserver(() => this.applyView());
@@ -842,10 +853,20 @@ export class LevelScene extends Phaser.Scene {
       const code = this.world.code(c, r);
       if (code !== BREAKABLE && code !== SECRET) continue;
       // Passage secret : un bloc du monde aux veines qui luisent, que la lanterne effrite.
-      const sprite = code === SECRET
-        ? this.add.image((c + 0.5) * TILE * RS, (r + 0.5) * TILE * RS - 4, art.secret, 1).setScale((TILE * RS) / 192).setDepth(Z.block)
+      if (code === SECRET) {
+        const sprite = this.add.image((c + 0.5) * TILE * RS, (r + 0.5) * TILE * RS - 4, art.secret, 1).setScale((TILE * RS) / 192).setDepth(Z.block);
+        this.blocks.push({ col: c, row: r, sprite });
+        continue;
+      }
+      // Bloc qui barre un passage (vide à gauche ou à droite) : le mur coiffé de feuilles (sa terre remplit la tuile, les
+      // feuilles dépassent au-dessus, cachées sous le bloc d'au-dessus s'il y en a un : plus haut, plus devant).
+      const wall = art.wall && (!this.world.solid(c - 1, r) || !this.world.solid(c + 1, r)) ? art.wall : null;
+      const sprite = wall
+        ? this.add.image((c + 0.5) * TILE * RS, (r + 1) * TILE * RS, wall.sheet, wall.frame).setOrigin(0.5, wall.foot / 192).setScale(wall.scale).setDepth(Z.block - r * 0.001)
         : this.add.image((c + 0.5) * TILE * RS, (r + 0.5) * TILE * RS, art.breakable.sheet, art.breakable.frame).setScale((TILE * RS) / art.breakable.size).setDepth(Z.block);
-      this.blocks.push({ col: c, row: r, sprite });
+      // Le mur pousse sur le sol : l'herbe de la tuile du dessous reste devant son pied, comme de part et d'autre.
+      if (wall) this.grassUnder.get(r * cols + c)?.setVisible(true).setDepth(Z.block + 0.1);
+      this.blocks.push({ col: c, row: r, sprite, debris: wall?.debris });
     }
   }
 
@@ -2837,7 +2858,7 @@ export class LevelScene extends Phaser.Scene {
     const [b] = this.blocks.splice(i, 1);
     b.sprite.destroy();
     for (let k = 0; k < 4; k++) {
-      const [debris, frames] = this.art.breakable.debris;
+      const [debris, frames] = b.debris ?? this.art.breakable.debris;
       const d = this.add.image(b.sprite.x, b.sprite.y, debris, frames[k % frames.length]).setScale(0.3 + Math.random() * 0.15).setDepth(Z.fx);
       this.tweens.add({
         targets: d, x: d.x + (Math.random() - 0.5) * 220, y: d.y + 160 + Math.random() * 80, angle: (Math.random() - 0.5) * 360,
@@ -2964,6 +2985,7 @@ export class LevelScene extends Phaser.Scene {
   // ───────────────────────── Rendu ─────────────────────────
 
   private render(alpha: number, dt: number) {
+    this.weather?.update(dt);
     const p = this.player;
     const px = Phaser.Math.Linear(this.prev.x, p.x, alpha) + p.w / 2;
     const py = Phaser.Math.Linear(this.prev.y, p.y, alpha) + p.h;
