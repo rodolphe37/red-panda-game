@@ -719,12 +719,6 @@
       "frameHeight": 130,
       "frames": 3
     },
-    "cv_column": {
-      "file": "assets/worlds/w02/column.webp",
-      "frameWidth": 140,
-      "frameHeight": 280,
-      "frames": 1
-    },
     "relay_w2": {
       "file": "assets/worlds/w02/relay.webp",
       "frameWidth": 176,
@@ -915,6 +909,204 @@
       "frames": 5,
       "pack": "boss3",
       "fps": 8,
+      "loop": false
+    },
+    "crab_idle": {
+      "file": "assets/characters/enemies/crab_idle.webp",
+      "frameWidth": 240,
+      "frameHeight": 200,
+      "frames": 4,
+      "fps": 6,
+      "loop": true
+    },
+    "crab_shelter": {
+      "file": "assets/characters/enemies/crab_shelter.webp",
+      "frameWidth": 240,
+      "frameHeight": 200,
+      "frames": 4,
+      "fps": 8,
+      "loop": false
+    },
+    "crab_move": {
+      "file": "assets/characters/enemies/crab_move.webp",
+      "frameWidth": 240,
+      "frameHeight": 200,
+      "frames": 6,
+      "fps": 8,
+      "loop": true
+    },
+    "shade_idle": {
+      "file": "assets/characters/enemies/shade_idle.webp",
+      "frameWidth": 240,
+      "frameHeight": 210,
+      "frames": 4,
+      "fps": 6,
+      "loop": true
+    },
+    "shade_shelter": {
+      "file": "assets/characters/enemies/shade_shelter.webp",
+      "frameWidth": 240,
+      "frameHeight": 210,
+      "frames": 4,
+      "fps": 8,
+      "loop": false
+    },
+    "shade_move": {
+      "file": "assets/characters/enemies/shade_move.webp",
+      "frameWidth": 240,
+      "frameHeight": 210,
+      "frames": 6,
+      "fps": 10,
+      "loop": true
+    },
+    "top_idle": {
+      "file": "assets/characters/enemies/top_idle.webp",
+      "frameWidth": 200,
+      "frameHeight": 220,
+      "frames": 4,
+      "fps": 6,
+      "loop": true
+    },
+    "top_shelter": {
+      "file": "assets/characters/enemies/top_shelter.webp",
+      "frameWidth": 200,
+      "frameHeight": 220,
+      "frames": 4,
+      "fps": 8,
+      "loop": false
+    },
+    "top_move": {
+      "file": "assets/characters/enemies/top_move.webp",
+      "frameWidth": 200,
+      "frameHeight": 220,
+      "frames": 8,
+      "fps": 14,
+      "loop": true
+    },
+    "stal": {
+      "file": "assets/worlds/w02/stal.webp",
+      "frameWidth": 168,
+      "frameHeight": 200,
+      "frames": 3
+    },
+    "stal_stub": {
+      "file": "assets/worlds/w02/stal_stub.webp",
+      "frameWidth": 168,
+      "frameHeight": 200,
+      "frames": 1
+    },
+    "stal_impact": {
+      "file": "assets/worlds/w02/stal_impact.webp",
+      "frameWidth": 168,
+      "frameHeight": 96,
+      "frames": 4,
+      "fps": 12,
+      "loop": false
+    },
+    "cv_crusher": {
+      "file": "assets/worlds/w02/crusher.webp",
+      "frameWidth": 200,
+      "frameHeight": 272,
+      "frames": 2
+    },
+    "fx_reson": {
+      "file": "assets/shared/fx/reson.webp",
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "frames": 6,
+      "fps": 12,
+      "loop": false
+    },
+    "fx_link": {
+      "file": "assets/shared/fx/link.webp",
+      "frameWidth": 362,
+      "frameHeight": 200,
+      "frames": 6,
+      "fps": 12,
+      "loop": false
+    },
+    "slug_idle": {
+      "file": "assets/characters/enemies/slug_idle.webp",
+      "frameWidth": 220,
+      "frameHeight": 180,
+      "frames": 4,
+      "fps": 6,
+      "loop": true
+    },
+    "slug_shelter": {
+      "file": "assets/characters/enemies/slug_shelter.webp",
+      "frameWidth": 220,
+      "frameHeight": 180,
+      "frames": 4,
+      "fps": 8,
+      "loop": false
+    },
+    "slug_move": {
+      "file": "assets/characters/enemies/slug_move.webp",
+      "frameWidth": 220,
+      "frameHeight": 180,
+      "frames": 6,
+      "fps": 8,
+      "loop": true
+    },
+    "mole_idle": {
+      "file": "assets/characters/enemies/mole_idle.webp",
+      "frameWidth": 264,
+      "frameHeight": 190,
+      "frames": 4,
+      "fps": 6,
+      "loop": true
+    },
+    "mole_shelter": {
+      "file": "assets/characters/enemies/mole_shelter.webp",
+      "frameWidth": 264,
+      "frameHeight": 190,
+      "frames": 4,
+      "fps": 8,
+      "loop": false
+    },
+    "mole_move": {
+      "file": "assets/characters/enemies/mole_move.webp",
+      "frameWidth": 264,
+      "frameHeight": 190,
+      "frames": 6,
+      "fps": 8,
+      "loop": true
+    },
+    "mg04_idle": {
+      "file": "assets/characters/guardians/mg04_idle.webp",
+      "frameWidth": 340,
+      "frameHeight": 300,
+      "frames": 4,
+      "pack": "mini2",
+      "fps": 5,
+      "loop": false
+    },
+    "mg04_warn": {
+      "file": "assets/characters/guardians/mg04_warn.webp",
+      "frameWidth": 340,
+      "frameHeight": 300,
+      "frames": 4,
+      "pack": "mini2",
+      "fps": 6,
+      "loop": false
+    },
+    "mg04_strike": {
+      "file": "assets/characters/guardians/mg04_strike.webp",
+      "frameWidth": 340,
+      "frameHeight": 300,
+      "frames": 6,
+      "pack": "mini2",
+      "fps": 9,
+      "loop": false
+    },
+    "mg04_appease": {
+      "file": "assets/characters/guardians/mg04_appease.webp",
+      "frameWidth": 340,
+      "frameHeight": 300,
+      "frames": 4,
+      "pack": "mini2",
+      "fps": 4,
       "loop": false
     }
   },
@@ -1283,6 +1475,12 @@
       "file": "assets/shared/ui/map_w06.webp",
       "width": 1600,
       "height": 900,
+      "pack": "dom"
+    },
+    "mg04_portrait": {
+      "file": "assets/shared/ui/mg04_portrait.webp",
+      "width": 420,
+      "height": 420,
       "pack": "dom"
     }
   }

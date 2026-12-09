@@ -11,6 +11,12 @@ const GUARDIANS: Record<number, { name: string; portrait: string }> = {
   3: { name: 'Brindacier', portrait: 'brind_portrait' },
 };
 
+/** Mini-gardiens des chapitres 2 à 4 (guide § 9.2), par niveau. */
+const MINI_GUARDIANS: Record<string, { name: string; portrait: string }> = {
+  'w02-20': { name: 'le crabe-géode royal', portrait: 'mg04_portrait' },
+};
+const capital = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
+
 export function Overlays() {
   const paused = useHud(s => s.paused);
   const results = useHud(s => s.results);
@@ -45,7 +51,7 @@ export function Overlays() {
 
   if (results) {
     const g = results.guardian;
-    const guardian = GUARDIANS[levelInfo(results.levelId)?.world ?? 1] ?? GUARDIANS[1];
+    const guardian = MINI_GUARDIANS[results.levelId] ?? GUARDIANS[levelInfo(results.levelId)?.world ?? 1] ?? GUARDIANS[1];
     const got = [true, g ? results.hurts <= 1 : results.fragments === 3, results.hurts === 0];
     const labels = g
       ? [`Apaiser ${guardian.name}`, 'Un dégât au plus', 'Défi : sans dégât']
@@ -54,7 +60,7 @@ export function Overlays() {
       <div className="overlay">
         <div className="card-wrap">
         <img className="card-art left" src={uiUrl(g ? guardian.portrait : 'panda_success')} alt="" />
-        <Card title={g ? `${guardian.name} est apaisé` : 'Niveau terminé'}>
+        <Card title={g ? `${capital(guardian.name)} est apaisé` : 'Niveau terminé'}>
           <p className="sub">{results.levelName}</p>
           <Distinctions got={got} className="big" />
           <ul className="results">

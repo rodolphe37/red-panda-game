@@ -67,6 +67,31 @@ async function sliceSheet(sheet) {
       img.data[k + 3] = Math.round(255 * ss(s0, s1, mx ? (mx - mn) / mx : 0) * ss(v0, v1, mx / 255));
     }
   }
+  // Retouches de teinte (HSV) faites avant le découpage.
+  // `eraseHue` [h0, h1] : efface les pixels de cette plage de teinte (la pointe framboise d'une stalactite, pour ne garder
+  // que son morceau de plafond). `recolor` : fait tourner la teinte d'une plage vers `to`, en gardant clair et ombre
+  // (cristal turquoise passé au framboise des dangers), avec saturation et clarté multipliées au besoin.
+  if (sheet.eraseHue || sheet.recolor) {
+    const inHue = (h, [h0, h1]) => (h0 <= h1 ? h >= h0 && h <= h1 : h >= h0 || h <= h1);
+    for (let k = 0; k < img.data.length; k += 4) {
+      if (img.data[k + 3] === 0) continue;
+      const r = img.data[k], g = img.data[k + 1], b = img.data[k + 2];
+      const mx = Math.max(r, g, b), mn = Math.min(r, g, b), d = mx - mn;
+      if (!d) continue;
+      let h = mx === r ? ((g - b) / d) % 6 : mx === g ? (b - r) / d + 2 : (r - g) / d + 4;
+      h = (h * 60 + 360) % 360;
+      const sat = d / mx, val = mx / 255;
+      if (sheet.eraseHue && sat > 0.2 && inHue(h, sheet.eraseHue)) { img.data[k + 3] = 0; continue; }
+      for (const rc of sheet.recolor ?? []) {
+        if (!inHue(h, rc.hue) || sat < (rc.sat?.[0] ?? 0.2) || sat > (rc.sat?.[1] ?? 1) || val < (rc.val?.[0] ?? 0) || val > (rc.val?.[1] ?? 1)) continue;
+        const s2 = Math.min(1, sat * (rc.satMul ?? 1)), v2 = Math.min(1, val * (rc.valMul ?? 1));
+        const c = v2 * s2, hh = rc.to / 60, x = c * (1 - Math.abs(hh % 2 - 1)), m = v2 - c;
+        const [r1, g1, b1] = hh < 1 ? [c, x, 0] : hh < 2 ? [x, c, 0] : hh < 3 ? [0, c, x] : hh < 4 ? [0, x, c] : hh < 5 ? [x, 0, c] : [c, 0, x];
+        img.data[k] = Math.round((r1 + m) * 255); img.data[k + 1] = Math.round((g1 + m) * 255); img.data[k + 2] = Math.round((b1 + m) * 255);
+        break;
+      }
+    }
+  }
   // Zones à effacer avant le découpage (signes peints par le générateur, ex. surprise de l'escargot).
   // Effacement des seuls pixels chauds (écorce, bois) d'une zone : les lianes vertes qui passent devant restent.
   for (const [x0, y0, x1, y1] of sheet.eraseWarm ?? []) {

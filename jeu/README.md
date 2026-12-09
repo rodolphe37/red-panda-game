@@ -2,7 +2,7 @@
 
 Nom de travail : Panda aventurier (c'est encore le nom des dossiers et du paquet).
 
-Version 0.41.3 · React + Vite (TypeScript) + Phaser 4 · écran d'accueil, introduction, monde 1 « Forêt des lucioles » (carte, ses neuf niveaux et le gardien), monde 2 « Grottes de cristal » (ses neuf niveaux et le gardien Prismal), monde 3 « Village perché » (ses neuf niveaux et le gardien Brindacier), cartes des mondes 4 à 6 (leurs niveaux arrivent), sons et musiques, fenêtres et boutons habillés, plein écran, fenêtre d'installation, jeu hors ligne, réglages en onglets, accueil des nouveaux joueurs et niveau d'entraînement sur le modèle de Gemmora Blast, petit serveur (sauvegarde automatique en ligne chiffrée, rappel du jour par notification push), mise à jour automatique (phases 0 à 2 du guide, en partie).
+Version 0.43.0 · React + Vite (TypeScript) + Phaser 4 · écran d'accueil, introduction, monde 1 « Forêt des lucioles » (carte, ses neuf niveaux et le gardien), monde 2 « Grottes de cristal » (ses neuf niveaux et le gardien Prismal, puis le chapitre 2 « Crépuscule » : neuf niveaux et le mini-gardien, le crabe-géode royal), monde 3 « Village perché » (ses neuf niveaux et le gardien Brindacier), cartes des mondes 4 à 6 (leurs niveaux arrivent), sons et musiques, fenêtres et boutons habillés, plein écran, fenêtre d'installation, jeu hors ligne, réglages en onglets, accueil des nouveaux joueurs et niveau d'entraînement sur le modèle de Gemmora Blast, petit serveur (sauvegarde automatique en ligne chiffrée, rappel du jour par notification push), mise à jour automatique (phases 0 à 2 du guide, en partie).
 
 ## Lancer
 
@@ -45,7 +45,7 @@ cache à part : la commande peut tourner à côté des deux autres. Deux façons
 
 L'installation du jeu, elle, demande un vrai certificat : elle reste réservée à la version publiée.
 
-En développement, `?niveau=w01-02` dans l'adresse ouvre directement un niveau (`w01-01` à `w01-04`, `w01-10`, `w02-01`, `w03-01`).
+En développement, `?niveau=w01-02` dans l'adresse ouvre directement un niveau (n'importe lequel : `w01-01`, `w02-15`, `w02-20`…).
 
 ## Contenu
 
@@ -62,15 +62,25 @@ En développement, `?niveau=w01-02` dans l'adresse ouvre directement un niveau (
 | W01-09 | L'arbre aux mille balises | Combinaison, une balise par épreuve : plateformes lumineuses, liane, piliers fleuris, tunnel en roulade, caisse, courants, dalles et sceau, niche secrète |
 | W01-10 | Le sanctuaire de Sylvandre | Gardien à apaiser : esquiver ses gestes, puis rallumer trois relais avec la lanterne |
 | W02-01 | La galerie des échos | Grottes de cristal : pointes au sol et au plafond, Éclatillon (il s'illumine puis bondit), bassin souterrain, plateformes lumineuses |
-| W02-02 | Le tunnel des reflets | Stalactites qui se détachent (gravillons qui les annoncent, tremblement quand le panda passe dessous, chute), cheminée aux trois dalles (fragment), voûte basse aux pointes et Éclatillon (ne pas sauter), plateformes lumineuses sous une stalactite, salle secrète ouverte par une stalactite qui brise la roche fissurée (fragment) |
-| W02-03 | La chambre des prismes | Résonance : la lanterne réveille les prismes (O10), qui font apparaître des ponts de cristal et réveillent en chaîne les prismes voisins ; prismes permanents ou à durée (ponts qui clignotent avant de disparaître), gouffre en chaîne de trois prismes, îlot en cinq secondes (fragment), lac aux trois prismes, chambre secrète en hauteur (fragment) |
-| W02-04 | Les dalles de lumière | Plateformes temporaires : escalier de plateformes lumineuses, ponts de prisme de cinq secondes au-dessus du vide, lac aux plateformes lumineuses sous une stalactite, montée au fragment en rallumant les plateformes, gouffre trop long pour le plané, cabane au mur secret (fragment) |
+| W02-02 | Le tunnel des reflets | Stalactites qui se détachent (gravillons qui les annoncent, tremblement quand le panda passe dessous, chute), cheminée aux trois dalles (fragment), voûte basse aux pointes et Éclatillon (ne pas sauter), plateformes lumineuses sous une stalactite, salle secrète ouverte par une stalactite qui brise la roche fissurée (fragment), premier crabe-géode avant le portail |
+| W02-03 | La chambre des prismes | Résonance : la lanterne réveille les prismes (O10), qui font apparaître des ponts de cristal et réveillent en chaîne les prismes voisins ; prismes permanents ou à durée (ponts qui clignotent avant de disparaître), gouffre en chaîne de trois prismes, îlot en cinq secondes (fragment) et crabe-géode que la résonance du prisme fait rentrer sous sa carapace, lac aux trois prismes, chambre secrète en hauteur (fragment) |
+| W02-04 | Les dalles de lumière | Plateformes temporaires : escalier de plateformes lumineuses, ponts de prisme de cinq secondes au-dessus du vide, lac aux plateformes lumineuses sous une stalactite, première toupie de quartz sur son trajet balisé, montée au fragment en rallumant les plateformes, gouffre trop long pour le plané, cabane au mur secret (fragment) |
 | W02-05 | Le lac souterrain | Sauts au-dessus de l'eau : dalles et îlots, plateformes mobiles de roche (horizontales, grande sous une stalactite, ascenseurs), pont de prisme et plateformes lumineuses, dalle sous la corniche (fragment), corniche de l'ascenseur (fragment), alcôve secrète en hauteur (fragment) |
-| W02-06 | La faille violette | Plané et balises : vides à planer, courants ascendants de la faille (traits turquoise et éclats de cristal), grande traversée relancée par un courant (fragment en haut), ponts de prisme séparés par un vide, montée par deux courants le long de piliers (fragment au sommet), traversée sous les stalactites, rocher secret (fragment) |
-| W02-07 | Le couloir des échos | Cristaux-pilons (la colonne de cristal retournée, teintée framboise) : ils s'illuminent, tombent jusqu'au sol, remontent ; couloir en vague (fragment d'un saut sous un cristal au repos), pont de prisme sous un cristal, grande plateforme mobile sous deux cristaux, dalles sous un cristal, salle sous un sol secret (fragment) |
-| W02-08 | Le réseau des veines | Relais de lumière (le socle à lanterne du monde 2) : la lanterne les allume, une veine turquoise court jusqu'au prisme qui s'éveille quand tous ses relais brillent ; relais en hauteur atteints par les dalles lumineuses (fragment sur un bloc flottant), relais entre trois cristaux-pilons, salle sous un sol secret avec un relais (fragment), relais facultatif vers des dalles et une corniche (fragment) |
-| W02-09 | La cathédrale minérale | Séquence mixte avant le gardien : galerie de stalactites et Éclatillon, lac à la plateforme mobile (fragment d'un saut depuis elle) et pont de prisme, couloir de cristaux-pilons et ses deux relais, courant ascendant jusqu'à un plateau (fragment par une plateforme lumineuse) et vide à planer, salle ouverte par une stalactite (fragment), deux relais pour le dernier pont |
+| W02-06 | La faille violette | Plané et balises : vides à planer, courants ascendants de la faille (traits turquoise et éclats de cristal), grande traversée relancée par un courant (fragment en haut), première luciole d'ombre dans son couloir, ponts de prisme séparés par un vide, montée par deux courants le long de piliers (fragment au sommet), traversée sous les stalactites, rocher secret (fragment) |
+| W02-07 | Le couloir des échos | Cristaux-pilons (le cristal mobile P10 retourné, framboise, illuminé de l'intérieur avant de tomber) : ils s'illuminent, tombent jusqu'au sol, remontent ; toupie de quartz et luciole d'ombre ; couloir en vague (fragment d'un saut sous un cristal au repos), pont de prisme sous un cristal, grande plateforme mobile sous deux cristaux, dalles sous un cristal, salle sous un sol secret (fragment) |
+| W02-08 | Le réseau des veines | Relais de lumière (le socle à lanterne du monde 2) : la lanterne les allume, une veine turquoise court jusqu'au prisme qui s'éveille quand tous ses relais brillent ; relais en hauteur atteints par les dalles lumineuses (fragment sur un bloc flottant), relais entre trois cristaux-pilons, salle sous un sol secret avec un relais (fragment), relais facultatif vers des dalles et une corniche (fragment), crabe-géode avant le portail |
+| W02-09 | La cathédrale minérale | Séquence mixte avant le gardien : galerie de stalactites et Éclatillon, lac à la plateforme mobile (fragment d'un saut depuis elle) et pont de prisme, couloir de cristaux-pilons et ses deux relais, courant ascendant jusqu'à un plateau (fragment par une plateforme lumineuse) et vide à planer, salle ouverte par une stalactite (fragment), deux relais pour le dernier pont ; les quatre ennemis des grottes, une fois chacun (Éclatillon, toupie, luciole d'ombre, crabe) |
 | W02-10 | Le cœur de Prismal | Gardien à apaiser : sauter son coup de queue et sa roulade, s'écarter des stalactites qu'il fait tomber, puis faire résonner trois prismes avec la lanterne quand il s'effondre |
+| W02-11 | Le sentier des limaces | Chapitre 2, au crépuscule (grottes bleu nuit et violettes). Deux nouveaux habitants, vus d'abord sans danger depuis une passerelle, chacun avec sa consigne : la limace-cristal (elle se ramasse, puis s'étire d'un coup ; endormie par la lanterne, son dos de gelée fait rebondir : seul moyen de monter les corniches de gelée) et la taupe de géode (ses cristaux suivent le panda sous le sol ; elle surgit sous lui s'il s'arrête). Fragments : rebond sur une limace, salle secrète, corniche. Fait main |
+| W02-12 | Les galeries creusées | Salle secrète, deux limaces (fragment par rebond), dalles sur l'eau, stalactites (fragment), deux taupes, pont de prisme. Assemblé par le générateur |
+| W02-13 | Le lac au crépuscule | Salle secrète, lac à l'îlot mobile, deux taupes, deux limaces (fragment), plateformes lumineuses (fragment), crabe-géode, deux toupies. Générateur |
+| W02-14 | Les corniches de gelée | Luciole d'ombre, salle secrète, plateformes lumineuses (fragment), deux corniches à monter par le dos d'une limace (fragment sur la seconde), deux taupes, deux Éclatillons. Générateur |
+| W02-15 | Le puits des mille reflets | Niveau spécial, fait main : limaces, cristal-pilon gardé par une limace (fragment), puis le puits : un courant ascendant monte à une galerie haute (lucioles dorées, coffre derrière un mur secret), taupe et toupie au fond ; relais et pont (fragment), taupe, corniche de gelée, stalactites et crabe |
+| W02-16 | La veine endormie | Pont de prisme (fragment), salle secrète, deux toupies, deux taupes, deux limaces (fragment), crabe-géode, relais qui éveille le prisme du pont. Générateur |
+| W02-17 | Les pilons du soir | Taupe, corniche de gelée (fragment), luciole d'ombre, Éclatillon, trois cristaux-pilons (fragment), salle secrète, trois pilons rapides et une toupie, stalactites et crabe. Générateur |
+| W02-18 | La faille aux taupes | Limace (fragment), taupe, corniche de gelée, crabe-géode, trois cristaux-pilons, courant ascendant et plané (fragment), salle secrète, deux taupes. Générateur |
+| W02-19 | Le dernier écho | Épreuve du chapitre, les six ennemis des grottes : corniche de gelée (fragment), luciole d'ombre, crabe, deux taupes, salle secrète, deux Éclatillons, relais et pont, puis « l'écho » : trois cristaux-pilons rapides, une toupie entre les deux premiers, une taupe qui interdit d'attendre sous le troisième. Tiré par le générateur, retouché à la main |
+| W02-20 | La salle du crabe royal | Mini-gardien à apaiser : il frappe le sol (sauter la vague de cristaux) ; à la seconde manche, il bondit aussi (s'écarter de la marque, puis sauter les vagues de sa retombée) et frappe deux fois de suite (deux vagues) ; essoufflé, il ne fait plus mal et se laisse dépasser : faire résonner un prisme avec la lanterne. Deux prismes, et il retrouve son calme |
 | W03-01 | Les passerelles du matin | Village perché : passerelles de bois sur le vide, planches fragiles, plateforme suspendue, décor qui pend au premier plan |
 | W03-02 | Les ateliers du vent | Leviers et poulies : la plateforme suspendue à sa poulie attend son levier, puis monte ; nacelle qui roule sous un câble (moufle) ; échelle vers un grenier (fragment ; en haut, le panda prend pied, Bas le fait redescendre) ; corde jusqu'à une planche haute (fragment) ; longue nacelle ; plancher sous l'atelier (coffre du fragment) et échelle pour remonter ; roues dentées qui tournent |
 | W03-03 | Le marché suspendu | Nacelles qui roulent seules sous leurs câbles ; deux fois deux chemins : allée haute par une échelle (fragment) ou allée basse au Branchotin, corde et planches fragiles en haut (fragment) ou nacelle en bas ; nacelle qui monte au grenier (coffre du fragment) |
@@ -83,7 +93,7 @@ En développement, `?niveau=w01-02` dans l'adresse ouvre directement un niveau (
 | W03-10 | Le nid de Brindacier | Gardien à apaiser : s'écarter de l'endroit marqué de son piqué (les corniches n'abritent pas), s'accroupir au sol sous sa rafale, sauter les engrenages qu'il fait rouler, puis relancer trois rouages avec la lanterne quand il s'effondre |
 
 Le jeu s'ouvre sur l'écran d'accueil ; le premier « Jouer » montre l'introduction en quatre images (rejouable par « Histoire »).
-La carte débloque les niveaux dans cet ordre ; ses flèches passent d'un monde à l'autre (pour l'instant, le premier niveau de chaque monde est ouvert d'emblée, le temps de construire les mondes). En développement, `?tout=1` ouvre tous les niveaux et `?niveau=w02-01` lance un niveau directement. La progression (niveaux terminés, distinctions, meilleur temps) est gardée
+La carte débloque les niveaux dans cet ordre ; ses flèches passent d'un monde à l'autre, et un monde qui a plusieurs chapitres montre leurs pastilles (« 1 · Jour », « 2 · Crépuscule » : dans la plaque du titre à la souris, dans la bande du bas au doigt). Le chapitre 2 s'ouvre quand W02-10 est terminé ; sa carte est la même image, teintée de nuit, ses pastilles sont numérotées 11 à 20 (pour l'instant, le premier niveau de chaque monde est ouvert d'emblée, le temps de construire les mondes). En développement, `?tout=1` ouvre tous les niveaux et `?niveau=w02-01` lance un niveau directement. La progression (niveaux terminés, distinctions, meilleur temps) est gardée
 dans le navigateur ; « Effacer la progression de la carte » est dans le panneau de réglage (T).
 
 ## Commandes
@@ -100,6 +110,40 @@ dans le navigateur ; « Effacer la progression de la carte » est dans le pannea
 | Pause | Échap | bouton Pause |
 | Réglages (volume, crédits) | — | engrenage (accueil, carte, jeu, pause) |
 | Panneau de réglage de la physique | T | Réglages → « Physique (T) » |
+
+## Niveaux en tronçons, générateur et robot
+
+Le chapitre 2 des grottes est le premier construit en tronçons (guide § 8.4 et § 10.11) :
+
+- **Tronçons** (`src/game/level/chunks/`) : des morceaux de niveau faits main (`caves.ts` : limaces, corniche de gelée,
+  taupes, cristaux-pilons, pont de prisme, relais, plateformes lumineuses, lac, courant, stalactites, salle secrète,
+  toupies, lucioles d'ombre, crabes, Éclatillons, dalles), chacun avec sa fiche (mécaniques, difficulté, emplacements
+  de fragment) et le parcours qu'un joueur y suit (`plan`). `kit.ts` les assemble bout à bout (`assemble`).
+- **Générateur** : `npm run niveaux` (`scripts/make-levels.mjs`) tire les niveaux des places 2 à 4 et 6 à 8 d'un
+  chapitre (graine fixe : même graine, même niveau) et écrit `src/game/level/generated/w02.ts`, où le tirage est figé :
+  la liste des tronçons de chaque niveau et leurs réglages. Ce fichier ne se modifie pas à la main. Les places 1
+  (découverte), 5 (niveau spécial) et 10 (mini-gardien) sont faites main ; la place 9 est tirée
+  (`npm run niveaux -- --brouillon w02-19`), puis retouchée dans son propre fichier.
+- **Robot clavier** (`tools/robot/robot.js`) : il joue comme un joueur. Il n'envoie que des touches, lit ce qu'un
+  joueur voit et suit le parcours des tronçons ; la simulation est celle du jeu (`stepSim(1/60)`), rien n'est modifié.
+  Trois styles (« lanterne », « sauteur », « fonceur ») et des parties aux réactions retardées de 2 à 4 pas. Il tourne
+  dans l'aperçu de développement (`npm run dev`, `?niveau=w02-11&tout=1`), depuis la console :
+
+  ```js
+  const robot = await import('/tools/robot/robot.js');
+  await robot.run({ style: 'sauteur', delay: 7 });                 // une partie (delay : graine du retard)
+  await robot.run({ style: 'fonceur', wait: 51 });                 // part après 51 pas d'attente
+  (await robot.campaign(['w02-11', 'w02-12'])).map(robot.line);    // 3 styles × 3 retards × 5 moments de départ
+  ```
+
+  Dernier passage (0.43.0) : les dix niveaux du chapitre, 3 styles × 3 réglages de retard × 5 moments de départ (le
+  robot attend 0 à 126 pas avant de partir : les ennemis sont ailleurs dans leur cycle), soit 450 parties : 450
+  terminées, 450 sans dégât, les trois fragments pris par « lanterne » et « sauteur » (« fonceur » laisse les détours).
+  Durées du robot : 32 à 62 s par niveau, 21 à 24 s pour le crabe royal.
+
+Ce que le robot a fait corriger dans le jeu : l'îlot du lac n'atteignait aucune des deux rives ; au bord du relais, un
+saut en courant tombait à l'eau ; au pied de la corniche de gelée, un panda tombé contre le mur restait à portée de
+la limace ; et un relais n'éveillait pas son prisme au rythme de la simulation (il comptait à l'horloge de l'écran).
 
 ## Images
 
@@ -176,7 +220,17 @@ l'arène seulement ; `dom`, jamais par Phaser, car seule l'interface React l'uti
   sans animation (cadre et lueur), musique de la forêt, Branchotin comme ennemi du
   village.
 - **Éclatillon** (grottes) : immobile, il s'illumine 0,65 s quand le panda approche sur son palier, bondit en arc
-  vers lui, puis se repose ; un coup de lanterne le met à l'abri. **Pointes** (`spikes`, option `down` pour le
+  vers lui, puis se repose ; un coup de lanterne le met à l'abri.
+- **Crabe-géode** (`crab`, EN06) : il marche de côté entre `minX` et `maxX` ; à moins de 150 u du panda il se fige et
+  tremble 0,7 s, puis se jette de côté vers lui (84 u), se repose, et repart en s'écartant. La lanterne le calme, et
+  la résonance d'un prisme aussi (portée `PRISM_CHAIN`). **Luciole d'ombre** (`shade`, EN07) : posée à 32 u du sol à
+  un bout de son couloir (`minX`–`maxX`), elle s'assombrit 0,75 s quand le panda approche à 110 u du couloir, puis le
+  traverse d'un trait ; accroupi ou en roulade, le panda passe dessous. **Toupie de quartz** (`top`, EN08) : va-et-vient
+  continu sur un trajet balisé de losanges framboise, pause à chaque bout ; on saute par-dessus ou on la calme.
+  Chacun a sa consigne écrite tant que le joueur n'en a pas passé deux (`foeKnown`). **Stalactite qui se détache**
+  (P09) : dessin à part (`stal`), son morceau de plafond reste en place et la pointe éclate au sol (`stal_impact`).
+  **Effets** : résonance d'un prisme (`fx_reson`, FX03), lien des sentiers tendu de la lanterne au levier
+  (`fx_link`, FX04). **Pointes** (`spikes`, option `down` pour le
   plafond) : boîte de contact plus petite que le dessin.
 - **Plateformes lumineuses** : éteintes, elles ne sont qu'un contour en pointillé sans collision ; la lanterne leur
   donne corps six secondes. Quand une plateforme éteinte est à portée, le jeu affiche « Lanterne : fais apparaître la
@@ -303,7 +357,7 @@ mkdir -p data && scripts/deploy.sh
 Publier une version (un numéro neuf à chaque fois, jamais un tag réutilisé) : même numéro dans `package.json` et `server/package.json`, commit et push sur `main`, puis
 
 ```bash
-git tag -a v0.41.3 -m "Red Panda v0.41.3" && git push origin v0.41.3
+git tag -a v0.43.0 -m "Red Panda v0.43.0" && git push origin v0.43.0
 ```
 
 Redéployer à la main : `ssh -i ~/.ssh/id_ed25519_deploy deploy@164.132.79.143 /opt/panda-dev/jeu/scripts/deploy.sh`.
@@ -346,11 +400,12 @@ pause et sur les résultats. Sons, musique, leurs volumes et les vibrations (And
 - `src/game/player.ts` : machine d'états du panda, sans dépendance au rendu.
 - `src/game/physics.ts` : collisions AABB, plateformes traversables fixes ou mobiles.
 - `src/game/level/` : contrat de niveau, constructeur (`builder.ts`, dont l'habillage automatique `dress`), les niveaux
-  écrits en code (LDtk plus tard) et leur registre (`index.ts`).
+  écrits en code (LDtk plus tard) et leur registre (`index.ts`) ; `chunks/` (tronçons) et `generated/` (niveaux tirés
+  par `npm run niveaux`).
 - `src/game/save.ts` : progression et déblocage.
 - `src/game/audio.ts` : moteur audio (Web Audio), mixage, choix de la musique selon l'écran, réglages du joueur.
 - `src/game/scenes/` : chargement, animations, scène de niveau (pas fixe 60 Hz, rendu interpolé, caméra, parallaxe,
-  mécanismes) et combat d'apaisement de Sylvandre (`SylvandreFight.ts`).
+  mécanismes) et combats d'apaisement (`SylvandreFight.ts`, `PrismalFight.ts`, `BrindacierFight.ts`, et `RoyalCrabFight.ts` pour le crabe-géode royal).
 - `src/ui/` : accueil, introduction, carte du monde, HUD, pause, résultats, réglages (fenêtres : composant `Card`,
   parchemin et bandeau étirés par `border-image`, boutons de bois ; images `btn_*`, `panel`, `ribbon` du lot `dom`),
   commandes tactiles, panneau de réglage de la physique, écran « Tourne ton téléphone ».
@@ -360,6 +415,7 @@ pause et sur les résultats. Sons, musique, leurs volumes et les vibrations (And
 Pentes, accrochage, plaques de pression (O12, la caisse pourra s'y poser), boutique, manette, tests automatisés,
 traduction (l'interface est en français ; Réglages et accueil montrent déjà la langue), reste de l'habillage de l'interface (curseurs, barre de chargement, HUD,
 logo-titre : prompts dans `../prompts-chatgpt.md`, partie commune C.1), suite des mondes 2 et 3 (neuf niveaux aux grottes, neuf au village ; restent les ennemis EN06 à EN12, les gardiens Prismal et Brindacier, les pièges, les cartes et l'animation des portails : guide § 12.10), mécanismes du village (poulies, nacelles, cordes, échelles, ponts de cordes : en jeu depuis W03-02).
+Chapitres : seul le chapitre 2 des grottes existe (W02-11 à W02-20) ; son décor est celui du chapitre 1 teinté par le jeu (les couches W02-16 et W02-17, le mini-gardien MG05 et ses effets attendent d'être découpés), sa carte la carte du monde 2 teintée. Le robot clavier ne tourne que dans l'aperçu : le robot sans navigateur du guide (§ 10.11, recherche en faisceau, lancé par le générateur et par la CI) reste à écrire, `npm test` ne rejoue donc pas les niveaux.
 Les sons retenus sont un premier choix : à écouter en jouant et à ajuster.
 Le poids de `public/assets/` (19 Mo, dont 5 Mo de sons lus à la demande) dépasse le budget de 6 Mo du premier chargement :
 à réduire avant publication.

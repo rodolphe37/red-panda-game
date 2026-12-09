@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { fullscreenForPlay } from '../game/fullscreen';
-import { LEVELS, WORLDS } from '../game/level';
+import { CHAPTERS, LEVELS, WORLDS, levelNumber } from '../game/level';
 import { isUnlocked, levelSave } from '../game/save';
 import { commands, hud, useHud } from '../game/store';
 import { Distinctions, Sprite } from './Sprite';
@@ -45,19 +45,30 @@ export function MapScreen() {
   const [focusPlay, setFocusPlay] = useState(0);
   /** Monde regardé sans y avoir de niveau ouvert ; sinon la carte suit le niveau choisi. */
   const [peek, setPeek] = useState<number | null>(null);
+  /** Chapitre regardé sans y avoir de niveau ouvert (même règle). */
+  const [peekChapter, setPeekChapter] = useState<number | null>(null);
   const open = LEVELS.filter(l => isUnlocked(l.id));
   const info = LEVELS.find(l => l.id === selected) ?? LEVELS[0];
   const save = levelSave(info.id);
   const world = WORLDS.find(w => w.n === (peek ?? info.world)) ?? WORLDS[0];
-  const here = info.world === world.n;
-  const levels = LEVELS.filter(l => l.world === world.n);
+  const inWorld = LEVELS.filter(l => l.world === world.n);
+  /** Chapitres du monde qui ont des niveaux : la carte en montre un à la fois, sur les mêmes dix emplacements. */
+  const chapters = [...new Set(inWorld.map(l => l.chapter ?? 1))].sort((a, b) => a - b);
+  const chapter = info.world !== world.n ? peekChapter ?? 1 : peekChapter ?? info.chapter ?? 1;
+  const here = info.world === world.n && (info.chapter ?? 1) === chapter;
+  const levels = inWorld.filter(l => (l.chapter ?? 1) === chapter);
 
-  const choose = (id: string) => { hud.set({ levelId: id }); setPeek(null); setFocusPlay(n => n + 1); };
+  const choose = (id: string) => { hud.set({ levelId: id }); setPeek(null); setPeekChapter(null); setFocusPlay(n => n + 1); };
+  /** Le niveau où se placer dans un monde ou un chapitre : le plus avancé des niveaux ouverts qui restent à finir. */
+  const entry = (pool: typeof LEVELS) => [...pool].reverse().find(l => isUnlocked(l.id) && !levelSave(l.id)?.done) ?? pool.find(l => isUnlocked(l.id));
   const goWorld = (n: number) => {
     if (!WORLDS.some(w => w.n === n)) return;
-    const first = [...LEVELS].reverse().find(l => l.world === n && isUnlocked(l.id) && !levelSave(l.id)?.done)
-      ?? LEVELS.find(l => l.world === n && isUnlocked(l.id));
-    if (first) choose(first.id); else setPeek(n);
+    const first = entry(LEVELS.filter(l => l.world === n));
+    if (first) choose(first.id); else { setPeek(n); setPeekChapter(null); }
+  };
+  const goChapter = (c: number) => {
+    const first = entry(inWorld.filter(l => (l.chapter ?? 1) === c));
+    if (first) choose(first.id); else setPeekChapter(c);
   };
 
   useEffect(() => {
@@ -67,6 +78,7 @@ export function MapScreen() {
       else if (e.code === 'ArrowLeft' || e.code === 'ArrowDown' || e.code === 'KeyA') hud.set({ levelId: open[Math.max(0, i - 1)].id });
       else return;
       setPeek(null);
+      setPeekChapter(null);
       setFocusPlay(n => n + 1);
     };
     window.addEventListener('keydown', onKey);
@@ -74,8 +86,20 @@ export function MapScreen() {
   }, [open, selected]);
 
   const got = save ? [save.done, save.fragments.every(Boolean), save.noHurt] : [false, false, false];
+  // Pastilles de chapitre. À la souris, elles tiennent dans la plaque du titre. Au doigt, la plaque agrandie recouvrirait
+  // la première clairière : elles passent dans la bande du bas, entre la flèche et la fiche, où aucune carte n'en a
+  // (la feuille de style n'affiche que l'une des deux).
+  const chapterNav = (place: 'in-title' | 'in-band') => chapters.length > 1 && (
+    <nav className={`map-chapters ${place}`} aria-label="Chapitres">
+      {chapters.map(c => (
+        <button key={c} className={c === chapter ? 'on' : ''} aria-pressed={c === chapter} onClick={() => goChapter(c)}>
+          <span className="map-chapter-n">{c} · </span>{CHAPTERS[c - 1] ?? `Chapitre ${c}`}
+        </button>
+      ))}
+    </nav>
+  );
   return (
-    <div className={`map w${world.n}`} style={{ backgroundImage: `url(${uiUrl(world.map)})` }}>
+    <div className={`map w${world.n} ch${chapter}`} style={{ backgroundImage: `url(${uiUrl(world.map)})` }}>
       <div className="map-tools">
         <button className="hud-icon" data-sfx="back" onClick={() => hud.set({ screen: 'home' })} title="Accueil" aria-label="Accueil">
           <Sprite sheet="ui_nav" frames={7} frame={0} />
@@ -87,7 +111,9 @@ export function MapScreen() {
       <header className="map-title">
         <small>Monde {world.n}</small>
         <b>{world.name}</b>
+        {chapterNav('in-title')}
       </header>
+      {chapterNav('in-band')}
       {world.n > 1 && (
         <button className="hud-icon map-world prev" data-sfx="back" onClick={() => goWorld(world.n - 1)} title="Monde précédent" aria-label="Monde précédent">
           <Sprite sheet="ui_nav" frames={7} frame={2} />
@@ -106,7 +132,8 @@ export function MapScreen() {
         const done = !!level && !!levelSave(level.id)?.done;
         const isSel = here && !!level && level.id === selected;
         const frame = !unlocked ? 0 : level!.guardian ? 4 : done ? 2 : 1;
-        const label = !level ? `Niveau ${i + 1} : bientôt` : unlocked ? `${level.name}${done ? ', terminé' : ''}` : `${level.name}, verrouillé`;
+        const num = (chapter - 1) * 10 + i + 1;
+        const label = !level ? `Niveau ${num} : bientôt` : unlocked ? `${level.name}${done ? ', terminé' : ''}` : `${level.name}, verrouillé`;
         return (
           <button
             key={i}
@@ -120,7 +147,7 @@ export function MapScreen() {
           >
             {isSel && <Sprite sheet="ui_node" frames={5} frame={3} className="node-glow" />}
             <Sprite sheet="ui_node" frames={5} frame={frame} className="node-img" />
-            {unlocked && !level!.guardian && !done && <span className="node-num">{i + 1}</span>}
+            {unlocked && !level!.guardian && !done && <span className={`node-num${num > 9 ? ' two' : ''}`}>{num}</span>}
             {isSel && (
               <span
                 className="node-panda"
@@ -135,7 +162,7 @@ export function MapScreen() {
       {here ? (
         <section className="map-card" aria-live="polite">
           <div className="map-card-text">
-            <small>{info.guardian ? 'Gardien' : `Niveau ${info.slot}`}</small>
+            <small>{info.guardian ? ((info.chapter ?? 1) > 1 ? 'Mini-gardien' : 'Gardien') : `Niveau ${levelNumber(info)}`}</small>
             <b>{info.name}</b>
             <span className="map-card-meta">
               <Distinctions got={got} />
@@ -147,8 +174,8 @@ export function MapScreen() {
       ) : (
         <section className="map-card closed" aria-live="polite">
           <div className="map-card-text">
-            <small>Monde fermé</small>
-            <b>{levels.length ? `Termine le monde ${world.n - 1} pour entrer ici` : 'Ses niveaux arrivent bientôt'}</b>
+            <small>{info.world === world.n ? 'Chapitre fermé' : 'Monde fermé'}</small>
+            <b>{info.world === world.n ? `Termine le chapitre ${chapter - 1} pour entrer ici` : levels.length ? `Termine le monde ${world.n - 1} pour entrer ici` : 'Ses niveaux arrivent bientôt'}</b>
           </div>
         </section>
       )}

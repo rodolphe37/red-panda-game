@@ -214,6 +214,7 @@ IMAGES.push(
   { key: 'sylv_portrait', src: EN + 'G01-J_sylvandre_portrait_v2.png', height: 420, pack: 'dom', out: 'shared/ui/sylv_portrait' },
   { key: 'prism_portrait', src: EN + 'G02-J_prismal_portrait_v2.png', height: 420, pack: 'dom', out: 'shared/ui/prism_portrait' },
   { key: 'bg_arena_w02', src: OB + 'W02-15_arene-prismal_fond_16x9_v2.png', height: 1080, jpg: true, pack: 'boss2', out: 'worlds/w02/bg_arena' },
+  { key: 'mg04_portrait', src: EN + 'MG04-J_crabe-geode-royal_portrait_v2.png', height: 420, pack: 'dom', out: 'shared/ui/mg04_portrait' },
   { key: 'brind_portrait', src: EN + 'G03-J_brindacier_portrait_v2.png', height: 420, pack: 'dom', out: 'shared/ui/brind_portrait' },
   { key: 'bg_arena_w03', src: OB + 'W03-15_nid-brindacier_fond_16x9_v2.png', height: 1080, jpg: true, pack: 'boss3', out: 'worlds/w03/bg_arena' },
   // Illustrations : écran de chargement (paysage et portrait), panda des écrans de réussite et de pause.
@@ -249,6 +250,31 @@ const W3M = OB + 'W03-06-07-08-11_mecanismes_24_v2.png';
 const EN05A = EN + 'EN05_eclatillon_A_face-profil-attente-abri_10_v2.png';
 const EN05B = EN + 'EN05_eclatillon_B_elytres-bond_4_v2.png';
 const w2 = 'worlds/w02/', w3 = 'worlds/w03/';
+const EN06A = EN + 'EN06_crabe-geode_A_face-profil-attente-abri_10_v2.png', EN06B = EN + 'EN06_crabe-geode_B_marche_6_v2.png';
+const EN07A = EN + 'EN07_luciole-ombre_A_face-profil-attente-abri_10_v2.png', EN07B = EN + 'EN07_luciole-ombre_B_vol_6_v2_halo-a-couper.png';
+const EN08A = EN + 'EN08_toupie-quartz_A_face-profil-attente-abri_10_v2.png', EN08B = EN + 'EN08_toupie-quartz_B_rotation_8_v2.png';
+const EN43A = EN + 'EN43_limace-cristal_A_face-profil-attente-abri_10_v2.png', EN43B = EN + 'EN43_limace-cristal_B_reptation_6_v2.png';
+const EN44A = EN + 'EN44_taupe-geode_A_face-profil-attente-abri_10_v2.png', EN44B = EN + 'EN44_taupe-geode_B_creuse-surgit_6_v2_terre-brune-a-reteinter.png';
+const MG04 = EN + 'MG04-B-D-E-I_crabe-geode-royal_attente-avertissement-frappe-apaisement_18_v2.png';
+/** Mini-gardien des grottes (MG04, crabe-géode royal) : lot `mini2`, chargé à l'entrée de W02-20 seulement. */
+// Le dos de la carapace ne bouge pas d'une image à l'autre : les poses sont calées sur lui (`left0`), les pinces dépassent
+// vers l'avant. `dx` rattrape l'écart de largeur entre la première pose de chaque ligne.
+const royal = (key, pick, scale, fps, dx = 0) => ({
+  key, src: MG04, out: 'characters/guardians/' + key, pick, cell: [340, 300], anchor: 'feet', alignX: 'left0', dx, groundY: 292,
+  minArea: 20000, scale, pack: 'mini2', meta: { fps, loop: false },
+});
+const P0910 = OB + 'P09-P10_stalactite-cristaux-mobiles_13_v2.png';
+const FX0304 = OB + 'FX03-FX04_resonance-lien-sentiers_12_v2_transparent.png';
+/** Ennemi à deux planches : attente et abri (planche A), déplacement (planche B), dans la même cellule. */
+const enemy = (name, a, b, cell, scaleA, scaleB, fps, extra = {}, extraB = {}) => {
+  const base = { cell, anchor: 'feet', groundY: cell[1] - 6, minArea: 8000, ...extra };
+  const out = k => 'characters/enemies/' + name + '_' + k;
+  return [
+    { key: name + '_idle', src: a, out: out('idle'), pick: [2, 3, 4, 5], scale: scaleA, meta: { fps: 6, loop: true }, ...base },
+    { key: name + '_shelter', src: a, out: out('shelter'), pick: [6, 7, 8, 9], scale: scaleA, meta: { fps: 8, loop: false }, ...base },
+    { key: name + '_move', src: b, out: out('move'), scale: scaleB, meta: { fps, loop: true }, ...base, ...extraB },
+  ];
+};
 
 IMAGES.push(
   // Grottes : bande de sol à liseré turquoise, bloc veiné, extrémités arrondies de la bande.
@@ -305,14 +331,45 @@ SHEETS.push(
   { key: 'prism', src: OB + 'O10_prisme-resonant_6_v2.png', out: w2 + 'prism', cell: [160, 260], anchor: 'feet', groundY: 256, minArea: 20000, meta: {} },
   // Plateformes mobiles des grottes : petite, moyenne et grande plateformes de roche (W02-02), le dessus en haut de la cellule.
   { key: 'cv_isle', src: W2P, out: w2 + 'isle', cell: [400, 130], pick: [0, 1, 2], anchor: 'top', topY: 4, minArea: 8000, scale: 0.9, meta: {} },
-  // Cristal-pilon (W02-07) : la colonne de cristal, qui descend du plafond et remonte.
-  { key: 'cv_column', src: W2P, out: w2 + 'column', cell: [140, 280], pick: [10], anchor: 'feet', groundY: 276, minArea: 8000, meta: {} },
   { key: 'cv_bridge', src: W2P, out: w2 + 'bridge', cell: [300, 120], pick: [3, 5], anchor: 'top', topY: 4, minArea: 8000, scale: 1, meta: {} },
   { key: 'cv_pillar', src: OB + 'W02-13_couche4-mid-near_piliers_3_v2.png', out: w2 + 'pillar', cell: [280, 460], anchor: 'feet', groundY: 456, minArea: 8000, meta: {} },
   // Éclatillon (EN05) : les deux planches n'ont pas la même taille, d'où les échelles imposées.
   { key: 'eclat_idle', src: EN05A, out: 'characters/enemies/eclat_idle', cell: [200, 176], pick: [2, 3, 4, 5], anchor: 'feet', groundY: 170, minArea: 8000, scale: 0.62, meta: { fps: 6, loop: true } },
   { key: 'eclat_shelter', src: EN05A, out: 'characters/enemies/eclat_shelter', cell: [200, 176], pick: [6, 7, 8, 9], anchor: 'feet', groundY: 170, minArea: 8000, scale: 0.62, meta: { fps: 8, loop: false } },
   { key: 'eclat_hop', src: EN05B, out: 'characters/enemies/eclat_hop', cell: [200, 176], anchor: 'feet', groundY: 170, minArea: 8000, scale: 0.394, meta: { fps: 10, loop: false } },
+  // Ennemis des grottes, tri du 9 décembre (guide § 12.14). Planche A : 0 face, 1 profil, 2–5 attente, 6–9 abri. La planche B
+  // (déplacement) est dessinée plus grande que la A : chaque échelle ramène la créature à la même taille.
+  // Crabe-géode (EN06) : marche de côté, 6 images.
+  ...enemy('crab', EN06A, EN06B, [240, 200], 0.6, 0.47, 8),
+  // Luciole d'ombre (EN07) : vol, 6 images. Le fin halo clair de la planche B est coupé (alphaFloor) ; le bas du corps,
+  // qui ne bouge pas, sert de repère pour que les ailes battent sans déplacer la créature.
+  ...enemy('shade', EN07A, EN07B, [240, 210], 0.6, 0.45, 10, { alignX: 'feet' }, { alphaFloor: 200 }),
+  // Toupie de quartz (EN08) : rotation, 8 images ; la pointe reste au même endroit.
+  ...enemy('top', EN08A, EN08B, [200, 220], 0.6, 0.5, 14, { alignX: 'feet' }),
+  // Ennemis du chapitre 2 des grottes (guide § 12.14), découpés avec W02-11 à W02-20.
+  // Limace-cristal (EN43) : reptation, 6 images (le corps s'étire puis se ramasse).
+  ...enemy('slug', EN43A, EN43B, [220, 180], 0.6, 0.42, 8),
+  // Taupe de géode (EN44). `mole_move` : 0 elle gratte, 1 s'enfonce, 2 seuls ses cristaux dépassent, 3 la tête ressort,
+  // 4 le buste, 5 debout. Le monticule de terre brune de la planche est reteinté en violet : le sol des grottes est
+  // en roche violette (ni la taupe, ni son museau crème, ni ses cristaux ne sont dans cette plage de teinte).
+  ...enemy('mole', EN44A, EN44B, [264, 190], 0.58, 0.52, 8, {}, { recolor: [{ hue: [0, 40], sat: [0.27, 1], val: [0, 0.66], to: 262 }] }),
+  // Crabe-géode royal (MG04) : attente 4, avertissement 4, frappe 6 (dessinée plus petite, d'où son échelle), apaisement 4.
+  royal('mg04_idle', [0, 1, 2, 3], 1, 5),
+  royal('mg04_warn', [4, 5, 6, 7], 1, 6, -2),
+  royal('mg04_strike', [8, 9, 10, 11, 12, 13], 1.152, 9, 10),
+  royal('mg04_appease', [14, 15, 16, 17], 1, 4, -1),
+  // Stalactite qui tombe (P09) : 0 accrochée à son morceau de plafond, 1 qui penche (tremblement), 2 la pointe seule.
+  // `stal_stub` : le morceau de plafond sans sa pointe (teinte framboise effacée), qui reste quand elle est tombée.
+  { key: 'stal', src: P0910, out: w2 + 'stal', crop: { left: 0, top: 40, width: 760, height: 400 }, cell: [168, 200], anchor: 'top', topY: 4, minArea: 8000, scale: 0.6, meta: {} },
+  { key: 'stal_stub', src: P0910, out: w2 + 'stal_stub', crop: { left: 0, top: 40, width: 285, height: 400 }, eraseHue: [278, 350], cell: [168, 200], anchor: 'top', topY: 4, minArea: 4000, scale: 0.6, meta: {} },
+  // Éclats de la stalactite au sol : 4 images.
+  { key: 'stal_impact', src: P0910, out: w2 + 'stal_impact', crop: { left: 730, top: 230, width: 1024, height: 220 }, grid: [4, 1], cell: [168, 96], anchor: 'feet', groundY: 92, minArea: 60, scale: 0.6, meta: { fps: 12, loop: false } },
+  // Cristal-pilon (P10) : le cristal élancé du milieu, 0 au repos, 1 illuminé avant de tomber. Son turquoise passe au
+  // framboise : dans le jeu le turquoise est un décor, et tout ce qui blesse est rouge-violet (guide, couleurs réservées).
+  { key: 'cv_crusher', src: P0910, out: w2 + 'crusher', crop: { left: 600, top: 480, width: 580, height: 407 }, recolor: [{ hue: [150, 205], to: 322 }], cell: [200, 272], anchor: 'feet', groundY: 268, minArea: 8000, scale: 1, meta: {} },
+  // Résonance cristalline (FX03) et lien des sentiers (FX04) : six images chacun, grille gardée.
+  { key: 'fx_reson', src: FX0304, out: 'shared/fx/reson', crop: { left: 0, top: 0, width: 2172, height: 362 }, grid: [6, 1], anchor: 'grid', cell: [256, 256], minArea: 6, alphaMin: 12, meta: { fps: 12, loop: false } },
+  { key: 'fx_link', src: FX0304, out: 'shared/fx/link', crop: { left: 0, top: 440, width: 2172, height: 200 }, grid: [6, 1], anchor: 'grid', cell: [362, 200], minArea: 6, alphaMin: 12, meta: { fps: 12, loop: false } },
   // Village : maisons, objets d'atelier, ornements suspendus, passerelles de corde, avant-plan.
   { key: 'vg_house', src: W3H, out: w3 + 'house', cell: [300, 388], pick: [0, 1, 2, 3, 4], anchor: 'feet', groundY: 384, minArea: 3000, meta: {} },
   { key: 'vg_item', src: W3H, out: w3 + 'item', cell: [240, 184], pick: [5, 6, 9, 10, 11, 12, 13], anchor: 'feet', groundY: 180, minArea: 3000, meta: {} },

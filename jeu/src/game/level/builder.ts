@@ -1,4 +1,4 @@
-import { DOOR, EMPTY, SOLID, TILE, type EntityDef, type EntityType, type LevelData, type Lesson, type Platform } from './types';
+import { DOOR, EMPTY, SOLID, TILE, type EntityDef, type EntityType, type LevelData, type Lesson, type PlanStep, type Platform } from './types';
 
 /** Petit constructeur de niveau en code, en attendant l'éditeur LDtk (guide § 10.1). */
 export class LevelBuilder {
@@ -10,6 +10,9 @@ export class LevelBuilder {
   theme: LevelData['theme'] = 'forest';
   boss: LevelData['boss'];
   arena: LevelData['arena'];
+  mood: LevelData['mood'];
+  /** Parcours du robot de contrôle (tools/robot) : les gestes d'un joueur, d'un bout à l'autre du niveau. */
+  readonly plan: PlanStep[] = [];
   readonly shades: LevelData['shades'] = [];
   readonly lessons: NonNullable<LevelData['lessons']> = [];
 
@@ -158,6 +161,8 @@ export class LevelBuilder {
       id: this.id, name: this.name, cols: this.cols, rows: this.rows, grid: this.grid,
       platforms: this.platforms, entities: this.entities, spawn: this.spawn, theme: this.theme, shades: this.shades, boss: this.boss, arena: this.arena,
       ...(this.lessons.length ? { lessons: this.lessons } : {}),
+      ...(this.mood ? { mood: this.mood } : {}),
+      ...(this.plan.length ? { plan: this.plan } : {}),
     };
   }
 }

@@ -1,7 +1,7 @@
 {
   "name": "panda-aventurier",
   "private": true,
-  "version": "0.41.3",
+  "version": "0.43.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -11,6 +11,7 @@
     "lint": "oxlint --deny-warnings",
     "test": "npm run test:levels && npm run test:server",
     "test:levels": "node scripts/check-levels.mjs",
+    "niveaux": "node scripts/make-levels.mjs",
     "preview": "vite preview",
     "server": "npm --prefix server run dev",
     "test:server": "npm --prefix server test",

@@ -2,7 +2,7 @@
 // De grands vides à franchir en planant, des courants ascendants qui montent du fond de la faille (éclats de cristal
 // au lieu des feuilles de la forêt), une balise avant chaque traversée.
 // Déroulé : entrée → premier vide plané → balise → courant le long d'une falaise → balise → grande traversée relancée
-// par un courant (fragment 1 en haut du courant) → balise, Éclatillon → ponts de prisme séparés par un vide → balise →
+// par un courant (fragment 1 en haut du courant) → balise, première luciole d'ombre → ponts de prisme séparés par un vide → balise →
 // montée de la faille par deux courants (fragment 2 au sommet) → balise → traversée sous les stalactites →
 // rocher secret (fragment 3) → portail.
 import { LevelBuilder } from './builder';
@@ -37,10 +37,11 @@ export function buildW0206() {
   b.arc(45, 50, top(5) - 20, 30);
   b.arc(53, 58, top(6), 20);
 
-  // D. Balise, Éclatillon. Deux ponts de prisme (six secondes), séparés par un vide à planer.
+  // D. Balise, première luciole d'ombre (EN07) : elle attend au bout de son couloir, s'assombrit, puis le traverse d'un
+  // trait à hauteur de tête ; on se baisse, ou on roule dessous. Deux ponts de prisme (six secondes), séparés par un vide à planer.
   b.ground(59, 71, 10);
   b.add('checkpoint', 61.5 * TILE, top(10));
-  b.add('eclatillon', 66 * TILE, top(10), { minX: 63 * TILE, maxX: 69 * TILE });
+  b.add('shade', 66 * TILE, top(10), { minX: 63 * TILE, maxX: 69 * TILE });
   const pr = b.add('prism', 70.5 * TILE, top(10), { period: 6 });
   b.add('bridge', 74 * TILE, top(10), { w: 4 * TILE, target: pr.id, kind: 1 });
   b.add('bridge', 83 * TILE, top(10), { w: 4 * TILE, target: pr.id, kind: 1 });

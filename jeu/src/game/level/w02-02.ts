@@ -4,7 +4,7 @@
 // Déroulé : entrée calme → une stalactite seule (démonstration) → balise → galerie de trois stalactites et cheminée
 // du fragment 1 → bassin aux dalles → balise → voûte basse aux pointes et Éclatillon (ne pas sauter, lanterne) →
 // plateformes lumineuses sous une stalactite → balise → galerie de quatre stalactites et Éclatillon → bassin et
-// fragment 2 entre deux stalactites → balise → salle secrète ouverte par une stalactite → portail.
+// fragment 2 entre deux stalactites → balise → salle secrète ouverte par une stalactite → premier crabe-géode → portail.
 // Plafonds : assez hauts pour sauter partout sauf dans la voûte aux pointes (une marge d'au moins 40 u au-dessus du saut).
 import { LevelBuilder } from './builder';
 import { BREAKABLE, TILE } from './types';
@@ -104,8 +104,9 @@ export function buildW0202() {
   b.fireflies(133, 135, top(13) - 30);
   b.shade(126, 136, 10, 12);
 
-  // J. Dernier Éclatillon, portail.
-  b.add('eclatillon', 141 * TILE, top(9), { minX: 138 * TILE, maxX: 144 * TILE });
+  // J. Premier crabe-géode (EN06), en terrain dégagé : il marche de côté, se fige en voyant le panda, puis pince en se
+  // jetant vers lui. On recule pendant l'avertissement, on passe pendant qu'il se repose ; la lanterne le calme.
+  b.add('crab', 141 * TILE, top(9), { minX: 138 * TILE, maxX: 144 * TILE });
   b.fireflies(138, 141, top(9) - 30);
   b.add('exit', 147 * TILE, top(9));
 

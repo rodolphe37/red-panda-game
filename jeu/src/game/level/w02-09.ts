@@ -3,8 +3,9 @@
 // Déroulé : entrée → galerie de stalactites et Éclatillon → lac : plateforme mobile (fragment 1 d'un saut depuis elle),
 // îlot (balise) et pont de prisme → balise → couloir de cristaux-pilons et ses deux relais → pont → balise → courant
 // ascendant le long d'un pilier, plateau (balise ; fragment 2 par une plateforme lumineuse), vide à planer →
-// balise → salle sous une roche fissurée, ouverte par une stalactite (fragment 3), Éclatillon → balise → deux relais,
-// dont un en hauteur, pour le dernier pont au-dessus de l'eau → portail.
+// balise → salle sous une roche fissurée, ouverte par une stalactite (fragment 3), luciole d'ombre → balise → deux
+// relais, dont un en hauteur, pour le dernier pont au-dessus de l'eau → crabe-géode → portail.
+// Les quatre ennemis des grottes y sont, une fois chacun : Éclatillon (B), toupie (E), luciole d'ombre (F), crabe (H).
 import { LevelBuilder } from './builder';
 import { BREAKABLE, TILE } from './types';
 
@@ -58,6 +59,7 @@ export function buildW0209() {
   // Puis un vide de cinq tuiles, à planer.
   b.ground(79, 90, 10);
   b.add('checkpoint', 81.5 * TILE, G);
+  b.add('top', 86 * TILE, G, { minX: 84 * TILE, maxX: 88.5 * TILE });
   b.add('wind', mid(92), BOTTOM, { w: 130, h: BOTTOM - (top(5) - 90) });
   for (let y = top(5) - 30; y < G; y += 60) b.add('firefly', mid(92), y);
   b.block(94, 99, 5, 13);
@@ -79,7 +81,7 @@ export function buildW0209() {
   b.plank(122.3, 1.2, top(11) + 2);
   b.add('chest', 118.5 * TILE, top(13), { reward: 'fragment', index: 2 });
   b.fireflies(124, 126, top(13) - 30);
-  b.add('eclatillon', 131 * TILE, G, { minX: 129 * TILE, maxX: 134 * TILE });
+  b.add('shade', 131 * TILE, G, { minX: 129 * TILE, maxX: 134 * TILE });
 
   // G. Balise. Deux relais pour le dernier prisme : l'un au sol, l'autre sur une corniche par deux plateformes lumineuses.
   b.add('checkpoint', 136.5 * TILE, G);
@@ -95,6 +97,7 @@ export function buildW0209() {
   // H. Rive du portail.
   b.ground(159, 171, 10);
   b.fireflies(161, 164, G - 30, 'gold');
+  b.add('crab', 163 * TILE, G, { minX: 160.5 * TILE, maxX: 165 * TILE });
   b.add('exit', 167 * TILE, G);
 
   b.dress(20209);

@@ -3,7 +3,7 @@
 // réveille les prismes voisins (portée PRISM_CHAIN, 340 u) ; certains s'éteignent après quelques secondes.
 // Déroulé : entrée calme → fosse sans danger sous un premier pont → balise → prisme en hauteur réveillé par un autre
 // (fragment 1) → gouffre franchi par une chaîne de trois prismes → balise → ponts à durée sous une stalactite →
-// balise → Éclatillon, îlot du fragment 2 (prisme à durée) → lac aux prismes en chaîne → balise → chambre secrète
+// balise → îlot du fragment 2 (prisme à durée) et crabe-géode que la résonance calme → lac aux prismes en chaîne → balise → chambre secrète
 // en hauteur (fragment 3) → portail.
 import { LevelBuilder } from './builder';
 import { SECRET, TILE } from './types';
@@ -60,10 +60,12 @@ export function buildW0203() {
   b.add('spikes', 71.5 * TILE, top(5), { down: true, fall: true, frame: 1, scale: 1.4 });
   b.fireflies(65, 68, top(10) - 30);
 
-  // F. Balise, Éclatillon. L'îlot du fragment 2 : un prisme de cinq secondes, deux dalles pour y monter.
+  // F. Balise. L'îlot du fragment 2 : un prisme de cinq secondes, deux dalles pour y monter. Sous l'îlot, un crabe-géode :
+  // il est sensible à la résonance, et tout son trajet est à portée du prisme (PRISM_CHAIN) ; quand le prisme résonne,
+  // l'onde le fait rentrer sous sa carapace.
   b.ground(76, 108, 10);
   b.add('checkpoint', 78.5 * TILE, top(10));
-  b.add('eclatillon', 85 * TILE, top(10), { minX: 81 * TILE, maxX: 89 * TILE });
+  b.add('crab', 97 * TILE, top(10), { minX: 94.5 * TILE, maxX: 99 * TILE });
   const p7 = prism(92, 10, 5);
   bridge(93, 94, top(10) - 80, p7, 0);
   bridge(96, 97, top(10) - 150, p7, 0);

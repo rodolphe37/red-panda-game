@@ -3,9 +3,9 @@
 // remonte lentement : on passe pendant qu'il remonte ou qu'il attend en haut. Plafonds à quatre lignes : sous un
 // cristal au repos, même un saut ne touche pas sa pointe.
 // Déroulé : entrée → un cristal seul → balise → couloir de trois cristaux en vague (fragment 1 sous le deuxième, d'un
-// saut) → pont de prisme sous un cristal → balise, Éclatillon, stalactite → grande plateforme mobile sous deux
+// saut) → pont de prisme sous un cristal → balise, toupie de quartz, stalactite → grande plateforme mobile sous deux
 // cristaux → balise → plateformes lumineuses (fragment 2) → deux cristaux → dalles sous un cristal → balise → salle
-// sous un sol secret (fragment 3) → dernier cristal, Éclatillon → portail.
+// sous un sol secret (fragment 3) → dernier cristal, luciole d'ombre → portail.
 import { LevelBuilder } from './builder';
 import { SECRET, TILE } from './types';
 
@@ -42,10 +42,10 @@ export function buildW0207() {
   ceiling(40, 47);
   crusher(43.5, top(10), 3);
 
-  // E. Balise, Éclatillon, stalactite qui se détache.
+  // E. Balise, toupie de quartz (son trajet s'arrête avant la stalactite), stalactite qui se détache.
   b.ground(47, 62, 10);
   b.add('checkpoint', 49.5 * TILE, top(10));
-  b.add('eclatillon', 55 * TILE, top(10), { minX: 52 * TILE, maxX: 58 * TILE });
+  b.add('top', 54 * TILE, top(10), { minX: 51.5 * TILE, maxX: 56.5 * TILE });
   b.block(57, 62, 0, 3);
   b.add('spikes', 60.5 * TILE, top(4), { down: true, fall: true, frame: 1, scale: 1.4 });
 
@@ -86,10 +86,10 @@ export function buildW0207() {
   b.add('chest', 119.5 * TILE, top(13), { reward: 'fragment', index: 2 });
   b.fireflies(125, 127, top(13) - 30);
 
-  // J. Dernier cristal, Éclatillon, portail.
+  // J. Dernier cristal, luciole d'ombre, portail.
   ceiling(131, 135);
   crusher(133, top(10), 3);
-  b.add('eclatillon', 139.5 * TILE, top(10), { minX: 137 * TILE, maxX: 142 * TILE });
+  b.add('shade', 139.5 * TILE, top(10), { minX: 137 * TILE, maxX: 142 * TILE });
   b.add('exit', 145 * TILE, top(10));
 
   b.dress(20207);

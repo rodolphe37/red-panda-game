@@ -6,7 +6,8 @@ import { sfx } from '../audio';
 import { BREAKABLE, DOOR, EMPTY, SECRET, SOLID, TILE, type EntityDef, type LevelData, type Platform } from '../level/types';
 import { overlaps, World } from '../physics';
 import { LOW_H, Player, type Vine, type Wind } from '../player';
-import { glideKnown, markGlideKnown, markShellKnown, markVineKnown, markPushKnown, markSpringKnown, markDropKnown, dropKnown, markPrismKnown, prismKnown, markCrusherKnown, crusherKnown, linkKnown, markLinkKnown, markTrained, markWindKnown, pushKnown, recordResult, shellKnown, springKnown, vineKnown, windKnown } from '../save';
+import type { CaveFoe } from '../save';
+import { glideKnown, markGlideKnown, markShellKnown, markVineKnown, markPushKnown, markSpringKnown, markDropKnown, dropKnown, markPrismKnown, prismKnown, markCrusherKnown, crusherKnown, foeKnown, markFoeKnown, jellyKnown, markJellyKnown, linkKnown, markLinkKnown, markTrained, markWindKnown, pushKnown, recordResult, shellKnown, springKnown, vineKnown, windKnown } from '../save';
 import { commands, hud } from '../store';
 import { tuning } from '../tuning';
 import { readScreenProblem } from '../../ui/rotate';
@@ -14,6 +15,7 @@ import { ensureAnims } from './anims';
 import { SylvandreFight } from './SylvandreFight';
 import { PrismalFight } from './PrismalFight';
 import { BrindacierFight } from './BrindacierFight';
+import { RoyalCrabFight } from './RoyalCrabFight';
 
 const DT = 1 / 60;
 const MAX_STEPS = 5;
@@ -97,6 +99,11 @@ type ThemeArt = {
   fragile?: { sheet: string; w: number; scale: number; ox: number; oy: number; shake: number };
   /** Lianes dessinées en cordes (`kind` 0) et en échelles (`kind` 1). */
   climb?: boolean;
+  /**
+   * Crépuscule (chapitre 2, guide § 8.4) : le décor de jour, assombri et refroidi dans le moteur. Teinte de chaque plan
+   * du fond, des décors lointains, de la brume et de l'illustration d'arène ; couleurs des poussières qui flottent.
+   */
+  dusk?: { layers: number[]; farTint: number; mist: number; arena: number; motes: number[] };
 };
 type ThemeKey = Exclude<LevelData['theme'], 'arena'>;
 const THEMES: Record<ThemeKey, ThemeArt> = {
@@ -126,6 +133,8 @@ const THEMES: Record<ThemeKey, ThemeArt> = {
       { sheet: 'cv_isle', frame: 1, oy: 9 / 130, w: 98, scale: 1 },
       { sheet: 'cv_isle', frame: 2, oy: 9 / 130, w: 166, scale: 1 },
     ],
+    // Indigo profond, sans rose ni framboise (couleurs de la vigueur et du danger) ; poussières turquoise et lilas.
+    dusk: { layers: [0x8f86cc, 0x7e7ab8, 0x55558c], farTint: 0x565284, mist: 0x5f52b4, arena: 0xa79fe0, motes: [0x8fe6ff, 0xb9a8ff, 0xd6f4ff] },
   },
   village: {
     layers: [['vg_bg_sky', 0.04, 0xffffff], ['vg_bg_far', 0.12, 0xffffff], ['vg_bg_midfar', 0.3, 0xf2e6e0], ['vg_bg_midnear', 0.6, 0xc8b8b4]],
@@ -183,12 +192,19 @@ type Flower = { def: EntityDef; sprite: Phaser.GameObjects.Sprite; cooldown: num
 /** Caisse à pousser : milieu de la base (x, y), dessus marchable (plateforme qui la suit). */
 type Crate = { def: EntityDef; x: number; y: number; vy: number; sprite: Phaser.GameObjects.Image; plat: Platform; pushed: number };
 type Enemy = {
-  kind: 'roncebulle' | 'branchotin' | 'eclatillon' | 'snail'; def: EntityDef; sprite: Phaser.GameObjects.Sprite;
+  kind: 'roncebulle' | 'branchotin' | 'eclatillon' | 'snail' | 'crab' | 'shade' | 'top' | 'slug' | 'mole'; def: EntityDef; sprite: Phaser.GameObjects.Sprite;
   x: number; prevX: number; dir: number;
-  /** Éclatillon : hauteur du bond au-dessus du sol (u), et la même au pas précédent. */
+  /** Éclatillon : hauteur du bond au-dessus du sol (u), et la même au pas précédent. Luciole d'ombre : hauteur de vol. */
   hop: number; prevHop: number;
   mode: 'move' | 'warn' | 'dash' | 'rest' | 'shelter'; timer: number; warned: boolean; cool: number;
+  /** Taupe de géode : sortie du sol (elle ne blesse que dehors) ; distance faite sous le sol depuis le dernier nuage de poussière. */
+  up?: boolean; trail?: number;
 };
+/** Demi-largeur de la boîte de contact de chaque ennemi (u) : un carré posé sur sa ligne de sol, ou de vol. */
+const FOE_HALF: Record<Enemy['kind'], number> = { roncebulle: 17, snail: 16, branchotin: 15, eclatillon: 15, crab: 17, shade: 14, top: 15, slug: 14, mole: 17 };
+/** Ennemis des grottes dont la consigne est écrite tant que le joueur n'en a pas passé deux. */
+const CAVE_FOES = ['crab', 'shade', 'top', 'slug', 'mole'] as const;
+const isCaveFoe = (k: Enemy['kind']): k is CaveFoe => (CAVE_FOES as readonly string[]).includes(k);
 const STEPS = ['step1', 'step2', 'step3'] as const;
 type Block = { col: number; row: number; sprite: Phaser.GameObjects.Image };
 type Chest = { def: EntityDef; sprite: Phaser.GameObjects.Sprite; state: 'closed' | 'opening' | 'open' | 'empty'; timer: number };
@@ -225,11 +241,42 @@ type Animal = { def: EntityDef; sprite: Phaser.GameObjects.Sprite; kind: string;
 type Spike = {
   /** Boîte de contact : `x`, `y` coin haut-gauche, `h` hauteur (SPIKE_H × échelle). */
   def: EntityDef; x: number; y: number; h: number; img: Phaser.GameObjects.Image;
+  /** Stalactite qui se détache : le morceau de plafond qui reste quand la pointe est tombée. */
+  stub?: Phaser.GameObjects.Image;
   /** Stalactite qui se détache : accrochée, tremble, tombe, brisée. `trickle` : prochaine pluie de gravillons. */
   drop?: { mode: 'hang' | 'shake' | 'fall' | 'gone'; t: number; vy: number; trickle: number };
 };
 /** Stalactite qui se détache : tremblement avant la chute (s), panda « dessous » à moins de DROP_NEAR u. */
 const DROP_SHAKE = 0.65, DROP_NEAR = 40;
+/**
+ * Dessin de la stalactite qui tombe (P09) : échelle pour une pointe d'échelle 1, part du morceau de plafond prise dans
+ * la roche (px), et hauteur du morceau de plafond au-dessus de la pointe (px de la planche).
+ */
+const STAL_SCALE = 0.55, STAL_EMBED = 10, STAL_TIP_TOP = 39;
+/** Ennemis des grottes (tri du 9 décembre) : échelle d'affichage, puis réglages de chaque espèce (u, u/s, s). */
+const FOE_SCALE = 0.5;
+/** Crabe-géode : il marche de côté ; en voyant le panda il se fige (avertissement), puis donne un coup de pince en se jetant de côté. */
+const CRAB_SPEED = 26, CRAB_SEE = 150, CRAB_WARN = 0.7, CRAB_LUNGE = 0.42, CRAB_LUNGE_SPEED = 200;
+/** Luciole d'ombre : elle attend à un bout de son couloir, s'assombrit (avertissement), puis le traverse d'un trait.
+ *  Elle vole à SHADE_FLY u du sol : accroupi ou en roulade, le panda passe dessous. Elle réagit dès que le panda est à
+ *  SHADE_SEE u de son couloir : posée au bout le plus proche, elle a fini son avertissement et s'est envolée vers
+ *  l'autre bout avant qu'il n'arrive sur elle. */
+const SHADE_FLY = 32, SHADE_WARN = 0.75, SHADE_SPEED = 250, SHADE_SEE = 110;
+/** Toupie de quartz : elle va et vient sans arrêt sur son trajet balisé, avec une pause à chaque bout. */
+const TOP_SPEED = 72, TOP_PAUSE = 0.55;
+/**
+ * Limace-cristal (EN43, chapitre 2) : elle rampe SLUG_CRAWL s sans s'occuper du panda, se ramasse SLUG_WARN s
+ * (avertissement), s'étire d'un coup droit devant elle (SLUG_LUNGE s à SLUG_LUNGE_SPEED, environ 60 u), souffle, et
+ * recommence. Endormie par la lanterne SLUG_HIDE s, son dos de gelée (SLUG_TOP u de haut) fait rebondir comme la
+ * coquille de l'escargot.
+ */
+const SLUG_SPEED = 20, SLUG_CRAWL = 1.5, SLUG_WARN = 0.7, SLUG_LUNGE = 0.32, SLUG_LUNGE_SPEED = 190, SLUG_REST = 0.5, SLUG_HIDE = 4.5, SLUG_TOP = 24;
+/**
+ * Taupe de géode (EN44, chapitre 2) : sous le sol, seuls ses cristaux dépassent ; elle suit le panda à MOLE_SPEED,
+ * moins vite que lui. Arrivée sous lui, elle s'arrête : le monticule tremble MOLE_WARN s (avertissement), puis elle
+ * surgit et reste dressée MOLE_UP s : elle ne blesse que dehors. Elle replonge (MOLE_DIG s) et attend MOLE_COOL s.
+ */
+const MOLE_SPEED = 120, MOLE_WARN = 0.75, MOLE_UP = 1.2, MOLE_DIG = 0.35, MOLE_COOL = 0.9;
 type Water = { def: EntityDef; body: Phaser.GameObjects.TileSprite; top: Phaser.GameObjects.TileSprite };
 type Target = { x: number; y: number; label: string; chest?: Chest; lever?: Lever; locked?: boolean };
 
@@ -274,6 +321,8 @@ export class LevelScene extends Phaser.Scene {
   private relays: Relay[] = [];
   /** Cristaux-pilons passés sans dommage : à trois, la consigne est comprise. */
   private crushPassed = new Set<Crusher>();
+  /** Ennemis des grottes déjà passés sans dommage (voir `markFoeKnown`). */
+  private foesPassed = new Set<Enemy>();
   private bridges: Bridge[] = [];
   /** Prismes réveillés : à trois, la consigne est comprise. */
   private prismWakes = 0;
@@ -298,7 +347,11 @@ export class LevelScene extends Phaser.Scene {
   private exit: { def: EntityDef; sprite: Phaser.GameObjects.Sprite; open: boolean; glow?: Phaser.GameObjects.Image } | null = null;
   private spikes: Spike[] = [];
   private art: ThemeArt = THEMES.forest;
-  private fight: SylvandreFight | PrismalFight | BrindacierFight | null = null;
+  private fight: SylvandreFight | PrismalFight | BrindacierFight | RoyalCrabFight | null = null;
+  /** Suites de gestes en attente, comptées par la simulation (`after`). */
+  private timers: { t: number; run: () => void }[] = [];
+  /** Teinte des décors lointains : celle du monde, ou celle de l'ambiance du chapitre. */
+  private farTint = 0xffffff;
   private target: Target | null = null;
 
   private acc = 0;
@@ -337,17 +390,18 @@ export class LevelScene extends Phaser.Scene {
     const manifest = this.registry.get('manifest') as Manifest;
     const base = import.meta.env.BASE_URL;
     let queued = 0;
-    for (const pack of this.info.packs ?? []) {
-      for (const [key, s] of Object.entries(manifest.sprites)) {
-        if (s.pack !== pack || this.textures.exists(key)) continue;
-        this.load.spritesheet(key, base + s.file, { frameWidth: s.frameWidth, frameHeight: s.frameHeight });
-        queued++;
-      }
-      for (const [key, im] of Object.entries(manifest.images)) {
-        if (im.pack !== pack || this.textures.exists(key)) continue;
-        this.load.image(key, base + im.file);
-        queued++;
-      }
+    // Les lots du niveau, et les images isolées d'un autre lot (`extra` : le fond d'arène d'un autre gardien).
+    const packs = this.info.packs ?? [], extra = this.info.extra ?? [];
+    const wanted = (key: string, pack?: string) => (!!pack && (packs as string[]).includes(pack)) || extra.includes(key);
+    for (const [key, s] of Object.entries(manifest.sprites)) {
+      if (!wanted(key, s.pack) || this.textures.exists(key)) continue;
+      this.load.spritesheet(key, base + s.file, { frameWidth: s.frameWidth, frameHeight: s.frameHeight });
+      queued++;
+    }
+    for (const [key, im] of Object.entries(manifest.images)) {
+      if (!wanted(key, im.pack) || this.textures.exists(key)) continue;
+      this.load.image(key, base + im.file);
+      queued++;
     }
     if (queued) hud.set({ packLoading: true });
     // Entraînement : la main qui montre où agir (découpée de l'icône I08 « tactile »). Petite : pas d'écran d'attente.
@@ -360,13 +414,15 @@ export class LevelScene extends Phaser.Scene {
     this.world = new World(this.level);
     this.parallax = []; this.fireflies = []; this.fragments = []; this.checkpoints = [];
     this.flowers = []; this.enemies = []; this.blocks = []; this.grassUnder.clear(); this.exit = null;
-    this.chests = []; this.movers = []; this.spinners = []; this.linkUses = 0; this.fragiles = []; this.lumis = []; this.prisms = []; this.crushers = []; this.relays = []; this.crushPassed.clear(); this.bridges = []; this.prismWakes = 0; this.slabs = []; this.vines = []; this.crates = []; this.winds = []; this.seals = []; this.levers = []; this.doors = [];
+    this.chests = []; this.movers = []; this.spinners = []; this.linkUses = 0; this.fragiles = []; this.lumis = []; this.prisms = []; this.crushers = []; this.relays = []; this.crushPassed.clear(); this.foesPassed.clear(); this.bridges = []; this.prismWakes = 0; this.slabs = []; this.vines = []; this.crates = []; this.winds = []; this.seals = []; this.levers = []; this.doors = [];
     this.hasJumped = false; this.glideTime = 0;
     this.tutoHand = this.level.lessons ? this.add.image(0, 0, 'tuto_hand').setOrigin(0.17, 0.08).setScale(64 * RS / 210).setDepth(Z.top).setVisible(false) : null;
     this.hints = []; this.animals = []; this.waters = []; this.fight = null; this.target = null; this.mist = null;
     this.spikes = [];
     this.drops = 0;
+    this.timers = [];
     this.art = THEMES[this.level.theme === 'arena' ? this.level.arena?.art ?? 'forest' : this.level.theme];
+    this.farTint = (this.level.mood === 'dusk' ? this.art.dusk?.farTint : undefined) ?? this.art.farTint;
     this.acc = 0; this.vigour = 3; this.collected = 0; this.bonusTotal = 0; this.hurts = 0; this.elapsed = 0;
     this.paused = false; this.finished = false; this.perfect = false; this.pendingRespawn = 0; this.lookAhead = 0;
 
@@ -409,7 +465,7 @@ export class LevelScene extends Phaser.Scene {
 
     if (this.level.boss) {
       const kind = this.level.boss.kind ?? 'sylvandre';
-      const name = kind === 'prismal' ? 'Prismal' : kind === 'brindacier' ? 'Brindacier' : 'Sylvandre';
+      const name = kind === 'prismal' ? 'Prismal' : kind === 'brindacier' ? 'Brindacier' : kind === 'royalcrab' ? 'Crabe-géode royal' : 'Sylvandre';
       const host = {
         fx: (key: string, x: number, y: number, scale?: number) => { this.fx(key, x, y, scale); },
         sparks: (x: number, y: number, n: number) => this.sparks.explode(n, x * RS, y * RS),
@@ -417,7 +473,8 @@ export class LevelScene extends Phaser.Scene {
         onProgress: (lit: number, total: number) => hud.set({ boss: { name, lit, total } }),
         onAppeased: () => this.win(),
       };
-      this.fight = kind === 'prismal' ? new PrismalFight(this, this.level, this.player, host)
+      this.fight = kind === 'royalcrab' ? new RoyalCrabFight(this, this.level, this.player, host)
+        : kind === 'prismal' ? new PrismalFight(this, this.level, this.player, host)
         : kind === 'brindacier' ? new BrindacierFight(this, this.level, this.player, host)
         : new SylvandreFight(this, this.level, this.player, host);
     } else hud.set({ boss: null });
@@ -465,19 +522,23 @@ export class LevelScene extends Phaser.Scene {
   // ───────────────────────── Construction ─────────────────────────
 
   private buildBackground() {
+    const art = this.art;
+    // Crépuscule : le décor de jour, assombri et refroidi, et des poussières de cristal qui flottent devant lui.
+    const dusk = this.level.mood === 'dusk' ? art.dusk : undefined;
+    if (dusk) this.addMotes(dusk.motes);
     if (this.level.theme === 'arena') {
       // Arène : une seule illustration ; le pré de Sylvandre sert de sol, les autres arènes dessinent le leur.
-      this.add.image(0, 0, this.level.arena?.bg ?? 'bg_arena').setOrigin(0).setScrollFactor(0).setDisplaySize(VIEW_W * RS, VIEW_H * RS).setDepth(-100);
+      const bg = this.add.image(0, 0, this.level.arena?.bg ?? 'bg_arena').setOrigin(0).setScrollFactor(0).setDisplaySize(VIEW_W * RS, VIEW_H * RS).setDepth(-100);
+      if (dusk) bg.setTint(dusk.arena);
       return;
     }
-    const art = this.art;
     art.layers.forEach(([key, factor, tint], i) => {
-      const sprite = this.add.tileSprite(0, 0, VIEW_W * RS, VIEW_H * RS, key).setOrigin(0).setScrollFactor(0).setDepth(-100 + i).setTint(tint);
+      const sprite = this.add.tileSprite(0, 0, VIEW_W * RS, VIEW_H * RS, key).setOrigin(0).setScrollFactor(0).setDepth(-100 + i).setTint(dusk?.layers[i] ?? tint);
       this.parallax.push({ sprite, factor });
     });
     // Brume au fond des vides : elle suit le bas du niveau, pas l'écran.
     this.mist = this.add.tileSprite(0, this.world.height * RS - 150, VIEW_W * RS, 150, 'mist')
-      .setOrigin(0).setScrollFactor(0, 1).setDepth(Z.mist).setAlpha(0.55).setTint(art.mist);
+      .setOrigin(0).setScrollFactor(0, 1).setDepth(Z.mist).setAlpha(0.55).setTint(dusk?.mist ?? art.mist);
     // Tunnels et grottes : un fond sombre derrière le terrain.
     // Le fond d'un passage est la même terre que les murs, dans l'ombre : on lit un creux, pas un bandeau noir.
     if (!this.textures.exists('shade_top')) {
@@ -493,6 +554,29 @@ export class LevelScene extends Phaser.Scene {
       const x = s.x * RS, y = s.y * RS, w = s.w * RS, h = s.h * RS;
       this.add.tileSprite(x, y, w, h, art.fill).setOrigin(0).setTilePosition(x, y).setTint(art.shade).setDepth(Z.shade);
       this.add.image(x, y, 'shade_top').setOrigin(0).setDisplaySize(w, Math.min(h, 72)).setDepth(Z.shade + 0.1);
+    }
+  }
+
+  /**
+   * Poussières de cristal du crépuscule : de petites lueurs qui montent lentement devant le fond, derrière le terrain.
+   * Elles sont fixées à l'écran (sur toute la largeur d'un téléphone allongé) : un simple habillage, sans collision.
+   */
+  private addMotes(tints: number[]) {
+    const w = VIEW_H * RS * MAX_ASPECT, h = VIEW_H * RS;
+    for (let i = 0; i < 22; i++) {
+      // Tirage fixe (nombre d'or) : les mêmes poussières à chaque partie.
+      const fx = (i * 0.618034) % 1, fy = (i * 0.381966 + 0.13) % 1;
+      const mote = this.add.image(fx * w, fy * h, 'glow').setScrollFactor(0).setBlendMode(Phaser.BlendModes.ADD)
+        .setTint(tints[i % tints.length]).setScale(0.05 + (i % 4) * 0.018).setAlpha(0).setDepth(-90);
+      const dur = 5200 + (i % 5) * 900;
+      this.tweens.addCounter({
+        from: 0, to: 1, duration: dur, delay: (i / 22) * dur, repeat: -1,
+        onUpdate: tw => {
+          const t = tw.getValue() ?? 0;
+          mote.setPosition(fx * w + Math.sin(t * 6.28 + i) * 26, fy * h - t * 150);
+          mote.setAlpha(0.5 * Math.min(1, t / 0.2, (1 - t) / 0.3));
+        },
+      });
     }
   }
 
@@ -676,6 +760,51 @@ export class LevelScene extends Phaser.Scene {
           this.enemies.push({ kind: 'eclatillon', def, sprite, x: def.x, prevX: def.x, dir: -1, mode: 'move', timer: 0, warned: false, cool: 0, hop: 0, prevHop: 0 });
           break;
         }
+        case 'crab': {
+          const sprite = this.add.sprite(x, y, 'crab_move', 0).setOrigin(0.5, 194 / 200).setScale(FOE_SCALE).setDepth(Z.enemy);
+          sprite.play({ key: 'crab_move', startFrame: Math.floor(Math.random() * 6) });
+          this.enemies.push({ kind: 'crab', def, sprite, x: def.x, prevX: def.x, dir: def.flip ? 1 : -1, mode: 'move', timer: 0, warned: false, cool: 0, hop: 0, prevHop: 0 });
+          break;
+        }
+        case 'shade': {
+          // Elle part du bout de couloir le plus proche de sa position de départ.
+          const minX = def.minX ?? def.x - 120, maxX = def.maxX ?? def.x + 120;
+          const sprite = this.add.sprite(x, y, 'shade_idle', 0).setOrigin(0.5, 204 / 210).setScale(FOE_SCALE).setDepth(Z.enemy);
+          sprite.play({ key: 'shade_idle', startFrame: Math.floor(Math.random() * 4) });
+          const at = def.x - minX < maxX - def.x ? minX : maxX;
+          this.enemies.push({ kind: 'shade', def, sprite, x: at, prevX: at, dir: at === minX ? 1 : -1, mode: 'move', timer: 0, warned: false, cool: 0, hop: SHADE_FLY, prevHop: SHADE_FLY });
+          break;
+        }
+        case 'top': {
+          // Trajet balisé : une ligne de points au sol, d'un bout à l'autre de son va-et-vient.
+          const minX = def.minX ?? def.x - 96, maxX = def.maxX ?? def.x + 96;
+          // Des losanges framboise (la couleur du danger) qui luisent doucement ; ceux des deux bouts sont plus gros.
+          const marks: Phaser.GameObjects.Rectangle[] = [];
+          for (let bx = minX; bx <= maxX + 1; bx += (maxX - minX) / Math.max(1, Math.round((maxX - minX) / 24))) {
+            const end = bx < minX + 1 || bx > maxX - 1, size = end ? 15 : 9;
+            this.add.circle(bx * RS, def.y * RS - 9, size * 1.5, 0xff5fb0, 0.2).setBlendMode(Phaser.BlendModes.ADD).setDepth(Z.plank);
+            marks.push(this.add.rectangle(bx * RS, def.y * RS - 9, size, size, 0xff8fcf).setStrokeStyle(2, 0xffe3f4, 0.9).setAngle(45).setDepth(Z.plank + 0.1));
+          }
+          this.tweens.add({ targets: marks, alpha: 0.55, duration: 700, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' });
+          const sprite = this.add.sprite(x, y, 'top_move', 0).setOrigin(0.5, 214 / 220).setScale(FOE_SCALE).setDepth(Z.enemy);
+          sprite.play({ key: 'top_move', startFrame: Math.floor(Math.random() * 8) });
+          this.enemies.push({ kind: 'top', def, sprite, x: def.x, prevX: def.x, dir: def.flip ? 1 : -1, mode: 'move', timer: 0, warned: false, cool: 0, hop: 0, prevHop: 0 });
+          break;
+        }
+        case 'slug': {
+          // Limace-cristal : son cycle commence à un moment qui dépend de sa place, pour que deux limaces ne battent
+          // pas ensemble (valeur fixe : la même à chaque partie).
+          const sprite = this.add.sprite(x, y, 'slug_move', 0).setOrigin(0.5, 174 / 180).setScale(FOE_SCALE).setDepth(Z.enemy);
+          sprite.play({ key: 'slug_move', startFrame: Math.floor(def.x / 7) % 6 });
+          this.enemies.push({ kind: 'slug', def, sprite, x: def.x, prevX: def.x, dir: def.flip ? 1 : -1, mode: 'move', timer: 0.5 + ((def.x * 0.37) % 1) * SLUG_CRAWL, warned: false, cool: 0, hop: 0, prevHop: 0 });
+          break;
+        }
+        case 'mole': {
+          // Taupe de géode : elle commence sous le sol, où seuls ses cristaux dépassent (image 2 de la planche).
+          const sprite = this.add.sprite(x, y, 'mole_move', 2).setOrigin(0.5, 184 / 190).setScale(FOE_SCALE).setDepth(Z.enemy);
+          this.enemies.push({ kind: 'mole', def, sprite, x: def.x, prevX: def.x, dir: def.flip ? -1 : 1, mode: 'move', timer: 0, warned: false, cool: 0, hop: 0, prevHop: 0, up: false, trail: 0 });
+          break;
+        }
         case 'snail': {
           // Dessiné tourné vers la droite ; il rampe lentement entre minX et maxX.
           const sprite = this.add.sprite(x, y, 'snail', 0).setOrigin(0.5, 180 / 184).setScale(SNAIL_SCALE).setDepth(Z.enemy);
@@ -686,11 +815,20 @@ export class LevelScene extends Phaser.Scene {
         case 'spikes': {
           // Pointes framboise : au sol (pied en y) ou au plafond (`down`, haut en y). Dessin seul, la boîte est à part.
           const down = !!def.down;
-          const img = this.add.image(x, y + (down ? -6 : 6), down ? 'cv_spike_down' : 'cv_spike_up', def.frame ?? 0)
-            .setOrigin(0.5, down ? 4 / 184 : 180 / 184).setScale(0.5 * (def.scale ?? 1)).setFlipX(!!def.flip).setDepth(Z.object);
-          const drop = down && def.fall ? { mode: 'hang' as const, t: 0, vy: 0, trickle: Math.random() * 2 } : undefined;
           const k = def.scale ?? 1;
-          this.spikes.push({ def, x: def.x - SPIKE_W / 2, y: down ? def.y + 14 * k : def.y - SPIKE_H * k, h: SPIKE_H * k, img, drop });
+          const drop = down && def.fall ? { mode: 'hang' as const, t: 0, vy: 0, trickle: Math.random() * 2 } : undefined;
+          let img: Phaser.GameObjects.Image, stub: Phaser.GameObjects.Image | undefined;
+          if (drop) {
+            // Celle qui tombe (P09) se reconnaît à son morceau de plafond aux deux cristaux turquoise ; il reste en place
+            // (`stub`) quand la pointe se détache.
+            const sc = STAL_SCALE * k;
+            stub = this.add.image(x, y - STAL_EMBED, 'stal_stub', 0).setOrigin(0.5, 4 / 200).setScale(sc).setFlipX(!!def.flip).setDepth(Z.object - 0.05).setVisible(false);
+            img = this.add.image(x, y - STAL_EMBED, 'stal', 0).setOrigin(0.5, 4 / 200).setScale(sc).setFlipX(!!def.flip).setDepth(Z.object);
+          } else {
+            img = this.add.image(x, y + (down ? -6 : 6), down ? 'cv_spike_down' : 'cv_spike_up', def.frame ?? 0)
+              .setOrigin(0.5, down ? 4 / 184 : 180 / 184).setScale(0.5 * k).setFlipX(!!def.flip).setDepth(Z.object);
+          }
+          this.spikes.push({ def, x: def.x - SPIKE_W / 2, y: down ? def.y + 14 * k : def.y - SPIKE_H * k, h: SPIKE_H * k, img, stub, drop });
           break;
         }
         case 'crate': {
@@ -866,10 +1004,10 @@ export class LevelScene extends Phaser.Scene {
           break;
         }
         case 'crusher': {
-          // La colonne de cristal retournée : sa base de roche contre le plafond, la pointe en bas. Teintée framboise :
-          // c'est un danger, pas un cristal de décor.
-          const sprite = this.add.image(x, y - 4 * RS, 'cv_column', 0).setOrigin(0.5, 4 / 280).setFlipY(true)
-            .setScale(CRUSH_LEN * RS / 272).setTint(0xff9ccf).setDepth(Z.object + 0.2);
+          // Le cristal mobile (P10) retourné : son socle de roche contre le plafond, la pointe en bas. Framboise : c'est un
+          // danger, pas un cristal de décor. Image 0 au repos, 1 illuminé de l'intérieur avant de tomber.
+          const sprite = this.add.image(x, y - 4 * RS, 'cv_crusher', 0).setOrigin(0.5, 4 / 272).setFlipY(true)
+            .setScale(CRUSH_LEN * RS / 263).setDepth(Z.object + 0.2);
           const glow = this.add.image(x, (def.y + CRUSH_LEN - 30) * RS, 'glow').setBlendMode(Phaser.BlendModes.ADD)
             .setTint(0xff5fae).setAlpha(0).setScale(0.8).setDepth(Z.object + 0.1);
           // Tige qui le relie au plafond : sans elle, le cristal descendu semble flotter.
@@ -934,7 +1072,7 @@ export class LevelScene extends Phaser.Scene {
           const sheet = def.type === 'sign' ? 'sign' : def.sheet ?? 'veg';
           const [oy, sc] = FOOT[sheet] ?? [1, 1];
           const img = this.add.image(x, y + 5, sheet, def.frame ?? 0).setOrigin(0.5, oy).setScale(sc * (def.scale ?? 1)).setFlipX(!!def.flip);
-          if (def.layer === 'far') img.setDepth(Z.far).setTint(this.art.farTint);
+          if (def.layer === 'far') img.setDepth(Z.far).setTint(this.farTint);
           else img.setDepth(def.layer === 'front' ? Z.front : Z.decor);
           if (sheet === 'vg_gear' || sheet === 'vg_pulley') this.spinners.push({ sprite: img, phase: Math.random() * 4, dir: def.flip ? -1 : 1 });
           break;
@@ -999,6 +1137,12 @@ export class LevelScene extends Phaser.Scene {
       return;
     }
 
+    if (this.timers.length) {
+      for (const tm of this.timers) tm.t -= dt;
+      const due = this.timers.filter(tm => tm.t <= 0);
+      this.timers = this.timers.filter(tm => tm.t > 0);
+      for (const tm of due) tm.run();
+    }
     this.stepPlatforms(dt);
     p.step(dt);
     this.stepCrates(dt);
@@ -1199,6 +1343,37 @@ export class LevelScene extends Phaser.Scene {
         dropHint = 'Des gravillons tombent : la stalactite va se détacher, passe dessous sans t\'arrêter';
       }
     }
+    // Ennemis des grottes : ce que fait chacun, écrit tant que le joueur n'en a pas passé deux.
+    let foeHint: string | null = null;
+    for (const e of this.enemies) {
+      if (e.mode === 'shelter' || Math.abs(e.def.y - p.bottom) > 140) continue;
+      const lo = e.def.minX ?? e.def.x - 96, hi = e.def.maxX ?? e.def.x + 96;
+      if (p.centerX < lo - 260 || p.centerX > hi + 40) continue;
+      if (e.kind === 'crab' && !foeKnown('crab')) {
+        // Un prisme à portée d'onde : c'est lui qu'on montre, sa résonance calme le crabe de loin.
+        const prism = this.prisms.some(q => !q.on && !this.relays.some(r => r.def.target === q.def.id) && Math.hypot(e.x - q.def.x, e.def.y - q.def.y) <= PRISM_CHAIN);
+        foeHint = e.mode === 'warn' ? 'Le crabe-géode tremble : recule, il va pincer de côté !'
+          : prism ? 'Crabe-géode : fais résonner le prisme avec la lanterne, l\'onde le fait rentrer sous sa carapace'
+          : 'Crabe-géode : il pince de côté, passe quand il se repose, ou calme-le avec la lanterne';
+      }
+      else if (e.kind === 'shade' && !foeKnown('shade')) foeHint = e.mode === 'warn' ? 'La luciole d\'ombre s\'assombrit : baisse-toi, elle va traverser !' : 'Luciole d\'ombre : elle traverse son couloir d\'un trait, baisse-toi ou roule dessous';
+      else if (e.kind === 'top' && !foeKnown('top')) foeHint = 'Toupie de quartz : elle suit ses balises, passe quand elle s\'éloigne ou saute par-dessus';
+      else if (e.kind === 'slug' && !foeKnown('slug')) {
+        foeHint = e.mode === 'warn' ? 'La limace-cristal se ramasse : attends, elle va s\'étirer d\'un coup !'
+          : 'Limace-cristal : elle se ramasse puis s\'étire d\'un coup ; saute par-dessus, ou endors-la avec la lanterne';
+      } else if (e.kind === 'mole' && !foeKnown('mole')) {
+        foeHint = e.mode === 'warn' ? 'Le monticule tremble : écarte-toi, la taupe de géode surgit !'
+          : e.mode === 'dash' ? 'La taupe de géode est sortie : saute par-dessus, ou calme-la avec la lanterne'
+          : 'Taupe de géode : ses cristaux te suivent sous le sol ; ne reste pas sur place, elle surgit sous toi';
+      }
+      if (foeHint) break;
+    }
+    // Limace endormie : son dos de gelée fait rebondir ; écrit tant que le joueur ne l'a jamais fait.
+    let jellyHint: string | null = null;
+    if (!jellyKnown()) {
+      const slug = this.enemies.find(e => e.kind === 'slug' && Math.abs(e.x - p.centerX) < 260 && Math.abs(e.def.y - p.bottom) < 160);
+      if (slug) jellyHint = slug.mode === 'shelter' ? 'Saute sur la limace endormie : son dos de gelée te fait rebondir' : foeKnown('slug') ? 'Lanterne : la limace-cristal s\'endort, et son dos de gelée te fait rebondir' : null;
+    }
     const introHint = this.info.intro && p.centerX < this.level.spawn.x + 10 * TILE ? this.info.intro : null;
     // Entraînement : la consigne du tronçon où se trouve le panda passe avant les explications habituelles, et la main
     // montre l'endroit où agir en allant et venant vers lui.
@@ -1212,7 +1387,7 @@ export class LevelScene extends Phaser.Scene {
         this.tutoHand.setPosition((at.x + 6 + bob) * RS, (at.y + 6 + bob) * RS);
       }
     }
-    const other = lessonHint ?? this.fight?.hint ?? vineHint ?? windHint ?? springHint ?? pushHint ?? dropHint ?? crushHint ?? linkHint ?? liftHint ?? relayHint ?? prismHint ?? lumiHint ?? crackHint ?? sealHint ?? shellHint ?? introHint;
+    const other = lessonHint ?? this.fight?.hint ?? vineHint ?? windHint ?? springHint ?? pushHint ?? dropHint ?? crushHint ?? jellyHint ?? foeHint ?? linkHint ?? liftHint ?? relayHint ?? prismHint ?? lumiHint ?? crackHint ?? sealHint ?? shellHint ?? introHint;
     // Touche affichée devant la consigne : Espace pour un saut, E pour la lanterne, rien pour le reste (roulade, texte
     // d'introduction du niveau).
     const otherKey = !other ? null : other === lessonHint ? (lesson?.key ? LESSON_KEYS[lesson.key] : null)
@@ -1303,11 +1478,15 @@ export class LevelScene extends Phaser.Scene {
       } else if (d.mode === 'shake') {
         d.t -= dt;
         sp.img.x = cx * RS + Math.sin(d.t * 70) * 3;
-        if (d.t <= 0) { d.mode = 'fall'; d.vy = 0; sp.img.x = cx * RS; }
+        // Elle penche d'un côté puis revient : l'image 1 de la planche, en alternance avec l'image droite.
+        sp.img.setFrame(Math.sin(d.t * 26) > 0 ? 1 : 0);
+        if (d.t <= 0) { d.mode = 'fall'; d.vy = 0; sp.img.x = cx * RS; sp.img.setFrame(2); sp.stub?.setVisible(true); }
       } else {
         d.vy = Math.min(d.vy + tuning.gravity * 1.2 * dt, tuning.terminalSpeed * 1.2);
         sp.y += d.vy * dt;
-        sp.img.y = (sp.y - 14 * (sp.def.scale ?? 1)) * RS - 6;
+        // La pointe seule (image 2) part de l'endroit où elle pendait, sous son morceau de plafond.
+        const k = sp.def.scale ?? 1;
+        sp.img.y = (sp.y - 14 * k) * RS - STAL_EMBED + STAL_TIP_TOP * STAL_SCALE * k;
         // Au sol : sur une tuile pleine ou fissurée sous la pointe, ou sur une plateforme.
         const tip = sp.y + sp.h;
         const onPlat = w.platforms.some(pl => !pl.off && tip >= pl.y && tip - d.vy * dt <= pl.y && cx > pl.x && cx < pl.x + pl.w);
@@ -1330,14 +1509,8 @@ export class LevelScene extends Phaser.Scene {
 
   /** Éclats d'une stalactite brisée. */
   private shatter(x: number, y: number) {
-    for (let k = 0; k < 5; k++) {
-      const d = this.add.image(x * RS, (y - 10) * RS, 'cv_spike_down', k % 3).setScale(0.12 + Math.random() * 0.08).setDepth(Z.fx)
-        .setTint(0xe6a0d8).setAngle(Math.random() * 360);
-      this.tweens.add({
-        targets: d, x: d.x + (Math.random() - 0.5) * 200, y: d.y - 40 - Math.random() * 50, angle: d.angle + (Math.random() - 0.5) * 300,
-        alpha: 0, duration: 420, ease: 'Quad.easeOut', onComplete: () => d.destroy(),
-      });
-    }
+    // Les quatre images d'éclats de la planche P09, posées sur le sol à l'endroit de l'impact.
+    this.fx('stal_impact', x, y + 2, 0.95, { originY: 92 / 96, depth: Z.object + 0.3 });
     this.puff(x, y, 10);
   }
 
@@ -1356,7 +1529,8 @@ export class LevelScene extends Phaser.Scene {
       if (!d || d.mode === 'hang' || sp.def.x < this.respawnPoint.x) continue;
       d.mode = 'hang'; d.vy = 0;
       sp.y = sp.def.y + 14 * (sp.def.scale ?? 1);
-      sp.img.setPosition(sp.def.x * RS, sp.def.y * RS - 6).setVisible(true);
+      sp.img.setPosition(sp.def.x * RS, sp.def.y * RS - STAL_EMBED).setFrame(0).setVisible(true);
+      sp.stub?.setVisible(false);
     }
   }
 
@@ -1493,6 +1667,7 @@ export class LevelScene extends Phaser.Scene {
         c.mode = mode;
       }
       const shake = mode === 'warn' ? Math.sin(c.t * 80) * 2.5 : 0;
+      c.sprite.setFrame(mode === 'warn' || mode === 'down' || mode === 'hold' ? 1 : 0);
       c.sprite.setPosition((c.def.x + shake) * RS, (c.def.y + c.drop - 4) * RS);
       c.rod.setPosition((c.def.x + shake) * RS, (c.def.y - 8) * RS).setSize(10, Math.max(0, (c.drop + 14) * RS));
       c.glow.setPosition(c.def.x * RS, (c.def.y + c.drop + CRUSH_LEN - 30) * RS)
@@ -1525,11 +1700,17 @@ export class LevelScene extends Phaser.Scene {
     if (!done) return;
     if (pr) {
       pr.def.period = undefined;
-      this.time.delayedCall(500, () => this.wakePrism(pr));
+      this.after(0.5, () => this.wakePrism(pr));
     }
-    if (mv) this.time.delayedCall(500, () => this.wakeMover(mv));
-    if (door) this.time.delayedCall(500, () => this.openDoor(door));
+    if (mv) this.after(0.5, () => this.wakeMover(mv));
+    if (door) this.after(0.5, () => this.openDoor(door));
   }
+
+  /**
+   * Suite d'un geste, `seconds` plus tard, à l'horloge de la simulation et non à celle de l'écran : un prisme s'éveille
+   * ou une herse se lève au même pas que la partie soit affichée ou jouée pas à pas par le robot de contrôle.
+   */
+  private after(seconds: number, run: () => void) { this.timers.push({ t: seconds, run }); }
 
   /** Plateforme mise en marche par son levier ou ses relais. */
   private wakeMover(m: Mover) {
@@ -1575,6 +1756,12 @@ export class LevelScene extends Phaser.Scene {
     // L'onde de résonance, visible : un anneau turquoise jusqu'à la portée de la chaîne.
     const ring = this.add.circle(pr.def.x * RS, (pr.def.y - 40) * RS, PRISM_CHAIN * RS, 0x7fe9ff, 0).setStrokeStyle(5, 0x7fe9ff, 0.8).setDepth(Z.fx).setScale(0.1);
     this.tweens.add({ targets: ring, scale: 1, alpha: 0, duration: 520, ease: 'Cubic.easeOut', onComplete: () => ring.destroy() });
+    // Résonance cristalline (FX03) : l'éclat du prisme, avec ses éclats de cristal.
+    this.fx('fx_reson', pr.def.x, pr.def.y - 56, 1.5).setBlendMode(Phaser.BlendModes.ADD);
+    // Les crabes-géodes sont sensibles à la résonance : ceux que l'onde atteint rentrent sous leur carapace.
+    for (const e of this.enemies) {
+      if (e.kind === 'crab' && Math.hypot(e.x - pr.def.x, e.def.y - pr.def.y) <= PRISM_CHAIN) this.shelter(e);
+    }
     for (const q of this.prisms) {
       if (q === pr || q.on || q.wake > 0 || this.prismLocked(q)) continue;
       if (Math.hypot(q.def.x - pr.def.x, q.def.y - pr.def.y) <= PRISM_CHAIN) q.wake = PRISM_DELAY;
@@ -1730,7 +1917,7 @@ export class LevelScene extends Phaser.Scene {
     this.tweens.add({ targets: se.glow, alpha: 0.7, duration: 400 });
     this.sparks.explode(14, se.def.x * RS, (se.def.y - 60) * RS);
     const door = this.doors.find(d => d.def.id === se.def.target);
-    if (door) this.time.delayedCall(450, () => this.openDoor(door));
+    if (door) this.after(0.45, () => this.openDoor(door));
   }
 
   private openDoor(d: Door) {
@@ -1743,7 +1930,7 @@ export class LevelScene extends Phaser.Scene {
     this.tweens.add({ targets: d.sprite, y: d.sprite.y - GATE_LIFT * RS, delay: 260, duration: 700, ease: 'Cubic.easeInOut' });
     const col = Math.floor(d.def.x / TILE), row = Math.round(d.def.y / TILE);
     // Le passage se libère quand la herse est à mi-course.
-    this.time.delayedCall(620, () => {
+    this.after(0.62, () => {
       for (let r = row - 1; r >= 0 && this.world.code(col, r) === DOOR; r--) this.world.setCode(col, r, EMPTY);
     });
   }
@@ -1827,6 +2014,130 @@ export class LevelScene extends Phaser.Scene {
           e.mode = 'move'; e.cool = 0.9; e.hop = 0;
           e.sprite.clearTint().play('eclat_idle');
         }
+      } else if (e.kind === 'crab') {
+        // Crabe-géode : il marche de côté ; en voyant le panda il se fige et tremble (avertissement), puis se jette de
+        // côté vers lui, pince en avant, sur une courte distance. Il se repose ensuite : c'est le moment de passer.
+        if (e.mode === 'move') {
+          if (e.cool <= 0 && dist < CRAB_SEE && sameFloor) {
+            e.mode = 'warn'; e.timer = CRAB_WARN;
+            e.dir = p.centerX < e.x ? -1 : 1;
+            e.sprite.play('crab_idle');
+            if (dist < 520) sfx('twigs');
+          } else patrol(CRAB_SPEED);
+        } else if (e.mode === 'warn') {
+          if (e.timer <= 0) { e.mode = 'dash'; e.timer = CRAB_LUNGE; e.sprite.play('crab_move'); e.sprite.anims.timeScale = 2.6; }
+        } else if (e.mode === 'dash') {
+          e.x = Phaser.Math.Clamp(e.x + e.dir * CRAB_LUNGE_SPEED * dt, minX, maxX);
+          if (e.timer <= 0) { e.mode = 'rest'; e.timer = 0.8; e.sprite.anims.timeScale = 1; e.sprite.play('crab_idle'); }
+        } else if (e.timer <= 0) {
+          // Reposé, il s'écarte du panda resté près de lui : il ne le touche jamais en marchant, seulement d'un coup de
+          // pince, toujours annoncé.
+          e.mode = 'move'; e.cool = 1.1;
+          if (dist < CRAB_SEE && sameFloor) e.dir = p.centerX < e.x ? 1 : -1;
+          e.sprite.clearTint().play('crab_move');
+        }
+      } else if (e.kind === 'shade') {
+        // Luciole d'ombre : posée en l'air à un bout de son couloir, elle s'assombrit quand le panda y entre
+        // (avertissement), puis le traverse d'un trait jusqu'à l'autre bout, où elle reprend son souffle.
+        if (e.mode === 'move') {
+          const inside = p.centerX > minX - SHADE_SEE && p.centerX < maxX + SHADE_SEE;
+          if (e.cool <= 0 && inside && Math.abs(p.bottom - e.def.y) < 100) {
+            e.mode = 'warn'; e.timer = SHADE_WARN;
+            e.dir = e.x < (minX + maxX) / 2 ? 1 : -1;
+            if (dist < 520) sfx('twigs');
+          }
+        } else if (e.mode === 'warn') {
+          if (e.timer <= 0) { e.mode = 'dash'; e.sprite.play('shade_move'); }
+        } else if (e.mode === 'dash') {
+          e.x += e.dir * SHADE_SPEED * dt;
+          if (e.x <= minX || e.x >= maxX) {
+            e.x = Phaser.Math.Clamp(e.x, minX, maxX);
+            e.mode = 'rest'; e.timer = 0.7; e.sprite.play('shade_idle');
+          }
+        } else if (e.timer <= 0) {
+          e.mode = 'move'; e.cool = 1.3;
+          e.sprite.clearTint().play('shade_idle');
+        }
+      } else if (e.kind === 'top') {
+        // Toupie de quartz : elle va et vient sans arrêt le long de ses balises, et marque une pause à chaque bout.
+        // Rien ne l'attire : on la lit, on passe quand elle s'éloigne.
+        if (e.mode === 'move') {
+          e.x += e.dir * TOP_SPEED * dt;
+          if (e.x <= minX || e.x >= maxX) {
+            e.x = Phaser.Math.Clamp(e.x, minX, maxX);
+            e.dir = e.x <= minX ? 1 : -1;
+            e.mode = 'rest'; e.timer = TOP_PAUSE; e.sprite.play('top_idle');
+          }
+        } else if (e.timer <= 0) {
+          e.mode = 'move';
+          e.sprite.clearTint().play('top_move');
+        }
+      } else if (e.kind === 'slug') {
+        // Limace-cristal : elle rampe sans s'occuper du panda ; à intervalles réguliers elle se ramasse (avertissement),
+        // puis s'étire d'un coup droit devant elle. Rien ne l'attire : on lit son rythme, on saute juste après le coup.
+        if (e.mode === 'move') {
+          patrol(SLUG_SPEED);
+          if (e.timer <= 0) {
+            e.mode = 'warn'; e.timer = SLUG_WARN;
+            e.sprite.play('slug_idle');
+            if (dist < 420) sfx('twigs', { vol: 0.6 });
+          }
+        } else if (e.mode === 'warn') {
+          if (e.timer <= 0) { e.mode = 'dash'; e.timer = SLUG_LUNGE; e.sprite.play('slug_move'); e.sprite.anims.timeScale = 2.4; }
+        } else if (e.mode === 'dash') {
+          patrol(SLUG_LUNGE_SPEED);
+          if (e.timer <= 0) { e.mode = 'rest'; e.timer = SLUG_REST; e.sprite.anims.timeScale = 1; e.sprite.play('slug_idle'); }
+        } else if (e.mode === 'rest') {
+          if (e.timer <= 0) { e.mode = 'move'; e.timer = SLUG_CRAWL; e.sprite.clearTint().play('slug_move'); }
+        } else {
+          // Endormie : son dos de gelée ne blesse plus et fait rebondir. Elle rouvre un œil juste avant de repartir.
+          if (e.timer < 0.7 && e.sprite.frame.name !== '1') { e.sprite.anims.stop(); e.sprite.setFrame(1); }
+          if (e.timer <= 0) { e.mode = 'move'; e.timer = SLUG_CRAWL; e.sprite.play('slug_move'); }
+          const back = e.def.y - SLUG_TOP;
+          if (!this.finished && p.vy > 0 && p.bottom >= back - 4 && p.bottom <= back + 16 && Math.abs(p.centerX - e.x) < 24 + p.w / 2) {
+            p.y = back - p.h;
+            p.bounce(tuning.flowerBounce * 0.86);
+            sfx('bounce');
+            markJellyKnown();
+            this.tweens.add({ targets: e.sprite, scaleY: FOE_SCALE * 0.72, duration: 70, yoyo: true });
+            e.timer = Math.max(e.timer, 1.2);
+          }
+        }
+      } else if (e.kind === 'mole') {
+        // Taupe de géode : sous le sol, elle suit le panda sans pouvoir le rattraper s'il avance. Arrivée sous lui, elle
+        // s'arrête : le monticule tremble (avertissement), puis elle surgit, reste dressée un instant, et replonge.
+        const inZone = sameFloor && p.centerX > minX - 30 && p.centerX < maxX + 30;
+        if (e.mode === 'move') {
+          if (inZone) {
+            const gap = Phaser.Math.Clamp(p.centerX, minX, maxX) - e.x;
+            if (Math.abs(gap) > 10) {
+              const step = Math.min(Math.abs(gap), MOLE_SPEED * dt);
+              e.dir = Math.sign(gap);
+              e.x += e.dir * step;
+              e.trail = (e.trail ?? 0) + step;
+              if (e.trail > 26) { e.trail = 0; this.puff(e.x - e.dir * 14, e.def.y, 2); }
+            } else if (e.cool <= 0) {
+              e.mode = 'warn'; e.timer = MOLE_WARN;
+              e.sprite.setTexture('mole_move', 3);
+              this.pebbles(e.x, e.def.y - 26, 2);
+              if (dist < 520) sfx('crack', { vol: 0.5 });
+            }
+          }
+        } else if (e.mode === 'warn') {
+          if (e.timer <= 0) {
+            e.mode = 'dash'; e.timer = MOLE_UP; e.up = true;
+            e.dir = p.centerX < e.x ? -1 : 1;
+            e.sprite.play('mole_rise').chain('mole_idle');
+            this.puff(e.x, e.def.y, 8);
+            if (dist < 520) sfx('thud', { vol: 0.6, rate: 1.3 });
+          }
+        } else if (e.mode === 'dash') {
+          if (e.timer <= 0) { e.mode = 'rest'; e.timer = MOLE_DIG; e.up = false; e.sprite.play('mole_dig'); }
+        } else if (e.timer <= 0) {
+          // Fin de la plongée, ou de l'apaisement : dehors, elle replonge d'abord ; sous le sol, elle repart.
+          if (e.mode === 'shelter' && e.up) { e.mode = 'rest'; e.timer = MOLE_DIG; e.up = false; e.sprite.play('mole_dig'); }
+          else { e.mode = 'move'; e.cool = MOLE_COOL; e.sprite.anims.stop(); e.sprite.clearTint().setTexture('mole_move', 2); }
+        }
       } else if (e.mode === 'move') {
         // Branchotin : il trottine, se fige en voyant le panda, puis charge droit devant.
         if (e.cool <= 0 && dist < 190 && sameFloor) {
@@ -1848,7 +2159,15 @@ export class LevelScene extends Phaser.Scene {
       }
 
       if (this.finished || this.pendingRespawn > 0) continue;
-      const half = e.kind === 'roncebulle' ? 17 : e.kind === 'snail' ? 16 : 15;
+      const half = FOE_HALF[e.kind];
+      // Passé sans dommage au-delà de sa zone : à la deuxième fois, la consigne de cette espèce n'est plus écrite.
+      const kind = e.kind;
+      if (isCaveFoe(kind) && !this.foesPassed.has(e) && !p.invulnerable && p.centerX > maxX + 50 && sameFloor) {
+        this.foesPassed.add(e);
+        if ([...this.foesPassed].filter(o => o.kind === kind).length >= 2) markFoeKnown(kind);
+      }
+      // La taupe ne blesse que sortie du sol : ses cristaux qui filent sous la roche se traversent.
+      if (e.kind === 'mole' && e.mode !== 'dash') continue;
       if (e.mode !== 'shelter' && overlaps(p.x, p.y, p.w, p.h, e.x - half, e.def.y - e.hop - half * 2 - 2, half * 2, half * 2)) {
         if (p.state === 'roll' && Math.abs(p.vx) >= tuning.rollShelterSpeed) this.shelter(e);
         else p.hurt(e.x);
@@ -1865,18 +2184,30 @@ export class LevelScene extends Phaser.Scene {
 
   /** Lanterne ou roulade : l'ennemi se calme trois secondes et ne blesse plus. */
   private shelter(e: Enemy) {
-    const hide = e.kind === 'snail' ? SNAIL_HIDE : 3;
-    if (e.mode === 'shelter') { e.timer = hide; if (e.kind === 'snail') e.sprite.setFrame(6); return; }
+    const hide = e.kind === 'snail' ? SNAIL_HIDE : e.kind === 'slug' ? SLUG_HIDE : 3;
+    if (e.mode === 'shelter') {
+      e.timer = hide;
+      if (e.kind === 'snail') e.sprite.setFrame(6);
+      else if (e.kind === 'slug') e.sprite.setFrame(3);
+      return;
+    }
     e.mode = 'shelter'; e.timer = hide;
     if (e.kind === 'snail') e.sprite.play('snail_hide');
     else if (e.kind === 'roncebulle') e.sprite.play('roncebulle_shelter');
     else if (e.kind === 'eclatillon') { e.hop = 0; e.sprite.play('eclat_shelter'); }
+    else if (e.kind === 'crab' || e.kind === 'shade' || e.kind === 'top') { e.sprite.anims.timeScale = 1; e.sprite.clearTint().play(e.kind + '_shelter'); }
+    else if (e.kind === 'slug') { e.sprite.anims.timeScale = 1; e.sprite.clearTint().setScale(FOE_SCALE).play('slug_shelter'); }
+    else if (e.kind === 'mole') {
+      // Dehors, elle se couche et s'endort ; sous le sol, ses cristaux s'arrêtent.
+      e.sprite.clearTint();
+      if (e.up) e.sprite.play('mole_shelter'); else { e.sprite.anims.stop(); e.sprite.setTexture('mole_move', 2); }
+    }
     else {
       e.sprite.anims.timeScale = 1;
       e.sprite.anims.stop();
       e.sprite.setFrame(5).setTint(0xcfe6c8);
     }
-    this.fx('fx_shelter', e.x, e.def.y - 52, 0.7);
+    this.fx('fx_shelter', e.x, e.def.y - e.hop - 52, 0.7);
     sfx('shelter');
   }
 
@@ -1903,8 +2234,8 @@ export class LevelScene extends Phaser.Scene {
     }
     // Apaise les ennemis à portée : ils se mettent à l'abri.
     for (const e of this.enemies) {
-      if (Math.hypot(e.x - cx, e.def.y - 20 - cy) > r) continue;
-      if (e.mode !== 'shelter') this.fx('fx_calm', e.x, e.def.y - 30, 0.5);
+      if (Math.hypot(e.x - cx, e.def.y - e.hop - 20 - cy) > r) continue;
+      if (e.mode !== 'shelter') this.fx('fx_calm', e.x, e.def.y - e.hop - 30, 0.5);
       this.shelter(e);
     }
     // Lien des sentiers : l'onde actionne les leviers à portée.
@@ -1915,6 +2246,10 @@ export class LevelScene extends Phaser.Scene {
         this.tweens.killTweensOf(l.halo);
         this.tweens.add({ targets: l.halo, alpha: 0, duration: 300 });
         sfx('lever');
+        // Le lien lui-même (FX04) : une ligne d'énergie ambre tendue de la lanterne au levier.
+        const lx = l.def.x, ly = l.def.y - 40, len = Math.hypot(lx - cx, ly - cy);
+        this.fx('fx_link', cx, cy, 1, { depth: Z.top }).setOrigin(0.03, 0.5).setRotation(Math.atan2(ly - cy, lx - cx))
+          .setScale(Math.max(0.2, len * RS / 340), Phaser.Math.Clamp(len * RS / 340, 0.55, 1)).setBlendMode(Phaser.BlendModes.ADD);
         if (++this.linkUses >= 2) markLinkKnown();
       }
     }
@@ -2095,6 +2430,33 @@ export class LevelScene extends Phaser.Scene {
         // Petit sursaut pendant la surprise ; la coquille ne se retourne pas quand il est caché.
         if (e.mode !== 'shelter') e.sprite.setFlipX(e.dir < 0);
         if (e.mode === 'warn') e.sprite.y -= Math.max(0, Math.sin((0.75 - e.timer) * 14)) * 5;
+      } else if (e.kind === 'crab') {
+        // Dessiné tourné vers la droite. Pendant l'avertissement il tremble, la géode de sa carapace s'éclaire.
+        e.sprite.setFlipX(e.dir < 0).setScale(FOE_SCALE);
+        if (e.mode === 'warn') { e.sprite.x += Math.sin(t * 60) * 2; e.sprite.setTint(Math.sin(t * 24) > 0 ? 0xffffff : 0xffb8f0); }
+        else if (e.mode !== 'shelter') e.sprite.clearTint();
+      } else if (e.kind === 'shade') {
+        // Elle flotte en se balançant ; pendant l'avertissement elle s'assombrit par à-coups et frémit.
+        e.sprite.setFlipX(e.dir < 0).setScale(FOE_SCALE);
+        if (e.mode !== 'dash') e.sprite.y += Math.sin(t * 2.6 + e.def.x) * 3 * RS;
+        if (e.mode === 'warn') { e.sprite.x += Math.sin(t * 60) * 2; e.sprite.setTint(Math.sin(t * 24) > 0 ? 0xffffff : 0x8a78c8); }
+        else if (e.mode !== 'shelter') e.sprite.clearTint();
+      } else if (e.kind === 'top') {
+        e.sprite.setFlipX(e.dir < 0).setScale(FOE_SCALE);
+      } else if (e.kind === 'slug') {
+        // Dessinée tournée vers la droite. Elle se ramasse pendant l'avertissement (plus courte, plus haute, ses cristaux
+        // rosissent), puis s'étire pendant le coup. Endormie, elle ne se retourne pas.
+        if (e.mode !== 'shelter') {
+          const squash = e.mode === 'warn' ? 0.84 : e.mode === 'dash' ? 1.2 : 1;
+          e.sprite.setFlipX(e.dir < 0).setScale(FOE_SCALE * squash, FOE_SCALE * (e.mode === 'warn' ? 1.16 : e.mode === 'dash' ? 0.88 : 1));
+        }
+        if (e.mode === 'warn') { e.sprite.x += Math.sin(t * 60) * 2; e.sprite.setTint(Math.sin(t * 24) > 0 ? 0xffffff : 0xffb8f0); }
+        else if (e.mode !== 'shelter') e.sprite.clearTint();
+      } else if (e.kind === 'mole') {
+        // Dessinée tournée vers la droite. Pendant l'avertissement, le monticule tremble et ses cristaux rosissent.
+        e.sprite.setFlipX(e.dir < 0).setScale(FOE_SCALE);
+        if (e.mode === 'warn') { e.sprite.x += Math.sin(t * 60) * 3; e.sprite.setTint(Math.sin(t * 24) > 0 ? 0xffffff : 0xffb8f0); }
+        else if (e.mode !== 'shelter') e.sprite.clearTint();
       } else if (e.kind === 'branchotin') {
         // Tremblement pendant l'avertissement, tassé quand il est apaisé.
         e.sprite.setFlipX(e.dir < 0).setScale(0.56, e.mode === 'shelter' ? 0.48 : 0.56);
@@ -2293,8 +2655,8 @@ export class LevelScene extends Phaser.Scene {
     g.lineStyle(2, 0x00ff88, 1).strokeRect(p.x * RS, p.y * RS, p.w * RS, p.h * RS);
     g.lineStyle(2, 0xff4466, 1);
     for (const e of this.enemies) {
-      const half = e.kind === 'roncebulle' ? 17 : e.kind === 'snail' ? 16 : 15;
-      g.strokeRect((e.x - half) * RS, (e.def.y - half * 2 - 2) * RS, half * 2 * RS, half * 2 * RS);
+      const half = FOE_HALF[e.kind];
+      g.strokeRect((e.x - half) * RS, (e.def.y - e.hop - half * 2 - 2) * RS, half * 2 * RS, half * 2 * RS);
     }
     this.fight?.debug(g);
     g.lineStyle(2, 0xffcc00, 1);

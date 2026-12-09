@@ -12,7 +12,7 @@ export type LevelSave = {
   bestFireflies: number;
 };
 /** Drapeaux « le joueur sait déjà faire ceci » : on ne lui explique plus. */
-const FLAGS = ['intro', 'glide', 'shell', 'vine', 'wind', 'spring', 'push', 'drop', 'prism', 'crusher', 'link', 'trained'] as const;
+const FLAGS = ['intro', 'glide', 'shell', 'vine', 'wind', 'spring', 'push', 'drop', 'prism', 'crusher', 'link', 'trained', 'crab', 'shade', 'top', 'slug', 'mole', 'jelly'] as const;
 type Flag = typeof FLAGS[number];
 /**
  * Toute la progression : niveaux, drapeaux des explications déjà données, dernier jour joué (pour le rappel du jour).
@@ -86,7 +86,8 @@ export function levelSave(id: string): LevelSave | undefined { return save.level
 export function isUnlocked(id: string): boolean {
   const i = LEVELS.findIndex(l => l.id === id);
   if (i < 0) return false;
-  if (ALL_OPEN || LEVELS[i].slot === 1) return true;
+  // Le premier niveau d'un chapitre suivant, lui, s'ouvre en finissant le chapitre d'avant.
+  if (ALL_OPEN || (LEVELS[i].slot === 1 && (LEVELS[i].chapter ?? 1) === 1)) return true;
   return !!save.levels[LEVELS[i - 1].id]?.done;
 }
 
@@ -189,6 +190,24 @@ export function linkKnown(): boolean { return save.link === true; }
 export function markLinkKnown() {
   if (save.link) return;
   save.link = true;
+  write();
+}
+
+/** Ennemis des grottes dont le jeu écrit la consigne : crabe-géode, luciole d'ombre, toupie, limace-cristal, taupe de géode. */
+export type CaveFoe = 'crab' | 'shade' | 'top' | 'slug' | 'mole';
+/** Le joueur en a déjà passé deux de cette espèce. */
+export function foeKnown(kind: CaveFoe): boolean { return save[kind] === true; }
+export function markFoeKnown(kind: CaveFoe) {
+  if (save[kind]) return;
+  save[kind] = true;
+  write();
+}
+
+/** Le joueur a déjà rebondi sur une limace-cristal endormie. */
+export function jellyKnown(): boolean { return save.jelly === true; }
+export function markJellyKnown() {
+  if (save.jelly) return;
+  save.jelly = true;
   write();
 }
 

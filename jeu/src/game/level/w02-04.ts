@@ -2,7 +2,7 @@
 // Plateformes lumineuses (six secondes) et ponts de prisme à durée, de plus en plus serrés.
 // Déroulé : entrée → escalier de plateformes lumineuses sans danger (on retombe au sol) → balise sur le plateau →
 // ponts de cinq secondes au-dessus du vide → balise → lac aux plateformes lumineuses et îlot de roche, sous une
-// stalactite → balise, Éclatillon → montée au fragment 2 en plateformes lumineuses → gouffre d'un pont de cinq secondes (trop
+// stalactite → balise, première toupie de quartz → montée au fragment 2 en plateformes lumineuses → gouffre d'un pont de cinq secondes (trop
 // long pour le plané) → balise → cabane : dalles de prisme pour passer dessus, mur secret pour entrer (fragment 3) → portail.
 import { LevelBuilder } from './builder';
 import { SECRET, TILE } from './types';
@@ -51,7 +51,8 @@ export function buildW0204() {
   // E. Balise. Le fragment 2 sur une corniche, par trois plateformes lumineuses à rallumer en montant.
   b.ground(86, 103, 10);
   b.add('checkpoint', 88.5 * TILE, top(10));
-  b.add('eclatillon', 94 * TILE, top(10), { minX: 91 * TILE, maxX: 97 * TILE });
+  // Première toupie de quartz (EN08) : elle va et vient le long de ses balises, au pied des plateformes lumineuses.
+  b.add('top', 94 * TILE, top(10), { minX: 91 * TILE, maxX: 97 * TILE });
   b.add('lumi', 4440, top(10) - 75);
   b.add('lumi', 4560, top(10) - 150);
   b.add('lumi', 4680, top(10) - 220);

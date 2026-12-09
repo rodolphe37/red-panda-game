@@ -434,6 +434,16 @@ button:focus-visible { outline: 3px solid var(--ambre); outline-offset: 2px; }
 .map-tools { position: absolute; right: calc(var(--u) * 18); top: calc(var(--u) * 14); display: flex; gap: calc(var(--u) * 10); }
 .map-title small { font-size: max(10px, calc(var(--u) * 13)); opacity: .8; text-transform: uppercase; letter-spacing: .08em; }
 .map-title b { font-size: max(14px, calc(var(--u) * 24)); color: var(--brun-vif); }
+/* Chapitres du monde : des onglets dans la plaque du titre. Le chapitre affiché est ambre (la lumière), les autres en creux. */
+.map-chapters { display: flex; justify-content: center; gap: calc(var(--u) * 6); margin-top: calc(var(--u) * 4); }
+.map-chapters button { font: inherit; font-weight: 700; font-size: max(11px, calc(var(--u) * 13)); min-height: max(26px, calc(var(--u) * 26)); padding: 0 calc(var(--u) * 10); border-radius: 999px; border: 2px solid rgb(90 50 16 / .45); background: rgb(90 50 16 / .1); color: var(--brun); cursor: pointer; white-space: nowrap; }
+.map-chapters button.on { background: var(--ambre); border-color: #8a5312; color: #4a2a08; }
+.map-chapters button:focus-visible { outline: 2px solid var(--ambre); outline-offset: 2px; }
+.map-chapters.in-band { display: none; }
+/* Chapitre 2 : la carte de jour, refroidie comme le décor des niveaux (crépuscule). */
+.map.ch2 { background-color: #9c93d8; background-blend-mode: multiply; }
+.map.ch2::before { content: ''; position: absolute; inset: 0; background: linear-gradient(rgb(40 30 110 / .26), rgb(70 40 120 / .08)); pointer-events: none; }
+.node-num.two { font-size: max(11px, calc(var(--u) * 19)); }
 /* Flèches de monde en bas, de part et d'autre du panneau du niveau : au milieu des bords, elles mordaient sur les
    pastilles 1 et 10. Le numéro de version se range à gauche de la flèche droite. */
 .map-world { position: absolute; bottom: calc(var(--u) * 16 + var(--sb, 0px)); z-index: 2; }
@@ -473,6 +483,20 @@ button:focus-visible { outline: 3px solid var(--ambre); outline-offset: 2px; }
   .node { min-width: 66px; min-height: 68px; }
   .node::after { content: ''; position: absolute; inset: -18%; border-radius: 50%; }
   .node-num { font-size: max(19px, calc(var(--u) * 26)); }
+  .node-num.two { font-size: max(16px, calc(var(--u) * 21)); }
+  /* Chapitres : hors de la plaque (agrandie, elle recouvrait la première clairière des mondes 1 et 2), en colonne dans la
+     bande du bas, entre la flèche du monde précédent et la fiche du niveau. Le nom seul : la place est comptée. */
+  .map-chapters.in-title { display: none; }
+  .map-chapters.in-band { display: flex; flex-direction: column; gap: 6px; margin: 0; position: absolute; z-index: 2;
+    left: calc(var(--u) * 18 + var(--sl, 0px) + var(--aw) + 10px); bottom: calc(var(--u) * 16 + var(--sb, 0px)); }
+  .map-chapters.in-band button { min-height: 40px; padding: 0 12px; font-size: max(13px, calc(var(--u) * 15)); background: rgb(255 240 206 / .92); border-color: #8a5312; box-shadow: 0 3px 8px rgb(0 0 0 / .4); }
+  .map-chapters.in-band button.on { background: var(--ambre); }
+  .map-chapter-n { display: none; }
+  /* Petit téléphone : la fiche laisse moins de 90 px à côté de la flèche. */
+  @container (max-width: 720px) {
+    .map-chapters.in-band { left: calc(var(--u) * 18 + var(--sl, 0px) + var(--aw) + 5px); }
+    .map-chapters.in-band button { padding: 0 7px; font-size: 12px; }
+  }
   .node-panda { min-width: 58px; min-height: 58px; }
   .map-card button { --bh: max(54px, calc(var(--u) * 66)); font-size: max(19px, calc(var(--u) * 28)); }
   .map-card-text b { font-size: max(16px, calc(var(--u) * 24)); }

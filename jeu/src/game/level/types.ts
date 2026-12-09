@@ -20,7 +20,7 @@ export type EntityType =
   | 'firefly' | 'gold' | 'fragment' | 'checkpoint' | 'flower' | 'roncebulle' | 'exit'
   | 'branchotin' | 'chest' | 'mover' | 'fragile' | 'lumi' | 'lever' | 'door'
   | 'sign' | 'hint' | 'decor' | 'animal' | 'water' | 'relay'
-  | 'eclatillon' | 'snail' | 'slab' | 'seal' | 'spikes' | 'vine' | 'wind' | 'crate' | 'prism' | 'bridge' | 'crusher' | 'cog';
+  | 'eclatillon' | 'crab' | 'shade' | 'top' | 'slug' | 'mole' | 'snail' | 'slab' | 'seal' | 'spikes' | 'vine' | 'wind' | 'crate' | 'prism' | 'bridge' | 'crusher' | 'cog';
 
 export type EntityDef = {
   id: string;
@@ -29,7 +29,9 @@ export type EntityDef = {
   x: number;
   y: number;
   /** Caisse : milieu de la base, une tuile de côté ; on la pousse en avançant contre elle. */
-  /** Ennemis : limites de patrouille. */
+  /** Ennemis : limites de patrouille. Luciole d'ombre (`shade`) : les deux bouts de son couloir ; `y` est le sol sous elle.
+   * Toupie (`top`) : les deux bouts de son trajet balisé. Limace-cristal (`slug`) : sa patrouille. Taupe de géode
+   * (`mole`) : le terrain où elle suit le panda sous le sol. */
   minX?: number;
   maxX?: number;
   /** Fragment : numéro 0 à 2. */
@@ -80,13 +82,32 @@ export type LevelData = {
   theme: 'forest' | 'caves' | 'village' | 'arena';
   /** Zones sombres derrière le décor : tunnels et grottes. */
   shades: { x: number; y: number; w: number; h: number }[];
-  /** Arène : le gardien à apaiser (Sylvandre si `kind` est absent). */
-  boss?: { x: number; minX: number; maxX: number; groundY: number; kind?: 'sylvandre' | 'prismal' | 'brindacier' };
+  /** Ambiance du chapitre (guide § 8.4), obtenue dans le moteur à partir du décor de jour : `dusk` = crépuscule. */
+  mood?: 'dusk';
+  /** Arène : le gardien à apaiser (Sylvandre si `kind` est absent). `royalcrab` : le mini-gardien des grottes. */
+  boss?: { x: number; minX: number; maxX: number; groundY: number; kind?: 'sylvandre' | 'prismal' | 'brindacier' | 'royalcrab' };
   /** Arène d'un autre monde que la forêt : son illustration, le décor de son monde, et un sol dessiné si
    *  l'illustration n'en montre pas. */
   arena?: { bg: string; art: 'forest' | 'caves' | 'village'; ground?: boolean };
   /** Niveau d'entraînement : la consigne écrite tant que le panda est entre `x0` et `x1` (u). */
   lessons?: Lesson[];
+  /** Parcours du robot de contrôle (guide § 10.11), écrit par les tronçons ; le jeu ne le lit jamais. */
+  plan?: PlanStep[];
+};
+
+/**
+ * Un pas du parcours du robot de contrôle (`tools/robot/robot.js`) : ce qu'un joueur ferait à cet endroit, avec les
+ * seules touches du jeu. Positions en unités. `go` : marcher jusqu'à `x` ; `stop` : s'y arrêter ; `jump` : sauter à
+ * `x` et retomber à `to` (`glide` : en planant ; `for: 'crusher'` : attendre que le cristal-pilon soit en haut) ;
+ * `pulse` : lanterne à `x` ; `open` : ouvrir le coffre ; `bounce` : endormir la limace près de `x`, sauter sur son
+ * dos et viser `to` ; `rise` : sauter à `x` dans le courant d'axe `t`, monter jusqu'à la hauteur `y`, sortir vers
+ * `to`. Les ennemis, les cristaux-pilons et les ponts éteints ne sont pas écrits : le robot les lit à l'écran.
+ */
+export type PlanStep = {
+  do: 'go' | 'stop' | 'jump' | 'pulse' | 'open' | 'bounce' | 'rise';
+  x: number; to?: number; y?: number; t?: number; glide?: boolean; for?: 'crusher';
+  /** Détour facultatif (fragment) : sauté par le style « fonceur ». */
+  opt?: boolean;
 };
 
 /** Bouton qu'une consigne de l'entraînement demande d'utiliser. */

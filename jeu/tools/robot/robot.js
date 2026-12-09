@@ -1,0 +1,802 @@
+// Robot clavier de contrôle des niveaux (guide § 10.11). Il joue comme un joueur : il n'envoie au jeu que des touches
+// (flèches, Espace, E, F), il lit ce qu'un joueur voit (où sont les ennemis et ce qu'ils annoncent, où en est un
+// cristal-pilon, si un pont est allumé), et il suit le parcours écrit par les tronçons (`level.plan`). Il ne touche ni
+// à la physique ni à l'état du jeu : la simulation avance par `stepSim(1/60)`, celle du jeu.
+//
+// Dans l'aperçu de développement (`npm run dev`, puis `?niveau=w02-11&tout=1`), dans la console :
+//   const robot = await import('/tools/robot/robot.js');
+//   await robot.run({ style: 'lanterne' });            // une partie
+//   await robot.run({ style: 'sauteur', delay: 7 });   // réactions retardées de 2 à 4 pas (7 : graine du tirage)
+//   await robot.run({ style: 'fonceur', wait: 51 });   // part après 51 pas d'attente (ennemis ailleurs dans leur cycle)
+//   await robot.campaign(['w02-11', 'w02-12']);        // tous les styles, avec et sans retard, cinq moments de départ
+//
+// Styles : « lanterne » calme chaque ennemi avec la lanterne et attend le bon moment ; « sauteur » passe les ennemis en
+// sautant, en les appâtant ou en s'accroupissant, et ne sort la lanterne que là où le niveau l'exige ou quand la place
+// manque pour prendre son élan (un ennemi juste derrière un cristal-pilon) ; « fonceur » prend ce qui va le plus vite,
+// n'attend que le strict nécessaire et laisse les détours (fragments).
+//
+// Autres options de `run` : `why: true` rend les secondes qui précèdent chaque dégât ; `trace: 60` une ligne par
+// seconde ; `watch: 2` affiche la partie pendant qu'elle se joue ; `until: L => …` s'arrête sur une situation (capture
+// d'écran) ; `max` borne la durée en secondes. `line(r)` résume une partie en une ligne.
+
+const DT = 1 / 60;
+const TILE = 48;
+const SPEED = 220;
+const KEYS = { left: 'ArrowLeft', right: 'ArrowRight', down: 'ArrowDown', jump: 'Space', lantern: 'KeyE', interact: 'KeyF' };
+const FOE_HALF = { roncebulle: 17, snail: 16, branchotin: 15, eclatillon: 15, crab: 17, shade: 14, top: 15, slug: 14, mole: 17 };
+
+const scene = () => window.__level;
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+
+function mulberry32(a) {
+  return () => {
+    a |= 0; a = (a + 0x6d2b79f5) | 0;
+    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+/** Clavier simulé. `delay` : chaque changement de touche arrive 2 à 4 pas après la décision (un joueur qui réagit). */
+class Keyboard {
+  constructor(delay) {
+    this.rnd = delay ? mulberry32(delay) : null;
+    this.want = {}; this.down = {}; this.queue = []; this.step = 0; this.last = {};
+    // Quand la fenêtre perd la main, le jeu lâche toutes les touches (voulu : une touche ne reste pas enfoncée seule).
+    // Un vrai clavier, lui, répète les touches encore tenues : au pas suivant, le robot fait de même.
+    this.lost = false;
+    this.onBlur = () => { this.lost = true; };
+    this.onHide = () => { if (document.visibilityState !== 'visible') this.lost = true; };
+    window.addEventListener('blur', this.onBlur);
+    window.addEventListener('pagehide', this.onBlur);
+    document.addEventListener('visibilitychange', this.onHide);
+  }
+  set(name, on) {
+    if (!!this.want[name] === !!on) return;
+    this.want[name] = !!on;
+    const lag = this.rnd ? 2 + Math.floor(this.rnd() * 3) : 0;
+    // Les changements d'une même touche gardent leur ordre.
+    const at = Math.max(this.step + lag, (this.last[name] ?? 0) + 1);
+    this.last[name] = at;
+    this.queue.push({ at, name, on: !!on });
+  }
+  flush() {
+    this.queue = this.queue.filter(q => {
+      if (q.at > this.step) return true;
+      if (!!this.down[q.name] !== q.on) {
+        this.down[q.name] = q.on;
+        window.dispatchEvent(new KeyboardEvent(q.on ? 'keydown' : 'keyup', { code: KEYS[q.name], key: KEYS[q.name], bubbles: true }));
+      }
+      return false;
+    });
+    if (this.lost) {
+      this.lost = false;
+      for (const name of Object.keys(KEYS)) if (this.down[name]) window.dispatchEvent(new KeyboardEvent('keydown', { code: KEYS[name], key: KEYS[name], bubbles: true, repeat: true }));
+    }
+    this.step++;
+  }
+  /** Plus aucun changement de touche en route : ce que les doigts font est ce que le robot a décidé. */
+  settled() { return this.queue.length === 0; }
+  /** Touches tenues, pour le journal. */
+  held() { return Object.keys(this.down).filter(k => this.down[k]).join('+'); }
+  releaseAll() {
+    for (const name of Object.keys(KEYS)) if (this.down[name]) window.dispatchEvent(new KeyboardEvent('keyup', { code: KEYS[name], key: KEYS[name], bubbles: true }));
+    this.down = {}; this.want = {}; this.queue = [];
+    window.removeEventListener('blur', this.onBlur);
+    window.removeEventListener('pagehide', this.onBlur);
+    document.removeEventListener('visibilitychange', this.onHide);
+  }
+}
+
+/** Ce que le robot lit du niveau, comme un joueur regarde l'écran. */
+class Eyes {
+  constructor(L) { this.L = L; this.p = L.player; this.w = L.world; }
+  get cx() { return this.p.centerX; }
+  get feet() { return this.p.bottom; }
+
+  /** Hauteur du premier appui sous le point (sol ou plateforme allumée), à partir de `fromY` ; `null` : le vide ou l'eau. */
+  support(x, fromY = this.feet) {
+    let best = null;
+    const col = Math.floor(x / TILE);
+    for (let r = Math.max(0, Math.floor((fromY - 6) / TILE)); r < this.w.rows; r++) {
+      if (this.w.solid(col, r)) { if (r * TILE >= fromY - 6) best = r * TILE; else best = fromY; break; }
+    }
+    for (const pl of this.w.platforms) {
+      if (pl.off || x < pl.x || x > pl.x + pl.w || pl.y < fromY - 6) continue;
+      if (best === null || pl.y < best) best = pl.y;
+    }
+    return best;
+  }
+
+  /** Mur devant le panda à hauteur de corps. */
+  wall(x) { return this.w.solid(Math.floor(x / TILE), Math.floor((this.feet - 20) / TILE)); }
+
+  crushers() { return this.L.crushers; }
+  /** Course du cristal dans `tau` secondes : la même horloge que le jeu, lue comme un joueur lit son rythme. */
+  crusherDrop(c, tau) {
+    const period = c.def.period ?? 3, travel = c.def.h ?? 150;
+    const fallT = travel / 900, riseT = travel / 130;
+    const upT = Math.max(0.2, period - 0.65 - fallT - 0.5 - riseT);
+    const t = (((c.t + tau) % period) + period) % period;
+    if (t < upT + 0.65) return 0;
+    if (t < upT + 0.65 + fallT) return travel * (t - upT - 0.65) / fallT;
+    if (t < upT + 0.65 + fallT + 0.5) return travel;
+    return travel * (1 - (t - upT - 0.65 - fallT - 0.5) / riseT);
+  }
+  /** Le cristal reste-t-il au-dessus de la hauteur `headY` de `t0` à `t1` secondes d'ici ? */
+  crusherSafe(c, t0, t1, headY) {
+    const limit = headY - 14 - (c.def.y + 126);
+    for (let t = Math.max(0, t0); t <= t1; t += 0.03) if (this.crusherDrop(c, t) > limit) return false;
+    return true;
+  }
+  /** Stalactites encore accrochées (ou qui tremblent). */
+  drops() { return this.L.spikes.filter(s => s.drop && s.drop.mode !== 'gone'); }
+  foes() { return this.L.enemies; }
+  zone(e) { return [e.def.minX ?? e.def.x - 96, e.def.maxX ?? e.def.x + 96]; }
+  sameFloor(e) { return Math.abs(this.feet - e.def.y) < 70; }
+}
+
+class Robot {
+  constructor(opts) {
+    this.style = opts.style ?? 'lanterne';
+    this.kb = new Keyboard(opts.delay ?? 0);
+    this.delayed = !!opts.delay;
+    this.L = scene();
+    this.eyes = new Eyes(this.L);
+    this.plan = (this.L.level.plan ?? []).filter(s => !(this.style === 'fonceur' && s.opt));
+    this.i = 0; this.sub = 0; this.t = 0; this.note = '';
+    this.deaths = 0; this.tap = {}; this.memo = {};
+  }
+  get p() { return this.L.player; }
+
+  // ── Touches ──
+  keys(k) {
+    for (const name of ['left', 'right', 'down', 'jump']) this.kb.set(name, !!k[name]);
+  }
+  /** Appui bref (lanterne, coffre). */
+  press(name) { this.tap[name] = 3; }
+  lanternReady() { return this.p.lanternCooldown <= 0.001; }
+
+  // ── Endroits où l'on peut s'arrêter sans risque ──
+  /** Recule `x` (dans le sens contraire de `dir`) jusqu'à un endroit sûr pour attendre. */
+  safeHold(x, dir) {
+    const e = this.eyes;
+    for (let n = 0; n < 40; n++) {
+      const bad = e.crushers().some(c => Math.abs(c.def.x - x) < 60)
+        || e.drops().some(s => Math.abs(s.def.x - x) < 72)
+        || e.foes().some(f => {
+          if (!e.sameFloor(f) || f.mode === 'shelter') return false;
+          const [a, b] = e.zone(f);
+          if (f.kind === 'mole') return x > a - 44 && x < b + 44;
+          if (f.kind === 'shade') return x > a - 30 && x < b + 30;
+          return x > a - 40 && x < b + 40;
+        })
+        || e.support(x) === null || Math.abs((e.support(x) ?? 0) - e.feet) > 8;
+      if (!bad) return x;
+      x -= dir * 16;
+    }
+    return x;
+  }
+
+  /**
+   * La place libre devant l'ennemi `f` : du dernier danger laissé derrière soi (cristal-pilon, autre ennemi) au bord de
+   * son trajet. Rend `[depuis, jusqu'à]` dans le sens de la marche ; quand il n'y a pas de quoi s'y tenir, l'endroit
+   * est serré : on ne peut ni attendre là, ni y prendre son élan.
+   */
+  room(f, dir) {
+    const e = this.eyes;
+    const [za, zb] = e.zone(f);
+    const near = (dir > 0 ? za : zb) - dir * 44;
+    let back = near - dir * 400;
+    for (const c of e.crushers()) {
+      // Le cristal pend du plafond : il compte s'il descend jusqu'au sol où marche l'ennemi.
+      if (c.def.y > f.def.y || c.def.y + 126 + (c.def.h ?? 150) < f.def.y - 60) continue;
+      const edge = c.def.x + dir * 62;
+      if ((near - c.def.x) * dir > 0 && (edge - back) * dir > 0) back = edge;
+    }
+    for (const g of e.foes()) {
+      if (g === f || g.kind === 'mole' || Math.abs(g.def.y - f.def.y) > 40) continue;
+      const [a, b] = e.zone(g);
+      const edge = (dir > 0 ? b : a) + dir * 44;
+      if ((near - (dir > 0 ? a : b)) * dir > 0 && (edge - back) * dir > 0) back = edge;
+    }
+    return [back, near];
+  }
+  tight(f, dir) { const [a, b] = this.room(f, dir); return (b - a) * dir < 70; }
+  /** Où attendre l'ennemi `f` : à 150 u de lui si possible, hors de son trajet, sans repasser sous ce qu'on a franchi. */
+  waitSpot(f, dir, far = 150) {
+    const [back, near] = this.room(f, dir);
+    let x = f.x - dir * far;
+    if ((x - near) * dir > 0) x = near;
+    if ((x - back) * dir < 0) x = back;
+    return x;
+  }
+
+  /** S'arrêter à `x` (y revenir si on l'a dépassé). Rend vrai une fois posé. */
+  holdAt(x, crouch = false) {
+    const p = this.p, d = x - p.centerX;
+    // On lâche la touche assez tôt pour s'arrêter sur place : distance de freinage, plus le temps de réaction.
+    const brake = p.vx * p.vx / 4000 + Math.abs(p.vx) * (this.delayed ? 0.07 : 0);
+    const tol = this.delayed ? 13 : 9;
+    const moving = p.vx * d > 0;
+    if (Math.abs(d) > (moving ? brake + 3 : tol)) { this.keys({ left: d < 0, right: d > 0 }); return false; }
+    this.keys({ down: crouch });
+    return Math.abs(p.vx) < 30 && Math.abs(d) <= tol + 4;
+  }
+
+  // ── Marcher vers `x` en lisant les dangers ; rend 'go' (on avance), 'hold' (on attend) ou 'done' ──
+  walk(x, o = {}) {
+    const e = this.eyes, p = this.p, cx = p.centerX;
+    const dir = x >= cx ? 1 : -1;
+    if (Math.abs(x - cx) <= (o.near ?? 7)) return 'done';
+    const lag = this.delayed ? 0.07 : 0;
+    if (!p.onGround) {
+      // En l'air (on descend d'une corniche) : on ne se laisse pas porter au-dessus du vide ou de l'eau.
+      const fall = Math.sqrt(2 * Math.max(0, (e.support(cx) ?? e.feet + 200) - e.feet) / 1500);
+      const land = cx + p.vx * (fall + lag) + dir * 20;
+      if (e.support(land) === null || e.support(cx + dir * 24) === null) this.keys({ left: p.vx > 40, right: p.vx < -40 });
+      else this.keys({ left: dir < 0, right: dir > 0 });
+      return 'go';
+    }
+
+    // Taupe qui va surgir sous les pattes, ou déjà sortie juste devant : on s'écarte, on ne reste jamais dessus.
+    for (const f of e.foes()) {
+      if (f.kind !== 'mole' || !e.sameFloor(f)) continue;
+      const d = (f.x - cx) * dir;
+      if (f.mode === 'dash' && d > -20 && d < 76) { this.note = 'taupe sortie'; this.holdAt(this.safeHold(f.x - dir * 84, dir)); return 'hold'; }
+      // Elle gratte sous le sol : elle sortira là. On ne marche pas dessus, sauf si l'on est déjà passé avant sa sortie.
+      if (f.mode === 'warn' && d > -34 && d < 110) {
+        const pass = (d + 36) / SPEED + lag + 0.08;
+        if (d < 40 && (pass < f.timer || d < 0)) continue;
+        this.note = 'la taupe gratte'; this.holdAt(this.safeHold(f.x - dir * 84, dir)); return 'hold';
+      }
+    }
+
+    // Ennemis au sol devant, selon le style.
+    const foe = this.foeAhead(dir, x);
+    if (foe) {
+      const act = this.faceFoe(foe, dir);
+      if (act) return act;
+    }
+
+    // Cristaux-pilons : on ne s'engage que si le cristal reste en haut tout le temps du passage.
+    for (const c of e.crushers()) {
+      const ahead = (c.def.x - cx) * dir;
+      // À moins de 40 u du cristal on est dessous : on ne s'y arrête plus.
+      if (ahead < 40 || ahead > 420 || (x - c.def.x) * dir < -30) continue;
+      const hold = this.safeHold(c.def.x - dir * 64, dir);
+      const tin = Math.max(0, (ahead - 40) / SPEED - 0.1), tout = (ahead + 40) / SPEED + 0.16 + lag + (this.style === 'fonceur' ? 0 : 0.12);
+      if (!e.crusherSafe(c, tin, tout, e.feet - 46)) {
+        this.note = 'pilon';
+        if ((hold - cx) * dir > 12) { this.keys({ left: dir < 0, right: dir > 0 }); return 'go'; }
+        this.holdAt(hold);
+        return 'hold';
+      }
+      break;
+    }
+
+    // Appui devant : on n'avance pas dans le vide (pont éteint, plateforme mobile au loin).
+    // Un trou de moins de 20 u se franchit en marchant (le panda en fait 30) ; plus large, on s'arrête avant.
+    const look = 24 + Math.abs(p.vx) * (0.06 + lag);
+    let hole = null, gap = 0;
+    for (let d = 6; d <= look + 44; d += 4) {
+      if (e.support(cx + dir * d) === null) { if (hole === null) { if (d > look) break; hole = d; } gap = d + 4 - hole; }
+      else if (hole !== null) break;
+    }
+    if (hole !== null && gap >= 20) { this.note = 'vide'; this.keys({}); return 'hold'; }
+    this.keys({ left: dir < 0, right: dir > 0 });
+    return 'go';
+  }
+
+  /** L'ennemi au sol le plus proche devant, sur le chemin jusqu'à `x`. */
+  foeAhead(dir, x) {
+    const e = this.eyes, cx = this.p.centerX;
+    let best = null, bd = Infinity;
+    for (const f of e.foes()) {
+      if (!e.sameFloor(f) || f.kind === 'mole') continue;
+      const [a, b] = e.zone(f);
+      const d = (f.x - cx) * dir;
+      // Derrière nous, ou au-delà de la destination : il ne nous concerne pas.
+      if (d < -34) continue;
+      if (((dir > 0 ? a : b) - x) * dir > 60) continue;
+      if (d > 330) continue;
+      if (d < bd) { bd = d; best = f; }
+    }
+    return best;
+  }
+
+  faceFoe(f, dir) {
+    const e = this.eyes, p = this.p, cx = p.centerX;
+    const d = (f.x - cx) * dir, half = FOE_HALF[f.kind] ?? 16;
+    const [za, zb] = e.zone(f);
+    // Calmé : on passe, s'il le reste assez longtemps.
+    if (f.mode === 'shelter') {
+      if (f.timer > (Math.max(0, d) + 60) / SPEED + 0.25) return null;
+      this.note = 'attend le réveil';
+      this.holdAt(this.safeHold(f.x - dir * 170, dir));
+      return 'hold';
+    }
+    // Chacun son style, mais personne ne s'entête : là où il n'y a pas la place d'attendre ni de prendre son élan
+    // (un ennemi juste derrière un cristal-pilon), tout joueur sort la lanterne si elle est prête.
+    const lantern = this.style === 'lanterne' || (this.style === 'fonceur' && this.lanternReady() && f.kind !== 'top' && f.kind !== 'slug')
+      || (this.lanternReady() && f.kind !== 'shade' && this.tight(f, dir));
+    if (lantern) {
+      if (d <= 100 && d > -30) {
+        if (this.lanternReady()) { this.press('lantern'); this.note = 'lanterne'; }
+        else if (d < 70) { this.holdAt(this.safeHold(f.x - dir * 170, dir), f.kind === 'shade'); return 'hold'; }
+        this.keys({ left: dir < 0, right: dir > 0 });
+        return 'go';
+      }
+      // Lanterne pas prête : on attend hors de vue de l'ennemi.
+      if (!this.lanternReady() && p.lanternCooldown > Math.max(0, d - 100) / SPEED) {
+        const far = f.kind === 'eclatillon' ? 250 : f.kind === 'shade' ? 0 : 190;
+        if (far && d < far + 30) { this.note = 'lanterne en recharge'; this.holdAt(this.safeHold(f.x - dir * far, dir)); return 'hold'; }
+      }
+      if (f.kind !== 'shade') return null;
+    }
+
+    if (f.kind === 'shade') {
+      // Luciole d'ombre : accroupi, elle passe au-dessus. On la laisse venir, on ne passe jamais debout sous elle.
+      const inside = cx > za - 70 && cx < zb + 70;
+      if ((f.mode === 'warn' || f.mode === 'dash') && inside) { this.note = 'accroupi'; this.keys({ down: true }); return 'hold'; }
+      if (d > 0 && d < 92 && inside) { this.note = 'attend la luciole d\'ombre'; this.keys({ down: Math.abs(p.vx) < 40 }); return 'hold'; }
+      return null;
+    }
+
+    if (f.kind === 'top' || f.kind === 'slug') {
+      // Ramassée, elle va s'étirer : on ne saute pas par-dessus, elle arriverait sous la retombée.
+      if (f.kind === 'slug' && (f.mode === 'dash' || f.mode === 'warn' || (f.mode === 'move' && f.timer < 0.15))) {
+        if (d < 34) return null; // déjà au-dessus d'elle ou derrière : on file
+        if (d < 170) { this.note = 'la limace s\'étire'; this.holdAt(this.waitSpot(f, dir, 175)); return 'hold'; }
+        return null;
+      }
+      return this.jumpOver(f, dir);
+    }
+
+    // Crabe et Éclatillon : on les laisse frapper dans le vide, puis on saute par-dessus pendant qu'ils se reposent.
+    const reach = f.kind === 'crab' ? 84 : 119;
+    const armed = f.mode === 'move' && f.cool <= 0.3;
+    if (f.mode === 'warn' || f.mode === 'dash') {
+      const toward = (cx - f.x) * f.dir > 0 ? 1 : 0;
+      const end = Math.min(zb, Math.max(za, f.x + f.dir * reach * toward));
+      if ((end - cx) * dir < 78 + half) { this.note = 'recule'; this.holdAt(this.safeHold(end - dir * (84 + half), dir)); return 'hold'; }
+      this.note = 'attend le coup'; this.keys({});
+      return 'hold';
+    }
+    if (armed) {
+      // On l'appâte : dans son champ de vision, hors de portée de son coup. Il l'annonce, frappe dans le vide.
+      const bait = reach + 60;
+      if (d > bait + 10) return null;
+      this.note = 'appâte'; this.holdAt(this.waitSpot(f, dir, bait));
+      return 'hold';
+    }
+    const safe = (f.mode === 'rest' ? f.timer + (f.kind === 'crab' ? 1.1 : 0.9) : f.cool) + (f.kind === 'crab' ? 0.7 : 0.65);
+    if (safe > Math.max(0, d - 79) / SPEED + 0.6) return this.jumpOver(f, dir);
+    this.note = 'attend'; this.holdAt(this.safeHold(f.x - dir * 240, dir));
+    return 'hold';
+  }
+
+  /** Où sera l'ennemi dans `t` secondes (la toupie fait demi-tour au bout de son trajet, après une pause). */
+  foeAt(f, t) {
+    const [za, zb] = this.eyes.zone(f);
+    if (f.kind === 'top') {
+      if (f.mode === 'move') return Math.min(zb, Math.max(za, f.x + f.dir * 72 * t));
+      return t > f.timer ? f.x + f.dir * 72 * (t - f.timer) : f.x;
+    }
+    // La limace rampe, se ramasse, s'étire, se repose : entre deux coups, elle n'avance que de quelques unités.
+    // Au bout de sa zone elle fait demi-tour et revient.
+    if (f.kind === 'slug' && (f.mode === 'move' || f.mode === 'rest')) {
+      const x = f.x + f.dir * 20 * (f.mode === 'move' ? Math.min(t, f.timer) : Math.max(0, t - f.timer));
+      return x < za ? 2 * za - x : x > zb ? 2 * zb - x : x;
+    }
+    return f.x;
+  }
+
+  /**
+   * Sauter par-dessus un ennemi bas. Le saut dure 0,72 s : le panda est assez haut de 0,07 à 0,65 s. Il faut que
+   * l'ennemi soit encore devant au début, et déjà derrière à la fin : on lit sa marche pour choisir le moment.
+   */
+  jumpOver(f, dir) {
+    const e = this.eyes, p = this.p, cx = p.centerX;
+    const lag = this.delayed ? 0.07 : 0;
+    // On saute lancé à pleine vitesse, ou à l'arrêt : jamais en plein freinage, le saut tomberait court.
+    const held = this.kb.down.left || this.kb.down.right;
+    const run = p.vx * dir > 205 && this.kb.settled() && this.kb.down[dir > 0 ? 'right' : 'left'];
+    const still = Math.abs(p.vx) < 30 && this.kb.settled() && !held;
+    if (!run && !still) {
+      if (this.braking && this.braking.f === f) { this.note = 'freine'; this.holdAt(this.braking.at); return 'hold'; }
+      return null; // on prend de l'élan
+    }
+    this.braking = null;
+    const wait = (at, note) => { this.braking = { at, f }; this.note = note; this.holdAt(at); return 'hold'; };
+    const at = t => (this.foeAt(f, t + lag) - (cx + p.vx * lag)) * dir;
+    const d0 = at(0.07), d1 = at(0.65), half = FOE_HALF[f.kind] ?? 16;
+    // D'assez près pour retomber à 40 u derrière lui (le saut fait 158 u lancé, 132 u à l'arrêt).
+    const far = (run ? 158 : 132) - 42 - half;
+    if (d0 < -20) return null;
+    if (d1 > far) {
+      // Trop loin encore. Une toupie qui s'éloigne ne se rattrape pas d'un saut : on la suit de loin, elle reviendra.
+      const away = f.kind === 'top' && f.mode === 'move' && f.dir === dir;
+      if (away && at(0) < 150) return wait(this.waitSpot(f, dir), 'suit la toupie');
+      return null;
+    }
+    if (d0 < 34 + half) return wait(this.waitSpot(f, dir, 130), 'trop près');
+    // Où retomber : derrière lui, mais pas sous un cristal-pilon.
+    const fx = this.foeAt(f, 0.65 + lag);
+    let land = cx + p.vx * lag + dir * (run ? 158 : 132), short = false;
+    for (const c of e.crushers()) {
+      const ahead = (c.def.x - land) * dir;
+      if (ahead > -44 && ahead < 62) { land = c.def.x - dir * 64; short = true; }
+    }
+    if ((land - fx) * dir < 40 + half) return wait(this.waitSpot(f, dir), 'attend qu\'il s\'écarte');
+    // Un cristal-pilon au-dessus du saut : il doit rester en haut tout le temps du vol.
+    for (const c of e.crushers()) {
+      if ((c.def.x - cx) * dir < -44 || (c.def.x - land) * dir > 44) continue;
+      if (!e.crusherSafe(c, 0, 0.8 + lag, e.feet - 46 - 100)) return wait(this.waitSpot(f, dir), 'pilon au-dessus du saut');
+    }
+    if (e.support(land) === null) return null;
+    // Saut entier : la touche reste tenue jusqu'au sol (viser `land` au plus juste ferait freiner en l'air et retomber
+    // court, près de l'ennemi). On ne vise précisément que pour s'arrêter avant un cristal-pilon.
+    this.air = { to: short ? land : land + dir * 34, dir, glide: false, t: 0 };
+    this.note = 'saute par-dessus';
+    return 'air';
+  }
+
+  // ── En l'air : viser `to` ──
+  steer(to, gain = 7) {
+    const p = this.p;
+    const want = Math.max(-SPEED, Math.min(SPEED, (to - p.centerX) * gain));
+    // Loin du but, la touche reste tenue : la relâcher par à-coups raccourcirait le saut.
+    if (Math.abs(want) >= SPEED) return { left: want < 0, right: want > 0 };
+    return { left: p.vx > want + 18, right: p.vx < want - 18 };
+  }
+  /** Rend vrai quand le saut est fini (posé). */
+  fly() {
+    const a = this.air, p = this.p;
+    a.t += DT;
+    if (a.t > 0.12 && p.onGround) { this.air = null; this.keys({}); return true; }
+    const k = this.steer(a.to);
+    // Espace tenu tant qu'on monte (saut entier) ; en planant, tenu jusqu'au-dessus de l'arrivée.
+    k.jump = a.t < 0.08 || p.vy < 0 || (a.glide && (a.to - p.centerX) * a.dir > 14);
+    this.keys(k);
+    return false;
+  }
+
+  // ── Un pas de décision ──
+  decide() {
+    const L = this.L, p = this.p;
+    this.note = '';
+    if (L.finished) return;
+    if (L.pendingRespawn > 0 || p.state === 'respawn') {
+      if (!this.respawning) { this.respawning = true; this.deaths++; this.air = null; }
+      this.keys({});
+      return;
+    }
+    if (this.respawning) {
+      // Retour à la balise : on reprend le parcours à la première étape qui la suit.
+      this.respawning = false;
+      const rx = L.respawnPoint.x;
+      let j = this.plan.findIndex(s => s.x > rx + 8);
+      if (j < 0) j = this.plan.length - 1;
+      this.i = j; this.sub = 0; this.memo = {};
+    }
+    if (p.state === 'hurt' || p.state === 'busy') { this.keys({}); if (p.state === 'hurt') { this.air = null; this.sub = 0; } return; }
+    if (this.air) { this.fly(); return; }
+
+    const st = this.plan[this.i];
+    if (!st) { this.walk(L.world.width - 20); return; }
+    const next = () => { this.i++; this.sub = 0; this.memo = {}; };
+    const act = (r) => { if (r === 'air') { this.kb.set('jump', true); } return r; };
+
+    switch (st.do) {
+      case 'go': if (act(this.walk(st.x)) === 'done') next(); break;
+      case 'stop':
+        if (act(this.walk(st.x)) === 'done') { if (this.holdAt(st.x)) next(); }
+        break;
+      case 'pulse': {
+        if (!this.lanternReady() && Math.abs(st.x - p.centerX) < 140) {
+          // Lanterne en recharge : on attend à l'abri, puis on y va.
+          const dir = st.x >= p.centerX ? 1 : -1;
+          this.note = 'lanterne en recharge';
+          this.holdAt(this.safeHold(Math.abs(st.x - p.centerX) < 12 ? p.centerX : st.x - dir * 30, dir));
+          break;
+        }
+        if (act(this.walk(st.x, { near: 10 })) === 'done') { this.press('lantern'); next(); }
+        break;
+      }
+      case 'open': {
+        const chest = L.chests.find(c => Math.abs(c.def.x - st.x) < 30);
+        if (!chest || chest.state !== 'closed') { next(); break; }
+        if (act(this.walk(st.x, { near: 14 })) === 'done') {
+          if (this.holdAt(st.x) && p.onGround) { if (!this.tap.interact) this.press('interact'); }
+        }
+        break;
+      }
+      case 'jump': this.stepJump(st, next); break;
+      case 'bounce': this.stepBounce(st, next); break;
+      case 'rise': this.stepRise(st, next); break;
+    }
+  }
+
+  stepJump(st, next) {
+    const p = this.p, e = this.eyes;
+    const dir = st.to > st.x ? 1 : st.to < st.x ? -1 : 0;
+    if (this.sub === 0) {
+      // On saute lancé, au passage de `x`, ou à l'arrêt, posé sur `x` : jamais en plein demi-tour, le saut tomberait
+      // court. Saut sur place, pilon encore en bas ou arrivée trop lente : on s'arrête d'abord.
+      const m = this.memo;
+      if (!dir) m.hold = true;
+      const lag = this.delayed ? 0.07 : 0;
+      const off = dir ? (p.centerX - st.x) * dir : 0;
+      const settled = this.kb.settled();
+      const running = dir && p.vx * dir > 205 && settled && this.kb.down[dir > 0 ? 'right' : 'left'];
+      const standing = Math.abs(p.vx) < 30 && settled && !this.kb.down.left && !this.kb.down.right
+        && Math.abs(p.centerX - st.x) <= (this.delayed ? 18 : 14);
+      let go = false;
+      if (m.hold) {
+        const r = Math.abs(p.centerX - st.x) > 60 ? this.walk(st.x, { near: 16 }) : 'done';
+        if (r === 'air') { this.kb.set('jump', true); return; }
+        if (r !== 'done') return;
+        this.holdAt(st.x);
+        go = standing;
+      } else {
+        const r = this.walk(st.x, { near: 5 });
+        if (r === 'air') { this.kb.set('jump', true); return; }
+        if (r === 'hold') return;
+        if (off < -5 - Math.abs(p.vx) * lag) return;
+        if (!running || off > 40) { m.hold = true; return; }
+        go = true;
+      }
+      if (!go || !p.onGround) return;
+      if (st.for === 'crusher') {
+        const c = e.crushers().reduce((b, k) => (!b || Math.abs(k.def.x - (st.x + st.to) / 2) < Math.abs(b.def.x - (st.x + st.to) / 2) ? k : b), null);
+        if (c && !e.crusherSafe(c, 0, 1.05, e.feet - 46 - 100)) { this.note = 'attend le pilon'; m.hold = true; this.holdAt(st.x); return; }
+      }
+      this.air = { to: st.to, dir: dir || 1, glide: !!st.glide, t: 0 };
+      this.kb.set('jump', true);
+      this.sub = 1;
+      return;
+    }
+    // Posé : étape suivante (si l'on est retombé loin du but, la marche qui suit s'en charge).
+    next();
+  }
+
+  stepBounce(st, next) {
+    const p = this.p, e = this.eyes;
+    const slug = e.foes().filter(f => f.kind === 'slug').reduce((b, f) => (!b || Math.abs(f.x - st.x) < Math.abs(b.x - st.x) ? f : b), null);
+    if (!slug) { next(); return; }
+    const m = this.memo;
+    if (m.done) { if (p.onGround) next(); return; }
+    // On la prend toujours du côté d'où l'on vient : le but (`to`) est de l'autre côté, ou au-dessus d'elle.
+    const dir = st.to !== st.x ? Math.sign(st.to - st.x) : (m.side ??= slug.x >= p.centerX ? 1 : -1);
+    const d = (slug.x - p.centerX) * dir;
+    if (d < -20 && this.sub !== 2) {
+      // Retombé derrière elle sans avoir rebondi : on revient devant, comme pour n'importe quel ennemi.
+      this.sub = 0;
+      if (this.walk(slug.x - dir * 150) === 'air') this.kb.set('jump', true);
+      return;
+    }
+    if (this.sub === 2) {
+      // En l'air vers le dos de la limace, puis vers le but après le rebond.
+      m.t += DT;
+      if (!m.bounced && p.vy < -500 && m.t > 0.2) m.bounced = true;
+      if (m.bounced) {
+        // Le but est au-dessus d'elle (un fragment) : une fois en haut, on retombe à côté, pas de nouveau sur son dos.
+        const over = Math.abs(st.to - slug.x) < 50;
+        const to = over && p.vy > -120 ? slug.x + dir * 80 : st.to;
+        const k = this.steer(to);
+        k.jump = !over && p.vy > 0 && Math.abs(to - p.centerX) > 14;
+        this.keys(k);
+        if (p.onGround && m.t > 0.3) {
+          // Retombé avant le but, au niveau de la limace (le rebond n'a pas porté jusqu'en haut du mur) : on recommence.
+          // Posé plus haut qu'elle, on est monté : le rebond a servi, même au bord de la corniche, et l'on continue à pied.
+          const up = p.bottom < slug.def.y - 40;
+          if (over || up || (p.centerX - st.to) * dir > -40) m.done = true;
+          else { this.sub = 0; m.bounced = false; }
+          this.keys({});
+        }
+        return;
+      }
+      const k = this.steer(slug.x, 9);
+      k.jump = p.vy < 0;
+      this.keys(k);
+      if (p.onGround && m.t > 0.25) this.sub = 0;
+      return;
+    }
+    if (this.sub === 0 && d > 210) {
+      // Encore loin d'elle : on marche en lisant les dangers du chemin.
+      if (this.walk(slug.x - dir * 200) === 'air') this.kb.set('jump', true);
+      return;
+    }
+    if (slug.mode !== 'shelter' || slug.timer < 1.6) {
+      // L'endormir : s'approcher à portée de lanterne, hors de portée de son étirement.
+      this.sub = 0;
+      if (!this.lanternReady()) { this.note = 'lanterne en recharge'; this.holdAt(this.safeHoldSlug(slug, dir)); return; }
+      if (d > 104) { this.keys({ left: dir < 0, right: dir > 0 }); return; }
+      if (d < 40 && slug.mode !== 'shelter') { this.keys({ left: dir > 0, right: dir < 0 }); return; }
+      this.press('lantern');
+      this.keys({});
+      return;
+    }
+    // Endormie : reculer d'un saut entier, courir, sauter : on retombe lancé sur son dos (24 u de haut, à 148 u).
+    const from = slug.x - dir * 182;
+    if (this.sub === 0) {
+      if ((p.centerX - from) * dir > 6) { this.keys({ left: dir > 0, right: dir < 0 }); return; }
+      this.sub = 1;
+    }
+    this.keys({ left: dir < 0, right: dir > 0 });
+    const lag = this.delayed ? 0.07 : 0;
+    if (d <= 150 + Math.abs(p.vx) * lag && p.onGround && p.vx * dir > 205) { this.kb.set('jump', true); this.sub = 2; m.t = 0; m.bounced = false; }
+    else if (d < 110 && p.onGround) this.sub = 0; // élan manqué : on recule et on recommence
+  }
+  safeHoldSlug(slug, dir) { return slug.x - dir * 180; }
+
+  stepRise(st, next) {
+    const p = this.p, m = this.memo;
+    const dir = st.to >= st.x ? 1 : -1;
+    if (this.sub === 0) {
+      const r = this.walk(st.x, { near: 5 });
+      if (r === 'air') { this.kb.set('jump', true); return; }
+      if (r !== 'done' && !((p.centerX - st.x) * dir > -5 && Math.abs(p.centerX - st.x) < 30)) return;
+      this.kb.set('jump', true);
+      this.sub = 1; m.t = 0;
+      return;
+    }
+    m.t += DT;
+    if (this.sub === 1) {
+      // Dans le courant : Espace tenu, on reste dans l'axe jusqu'à la bonne hauteur.
+      const k = this.steer(st.t, 5);
+      k.jump = true;
+      this.keys(k);
+      if (p.bottom < st.y) this.sub = 2;
+      if (p.onGround && m.t > 0.4) this.sub = 0;
+      return;
+    }
+    const k = this.steer(st.to, 5);
+    k.jump = (st.to - 34 - p.centerX) * dir > 0;
+    this.keys(k);
+    if (p.onGround && m.t > 0.4) { this.keys({}); next(); }
+  }
+
+  /** Un pas : décision, touches, simulation. */
+  step() {
+    this.decide();
+    for (const name of ['lantern', 'interact']) {
+      if (this.tap[name] > 0) { this.kb.set(name, this.tap[name] > 1); this.tap[name]--; }
+    }
+    this.kb.flush();
+    this.L.stepSim(DT);
+    this.t += DT;
+  }
+}
+
+/** Arène du crabe-géode royal : sauter les vagues, s'écarter de la marque, faire résonner un prisme quand il s'essouffle. */
+class ArenaRobot extends Robot {
+  decide() {
+    const L = this.L, p = this.p, f = L.fight;
+    if (L.finished || !f) return;
+    if (L.pendingRespawn > 0 || p.state === 'respawn') { if (!this.respawning) { this.respawning = true; this.deaths++; } this.keys({}); return; }
+    this.respawning = false;
+    if (p.state === 'hurt') { this.keys({}); return; }
+    const cx = p.centerX, W = L.world.width;
+    const lag = this.delayed ? 0.07 : 0;
+    const k = {};
+    // Vague qui arrive : un saut entier, déclenché un peu avant le contact.
+    const speed = 270 + 20 * f.phase;
+    let jump = false;
+    for (const w of f.waves) {
+      const dist = (cx - w.x) * w.dir;
+      if (dist < -20) continue;
+      const eta = w.delay + (dist - 30) / speed;
+      if (eta < 0.2 + lag && eta > -0.05) jump = true;
+    }
+    const prism = f.prisms.filter(q => !q.lit).reduce((b, q) => (!b || Math.abs(q.def.x - cx) < Math.abs(b.def.x - cx) ? q : b), null);
+    const mine = cx < f.x ? -1 : 1;
+    const far = this.style === 'fonceur' ? 150 : 230;
+    const clamp = x => Math.min(W - 40, Math.max(40, x));
+    let goal = cx;
+    if (f.state === 'recover' && prism) {
+      // Il s'essouffle : il ne fait plus mal, on passe devant lui s'il le faut, et lanterne au prisme.
+      goal = prism.def.x + (cx < prism.def.x ? -40 : 40);
+      if (Math.abs(prism.def.x - cx) < 105 && this.lanternReady()) this.press('lantern');
+      // Trop tard pour le traverser avant qu'il se relève : on reste de son côté.
+      const through = (prism.def.x - f.x) * mine < 0;
+      if (through && 5 - f.timer < (Math.abs(f.x - mine * -70 - cx)) / 220 + 0.4 + lag) goal = clamp(f.x + mine * far);
+    } else if (f.attack === 'leap' && (f.state === 'warn' || f.state === 'jump')) {
+      // Marque de retombée : on s'en écarte, à l'opposé du crabe.
+      goal = clamp(f.leapTo + mine * 170);
+    } else {
+      // Sinon : à bonne distance de lui, de son côté de l'arène.
+      goal = clamp(f.x + mine * far);
+    }
+    // Une vague qui file dans le même sens que nous : on l'attend sur place et on la saute, sans courir avec elle.
+    for (const w of f.waves) {
+      const dist = (cx - w.x) * w.dir;
+      if (dist > -30 && dist < 420 && (goal - cx) * w.dir > 0) goal = cx;
+    }
+    if (Math.abs(goal - cx) > 10) { k.left = goal < cx; k.right = goal > cx; }
+    if (p.onGround) k.jump = jump; else k.jump = p.vy < 0;
+    this.keys(k);
+  }
+}
+
+/** Une partie du niveau affiché. `style` : lanterne, sauteur ou fonceur ; `delay` : graine des réactions retardées. */
+export async function run(opts = {}) {
+  const L = scene();
+  if (!L) throw new Error('Aucun niveau affiché');
+  const robot = L.level.boss ? new ArenaRobot(opts) : new Robot(opts);
+  const max = (opts.max ?? 420) / DT;
+  // Le jeu en pause : seul le robot fait avancer la simulation, pas à pas, comme le ferait la boucle du jeu.
+  L.paused = true;
+  // `wait` : le joueur regarde `wait` pas avant de partir. Les ennemis sont alors ailleurs dans leur cycle : un niveau
+  // doit se finir quel que soit le moment où l'on part.
+  for (let n = 0; n < (opts.wait ?? 0); n++) L.stepSim(DT);
+  let lastI = -1, lastX = 0, since = 0, stuck = null, hurts = 0;
+  const trace = [], hits = [], ring = [], why = [];
+  for (let n = 0; n < max && !L.finished; n++) {
+    // `until` : s'arrêter sur une situation précise (pour une capture d'écran de contrôle).
+    if (opts.until?.(L)) break;
+    robot.step();
+    if (opts.why && n % 4 === 0) {
+      // Les dernières secondes avant un dégât : le panda, ses touches, et ce qui l'entoure.
+      const p = L.player, cx = p.centerX;
+      const foes = (L.enemies ?? []).filter(e => Math.abs(e.x - cx) < 260).map(e => `${e.kind}/${e.mode}@${Math.round(e.x)}${e.hop ? '^' + Math.round(e.hop) : ''}`);
+      const cr = (L.crushers ?? []).filter(c => Math.abs(c.def.x - cx) < 200).map(c => `pilon/${c.mode}@${Math.round(c.def.x)}`);
+      ring.push(`${(n * DT).toFixed(2)} x${Math.round(cx)} y${Math.round(p.bottom)} vx${Math.round(p.vx)} [${robot.kb.held()}] i${robot.i} « ${robot.note} » ${[...foes, ...cr].join(' ')}`);
+      if (ring.length > 14) ring.shift();
+    }
+    if (opts.watch && n % opts.watch === 0) { L.paused = false; await sleep(0); L.paused = true; }
+    else if (n % 600 === 0) await sleep(0);
+    if (L.hurts !== hurts && opts.why) why.push(ring.join('\n'));
+    if (L.hurts !== hurts) { hurts = L.hurts; hits.push(`${(n * DT).toFixed(1)}s x${Math.round(L.player.centerX)} étape ${robot.i} « ${robot.note} »`); }
+    if (robot.i !== lastI || Math.abs(L.player.centerX - lastX) > 60) { lastI = robot.i; lastX = L.player.centerX; since = 0; } else since++;
+    if (opts.trace && n % opts.trace === 0) trace.push(`${(n * DT).toFixed(1)}s i${robot.i} x${Math.round(L.player.centerX)} y${Math.round(L.player.bottom)} ${robot.note}`);
+    if (robot.deaths > 12) { stuck = `abandon après ${robot.deaths} retours à la balise : étape ${robot.i} x=${Math.round(L.player.centerX)}`; break; }
+    if (since > 25 / DT) { stuck = `bloqué : étape ${robot.i} ${JSON.stringify(robot.plan[robot.i] ?? null)} x=${Math.round(L.player.centerX)} y=${Math.round(L.player.bottom)} « ${robot.note} »`; break; }
+  }
+  robot.kb.releaseAll();
+  L.paused = false;
+  return {
+    level: L.level.id, style: robot.style, delay: opts.delay ?? 0, wait: opts.wait ?? 0, ok: !!L.finished,
+    time: Math.round(L.elapsed * 10) / 10, hurts: L.hurts, deaths: robot.deaths,
+    fragments: L.fragments ? L.fragments.filter(f => f.taken).length + (L.chests ?? []).filter(c => c.def.reward === 'fragment' && c.state !== 'closed').length : 0,
+    stuck, hits, ...(opts.trace ? { trace } : {}), ...(opts.why ? { why } : {}),
+  };
+}
+
+/** Relance le niveau `id` et attend qu'il soit prêt. */
+export async function load(id) {
+  // Au premier chargement de la page, le niveau de l'adresse (`?niveau=`) met quelques secondes à s'afficher.
+  for (let n = 0; n < 600 && !scene(); n++) await sleep(50);
+  const game = scene().game;
+  game.scene.start('level', { id });
+  for (let n = 0; n < 400; n++) {
+    await sleep(50);
+    const L = scene();
+    if (L && L.level && L.level.id === id && L.player && L.elapsed < 0.5 && L.sys.isActive() && !L.finished && L.enemies) return;
+  }
+  throw new Error(`Le niveau ${id} ne démarre pas`);
+}
+
+/** Une ligne par partie, pour lire une campagne d'un coup d'œil. */
+export const line = r => `${r.level} ${r.style} retard ${r.delay}${r.wait ? `, départ après ${r.wait} pas` : ''} : ${r.ok ? 'fini' : 'ÉCHEC'} en ${r.time} s, ${r.hurts} dégât(s), ${r.deaths} retour(s) à la balise, ${r.fragments} fragment(s)`
+  + (r.stuck ? ` — ${r.stuck}` : '') + (r.hits.length ? ` — touché : ${r.hits.slice(0, 4).join(' ; ')}${r.hits.length > 4 ? ' …' : ''}` : '');
+
+/**
+ * Tous les styles sur chaque niveau, avec et sans retard, et à plusieurs moments de départ (`waits`, en pas d'attente
+ * avant de partir). Rend un tableau de résultats.
+ */
+export async function campaign(ids, delays = [0, 3, 11], waits = [0, 24, 51, 87, 126]) {
+  const out = [];
+  for (const id of ids) {
+    for (const style of ['lanterne', 'sauteur', 'fonceur']) {
+      for (const delay of delays) {
+        for (const wait of waits) {
+          await load(id);
+          out.push(await run({ style, delay, wait }));
+        }
+      }
+    }
+  }
+  return out;
+}

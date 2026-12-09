@@ -82,7 +82,7 @@ export function buildW0208() {
   b.block(133, 136, 6, 6);
   b.add('fragment', 135 * TILE, top(6) - 36, { index: 2 });
   b.fireflies(133, 136, top(6) - 30, 'gold');
-  b.add('eclatillon', 142 * TILE, G, { minX: 139 * TILE, maxX: 145 * TILE });
+  b.add('crab', 142 * TILE, G, { minX: 139 * TILE, maxX: 145 * TILE });
   b.add('exit', 150 * TILE, G);
 
   b.dress(20208);

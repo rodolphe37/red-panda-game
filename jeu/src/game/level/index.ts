@@ -21,6 +21,11 @@ import { buildW0207 } from './w02-07';
 import { buildW0208 } from './w02-08';
 import { buildW0209 } from './w02-09';
 import { buildW0210 } from './w02-10';
+import { buildW0211 } from './w02-11';
+import { buildW0215 } from './w02-15';
+import { buildW0219 } from './w02-19';
+import { buildW0220 } from './w02-20';
+import { buildW0212, buildW0213, buildW0214, buildW0216, buildW0217, buildW0218 } from './generated/w02';
 import { buildW0301 } from './w03-01';
 import { buildW0302 } from './w03-02';
 import { buildW0303 } from './w03-03';
@@ -40,11 +45,15 @@ export type LevelInfo = {
   name: string;
   /** Monde : 1 forêt, 2 grottes de cristal, 3 village perché. */
   world: number;
-  /** Emplacement sur la carte de son monde : 1 à 10. */
+  /** Emplacement sur la carte de son chapitre : 1 à 10. */
   slot: number;
+  /** Chapitre du monde (guide § 8.4) : 1 à 5. Absent : le premier. */
+  chapter?: number;
   build: () => LevelData;
   /** Images à charger en plus du tronc commun. */
   packs?: Pack[];
+  /** Images isolées d'un autre lot, par leur nom dans le manifeste (le fond d'arène d'un autre gardien). */
+  extra?: string[];
   guardian?: boolean;
   /** Planés disponibles dans le niveau (rendus à chaque réapparition). Absent : illimité, à partir de W01-06. */
   glides?: number;
@@ -88,6 +97,21 @@ export const LEVELS: LevelInfo[] = [
     intro: 'Tout ce que les grottes t\'ont appris : stalactites, prismes, relais, courants et cristaux' },
   { id: 'w02-10', name: 'Le cœur de Prismal', world: 2, slot: 10, build: buildW0210, packs: ['boss2'], guardian: true,
     intro: 'Esquive ses gestes ; quand Prismal s\'effondre, fais résonner un prisme avec la lanterne' },
+  // Chapitre 2 des grottes, au crépuscule (guide § 8.4) : 11, 15, 19 et 20 faits main, les autres par `npm run niveaux`.
+  { id: 'w02-11', name: 'Le sentier des limaces', world: 2, chapter: 2, slot: 1, build: buildW0211,
+    intro: 'Le soir tombe sur les grottes : deux habitants nouveaux, à regarder d\'abord depuis la passerelle' },
+  { id: 'w02-12', name: 'Les galeries creusées', world: 2, chapter: 2, slot: 2, build: buildW0212 },
+  { id: 'w02-13', name: 'Le lac au crépuscule', world: 2, chapter: 2, slot: 3, build: buildW0213 },
+  { id: 'w02-14', name: 'Les corniches de gelée', world: 2, chapter: 2, slot: 4, build: buildW0214 },
+  { id: 'w02-15', name: 'Le puits des mille reflets', world: 2, chapter: 2, slot: 5, build: buildW0215,
+    intro: 'Le courant du puits monte vers la galerie haute ; on dit qu\'une autre dort dessous' },
+  { id: 'w02-16', name: 'La veine endormie', world: 2, chapter: 2, slot: 6, build: buildW0216 },
+  { id: 'w02-17', name: 'Les pilons du soir', world: 2, chapter: 2, slot: 7, build: buildW0217 },
+  { id: 'w02-18', name: 'La faille aux taupes', world: 2, chapter: 2, slot: 8, build: buildW0218 },
+  { id: 'w02-19', name: 'Le dernier écho', world: 2, chapter: 2, slot: 9, build: buildW0219,
+    intro: 'Tout le crépuscule à la suite : une balise avant chaque épreuve, la plus dure pour finir' },
+  { id: 'w02-20', name: 'La salle du crabe royal', world: 2, chapter: 2, slot: 10, build: buildW0220, packs: ['mini2'], extra: ['bg_arena_w02'], guardian: true,
+    intro: 'Saute ses vagues de cristaux ; quand le crabe royal s\'essouffle, fais résonner un prisme avec la lanterne' },
   { id: 'w03-01', name: 'Les passerelles du matin', world: 3, slot: 1, build: buildW0301 },
   { id: 'w03-02', name: 'Les ateliers du vent', world: 3, slot: 2, build: buildW0302,
     intro: 'Actionne les leviers : les poulies mettent plateformes et nacelles en marche' },
@@ -119,6 +143,12 @@ export const WORLDS = [
   { n: 5, name: 'Marais lunaire', map: 'map_w05' },
   { n: 6, name: 'Dunes chantantes', map: 'map_w06' },
 ] as const;
+
+/** Ambiance des chapitres d'un monde (guide § 8.4), dans l'ordre ; les chapitres 3 à 5 ne sont pas encore construits. */
+export const CHAPTERS = ['Jour', 'Crépuscule'] as const;
+
+/** Numéro du niveau dans son monde : 1 à 50 (W02-11 est le niveau 11). */
+export const levelNumber = (l: LevelInfo) => ((l.chapter ?? 1) - 1) * 10 + l.slot;
 
 /**
  * L'entraînement (training.ts) : hors de la chaîne des niveaux. Il n'est pas sur la carte, ne débloque rien et ne compte

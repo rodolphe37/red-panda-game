@@ -1,6 +1,6 @@
 # Panda aventurier — Prompts de génération d'images, rangés par monde
 
-**Version 2.6 — 8 décembre 2026** · Compagnon du `GUIDE-COMPLET-panda-aventurier.md` (v2.49). v2.6 : cartes C09 (îles-nuages), C10 (marais lunaire) et C11 (dunes chantantes) validées du premier coup avec la version 2 de leur prompt · v2.5 : cartes C09 à C11, version 2 des prompts anglais : positions des dix emplacements imposées et recompte demandé (le premier C09 n'en avait que neuf) · v2.4 : planches de Brindacier triées (§ 12.12 du guide) : B à J validées, E refaite avec le prompt « G03-E bis » (nouvelle référence R-BRINDACIER-VOL) : Brindacier est complet · v2.3 : Prismal complet (G02-B à G02-J validés) ; prompts anglais complets de Brindacier G03-B à G03-J · v2.2 : concepts G02-A (Prismal) et G03-A (Brindacier) validés ; références R-PRISMAL et R-BRINDACIER pour leurs planches B à J · v2.1 : chaque fiche porte en clair « ✅ DÉJÀ FAIT ET VALIDÉ » ou « ☐ À FAIRE », et la consigne 6 demande au générateur de ne jamais refaire une fiche validée · v2.0 : fichier réorganisé **par monde** pour l'objectif de 500 niveaux (guide § 8.4) : pour chaque monde, tout ce qu'il faut générer, dans l'ordre, avec un prompt complet par planche et le niveau qui en a besoin ; prompts complets des mondes 4 et 5 (jusqu'ici résumés) et des mondes 6 à 10 ; ennemis EN21 à EN60, gardiens G06 à G10, mini-gardiens MG01 à MG30, météo FX36 à FX45, pouvoirs FX31 à FX35, cœur du monde et arène finale de chaque monde · v1.9 : objectif de 500 niveaux sur dix mondes (guide § 8) : la carte globale C12 montre désormais dix contrées · v1.8 : deuxième tri de la phase 3 (§ 12.10 du guide, 31 images) : décor des grottes complet, décor du village perché complet, Éclatillon validé ; trois nouvelles références (R-VILLAGE, R-VILLAGE-FOND, R-CARTE) ; nouveaux prompts § 3.6 (cartes des mondes 2 et 3, voile de portail) ; trois leçons ajoutées · v1.7 : nouveau prompt O26, herse du rempart, pour remplacer la porte O14 du niveau 2 (§ 2.4) · v1.6 : icône d'application A03 validée, avec sa silhouette blanche pour les notifications (§ 12.9 du guide) · v1.5 : premier tri de la phase 3 (§ 12.8 du guide, 11 images des grottes de cristal) : terrain, plateformes, cristaux, portail et trois couches de parallaxe validés ; deux nouvelles références R-GROTTE et R-GROTTE-FOND ; prompts restants des grottes renforcés · v1.4 : § 2.11, treize prompts pour habiller toute l'interface (fenêtres, boutons, curseurs, barres, logo-titre) · v1.3 : la phase 2 est entièrement générée (tri du § 12.7 du guide : I02, I04, I06, I07, I08, A04, A19 image 2) · v1.2 : dossier `prompts-reference/` avec les 17 images à joindre, A12 + A14 validés, A19 corrigé (le panda ne porte la lanterne qu'à la dernière image), carte C06 retenue · v1.1 : statuts de la phase 2 mis à jour après le tri de 95 images (détail au § 12.6 du guide). Ce fichier ne contient que ce qu'il faut pour générer les images : les règles, puis un prompt complet par planche.
+**Version 2.13 — 9 décembre 2026** · Compagnon du `GUIDE-COMPLET-panda-aventurier.md` (v2.57). v2.13 : tri du § 12.18 (20 images) : **Roncemère MG01 complète** (D, E, I, J), **météo FX36 validée**, **Hulotte des averses MG02 complète**, **Phalène des fougères MG03 : concept et animations validés, reste le portrait J** (prompt réécrit avec la description du personnage) ; quatre images écartées (MG01-E avec tourbillon dessiné, planche de cristaux hors fiche, une attente et un avertissement de MG03) ; nouvelle référence R-MG03 (32 fichiers) ; deux leçons ajoutées ; premier portrait MG03-J écarté (crinière de pétales et antennes vert foncé ajoutées), prompt « MG03-J bis » plus précis. v2.12 : tri du § 12.17, **P14 + P15, EN41 et EN42 validés** ; Roncemère MG01 : concept et planche d'attente validés, prompts des trois planches restantes et du portrait réécrits pour son œil unique, nouvelle référence R-MG01 (31 fichiers). v2.11 : **fiches remises dans l'ordre de construction des niveaux** : dans chaque monde, les chapitres 2 à 5 sont rangés chapitre par chapitre (2 : deux ennemis et un mini-gardien ; 3 : météo et un mini-gardien ; 4 : un mini-gardien ; 5 : parallaxe et arène finale) ; la partie commune (interface, publication, bonus, tenues), qui ne bloque aucun niveau, passe après le monde 10 ; les 27 mini-gardiens à faire se demandent en une planche par ligne (quatre demandes au lieu d'une) ; ordre de génération écrit au § 4 ; **EN09 (Poupon-poulie) validé**, deux références de plus pour les concepts des mini-gardiens MG01 et MG07 (R-RONCEBULLE, R-POUPON : 30 fichiers). v2.10 : animations de MG06 refaites et validées (4 planches, une par ligne, § 12.15 du guide) : **le monde 2 n'a plus rien à générer**. v2.9 : suite du second tri (§ 12.15 du guide, 2 images de plus) : couche 4 de W02-16 et arène finale W02-17 validées ; pour le monde 2 il ne reste que la planche d'animations de MG06. v2.8 : second tri du 9 décembre (§ 12.15 du guide, 10 images de `last-assets/assets-09-12/new-series/`) : MG06 a son concept et son portrait, ses animations sont à refaire (le personnage avait changé) ; météo FX37 validée ; parallaxe W02-16, couches 1 à 3 validées, couche 4 à générer ; trois planches hors fiche écartées ; nouvelle référence R-MG06 ; les ennemis EN06 à EN08, les pièges P09 + P10 et les effets FX03 + FX04 sont en jeu (0.42.0). v2.7 : tri du 9 décembre (§ 12.14 du guide, 19 images de `last-assets/assets-09-12/`) : les grottes de cristal ont tous leurs ennemis du chapitre 1 (EN06 crabe-géode, EN07 luciole d'ombre, EN08 toupie de quartz), leurs pièges P09 + P10 et les effets FX03 + FX04 ; pour les chapitres 2 à 4, EN43, EN44 et les mini-gardiens MG04 et MG05 sont validés ; nouvelle référence R-LUCIOLE-OMBRE, à joindre au concept de MG06 ; une leçon ajoutée (sol dessiné dans une planche d'ennemi) · v2.6 : cartes C09 (îles-nuages), C10 (marais lunaire) et C11 (dunes chantantes) validées du premier coup avec la version 2 de leur prompt · v2.5 : cartes C09 à C11, version 2 des prompts anglais : positions des dix emplacements imposées et recompte demandé (le premier C09 n'en avait que neuf) · v2.4 : planches de Brindacier triées (§ 12.12 du guide) : B à J validées, E refaite avec le prompt « G03-E bis » (nouvelle référence R-BRINDACIER-VOL) : Brindacier est complet · v2.3 : Prismal complet (G02-B à G02-J validés) ; prompts anglais complets de Brindacier G03-B à G03-J · v2.2 : concepts G02-A (Prismal) et G03-A (Brindacier) validés ; références R-PRISMAL et R-BRINDACIER pour leurs planches B à J · v2.1 : chaque fiche porte en clair « ✅ DÉJÀ FAIT ET VALIDÉ » ou « ☐ À FAIRE », et la consigne 6 demande au générateur de ne jamais refaire une fiche validée · v2.0 : fichier réorganisé **par monde** pour l'objectif de 500 niveaux (guide § 8.4) : pour chaque monde, tout ce qu'il faut générer, dans l'ordre, avec un prompt complet par planche et le niveau qui en a besoin ; prompts complets des mondes 4 et 5 (jusqu'ici résumés) et des mondes 6 à 10 ; ennemis EN21 à EN60, gardiens G06 à G10, mini-gardiens MG01 à MG30, météo FX36 à FX45, pouvoirs FX31 à FX35, cœur du monde et arène finale de chaque monde · v1.9 : objectif de 500 niveaux sur dix mondes (guide § 8) : la carte globale C12 montre désormais dix contrées · v1.8 : deuxième tri de la phase 3 (§ 12.10 du guide, 31 images) : décor des grottes complet, décor du village perché complet, Éclatillon validé ; trois nouvelles références (R-VILLAGE, R-VILLAGE-FOND, R-CARTE) ; nouveaux prompts § 3.6 (cartes des mondes 2 et 3, voile de portail) ; trois leçons ajoutées · v1.7 : nouveau prompt O26, herse du rempart, pour remplacer la porte O14 du niveau 2 (§ 2.4) · v1.6 : icône d'application A03 validée, avec sa silhouette blanche pour les notifications (§ 12.9 du guide) · v1.5 : premier tri de la phase 3 (§ 12.8 du guide, 11 images des grottes de cristal) : terrain, plateformes, cristaux, portail et trois couches de parallaxe validés ; deux nouvelles références R-GROTTE et R-GROTTE-FOND ; prompts restants des grottes renforcés · v1.4 : § 2.11, treize prompts pour habiller toute l'interface (fenêtres, boutons, curseurs, barres, logo-titre) · v1.3 : la phase 2 est entièrement générée (tri du § 12.7 du guide : I02, I04, I06, I07, I08, A04, A19 image 2) · v1.2 : dossier `prompts-reference/` avec les 17 images à joindre, A12 + A14 validés, A19 corrigé (le panda ne porte la lanterne qu'à la dernière image), carte C06 retenue · v1.1 : statuts de la phase 2 mis à jour après le tri de 95 images (détail au § 12.6 du guide). Ce fichier ne contient que ce qu'il faut pour générer les images : les règles, puis un prompt complet par planche.
 
 ---
 
@@ -16,7 +16,7 @@
 
 ## 2. Mode d'emploi
 
-- **Organisation :** une partie « Commun à tous les mondes » (interface, publication, bonus, tenues), puis une partie par monde. Dans chaque monde : le chapitre 1 (niveaux 01 à 10 : décor, ennemis, pouvoir, objets, pièges, gardien, carte), puis les chapitres 2 à 5 (niveaux 11 à 50 : deux ennemis, trois mini-gardiens, météo, cœur du monde, arène finale). La ligne **Sert à** dit quel niveau a besoin de l'image : générer dans l'ordre des niveaux à construire.
+- **Organisation : l'ordre du fichier est l'ordre de génération.** Une partie par monde, dans l'ordre des mondes, puis la partie « Commun à tous les mondes » (interface, publication, bonus, tenues), qui ne bloque aucun niveau. Dans chaque monde : le chapitre 1 (niveaux 01 à 10 : décor, ennemis, pouvoir, objets, pièges, gardien, carte), puis les chapitres 2, 3, 4 et 5 l'un après l'autre (niveaux 11 à 50), chacun avec ce qu'il lui faut. Pour savoir quoi générer ensuite : la première fiche « ☐ À FAIRE » en descendant le fichier (ou la liste du § 4). La ligne **Sert à** dit quel niveau a besoin de l'image.
 - **Planches en plusieurs demandes :** quand une fiche contient plusieurs blocs de texte (planche A puis B, couches de parallaxe, concept puis animations), faire une demande par bloc, dans l'ordre, en joignant chaque fois ce qui est indiqué juste au-dessus.
 
 - Joindre les images listées sous **Joindre**, dans l'ordre indiqué : les prompts parlent de « la première » et de « la seconde » image jointe. Toutes ces images sont dans le dossier `prompts-reference/`, nommées par leur code (§ 3).
@@ -34,13 +34,19 @@
 - **Décors de grotte** : sans consigne, le générateur ajoute des lanternes allumées, des champignons dorés et des lianes vertes. Écrire « aucune lanterne, aucune lueur ambre, aucune plante verte » dans chaque prompt de décor des grottes.
 - **Kit validé = nouvelle référence** : dès que le terrain d'un monde est validé, le joindre à toutes les planches suivantes de ce monde (R-GROTTE pour les grottes) ; le style tient beaucoup mieux qu'avec une description.
 - **Village perché** : sans consigne, le générateur peint des toits bleus et des bannières violettes (neuf images écartées au tri du § 12.10). Écrire « toits de bardeaux cuivre, fanions pêche unis, aucun violet, aucun bleu vif » dans chaque prompt du village, et joindre R-VILLAGE.
-- **Parallaxe** : une couche par image, rien d'autre. Un panorama complet (ciel, arbres et sol fondus) ou une couche percée de trous transparents ne se découpe pas : la refuser et redemander la couche seule.
+- **Parallaxe** : une couche par image, rien d'autre. Un panorama complet (ciel, arbres et sol fondus) ou une couche percée de trous transparents ne se découpe pas : la refuser et redemander la couche seule. Une ouverture qui fait partie du sujet (le dessous d'un pont de roche, les baies d'une arche) n'est pas un trou : on y voit la couche du fond, c'est voulu. Vérifier le raccord gauche-droite en collant les deux bords : une silhouette qui change de hauteur d'un bord à l'autre se voit comme un trait.
+- **Planche d'animations d'un mini-gardien** : joindre le concept ne suffit pas, le générateur peut redessiner un autre animal (MG06 est revenu en insecte à pattes et abdomen de cristal au lieu de l'orbe de fourrure). Décrire aussi le personnage en toutes lettres dans le prompt, avec ce qu'il n'a pas. Refait ainsi, et en une planche par ligne (4, 4, 6 et 4 images), MG06 est revenu fidèle : toutes les fiches de mini-gardien à faire sont écrites ainsi (quatre demandes d'animations, la description du personnage reprise dans chacune). Les planches n'ont alors pas la même échelle entre elles (la ligne de 6 est dessinée plus petite) : c'est rattrapé à la découpe.
 - **Kit de terrain** : demander aussi les **deux extrémités** et le **dessous** ; sans eux, les blocs finissent en coupe nette dans le jeu.
+- **Sol dessiné dans une planche d'ennemi** : quand l'animation montre le sol (un animal qui creuse, qui s'enterre), joindre le kit de terrain du monde et nommer la matière du sol dans le prompt. Sans cela le générateur dessine de la terre brune, même dans les grottes violettes (EN44-B, tri du 9 déc.).
+- **Planche d'action qui tourne ou qui roule** (MG01-E) : écrire « aucun tourbillon, aucune traînée lumineuse, aucune feuille qui vole autour » ; sinon le générateur dessine l'effet dans la planche et double le nombre d'images (X25, tri du § 12.18).
+- **Portrait d'un mini-gardien** : le générateur « embellit » volontiers (crinière, couleurs changées, rendu plat). Décrire chaque partie avec sa couleur et dire ce qu'elle n'a pas (« sans pétales autour de la tête », « antennes vert-jaune unies, pas vert foncé ») ; premier MG03-J écarté (X29).
+- **Avertissement d'un mini-gardien** : écrire « reste de profil strict, inquiet et non en colère, sans ailes ni membres en plus » ; un essai de MG03-D est revenu de trois quarts, bouche ouverte de colère, avec deux ailes de trop (X28).
+- **Planche B d'un ennemi** : écrire « aucune lueur autour des ailes ni des antennes » pour les créatures lumineuses ; sinon un halo apparaît d'une planche à l'autre (EN07-B).
 - **Couleurs réservées** : le **rose** est la vigueur (lotus) ; le **violet-pourpre** signale un danger ; l'**ambre** est la lumière (lucioles, lanterne). Ne pas les utiliser ailleurs.
 
 ## 3. Références communes
 
-**Toutes les images à joindre sont réunies dans le dossier `prompts-reference/`** (26 fichiers, à côté de ce document). Chaque fichier commence par son code : il suffit de chercher le code indiqué sous **Joindre**. Ce sont des copies ; les originaux restent dans `references/`.
+**Toutes les images à joindre sont réunies dans le dossier `prompts-reference/`** (32 fichiers, à côté de ce document). Chaque fichier commence par son code : il suffit de chercher le code indiqué sous **Joindre**. Ce sont des copies ; les originaux restent dans `references/`.
 
 | Code | Fichier dans `prompts-reference/` | À joindre pour | Original (dans `references/`) |
 |---|---|---|---|
@@ -70,6 +76,12 @@
 | R-BRINDACIER | `R-BRINDACIER__G03_brindacier_concept_v2.png` | Planches G03-B à G03-J | `06-ennemis/G03_brindacier_concept_v2.png` |
 | R-CARTE-10 | `R-CARTE-10__C08_carte-village_16x9_v3.png` | Cartes C09 à C11 tant que le fond du monde n'existe pas : rendu et compte exact de dix emplacements | `02-objets-decors-ui/C08_carte-village_16x9_v3.png` |
 | R-BRINDACIER-VOL | `R-BRINDACIER-VOL__G03-C_brindacier_vol_8_v2.png` | G03-E bis : le vol validé, de profil strict, à garder dans le piqué | `06-ennemis/G03-C_brindacier_vol_8_v2.png` |
+| R-LUCIOLE-OMBRE | `R-LUCIOLE-OMBRE__EN07_luciole-ombre_A_face-profil-attente-abri_10_v2.png` | Concept du mini-gardien MG06 (grande luciole d'ombre) : la même créature, en géant | `06-ennemis/EN07_luciole-ombre_A_face-profil-attente-abri_10_v2.png` |
+| R-RONCEBULLE | `R-RONCEBULLE__EN01_roncebulle_avertissement-mise-a-l-abri_8_v2_detoure.png` | Concept du mini-gardien MG01 (Roncemère) : la mère des Roncebulles, la même créature en géant | `06-ennemis/EN01_roncebulle_avertissement-mise-a-l-abri_8_v2_detoure.png` |
+| R-POUPON | `R-POUPON__EN09_poupon-poulie_A_face-profil-attente-abri_10_v2.png` | Concept du mini-gardien MG07 (Grand Poupon-poulie) : la même créature en géant | `06-ennemis/EN09_poupon-poulie_A_face-profil-attente-abri_10_v2.png` |
+| R-MG06 | `R-MG06__MG06_grande-luciole-ombre_concept_v2.png` | Animations du mini-gardien MG06 : le concept validé, à garder trait pour trait | `06-ennemis/MG06_grande-luciole-ombre_concept_v2.png` |
+| R-MG01 | `R-MG01__MG01_roncemere_concept_v2_oeil-unique.png` | Animations et portrait du mini-gardien MG01 : le concept validé, à garder trait pour trait | `06-ennemis/MG01_roncemere_concept_v2_oeil-unique.png` |
+| R-MG03 | `R-MG03__MG03_phalene-fougeres_concept_v2.png` | Portrait du mini-gardien MG03 : le concept validé, à garder trait pour trait | `06-ennemis/MG03_phalene-fougeres_concept_v2.png` |
 
 **R-ENNEMI** désigne les deux images R-ENNEMI-1 puis R-ENNEMI-2, dans cet ordre.
 
@@ -92,9 +104,9 @@ Compte des fiches (une fiche = une ou plusieurs demandes) : « Validées » = �
 
 | Monde | Validées | À faire, chapitre 1 | À faire, chapitres 2 à 5 |
 |---|---|---|---|
-| Monde 1 — Forêt des lucioles (W01) | 45 | 1 | 8 |
-| Monde 2 — Grottes de cristal (W02) | 11 | 5 | 8 |
-| Monde 3 — Village perché (W03) | 9 | 5 | 8 |
+| Monde 1 — Forêt des lucioles (W01) | 51 | 0 | 3 |
+| Monde 2 — Grottes de cristal (W02) | 24 | 0 | 0 |
+| Monde 3 — Village perché (W03) | 10 | 4 | 8 |
 | Monde 4 — Îles-nuages (W04) | 1 | 19 | 8 |
 | Monde 5 — Marais lunaire (W05) | 1 | 17 | 8 |
 | Monde 6 — Dunes chantantes (W06) | 1 | 18 | 8 |
@@ -104,216 +116,24 @@ Compte des fiches (une fiche = une ou plusieurs demandes) : « Validées » = �
 | Monde 10 — Sanctuaire des lanternes perdues (W10) | 0 | 19 | 8 |
 | Commun (interface, publication, bonus, tenues) | 1 | 26 | — |
 
+### Ordre de génération : ce qu'il faut pour que tous les niveaux d'un monde soient faisables
 
----
+L'ordre est celui du fichier. Dans un monde, chaque chapitre demande ses images avant que ses dix niveaux puissent être construits.
 
-# Commun à tous les mondes
+1. **Monde 1 — Forêt des lucioles** : chapitres 2 et 3 complets → chapitre 4 : MG03 (reste le portrait « MG03-J bis ») → chapitre 5 : W01-16, W01-17.
+2. **Monde 2 — Grottes de cristal** : plus rien à générer, les 50 niveaux ont leurs images.
+3. **Monde 3 — Village perché** : chapitre 1 : EN10, EN11, EN12, P11 + P12 + P13 → chapitre 2 : EN45, EN46, MG07 → chapitre 3 : FX38, MG08 → chapitre 4 : MG09 → chapitre 5 : W03-16, W03-17.
+4. **Mondes 4 à 10**, l'un après l'autre : tout le chapitre 1 dans l'ordre du fichier (décor, ennemis, pouvoir et pièges, gardien ; la carte est déjà validée pour les mondes 4 à 6), puis les chapitres 2 à 5.
+5. **Commun** (interface, publication, voile de portail FX30, bonus, tenues) : ne bloque aucun niveau, à la fin du fichier.
 
-## C.1 Habillage complet de l'interface
+Le chapitre 1 du monde 1 n'a plus rien à générer.
 
-> **But :** que chaque écran (accueil, carte, pause, résultats, réglages, introduction) soit habillé d'images, et plus de simples rectangles dessinés par le code.
-> **Joindre R-UI à chaque demande** (et **R-ICONE** en seconde image quand c'est indiqué). Une planche par demande.
-> **Règles propres à l'interface :** matières bois miel, bronze et or ; lumière ambre ; fonds de fenêtre vert sapin sombre. Pas de rose (vigueur), pas de violet (danger), pas de bleu. Aucune étoile, aucun cœur, aucune pièce. Aucun texte : le jeu écrit lui-même les mots (16 langues).
-> **Pièces étirables (« 9-slice ») :** les ornements ne sont que dans les coins ; entre les coins, les bords sont droits et unis ; le centre est uni, sans dégradé ni motif. C'est ce qui permet d'étirer la pièce à toutes les tailles.
-
-**Déjà validé, à ne pas refaire :** boutons bois UI01 et UI02, cadres parchemin UI03, bandeaux verts UI04, lotus UI07, compteurs UI08, anneau UI10, pouvoir UI11, contrôles tactiles UI17, distinctions UI20, icônes I01 à I12, pastilles de carte C01 et C03.
-
-| Code | Contenu | Où dans le jeu | Statut |
-|---|---|---|---|
-| UI21 | Fenêtres sombres étirables | pause, résultats, réglages, carte | ☐ à faire |
-| UI22 | Frontons et plaques de titre | haut des fenêtres, titre du monde sur la carte | ☐ à faire |
-| UI23 | Bouton vedette « Jouer » | accueil, carte, « Niveau suivant » | ☐ à faire |
-| UI24 | Curseurs, interrupteurs, cases | réglages | ☐ à faire |
-| UI25 | Barre de progression | chargement | ☐ à faire |
-| UI26 | Touches de clavier et bulle d'action | aide en jeu, tableau des touches | ☐ à faire |
-| UI27 | Bandeau de récit et bulle de dialogue | introduction, panneaux, pierres-indices | ☐ à faire |
-| UI28 | Jauge du gardien | combat de Sylvandre | ☐ à faire |
-| UI29 | Ornements et séparateurs | toutes les fenêtres | ☐ à faire |
-| UI30 | Emblème de réussite et rosette de record | résultats | ☐ à faire |
-| UI31 | Luciole d'attente (animation) | chargements courts | ☐ à faire |
-| I13 | Icônes de fenêtre | fermer, valider, précédent, suivant, plus, moins, tourner l'écran | ☐ à faire |
-| A02 | Logo-titre « Red Panda & the Lost Lanterns » | accueil, chargement | ☐ à faire |
-
-#### UI21 — Fenêtres sombres étirables · ☐ À FAIRE
-```text
-L'image jointe montre les boutons de mon jeu de plateforme 2D mobile : bois miel cerclé de bronze, touches dorées, rendu 3D doux et lumineux. Reprends exactement ces matières et ce rendu, sans recopier son contenu, et ignore son fond. Crée trois cadres de fenêtre de jeu, du plus petit au plus grand (carré, rectangle moyen, grand rectangle paysage) : bordure épaisse en bois miel sculpté, doublée d'un fin liseré de bronze doré, coins arrondis ornés chacun d'une petite feuille dorée en relief ; intérieur rempli d'un vert sapin sombre parfaitement uni, mat, sans dégradé, sans motif et sans reflet. Les ornements sont uniquement dans les quatre coins : entre les coins, les bords sont parfaitement droits et unis, pour que le cadre puisse être étiré. Vu de face. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre portée, pas de texte, pas de chiffres, pas de logo.
-```
-
-#### UI22 — Frontons et plaques de titre · ☐ À FAIRE
-```text
-L'image jointe montre les boutons de mon jeu de plateforme 2D mobile : bois miel cerclé de bronze, touches dorées, rendu 3D doux et lumineux. Reprends exactement ces matières et ce rendu, sans recopier son contenu, et ignore son fond. Ligne 1 : trois frontons décoratifs à poser au sommet d'une fenêtre, symétriques : une petite lanterne dorée allumée entourée de deux rameaux de feuilles ; une feuille dorée seule entre deux volutes de bois ; un rameau de feuilles avec deux lucioles ambre. Ligne 2 : trois plaques de titre vides en bois miel cerclé de bronze, de largeurs croissantes, suspendues par deux petites lianes, bords droits et centre uni pour pouvoir y écrire un titre. Vu de face. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre portée, pas de texte, pas de chiffres, pas de logo.
-```
-
-#### UI23 — Bouton vedette · ☐ À FAIRE
-```text
-L'image jointe montre les boutons de mon jeu de plateforme 2D mobile : bois miel cerclé de bronze, touches dorées, rendu 3D doux et lumineux. Reprends exactement ces matières et ce rendu, sans recopier son contenu, et ignore son fond. Crée un grand bouton vedette, plus précieux que les boutons de l'image jointe : forme de pilule large, surface or ambré lumineuse légèrement bombée, cerclage de bronze sculpté, une petite feuille dorée à chaque extrémité, centre uni et vide pour y écrire un mot. Quatre états alignés sur une ligne, même taille : normal ; pressé (enfoncé, plus sombre) ; sélectionné (halo ambre lumineux tout autour) ; désactivé (gris pierre, sans éclat). Les ornements sont aux extrémités seulement : le milieu du bouton est droit et uni, pour pouvoir l'étirer. Vu de face. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre portée, pas de texte, pas de chiffres, pas de logo.
-```
-
-#### UI24 — Curseurs, interrupteurs et cases · ☐ À FAIRE
-```text
-L'image jointe montre les boutons de mon jeu de plateforme 2D mobile : bois miel cerclé de bronze, touches dorées, rendu 3D doux et lumineux. Reprends exactement ces matières et ce rendu, sans recopier son contenu, et ignore son fond. Crée les pièces de réglage d'un menu, bien séparées. Ligne 1 : une longue rainure de curseur vide en bois sombre cerclée de bronze, extrémités arrondies, milieu droit et uni ; dessous, la même rainure remplie de lumière ambre. Ligne 2 : une poignée de curseur ronde en bronze doré avec une petite feuille en relief, en deux états (normal, pressée). Ligne 3 : un interrupteur à glissière en bois et bronze, en deux états (éteint : pastille à gauche, fond sombre ; allumé : pastille à droite, fond ambre lumineux). Ligne 4 : une case à cocher carrée arrondie vide, la même cochée d'une feuille dorée ; un bouton d'option rond vide, le même avec un point ambre lumineux. Vu de face. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre portée, pas de texte, pas de chiffres, pas de logo.
-```
-
-#### UI25 — Barre de progression · ☐ À FAIRE
-```text
-L'image jointe montre les boutons de mon jeu de plateforme 2D mobile : bois miel cerclé de bronze, touches dorées, rendu 3D doux et lumineux. Reprends exactement ces matières et ce rendu, sans recopier son contenu, et ignore son fond. Crée une barre de progression de chargement en trois pièces séparées, l'une sous l'autre : 1) une longue rainure vide en bois sombre cerclée de bronze, extrémités arrondies, milieu droit et uni ; 2) son remplissage seul, un long ruban de lumière ambre dorée aux extrémités arrondies, de la même longueur ; 3) deux petites lanternes de bronze à poser au bout de la barre, de même taille : l'une éteinte, l'autre allumée d'une lumière ambre. Vu de face. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre portée, pas de texte, pas de chiffres, pas de logo.
-```
-
-#### UI26 — Touches de clavier et bulle d'action · ☐ À FAIRE
-```text
-L'image jointe montre les boutons de mon jeu de plateforme 2D mobile : bois miel cerclé de bronze, touches dorées, rendu 3D doux et lumineux. Reprends exactement ces matières et ce rendu, sans recopier son contenu, et ignore son fond. Ligne 1 : trois touches de clavier vides en bois clair cerclé de bronze, légèrement bombées, vues de face : une touche carrée, une touche large (deux fois plus large), une touche très longue (barre d'espace) ; centre uni pour y écrire une lettre. Ligne 2 : les trois mêmes touches enfoncées, plus sombres. Ligne 3 : une bulle d'action vide en bois miel cerclée de bronze, forme de pilule avec une petite pointe vers le bas au milieu, bords droits et centre uni ; et la même bulle avec un liseré ambre lumineux. Vu de face. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre portée, pas de texte, pas de chiffres, pas de logo.
-```
-
-#### UI27 — Bandeau de récit et bulle de dialogue · ☐ À FAIRE
-```text
-L'image jointe montre les boutons de mon jeu de plateforme 2D mobile : bois miel cerclé de bronze, touches dorées, rendu 3D doux et lumineux. Reprends exactement ces matières et ce rendu, sans recopier son contenu, et ignore son fond. Ligne 1 : un long bandeau de récit vide pour raconter une histoire : parchemin crème déroulé à l'horizontale, enroulé sur deux baguettes de bois miel à embouts de bronze à gauche et à droite, bord haut et bord bas droits, centre uni. Ligne 2 : deux bulles de dialogue vides en parchemin crème bordé d'un fin liseré de bronze, coins arrondis : l'une avec une petite pointe en bas à gauche, l'autre avec une petite pointe en bas à droite ; bords droits et centre uni. Aucune écriture, aucun symbole sur le parchemin. Vu de face. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre portée, pas de texte, pas de chiffres, pas de logo.
-```
-
-#### UI28 — Jauge du gardien · ☐ À FAIRE
-```text
-L'image jointe montre les boutons de mon jeu de plateforme 2D mobile : bois miel cerclé de bronze, touches dorées, rendu 3D doux et lumineux. Reprends exactement ces matières et ce rendu, sans recopier son contenu, et ignore son fond. Crée la jauge d'un gardien à apaiser, en pièces séparées. Ligne 1 : une plaque horizontale en bois miel sculpté cerclée de bronze, ornée d'un rameau de feuilles à chaque extrémité, avec à gauche un espace uni pour écrire un nom et à droite trois alvéoles rondes vides alignées. Ligne 2 : deux petits relais de lumière ronds à poser dans les alvéoles, de même taille : l'un éteint (verre sombre, bronze terni), l'autre allumé (cœur de lumière ambre dorée, petit halo). Vu de face. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre portée, pas de texte, pas de chiffres, pas de logo.
-```
-
-#### UI29 — Ornements et séparateurs · ☐ À FAIRE
-```text
-L'image jointe montre les boutons de mon jeu de plateforme 2D mobile : bois miel cerclé de bronze, touches dorées, rendu 3D doux et lumineux. Reprends exactement ces matières et ce rendu, sans recopier son contenu, et ignore son fond. Crée une planche de petits ornements de menu, bien séparés, tous en bronze doré et feuilles : 1) un long séparateur horizontal très fin, avec une petite feuille dorée au centre et des extrémités qui s'affinent ; 2) le même avec une petite lanterne au centre ; 3) deux ornements d'angle en rameau de feuilles, l'un pour le coin haut gauche, l'autre pour le coin haut droit ; 4) trois puces de liste : une petite feuille dorée, une petite luciole ambre, un petit point de bronze ; 5) une guirlande horizontale de petites lanternes suspendues à une liane, régulière et répétable de gauche à droite. Vu de face. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre portée, pas de texte, pas de chiffres, pas de logo.
-```
-
-#### UI30 — Emblème de réussite et rosette de record · ☐ À FAIRE
-```text
-L'image jointe montre les boutons de mon jeu de plateforme 2D mobile : bois miel cerclé de bronze, touches dorées, rendu 3D doux et lumineux. Reprends exactement ces matières et ce rendu, sans recopier son contenu, et ignore son fond. Crée trois emblèmes de fin de niveau, de même taille, sans aucune étoile ni trophée : 1) une couronne de feuilles dorées ouverte en haut, avec une petite lanterne allumée au centre ; 2) une rosette de ruban vert mousse à cœur de bronze orné d'une feuille dorée, avec deux pans de ruban qui pendent (« nouveau record ») ; 3) un médaillon de bronze entouré de trois lucioles ambre (« sans dégât »). Vu de face. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre portée, pas de texte, pas de chiffres, pas de logo.
-```
-
-#### UI31 — Luciole d'attente · ☐ À FAIRE
-**Joindre :** R-FX (à la place de R-UI). Effet lumineux : fond noir.
-```text
-L'image jointe montre les effets lumineux de mon jeu de plateforme 2D ; reprends leur rendu (lumière ambre dorée, douce). Crée une planche d'animation de huit images, alignées sur une ligne, cases de même taille : une petite luciole ambre qui tourne en rond en laissant une courte traînée de lumière, comme l'aiguille d'une horloge. Image 1 : la luciole à 12 heures ; image 2 : à 1 h 30 ; image 3 : à 3 heures ; image 4 : à 4 h 30 ; image 5 : à 6 heures ; image 6 : à 7 h 30 ; image 7 : à 9 heures ; image 8 : à 10 h 30. Même cercle, même centre dans chaque case. Fond noir uni, pas de texte, pas de logo.
-```
-
-#### I13 — Icônes de fenêtre · ☐ À FAIRE
-**Joindre :** R-ICONE
-```text
-L'image jointe montre les boutons tactiles de mon jeu de plateforme 2D mobile, avec des symboles dorés en relief. Sers-t'en comme référence de style pour les symboles (simples, arrondis, dorés en relief), sans recopier les boutons, et ignore son fond. Crée une planche d'icônes, chacune sur une petite pastille ronde en bois miel cerclée de bronze, avec un symbole simple ambre doré en relief, toutes à la même taille, alignées en grille régulière : une croix de fermeture, une coche de validation, une flèche vers la gauche, une flèche vers la droite, un signe plus, un signe moins, un téléphone avec une flèche courbe qui indique de le tourner à l'horizontale. Symboles très lisibles même à 48 pixels, sans aucun texte, lettre ni chiffre. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de logo.
-```
-
-#### A02 — Logo-titre · ☐ À FAIRE
-**Joindre :** R-UI puis R-ILLU. **Seule exception à la règle « pas de texte » :** le titre doit être écrit, lettre pour lettre. Vérifier l'orthographe à la réception ; régénérer à la moindre lettre fausse.
-```text
-La première image jointe montre les matières de l'interface de mon jeu de plateforme 2D (bois miel, bronze, or) ; la seconde est une illustration du jeu. Reprends ces matières et cette lumière. Crée le logo-titre du jeu, sur deux lignes centrées. Ligne 1, en très grandes lettres : « Red Panda ». Ligne 2, en lettres deux fois plus petites : « & the Lost Lanterns ». Écris ces mots exactement, lettre pour lettre, sans rien ajouter. Lettres rondes et épaisses, très lisibles, en or ambré bombé avec un contour de bois brun foncé ; une petite lanterne dorée allumée suspendue au bout de la dernière lettre de « Panda », et deux petites feuilles dorées de part et d'autre de la seconde ligne. Aucun personnage, aucun décor, aucun cadre. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre portée.
-```
-
-**Dans la partie « Publication » (C.2), deux prompts touchent aussi l'interface :** A01 (emblème sans texte) et A03 (icône d'application).
-
-
-## C.2 Publication
-
-> Joindre **R-PANDA** (et **R-ILLU** pour le style).
-
-### A01 — Logo · ☐ À FAIRE
-```text
-Pour mon jeu de plateforme 2D « Panda aventurier », crée un emblème de logo sans aucun texte : une petite lanterne dorée et une feuille jaune entrelacées, silhouette simple, originale et lisible même en petit, rendu 3D doux et chaleureux. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de lettres.
-```
-
-### A03 — Icône d'application · ✅ DÉJÀ FAIT ET VALIDÉ
-> ✅ **Déjà fait et validé — ne pas regénérer.** Le prompt est gardé pour mémoire, au cas où il faudrait refaire la planche.
-**Résultat (tri du 8 déc. 2026, § 12.9) :** `05-illustrations/A03_icone-application_v2.png` (icône du jeu depuis la 0.6.0) et `A03_icone-notification_silhouette-blanche_v2.png` (silhouette blanche pour la barre d'état des notifications).
-```text
-L'image jointe montre le héros de mon jeu, un petit panda roux en peluche : reprends STRICTEMENT son visage, ses couleurs et ses lunettes d'aviateur relevées sur le front. Crée une icône d'application carrée : la tête du panda souriant, de face, sur un fond vert forêt avec une lueur dorée douce, lisible à 48 pixels, avec une marge de sécurité tout autour pour un masque rond. Pas de texte, pas de logo.
-```
-
-### A23 — Image de partage · ☐ À FAIRE
-```text
-La première image jointe montre le héros de mon jeu, un petit panda roux en peluche : reprends STRICTEMENT ce personnage. La seconde est une illustration du jeu : reprends son style peint. Crée une image de partage au format 1200 × 630 : le panda en vol plané, bras ouverts et queue déployée, au-dessus de la forêt des lucioles au crépuscule ; un grand espace libre à droite pour un titre. Pas de texte, pas de logo.
-```
-
-### M08 — Poses promotionnelles · ☐ À FAIRE
-```text
-L'image jointe montre le héros de mon jeu, un petit panda roux en peluche : reprends STRICTEMENT ce personnage (couleurs, proportions, accessoires, UNE SEULE lanterne). Crée deux illustrations séparées du panda en pied, vue trois quarts face : 1) il salue de la main avec un grand sourire ; 2) en explorateur, il tient sa lanterne en l'air et regarde au loin. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
-```
-
-### C12 — Carte des dix contrées · ☐ À FAIRE (à générer après validation des mondes W06 à W10, guide § 8.1)
-**Joindre :** R-ILLU
-```text
-L'image jointe est une illustration de mon jeu de plateforme 2D ; reprends son style peint et ses couleurs, sans recopier sa composition. Crée une carte globale illustrée vue de haut, format paysage 16:9, de dix contrées reliées par un sentier qui serpente de l'une à l'autre : la forêt des lucioles, les grottes de cristal, le village perché dans les arbres, les îles-nuages, le marais lunaire, des dunes de sable doré avec une oasis, des cimes enneigées, une lagune de coraux roses, un volcan endormi aux forges éteintes, et tout au bout un sanctuaire ivoire et or pâle rempli de lanternes éteintes. Aucun texte, aucun personnage, pas de logo, pas d'étoile.
-```
-
-
-## C.3 Portail de tous les mondes
-
-### FX30 — Voile de portail, ouverture et boucle · ☐ À FAIRE
-**Sert à :** la fin de chaque niveau, dans tous les mondes. Une seule planche : le voile est blanc doré, le jeu le teinte selon le monde et le pose dans le cadre du portail (W02-12, W03-12, W04-12…).
-**Joindre :** R-FX
-```text
-L'image jointe montre des effets lumineux de mon jeu de plateforme 2D sur fond noir ; sers-t'en comme référence de style, sans recopier ses images. Sur un fond noir uni parfait, sans aucun dégradé, crée une planche de 12 images en grille de 4 colonnes sur 3 lignes : un voile de lumière en forme d'arche (bas plat, haut arrondi, un peu plus haut que large), identique en taille et en position dans chaque case, sans aucun cadre autour. Images 1 à 3 : le voile s'allume, d'un point au centre jusqu'à remplir l'arche. Images 4 à 12 : le voile ondule doucement en boucle, avec de fines volutes qui montent ; la dernière image s'enchaîne avec la quatrième. Lumière blanc doré très pâle, presque blanche, pour pouvoir être teintée ensuite. Pas de flash, pas de cercle plein, pas de cadre, pas de texte, pas de logo.
-```
-
-
-## C.4 Bonus, emblèmes et effets communs
-
-### O15 + O16 — Emblèmes et souvenirs · ☐ À FAIRE
-**Joindre :** R-BOIS
-```text
-L'image jointe montre un objet en bois et bronze de mon jeu de plateforme 2D ; sers-t'en comme référence de style, et ignore son fond. Ligne 1 : cinq emblèmes de clé originaux sur des médaillons de bronze, sans aucune forme de clé connue : une feuille, un cristal, un engrenage, un nuage, un croissant de lune. Ligne 2 : cinq petites reliques posées : un gland doré, une géode miniature, un rouage gravé, une plume de nuage, une perle de lune. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
-```
-
-### O19 à O22 — Bonus · ☐ À FAIRE
-**Joindre :** R-BOIS
-```text
-L'image jointe montre un objet de mon jeu de plateforme 2D ; sers-t'en comme référence de style, et ignore son fond. Ligne 1 : quatre objets à ramasser qui flottent, à la même taille : un aimant en fer à cheval en cuivre décoré de fleurs, une bulle de feuille translucide, une paire d'ailes faites de feuilles, deux lucioles enlacées. Ligne 2 : les mêmes quatre objets en version icône, chacun sur une pastille ronde de bois cerclée de bronze. Pas d'étoile, pas de champignon, pas de cœur. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
-```
-
-### O15 + O16 (mondes 6 à 10) — Emblèmes et souvenirs · ☐ À FAIRE
-**Sert à :** clés et souvenirs des mondes 6 à 10
-**Joindre :** R-BOIS
-```text
-L'image jointe montre un objet en bois et bronze de mon jeu de plateforme 2D ; sers-t'en comme référence de style, et ignore son fond. Ligne 1 : cinq emblèmes de clé originaux sur des médaillons de bronze, sans aucune forme de clé connue : une dune ondulée, un flocon arrondi, une branche de corail, une enclume, une lanterne. Ligne 2 : cinq petites reliques posées : une fiole de sable doré, une plume de givre, un coquillage nacré, une braise dans un écrin de basalte, une mèche de lanterne dorée. Aucune étoile. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
-```
-
-### FX18 à FX21, FX24, FX26 + FX27 — Effets des bonus et de la météo commune · ☐ À FAIRE
-**Joindre :** R-FX. Une planche par ligne : remplacer `[EFFET]`.
-
-| Effets | `[EFFET]` | Statut |
-|---|---|---|
-| FX18 + FX19 | ligne 1 : 6 images d'arcs fins dorés d'un aimant qui attirent de petites lumières ; ligne 2 : 6 images d'apparition d'une bulle de feuille translucide, puis 4 images où elle éclate en petites feuilles | ☐ à faire |
-| FX20 + FX21 | ligne 1 : 6 images d'une brise de feuilles qui tourbillonne ; ligne 2 : 6 images de deux petites lucioles qui tournent l'une autour de l'autre | ☐ à faire |
-| FX24 | quatre lignes de six sprites de météo isolés : gouttes de pluie, flocons de neige, pétales, feuilles | ☐ à faire |
-| FX26 + FX27 | ligne 1 : 6 images d'une éclaboussure d'eau et de gouttes ; ligne 2 : six petites poussières et graines flottantes isolées | ☐ à faire |
-
-```text
-L'image jointe montre des effets lumineux de mon jeu de plateforme 2D sur fond noir ; sers-t'en comme référence de style, sans recopier ses images. Sur un fond noir uni parfait, sans aucun dégradé, grille régulière, effet centré au même endroit dans chaque case : [EFFET]. Pas de flash, pas de cercle plein, pas de texte, pas de logo.
-```
-
-## C.5 Tenues, saisons et accessoires
-
-
-> Joindre **R-PANDA**.
-
-### T01 — Variantes de couleur · ☐ À FAIRE
-```text
-L'image jointe montre le héros de mon jeu, un petit panda roux en peluche : reprends STRICTEMENT ce personnage, ses proportions et son rendu. Crée trois versions côte à côte de la même pose debout de profil tournée vers la droite, identiques sauf la couleur du foulard : bleu, rouge, violet. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
-```
-
-### T05 — Tenues thématiques · ☐ À FAIRE (une par demande)
-Remplacer `[TENUE]` par : botaniste · minéralogiste · artisan · navigateur du ciel · veilleur lunaire · nomade des dunes · alpiniste · plongeur · forgeron · gardien des lanternes.
-```text
-L'image jointe montre le héros de mon jeu, un petit panda roux en peluche : reprends STRICTEMENT ce personnage, sa silhouette, ses proportions et son rendu. Habille-le en [TENUE] en ajoutant quelques accessoires adaptés, sans changer sa forme, et garde UNE SEULE lanterne à la sacoche. Pose debout de profil strict tournée vers la droite. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
-```
-
-### S01 à S09 — Événements saisonniers · ☐ À FAIRE (un par événement)
-```text
-Pour l'événement saisonnier [NOM DE L'ÉVÉNEMENT] de mon jeu de plateforme 2D au rendu 3D doux, crée une planche avec : six accessoires de décor isolés sur le thème, trois icônes rondes, un bandeau vierge sans texte, et un portrait du panda roux de l'image jointe (reprends STRICTEMENT le personnage) costumé pour l'occasion. Motifs originaux. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
-```
-
-### M06 — Accessoires séparés · ☐ À FAIRE
-```text
-L'image jointe montre le héros de mon jeu, un petit panda roux en peluche. Crée une planche de huit accessoires de ce personnage, SANS le personnage, vus de face, grille de 4 colonnes sur 2 lignes, mêmes couleurs et matières que sur l'image : lunettes d'aviateur bronze à verres turquoise avec leur sangle, foulard vert mousse à petite feuille jaune brodée, tunique crème courte, ceinture de cuir brun à boucle dorée, sacoche de cuir brun, petite lanterne dorée allumée, paire de gants brun chocolat, paire de pieds brun chocolat. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
-```
 
 ---
 
 # Monde 1 — Forêt des lucioles (W01)
 
-> **État au 8 décembre 2026 :** tout le chapitre 1 est généré et validé (guide § 12.6 et § 12.7), sauf le mur cassable et la trappe (P14 + P15) demandés par W01-08. Seule réserve : l'icône « classement » d'I06 et le trophée « réussites » portent une étoile, interdite ; à refaire seulement si on les utilise, en demandant « un trophée à feuille, sans étoile ».
+> **État au 8 décembre 2026 :** tout le chapitre 1 est généré et validé (guide § 12.6 et § 12.7), y compris, depuis le 9 décembre, le mur cassable et la trappe (P14 + P15, guide § 12.17 ; pas encore en jeu). Seule réserve : l'icône « classement » d'I06 et le trophée « réussites » portent une étoile, interdite ; à refaire seulement si on les utilise, en demandant « un trophée à feuille, sans étoile ».
 
 ## 1.1 Chapitre 1 (W01-01 à W01-10) — ✅ déjà fait et validé
 
@@ -735,9 +555,11 @@ Remplacer `[SCÈNE]` successivement par :
 La première image jointe montre le héros de mon jeu, un petit panda roux en peluche : reprends STRICTEMENT ce personnage s'il apparaît dans la scène (pelage orange cuivré doux, pas rouge vif), mais ne dessine sa lanterne que si la scène le dit. La seconde est une illustration du jeu : reprends son style peint et ses couleurs. Crée une illustration d'introduction au format paysage 16:9 : [SCÈNE]. Ambiance de conte doux, lumière chaude. Pas de texte, pas de logo.
 ```
 
-## 1.2 Chapitre 1 — encore à faire
+## 1.2 Chapitre 1 — mur cassable et trappe (dernière fiche, validée le 9 décembre)
 
-### P14 + P15 — Mur cassable et trappe · ☐ À FAIRE
+### P14 + P15 — Mur cassable et trappe · ✅ DÉJÀ FAIT ET VALIDÉ (avec réserve)
+> ✅ **Déjà fait et validé — ne pas regénérer.** Le prompt est gardé pour mémoire, au cas où il faudrait refaire la planche.
+**Résultat (tri du 9 déc. 2026, § 12.17 du guide) :** `02-objets-decors-ui/P14-P15_mur-cassable-trappe_9_v2_terre-sous-trappe-images-2-3.png`. Mur : intact, fissuré (fissures ambre), six débris. Trappe : 6 images, charnière à gauche. Réserve : sur les images 2 et 3 de la trappe, la terre est encore dessinée sous le battant (le trou n'apparaît qu'à l'image 4) ; à la découpe, effacer cette terre ou passer de l'image 1 à l'image 4.
 **Sert à :** W01-08 (murs fissurés à briser en roulade) et passages secrets
 **Joindre :** R-SOL
 ```text
@@ -748,9 +570,13 @@ L'image jointe est le terrain de mon jeu de plateforme 2D, vu strictement de pro
 
 > Les chapitres 2 (crépuscule) et 4 (nuit) n'ont pas de décor à eux : le jeu teinte le décor de jour (guide § 8.4). Il faut deux ennemis de plus, trois mini-gardiens, la météo du chapitre 3 et le décor du cœur du monde pour le chapitre 5.
 
-#### Ennemis du chapitre 2
+Un mini-gardien se génère en six demandes, dans cet ordre : A concept, puis quatre planches d'animations d'une seule ligne chacune (B attente, D avertissement, E action, I apaisement), puis J portrait. Une planche par ligne : demandées toutes ensemble sur une seule image, les 18 poses reviennent avec un autre personnage (MG06, guide § 12.15). Deux fois la taille du panda environ.
 
-#### EN41 — Hérisson de bogues · A ☐ · B ☐ · ☐ À FAIRE
+### Chapitre 2 (W01-11 à W01-20) — crépuscule : deux ennemis, un mini-gardien
+
+#### EN41 — Hérisson de bogues · ✅ DÉJÀ FAIT ET VALIDÉ (planches A et B)
+> ✅ **Déjà fait et validé — ne pas regénérer.** Le prompt est gardé pour mémoire, au cas où il faudrait refaire la planche.
+**Résultat (tri du 9 déc. 2026, § 12.17 du guide) :** `06-ennemis/EN41_herisson-bogues_A_face-profil-attente-abri_10_v2.png` et `06-ennemis/EN41_herisson-bogues_B_boule-roulade_6_v2.png`. La boule (images 4 et 5 de la planche B) se fait tourner par le jeu. Un premier essai de planche B (24 poses, traits de vitesse et feuilles volantes dessinés) est écarté (`X24_…`) ; sa première ligne, 8 images de marche, reste récupérable si le jeu a besoin d'une marche.
 **Sert à :** chapitre 2 (W01-11 à W01-20) et suivants
 **Planche A — joindre :** R-ENNEMI (les deux images), puis R-SOL pour les matières du monde
 ```text
@@ -761,7 +587,9 @@ Les deux premières images jointes montrent des ennemis de mon jeu de plateforme
 La première image jointe est la planche validée de Hérisson de bogues, un ennemi de mon jeu de plateforme 2D : reprends exactement ce personnage, ses couleurs, ses proportions et son rendu. Vu strictement de profil, tourné vers la droite, même taille et même ligne de sol invisible dans chaque case, grille régulière : 6 images : il se roule en boule (avertissement), puis roule vers l'avant. Aucun effet, aucun trait de mouvement, aucun symbole dessiné. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
 ```
 
-#### EN42 — Corbeau de brindilles · A ☐ · B ☐ · ☐ À FAIRE
+#### EN42 — Corbeau de brindilles · ✅ DÉJÀ FAIT ET VALIDÉ (planches A et B)
+> ✅ **Déjà fait et validé — ne pas regénérer.** Le prompt est gardé pour mémoire, au cas où il faudrait refaire la planche.
+**Résultat (tri du 9 déc. 2026, § 12.17 du guide) :** `06-ennemis/EN42_corbeau-brindilles_A_face-profil-attente-abri_10_v2.png` et `06-ennemis/EN42_corbeau-brindilles_B_vol-pique_6_v2.png`. Planche B : le piqué est dessiné dans la planche (l'image 4 est 60 px plus bas) ; à la découpe, centrer chaque image sur le corps, la trajectoire est donnée par le jeu.
 **Sert à :** chapitre 2 (W01-11 à W01-20) et suivants
 **Planche A — joindre :** R-ENNEMI (les deux images), puis R-SOL pour les matières du monde
 ```text
@@ -772,63 +600,110 @@ Les deux premières images jointes montrent des ennemis de mon jeu de plateforme
 La première image jointe est la planche validée de Corbeau de brindilles, un ennemi de mon jeu de plateforme 2D : reprends exactement ce personnage, ses couleurs, ses proportions et son rendu. Vu strictement de profil, tourné vers la droite, même taille et même ligne de sol invisible dans chaque case, grille régulière : 6 images de vol qui pique puis remonte. Aucun effet, aucun trait de mouvement, aucun symbole dessiné. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
 ```
 
-#### Mini-gardiens (fins des chapitres 2, 3 et 4)
-
-Lots allégés d'un mini-gardien (guide § 9.2) : A concept, puis une planche B + D + E + I et un portrait J. Deux fois la taille du panda environ.
-
-#### MG01 — Roncemère · A ☐ · B-D-E-I ☐ · J ☐ · ☐ À FAIRE
+#### MG01 — Roncemère · ✅ DÉJÀ FAIT ET VALIDÉ (concept, animations en 4 planches et portrait)
+> ✅ **Tout est validé (tris du 9 déc. 2026, § 12.17 et § 12.18 du guide) — ne rien regénérer :** `06-ennemis/MG01_roncemere_concept_v2_oeil-unique.png` (référence **R-MG01**), `MG01-B_roncemere_attente_4_v2.png`, `MG01-D_roncemere_avertissement_4_v2.png`, `MG01-E_roncemere_roulade_8_v2_plus-petite.png` (dessinée 1,85 fois plus petite : rattrapé à la découpe), `MG01-I_roncemere_apaisement_4_v2.png`, `MG01-J_roncemere_portrait_v2.png`. La Roncemère a **un seul grand œil ambré et pas de bouche** (parti confirmé par l'auteur).
 **Sert à :** fin du chapitre 2 (W01-20)
-**Concept — joindre :** R-PANDA, puis R-ENNEMI-1
+**Concept — joindre :** R-PANDA, puis R-ENNEMI-1, puis R-RONCEBULLE (la Roncebulle validée : la Roncemère est sa mère, la même créature en géant)
 ```text
-La première image jointe montre le héros de mon jeu de plateforme 2D, un petit panda roux en peluche ; la seconde montre un ennemi escargot de mousse. Sers-t'en uniquement comme références d'échelle et de rendu 3D doux, peluche et feutré, avec une lumière venant du haut à gauche ; ne dessine ni le panda ni l'escargot, et ignore leur fond. Crée un mini-gardien du monde de la forêt des lucioles, Roncemère : énorme boule de ronces vivante couronnée de petites fleurs blanches, mère des Roncebulles, épines arrondies teintées pourpre, environ deux fois plus haut que le panda roux. Désorienté et triste plutôt que méchant, doux et lisible. Montre trois vues côte à côte à la même échelle, posées sur la même ligne de sol invisible : de face, de profil strict tourné vers la droite, et de trois quarts. Aucune lueur ni effet lumineux dessiné hors de son corps. Aucune ressemblance avec un personnage de Nintendo ou de Sega. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
+La première image jointe montre le héros de mon jeu de plateforme 2D, un petit panda roux en peluche ; la seconde montre un ennemi escargot de mousse. Sers-t'en uniquement comme références d'échelle et de rendu 3D doux, peluche et feutré, avec une lumière venant du haut à gauche ; ne dessine ni le panda ni l'escargot, et ignore leur fond. La troisième image jointe montre la Roncebulle, un petit ennemi déjà validé du même monde : le mini-gardien est sa mère, en géant ; reprends ses feuilles vertes posées en écailles, ses petites baies orangées et son œil ambré, sans recopier ses poses. Crée un mini-gardien du monde de la forêt des lucioles, Roncemère : énorme boule de ronces vivante couronnée de petites fleurs blanches, mère des Roncebulles, épines arrondies teintées pourpre, environ deux fois plus haut que le panda roux. Désorienté et triste plutôt que méchant, doux et lisible. Montre trois vues côte à côte à la même échelle, posées sur la même ligne de sol invisible : de face, de profil strict tourné vers la droite, et de trois quarts. Aucune lueur ni effet lumineux dessiné hors de son corps. Aucune ressemblance avec un personnage de Nintendo ou de Sega. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
 ```
-**Animations — joindre :** le concept de Roncemère validé
+**Animations — quatre demandes, une planche par ligne. Joindre à chacune :** R-MG01 (le concept validé)
+1. ✅ planche B, attente (validée, ne pas refaire) :
 ```text
-L'image jointe est le concept de Roncemère, un mini-gardien de mon jeu de plateforme 2D. Garde exactement ce personnage, ses proportions, ses couleurs et son rendu peluche feutré. Vu strictement de profil, tourné vers la droite, même taille et même ligne de sol invisible dans chaque case, grille régulière de 4 lignes : ligne 1 : 4 images d'attente en boucle ; ligne 2 : 4 images d'avertissement clair avant son action ; ligne 3 : 8 images de roulade vers la droite (une fleur repère à midi, 1 h 30, 3 h… jusqu'à 10 h 30) ; ligne 4 : 4 images d'apaisement, il se calme, ferme les yeux et sourit. Aucune lueur ni effet dessiné hors de son corps. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
+L'image jointe est le concept de Roncemère, un mini-gardien de mon jeu de plateforme 2D ; sa vue du milieu le montre de profil. Garde exactement ce personnage, ses proportions, ses couleurs et son rendu peluche feutré : énorme boule de feuilles vertes posées en écailles, couronnée de deux fleurs blanches à cœur jaune, semée de baies orangées, hérissée de grosses épines courbes pourpres, deux petits pieds verts, et un seul grand œil ambré, sans bouche. Ne lui ajoute ni second œil, ni bouche, ni bras. Ne le transforme pas en un autre personnage et n'ajoute rien qu'il n'a pas sur le concept. Vu strictement de profil, tourné vers la droite, une seule ligne de 4 sprites bien séparés, même taille et même ligne de sol invisible : 4 images d'attente en boucle. Aucune lueur ni effet dessiné hors de son corps. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
 ```
-**Portrait — joindre :** le concept validé
+2. ✅ planche D, avertissement (validée, ne pas refaire) :
 ```text
-L'image jointe est le concept de Roncemère, un mini-gardien de mon jeu de plateforme 2D. Garde exactement ce personnage et son rendu. Crée un grand portrait amical et souriant, tête et épaules, vue de face, apaisé. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
+L'image jointe est le concept de Roncemère, un mini-gardien de mon jeu de plateforme 2D ; sa vue du milieu le montre de profil. Garde exactement ce personnage, ses proportions, ses couleurs et son rendu peluche feutré : énorme boule de feuilles vertes posées en écailles, couronnée de deux fleurs blanches à cœur jaune, semée de baies orangées, hérissée de grosses épines courbes pourpres, deux petits pieds verts, et un seul grand œil ambré, sans bouche. Ne lui ajoute ni second œil, ni bouche, ni bras. Ne le transforme pas en un autre personnage et n'ajoute rien qu'il n'a pas sur le concept. Vu strictement de profil, tourné vers la droite, une seule ligne de 4 sprites bien séparés, même taille et même ligne de sol invisible : 4 images d'avertissement clair avant son action. Dessine le personnage aussi grand que sur la planche d'attente. Aucune lueur ni effet dessiné hors de son corps. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
 ```
-
-#### MG02 — Hulotte des averses · A ☐ · B-D-E-I ☐ · J ☐ · ☐ À FAIRE
-**Sert à :** fin du chapitre 3 (W01-30)
-**Concept — joindre :** R-PANDA, puis R-ENNEMI-1
+3. ✅ planche E, action (validée, ne pas refaire) :
 ```text
-La première image jointe montre le héros de mon jeu de plateforme 2D, un petit panda roux en peluche ; la seconde montre un ennemi escargot de mousse. Sers-t'en uniquement comme références d'échelle et de rendu 3D doux, peluche et feutré, avec une lumière venant du haut à gauche ; ne dessine ni le panda ni l'escargot, et ignore leur fond. Crée un mini-gardien du monde de la forêt des lucioles, Hulotte des averses : grande chouette de mousse trempée aux plumes de feuilles, yeux ronds ensommeillés, environ deux fois plus haut que le panda roux. Désorienté et triste plutôt que méchant, doux et lisible. Montre trois vues côte à côte à la même échelle, posées sur la même ligne de sol invisible : de face, de profil strict tourné vers la droite, et de trois quarts. Aucune lueur ni effet lumineux dessiné hors de son corps. Aucune ressemblance avec un personnage de Nintendo ou de Sega. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
+L'image jointe est le concept de Roncemère, un mini-gardien de mon jeu de plateforme 2D ; sa vue du milieu le montre de profil. Garde exactement ce personnage, ses proportions, ses couleurs et son rendu peluche feutré : énorme boule de feuilles vertes posées en écailles, couronnée de deux fleurs blanches à cœur jaune, semée de baies orangées, hérissée de grosses épines courbes pourpres, deux petits pieds verts, et un seul grand œil ambré, sans bouche. Ne lui ajoute ni second œil, ni bouche, ni bras. Ne le transforme pas en un autre personnage et n'ajoute rien qu'il n'a pas sur le concept. Vu strictement de profil, tourné vers la droite, une seule ligne de 8 sprites bien séparés, même taille et même ligne de sol invisible : 8 images de roulade vers la droite (une fleur repère à midi, 1 h 30, 3 h… jusqu'à 10 h 30). Dessine le personnage aussi grand que sur la planche d'attente. Aucune lueur ni effet dessiné hors de son corps. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
 ```
-**Animations — joindre :** le concept de Hulotte des averses validé
+4. ✅ planche I, apaisement (validée, ne pas refaire) :
 ```text
-L'image jointe est le concept de Hulotte des averses, un mini-gardien de mon jeu de plateforme 2D. Garde exactement ce personnage, ses proportions, ses couleurs et son rendu peluche feutré. Vu strictement de profil, tourné vers la droite, même taille et même ligne de sol invisible dans chaque case, grille régulière de 4 lignes : ligne 1 : 4 images d'attente en boucle ; ligne 2 : 4 images d'avertissement clair avant son action ; ligne 3 : 6 images : elle s'ébroue, puis s'envole et plonge vers l'avant ; ligne 4 : 4 images d'apaisement, il se calme, ferme les yeux et sourit. Aucune lueur ni effet dessiné hors de son corps. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
+L'image jointe est le concept de Roncemère, un mini-gardien de mon jeu de plateforme 2D ; sa vue du milieu le montre de profil. Garde exactement ce personnage, ses proportions, ses couleurs et son rendu peluche feutré : énorme boule de feuilles vertes posées en écailles, couronnée de deux fleurs blanches à cœur jaune, semée de baies orangées, hérissée de grosses épines courbes pourpres, deux petits pieds verts, et un seul grand œil ambré, sans bouche. Ne lui ajoute ni second œil, ni bouche, ni bras. Ne le transforme pas en un autre personnage et n'ajoute rien qu'il n'a pas sur le concept. Vu strictement de profil, tourné vers la droite, une seule ligne de 4 sprites bien séparés, même taille et même ligne de sol invisible : 4 images d'apaisement : elle se calme, son œil se ferme peu à peu, les feuilles qui l'entourent se plissent comme un sourire ; sur la dernière image l'œil est fermé. Dessine le personnage aussi grand que sur la planche d'attente. Aucune lueur ni effet dessiné hors de son corps. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
 ```
-**Portrait — joindre :** le concept validé
+**Portrait (✅ validé, ne pas refaire) — joindre :** R-MG01 (le concept validé)
 ```text
-L'image jointe est le concept de Hulotte des averses, un mini-gardien de mon jeu de plateforme 2D. Garde exactement ce personnage et son rendu. Crée un grand portrait amical et souriant, tête et épaules, vue de face, apaisé. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
+L'image jointe est le concept de Roncemère, un mini-gardien de mon jeu de plateforme 2D. Garde exactement ce personnage et son rendu. Crée un grand portrait amical, vue de face, cadré serré sur le haut de la boule, apaisé : son œil unique à demi fermé, plissé de contentement par les feuilles qui l'entourent. Un seul œil, pas de bouche. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
 ```
 
-#### MG03 — Phalène des fougères · A ☐ · B-D-E-I ☐ · J ☐ · ☐ À FAIRE
-**Sert à :** fin du chapitre 4 (W01-40)
-**Concept — joindre :** R-PANDA, puis R-ENNEMI-1
-```text
-La première image jointe montre le héros de mon jeu de plateforme 2D, un petit panda roux en peluche ; la seconde montre un ennemi escargot de mousse. Sers-t'en uniquement comme références d'échelle et de rendu 3D doux, peluche et feutré, avec une lumière venant du haut à gauche ; ne dessine ni le panda ni l'escargot, et ignore leur fond. Crée un mini-gardien du monde de la forêt des lucioles, Phalène des fougères : grande phalène de nuit aux ailes de fougère vert sombre, antennes en plumes, regard doux, environ deux fois plus haut que le panda roux. Désorienté et triste plutôt que méchant, doux et lisible. Montre trois vues côte à côte à la même échelle, posées sur la même ligne de sol invisible : de face, de profil strict tourné vers la droite, et de trois quarts. Aucune lueur ni effet lumineux dessiné hors de son corps. Aucune ressemblance avec un personnage de Nintendo ou de Sega. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
-```
-**Animations — joindre :** le concept de Phalène des fougères validé
-```text
-L'image jointe est le concept de Phalène des fougères, un mini-gardien de mon jeu de plateforme 2D. Garde exactement ce personnage, ses proportions, ses couleurs et son rendu peluche feutré. Vu strictement de profil, tourné vers la droite, même taille et même ligne de sol invisible dans chaque case, grille régulière de 4 lignes : ligne 1 : 4 images d'attente en boucle ; ligne 2 : 4 images d'avertissement clair avant son action ; ligne 3 : 6 images : elle bat des ailes sur place, puis fonce vers le bas ; ligne 4 : 4 images d'apaisement, il se calme, ferme les yeux et sourit. Aucune lueur ni effet dessiné hors de son corps. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
-```
-**Portrait — joindre :** le concept validé
-```text
-L'image jointe est le concept de Phalène des fougères, un mini-gardien de mon jeu de plateforme 2D. Garde exactement ce personnage et son rendu. Crée un grand portrait amical et souriant, tête et épaules, vue de face, apaisé. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
-```
+### Chapitre 3 (W01-21 à W01-30) — météo, un mini-gardien
 
-#### Météo et cœur du monde
-
-#### FX36 — Météo du monde 1 · ☐ À FAIRE
+#### FX36 — Météo du monde 1 · ✅ DÉJÀ FAIT ET VALIDÉ
+> ✅ Validée (tri du 9 déc. 2026, § 12.18 du guide) : `02-objets-decors-ui/FX36_meteo-foret_24_v2_fond-noir.png` (fond noir, passage en transparence à la découpe).
 **Sert à :** chapitre 3 (W01-21 à W01-30)
 **Joindre :** R-FX
 ```text
 L'image jointe montre des effets de mon jeu de plateforme 2D sur fond noir ; sers-t'en comme référence de style, sans recopier ses images. Pour la météo du monde de la forêt des lucioles, sur un fond noir uni parfait, sans aucun dégradé, quatre lignes de six petits sprites isolés et bien séparés, chacun entier : ligne 1 : feuilles mortes qui tombent ; ligne 2 : gouttes de pluie ; ligne 3 : graines duveteuses ; ligne 4 : brindilles emportées par le vent. Pas de flash, pas de texte, pas de logo.
 ```
+
+#### MG02 — Hulotte des averses · ✅ DÉJÀ FAIT ET VALIDÉ (concept, animations en 4 planches et portrait)
+> ✅ **Tout est validé (tri du 9 déc. 2026, § 12.18 du guide) — ne rien regénérer :** `06-ennemis/MG02_hulotte-averses_concept_v2.png`, `MG02-B_hulotte-averses_attente_4_v2.png`, `MG02-D_hulotte-averses_avertissement_4_v2.png`, `MG02-E_hulotte-averses_ebroue-envol-pique_6_v2_plus-petite.png` (dessinée 1,4 fois plus petite, rattrapé à la découpe ; sa tige porte une feuille et son ventre crème se voit davantage, le personnage reste reconnaissable), `MG02-I_hulotte-averses_apaisement_4_v2.png`, `MG02-J_hulotte-averses_portrait_v2.png`.
+**Sert à :** fin du chapitre 3 (W01-30)
+**Concept — joindre :** R-PANDA, puis R-ENNEMI-1
+```text
+La première image jointe montre le héros de mon jeu de plateforme 2D, un petit panda roux en peluche ; la seconde montre un ennemi escargot de mousse. Sers-t'en uniquement comme références d'échelle et de rendu 3D doux, peluche et feutré, avec une lumière venant du haut à gauche ; ne dessine ni le panda ni l'escargot, et ignore leur fond. Crée un mini-gardien du monde de la forêt des lucioles, Hulotte des averses : grande chouette de mousse trempée aux plumes de feuilles, yeux ronds ensommeillés, environ deux fois plus haut que le panda roux. Désorienté et triste plutôt que méchant, doux et lisible. Montre trois vues côte à côte à la même échelle, posées sur la même ligne de sol invisible : de face, de profil strict tourné vers la droite, et de trois quarts. Aucune lueur ni effet lumineux dessiné hors de son corps. Aucune ressemblance avec un personnage de Nintendo ou de Sega. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
+```
+**Animations — quatre demandes, une planche par ligne. Joindre à chacune :** le concept de Hulotte des averses validé
+1. ✅ planche B, attente (validée, ne pas refaire) :
+```text
+L'image jointe est le concept de Hulotte des averses, un mini-gardien de mon jeu de plateforme 2D ; sa vue du milieu le montre de profil. Garde exactement ce personnage, ses proportions, ses couleurs et son rendu peluche feutré : grande chouette de mousse trempée aux plumes de feuilles, yeux ronds ensommeillés. Ne le transforme pas en un autre personnage et n'ajoute rien qu'il n'a pas sur le concept. Vu strictement de profil, tourné vers la droite, une seule ligne de 4 sprites bien séparés, même taille et même ligne de sol invisible : 4 images d'attente en boucle. Aucune lueur ni effet dessiné hors de son corps. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
+```
+2. ✅ planche D, avertissement (validée, ne pas refaire) :
+```text
+L'image jointe est le concept de Hulotte des averses, un mini-gardien de mon jeu de plateforme 2D ; sa vue du milieu le montre de profil. Garde exactement ce personnage, ses proportions, ses couleurs et son rendu peluche feutré : grande chouette de mousse trempée aux plumes de feuilles, yeux ronds ensommeillés. Ne le transforme pas en un autre personnage et n'ajoute rien qu'il n'a pas sur le concept. Vu strictement de profil, tourné vers la droite, une seule ligne de 4 sprites bien séparés, même taille et même ligne de sol invisible : 4 images d'avertissement clair avant son action. Dessine le personnage aussi grand que sur la planche d'attente. Aucune lueur ni effet dessiné hors de son corps. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
+```
+3. ✅ planche E, action (validée, ne pas refaire) :
+```text
+L'image jointe est le concept de Hulotte des averses, un mini-gardien de mon jeu de plateforme 2D ; sa vue du milieu le montre de profil. Garde exactement ce personnage, ses proportions, ses couleurs et son rendu peluche feutré : grande chouette de mousse trempée aux plumes de feuilles, yeux ronds ensommeillés. Ne le transforme pas en un autre personnage et n'ajoute rien qu'il n'a pas sur le concept. Vu strictement de profil, tourné vers la droite, une seule ligne de 6 sprites bien séparés, même taille et même ligne de sol invisible : 6 images : elle s'ébroue, puis s'envole et plonge vers l'avant. Dessine le personnage aussi grand que sur la planche d'attente. Aucune lueur ni effet dessiné hors de son corps. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
+```
+4. ✅ planche I, apaisement (validée, ne pas refaire) :
+```text
+L'image jointe est le concept de Hulotte des averses, un mini-gardien de mon jeu de plateforme 2D ; sa vue du milieu le montre de profil. Garde exactement ce personnage, ses proportions, ses couleurs et son rendu peluche feutré : grande chouette de mousse trempée aux plumes de feuilles, yeux ronds ensommeillés. Ne le transforme pas en un autre personnage et n'ajoute rien qu'il n'a pas sur le concept. Vu strictement de profil, tourné vers la droite, une seule ligne de 4 sprites bien séparés, même taille et même ligne de sol invisible : 4 images d'apaisement, il se calme, ferme les yeux et sourit. Dessine le personnage aussi grand que sur la planche d'attente. Aucune lueur ni effet dessiné hors de son corps. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
+```
+**Portrait (✅ validé, ne pas refaire) — joindre :** le concept validé
+```text
+L'image jointe est le concept de Hulotte des averses, un mini-gardien de mon jeu de plateforme 2D. Garde exactement ce personnage et son rendu. Crée un grand portrait amical et souriant, tête et épaules, vue de face, apaisé. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
+```
+
+### Chapitre 4 (W01-31 à W01-40) — nuit : un mini-gardien
+
+#### MG03 — Phalène des fougères · A ✅ · B ✅ · D ✅ · E ✅ · I ✅ · J ☐ · ☐ À FAIRE (reste le portrait J : « MG03-J bis »)
+> ✅ **Concept et animations validés (tri du 9 déc. 2026, § 12.18 du guide) — ne pas les regénérer :** `06-ennemis/MG03_phalene-fougeres_concept_v2.png` (référence **R-MG03**), `MG03-B_phalene-fougeres_attente_4_v2.png`, `MG03-D_phalene-fougeres_avertissement_4_v2.png`, `MG03-E_phalene-fougeres_battement-pique_6_v2_plus-petite.png` (dessinée 1,4 fois plus petite, rattrapé à la découpe), `MG03-I_phalene-fougeres_apaisement_4_v2.png`. Reste le portrait.
+**Sert à :** fin du chapitre 4 (W01-40)
+**Concept — joindre :** R-PANDA, puis R-ENNEMI-1
+```text
+La première image jointe montre le héros de mon jeu de plateforme 2D, un petit panda roux en peluche ; la seconde montre un ennemi escargot de mousse. Sers-t'en uniquement comme références d'échelle et de rendu 3D doux, peluche et feutré, avec une lumière venant du haut à gauche ; ne dessine ni le panda ni l'escargot, et ignore leur fond. Crée un mini-gardien du monde de la forêt des lucioles, Phalène des fougères : grande phalène de nuit aux ailes de fougère vert sombre, antennes en plumes, regard doux, environ deux fois plus haut que le panda roux. Désorienté et triste plutôt que méchant, doux et lisible. Montre trois vues côte à côte à la même échelle, posées sur la même ligne de sol invisible : de face, de profil strict tourné vers la droite, et de trois quarts. Aucune lueur ni effet lumineux dessiné hors de son corps. Aucune ressemblance avec un personnage de Nintendo ou de Sega. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
+```
+**Animations — quatre demandes, une planche par ligne. Joindre à chacune :** R-MG03 (le concept validé)
+1. ✅ planche B, attente (validée, ne pas refaire) :
+```text
+L'image jointe est le concept de Phalène des fougères, un mini-gardien de mon jeu de plateforme 2D ; sa vue du milieu le montre de profil. Garde exactement ce personnage, ses proportions, ses couleurs et son rendu peluche feutré : grande phalène de nuit aux ailes de fougère vert sombre, antennes en plumes, regard doux. Ne le transforme pas en un autre personnage et n'ajoute rien qu'il n'a pas sur le concept. Vu strictement de profil, tourné vers la droite, une seule ligne de 4 sprites bien séparés, même taille et même ligne de sol invisible : 4 images d'attente en boucle. Aucune lueur ni effet dessiné hors de son corps. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
+```
+2. ✅ planche D, avertissement (validée, ne pas refaire) :
+```text
+L'image jointe est le concept de Phalène des fougères, un mini-gardien de mon jeu de plateforme 2D ; sa vue du milieu le montre de profil. Garde exactement ce personnage, ses proportions, ses couleurs et son rendu peluche feutré : grande phalène de nuit aux ailes de fougère vert sombre, antennes en plumes, regard doux. Ne le transforme pas en un autre personnage et n'ajoute rien qu'il n'a pas sur le concept. Vu strictement de profil, tourné vers la droite, une seule ligne de 4 sprites bien séparés, même taille et même ligne de sol invisible : 4 images d'avertissement clair avant son action. Dessine le personnage aussi grand que sur la planche d'attente. Aucune lueur ni effet dessiné hors de son corps. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
+```
+3. ✅ planche E, action (validée, ne pas refaire) :
+```text
+L'image jointe est le concept de Phalène des fougères, un mini-gardien de mon jeu de plateforme 2D ; sa vue du milieu le montre de profil. Garde exactement ce personnage, ses proportions, ses couleurs et son rendu peluche feutré : grande phalène de nuit aux ailes de fougère vert sombre, antennes en plumes, regard doux. Ne le transforme pas en un autre personnage et n'ajoute rien qu'il n'a pas sur le concept. Vu strictement de profil, tourné vers la droite, une seule ligne de 6 sprites bien séparés, même taille et même ligne de sol invisible : 6 images : elle bat des ailes sur place, puis fonce vers le bas. Dessine le personnage aussi grand que sur la planche d'attente. Aucune lueur ni effet dessiné hors de son corps. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
+```
+4. ✅ planche I, apaisement (validée, ne pas refaire) :
+```text
+L'image jointe est le concept de Phalène des fougères, un mini-gardien de mon jeu de plateforme 2D ; sa vue du milieu le montre de profil. Garde exactement ce personnage, ses proportions, ses couleurs et son rendu peluche feutré : grande phalène de nuit aux ailes de fougère vert sombre, antennes en plumes, regard doux. Ne le transforme pas en un autre personnage et n'ajoute rien qu'il n'a pas sur le concept. Vu strictement de profil, tourné vers la droite, une seule ligne de 4 sprites bien séparés, même taille et même ligne de sol invisible : 4 images d'apaisement, il se calme, ferme les yeux et sourit. Dessine le personnage aussi grand que sur la planche d'attente. Aucune lueur ni effet dessiné hors de son corps. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
+```
+**Portrait — premier essai écarté (tri du 9 déc. 2026, § 12.18 du guide) :** `99-ecartes-ne-pas-utiliser/X29_MG03-J_criniere-de-petales-antennes-vert-fonce_repli.png` (gardé en repli). Il lui a ajouté une crinière de pétales crème autour de la tête, des antennes vert foncé à nervures claires au lieu de feuilles vert-jaune unies, de petites ailes enroulées en volutes, et un rendu de feutrine plate. Prompt d'origine, pour mémoire :
+```text
+L'image jointe est le concept de Phalène des fougères, un mini-gardien de mon jeu de plateforme 2D ; sa vue de gauche la montre de face. Garde exactement ce personnage, ses couleurs et son rendu peluche feutré : petite tête ronde de laine crème, deux grands yeux verts brillants, petits sourcils bruns, joues rosées, deux antennes en forme de feuille vert-jaune dressées sur le sommet de la tête, collerette de pétales de laine crème sous le menton, ailes de fougère vert sombre aux nervures vert clair. Ne la transforme pas en un autre personnage, n'ajoute ni bras, ni couronne, ni bijou. Crée un grand portrait amical, vue de face, cadré sur la tête, les antennes et le haut des ailes : apaisée, les yeux fermés en deux arcs souriants, un petit sourire doux. Aucune lueur ni effet dessiné autour d'elle. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
+```
+**Portrait « MG03-J bis » (☐ à faire, format carré 1:1) — joindre :** R-MG03 (le concept validé)
+```text
+L'image jointe est le concept validé de Phalène des fougères, un mini-gardien de mon jeu de plateforme 2D ; sa vue de gauche la montre de face. Crée son grand portrait en reprenant ce personnage trait pour trait, avec le même rendu 3D doux de peluche feutrée, en volume, éclairé du haut à gauche (pas de feutrine plate, pas d'illustration à plat). Sa tête est une boule ronde et lisse de laine crème duveteuse, sans pétales, sans mèches et sans crinière autour : la seule collerette de pétales crème est sous le menton, exactement comme sur le concept. Deux grands yeux verts, petits sourcils bruns, joues rosées. Ses deux antennes sont deux feuilles allongées vert-jaune clair, unies et duveteuses, dentelées sur les bords, de la même couleur que sur le concept (pas vert foncé, pas de nervures dessinées). Derrière elle, ses grandes ailes de fougère vert sombre aux frondes vert clair, larges et arrondies comme sur le concept, sans volutes ni spirales. Vue de face, cadrée sur la tête, les antennes et le haut des ailes : apaisée, les yeux fermés en deux arcs souriants, un petit sourire doux. N'ajoute ni bras, ni couronne, ni bijou, ni pétale de plus. Aucune lueur ni effet dessiné autour d'elle. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
+```
+
+### Chapitre 5 (W01-41 à W01-50) — cœur du monde : parallaxe, arène finale
 
 #### W01-16 — Parallaxe du cœur du monde (4 images séparées) · ☐ À FAIRE
 **Sert à :** chapitre 5 (W01-41 à W01-50)
@@ -862,7 +737,7 @@ L'image jointe est un fond déjà validé de ce monde : reprends son style peint
 
 # Monde 2 — Grottes de cristal (W02)
 
-> **État au 8 décembre 2026 :** tout le décor du chapitre 1 est validé (guide § 12.8 et § 12.10) et en jeu depuis la 0.9.0 (W02-01), ainsi que l'Éclatillon (EN05). Restent pour le chapitre 1 : trois ennemis, le gardien Prismal, deux pièges, l'effet de résonance et la carte.
+> **État au 9 décembre 2026 :** **le chapitre 1 n'a plus rien à générer.** Décor validé (guide § 12.8 et § 12.10) et en jeu depuis la 0.9.0, gardien Prismal et carte C07 en jeu (W02-10 depuis la 0.37.0), et depuis le tri du 9 décembre (guide § 12.14) les quatre ennemis (EN05 à EN08), les pièges P09 + P10 et les effets FX03 + FX04 sont validés, et en jeu depuis la 0.42.0 pour EN06, EN07, EN08, P09 + P10 et FX03 + FX04 (EN43, EN44, MG04 et MG05 seront découpés avec les niveaux du chapitre 2). **Les chapitres 2 à 5 n'ont plus rien à générer non plus** : le mini-gardien MG06 (concept, quatre planches d'animations, portrait), la météo FX37, les quatre couches de la parallaxe W02-16 et l'arène finale W02-17 sont validés (second tri du 9 décembre, guide § 12.15).
 >
 > Pour toute planche des grottes, joindre **R-GROTTE** (le kit validé) : il remplace R-SOL et R-CRISTAL. Les images des grottes reviennent volontiers avec des lanternes allumées, des champignons dorés et des lianes : les prompts les interdisent, car l'ambre est réservé aux lucioles, à la lanterne du panda et aux relais.
 
@@ -946,7 +821,7 @@ L'image jointe est le kit de terrain des grottes de cristal de mon jeu de platef
 L'image jointe est une couche de fond du monde des grottes de cristal de mon jeu de plateforme 2D : reprends son style peint doux et ses couleurs, sans recopier ses formes. Crée le décor de fond de l'arène du gardien Prismal, format paysage 16:9, image opaque : l'intérieur d'une immense géode, aux parois tapissées de grands cristaux violets et turquoise, avec trois socles de pierre vides et éteints visibles au loin (un à gauche, un au centre, un à droite), lumière turquoise douce venue du fond. Le tiers inférieur de l'image reste sombre et uni : aucun sol dessiné, aucune plate-forme, aucun rocher au premier plan. Contraste réduit pour que l'action reste lisible. Aucune lanterne, aucune lueur ambre, aucune plante, aucun champignon, aucun personnage. Pas de texte, pas de logo.
 ```
 
-## 2.2 Chapitre 1 — ennemis
+## 2.2 Chapitre 1 — ennemis ✅ déjà fait et validé
 
 **EN05, résultat (tri du 8 déc. 2026, § 12.10 du guide) :** `06-ennemis/EN05_eclatillon_A_face-profil-attente-abri_10_v2.png` et `06-ennemis/EN05_eclatillon_B_elytres-bond_4_v2.png`. Reçue en plus, hors commande : `EN05_eclatillon_reactions_12_v2_hors-commande_signes-a-retirer.png` (signes au-dessus de la tête : à retirer avant tout usage).
 
@@ -962,7 +837,9 @@ Les deux premières images jointes montrent des ennemis de mon jeu de plateforme
 La première image jointe est la planche validée de Éclatillon, un ennemi de mon jeu de plateforme 2D : reprends exactement ce personnage, ses couleurs, ses proportions et son rendu. Vu strictement de profil, tourné vers la droite, même taille et même ligne de sol invisible dans chaque case, grille régulière : 4 images : ses élytres s'illuminent, puis il bondit en arc vers la droite. Aucun effet, aucun trait de mouvement, aucun symbole dessiné. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
 ```
 
-### EN06 — Crabe-géode · A ☐ · B ☐ · ☐ À FAIRE
+### EN06 — Crabe-géode · ✅ DÉJÀ FAIT ET VALIDÉ (planches A et B)
+> ✅ **Déjà fait et validé — ne pas regénérer.** Le prompt est gardé pour mémoire, au cas où il faudrait refaire la planche.
+**Résultat (tri du 9 déc. 2026, § 12.14 du guide) :** `06-ennemis/EN06_crabe-geode_A_face-profil-attente-abri_10_v2.png` et `06-ennemis/EN06_crabe-geode_B_marche_6_v2.png`.
 **Sert à :** chapitre 1 (W02-02 à W02-09)
 **Planche A — joindre :** R-ENNEMI (les deux images), puis R-GROTTE pour les matières du monde
 ```text
@@ -973,7 +850,9 @@ Les deux premières images jointes montrent des ennemis de mon jeu de plateforme
 La première image jointe est la planche validée de Crabe-géode, un ennemi de mon jeu de plateforme 2D : reprends exactement ce personnage, ses couleurs, ses proportions et son rendu. Vu strictement de profil, tourné vers la droite, même taille et même ligne de sol invisible dans chaque case, grille régulière : 6 images de marche latérale vers la droite. Aucun effet, aucun trait de mouvement, aucun symbole dessiné. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
 ```
 
-### EN07 — Luciole d'ombre · A ☐ · B ☐ · ☐ À FAIRE
+### EN07 — Luciole d'ombre · ✅ DÉJÀ FAIT ET VALIDÉ (planches A et B)
+> ✅ **Déjà fait et validé — ne pas regénérer.** Le prompt est gardé pour mémoire, au cas où il faudrait refaire la planche.
+**Résultat (tri du 9 déc. 2026, § 12.14 du guide) :** `06-ennemis/EN07_luciole-ombre_A_face-profil-attente-abri_10_v2.png` (devenue la référence R-LUCIOLE-OMBRE) et `06-ennemis/EN07_luciole-ombre_B_vol_6_v2_halo-a-couper.png` (fin halo clair autour des ailes et des antennes, à couper à la découpe). Second essai du vol gardé en variante, à ne pas mélanger avec la planche A : `…_B_vol_6_v2_variante_antennes-epaisses.png`.
 **Sert à :** chapitre 1 (W02-02 à W02-09)
 **Planche A — joindre :** R-ENNEMI (les deux images), puis R-GROTTE pour les matières du monde
 ```text
@@ -984,7 +863,9 @@ Les deux premières images jointes montrent des ennemis de mon jeu de plateforme
 La première image jointe est la planche validée de Luciole d'ombre, un ennemi de mon jeu de plateforme 2D : reprends exactement ce personnage, ses couleurs, ses proportions et son rendu. Vu strictement de profil, tourné vers la droite, même taille et même ligne de sol invisible dans chaque case, grille régulière : 6 images de vol en boucle qui ondule. Aucun effet, aucun trait de mouvement, aucun symbole dessiné. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
 ```
 
-### EN08 — Toupie de quartz · A ☐ · B ☐ · ☐ À FAIRE
+### EN08 — Toupie de quartz · ✅ DÉJÀ FAIT ET VALIDÉ (planches A et B)
+> ✅ **Déjà fait et validé — ne pas regénérer.** Le prompt est gardé pour mémoire, au cas où il faudrait refaire la planche.
+**Résultat (tri du 9 déc. 2026, § 12.14 du guide) :** `06-ennemis/EN08_toupie-quartz_A_face-profil-attente-abri_10_v2.png` et `06-ennemis/EN08_toupie-quartz_B_rotation_8_v2.png`.
 **Sert à :** chapitre 1 (W02-02 à W02-09)
 **Planche A — joindre :** R-ENNEMI (les deux images), puis R-GROTTE pour les matières du monde
 ```text
@@ -995,16 +876,20 @@ Les deux premières images jointes montrent des ennemis de mon jeu de plateforme
 La première image jointe est la planche validée de Toupie de quartz, un ennemi de mon jeu de plateforme 2D : reprends exactement ce personnage, ses couleurs, ses proportions et son rendu. Vu strictement de profil, tourné vers la droite, même taille et même ligne de sol invisible dans chaque case, grille régulière : 8 images de rotation : une facette repère à midi, 1 h 30, 3 h… jusqu'à 10 h 30. Aucun effet, aucun trait de mouvement, aucun symbole dessiné. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
 ```
 
-## 2.3 Chapitre 1 — pouvoir et pièges
+## 2.3 Chapitre 1 — pouvoir et pièges ✅ déjà fait et validé
 
-### P09 + P10 — Stalactite tombante et cristal mobile · ☐ À FAIRE
+### P09 + P10 — Stalactite tombante et cristal mobile · ✅ DÉJÀ FAIT ET VALIDÉ
+> ✅ **Déjà fait et validé — ne pas regénérer.** Le prompt est gardé pour mémoire, au cas où il faudrait refaire la planche.
+**Résultat (tri du 9 déc. 2026, § 12.14 du guide) :** `02-objets-decors-ui/P09-P10_stalactite-cristaux-mobiles_13_v2.png` (stalactite framboise en 3 états, 4 images d'impact, 3 cristaux turquoise en version normale et illuminée).
 **Sert à :** W02-02 (stalactites) et W02-07 (cristaux mobiles)
 **Joindre :** R-GROTTE (matières et échelle) ; la stalactite doit reprendre la teinte framboise de `W02-03-04-05_geodes-cristaux-stalactites_18_v2.png`
 ```text
 Pour les grottes de cristal de mon jeu de plateforme 2D, rendu 3D doux, vu strictement de profil. Ligne 1 : une stalactite dangereuse rouge-violet en 3 états au même endroit (au repos accrochée au plafond, qui tremble avant de tomber, en chute), puis séparément 4 images de son impact au sol (éclats de roche). Ligne 2 : trois cristaux mobiles turquoise, chacun avec une version normale et une version d'anticipation où il s'illumine de l'intérieur avant de bouger. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de traits de mouvement, pas de texte, pas de logo.
 ```
 
-### FX03 + FX04 — Résonance cristalline et lien des sentiers · ☐ À FAIRE
+### FX03 + FX04 — Résonance cristalline et lien des sentiers · ✅ DÉJÀ FAIT ET VALIDÉ
+> ✅ **Déjà fait et validé — ne pas regénérer.** Le prompt est gardé pour mémoire, au cas où il faudrait refaire la planche.
+**Résultat (tri du 9 déc. 2026, § 12.14 du guide) :** `02-objets-decors-ui/FX03-FX04_resonance-lien-sentiers_12_v2_fond-noir.png` (original) et `…_transparent.png` (fond noir converti en transparence au tri).
 **Sert à :** W02-03 (déblocage de la résonance) ; la ligne 2 sert au monde 3 (lien des sentiers, W03-04)
 **Joindre :** R-FX
 ```text
@@ -1056,9 +941,13 @@ La première image jointe est la carte du premier monde de mon jeu de plateforme
 
 > Les chapitres 2 (crépuscule) et 4 (nuit) n'ont pas de décor à eux : le jeu teinte le décor de jour (guide § 8.4). Il faut deux ennemis de plus, trois mini-gardiens, la météo du chapitre 3 et le décor du cœur du monde pour le chapitre 5.
 
-#### Ennemis du chapitre 2
+Un mini-gardien se génère en six demandes, dans cet ordre : A concept, puis quatre planches d'animations d'une seule ligne chacune (B attente, D avertissement, E action, I apaisement), puis J portrait. Une planche par ligne : demandées toutes ensemble sur une seule image, les 18 poses reviennent avec un autre personnage (MG06, guide § 12.15). Deux fois la taille du panda environ.
 
-#### EN43 — Limace-cristal · A ☐ · B ☐ · ☐ À FAIRE
+### Chapitre 2 (W02-11 à W02-20) — crépuscule : deux ennemis, un mini-gardien
+
+#### EN43 — Limace-cristal · ✅ DÉJÀ FAIT ET VALIDÉ (planches A et B)
+> ✅ **Déjà fait et validé — ne pas regénérer.** Le prompt est gardé pour mémoire, au cas où il faudrait refaire la planche.
+**Résultat (tri du 9 déc. 2026, § 12.14 du guide) :** `06-ennemis/EN43_limace-cristal_A_face-profil-attente-abri_10_v2.png` et `06-ennemis/EN43_limace-cristal_B_reptation_6_v2.png`.
 **Sert à :** chapitre 2 (W02-11 à W02-20) et suivants
 **Planche A — joindre :** R-ENNEMI (les deux images), puis R-GROTTE pour les matières du monde
 ```text
@@ -1069,7 +958,9 @@ Les deux premières images jointes montrent des ennemis de mon jeu de plateforme
 La première image jointe est la planche validée de Limace-cristal, un ennemi de mon jeu de plateforme 2D : reprends exactement ce personnage, ses couleurs, ses proportions et son rendu. Vu strictement de profil, tourné vers la droite, même taille et même ligne de sol invisible dans chaque case, grille régulière : 6 images de reptation lente vers la droite. Aucun effet, aucun trait de mouvement, aucun symbole dessiné. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
 ```
 
-#### EN44 — Taupe de géode · A ☐ · B ☐ · ☐ À FAIRE
+#### EN44 — Taupe de géode · ✅ DÉJÀ FAIT ET VALIDÉ (planches A et B ; B avec réserve)
+> ✅ **Déjà fait et validé — ne pas regénérer.** Le prompt est gardé pour mémoire, au cas où il faudrait refaire la planche.
+**Résultat (tri du 9 déc. 2026, § 12.14 du guide) :** `06-ennemis/EN44_taupe-geode_A_face-profil-attente-abri_10_v2.png` et `06-ennemis/EN44_taupe-geode_B_creuse-surgit_6_v2_terre-brune-a-reteinter.png`. Réserve sur B : le monticule qu'elle creuse est en **terre brune**, alors que le sol des grottes est en roche violette ; il sera reteinté à la découpe. Si la planche doit être refaite, joindre aussi R-GROTTE et écrire « le monticule est fait de la roche violette de la deuxième image jointe, aucune terre brune ».
 **Sert à :** chapitre 2 (W02-11 à W02-20) et suivants
 **Planche A — joindre :** R-ENNEMI (les deux images), puis R-GROTTE pour les matières du monde
 ```text
@@ -1080,11 +971,9 @@ Les deux premières images jointes montrent des ennemis de mon jeu de plateforme
 La première image jointe est la planche validée de Taupe de géode, un ennemi de mon jeu de plateforme 2D : reprends exactement ce personnage, ses couleurs, ses proportions et son rendu. Vu strictement de profil, tourné vers la droite, même taille et même ligne de sol invisible dans chaque case, grille régulière : 6 images : elle creuse, disparaît dans le sol, puis surgit plus loin. Aucun effet, aucun trait de mouvement, aucun symbole dessiné. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
 ```
 
-#### Mini-gardiens (fins des chapitres 2, 3 et 4)
-
-Lots allégés d'un mini-gardien (guide § 9.2) : A concept, puis une planche B + D + E + I et un portrait J. Deux fois la taille du panda environ.
-
-#### MG04 — Crabe-géode royal · A ☐ · B-D-E-I ☐ · J ☐ · ☐ À FAIRE
+#### MG04 — Crabe-géode royal · ✅ DÉJÀ FAIT ET VALIDÉ (concept, animations et portrait)
+> ✅ **Déjà fait et validé — ne pas regénérer.** Le prompt est gardé pour mémoire, au cas où il faudrait refaire la planche.
+**Résultat (tri du 9 déc. 2026, § 12.14 du guide) :** `06-ennemis/MG04_crabe-geode-royal_concept_v2.png`, `06-ennemis/MG04-B-D-E-I_crabe-geode-royal_attente-avertissement-frappe-apaisement_18_v2.png` et `06-ennemis/MG04-J_crabe-geode-royal_portrait_v2.png`.
 **Sert à :** fin du chapitre 2 (W02-20)
 **Concept — joindre :** R-PANDA, puis R-ENNEMI-1
 ```text
@@ -1099,7 +988,20 @@ L'image jointe est le concept de Crabe-géode royal, un mini-gardien de mon jeu 
 L'image jointe est le concept de Crabe-géode royal, un mini-gardien de mon jeu de plateforme 2D. Garde exactement ce personnage et son rendu. Crée un grand portrait amical et souriant, tête et épaules, vue de face, apaisé. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
 ```
 
-#### MG05 — Chauve-souris de quartz · A ☐ · B-D-E-I ☐ · J ☐ · ☐ À FAIRE
+### Chapitre 3 (W02-21 à W02-30) — météo, un mini-gardien
+
+#### FX37 — Météo du monde 2 · ✅ DÉJÀ FAIT ET VALIDÉ
+> ✅ **Déjà fait et validé — ne pas regénérer.** Le prompt est gardé pour mémoire, au cas où il faudrait refaire la planche.
+**Résultat (second tri du 9 déc. 2026, § 12.15 du guide) :** `02-objets-decors-ui/FX37_meteo-grottes_24_v2_fond-noir.png` et sa version `…_transparent.png`.
+**Sert à :** chapitre 3 (W02-21 à W02-30)
+**Joindre :** R-FX
+```text
+L'image jointe montre des effets de mon jeu de plateforme 2D sur fond noir ; sers-t'en comme référence de style, sans recopier ses images. Pour la météo du monde des grottes de cristal, sur un fond noir uni parfait, sans aucun dégradé, quatre lignes de six petits sprites isolés et bien séparés, chacun entier : ligne 1 : gouttes d'eau qui tombent du plafond ; ligne 2 : éclats de poussière de cristal turquoise ; ligne 3 : petits cailloux qui tombent ; ligne 4 : volutes de brume froide. Pas de flash, pas de texte, pas de logo.
+```
+
+#### MG05 — Chauve-souris de quartz · ✅ DÉJÀ FAIT ET VALIDÉ (concept, animations et portrait)
+> ✅ **Déjà fait et validé — ne pas regénérer.** Le prompt est gardé pour mémoire, au cas où il faudrait refaire la planche.
+**Résultat (tri du 9 déc. 2026, § 12.14 du guide) :** `06-ennemis/MG05_chauve-souris-quartz_concept_v2.png`, `06-ennemis/MG05-B-D-E-I_chauve-souris-quartz_attente-avertissement-pique-apaisement_18_v2.png` et `06-ennemis/MG05-J_chauve-souris-quartz_portrait_v2.png`.
 **Sert à :** fin du chapitre 3 (W02-30)
 **Concept — joindre :** R-PANDA, puis R-ENNEMI-1
 ```text
@@ -1114,52 +1016,53 @@ L'image jointe est le concept de Chauve-souris de quartz, un mini-gardien de mon
 L'image jointe est le concept de Chauve-souris de quartz, un mini-gardien de mon jeu de plateforme 2D. Garde exactement ce personnage et son rendu. Crée un grand portrait amical et souriant, tête et épaules, vue de face, apaisé. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
 ```
 
-#### MG06 — Grande luciole d'ombre · A ☐ · B-D-E-I ☐ · J ☐ · ☐ À FAIRE
+### Chapitre 4 (W02-31 à W02-40) — nuit : un mini-gardien
+
+#### MG06 — Grande luciole d'ombre · ✅ DÉJÀ FAIT ET VALIDÉ (concept, animations en 4 planches et portrait)
+> ✅ **Déjà fait et validé — ne pas regénérer.** Le prompt est gardé pour mémoire, au cas où il faudrait refaire une planche.
+**Résultat (second tri du 9 déc. 2026, § 12.15 du guide) :** concept `06-ennemis/MG06_grande-luciole-ombre_concept_v2.png`, portrait `06-ennemis/MG06-J_grande-luciole-ombre_portrait_v2.png`, et les animations en **une planche par ligne** : `MG06-B_grande-luciole-ombre_attente_4_v2.png`, `MG06-D_…_avertissement_4_v2_halo-a-couper.png`, `MG06-E_…_charge_6_v2_halo-a-couper_plus-petite.png` et `MG06-I_…_apaisement_4_v2.png`. Le premier essai en une seule planche de 18 images avait changé de personnage (`99-ecartes-ne-pas-utiliser/X20_MG06-animations_insecte-hors-modele.png`) ; le second, avec le prompt renforcé ci-dessous et une planche par ligne, est fidèle au concept.
 **Sert à :** fin du chapitre 4 (W02-40)
-**Concept — joindre :** R-PANDA, puis R-ENNEMI-1
+**Concept — joindre :** R-PANDA, puis R-ENNEMI-1, puis R-LUCIOLE-OMBRE (la luciole d'ombre validée : le mini-gardien est la même créature, en géant)
 ```text
-La première image jointe montre le héros de mon jeu de plateforme 2D, un petit panda roux en peluche ; la seconde montre un ennemi escargot de mousse. Sers-t'en uniquement comme références d'échelle et de rendu 3D doux, peluche et feutré, avec une lumière venant du haut à gauche ; ne dessine ni le panda ni l'escargot, et ignore leur fond. Crée un mini-gardien du monde des grottes de cristal, Grande luciole d'ombre : orbe sombre géant aux ailes translucides, regard doux et triste, environ deux fois plus haut que le panda roux. Désorienté et triste plutôt que méchant, doux et lisible. Montre trois vues côte à côte à la même échelle, posées sur la même ligne de sol invisible : de face, de profil strict tourné vers la droite, et de trois quarts. Aucune lueur ni effet lumineux dessiné hors de son corps. Aucune ressemblance avec un personnage de Nintendo ou de Sega. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
+La première image jointe montre le héros de mon jeu de plateforme 2D, un petit panda roux en peluche ; la seconde montre un ennemi escargot de mousse. Sers-t'en uniquement comme références d'échelle et de rendu 3D doux, peluche et feutré, avec une lumière venant du haut à gauche ; ne dessine ni le panda ni l'escargot, et ignore leur fond. La troisième image jointe montre la luciole d'ombre, un petit ennemi déjà validé du même monde : le mini-gardien est sa version géante ; reprends sa fourrure indigo, ses ailes translucides turquoise et lilas, sa couronne de cristaux lilas et ses deux antennes à bout bleu, sans recopier ses poses. Crée un mini-gardien du monde des grottes de cristal, Grande luciole d'ombre : orbe sombre géant aux ailes translucides, regard doux et triste, environ deux fois plus haut que le panda roux. Désorienté et triste plutôt que méchant, doux et lisible. Montre trois vues côte à côte à la même échelle, posées sur la même ligne de sol invisible : de face, de profil strict tourné vers la droite, et de trois quarts. Aucune lueur ni effet lumineux dessiné hors de son corps, aucun halo autour des ailes ni des antennes. Aucune ressemblance avec un personnage de Nintendo ou de Sega. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
 ```
-**Animations — joindre :** le concept de Grande luciole d'ombre validé
+**Animations — joindre :** R-MG06 (le concept validé)
 ```text
-L'image jointe est le concept de Grande luciole d'ombre, un mini-gardien de mon jeu de plateforme 2D. Garde exactement ce personnage, ses proportions, ses couleurs et son rendu peluche feutré. Vu strictement de profil, tourné vers la droite, même taille et même ligne de sol invisible dans chaque case, grille régulière de 4 lignes : ligne 1 : 4 images d'attente en boucle ; ligne 2 : 4 images d'avertissement clair avant son action ; ligne 3 : 6 images : il s'assombrit, puis fonce en ligne droite ; ligne 4 : 4 images d'apaisement, il se calme, ferme les yeux et sourit. Aucune lueur ni effet dessiné hors de son corps. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
+L'image jointe est le concept de Grande luciole d'ombre, un mini-gardien de mon jeu de plateforme 2D ; sa vue du milieu la montre de profil. Garde exactement ce personnage, ses proportions, ses couleurs et son rendu peluche feutré : une boule de fourrure indigo toute ronde, sans pattes, sans cou et sans abdomen ; sous la boule, une jupe de plumes lilas ; deux paires d'ailes translucides turquoise et lilas ; une petite couronne de cristaux lilas sur la tête ; deux antennes courbes en fourrure, chacune terminée par une boule ronde bleu-turquoise ; un grand œil rond violet. Ne le transforme pas en insecte : pas de pattes, pas d'abdomen de cristal, pas de collerette claire, pas d'antennes à bout pointu. Vu strictement de profil, tourné vers la droite, même taille et même ligne de sol invisible dans chaque case, grille régulière de 4 lignes : ligne 1 : 4 images d'attente en boucle ; ligne 2 : 4 images d'avertissement clair avant son action ; ligne 3 : 6 images : il s'assombrit, puis fonce en ligne droite ; ligne 4 : 4 images d'apaisement, il se calme, ferme les yeux et sourit. Aucune lueur ni effet dessiné hors de son corps. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
 ```
 **Portrait — joindre :** le concept validé
 ```text
 L'image jointe est le concept de Grande luciole d'ombre, un mini-gardien de mon jeu de plateforme 2D. Garde exactement ce personnage et son rendu. Crée un grand portrait amical et souriant, tête et épaules, vue de face, apaisé. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
 ```
 
-#### Météo et cœur du monde
+### Chapitre 5 (W02-41 à W02-50) — cœur du monde : parallaxe, arène finale
 
-#### FX37 — Météo du monde 2 · ☐ À FAIRE
-**Sert à :** chapitre 3 (W02-21 à W02-30)
-**Joindre :** R-FX
-```text
-L'image jointe montre des effets de mon jeu de plateforme 2D sur fond noir ; sers-t'en comme référence de style, sans recopier ses images. Pour la météo du monde des grottes de cristal, sur un fond noir uni parfait, sans aucun dégradé, quatre lignes de six petits sprites isolés et bien séparés, chacun entier : ligne 1 : gouttes d'eau qui tombent du plafond ; ligne 2 : éclats de poussière de cristal turquoise ; ligne 3 : petits cailloux qui tombent ; ligne 4 : volutes de brume froide. Pas de flash, pas de texte, pas de logo.
-```
-
-#### W02-16 — Parallaxe du cœur du monde (4 images séparées) · ☐ À FAIRE
+#### W02-16 — Parallaxe du cœur du monde (4 images séparées) · ✅ DÉJÀ FAIT ET VALIDÉ (les quatre couches)
+> ✅ **Déjà fait et validé — ne pas regénérer.** Les prompts sont gardés pour mémoire, au cas où il faudrait refaire une couche.
+**Résultat (second tri du 9 déc. 2026, § 12.15 du guide) :** `02-objets-decors-ui/W02-16_couche1-sky_riviere-cristal_v2.png`, `W02-16_couche2-far_cathedrale_v2.png`, `W02-16_couche3-mid-far_orgues-ponts_v2_raccord-a-lisser.png` et `W02-16_couche4-mid-near_cristaux_v2_raccord-a-lisser.png` (2172 × 724, plus large et moins haute que les trois autres, sans gêne pour une couche proche posée en bas). Le raccord gauche-droite des couches 3 et 4 se voit : à lisser à la découpe.
 **Sert à :** chapitre 5 (W02-41 à W02-50)
 **Joindre :** R-GROTTE-FOND (couleurs et matières du monde)
 Une couche par demande ; refuser un panorama complet ou une couche percée de trous.
-1. ☐ couche 1, ciel :
+1. ✅ couche 1, ciel (validée, ne pas regénérer) :
 ```text
 Pour mon jeu de plateforme 2D, crée UNE seule couche de décor de fond pour le défilement en parallaxe du monde des grottes de cristal, format paysage très large (au moins 2048 × 1152) : cavité immense éclairée par une rivière de cristal turquoise au plafond. Image opaque. Les bords gauche et droit se raccordent sans couture pour être répétés horizontalement. Style peint doux, couleurs violet, indigo, turquoise, lilas, contraste réduit pour que l'action reste lisible. Une seule couche : pas de panorama complet, pas de trous transparents dans la masse. Aucun sol jouable, aucun personnage. Aucune lanterne, aucune lueur ambre, aucune plante verte, aucun champignon. Vrai fond transparent (canal alpha) sauf pour le ciel, pas de damier dessiné, pas de texte, pas de logo.
 ```
-2. ☐ couche 2, lointain :
+2. ✅ couche 2, lointain (validée, ne pas regénérer) :
 ```text
 Pour mon jeu de plateforme 2D, crée UNE seule couche de décor de fond pour le défilement en parallaxe du monde des grottes de cristal, format paysage très large (au moins 2048 × 1152) : une cathédrale de cristal lointaine. Tout ce qui est au-dessus des éléments est transparent. Les bords gauche et droit se raccordent sans couture pour être répétés horizontalement. Style peint doux, couleurs violet, indigo, turquoise, lilas, contraste réduit pour que l'action reste lisible. Une seule couche : pas de panorama complet, pas de trous transparents dans la masse. Aucun sol jouable, aucun personnage. Aucune lanterne, aucune lueur ambre, aucune plante verte, aucun champignon. Vrai fond transparent (canal alpha) sauf pour le ciel, pas de damier dessiné, pas de texte, pas de logo.
 ```
-3. ☐ couche 3, intermédiaire :
+3. ✅ couche 3, intermédiaire (validée, ne pas regénérer) :
 ```text
 Pour mon jeu de plateforme 2D, crée UNE seule couche de décor de fond pour le défilement en parallaxe du monde des grottes de cristal, format paysage très large (au moins 2048 × 1152) : orgues de cristal géants et ponts de roche. Tout ce qui est au-dessus des éléments est transparent. Les bords gauche et droit se raccordent sans couture pour être répétés horizontalement. Style peint doux, couleurs violet, indigo, turquoise, lilas, contraste réduit pour que l'action reste lisible. Une seule couche : pas de panorama complet, pas de trous transparents dans la masse. Aucun sol jouable, aucun personnage. Aucune lanterne, aucune lueur ambre, aucune plante verte, aucun champignon. Vrai fond transparent (canal alpha) sauf pour le ciel, pas de damier dessiné, pas de texte, pas de logo.
 ```
-4. ☐ couche 4, proche :
+4. ✅ couche 4, proche (validée, ne pas regénérer) :
 ```text
 Pour mon jeu de plateforme 2D, crée UNE seule couche de décor de fond pour le défilement en parallaxe du monde des grottes de cristal, format paysage très large (au moins 2048 × 1152) : colonnes de cristal espacées. Tout ce qui est au-dessus des éléments est transparent. Les bords gauche et droit se raccordent sans couture pour être répétés horizontalement. Style peint doux, couleurs violet, indigo, turquoise, lilas, contraste réduit pour que l'action reste lisible. Une seule couche : pas de panorama complet, pas de trous transparents dans la masse. Aucun sol jouable, aucun personnage. Aucune lanterne, aucune lueur ambre, aucune plante verte, aucun champignon. Vrai fond transparent (canal alpha) sauf pour le ciel, pas de damier dessiné, pas de texte, pas de logo.
 ```
 
-#### W02-17 — Arène finale du grand gardien · ☐ À FAIRE
+#### W02-17 — Arène finale du grand gardien · ✅ DÉJÀ FAIT ET VALIDÉ
+> ✅ **Déjà fait et validé — ne pas regénérer.** Le prompt est gardé pour mémoire, au cas où il faudrait refaire l'image.
+**Résultat (second tri du 9 déc. 2026, § 12.15 du guide) :** `02-objets-decors-ui/W02-17_arene-geode-mere_fond_16x9_v2.png`.
 **Sert à :** W02-50
 **Joindre :** R-GROTTE-FOND
 ```text
@@ -1170,7 +1073,7 @@ L'image jointe est un fond déjà validé de ce monde : reprends son style peint
 
 # Monde 3 — Village perché (W03)
 
-> **État au 8 décembre 2026 :** tout le décor du chapitre 1 est validé (guide § 12.10) et en jeu depuis la 0.9.0 (W03-01). Restent pour le chapitre 1 : quatre ennemis (le Branchotin de la forêt tient leur place en attendant), le gardien Brindacier, trois pièges et la carte.
+> **État au 8 décembre 2026 :** tout le décor du chapitre 1 est validé (guide § 12.10) et en jeu depuis la 0.9.0 (W03-01). Le gardien Brindacier et la carte C08 sont validés et en jeu (W03-10 depuis la 0.38.0), et l'effet du lien des sentiers FX04 est validé depuis le 9 décembre. Le Poupon-poulie EN09 est validé depuis le 9 décembre (§ 12.16), pas encore en jeu. Restent pour le chapitre 1 : trois ennemis (EN10 à EN12 ; le Branchotin de la forêt tient leur place en attendant) et trois pièges (P11 + P12 + P13).
 >
 > Pour toute planche du village, joindre **R-VILLAGE** (le kit validé) et écrire « toits de bardeaux cuivre, fanions pêche unis, aucun violet, aucun bleu vif ». Neuf images ont été écartées pour ces couleurs (`99-ecartes-ne-pas-utiliser/X11` à `X19`).
 
@@ -1229,7 +1132,9 @@ Pour mon jeu de plateforme 2D, décor de fond de l'arène de Brindacier, format 
 
 ## 3.2 Chapitre 1 — ennemis
 
-### EN09 — Poupon-poulie · A ☐ · B ☐ · ☐ À FAIRE
+### EN09 — Poupon-poulie · ✅ DÉJÀ FAIT ET VALIDÉ (planches A et B)
+> ✅ **Déjà fait et validé — ne pas regénérer.** Le prompt est gardé pour mémoire, au cas où il faudrait refaire la planche.
+**Résultat (tri du 9 déc. 2026, § 12.16 du guide) :** `06-ennemis/EN09_poupon-poulie_A_face-profil-attente-abri_10_v2.png` et `06-ennemis/EN09_poupon-poulie_B_balancement_6_v2_images-5-6-a-intervertir.png` (un second balancement, moins régulier, est gardé en réserve : `…_variante-b_corde-raccourcie.png`). À la découpe : ancrer sur la poulie (elle ne bouge pas d'une image à l'autre), réduire la planche B à la taille de la planche A (elle est dessinée 1,45 fois plus grande), jouer les images 5 et 6 dans l'ordre inverse. La planche A devient la référence **R-POUPON** (concept du mini-gardien MG07).
 **Sert à :** chapitre 1 (W03-02 à W03-09)
 **Planche A — joindre :** R-ENNEMI (les deux images), puis R-VILLAGE pour les matières du monde
 ```text
@@ -1275,7 +1180,7 @@ La première image jointe est la planche validée de Ballotin de vent, un ennemi
 
 ## 3.3 Chapitre 1 — pouvoir et pièges
 
-L'effet du lien des sentiers (FX04) est la ligne 2 de la planche FX03 + FX04 du monde 2.
+L'effet du lien des sentiers (FX04) est la ligne 2 de la planche FX03 + FX04 du monde 2, **validée le 9 décembre** : `02-objets-decors-ui/FX03-FX04_resonance-lien-sentiers_12_v2_transparent.png` (rien à générer ici).
 
 ### P11 + P12 + P13 — Chariot, dalle basculante, roue · ☐ À FAIRE
 **Sert à :** W03-02 (leviers, poulies), W03-03 (chariots), W03-07 (passerelles fragiles)
@@ -1366,7 +1271,9 @@ La première image jointe est la carte du premier monde de mon jeu de plateforme
 
 > Les chapitres 2 (crépuscule) et 4 (nuit) n'ont pas de décor à eux : le jeu teinte le décor de jour (guide § 8.4). Il faut deux ennemis de plus, trois mini-gardiens, la météo du chapitre 3 et le décor du cœur du monde pour le chapitre 5.
 
-#### Ennemis du chapitre 2
+Un mini-gardien se génère en six demandes, dans cet ordre : A concept, puis quatre planches d'animations d'une seule ligne chacune (B attente, D avertissement, E action, I apaisement), puis J portrait. Une planche par ligne : demandées toutes ensemble sur une seule image, les 18 poses reviennent avec un autre personnage (MG06, guide § 12.15). Deux fois la taille du panda environ.
+
+### Chapitre 2 (W03-11 à W03-20) — crépuscule : deux ennemis, un mini-gardien
 
 #### EN45 — Écureuil à ressort · A ☐ · B ☐ · ☐ À FAIRE
 **Sert à :** chapitre 2 (W03-11 à W03-20) et suivants
@@ -1390,56 +1297,35 @@ Les deux premières images jointes montrent des ennemis de mon jeu de plateforme
 La première image jointe est la planche validée de Araignée de laiton, un ennemi de mon jeu de plateforme 2D : reprends exactement ce personnage, ses couleurs, ses proportions et son rendu. Vu strictement de profil, tourné vers la droite, même taille et même ligne de sol invisible dans chaque case, grille régulière : 6 images : elle descend au bout de son fil, puis remonte. Aucun effet, aucun trait de mouvement, aucun symbole dessiné. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
 ```
 
-#### Mini-gardiens (fins des chapitres 2, 3 et 4)
-
-Lots allégés d'un mini-gardien (guide § 9.2) : A concept, puis une planche B + D + E + I et un portrait J. Deux fois la taille du panda environ.
-
-#### MG07 — Grand Poupon-poulie · A ☐ · B-D-E-I ☐ · J ☐ · ☐ À FAIRE
+#### MG07 — Grand Poupon-poulie · A ☐ · B ☐ · D ☐ · E ☐ · I ☐ · J ☐ · ☐ À FAIRE
 **Sert à :** fin du chapitre 2 (W03-20)
-**Concept — joindre :** R-PANDA, puis R-ENNEMI-1
+**Concept — joindre :** R-PANDA, puis R-ENNEMI-1, puis R-POUPON (le Poupon-poulie validé : le mini-gardien est la même créature en géant)
 ```text
-La première image jointe montre le héros de mon jeu de plateforme 2D, un petit panda roux en peluche ; la seconde montre un ennemi escargot de mousse. Sers-t'en uniquement comme références d'échelle et de rendu 3D doux, peluche et feutré, avec une lumière venant du haut à gauche ; ne dessine ni le panda ni l'escargot, et ignore leur fond. Crée un mini-gardien du monde du village perché, Grand Poupon-poulie : grand automate de bois à quatre bras, suspendu à deux cordes, environ deux fois plus haut que le panda roux. Désorienté et triste plutôt que méchant, doux et lisible. Montre trois vues côte à côte à la même échelle, posées sur la même ligne de sol invisible : de face, de profil strict tourné vers la droite, et de trois quarts. Aucune lueur ni effet lumineux dessiné hors de son corps. Aucune ressemblance avec un personnage de Nintendo ou de Sega. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
+La première image jointe montre le héros de mon jeu de plateforme 2D, un petit panda roux en peluche ; la seconde montre un ennemi escargot de mousse. Sers-t'en uniquement comme références d'échelle et de rendu 3D doux, peluche et feutré, avec une lumière venant du haut à gauche ; ne dessine ni le panda ni l'escargot, et ignore leur fond. La troisième image jointe montre le Poupon-poulie, un petit ennemi déjà validé du même monde : le mini-gardien est sa version géante ; reprends ses matières, ses couleurs et son visage, sans recopier ses poses. Crée un mini-gardien du monde du village perché, Grand Poupon-poulie : grand automate de bois à quatre bras, suspendu à deux cordes, environ deux fois plus haut que le panda roux. Désorienté et triste plutôt que méchant, doux et lisible. Montre trois vues côte à côte à la même échelle, posées sur la même ligne de sol invisible : de face, de profil strict tourné vers la droite, et de trois quarts. Aucune lueur ni effet lumineux dessiné hors de son corps. Aucune ressemblance avec un personnage de Nintendo ou de Sega. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
 ```
-**Animations — joindre :** le concept de Grand Poupon-poulie validé
+**Animations — quatre demandes, une planche par ligne. Joindre à chacune :** le concept de Grand Poupon-poulie validé
+1. ☐ planche B, attente :
 ```text
-L'image jointe est le concept de Grand Poupon-poulie, un mini-gardien de mon jeu de plateforme 2D. Garde exactement ce personnage, ses proportions, ses couleurs et son rendu peluche feutré. Vu strictement de profil, tourné vers la droite, même taille et même ligne de sol invisible dans chaque case, grille régulière de 4 lignes : ligne 1 : 4 images d'attente en boucle ; ligne 2 : 4 images d'avertissement clair avant son action ; ligne 3 : 6 images : il se balance, puis lance ses bras devant lui ; ligne 4 : 4 images d'apaisement, il se calme, ferme les yeux et sourit. Aucune lueur ni effet dessiné hors de son corps. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
+L'image jointe est le concept de Grand Poupon-poulie, un mini-gardien de mon jeu de plateforme 2D ; sa vue du milieu le montre de profil. Garde exactement ce personnage, ses proportions, ses couleurs et son rendu peluche feutré : grand automate de bois à quatre bras, suspendu à deux cordes. Ne le transforme pas en un autre personnage et n'ajoute rien qu'il n'a pas sur le concept. Vu strictement de profil, tourné vers la droite, une seule ligne de 4 sprites bien séparés, même taille et même ligne de sol invisible : 4 images d'attente en boucle. Aucune lueur ni effet dessiné hors de son corps. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
+```
+2. ☐ planche D, avertissement :
+```text
+L'image jointe est le concept de Grand Poupon-poulie, un mini-gardien de mon jeu de plateforme 2D ; sa vue du milieu le montre de profil. Garde exactement ce personnage, ses proportions, ses couleurs et son rendu peluche feutré : grand automate de bois à quatre bras, suspendu à deux cordes. Ne le transforme pas en un autre personnage et n'ajoute rien qu'il n'a pas sur le concept. Vu strictement de profil, tourné vers la droite, une seule ligne de 4 sprites bien séparés, même taille et même ligne de sol invisible : 4 images d'avertissement clair avant son action ; il reste de profil strict, inquiet plutôt qu'en colère. Dessine le personnage aussi grand que sur la planche d'attente. Aucune lueur ni effet dessiné hors de son corps. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
+```
+3. ☐ planche E, action :
+```text
+L'image jointe est le concept de Grand Poupon-poulie, un mini-gardien de mon jeu de plateforme 2D ; sa vue du milieu le montre de profil. Garde exactement ce personnage, ses proportions, ses couleurs et son rendu peluche feutré : grand automate de bois à quatre bras, suspendu à deux cordes. Ne le transforme pas en un autre personnage et n'ajoute rien qu'il n'a pas sur le concept. Vu strictement de profil, tourné vers la droite, une seule ligne de 6 sprites bien séparés, même taille et même ligne de sol invisible : 6 images : il se balance, puis lance ses bras devant lui. Dessine le personnage aussi grand que sur la planche d'attente. Aucune lueur ni effet dessiné hors de son corps : aucun tourbillon, aucune traînée, aucun débris qui vole autour. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
+```
+4. ☐ planche I, apaisement :
+```text
+L'image jointe est le concept de Grand Poupon-poulie, un mini-gardien de mon jeu de plateforme 2D ; sa vue du milieu le montre de profil. Garde exactement ce personnage, ses proportions, ses couleurs et son rendu peluche feutré : grand automate de bois à quatre bras, suspendu à deux cordes. Ne le transforme pas en un autre personnage et n'ajoute rien qu'il n'a pas sur le concept. Vu strictement de profil, tourné vers la droite, une seule ligne de 4 sprites bien séparés, même taille et même ligne de sol invisible : 4 images d'apaisement, il se calme, ferme les yeux et sourit. Dessine le personnage aussi grand que sur la planche d'attente. Aucune lueur ni effet dessiné hors de son corps. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
 ```
 **Portrait — joindre :** le concept validé
 ```text
 L'image jointe est le concept de Grand Poupon-poulie, un mini-gardien de mon jeu de plateforme 2D. Garde exactement ce personnage et son rendu. Crée un grand portrait amical et souriant, tête et épaules, vue de face, apaisé. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
 ```
 
-#### MG08 — Cerf-volant d'orage · A ☐ · B-D-E-I ☐ · J ☐ · ☐ À FAIRE
-**Sert à :** fin du chapitre 3 (W03-30)
-**Concept — joindre :** R-PANDA, puis R-ENNEMI-1
-```text
-La première image jointe montre le héros de mon jeu de plateforme 2D, un petit panda roux en peluche ; la seconde montre un ennemi escargot de mousse. Sers-t'en uniquement comme références d'échelle et de rendu 3D doux, peluche et feutré, avec une lumière venant du haut à gauche ; ne dessine ni le panda ni l'escargot, et ignore leur fond. Crée un mini-gardien du monde du village perché, Cerf-volant d'orage : grand cerf-volant de toile vivant, longue queue de rubans, visage doux, environ deux fois plus haut que le panda roux. Désorienté et triste plutôt que méchant, doux et lisible. Montre trois vues côte à côte à la même échelle, posées sur la même ligne de sol invisible : de face, de profil strict tourné vers la droite, et de trois quarts. Aucune lueur ni effet lumineux dessiné hors de son corps. Aucune ressemblance avec un personnage de Nintendo ou de Sega. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
-```
-**Animations — joindre :** le concept de Cerf-volant d'orage validé
-```text
-L'image jointe est le concept de Cerf-volant d'orage, un mini-gardien de mon jeu de plateforme 2D. Garde exactement ce personnage, ses proportions, ses couleurs et son rendu peluche feutré. Vu strictement de profil, tourné vers la droite, même taille et même ligne de sol invisible dans chaque case, grille régulière de 4 lignes : ligne 1 : 4 images d'attente en boucle ; ligne 2 : 4 images d'avertissement clair avant son action ; ligne 3 : 6 images : il tournoie, puis pique vers le bas ; ligne 4 : 4 images d'apaisement, il se calme, ferme les yeux et sourit. Aucune lueur ni effet dessiné hors de son corps. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
-```
-**Portrait — joindre :** le concept validé
-```text
-L'image jointe est le concept de Cerf-volant d'orage, un mini-gardien de mon jeu de plateforme 2D. Garde exactement ce personnage et son rendu. Crée un grand portrait amical et souriant, tête et épaules, vue de face, apaisé. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
-```
-
-#### MG09 — Araignée tisseuse · A ☐ · B-D-E-I ☐ · J ☐ · ☐ À FAIRE
-**Sert à :** fin du chapitre 4 (W03-40)
-**Concept — joindre :** R-PANDA, puis R-ENNEMI-1
-```text
-La première image jointe montre le héros de mon jeu de plateforme 2D, un petit panda roux en peluche ; la seconde montre un ennemi escargot de mousse. Sers-t'en uniquement comme références d'échelle et de rendu 3D doux, peluche et feutré, avec une lumière venant du haut à gauche ; ne dessine ni le panda ni l'escargot, et ignore leur fond. Crée un mini-gardien du monde du village perché, Araignée tisseuse : grande araignée de bois et de cordages, qui tisse des cordes la nuit, environ deux fois plus haut que le panda roux. Désorienté et triste plutôt que méchant, doux et lisible. Montre trois vues côte à côte à la même échelle, posées sur la même ligne de sol invisible : de face, de profil strict tourné vers la droite, et de trois quarts. Aucune lueur ni effet lumineux dessiné hors de son corps. Aucune ressemblance avec un personnage de Nintendo ou de Sega. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
-```
-**Animations — joindre :** le concept de Araignée tisseuse validé
-```text
-L'image jointe est le concept de Araignée tisseuse, un mini-gardien de mon jeu de plateforme 2D. Garde exactement ce personnage, ses proportions, ses couleurs et son rendu peluche feutré. Vu strictement de profil, tourné vers la droite, même taille et même ligne de sol invisible dans chaque case, grille régulière de 4 lignes : ligne 1 : 4 images d'attente en boucle ; ligne 2 : 4 images d'avertissement clair avant son action ; ligne 3 : 6 images : elle tisse une corde, puis bondit ; ligne 4 : 4 images d'apaisement, il se calme, ferme les yeux et sourit. Aucune lueur ni effet dessiné hors de son corps. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
-```
-**Portrait — joindre :** le concept validé
-```text
-L'image jointe est le concept de Araignée tisseuse, un mini-gardien de mon jeu de plateforme 2D. Garde exactement ce personnage et son rendu. Crée un grand portrait amical et souriant, tête et épaules, vue de face, apaisé. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
-```
-
-#### Météo et cœur du monde
+### Chapitre 3 (W03-21 à W03-30) — météo, un mini-gardien
 
 #### FX38 — Météo du monde 3 · ☐ À FAIRE
 **Sert à :** chapitre 3 (W03-21 à W03-30)
@@ -1447,6 +1333,66 @@ L'image jointe est le concept de Araignée tisseuse, un mini-gardien de mon jeu 
 ```text
 L'image jointe montre des effets de mon jeu de plateforme 2D sur fond noir ; sers-t'en comme référence de style, sans recopier ses images. Pour la météo du monde du village perché, sur un fond noir uni parfait, sans aucun dégradé, quatre lignes de six petits sprites isolés et bien séparés, chacun entier : ligne 1 : pétales de fleur pêche ; ligne 2 : feuilles emportées par le vent ; ligne 3 : copeaux de bois ; ligne 4 : gouttes de pluie. Pas de flash, pas de texte, pas de logo.
 ```
+
+#### MG08 — Cerf-volant d'orage · A ☐ · B ☐ · D ☐ · E ☐ · I ☐ · J ☐ · ☐ À FAIRE
+**Sert à :** fin du chapitre 3 (W03-30)
+**Concept — joindre :** R-PANDA, puis R-ENNEMI-1
+```text
+La première image jointe montre le héros de mon jeu de plateforme 2D, un petit panda roux en peluche ; la seconde montre un ennemi escargot de mousse. Sers-t'en uniquement comme références d'échelle et de rendu 3D doux, peluche et feutré, avec une lumière venant du haut à gauche ; ne dessine ni le panda ni l'escargot, et ignore leur fond. Crée un mini-gardien du monde du village perché, Cerf-volant d'orage : grand cerf-volant de toile vivant, longue queue de rubans, visage doux, environ deux fois plus haut que le panda roux. Désorienté et triste plutôt que méchant, doux et lisible. Montre trois vues côte à côte à la même échelle, posées sur la même ligne de sol invisible : de face, de profil strict tourné vers la droite, et de trois quarts. Aucune lueur ni effet lumineux dessiné hors de son corps. Aucune ressemblance avec un personnage de Nintendo ou de Sega. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
+```
+**Animations — quatre demandes, une planche par ligne. Joindre à chacune :** le concept de Cerf-volant d'orage validé
+1. ☐ planche B, attente :
+```text
+L'image jointe est le concept de Cerf-volant d'orage, un mini-gardien de mon jeu de plateforme 2D ; sa vue du milieu le montre de profil. Garde exactement ce personnage, ses proportions, ses couleurs et son rendu peluche feutré : grand cerf-volant de toile vivant, longue queue de rubans, visage doux. Ne le transforme pas en un autre personnage et n'ajoute rien qu'il n'a pas sur le concept. Vu strictement de profil, tourné vers la droite, une seule ligne de 4 sprites bien séparés, même taille et même ligne de sol invisible : 4 images d'attente en boucle. Aucune lueur ni effet dessiné hors de son corps. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
+```
+2. ☐ planche D, avertissement :
+```text
+L'image jointe est le concept de Cerf-volant d'orage, un mini-gardien de mon jeu de plateforme 2D ; sa vue du milieu le montre de profil. Garde exactement ce personnage, ses proportions, ses couleurs et son rendu peluche feutré : grand cerf-volant de toile vivant, longue queue de rubans, visage doux. Ne le transforme pas en un autre personnage et n'ajoute rien qu'il n'a pas sur le concept. Vu strictement de profil, tourné vers la droite, une seule ligne de 4 sprites bien séparés, même taille et même ligne de sol invisible : 4 images d'avertissement clair avant son action ; il reste de profil strict, inquiet plutôt qu'en colère. Dessine le personnage aussi grand que sur la planche d'attente. Aucune lueur ni effet dessiné hors de son corps. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
+```
+3. ☐ planche E, action :
+```text
+L'image jointe est le concept de Cerf-volant d'orage, un mini-gardien de mon jeu de plateforme 2D ; sa vue du milieu le montre de profil. Garde exactement ce personnage, ses proportions, ses couleurs et son rendu peluche feutré : grand cerf-volant de toile vivant, longue queue de rubans, visage doux. Ne le transforme pas en un autre personnage et n'ajoute rien qu'il n'a pas sur le concept. Vu strictement de profil, tourné vers la droite, une seule ligne de 6 sprites bien séparés, même taille et même ligne de sol invisible : 6 images : il tournoie, puis pique vers le bas. Dessine le personnage aussi grand que sur la planche d'attente. Aucune lueur ni effet dessiné hors de son corps : aucun tourbillon, aucune traînée, aucun débris qui vole autour. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
+```
+4. ☐ planche I, apaisement :
+```text
+L'image jointe est le concept de Cerf-volant d'orage, un mini-gardien de mon jeu de plateforme 2D ; sa vue du milieu le montre de profil. Garde exactement ce personnage, ses proportions, ses couleurs et son rendu peluche feutré : grand cerf-volant de toile vivant, longue queue de rubans, visage doux. Ne le transforme pas en un autre personnage et n'ajoute rien qu'il n'a pas sur le concept. Vu strictement de profil, tourné vers la droite, une seule ligne de 4 sprites bien séparés, même taille et même ligne de sol invisible : 4 images d'apaisement, il se calme, ferme les yeux et sourit. Dessine le personnage aussi grand que sur la planche d'attente. Aucune lueur ni effet dessiné hors de son corps. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
+```
+**Portrait — joindre :** le concept validé
+```text
+L'image jointe est le concept de Cerf-volant d'orage, un mini-gardien de mon jeu de plateforme 2D. Garde exactement ce personnage et son rendu. Crée un grand portrait amical et souriant, tête et épaules, vue de face, apaisé. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
+```
+
+### Chapitre 4 (W03-31 à W03-40) — nuit : un mini-gardien
+
+#### MG09 — Araignée tisseuse · A ☐ · B ☐ · D ☐ · E ☐ · I ☐ · J ☐ · ☐ À FAIRE
+**Sert à :** fin du chapitre 4 (W03-40)
+**Concept — joindre :** R-PANDA, puis R-ENNEMI-1
+```text
+La première image jointe montre le héros de mon jeu de plateforme 2D, un petit panda roux en peluche ; la seconde montre un ennemi escargot de mousse. Sers-t'en uniquement comme références d'échelle et de rendu 3D doux, peluche et feutré, avec une lumière venant du haut à gauche ; ne dessine ni le panda ni l'escargot, et ignore leur fond. Crée un mini-gardien du monde du village perché, Araignée tisseuse : grande araignée de bois et de cordages, qui tisse des cordes la nuit, environ deux fois plus haut que le panda roux. Désorienté et triste plutôt que méchant, doux et lisible. Montre trois vues côte à côte à la même échelle, posées sur la même ligne de sol invisible : de face, de profil strict tourné vers la droite, et de trois quarts. Aucune lueur ni effet lumineux dessiné hors de son corps. Aucune ressemblance avec un personnage de Nintendo ou de Sega. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
+```
+**Animations — quatre demandes, une planche par ligne. Joindre à chacune :** le concept de Araignée tisseuse validé
+1. ☐ planche B, attente :
+```text
+L'image jointe est le concept de Araignée tisseuse, un mini-gardien de mon jeu de plateforme 2D ; sa vue du milieu le montre de profil. Garde exactement ce personnage, ses proportions, ses couleurs et son rendu peluche feutré : grande araignée de bois et de cordages, qui tisse des cordes la nuit. Ne le transforme pas en un autre personnage et n'ajoute rien qu'il n'a pas sur le concept. Vu strictement de profil, tourné vers la droite, une seule ligne de 4 sprites bien séparés, même taille et même ligne de sol invisible : 4 images d'attente en boucle. Aucune lueur ni effet dessiné hors de son corps. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
+```
+2. ☐ planche D, avertissement :
+```text
+L'image jointe est le concept de Araignée tisseuse, un mini-gardien de mon jeu de plateforme 2D ; sa vue du milieu le montre de profil. Garde exactement ce personnage, ses proportions, ses couleurs et son rendu peluche feutré : grande araignée de bois et de cordages, qui tisse des cordes la nuit. Ne le transforme pas en un autre personnage et n'ajoute rien qu'il n'a pas sur le concept. Vu strictement de profil, tourné vers la droite, une seule ligne de 4 sprites bien séparés, même taille et même ligne de sol invisible : 4 images d'avertissement clair avant son action ; il reste de profil strict, inquiet plutôt qu'en colère. Dessine le personnage aussi grand que sur la planche d'attente. Aucune lueur ni effet dessiné hors de son corps. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
+```
+3. ☐ planche E, action :
+```text
+L'image jointe est le concept de Araignée tisseuse, un mini-gardien de mon jeu de plateforme 2D ; sa vue du milieu le montre de profil. Garde exactement ce personnage, ses proportions, ses couleurs et son rendu peluche feutré : grande araignée de bois et de cordages, qui tisse des cordes la nuit. Ne le transforme pas en un autre personnage et n'ajoute rien qu'il n'a pas sur le concept. Vu strictement de profil, tourné vers la droite, une seule ligne de 6 sprites bien séparés, même taille et même ligne de sol invisible : 6 images : elle tisse une corde, puis bondit. Dessine le personnage aussi grand que sur la planche d'attente. Aucune lueur ni effet dessiné hors de son corps : aucun tourbillon, aucune traînée, aucun débris qui vole autour. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
+```
+4. ☐ planche I, apaisement :
+```text
+L'image jointe est le concept de Araignée tisseuse, un mini-gardien de mon jeu de plateforme 2D ; sa vue du milieu le montre de profil. Garde exactement ce personnage, ses proportions, ses couleurs et son rendu peluche feutré : grande araignée de bois et de cordages, qui tisse des cordes la nuit. Ne le transforme pas en un autre personnage et n'ajoute rien qu'il n'a pas sur le concept. Vu strictement de profil, tourné vers la droite, une seule ligne de 4 sprites bien séparés, même taille et même ligne de sol invisible : 4 images d'apaisement, il se calme, ferme les yeux et sourit. Dessine le personnage aussi grand que sur la planche d'attente. Aucune lueur ni effet dessiné hors de son corps. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
+```
+**Portrait — joindre :** le concept validé
+```text
+L'image jointe est le concept de Araignée tisseuse, un mini-gardien de mon jeu de plateforme 2D. Garde exactement ce personnage et son rendu. Crée un grand portrait amical et souriant, tête et épaules, vue de face, apaisé. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
+```
+
+### Chapitre 5 (W03-41 à W03-50) — cœur du monde : parallaxe, arène finale
 
 #### W03-16 — Parallaxe du cœur du monde (4 images séparées) · ☐ À FAIRE
 **Sert à :** chapitre 5 (W03-41 à W03-50)
@@ -1686,7 +1632,9 @@ The first attached image is the map of the first world of my 2D platformer, the 
 
 > Les chapitres 2 (crépuscule) et 4 (nuit) n'ont pas de décor à eux : le jeu teinte le décor de jour (guide § 8.4). Il faut deux ennemis de plus, trois mini-gardiens, la météo du chapitre 3 et le décor du cœur du monde pour le chapitre 5.
 
-#### Ennemis du chapitre 2
+Un mini-gardien se génère en six demandes, dans cet ordre : A concept, puis quatre planches d'animations d'une seule ligne chacune (B attente, D avertissement, E action, I apaisement), puis J portrait. Une planche par ligne : demandées toutes ensemble sur une seule image, les 18 poses reviennent avec un autre personnage (MG06, guide § 12.15). Deux fois la taille du panda environ.
+
+### Chapitre 2 (W04-11 à W04-20) — crépuscule : deux ennemis, un mini-gardien
 
 #### EN47 — Mouton-nuage · A ☐ · B ☐ · ☐ À FAIRE
 **Sert à :** chapitre 2 (W04-11 à W04-20) et suivants
@@ -1710,56 +1658,35 @@ Les deux premières images jointes montrent des ennemis de mon jeu de plateforme
 La première image jointe est la planche validée de Cerf-volant vivant, un ennemi de mon jeu de plateforme 2D : reprends exactement ce personnage, ses couleurs, ses proportions et son rendu. Vu strictement de profil, tourné vers la droite, même taille et même ligne de sol invisible dans chaque case, grille régulière : 6 images de vol qui pique puis remonte. Aucun effet, aucun trait de mouvement, aucun symbole dessiné. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
 ```
 
-#### Mini-gardiens (fins des chapitres 2, 3 et 4)
-
-Lots allégés d'un mini-gardien (guide § 9.2) : A concept, puis une planche B + D + E + I et un portrait J. Deux fois la taille du panda environ.
-
-#### MG10 — Grande méduse de nuage · A ☐ · B-D-E-I ☐ · J ☐ · ☐ À FAIRE
+#### MG10 — Grande méduse de nuage · A ☐ · B ☐ · D ☐ · E ☐ · I ☐ · J ☐ · ☐ À FAIRE
 **Sert à :** fin du chapitre 2 (W04-20)
 **Concept — joindre :** R-PANDA, puis R-ENNEMI-1
 ```text
 La première image jointe montre le héros de mon jeu de plateforme 2D, un petit panda roux en peluche ; la seconde montre un ennemi escargot de mousse. Sers-t'en uniquement comme références d'échelle et de rendu 3D doux, peluche et feutré, avec une lumière venant du haut à gauche ; ne dessine ni le panda ni l'escargot, et ignore leur fond. Crée un mini-gardien du monde des îles-nuages, Grande méduse de nuage : méduse de nuage géante aux longs filaments de pluie, environ deux fois plus haut que le panda roux. Désorienté et triste plutôt que méchant, doux et lisible. Montre trois vues côte à côte à la même échelle, posées sur la même ligne de sol invisible : de face, de profil strict tourné vers la droite, et de trois quarts. Aucune lueur ni effet lumineux dessiné hors de son corps. Aucune ressemblance avec un personnage de Nintendo ou de Sega. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
 ```
-**Animations — joindre :** le concept de Grande méduse de nuage validé
+**Animations — quatre demandes, une planche par ligne. Joindre à chacune :** le concept de Grande méduse de nuage validé
+1. ☐ planche B, attente :
 ```text
-L'image jointe est le concept de Grande méduse de nuage, un mini-gardien de mon jeu de plateforme 2D. Garde exactement ce personnage, ses proportions, ses couleurs et son rendu peluche feutré. Vu strictement de profil, tourné vers la droite, même taille et même ligne de sol invisible dans chaque case, grille régulière de 4 lignes : ligne 1 : 4 images d'attente en boucle ; ligne 2 : 4 images d'avertissement clair avant son action ; ligne 3 : 6 images : elle se contracte, puis lâche une averse sous elle ; ligne 4 : 4 images d'apaisement, il se calme, ferme les yeux et sourit. Aucune lueur ni effet dessiné hors de son corps. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
+L'image jointe est le concept de Grande méduse de nuage, un mini-gardien de mon jeu de plateforme 2D ; sa vue du milieu le montre de profil. Garde exactement ce personnage, ses proportions, ses couleurs et son rendu peluche feutré : méduse de nuage géante aux longs filaments de pluie. Ne le transforme pas en un autre personnage et n'ajoute rien qu'il n'a pas sur le concept. Vu strictement de profil, tourné vers la droite, une seule ligne de 4 sprites bien séparés, même taille et même ligne de sol invisible : 4 images d'attente en boucle. Aucune lueur ni effet dessiné hors de son corps. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
+```
+2. ☐ planche D, avertissement :
+```text
+L'image jointe est le concept de Grande méduse de nuage, un mini-gardien de mon jeu de plateforme 2D ; sa vue du milieu le montre de profil. Garde exactement ce personnage, ses proportions, ses couleurs et son rendu peluche feutré : méduse de nuage géante aux longs filaments de pluie. Ne le transforme pas en un autre personnage et n'ajoute rien qu'il n'a pas sur le concept. Vu strictement de profil, tourné vers la droite, une seule ligne de 4 sprites bien séparés, même taille et même ligne de sol invisible : 4 images d'avertissement clair avant son action ; il reste de profil strict, inquiet plutôt qu'en colère. Dessine le personnage aussi grand que sur la planche d'attente. Aucune lueur ni effet dessiné hors de son corps. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
+```
+3. ☐ planche E, action :
+```text
+L'image jointe est le concept de Grande méduse de nuage, un mini-gardien de mon jeu de plateforme 2D ; sa vue du milieu le montre de profil. Garde exactement ce personnage, ses proportions, ses couleurs et son rendu peluche feutré : méduse de nuage géante aux longs filaments de pluie. Ne le transforme pas en un autre personnage et n'ajoute rien qu'il n'a pas sur le concept. Vu strictement de profil, tourné vers la droite, une seule ligne de 6 sprites bien séparés, même taille et même ligne de sol invisible : 6 images : elle se contracte, puis lâche une averse sous elle. Dessine le personnage aussi grand que sur la planche d'attente. Aucune lueur ni effet dessiné hors de son corps : aucun tourbillon, aucune traînée, aucun débris qui vole autour. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
+```
+4. ☐ planche I, apaisement :
+```text
+L'image jointe est le concept de Grande méduse de nuage, un mini-gardien de mon jeu de plateforme 2D ; sa vue du milieu le montre de profil. Garde exactement ce personnage, ses proportions, ses couleurs et son rendu peluche feutré : méduse de nuage géante aux longs filaments de pluie. Ne le transforme pas en un autre personnage et n'ajoute rien qu'il n'a pas sur le concept. Vu strictement de profil, tourné vers la droite, une seule ligne de 4 sprites bien séparés, même taille et même ligne de sol invisible : 4 images d'apaisement, il se calme, ferme les yeux et sourit. Dessine le personnage aussi grand que sur la planche d'attente. Aucune lueur ni effet dessiné hors de son corps. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
 ```
 **Portrait — joindre :** le concept validé
 ```text
 L'image jointe est le concept de Grande méduse de nuage, un mini-gardien de mon jeu de plateforme 2D. Garde exactement ce personnage et son rendu. Crée un grand portrait amical et souriant, tête et épaules, vue de face, apaisé. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
 ```
 
-#### MG11 — Bélier d'orage · A ☐ · B-D-E-I ☐ · J ☐ · ☐ À FAIRE
-**Sert à :** fin du chapitre 3 (W04-30)
-**Concept — joindre :** R-PANDA, puis R-ENNEMI-1
-```text
-La première image jointe montre le héros de mon jeu de plateforme 2D, un petit panda roux en peluche ; la seconde montre un ennemi escargot de mousse. Sers-t'en uniquement comme références d'échelle et de rendu 3D doux, peluche et feutré, avec une lumière venant du haut à gauche ; ne dessine ni le panda ni l'escargot, et ignore leur fond. Crée un mini-gardien du monde des îles-nuages, Bélier d'orage : bélier fait d'un nuage d'orage gris, cornes en spirale de vent, environ deux fois plus haut que le panda roux. Désorienté et triste plutôt que méchant, doux et lisible. Montre trois vues côte à côte à la même échelle, posées sur la même ligne de sol invisible : de face, de profil strict tourné vers la droite, et de trois quarts. Aucune lueur ni effet lumineux dessiné hors de son corps. Aucune ressemblance avec un personnage de Nintendo ou de Sega. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
-```
-**Animations — joindre :** le concept de Bélier d'orage validé
-```text
-L'image jointe est le concept de Bélier d'orage, un mini-gardien de mon jeu de plateforme 2D. Garde exactement ce personnage, ses proportions, ses couleurs et son rendu peluche feutré. Vu strictement de profil, tourné vers la droite, même taille et même ligne de sol invisible dans chaque case, grille régulière de 4 lignes : ligne 1 : 4 images d'attente en boucle ; ligne 2 : 4 images d'avertissement clair avant son action ; ligne 3 : 6 images : il gratte le sol, puis charge ; ligne 4 : 4 images d'apaisement, il se calme, ferme les yeux et sourit. Aucune lueur ni effet dessiné hors de son corps. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
-```
-**Portrait — joindre :** le concept validé
-```text
-L'image jointe est le concept de Bélier d'orage, un mini-gardien de mon jeu de plateforme 2D. Garde exactement ce personnage et son rendu. Crée un grand portrait amical et souriant, tête et épaules, vue de face, apaisé. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
-```
-
-#### MG12 — Baleineau de brume · A ☐ · B-D-E-I ☐ · J ☐ · ☐ À FAIRE
-**Sert à :** fin du chapitre 4 (W04-40)
-**Concept — joindre :** R-PANDA, puis R-ENNEMI-1
-```text
-La première image jointe montre le héros de mon jeu de plateforme 2D, un petit panda roux en peluche ; la seconde montre un ennemi escargot de mousse. Sers-t'en uniquement comme références d'échelle et de rendu 3D doux, peluche et feutré, avec une lumière venant du haut à gauche ; ne dessine ni le panda ni l'escargot, et ignore leur fond. Crée un mini-gardien du monde des îles-nuages, Baleineau de brume : jeune baleineau de brume bleu nuit tacheté de petites lueurs pâles, environ deux fois plus haut que le panda roux. Désorienté et triste plutôt que méchant, doux et lisible. Montre trois vues côte à côte à la même échelle, posées sur la même ligne de sol invisible : de face, de profil strict tourné vers la droite, et de trois quarts. Aucune lueur ni effet lumineux dessiné hors de son corps. Aucune ressemblance avec un personnage de Nintendo ou de Sega. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
-```
-**Animations — joindre :** le concept de Baleineau de brume validé
-```text
-L'image jointe est le concept de Baleineau de brume, un mini-gardien de mon jeu de plateforme 2D. Garde exactement ce personnage, ses proportions, ses couleurs et son rendu peluche feutré. Vu strictement de profil, tourné vers la droite, même taille et même ligne de sol invisible dans chaque case, grille régulière de 4 lignes : ligne 1 : 4 images d'attente en boucle ; ligne 2 : 4 images d'avertissement clair avant son action ; ligne 3 : 6 images : il plonge dans la brume, puis ressurgit en arc ; ligne 4 : 4 images d'apaisement, il se calme, ferme les yeux et sourit. Aucune lueur ni effet dessiné hors de son corps. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
-```
-**Portrait — joindre :** le concept validé
-```text
-L'image jointe est le concept de Baleineau de brume, un mini-gardien de mon jeu de plateforme 2D. Garde exactement ce personnage et son rendu. Crée un grand portrait amical et souriant, tête et épaules, vue de face, apaisé. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
-```
-
-#### Météo et cœur du monde
+### Chapitre 3 (W04-21 à W04-30) — météo, un mini-gardien
 
 #### FX39 — Météo du monde 4 · ☐ À FAIRE
 **Sert à :** chapitre 3 (W04-21 à W04-30)
@@ -1767,6 +1694,66 @@ L'image jointe est le concept de Baleineau de brume, un mini-gardien de mon jeu 
 ```text
 L'image jointe montre des effets de mon jeu de plateforme 2D sur fond noir ; sers-t'en comme référence de style, sans recopier ses images. Pour la météo du monde des îles-nuages, sur un fond noir uni parfait, sans aucun dégradé, quatre lignes de six petits sprites isolés et bien séparés, chacun entier : ligne 1 : gouttes de pluie fine ; ligne 2 : flocons de nuage cotonneux ; ligne 3 : traits de vent courbes lilas ; ligne 4 : petites plumes blanches. Pas de flash, pas de texte, pas de logo.
 ```
+
+#### MG11 — Bélier d'orage · A ☐ · B ☐ · D ☐ · E ☐ · I ☐ · J ☐ · ☐ À FAIRE
+**Sert à :** fin du chapitre 3 (W04-30)
+**Concept — joindre :** R-PANDA, puis R-ENNEMI-1
+```text
+La première image jointe montre le héros de mon jeu de plateforme 2D, un petit panda roux en peluche ; la seconde montre un ennemi escargot de mousse. Sers-t'en uniquement comme références d'échelle et de rendu 3D doux, peluche et feutré, avec une lumière venant du haut à gauche ; ne dessine ni le panda ni l'escargot, et ignore leur fond. Crée un mini-gardien du monde des îles-nuages, Bélier d'orage : bélier fait d'un nuage d'orage gris, cornes en spirale de vent, environ deux fois plus haut que le panda roux. Désorienté et triste plutôt que méchant, doux et lisible. Montre trois vues côte à côte à la même échelle, posées sur la même ligne de sol invisible : de face, de profil strict tourné vers la droite, et de trois quarts. Aucune lueur ni effet lumineux dessiné hors de son corps. Aucune ressemblance avec un personnage de Nintendo ou de Sega. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
+```
+**Animations — quatre demandes, une planche par ligne. Joindre à chacune :** le concept de Bélier d'orage validé
+1. ☐ planche B, attente :
+```text
+L'image jointe est le concept de Bélier d'orage, un mini-gardien de mon jeu de plateforme 2D ; sa vue du milieu le montre de profil. Garde exactement ce personnage, ses proportions, ses couleurs et son rendu peluche feutré : bélier fait d'un nuage d'orage gris, cornes en spirale de vent. Ne le transforme pas en un autre personnage et n'ajoute rien qu'il n'a pas sur le concept. Vu strictement de profil, tourné vers la droite, une seule ligne de 4 sprites bien séparés, même taille et même ligne de sol invisible : 4 images d'attente en boucle. Aucune lueur ni effet dessiné hors de son corps. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
+```
+2. ☐ planche D, avertissement :
+```text
+L'image jointe est le concept de Bélier d'orage, un mini-gardien de mon jeu de plateforme 2D ; sa vue du milieu le montre de profil. Garde exactement ce personnage, ses proportions, ses couleurs et son rendu peluche feutré : bélier fait d'un nuage d'orage gris, cornes en spirale de vent. Ne le transforme pas en un autre personnage et n'ajoute rien qu'il n'a pas sur le concept. Vu strictement de profil, tourné vers la droite, une seule ligne de 4 sprites bien séparés, même taille et même ligne de sol invisible : 4 images d'avertissement clair avant son action ; il reste de profil strict, inquiet plutôt qu'en colère. Dessine le personnage aussi grand que sur la planche d'attente. Aucune lueur ni effet dessiné hors de son corps. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
+```
+3. ☐ planche E, action :
+```text
+L'image jointe est le concept de Bélier d'orage, un mini-gardien de mon jeu de plateforme 2D ; sa vue du milieu le montre de profil. Garde exactement ce personnage, ses proportions, ses couleurs et son rendu peluche feutré : bélier fait d'un nuage d'orage gris, cornes en spirale de vent. Ne le transforme pas en un autre personnage et n'ajoute rien qu'il n'a pas sur le concept. Vu strictement de profil, tourné vers la droite, une seule ligne de 6 sprites bien séparés, même taille et même ligne de sol invisible : 6 images : il gratte le sol, puis charge. Dessine le personnage aussi grand que sur la planche d'attente. Aucune lueur ni effet dessiné hors de son corps : aucun tourbillon, aucune traînée, aucun débris qui vole autour. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
+```
+4. ☐ planche I, apaisement :
+```text
+L'image jointe est le concept de Bélier d'orage, un mini-gardien de mon jeu de plateforme 2D ; sa vue du milieu le montre de profil. Garde exactement ce personnage, ses proportions, ses couleurs et son rendu peluche feutré : bélier fait d'un nuage d'orage gris, cornes en spirale de vent. Ne le transforme pas en un autre personnage et n'ajoute rien qu'il n'a pas sur le concept. Vu strictement de profil, tourné vers la droite, une seule ligne de 4 sprites bien séparés, même taille et même ligne de sol invisible : 4 images d'apaisement, il se calme, ferme les yeux et sourit. Dessine le personnage aussi grand que sur la planche d'attente. Aucune lueur ni effet dessiné hors de son corps. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
+```
+**Portrait — joindre :** le concept validé
+```text
+L'image jointe est le concept de Bélier d'orage, un mini-gardien de mon jeu de plateforme 2D. Garde exactement ce personnage et son rendu. Crée un grand portrait amical et souriant, tête et épaules, vue de face, apaisé. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
+```
+
+### Chapitre 4 (W04-31 à W04-40) — nuit : un mini-gardien
+
+#### MG12 — Baleineau de brume · A ☐ · B ☐ · D ☐ · E ☐ · I ☐ · J ☐ · ☐ À FAIRE
+**Sert à :** fin du chapitre 4 (W04-40)
+**Concept — joindre :** R-PANDA, puis R-ENNEMI-1
+```text
+La première image jointe montre le héros de mon jeu de plateforme 2D, un petit panda roux en peluche ; la seconde montre un ennemi escargot de mousse. Sers-t'en uniquement comme références d'échelle et de rendu 3D doux, peluche et feutré, avec une lumière venant du haut à gauche ; ne dessine ni le panda ni l'escargot, et ignore leur fond. Crée un mini-gardien du monde des îles-nuages, Baleineau de brume : jeune baleineau de brume bleu nuit tacheté de petites lueurs pâles, environ deux fois plus haut que le panda roux. Désorienté et triste plutôt que méchant, doux et lisible. Montre trois vues côte à côte à la même échelle, posées sur la même ligne de sol invisible : de face, de profil strict tourné vers la droite, et de trois quarts. Aucune lueur ni effet lumineux dessiné hors de son corps. Aucune ressemblance avec un personnage de Nintendo ou de Sega. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
+```
+**Animations — quatre demandes, une planche par ligne. Joindre à chacune :** le concept de Baleineau de brume validé
+1. ☐ planche B, attente :
+```text
+L'image jointe est le concept de Baleineau de brume, un mini-gardien de mon jeu de plateforme 2D ; sa vue du milieu le montre de profil. Garde exactement ce personnage, ses proportions, ses couleurs et son rendu peluche feutré : jeune baleineau de brume bleu nuit tacheté de petites lueurs pâles. Ne le transforme pas en un autre personnage et n'ajoute rien qu'il n'a pas sur le concept. Vu strictement de profil, tourné vers la droite, une seule ligne de 4 sprites bien séparés, même taille et même ligne de sol invisible : 4 images d'attente en boucle. Aucune lueur ni effet dessiné hors de son corps. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
+```
+2. ☐ planche D, avertissement :
+```text
+L'image jointe est le concept de Baleineau de brume, un mini-gardien de mon jeu de plateforme 2D ; sa vue du milieu le montre de profil. Garde exactement ce personnage, ses proportions, ses couleurs et son rendu peluche feutré : jeune baleineau de brume bleu nuit tacheté de petites lueurs pâles. Ne le transforme pas en un autre personnage et n'ajoute rien qu'il n'a pas sur le concept. Vu strictement de profil, tourné vers la droite, une seule ligne de 4 sprites bien séparés, même taille et même ligne de sol invisible : 4 images d'avertissement clair avant son action ; il reste de profil strict, inquiet plutôt qu'en colère. Dessine le personnage aussi grand que sur la planche d'attente. Aucune lueur ni effet dessiné hors de son corps. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
+```
+3. ☐ planche E, action :
+```text
+L'image jointe est le concept de Baleineau de brume, un mini-gardien de mon jeu de plateforme 2D ; sa vue du milieu le montre de profil. Garde exactement ce personnage, ses proportions, ses couleurs et son rendu peluche feutré : jeune baleineau de brume bleu nuit tacheté de petites lueurs pâles. Ne le transforme pas en un autre personnage et n'ajoute rien qu'il n'a pas sur le concept. Vu strictement de profil, tourné vers la droite, une seule ligne de 6 sprites bien séparés, même taille et même ligne de sol invisible : 6 images : il plonge dans la brume, puis ressurgit en arc. Dessine le personnage aussi grand que sur la planche d'attente. Aucune lueur ni effet dessiné hors de son corps : aucun tourbillon, aucune traînée, aucun débris qui vole autour. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
+```
+4. ☐ planche I, apaisement :
+```text
+L'image jointe est le concept de Baleineau de brume, un mini-gardien de mon jeu de plateforme 2D ; sa vue du milieu le montre de profil. Garde exactement ce personnage, ses proportions, ses couleurs et son rendu peluche feutré : jeune baleineau de brume bleu nuit tacheté de petites lueurs pâles. Ne le transforme pas en un autre personnage et n'ajoute rien qu'il n'a pas sur le concept. Vu strictement de profil, tourné vers la droite, une seule ligne de 4 sprites bien séparés, même taille et même ligne de sol invisible : 4 images d'apaisement, il se calme, ferme les yeux et sourit. Dessine le personnage aussi grand que sur la planche d'attente. Aucune lueur ni effet dessiné hors de son corps. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
+```
+**Portrait — joindre :** le concept validé
+```text
+L'image jointe est le concept de Baleineau de brume, un mini-gardien de mon jeu de plateforme 2D. Garde exactement ce personnage et son rendu. Crée un grand portrait amical et souriant, tête et épaules, vue de face, apaisé. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
+```
+
+### Chapitre 5 (W04-41 à W04-50) — cœur du monde : parallaxe, arène finale
 
 #### W04-16 — Parallaxe du cœur du monde (4 images séparées) · ☐ À FAIRE
 **Sert à :** chapitre 5 (W04-41 à W04-50)
@@ -1996,7 +1983,9 @@ The first attached image is the map of the first world of my 2D platformer, the 
 
 > Les chapitres 2 (crépuscule) et 4 (nuit) n'ont pas de décor à eux : le jeu teinte le décor de jour (guide § 8.4). Il faut deux ennemis de plus, trois mini-gardiens, la météo du chapitre 3 et le décor du cœur du monde pour le chapitre 5.
 
-#### Ennemis du chapitre 2
+Un mini-gardien se génère en six demandes, dans cet ordre : A concept, puis quatre planches d'animations d'une seule ligne chacune (B attente, D avertissement, E action, I apaisement), puis J portrait. Une planche par ligne : demandées toutes ensemble sur une seule image, les 18 poses reviennent avec un autre personnage (MG06, guide § 12.15). Deux fois la taille du panda environ.
+
+### Chapitre 2 (W05-11 à W05-20) — crépuscule : deux ennemis, un mini-gardien
 
 #### EN49 — Libellule d'argent · A ☐ · B ☐ · ☐ À FAIRE
 **Sert à :** chapitre 2 (W05-11 à W05-20) et suivants
@@ -2020,56 +2009,35 @@ Les deux premières images jointes montrent des ennemis de mon jeu de plateforme
 La première image jointe est la planche validée de Tortue de vase, un ennemi de mon jeu de plateforme 2D : reprends exactement ce personnage, ses couleurs, ses proportions et son rendu. Vu strictement de profil, tourné vers la droite, même taille et même ligne de sol invisible dans chaque case, grille régulière : 6 images : elle sort la tête, avance, puis se cache. Aucun effet, aucun trait de mouvement, aucun symbole dessiné. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
 ```
 
-#### Mini-gardiens (fins des chapitres 2, 3 et 4)
-
-Lots allégés d'un mini-gardien (guide § 9.2) : A concept, puis une planche B + D + E + I et un portrait J. Deux fois la taille du panda environ.
-
-#### MG13 — Grenouille de nacre géante · A ☐ · B-D-E-I ☐ · J ☐ · ☐ À FAIRE
+#### MG13 — Grenouille de nacre géante · A ☐ · B ☐ · D ☐ · E ☐ · I ☐ · J ☐ · ☐ À FAIRE
 **Sert à :** fin du chapitre 2 (W05-20)
 **Concept — joindre :** R-PANDA, puis R-ENNEMI-1
 ```text
 La première image jointe montre le héros de mon jeu de plateforme 2D, un petit panda roux en peluche ; la seconde montre un ennemi escargot de mousse. Sers-t'en uniquement comme références d'échelle et de rendu 3D doux, peluche et feutré, avec une lumière venant du haut à gauche ; ne dessine ni le panda ni l'escargot, et ignore leur fond. Crée un mini-gardien du monde du marais lunaire, Grenouille de nacre géante : grenouille de nacre aux joues gonflées, environ deux fois plus haut que le panda roux. Désorienté et triste plutôt que méchant, doux et lisible. Montre trois vues côte à côte à la même échelle, posées sur la même ligne de sol invisible : de face, de profil strict tourné vers la droite, et de trois quarts. Aucune lueur ni effet lumineux dessiné hors de son corps. Aucune ressemblance avec un personnage de Nintendo ou de Sega. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
 ```
-**Animations — joindre :** le concept de Grenouille de nacre géante validé
+**Animations — quatre demandes, une planche par ligne. Joindre à chacune :** le concept de Grenouille de nacre géante validé
+1. ☐ planche B, attente :
 ```text
-L'image jointe est le concept de Grenouille de nacre géante, un mini-gardien de mon jeu de plateforme 2D. Garde exactement ce personnage, ses proportions, ses couleurs et son rendu peluche feutré. Vu strictement de profil, tourné vers la droite, même taille et même ligne de sol invisible dans chaque case, grille régulière de 4 lignes : ligne 1 : 4 images d'attente en boucle ; ligne 2 : 4 images d'avertissement clair avant son action ; ligne 3 : 6 images : elle s'accroupit, puis fait un grand saut ; ligne 4 : 4 images d'apaisement, il se calme, ferme les yeux et sourit. Aucune lueur ni effet dessiné hors de son corps. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
+L'image jointe est le concept de Grenouille de nacre géante, un mini-gardien de mon jeu de plateforme 2D ; sa vue du milieu le montre de profil. Garde exactement ce personnage, ses proportions, ses couleurs et son rendu peluche feutré : grenouille de nacre aux joues gonflées. Ne le transforme pas en un autre personnage et n'ajoute rien qu'il n'a pas sur le concept. Vu strictement de profil, tourné vers la droite, une seule ligne de 4 sprites bien séparés, même taille et même ligne de sol invisible : 4 images d'attente en boucle. Aucune lueur ni effet dessiné hors de son corps. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
+```
+2. ☐ planche D, avertissement :
+```text
+L'image jointe est le concept de Grenouille de nacre géante, un mini-gardien de mon jeu de plateforme 2D ; sa vue du milieu le montre de profil. Garde exactement ce personnage, ses proportions, ses couleurs et son rendu peluche feutré : grenouille de nacre aux joues gonflées. Ne le transforme pas en un autre personnage et n'ajoute rien qu'il n'a pas sur le concept. Vu strictement de profil, tourné vers la droite, une seule ligne de 4 sprites bien séparés, même taille et même ligne de sol invisible : 4 images d'avertissement clair avant son action ; il reste de profil strict, inquiet plutôt qu'en colère. Dessine le personnage aussi grand que sur la planche d'attente. Aucune lueur ni effet dessiné hors de son corps. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
+```
+3. ☐ planche E, action :
+```text
+L'image jointe est le concept de Grenouille de nacre géante, un mini-gardien de mon jeu de plateforme 2D ; sa vue du milieu le montre de profil. Garde exactement ce personnage, ses proportions, ses couleurs et son rendu peluche feutré : grenouille de nacre aux joues gonflées. Ne le transforme pas en un autre personnage et n'ajoute rien qu'il n'a pas sur le concept. Vu strictement de profil, tourné vers la droite, une seule ligne de 6 sprites bien séparés, même taille et même ligne de sol invisible : 6 images : elle s'accroupit, puis fait un grand saut. Dessine le personnage aussi grand que sur la planche d'attente. Aucune lueur ni effet dessiné hors de son corps : aucun tourbillon, aucune traînée, aucun débris qui vole autour. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
+```
+4. ☐ planche I, apaisement :
+```text
+L'image jointe est le concept de Grenouille de nacre géante, un mini-gardien de mon jeu de plateforme 2D ; sa vue du milieu le montre de profil. Garde exactement ce personnage, ses proportions, ses couleurs et son rendu peluche feutré : grenouille de nacre aux joues gonflées. Ne le transforme pas en un autre personnage et n'ajoute rien qu'il n'a pas sur le concept. Vu strictement de profil, tourné vers la droite, une seule ligne de 4 sprites bien séparés, même taille et même ligne de sol invisible : 4 images d'apaisement, il se calme, ferme les yeux et sourit. Dessine le personnage aussi grand que sur la planche d'attente. Aucune lueur ni effet dessiné hors de son corps. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
 ```
 **Portrait — joindre :** le concept validé
 ```text
 L'image jointe est le concept de Grenouille de nacre géante, un mini-gardien de mon jeu de plateforme 2D. Garde exactement ce personnage et son rendu. Crée un grand portrait amical et souriant, tête et épaules, vue de face, apaisé. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
 ```
 
-#### MG14 — Héron de brume · A ☐ · B-D-E-I ☐ · J ☐ · ☐ À FAIRE
-**Sert à :** fin du chapitre 3 (W05-30)
-**Concept — joindre :** R-PANDA, puis R-ENNEMI-1
-```text
-La première image jointe montre le héros de mon jeu de plateforme 2D, un petit panda roux en peluche ; la seconde montre un ennemi escargot de mousse. Sers-t'en uniquement comme références d'échelle et de rendu 3D doux, peluche et feutré, avec une lumière venant du haut à gauche ; ne dessine ni le panda ni l'escargot, et ignore leur fond. Crée un mini-gardien du monde du marais lunaire, Héron de brume : héron fait de brume argentée, long bec de nacre, environ deux fois plus haut que le panda roux. Désorienté et triste plutôt que méchant, doux et lisible. Montre trois vues côte à côte à la même échelle, posées sur la même ligne de sol invisible : de face, de profil strict tourné vers la droite, et de trois quarts. Aucune lueur ni effet lumineux dessiné hors de son corps. Aucune ressemblance avec un personnage de Nintendo ou de Sega. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
-```
-**Animations — joindre :** le concept de Héron de brume validé
-```text
-L'image jointe est le concept de Héron de brume, un mini-gardien de mon jeu de plateforme 2D. Garde exactement ce personnage, ses proportions, ses couleurs et son rendu peluche feutré. Vu strictement de profil, tourné vers la droite, même taille et même ligne de sol invisible dans chaque case, grille régulière de 4 lignes : ligne 1 : 4 images d'attente en boucle ; ligne 2 : 4 images d'avertissement clair avant son action ; ligne 3 : 6 images : il se fige sur une patte, puis pique du bec devant lui ; ligne 4 : 4 images d'apaisement, il se calme, ferme les yeux et sourit. Aucune lueur ni effet dessiné hors de son corps. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
-```
-**Portrait — joindre :** le concept validé
-```text
-L'image jointe est le concept de Héron de brume, un mini-gardien de mon jeu de plateforme 2D. Garde exactement ce personnage et son rendu. Crée un grand portrait amical et souriant, tête et épaules, vue de face, apaisé. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
-```
-
-#### MG15 — Anguille d'ombre · A ☐ · B-D-E-I ☐ · J ☐ · ☐ À FAIRE
-**Sert à :** fin du chapitre 4 (W05-40)
-**Concept — joindre :** R-PANDA, puis R-ENNEMI-1
-```text
-La première image jointe montre le héros de mon jeu de plateforme 2D, un petit panda roux en peluche ; la seconde montre un ennemi escargot de mousse. Sers-t'en uniquement comme références d'échelle et de rendu 3D doux, peluche et feutré, avec une lumière venant du haut à gauche ; ne dessine ni le panda ni l'escargot, et ignore leur fond. Crée un mini-gardien du monde du marais lunaire, Anguille d'ombre : longue anguille bleu nuit aux yeux d'argent doux, environ deux fois plus haut que le panda roux. Désorienté et triste plutôt que méchant, doux et lisible. Montre trois vues côte à côte à la même échelle, posées sur la même ligne de sol invisible : de face, de profil strict tourné vers la droite, et de trois quarts. Aucune lueur ni effet lumineux dessiné hors de son corps. Aucune ressemblance avec un personnage de Nintendo ou de Sega. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
-```
-**Animations — joindre :** le concept de Anguille d'ombre validé
-```text
-L'image jointe est le concept de Anguille d'ombre, un mini-gardien de mon jeu de plateforme 2D. Garde exactement ce personnage, ses proportions, ses couleurs et son rendu peluche feutré. Vu strictement de profil, tourné vers la droite, même taille et même ligne de sol invisible dans chaque case, grille régulière de 4 lignes : ligne 1 : 4 images d'attente en boucle ; ligne 2 : 4 images d'avertissement clair avant son action ; ligne 3 : 6 images : elle ondule hors de l'eau en arc, puis replonge ; ligne 4 : 4 images d'apaisement, il se calme, ferme les yeux et sourit. Aucune lueur ni effet dessiné hors de son corps. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
-```
-**Portrait — joindre :** le concept validé
-```text
-L'image jointe est le concept de Anguille d'ombre, un mini-gardien de mon jeu de plateforme 2D. Garde exactement ce personnage et son rendu. Crée un grand portrait amical et souriant, tête et épaules, vue de face, apaisé. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
-```
-
-#### Météo et cœur du monde
+### Chapitre 3 (W05-21 à W05-30) — météo, un mini-gardien
 
 #### FX40 — Météo du monde 5 · ☐ À FAIRE
 **Sert à :** chapitre 3 (W05-21 à W05-30)
@@ -2077,6 +2045,66 @@ L'image jointe est le concept de Anguille d'ombre, un mini-gardien de mon jeu de
 ```text
 L'image jointe montre des effets de mon jeu de plateforme 2D sur fond noir ; sers-t'en comme référence de style, sans recopier ses images. Pour la météo du monde du marais lunaire, sur un fond noir uni parfait, sans aucun dégradé, quatre lignes de six petits sprites isolés et bien séparés, chacun entier : ligne 1 : nappes de brume basse ; ligne 2 : gouttes de pluie argentée ; ligne 3 : ronds dans l'eau ; ligne 4 : grains de pollen argenté. Pas de flash, pas de texte, pas de logo.
 ```
+
+#### MG14 — Héron de brume · A ☐ · B ☐ · D ☐ · E ☐ · I ☐ · J ☐ · ☐ À FAIRE
+**Sert à :** fin du chapitre 3 (W05-30)
+**Concept — joindre :** R-PANDA, puis R-ENNEMI-1
+```text
+La première image jointe montre le héros de mon jeu de plateforme 2D, un petit panda roux en peluche ; la seconde montre un ennemi escargot de mousse. Sers-t'en uniquement comme références d'échelle et de rendu 3D doux, peluche et feutré, avec une lumière venant du haut à gauche ; ne dessine ni le panda ni l'escargot, et ignore leur fond. Crée un mini-gardien du monde du marais lunaire, Héron de brume : héron fait de brume argentée, long bec de nacre, environ deux fois plus haut que le panda roux. Désorienté et triste plutôt que méchant, doux et lisible. Montre trois vues côte à côte à la même échelle, posées sur la même ligne de sol invisible : de face, de profil strict tourné vers la droite, et de trois quarts. Aucune lueur ni effet lumineux dessiné hors de son corps. Aucune ressemblance avec un personnage de Nintendo ou de Sega. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
+```
+**Animations — quatre demandes, une planche par ligne. Joindre à chacune :** le concept de Héron de brume validé
+1. ☐ planche B, attente :
+```text
+L'image jointe est le concept de Héron de brume, un mini-gardien de mon jeu de plateforme 2D ; sa vue du milieu le montre de profil. Garde exactement ce personnage, ses proportions, ses couleurs et son rendu peluche feutré : héron fait de brume argentée, long bec de nacre. Ne le transforme pas en un autre personnage et n'ajoute rien qu'il n'a pas sur le concept. Vu strictement de profil, tourné vers la droite, une seule ligne de 4 sprites bien séparés, même taille et même ligne de sol invisible : 4 images d'attente en boucle. Aucune lueur ni effet dessiné hors de son corps. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
+```
+2. ☐ planche D, avertissement :
+```text
+L'image jointe est le concept de Héron de brume, un mini-gardien de mon jeu de plateforme 2D ; sa vue du milieu le montre de profil. Garde exactement ce personnage, ses proportions, ses couleurs et son rendu peluche feutré : héron fait de brume argentée, long bec de nacre. Ne le transforme pas en un autre personnage et n'ajoute rien qu'il n'a pas sur le concept. Vu strictement de profil, tourné vers la droite, une seule ligne de 4 sprites bien séparés, même taille et même ligne de sol invisible : 4 images d'avertissement clair avant son action ; il reste de profil strict, inquiet plutôt qu'en colère. Dessine le personnage aussi grand que sur la planche d'attente. Aucune lueur ni effet dessiné hors de son corps. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
+```
+3. ☐ planche E, action :
+```text
+L'image jointe est le concept de Héron de brume, un mini-gardien de mon jeu de plateforme 2D ; sa vue du milieu le montre de profil. Garde exactement ce personnage, ses proportions, ses couleurs et son rendu peluche feutré : héron fait de brume argentée, long bec de nacre. Ne le transforme pas en un autre personnage et n'ajoute rien qu'il n'a pas sur le concept. Vu strictement de profil, tourné vers la droite, une seule ligne de 6 sprites bien séparés, même taille et même ligne de sol invisible : 6 images : il se fige sur une patte, puis pique du bec devant lui. Dessine le personnage aussi grand que sur la planche d'attente. Aucune lueur ni effet dessiné hors de son corps : aucun tourbillon, aucune traînée, aucun débris qui vole autour. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
+```
+4. ☐ planche I, apaisement :
+```text
+L'image jointe est le concept de Héron de brume, un mini-gardien de mon jeu de plateforme 2D ; sa vue du milieu le montre de profil. Garde exactement ce personnage, ses proportions, ses couleurs et son rendu peluche feutré : héron fait de brume argentée, long bec de nacre. Ne le transforme pas en un autre personnage et n'ajoute rien qu'il n'a pas sur le concept. Vu strictement de profil, tourné vers la droite, une seule ligne de 4 sprites bien séparés, même taille et même ligne de sol invisible : 4 images d'apaisement, il se calme, ferme les yeux et sourit. Dessine le personnage aussi grand que sur la planche d'attente. Aucune lueur ni effet dessiné hors de son corps. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
+```
+**Portrait — joindre :** le concept validé
+```text
+L'image jointe est le concept de Héron de brume, un mini-gardien de mon jeu de plateforme 2D. Garde exactement ce personnage et son rendu. Crée un grand portrait amical et souriant, tête et épaules, vue de face, apaisé. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
+```
+
+### Chapitre 4 (W05-31 à W05-40) — nuit : un mini-gardien
+
+#### MG15 — Anguille d'ombre · A ☐ · B ☐ · D ☐ · E ☐ · I ☐ · J ☐ · ☐ À FAIRE
+**Sert à :** fin du chapitre 4 (W05-40)
+**Concept — joindre :** R-PANDA, puis R-ENNEMI-1
+```text
+La première image jointe montre le héros de mon jeu de plateforme 2D, un petit panda roux en peluche ; la seconde montre un ennemi escargot de mousse. Sers-t'en uniquement comme références d'échelle et de rendu 3D doux, peluche et feutré, avec une lumière venant du haut à gauche ; ne dessine ni le panda ni l'escargot, et ignore leur fond. Crée un mini-gardien du monde du marais lunaire, Anguille d'ombre : longue anguille bleu nuit aux yeux d'argent doux, environ deux fois plus haut que le panda roux. Désorienté et triste plutôt que méchant, doux et lisible. Montre trois vues côte à côte à la même échelle, posées sur la même ligne de sol invisible : de face, de profil strict tourné vers la droite, et de trois quarts. Aucune lueur ni effet lumineux dessiné hors de son corps. Aucune ressemblance avec un personnage de Nintendo ou de Sega. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
+```
+**Animations — quatre demandes, une planche par ligne. Joindre à chacune :** le concept de Anguille d'ombre validé
+1. ☐ planche B, attente :
+```text
+L'image jointe est le concept de Anguille d'ombre, un mini-gardien de mon jeu de plateforme 2D ; sa vue du milieu le montre de profil. Garde exactement ce personnage, ses proportions, ses couleurs et son rendu peluche feutré : longue anguille bleu nuit aux yeux d'argent doux. Ne le transforme pas en un autre personnage et n'ajoute rien qu'il n'a pas sur le concept. Vu strictement de profil, tourné vers la droite, une seule ligne de 4 sprites bien séparés, même taille et même ligne de sol invisible : 4 images d'attente en boucle. Aucune lueur ni effet dessiné hors de son corps. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
+```
+2. ☐ planche D, avertissement :
+```text
+L'image jointe est le concept de Anguille d'ombre, un mini-gardien de mon jeu de plateforme 2D ; sa vue du milieu le montre de profil. Garde exactement ce personnage, ses proportions, ses couleurs et son rendu peluche feutré : longue anguille bleu nuit aux yeux d'argent doux. Ne le transforme pas en un autre personnage et n'ajoute rien qu'il n'a pas sur le concept. Vu strictement de profil, tourné vers la droite, une seule ligne de 4 sprites bien séparés, même taille et même ligne de sol invisible : 4 images d'avertissement clair avant son action ; il reste de profil strict, inquiet plutôt qu'en colère. Dessine le personnage aussi grand que sur la planche d'attente. Aucune lueur ni effet dessiné hors de son corps. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
+```
+3. ☐ planche E, action :
+```text
+L'image jointe est le concept de Anguille d'ombre, un mini-gardien de mon jeu de plateforme 2D ; sa vue du milieu le montre de profil. Garde exactement ce personnage, ses proportions, ses couleurs et son rendu peluche feutré : longue anguille bleu nuit aux yeux d'argent doux. Ne le transforme pas en un autre personnage et n'ajoute rien qu'il n'a pas sur le concept. Vu strictement de profil, tourné vers la droite, une seule ligne de 6 sprites bien séparés, même taille et même ligne de sol invisible : 6 images : elle ondule hors de l'eau en arc, puis replonge. Dessine le personnage aussi grand que sur la planche d'attente. Aucune lueur ni effet dessiné hors de son corps : aucun tourbillon, aucune traînée, aucun débris qui vole autour. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
+```
+4. ☐ planche I, apaisement :
+```text
+L'image jointe est le concept de Anguille d'ombre, un mini-gardien de mon jeu de plateforme 2D ; sa vue du milieu le montre de profil. Garde exactement ce personnage, ses proportions, ses couleurs et son rendu peluche feutré : longue anguille bleu nuit aux yeux d'argent doux. Ne le transforme pas en un autre personnage et n'ajoute rien qu'il n'a pas sur le concept. Vu strictement de profil, tourné vers la droite, une seule ligne de 4 sprites bien séparés, même taille et même ligne de sol invisible : 4 images d'apaisement, il se calme, ferme les yeux et sourit. Dessine le personnage aussi grand que sur la planche d'attente. Aucune lueur ni effet dessiné hors de son corps. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
+```
+**Portrait — joindre :** le concept validé
+```text
+L'image jointe est le concept de Anguille d'ombre, un mini-gardien de mon jeu de plateforme 2D. Garde exactement ce personnage et son rendu. Crée un grand portrait amical et souriant, tête et épaules, vue de face, apaisé. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
+```
+
+### Chapitre 5 (W05-41 à W05-50) — cœur du monde : parallaxe, arène finale
 
 #### W05-16 — Parallaxe du cœur du monde (4 images séparées) · ☐ À FAIRE
 **Sert à :** chapitre 5 (W05-41 à W05-50)
@@ -2314,7 +2342,9 @@ The first attached image is the map of the first world of my 2D platformer, the 
 
 > Les chapitres 2 (crépuscule) et 4 (nuit) n'ont pas de décor à eux : le jeu teinte le décor de jour (guide § 8.4). Il faut deux ennemis de plus, trois mini-gardiens, la météo du chapitre 3 et le décor du cœur du monde pour le chapitre 5.
 
-#### Ennemis du chapitre 2
+Un mini-gardien se génère en six demandes, dans cet ordre : A concept, puis quatre planches d'animations d'une seule ligne chacune (B attente, D avertissement, E action, I apaisement), puis J portrait. Une planche par ligne : demandées toutes ensemble sur une seule image, les 18 poses reviennent avec un autre personnage (MG06, guide § 12.15). Deux fois la taille du panda environ.
+
+### Chapitre 2 (W06-11 à W06-20) — crépuscule : deux ennemis, un mini-gardien
 
 #### EN51 — Lézard-mirage · A ☐ · B ☐ · ☐ À FAIRE
 **Sert à :** chapitre 2 (W06-11 à W06-20) et suivants
@@ -2338,56 +2368,35 @@ Les deux premières images jointes montrent des ennemis de mon jeu de plateforme
 La première image jointe est la planche validée de Cruche vivante, un ennemi de mon jeu de plateforme 2D : reprends exactement ce personnage, ses couleurs, ses proportions et son rendu. Vu strictement de profil, tourné vers la droite, même taille et même ligne de sol invisible dans chaque case, grille régulière : 6 images : elle se penche, puis roule vers l'avant. Aucun effet, aucun trait de mouvement, aucun symbole dessiné. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
 ```
 
-#### Mini-gardiens (fins des chapitres 2, 3 et 4)
-
-Lots allégés d'un mini-gardien (guide § 9.2) : A concept, puis une planche B + D + E + I et un portrait J. Deux fois la taille du panda environ.
-
-#### MG16 — Scarabée roule-dune · A ☐ · B-D-E-I ☐ · J ☐ · ☐ À FAIRE
+#### MG16 — Scarabée roule-dune · A ☐ · B ☐ · D ☐ · E ☐ · I ☐ · J ☐ · ☐ À FAIRE
 **Sert à :** fin du chapitre 2 (W06-20)
 **Concept — joindre :** R-PANDA, puis R-ENNEMI-1
 ```text
 La première image jointe montre le héros de mon jeu de plateforme 2D, un petit panda roux en peluche ; la seconde montre un ennemi escargot de mousse. Sers-t'en uniquement comme références d'échelle et de rendu 3D doux, peluche et feutré, avec une lumière venant du haut à gauche ; ne dessine ni le panda ni l'escargot, et ignore leur fond. Crée un mini-gardien du monde des dunes chantantes, Scarabée roule-dune : grand scarabée de cuivre terni qui pousse une boule de sable deux fois grosse comme lui, environ deux fois plus haut que le panda roux. Désorienté et triste plutôt que méchant, doux et lisible. Montre trois vues côte à côte à la même échelle, posées sur la même ligne de sol invisible : de face, de profil strict tourné vers la droite, et de trois quarts. Aucune lueur ni effet lumineux dessiné hors de son corps. Aucune ressemblance avec un personnage de Nintendo ou de Sega. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
 ```
-**Animations — joindre :** le concept de Scarabée roule-dune validé
+**Animations — quatre demandes, une planche par ligne. Joindre à chacune :** le concept de Scarabée roule-dune validé
+1. ☐ planche B, attente :
 ```text
-L'image jointe est le concept de Scarabée roule-dune, un mini-gardien de mon jeu de plateforme 2D. Garde exactement ce personnage, ses proportions, ses couleurs et son rendu peluche feutré. Vu strictement de profil, tourné vers la droite, même taille et même ligne de sol invisible dans chaque case, grille régulière de 4 lignes : ligne 1 : 4 images d'attente en boucle ; ligne 2 : 4 images d'avertissement clair avant son action ; ligne 3 : 6 images : il pousse sa boule vers la droite ; ligne 4 : 4 images d'apaisement, il se calme, ferme les yeux et sourit. Aucune lueur ni effet dessiné hors de son corps. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
+L'image jointe est le concept de Scarabée roule-dune, un mini-gardien de mon jeu de plateforme 2D ; sa vue du milieu le montre de profil. Garde exactement ce personnage, ses proportions, ses couleurs et son rendu peluche feutré : grand scarabée de cuivre terni qui pousse une boule de sable deux fois grosse comme lui. Ne le transforme pas en un autre personnage et n'ajoute rien qu'il n'a pas sur le concept. Vu strictement de profil, tourné vers la droite, une seule ligne de 4 sprites bien séparés, même taille et même ligne de sol invisible : 4 images d'attente en boucle. Aucune lueur ni effet dessiné hors de son corps. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
+```
+2. ☐ planche D, avertissement :
+```text
+L'image jointe est le concept de Scarabée roule-dune, un mini-gardien de mon jeu de plateforme 2D ; sa vue du milieu le montre de profil. Garde exactement ce personnage, ses proportions, ses couleurs et son rendu peluche feutré : grand scarabée de cuivre terni qui pousse une boule de sable deux fois grosse comme lui. Ne le transforme pas en un autre personnage et n'ajoute rien qu'il n'a pas sur le concept. Vu strictement de profil, tourné vers la droite, une seule ligne de 4 sprites bien séparés, même taille et même ligne de sol invisible : 4 images d'avertissement clair avant son action ; il reste de profil strict, inquiet plutôt qu'en colère. Dessine le personnage aussi grand que sur la planche d'attente. Aucune lueur ni effet dessiné hors de son corps. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
+```
+3. ☐ planche E, action :
+```text
+L'image jointe est le concept de Scarabée roule-dune, un mini-gardien de mon jeu de plateforme 2D ; sa vue du milieu le montre de profil. Garde exactement ce personnage, ses proportions, ses couleurs et son rendu peluche feutré : grand scarabée de cuivre terni qui pousse une boule de sable deux fois grosse comme lui. Ne le transforme pas en un autre personnage et n'ajoute rien qu'il n'a pas sur le concept. Vu strictement de profil, tourné vers la droite, une seule ligne de 6 sprites bien séparés, même taille et même ligne de sol invisible : 6 images : il pousse sa boule vers la droite. Dessine le personnage aussi grand que sur la planche d'attente. Aucune lueur ni effet dessiné hors de son corps : aucun tourbillon, aucune traînée, aucun débris qui vole autour. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
+```
+4. ☐ planche I, apaisement :
+```text
+L'image jointe est le concept de Scarabée roule-dune, un mini-gardien de mon jeu de plateforme 2D ; sa vue du milieu le montre de profil. Garde exactement ce personnage, ses proportions, ses couleurs et son rendu peluche feutré : grand scarabée de cuivre terni qui pousse une boule de sable deux fois grosse comme lui. Ne le transforme pas en un autre personnage et n'ajoute rien qu'il n'a pas sur le concept. Vu strictement de profil, tourné vers la droite, une seule ligne de 4 sprites bien séparés, même taille et même ligne de sol invisible : 4 images d'apaisement, il se calme, ferme les yeux et sourit. Dessine le personnage aussi grand que sur la planche d'attente. Aucune lueur ni effet dessiné hors de son corps. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
 ```
 **Portrait — joindre :** le concept validé
 ```text
 L'image jointe est le concept de Scarabée roule-dune, un mini-gardien de mon jeu de plateforme 2D. Garde exactement ce personnage et son rendu. Crée un grand portrait amical et souriant, tête et épaules, vue de face, apaisé. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
 ```
 
-#### MG17 — Tourbillon masqué · A ☐ · B-D-E-I ☐ · J ☐ · ☐ À FAIRE
-**Sert à :** fin du chapitre 3 (W06-30)
-**Concept — joindre :** R-PANDA, puis R-ENNEMI-1
-```text
-La première image jointe montre le héros de mon jeu de plateforme 2D, un petit panda roux en peluche ; la seconde montre un ennemi escargot de mousse. Sers-t'en uniquement comme références d'échelle et de rendu 3D doux, peluche et feutré, avec une lumière venant du haut à gauche ; ne dessine ni le panda ni l'escargot, et ignore leur fond. Crée un mini-gardien du monde des dunes chantantes, Tourbillon masqué : tourbillon de sable vivant qui porte un masque de grès souriant, environ deux fois plus haut que le panda roux. Désorienté et triste plutôt que méchant, doux et lisible. Montre trois vues côte à côte à la même échelle, posées sur la même ligne de sol invisible : de face, de profil strict tourné vers la droite, et de trois quarts. Aucune lueur ni effet lumineux dessiné hors de son corps. Aucune ressemblance avec un personnage de Nintendo ou de Sega. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
-```
-**Animations — joindre :** le concept de Tourbillon masqué validé
-```text
-L'image jointe est le concept de Tourbillon masqué, un mini-gardien de mon jeu de plateforme 2D. Garde exactement ce personnage, ses proportions, ses couleurs et son rendu peluche feutré. Vu strictement de profil, tourné vers la droite, même taille et même ligne de sol invisible dans chaque case, grille régulière de 4 lignes : ligne 1 : 4 images d'attente en boucle ; ligne 2 : 4 images d'avertissement clair avant son action ; ligne 3 : 6 images : il tournoie, gonfle, puis s'élance ; ligne 4 : 4 images d'apaisement, il se calme, ferme les yeux et sourit. Aucune lueur ni effet dessiné hors de son corps. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
-```
-**Portrait — joindre :** le concept validé
-```text
-L'image jointe est le concept de Tourbillon masqué, un mini-gardien de mon jeu de plateforme 2D. Garde exactement ce personnage et son rendu. Crée un grand portrait amical et souriant, tête et épaules, vue de face, apaisé. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
-```
-
-#### MG18 — Fennec-mirage · A ☐ · B-D-E-I ☐ · J ☐ · ☐ À FAIRE
-**Sert à :** fin du chapitre 4 (W06-40)
-**Concept — joindre :** R-PANDA, puis R-ENNEMI-1
-```text
-La première image jointe montre le héros de mon jeu de plateforme 2D, un petit panda roux en peluche ; la seconde montre un ennemi escargot de mousse. Sers-t'en uniquement comme références d'échelle et de rendu 3D doux, peluche et feutré, avec une lumière venant du haut à gauche ; ne dessine ni le panda ni l'escargot, et ignore leur fond. Crée un mini-gardien du monde des dunes chantantes, Fennec-mirage : fennec translucide de lumière pâle, très grandes oreilles, environ deux fois plus haut que le panda roux. Désorienté et triste plutôt que méchant, doux et lisible. Montre trois vues côte à côte à la même échelle, posées sur la même ligne de sol invisible : de face, de profil strict tourné vers la droite, et de trois quarts. Aucune lueur ni effet lumineux dessiné hors de son corps. Aucune ressemblance avec un personnage de Nintendo ou de Sega. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
-```
-**Animations — joindre :** le concept de Fennec-mirage validé
-```text
-L'image jointe est le concept de Fennec-mirage, un mini-gardien de mon jeu de plateforme 2D. Garde exactement ce personnage, ses proportions, ses couleurs et son rendu peluche feutré. Vu strictement de profil, tourné vers la droite, même taille et même ligne de sol invisible dans chaque case, grille régulière de 4 lignes : ligne 1 : 4 images d'attente en boucle ; ligne 2 : 4 images d'avertissement clair avant son action ; ligne 3 : 6 images : il se dédouble en mirage, puis bondit ; ligne 4 : 4 images d'apaisement, il se calme, ferme les yeux et sourit. Aucune lueur ni effet dessiné hors de son corps. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
-```
-**Portrait — joindre :** le concept validé
-```text
-L'image jointe est le concept de Fennec-mirage, un mini-gardien de mon jeu de plateforme 2D. Garde exactement ce personnage et son rendu. Crée un grand portrait amical et souriant, tête et épaules, vue de face, apaisé. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
-```
-
-#### Météo et cœur du monde
+### Chapitre 3 (W06-21 à W06-30) — météo, un mini-gardien
 
 #### FX41 — Météo du monde 6 · ☐ À FAIRE
 **Sert à :** chapitre 3 (W06-21 à W06-30)
@@ -2395,6 +2404,66 @@ L'image jointe est le concept de Fennec-mirage, un mini-gardien de mon jeu de pl
 ```text
 L'image jointe montre des effets de mon jeu de plateforme 2D sur fond noir ; sers-t'en comme référence de style, sans recopier ses images. Pour la météo du monde des dunes chantantes, sur un fond noir uni parfait, sans aucun dégradé, quatre lignes de six petits sprites isolés et bien séparés, chacun entier : ligne 1 : grains et volutes de sable ; ligne 2 : traînées de sable portées par le vent ; ligne 3 : petites feuilles de palme sèches ; ligne 4 : petits tourbillons de poussière. Pas de flash, pas de texte, pas de logo.
 ```
+
+#### MG17 — Tourbillon masqué · A ☐ · B ☐ · D ☐ · E ☐ · I ☐ · J ☐ · ☐ À FAIRE
+**Sert à :** fin du chapitre 3 (W06-30)
+**Concept — joindre :** R-PANDA, puis R-ENNEMI-1
+```text
+La première image jointe montre le héros de mon jeu de plateforme 2D, un petit panda roux en peluche ; la seconde montre un ennemi escargot de mousse. Sers-t'en uniquement comme références d'échelle et de rendu 3D doux, peluche et feutré, avec une lumière venant du haut à gauche ; ne dessine ni le panda ni l'escargot, et ignore leur fond. Crée un mini-gardien du monde des dunes chantantes, Tourbillon masqué : tourbillon de sable vivant qui porte un masque de grès souriant, environ deux fois plus haut que le panda roux. Désorienté et triste plutôt que méchant, doux et lisible. Montre trois vues côte à côte à la même échelle, posées sur la même ligne de sol invisible : de face, de profil strict tourné vers la droite, et de trois quarts. Aucune lueur ni effet lumineux dessiné hors de son corps. Aucune ressemblance avec un personnage de Nintendo ou de Sega. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
+```
+**Animations — quatre demandes, une planche par ligne. Joindre à chacune :** le concept de Tourbillon masqué validé
+1. ☐ planche B, attente :
+```text
+L'image jointe est le concept de Tourbillon masqué, un mini-gardien de mon jeu de plateforme 2D ; sa vue du milieu le montre de profil. Garde exactement ce personnage, ses proportions, ses couleurs et son rendu peluche feutré : tourbillon de sable vivant qui porte un masque de grès souriant. Ne le transforme pas en un autre personnage et n'ajoute rien qu'il n'a pas sur le concept. Vu strictement de profil, tourné vers la droite, une seule ligne de 4 sprites bien séparés, même taille et même ligne de sol invisible : 4 images d'attente en boucle. Aucune lueur ni effet dessiné hors de son corps. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
+```
+2. ☐ planche D, avertissement :
+```text
+L'image jointe est le concept de Tourbillon masqué, un mini-gardien de mon jeu de plateforme 2D ; sa vue du milieu le montre de profil. Garde exactement ce personnage, ses proportions, ses couleurs et son rendu peluche feutré : tourbillon de sable vivant qui porte un masque de grès souriant. Ne le transforme pas en un autre personnage et n'ajoute rien qu'il n'a pas sur le concept. Vu strictement de profil, tourné vers la droite, une seule ligne de 4 sprites bien séparés, même taille et même ligne de sol invisible : 4 images d'avertissement clair avant son action ; il reste de profil strict, inquiet plutôt qu'en colère. Dessine le personnage aussi grand que sur la planche d'attente. Aucune lueur ni effet dessiné hors de son corps. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
+```
+3. ☐ planche E, action :
+```text
+L'image jointe est le concept de Tourbillon masqué, un mini-gardien de mon jeu de plateforme 2D ; sa vue du milieu le montre de profil. Garde exactement ce personnage, ses proportions, ses couleurs et son rendu peluche feutré : tourbillon de sable vivant qui porte un masque de grès souriant. Ne le transforme pas en un autre personnage et n'ajoute rien qu'il n'a pas sur le concept. Vu strictement de profil, tourné vers la droite, une seule ligne de 6 sprites bien séparés, même taille et même ligne de sol invisible : 6 images : il tournoie, gonfle, puis s'élance. Dessine le personnage aussi grand que sur la planche d'attente. Aucune lueur ni effet dessiné hors de son corps. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
+```
+4. ☐ planche I, apaisement :
+```text
+L'image jointe est le concept de Tourbillon masqué, un mini-gardien de mon jeu de plateforme 2D ; sa vue du milieu le montre de profil. Garde exactement ce personnage, ses proportions, ses couleurs et son rendu peluche feutré : tourbillon de sable vivant qui porte un masque de grès souriant. Ne le transforme pas en un autre personnage et n'ajoute rien qu'il n'a pas sur le concept. Vu strictement de profil, tourné vers la droite, une seule ligne de 4 sprites bien séparés, même taille et même ligne de sol invisible : 4 images d'apaisement, il se calme, ferme les yeux et sourit. Dessine le personnage aussi grand que sur la planche d'attente. Aucune lueur ni effet dessiné hors de son corps. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
+```
+**Portrait — joindre :** le concept validé
+```text
+L'image jointe est le concept de Tourbillon masqué, un mini-gardien de mon jeu de plateforme 2D. Garde exactement ce personnage et son rendu. Crée un grand portrait amical et souriant, tête et épaules, vue de face, apaisé. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
+```
+
+### Chapitre 4 (W06-31 à W06-40) — nuit : un mini-gardien
+
+#### MG18 — Fennec-mirage · A ☐ · B ☐ · D ☐ · E ☐ · I ☐ · J ☐ · ☐ À FAIRE
+**Sert à :** fin du chapitre 4 (W06-40)
+**Concept — joindre :** R-PANDA, puis R-ENNEMI-1
+```text
+La première image jointe montre le héros de mon jeu de plateforme 2D, un petit panda roux en peluche ; la seconde montre un ennemi escargot de mousse. Sers-t'en uniquement comme références d'échelle et de rendu 3D doux, peluche et feutré, avec une lumière venant du haut à gauche ; ne dessine ni le panda ni l'escargot, et ignore leur fond. Crée un mini-gardien du monde des dunes chantantes, Fennec-mirage : fennec translucide de lumière pâle, très grandes oreilles, environ deux fois plus haut que le panda roux. Désorienté et triste plutôt que méchant, doux et lisible. Montre trois vues côte à côte à la même échelle, posées sur la même ligne de sol invisible : de face, de profil strict tourné vers la droite, et de trois quarts. Aucune lueur ni effet lumineux dessiné hors de son corps. Aucune ressemblance avec un personnage de Nintendo ou de Sega. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
+```
+**Animations — quatre demandes, une planche par ligne. Joindre à chacune :** le concept de Fennec-mirage validé
+1. ☐ planche B, attente :
+```text
+L'image jointe est le concept de Fennec-mirage, un mini-gardien de mon jeu de plateforme 2D ; sa vue du milieu le montre de profil. Garde exactement ce personnage, ses proportions, ses couleurs et son rendu peluche feutré : fennec translucide de lumière pâle, très grandes oreilles. Ne le transforme pas en un autre personnage et n'ajoute rien qu'il n'a pas sur le concept. Vu strictement de profil, tourné vers la droite, une seule ligne de 4 sprites bien séparés, même taille et même ligne de sol invisible : 4 images d'attente en boucle. Aucune lueur ni effet dessiné hors de son corps. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
+```
+2. ☐ planche D, avertissement :
+```text
+L'image jointe est le concept de Fennec-mirage, un mini-gardien de mon jeu de plateforme 2D ; sa vue du milieu le montre de profil. Garde exactement ce personnage, ses proportions, ses couleurs et son rendu peluche feutré : fennec translucide de lumière pâle, très grandes oreilles. Ne le transforme pas en un autre personnage et n'ajoute rien qu'il n'a pas sur le concept. Vu strictement de profil, tourné vers la droite, une seule ligne de 4 sprites bien séparés, même taille et même ligne de sol invisible : 4 images d'avertissement clair avant son action ; il reste de profil strict, inquiet plutôt qu'en colère. Dessine le personnage aussi grand que sur la planche d'attente. Aucune lueur ni effet dessiné hors de son corps. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
+```
+3. ☐ planche E, action :
+```text
+L'image jointe est le concept de Fennec-mirage, un mini-gardien de mon jeu de plateforme 2D ; sa vue du milieu le montre de profil. Garde exactement ce personnage, ses proportions, ses couleurs et son rendu peluche feutré : fennec translucide de lumière pâle, très grandes oreilles. Ne le transforme pas en un autre personnage et n'ajoute rien qu'il n'a pas sur le concept. Vu strictement de profil, tourné vers la droite, une seule ligne de 6 sprites bien séparés, même taille et même ligne de sol invisible : 6 images : il se dédouble en mirage, puis bondit. Dessine le personnage aussi grand que sur la planche d'attente. Aucune lueur ni effet dessiné hors de son corps : aucun tourbillon, aucune traînée, aucun débris qui vole autour. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
+```
+4. ☐ planche I, apaisement :
+```text
+L'image jointe est le concept de Fennec-mirage, un mini-gardien de mon jeu de plateforme 2D ; sa vue du milieu le montre de profil. Garde exactement ce personnage, ses proportions, ses couleurs et son rendu peluche feutré : fennec translucide de lumière pâle, très grandes oreilles. Ne le transforme pas en un autre personnage et n'ajoute rien qu'il n'a pas sur le concept. Vu strictement de profil, tourné vers la droite, une seule ligne de 4 sprites bien séparés, même taille et même ligne de sol invisible : 4 images d'apaisement, il se calme, ferme les yeux et sourit. Dessine le personnage aussi grand que sur la planche d'attente. Aucune lueur ni effet dessiné hors de son corps. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
+```
+**Portrait — joindre :** le concept validé
+```text
+L'image jointe est le concept de Fennec-mirage, un mini-gardien de mon jeu de plateforme 2D. Garde exactement ce personnage et son rendu. Crée un grand portrait amical et souriant, tête et épaules, vue de face, apaisé. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
+```
+
+### Chapitre 5 (W06-41 à W06-50) — cœur du monde : parallaxe, arène finale
 
 #### W06-16 — Parallaxe du cœur du monde (4 images séparées) · ☐ À FAIRE
 **Sert à :** chapitre 5 (W06-41 à W06-50)
@@ -2621,7 +2690,9 @@ La première image jointe est la carte du premier monde de mon jeu de plateforme
 
 > Les chapitres 2 (crépuscule) et 4 (nuit) n'ont pas de décor à eux : le jeu teinte le décor de jour (guide § 8.4). Il faut deux ennemis de plus, trois mini-gardiens, la météo du chapitre 3 et le décor du cœur du monde pour le chapitre 5.
 
-#### Ennemis du chapitre 2
+Un mini-gardien se génère en six demandes, dans cet ordre : A concept, puis quatre planches d'animations d'une seule ligne chacune (B attente, D avertissement, E action, I apaisement), puis J portrait. Une planche par ligne : demandées toutes ensemble sur une seule image, les 18 poses reviennent avec un autre personnage (MG06, guide § 12.15). Deux fois la taille du panda environ.
+
+### Chapitre 2 (W07-11 à W07-20) — crépuscule : deux ennemis, un mini-gardien
 
 #### EN53 — Phoque de givre · A ☐ · B ☐ · ☐ À FAIRE
 **Sert à :** chapitre 2 (W07-11 à W07-20) et suivants
@@ -2645,56 +2716,35 @@ Les deux premières images jointes montrent des ennemis de mon jeu de plateforme
 La première image jointe est la planche validée de Flocon tournoyant, un ennemi de mon jeu de plateforme 2D : reprends exactement ce personnage, ses couleurs, ses proportions et son rendu. Vu strictement de profil, tourné vers la droite, même taille et même ligne de sol invisible dans chaque case, grille régulière : 8 images de rotation (une branche repère à midi, 1 h 30, 3 h… jusqu'à 10 h 30). Aucun effet, aucun trait de mouvement, aucun symbole dessiné. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
 ```
 
-#### Mini-gardiens (fins des chapitres 2, 3 et 4)
-
-Lots allégés d'un mini-gardien (guide § 9.2) : A concept, puis une planche B + D + E + I et un portrait J. Deux fois la taille du panda environ.
-
-#### MG19 — Bouquetin de glace · A ☐ · B-D-E-I ☐ · J ☐ · ☐ À FAIRE
+#### MG19 — Bouquetin de glace · A ☐ · B ☐ · D ☐ · E ☐ · I ☐ · J ☐ · ☐ À FAIRE
 **Sert à :** fin du chapitre 2 (W07-20)
 **Concept — joindre :** R-PANDA, puis R-ENNEMI-1
 ```text
 La première image jointe montre le héros de mon jeu de plateforme 2D, un petit panda roux en peluche ; la seconde montre un ennemi escargot de mousse. Sers-t'en uniquement comme références d'échelle et de rendu 3D doux, peluche et feutré, avec une lumière venant du haut à gauche ; ne dessine ni le panda ni l'escargot, et ignore leur fond. Crée un mini-gardien du monde des cimes de givre, Bouquetin de glace : bouquetin aux cornes de glace en spirale, environ deux fois plus haut que le panda roux. Désorienté et triste plutôt que méchant, doux et lisible. Montre trois vues côte à côte à la même échelle, posées sur la même ligne de sol invisible : de face, de profil strict tourné vers la droite, et de trois quarts. Aucune lueur ni effet lumineux dessiné hors de son corps. Aucune ressemblance avec un personnage de Nintendo ou de Sega. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
 ```
-**Animations — joindre :** le concept de Bouquetin de glace validé
+**Animations — quatre demandes, une planche par ligne. Joindre à chacune :** le concept de Bouquetin de glace validé
+1. ☐ planche B, attente :
 ```text
-L'image jointe est le concept de Bouquetin de glace, un mini-gardien de mon jeu de plateforme 2D. Garde exactement ce personnage, ses proportions, ses couleurs et son rendu peluche feutré. Vu strictement de profil, tourné vers la droite, même taille et même ligne de sol invisible dans chaque case, grille régulière de 4 lignes : ligne 1 : 4 images d'attente en boucle ; ligne 2 : 4 images d'avertissement clair avant son action ; ligne 3 : 6 images : il gratte la neige, puis charge tête baissée ; ligne 4 : 4 images d'apaisement, il se calme, ferme les yeux et sourit. Aucune lueur ni effet dessiné hors de son corps. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
+L'image jointe est le concept de Bouquetin de glace, un mini-gardien de mon jeu de plateforme 2D ; sa vue du milieu le montre de profil. Garde exactement ce personnage, ses proportions, ses couleurs et son rendu peluche feutré : bouquetin aux cornes de glace en spirale. Ne le transforme pas en un autre personnage et n'ajoute rien qu'il n'a pas sur le concept. Vu strictement de profil, tourné vers la droite, une seule ligne de 4 sprites bien séparés, même taille et même ligne de sol invisible : 4 images d'attente en boucle. Aucune lueur ni effet dessiné hors de son corps. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
+```
+2. ☐ planche D, avertissement :
+```text
+L'image jointe est le concept de Bouquetin de glace, un mini-gardien de mon jeu de plateforme 2D ; sa vue du milieu le montre de profil. Garde exactement ce personnage, ses proportions, ses couleurs et son rendu peluche feutré : bouquetin aux cornes de glace en spirale. Ne le transforme pas en un autre personnage et n'ajoute rien qu'il n'a pas sur le concept. Vu strictement de profil, tourné vers la droite, une seule ligne de 4 sprites bien séparés, même taille et même ligne de sol invisible : 4 images d'avertissement clair avant son action ; il reste de profil strict, inquiet plutôt qu'en colère. Dessine le personnage aussi grand que sur la planche d'attente. Aucune lueur ni effet dessiné hors de son corps. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
+```
+3. ☐ planche E, action :
+```text
+L'image jointe est le concept de Bouquetin de glace, un mini-gardien de mon jeu de plateforme 2D ; sa vue du milieu le montre de profil. Garde exactement ce personnage, ses proportions, ses couleurs et son rendu peluche feutré : bouquetin aux cornes de glace en spirale. Ne le transforme pas en un autre personnage et n'ajoute rien qu'il n'a pas sur le concept. Vu strictement de profil, tourné vers la droite, une seule ligne de 6 sprites bien séparés, même taille et même ligne de sol invisible : 6 images : il gratte la neige, puis charge tête baissée. Dessine le personnage aussi grand que sur la planche d'attente. Aucune lueur ni effet dessiné hors de son corps : aucun tourbillon, aucune traînée, aucun débris qui vole autour. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
+```
+4. ☐ planche I, apaisement :
+```text
+L'image jointe est le concept de Bouquetin de glace, un mini-gardien de mon jeu de plateforme 2D ; sa vue du milieu le montre de profil. Garde exactement ce personnage, ses proportions, ses couleurs et son rendu peluche feutré : bouquetin aux cornes de glace en spirale. Ne le transforme pas en un autre personnage et n'ajoute rien qu'il n'a pas sur le concept. Vu strictement de profil, tourné vers la droite, une seule ligne de 4 sprites bien séparés, même taille et même ligne de sol invisible : 4 images d'apaisement, il se calme, ferme les yeux et sourit. Dessine le personnage aussi grand que sur la planche d'attente. Aucune lueur ni effet dessiné hors de son corps. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
 ```
 **Portrait — joindre :** le concept validé
 ```text
 L'image jointe est le concept de Bouquetin de glace, un mini-gardien de mon jeu de plateforme 2D. Garde exactement ce personnage et son rendu. Crée un grand portrait amical et souriant, tête et épaules, vue de face, apaisé. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
 ```
 
-#### MG20 — Boule d'avalanche · A ☐ · B-D-E-I ☐ · J ☐ · ☐ À FAIRE
-**Sert à :** fin du chapitre 3 (W07-30)
-**Concept — joindre :** R-PANDA, puis R-ENNEMI-1
-```text
-La première image jointe montre le héros de mon jeu de plateforme 2D, un petit panda roux en peluche ; la seconde montre un ennemi escargot de mousse. Sers-t'en uniquement comme références d'échelle et de rendu 3D doux, peluche et feutré, avec une lumière venant du haut à gauche ; ne dessine ni le panda ni l'escargot, et ignore leur fond. Crée un mini-gardien du monde des cimes de givre, Boule d'avalanche : énorme boule de neige vivante à la mine bougonne, environ deux fois plus haut que le panda roux. Désorienté et triste plutôt que méchant, doux et lisible. Montre trois vues côte à côte à la même échelle, posées sur la même ligne de sol invisible : de face, de profil strict tourné vers la droite, et de trois quarts. Aucune lueur ni effet lumineux dessiné hors de son corps. Aucune ressemblance avec un personnage de Nintendo ou de Sega. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
-```
-**Animations — joindre :** le concept de Boule d'avalanche validé
-```text
-L'image jointe est le concept de Boule d'avalanche, un mini-gardien de mon jeu de plateforme 2D. Garde exactement ce personnage, ses proportions, ses couleurs et son rendu peluche feutré. Vu strictement de profil, tourné vers la droite, même taille et même ligne de sol invisible dans chaque case, grille régulière de 4 lignes : ligne 1 : 4 images d'attente en boucle ; ligne 2 : 4 images d'avertissement clair avant son action ; ligne 3 : 8 images de roulade vers la droite (une branche repère à midi, 1 h 30, 3 h… jusqu'à 10 h 30) ; ligne 4 : 4 images d'apaisement, il se calme, ferme les yeux et sourit. Aucune lueur ni effet dessiné hors de son corps. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
-```
-**Portrait — joindre :** le concept validé
-```text
-L'image jointe est le concept de Boule d'avalanche, un mini-gardien de mon jeu de plateforme 2D. Garde exactement ce personnage et son rendu. Crée un grand portrait amical et souriant, tête et épaules, vue de face, apaisé. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
-```
-
-#### MG21 — Lynx des aurores · A ☐ · B-D-E-I ☐ · J ☐ · ☐ À FAIRE
-**Sert à :** fin du chapitre 4 (W07-40)
-**Concept — joindre :** R-PANDA, puis R-ENNEMI-1
-```text
-La première image jointe montre le héros de mon jeu de plateforme 2D, un petit panda roux en peluche ; la seconde montre un ennemi escargot de mousse. Sers-t'en uniquement comme références d'échelle et de rendu 3D doux, peluche et feutré, avec une lumière venant du haut à gauche ; ne dessine ni le panda ni l'escargot, et ignore leur fond. Crée un mini-gardien du monde des cimes de givre, Lynx des aurores : lynx blanc aux oreilles à pinceaux, pelage qui reflète une aurore pâle, environ deux fois plus haut que le panda roux. Désorienté et triste plutôt que méchant, doux et lisible. Montre trois vues côte à côte à la même échelle, posées sur la même ligne de sol invisible : de face, de profil strict tourné vers la droite, et de trois quarts. Aucune lueur ni effet lumineux dessiné hors de son corps. Aucune ressemblance avec un personnage de Nintendo ou de Sega. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
-```
-**Animations — joindre :** le concept de Lynx des aurores validé
-```text
-L'image jointe est le concept de Lynx des aurores, un mini-gardien de mon jeu de plateforme 2D. Garde exactement ce personnage, ses proportions, ses couleurs et son rendu peluche feutré. Vu strictement de profil, tourné vers la droite, même taille et même ligne de sol invisible dans chaque case, grille régulière de 4 lignes : ligne 1 : 4 images d'attente en boucle ; ligne 2 : 4 images d'avertissement clair avant son action ; ligne 3 : 6 images : il se tapit, puis bondit ; ligne 4 : 4 images d'apaisement, il se calme, ferme les yeux et sourit. Aucune lueur ni effet dessiné hors de son corps. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
-```
-**Portrait — joindre :** le concept validé
-```text
-L'image jointe est le concept de Lynx des aurores, un mini-gardien de mon jeu de plateforme 2D. Garde exactement ce personnage et son rendu. Crée un grand portrait amical et souriant, tête et épaules, vue de face, apaisé. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
-```
-
-#### Météo et cœur du monde
+### Chapitre 3 (W07-21 à W07-30) — météo, un mini-gardien
 
 #### FX42 — Météo du monde 7 · ☐ À FAIRE
 **Sert à :** chapitre 3 (W07-21 à W07-30)
@@ -2702,6 +2752,66 @@ L'image jointe est le concept de Lynx des aurores, un mini-gardien de mon jeu de
 ```text
 L'image jointe montre des effets de mon jeu de plateforme 2D sur fond noir ; sers-t'en comme référence de style, sans recopier ses images. Pour la météo du monde des cimes de givre, sur un fond noir uni parfait, sans aucun dégradé, quatre lignes de six petits sprites isolés et bien séparés, chacun entier : ligne 1 : flocons de neige de tailles différentes ; ligne 2 : bouffées de poudrerie ; ligne 3 : petits glaçons ; ligne 4 : éclats de givre. Pas de flash, pas de texte, pas de logo.
 ```
+
+#### MG20 — Boule d'avalanche · A ☐ · B ☐ · D ☐ · E ☐ · I ☐ · J ☐ · ☐ À FAIRE
+**Sert à :** fin du chapitre 3 (W07-30)
+**Concept — joindre :** R-PANDA, puis R-ENNEMI-1
+```text
+La première image jointe montre le héros de mon jeu de plateforme 2D, un petit panda roux en peluche ; la seconde montre un ennemi escargot de mousse. Sers-t'en uniquement comme références d'échelle et de rendu 3D doux, peluche et feutré, avec une lumière venant du haut à gauche ; ne dessine ni le panda ni l'escargot, et ignore leur fond. Crée un mini-gardien du monde des cimes de givre, Boule d'avalanche : énorme boule de neige vivante à la mine bougonne, environ deux fois plus haut que le panda roux. Désorienté et triste plutôt que méchant, doux et lisible. Montre trois vues côte à côte à la même échelle, posées sur la même ligne de sol invisible : de face, de profil strict tourné vers la droite, et de trois quarts. Aucune lueur ni effet lumineux dessiné hors de son corps. Aucune ressemblance avec un personnage de Nintendo ou de Sega. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
+```
+**Animations — quatre demandes, une planche par ligne. Joindre à chacune :** le concept de Boule d'avalanche validé
+1. ☐ planche B, attente :
+```text
+L'image jointe est le concept de Boule d'avalanche, un mini-gardien de mon jeu de plateforme 2D ; sa vue du milieu le montre de profil. Garde exactement ce personnage, ses proportions, ses couleurs et son rendu peluche feutré : énorme boule de neige vivante à la mine bougonne. Ne le transforme pas en un autre personnage et n'ajoute rien qu'il n'a pas sur le concept. Vu strictement de profil, tourné vers la droite, une seule ligne de 4 sprites bien séparés, même taille et même ligne de sol invisible : 4 images d'attente en boucle. Aucune lueur ni effet dessiné hors de son corps. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
+```
+2. ☐ planche D, avertissement :
+```text
+L'image jointe est le concept de Boule d'avalanche, un mini-gardien de mon jeu de plateforme 2D ; sa vue du milieu le montre de profil. Garde exactement ce personnage, ses proportions, ses couleurs et son rendu peluche feutré : énorme boule de neige vivante à la mine bougonne. Ne le transforme pas en un autre personnage et n'ajoute rien qu'il n'a pas sur le concept. Vu strictement de profil, tourné vers la droite, une seule ligne de 4 sprites bien séparés, même taille et même ligne de sol invisible : 4 images d'avertissement clair avant son action ; il reste de profil strict, inquiet plutôt qu'en colère. Dessine le personnage aussi grand que sur la planche d'attente. Aucune lueur ni effet dessiné hors de son corps. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
+```
+3. ☐ planche E, action :
+```text
+L'image jointe est le concept de Boule d'avalanche, un mini-gardien de mon jeu de plateforme 2D ; sa vue du milieu le montre de profil. Garde exactement ce personnage, ses proportions, ses couleurs et son rendu peluche feutré : énorme boule de neige vivante à la mine bougonne. Ne le transforme pas en un autre personnage et n'ajoute rien qu'il n'a pas sur le concept. Vu strictement de profil, tourné vers la droite, une seule ligne de 8 sprites bien séparés, même taille et même ligne de sol invisible : 8 images de roulade vers la droite (une branche repère à midi, 1 h 30, 3 h… jusqu'à 10 h 30). Dessine le personnage aussi grand que sur la planche d'attente. Aucune lueur ni effet dessiné hors de son corps : aucun tourbillon, aucune traînée, aucun débris qui vole autour. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
+```
+4. ☐ planche I, apaisement :
+```text
+L'image jointe est le concept de Boule d'avalanche, un mini-gardien de mon jeu de plateforme 2D ; sa vue du milieu le montre de profil. Garde exactement ce personnage, ses proportions, ses couleurs et son rendu peluche feutré : énorme boule de neige vivante à la mine bougonne. Ne le transforme pas en un autre personnage et n'ajoute rien qu'il n'a pas sur le concept. Vu strictement de profil, tourné vers la droite, une seule ligne de 4 sprites bien séparés, même taille et même ligne de sol invisible : 4 images d'apaisement, il se calme, ferme les yeux et sourit. Dessine le personnage aussi grand que sur la planche d'attente. Aucune lueur ni effet dessiné hors de son corps. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
+```
+**Portrait — joindre :** le concept validé
+```text
+L'image jointe est le concept de Boule d'avalanche, un mini-gardien de mon jeu de plateforme 2D. Garde exactement ce personnage et son rendu. Crée un grand portrait amical et souriant, tête et épaules, vue de face, apaisé. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
+```
+
+### Chapitre 4 (W07-31 à W07-40) — nuit : un mini-gardien
+
+#### MG21 — Lynx des aurores · A ☐ · B ☐ · D ☐ · E ☐ · I ☐ · J ☐ · ☐ À FAIRE
+**Sert à :** fin du chapitre 4 (W07-40)
+**Concept — joindre :** R-PANDA, puis R-ENNEMI-1
+```text
+La première image jointe montre le héros de mon jeu de plateforme 2D, un petit panda roux en peluche ; la seconde montre un ennemi escargot de mousse. Sers-t'en uniquement comme références d'échelle et de rendu 3D doux, peluche et feutré, avec une lumière venant du haut à gauche ; ne dessine ni le panda ni l'escargot, et ignore leur fond. Crée un mini-gardien du monde des cimes de givre, Lynx des aurores : lynx blanc aux oreilles à pinceaux, pelage qui reflète une aurore pâle, environ deux fois plus haut que le panda roux. Désorienté et triste plutôt que méchant, doux et lisible. Montre trois vues côte à côte à la même échelle, posées sur la même ligne de sol invisible : de face, de profil strict tourné vers la droite, et de trois quarts. Aucune lueur ni effet lumineux dessiné hors de son corps. Aucune ressemblance avec un personnage de Nintendo ou de Sega. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
+```
+**Animations — quatre demandes, une planche par ligne. Joindre à chacune :** le concept de Lynx des aurores validé
+1. ☐ planche B, attente :
+```text
+L'image jointe est le concept de Lynx des aurores, un mini-gardien de mon jeu de plateforme 2D ; sa vue du milieu le montre de profil. Garde exactement ce personnage, ses proportions, ses couleurs et son rendu peluche feutré : lynx blanc aux oreilles à pinceaux, pelage qui reflète une aurore pâle. Ne le transforme pas en un autre personnage et n'ajoute rien qu'il n'a pas sur le concept. Vu strictement de profil, tourné vers la droite, une seule ligne de 4 sprites bien séparés, même taille et même ligne de sol invisible : 4 images d'attente en boucle. Aucune lueur ni effet dessiné hors de son corps. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
+```
+2. ☐ planche D, avertissement :
+```text
+L'image jointe est le concept de Lynx des aurores, un mini-gardien de mon jeu de plateforme 2D ; sa vue du milieu le montre de profil. Garde exactement ce personnage, ses proportions, ses couleurs et son rendu peluche feutré : lynx blanc aux oreilles à pinceaux, pelage qui reflète une aurore pâle. Ne le transforme pas en un autre personnage et n'ajoute rien qu'il n'a pas sur le concept. Vu strictement de profil, tourné vers la droite, une seule ligne de 4 sprites bien séparés, même taille et même ligne de sol invisible : 4 images d'avertissement clair avant son action ; il reste de profil strict, inquiet plutôt qu'en colère. Dessine le personnage aussi grand que sur la planche d'attente. Aucune lueur ni effet dessiné hors de son corps. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
+```
+3. ☐ planche E, action :
+```text
+L'image jointe est le concept de Lynx des aurores, un mini-gardien de mon jeu de plateforme 2D ; sa vue du milieu le montre de profil. Garde exactement ce personnage, ses proportions, ses couleurs et son rendu peluche feutré : lynx blanc aux oreilles à pinceaux, pelage qui reflète une aurore pâle. Ne le transforme pas en un autre personnage et n'ajoute rien qu'il n'a pas sur le concept. Vu strictement de profil, tourné vers la droite, une seule ligne de 6 sprites bien séparés, même taille et même ligne de sol invisible : 6 images : il se tapit, puis bondit. Dessine le personnage aussi grand que sur la planche d'attente. Aucune lueur ni effet dessiné hors de son corps : aucun tourbillon, aucune traînée, aucun débris qui vole autour. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
+```
+4. ☐ planche I, apaisement :
+```text
+L'image jointe est le concept de Lynx des aurores, un mini-gardien de mon jeu de plateforme 2D ; sa vue du milieu le montre de profil. Garde exactement ce personnage, ses proportions, ses couleurs et son rendu peluche feutré : lynx blanc aux oreilles à pinceaux, pelage qui reflète une aurore pâle. Ne le transforme pas en un autre personnage et n'ajoute rien qu'il n'a pas sur le concept. Vu strictement de profil, tourné vers la droite, une seule ligne de 4 sprites bien séparés, même taille et même ligne de sol invisible : 4 images d'apaisement, il se calme, ferme les yeux et sourit. Dessine le personnage aussi grand que sur la planche d'attente. Aucune lueur ni effet dessiné hors de son corps. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
+```
+**Portrait — joindre :** le concept validé
+```text
+L'image jointe est le concept de Lynx des aurores, un mini-gardien de mon jeu de plateforme 2D. Garde exactement ce personnage et son rendu. Crée un grand portrait amical et souriant, tête et épaules, vue de face, apaisé. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
+```
+
+### Chapitre 5 (W07-41 à W07-50) — cœur du monde : parallaxe, arène finale
 
 #### W07-16 — Parallaxe du cœur du monde (4 images séparées) · ☐ À FAIRE
 **Sert à :** chapitre 5 (W07-41 à W07-50)
@@ -2928,7 +3038,9 @@ La première image jointe est la carte du premier monde de mon jeu de plateforme
 
 > Les chapitres 2 (crépuscule) et 4 (nuit) n'ont pas de décor à eux : le jeu teinte le décor de jour (guide § 8.4). Il faut deux ennemis de plus, trois mini-gardiens, la météo du chapitre 3 et le décor du cœur du monde pour le chapitre 5.
 
-#### Ennemis du chapitre 2
+Un mini-gardien se génère en six demandes, dans cet ordre : A concept, puis quatre planches d'animations d'une seule ligne chacune (B attente, D avertissement, E action, I apaisement), puis J portrait. Une planche par ligne : demandées toutes ensemble sur une seule image, les 18 poses reviennent avec un autre personnage (MG06, guide § 12.15). Deux fois la taille du panda environ.
+
+### Chapitre 2 (W08-11 à W08-20) — crépuscule : deux ennemis, un mini-gardien
 
 #### EN55 — Mouette de corail · A ☐ · B ☐ · ☐ À FAIRE
 **Sert à :** chapitre 2 (W08-11 à W08-20) et suivants
@@ -2952,56 +3064,35 @@ Les deux premières images jointes montrent des ennemis de mon jeu de plateforme
 La première image jointe est la planche validée de Crevette sauteuse, un ennemi de mon jeu de plateforme 2D : reprends exactement ce personnage, ses couleurs, ses proportions et son rendu. Vu strictement de profil, tourné vers la droite, même taille et même ligne de sol invisible dans chaque case, grille régulière : 6 images de saut en arc vers la droite. Aucun effet, aucun trait de mouvement, aucun symbole dessiné. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
 ```
 
-#### Mini-gardiens (fins des chapitres 2, 3 et 4)
-
-Lots allégés d'un mini-gardien (guide § 9.2) : A concept, puis une planche B + D + E + I et un portrait J. Deux fois la taille du panda environ.
-
-#### MG22 — Crabe-ermite géant · A ☐ · B-D-E-I ☐ · J ☐ · ☐ À FAIRE
+#### MG22 — Crabe-ermite géant · A ☐ · B ☐ · D ☐ · E ☐ · I ☐ · J ☐ · ☐ À FAIRE
 **Sert à :** fin du chapitre 2 (W08-20)
 **Concept — joindre :** R-PANDA, puis R-ENNEMI-1
 ```text
 La première image jointe montre le héros de mon jeu de plateforme 2D, un petit panda roux en peluche ; la seconde montre un ennemi escargot de mousse. Sers-t'en uniquement comme références d'échelle et de rendu 3D doux, peluche et feutré, avec une lumière venant du haut à gauche ; ne dessine ni le panda ni l'escargot, et ignore leur fond. Crée un mini-gardien du monde de la lagune des coraux, Crabe-ermite géant : énorme bernard-l'ermite dans une coquille faite d'une épave, environ deux fois plus haut que le panda roux. Désorienté et triste plutôt que méchant, doux et lisible. Montre trois vues côte à côte à la même échelle, posées sur la même ligne de sol invisible : de face, de profil strict tourné vers la droite, et de trois quarts. Aucune lueur ni effet lumineux dessiné hors de son corps. Aucune ressemblance avec un personnage de Nintendo ou de Sega. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
 ```
-**Animations — joindre :** le concept de Crabe-ermite géant validé
+**Animations — quatre demandes, une planche par ligne. Joindre à chacune :** le concept de Crabe-ermite géant validé
+1. ☐ planche B, attente :
 ```text
-L'image jointe est le concept de Crabe-ermite géant, un mini-gardien de mon jeu de plateforme 2D. Garde exactement ce personnage, ses proportions, ses couleurs et son rendu peluche feutré. Vu strictement de profil, tourné vers la droite, même taille et même ligne de sol invisible dans chaque case, grille régulière de 4 lignes : ligne 1 : 4 images d'attente en boucle ; ligne 2 : 4 images d'avertissement clair avant son action ; ligne 3 : 6 images : il frappe le sol de ses pinces, puis avance ; ligne 4 : 4 images d'apaisement, il se calme, ferme les yeux et sourit. Aucune lueur ni effet dessiné hors de son corps. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
+L'image jointe est le concept de Crabe-ermite géant, un mini-gardien de mon jeu de plateforme 2D ; sa vue du milieu le montre de profil. Garde exactement ce personnage, ses proportions, ses couleurs et son rendu peluche feutré : énorme bernard-l'ermite dans une coquille faite d'une épave. Ne le transforme pas en un autre personnage et n'ajoute rien qu'il n'a pas sur le concept. Vu strictement de profil, tourné vers la droite, une seule ligne de 4 sprites bien séparés, même taille et même ligne de sol invisible : 4 images d'attente en boucle. Aucune lueur ni effet dessiné hors de son corps. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
+```
+2. ☐ planche D, avertissement :
+```text
+L'image jointe est le concept de Crabe-ermite géant, un mini-gardien de mon jeu de plateforme 2D ; sa vue du milieu le montre de profil. Garde exactement ce personnage, ses proportions, ses couleurs et son rendu peluche feutré : énorme bernard-l'ermite dans une coquille faite d'une épave. Ne le transforme pas en un autre personnage et n'ajoute rien qu'il n'a pas sur le concept. Vu strictement de profil, tourné vers la droite, une seule ligne de 4 sprites bien séparés, même taille et même ligne de sol invisible : 4 images d'avertissement clair avant son action ; il reste de profil strict, inquiet plutôt qu'en colère. Dessine le personnage aussi grand que sur la planche d'attente. Aucune lueur ni effet dessiné hors de son corps. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
+```
+3. ☐ planche E, action :
+```text
+L'image jointe est le concept de Crabe-ermite géant, un mini-gardien de mon jeu de plateforme 2D ; sa vue du milieu le montre de profil. Garde exactement ce personnage, ses proportions, ses couleurs et son rendu peluche feutré : énorme bernard-l'ermite dans une coquille faite d'une épave. Ne le transforme pas en un autre personnage et n'ajoute rien qu'il n'a pas sur le concept. Vu strictement de profil, tourné vers la droite, une seule ligne de 6 sprites bien séparés, même taille et même ligne de sol invisible : 6 images : il frappe le sol de ses pinces, puis avance. Dessine le personnage aussi grand que sur la planche d'attente. Aucune lueur ni effet dessiné hors de son corps : aucun tourbillon, aucune traînée, aucun débris qui vole autour. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
+```
+4. ☐ planche I, apaisement :
+```text
+L'image jointe est le concept de Crabe-ermite géant, un mini-gardien de mon jeu de plateforme 2D ; sa vue du milieu le montre de profil. Garde exactement ce personnage, ses proportions, ses couleurs et son rendu peluche feutré : énorme bernard-l'ermite dans une coquille faite d'une épave. Ne le transforme pas en un autre personnage et n'ajoute rien qu'il n'a pas sur le concept. Vu strictement de profil, tourné vers la droite, une seule ligne de 4 sprites bien séparés, même taille et même ligne de sol invisible : 4 images d'apaisement, il se calme, ferme les yeux et sourit. Dessine le personnage aussi grand que sur la planche d'attente. Aucune lueur ni effet dessiné hors de son corps. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
 ```
 **Portrait — joindre :** le concept validé
 ```text
 L'image jointe est le concept de Crabe-ermite géant, un mini-gardien de mon jeu de plateforme 2D. Garde exactement ce personnage et son rendu. Crée un grand portrait amical et souriant, tête et épaules, vue de face, apaisé. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
 ```
 
-#### MG23 — Poulpe des marées · A ☐ · B-D-E-I ☐ · J ☐ · ☐ À FAIRE
-**Sert à :** fin du chapitre 3 (W08-30)
-**Concept — joindre :** R-PANDA, puis R-ENNEMI-1
-```text
-La première image jointe montre le héros de mon jeu de plateforme 2D, un petit panda roux en peluche ; la seconde montre un ennemi escargot de mousse. Sers-t'en uniquement comme références d'échelle et de rendu 3D doux, peluche et feutré, avec une lumière venant du haut à gauche ; ne dessine ni le panda ni l'escargot, et ignore leur fond. Crée un mini-gardien du monde de la lagune des coraux, Poulpe des marées : poulpe turquoise aux tentacules souples, environ deux fois plus haut que le panda roux. Désorienté et triste plutôt que méchant, doux et lisible. Montre trois vues côte à côte à la même échelle, posées sur la même ligne de sol invisible : de face, de profil strict tourné vers la droite, et de trois quarts. Aucune lueur ni effet lumineux dessiné hors de son corps. Aucune ressemblance avec un personnage de Nintendo ou de Sega. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
-```
-**Animations — joindre :** le concept de Poulpe des marées validé
-```text
-L'image jointe est le concept de Poulpe des marées, un mini-gardien de mon jeu de plateforme 2D. Garde exactement ce personnage, ses proportions, ses couleurs et son rendu peluche feutré. Vu strictement de profil, tourné vers la droite, même taille et même ligne de sol invisible dans chaque case, grille régulière de 4 lignes : ligne 1 : 4 images d'attente en boucle ; ligne 2 : 4 images d'avertissement clair avant son action ; ligne 3 : 6 images : il lève ses tentacules, puis lance un jet d'eau ; ligne 4 : 4 images d'apaisement, il se calme, ferme les yeux et sourit. Aucune lueur ni effet dessiné hors de son corps. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
-```
-**Portrait — joindre :** le concept validé
-```text
-L'image jointe est le concept de Poulpe des marées, un mini-gardien de mon jeu de plateforme 2D. Garde exactement ce personnage et son rendu. Crée un grand portrait amical et souriant, tête et épaules, vue de face, apaisé. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
-```
-
-#### MG24 — Baudroie de corail · A ☐ · B-D-E-I ☐ · J ☐ · ☐ À FAIRE
-**Sert à :** fin du chapitre 4 (W08-40)
-**Concept — joindre :** R-PANDA, puis R-ENNEMI-1
-```text
-La première image jointe montre le héros de mon jeu de plateforme 2D, un petit panda roux en peluche ; la seconde montre un ennemi escargot de mousse. Sers-t'en uniquement comme références d'échelle et de rendu 3D doux, peluche et feutré, avec une lumière venant du haut à gauche ; ne dessine ni le panda ni l'escargot, et ignore leur fond. Crée un mini-gardien du monde de la lagune des coraux, Baudroie de corail : poisson des profondeurs à petite lueur turquoise au bout d'une antenne, environ deux fois plus haut que le panda roux. Désorienté et triste plutôt que méchant, doux et lisible. Montre trois vues côte à côte à la même échelle, posées sur la même ligne de sol invisible : de face, de profil strict tourné vers la droite, et de trois quarts. Aucune lueur ni effet lumineux dessiné hors de son corps. Aucune ressemblance avec un personnage de Nintendo ou de Sega. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
-```
-**Animations — joindre :** le concept de Baudroie de corail validé
-```text
-L'image jointe est le concept de Baudroie de corail, un mini-gardien de mon jeu de plateforme 2D. Garde exactement ce personnage, ses proportions, ses couleurs et son rendu peluche feutré. Vu strictement de profil, tourné vers la droite, même taille et même ligne de sol invisible dans chaque case, grille régulière de 4 lignes : ligne 1 : 4 images d'attente en boucle ; ligne 2 : 4 images d'avertissement clair avant son action ; ligne 3 : 6 images : sa lueur oscille, puis il ouvre grand la bouche ; ligne 4 : 4 images d'apaisement, il se calme, ferme les yeux et sourit. Aucune lueur ni effet dessiné hors de son corps. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
-```
-**Portrait — joindre :** le concept validé
-```text
-L'image jointe est le concept de Baudroie de corail, un mini-gardien de mon jeu de plateforme 2D. Garde exactement ce personnage et son rendu. Crée un grand portrait amical et souriant, tête et épaules, vue de face, apaisé. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
-```
-
-#### Météo et cœur du monde
+### Chapitre 3 (W08-21 à W08-30) — météo, un mini-gardien
 
 #### FX43 — Météo du monde 8 · ☐ À FAIRE
 **Sert à :** chapitre 3 (W08-21 à W08-30)
@@ -3009,6 +3100,66 @@ L'image jointe est le concept de Baudroie de corail, un mini-gardien de mon jeu 
 ```text
 L'image jointe montre des effets de mon jeu de plateforme 2D sur fond noir ; sers-t'en comme référence de style, sans recopier ses images. Pour la météo du monde de la lagune des coraux, sur un fond noir uni parfait, sans aucun dégradé, quatre lignes de six petits sprites isolés et bien séparés, chacun entier : ligne 1 : gerbes d'embruns ; ligne 2 : bulles de tailles différentes ; ligne 3 : gouttes de pluie tropicale ; ligne 4 : petites feuilles de palmier. Pas de flash, pas de texte, pas de logo.
 ```
+
+#### MG23 — Poulpe des marées · A ☐ · B ☐ · D ☐ · E ☐ · I ☐ · J ☐ · ☐ À FAIRE
+**Sert à :** fin du chapitre 3 (W08-30)
+**Concept — joindre :** R-PANDA, puis R-ENNEMI-1
+```text
+La première image jointe montre le héros de mon jeu de plateforme 2D, un petit panda roux en peluche ; la seconde montre un ennemi escargot de mousse. Sers-t'en uniquement comme références d'échelle et de rendu 3D doux, peluche et feutré, avec une lumière venant du haut à gauche ; ne dessine ni le panda ni l'escargot, et ignore leur fond. Crée un mini-gardien du monde de la lagune des coraux, Poulpe des marées : poulpe turquoise aux tentacules souples, environ deux fois plus haut que le panda roux. Désorienté et triste plutôt que méchant, doux et lisible. Montre trois vues côte à côte à la même échelle, posées sur la même ligne de sol invisible : de face, de profil strict tourné vers la droite, et de trois quarts. Aucune lueur ni effet lumineux dessiné hors de son corps. Aucune ressemblance avec un personnage de Nintendo ou de Sega. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
+```
+**Animations — quatre demandes, une planche par ligne. Joindre à chacune :** le concept de Poulpe des marées validé
+1. ☐ planche B, attente :
+```text
+L'image jointe est le concept de Poulpe des marées, un mini-gardien de mon jeu de plateforme 2D ; sa vue du milieu le montre de profil. Garde exactement ce personnage, ses proportions, ses couleurs et son rendu peluche feutré : poulpe turquoise aux tentacules souples. Ne le transforme pas en un autre personnage et n'ajoute rien qu'il n'a pas sur le concept. Vu strictement de profil, tourné vers la droite, une seule ligne de 4 sprites bien séparés, même taille et même ligne de sol invisible : 4 images d'attente en boucle. Aucune lueur ni effet dessiné hors de son corps. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
+```
+2. ☐ planche D, avertissement :
+```text
+L'image jointe est le concept de Poulpe des marées, un mini-gardien de mon jeu de plateforme 2D ; sa vue du milieu le montre de profil. Garde exactement ce personnage, ses proportions, ses couleurs et son rendu peluche feutré : poulpe turquoise aux tentacules souples. Ne le transforme pas en un autre personnage et n'ajoute rien qu'il n'a pas sur le concept. Vu strictement de profil, tourné vers la droite, une seule ligne de 4 sprites bien séparés, même taille et même ligne de sol invisible : 4 images d'avertissement clair avant son action ; il reste de profil strict, inquiet plutôt qu'en colère. Dessine le personnage aussi grand que sur la planche d'attente. Aucune lueur ni effet dessiné hors de son corps. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
+```
+3. ☐ planche E, action :
+```text
+L'image jointe est le concept de Poulpe des marées, un mini-gardien de mon jeu de plateforme 2D ; sa vue du milieu le montre de profil. Garde exactement ce personnage, ses proportions, ses couleurs et son rendu peluche feutré : poulpe turquoise aux tentacules souples. Ne le transforme pas en un autre personnage et n'ajoute rien qu'il n'a pas sur le concept. Vu strictement de profil, tourné vers la droite, une seule ligne de 6 sprites bien séparés, même taille et même ligne de sol invisible : 6 images : il lève ses tentacules, puis lance un jet d'eau. Dessine le personnage aussi grand que sur la planche d'attente. Aucune lueur ni effet dessiné hors de son corps : aucun tourbillon, aucune traînée, aucun débris qui vole autour. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
+```
+4. ☐ planche I, apaisement :
+```text
+L'image jointe est le concept de Poulpe des marées, un mini-gardien de mon jeu de plateforme 2D ; sa vue du milieu le montre de profil. Garde exactement ce personnage, ses proportions, ses couleurs et son rendu peluche feutré : poulpe turquoise aux tentacules souples. Ne le transforme pas en un autre personnage et n'ajoute rien qu'il n'a pas sur le concept. Vu strictement de profil, tourné vers la droite, une seule ligne de 4 sprites bien séparés, même taille et même ligne de sol invisible : 4 images d'apaisement, il se calme, ferme les yeux et sourit. Dessine le personnage aussi grand que sur la planche d'attente. Aucune lueur ni effet dessiné hors de son corps. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
+```
+**Portrait — joindre :** le concept validé
+```text
+L'image jointe est le concept de Poulpe des marées, un mini-gardien de mon jeu de plateforme 2D. Garde exactement ce personnage et son rendu. Crée un grand portrait amical et souriant, tête et épaules, vue de face, apaisé. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
+```
+
+### Chapitre 4 (W08-31 à W08-40) — nuit : un mini-gardien
+
+#### MG24 — Baudroie de corail · A ☐ · B ☐ · D ☐ · E ☐ · I ☐ · J ☐ · ☐ À FAIRE
+**Sert à :** fin du chapitre 4 (W08-40)
+**Concept — joindre :** R-PANDA, puis R-ENNEMI-1
+```text
+La première image jointe montre le héros de mon jeu de plateforme 2D, un petit panda roux en peluche ; la seconde montre un ennemi escargot de mousse. Sers-t'en uniquement comme références d'échelle et de rendu 3D doux, peluche et feutré, avec une lumière venant du haut à gauche ; ne dessine ni le panda ni l'escargot, et ignore leur fond. Crée un mini-gardien du monde de la lagune des coraux, Baudroie de corail : poisson des profondeurs à petite lueur turquoise au bout d'une antenne, environ deux fois plus haut que le panda roux. Désorienté et triste plutôt que méchant, doux et lisible. Montre trois vues côte à côte à la même échelle, posées sur la même ligne de sol invisible : de face, de profil strict tourné vers la droite, et de trois quarts. Aucune lueur ni effet lumineux dessiné hors de son corps. Aucune ressemblance avec un personnage de Nintendo ou de Sega. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
+```
+**Animations — quatre demandes, une planche par ligne. Joindre à chacune :** le concept de Baudroie de corail validé
+1. ☐ planche B, attente :
+```text
+L'image jointe est le concept de Baudroie de corail, un mini-gardien de mon jeu de plateforme 2D ; sa vue du milieu le montre de profil. Garde exactement ce personnage, ses proportions, ses couleurs et son rendu peluche feutré : poisson des profondeurs à petite lueur turquoise au bout d'une antenne. Ne le transforme pas en un autre personnage et n'ajoute rien qu'il n'a pas sur le concept. Vu strictement de profil, tourné vers la droite, une seule ligne de 4 sprites bien séparés, même taille et même ligne de sol invisible : 4 images d'attente en boucle. Aucune lueur ni effet dessiné hors de son corps. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
+```
+2. ☐ planche D, avertissement :
+```text
+L'image jointe est le concept de Baudroie de corail, un mini-gardien de mon jeu de plateforme 2D ; sa vue du milieu le montre de profil. Garde exactement ce personnage, ses proportions, ses couleurs et son rendu peluche feutré : poisson des profondeurs à petite lueur turquoise au bout d'une antenne. Ne le transforme pas en un autre personnage et n'ajoute rien qu'il n'a pas sur le concept. Vu strictement de profil, tourné vers la droite, une seule ligne de 4 sprites bien séparés, même taille et même ligne de sol invisible : 4 images d'avertissement clair avant son action ; il reste de profil strict, inquiet plutôt qu'en colère. Dessine le personnage aussi grand que sur la planche d'attente. Aucune lueur ni effet dessiné hors de son corps. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
+```
+3. ☐ planche E, action :
+```text
+L'image jointe est le concept de Baudroie de corail, un mini-gardien de mon jeu de plateforme 2D ; sa vue du milieu le montre de profil. Garde exactement ce personnage, ses proportions, ses couleurs et son rendu peluche feutré : poisson des profondeurs à petite lueur turquoise au bout d'une antenne. Ne le transforme pas en un autre personnage et n'ajoute rien qu'il n'a pas sur le concept. Vu strictement de profil, tourné vers la droite, une seule ligne de 6 sprites bien séparés, même taille et même ligne de sol invisible : 6 images : sa lueur oscille, puis il ouvre grand la bouche. Dessine le personnage aussi grand que sur la planche d'attente. Aucune lueur ni effet dessiné hors de son corps : aucun tourbillon, aucune traînée, aucun débris qui vole autour. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
+```
+4. ☐ planche I, apaisement :
+```text
+L'image jointe est le concept de Baudroie de corail, un mini-gardien de mon jeu de plateforme 2D ; sa vue du milieu le montre de profil. Garde exactement ce personnage, ses proportions, ses couleurs et son rendu peluche feutré : poisson des profondeurs à petite lueur turquoise au bout d'une antenne. Ne le transforme pas en un autre personnage et n'ajoute rien qu'il n'a pas sur le concept. Vu strictement de profil, tourné vers la droite, une seule ligne de 4 sprites bien séparés, même taille et même ligne de sol invisible : 4 images d'apaisement, il se calme, ferme les yeux et sourit. Dessine le personnage aussi grand que sur la planche d'attente. Aucune lueur ni effet dessiné hors de son corps. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
+```
+**Portrait — joindre :** le concept validé
+```text
+L'image jointe est le concept de Baudroie de corail, un mini-gardien de mon jeu de plateforme 2D. Garde exactement ce personnage et son rendu. Crée un grand portrait amical et souriant, tête et épaules, vue de face, apaisé. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
+```
+
+### Chapitre 5 (W08-41 à W08-50) — cœur du monde : parallaxe, arène finale
 
 #### W08-16 — Parallaxe du cœur du monde (4 images séparées) · ☐ À FAIRE
 **Sert à :** chapitre 5 (W08-41 à W08-50)
@@ -3235,7 +3386,9 @@ La première image jointe est la carte du premier monde de mon jeu de plateforme
 
 > Les chapitres 2 (crépuscule) et 4 (nuit) n'ont pas de décor à eux : le jeu teinte le décor de jour (guide § 8.4). Il faut deux ennemis de plus, trois mini-gardiens, la météo du chapitre 3 et le décor du cœur du monde pour le chapitre 5.
 
-#### Ennemis du chapitre 2
+Un mini-gardien se génère en six demandes, dans cet ordre : A concept, puis quatre planches d'animations d'une seule ligne chacune (B attente, D avertissement, E action, I apaisement), puis J portrait. Une planche par ligne : demandées toutes ensemble sur une seule image, les 18 poses reviennent avec un autre personnage (MG06, guide § 12.15). Deux fois la taille du panda environ.
+
+### Chapitre 2 (W09-11 à W09-20) — crépuscule : deux ennemis, un mini-gardien
 
 #### EN57 — Chaudron sautillant · A ☐ · B ☐ · ☐ À FAIRE
 **Sert à :** chapitre 2 (W09-11 à W09-20) et suivants
@@ -3259,56 +3412,35 @@ Les deux premières images jointes montrent des ennemis de mon jeu de plateforme
 La première image jointe est la planche validée de Étincelle errante, un ennemi de mon jeu de plateforme 2D : reprends exactement ce personnage, ses couleurs, ses proportions et son rendu. Vu strictement de profil, tourné vers la droite, même taille et même ligne de sol invisible dans chaque case, grille régulière : 6 images de flottement qui crépite. Aucun effet, aucun trait de mouvement, aucun symbole dessiné. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
 ```
 
-#### Mini-gardiens (fins des chapitres 2, 3 et 4)
-
-Lots allégés d'un mini-gardien (guide § 9.2) : A concept, puis une planche B + D + E + I et un portrait J. Deux fois la taille du panda environ.
-
-#### MG25 — Golem de lave froide · A ☐ · B-D-E-I ☐ · J ☐ · ☐ À FAIRE
+#### MG25 — Golem de lave froide · A ☐ · B ☐ · D ☐ · E ☐ · I ☐ · J ☐ · ☐ À FAIRE
 **Sert à :** fin du chapitre 2 (W09-20)
 **Concept — joindre :** R-PANDA, puis R-ENNEMI-1
 ```text
 La première image jointe montre le héros de mon jeu de plateforme 2D, un petit panda roux en peluche ; la seconde montre un ennemi escargot de mousse. Sers-t'en uniquement comme références d'échelle et de rendu 3D doux, peluche et feutré, avec une lumière venant du haut à gauche ; ne dessine ni le panda ni l'escargot, et ignore leur fond. Crée un mini-gardien du monde des forges endormies, Golem de lave froide : golem trapu de lave refroidie aux fissures rouge sombre, environ deux fois plus haut que le panda roux. Désorienté et triste plutôt que méchant, doux et lisible. Montre trois vues côte à côte à la même échelle, posées sur la même ligne de sol invisible : de face, de profil strict tourné vers la droite, et de trois quarts. Aucune lueur ni effet lumineux dessiné hors de son corps. Aucune ressemblance avec un personnage de Nintendo ou de Sega. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
 ```
-**Animations — joindre :** le concept de Golem de lave froide validé
+**Animations — quatre demandes, une planche par ligne. Joindre à chacune :** le concept de Golem de lave froide validé
+1. ☐ planche B, attente :
 ```text
-L'image jointe est le concept de Golem de lave froide, un mini-gardien de mon jeu de plateforme 2D. Garde exactement ce personnage, ses proportions, ses couleurs et son rendu peluche feutré. Vu strictement de profil, tourné vers la droite, même taille et même ligne de sol invisible dans chaque case, grille régulière de 4 lignes : ligne 1 : 4 images d'attente en boucle ; ligne 2 : 4 images d'avertissement clair avant son action ; ligne 3 : 6 images : il lève les bras, puis frappe le sol ; ligne 4 : 4 images d'apaisement, il se calme, ferme les yeux et sourit. Aucune lueur ni effet dessiné hors de son corps. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
+L'image jointe est le concept de Golem de lave froide, un mini-gardien de mon jeu de plateforme 2D ; sa vue du milieu le montre de profil. Garde exactement ce personnage, ses proportions, ses couleurs et son rendu peluche feutré : golem trapu de lave refroidie aux fissures rouge sombre. Ne le transforme pas en un autre personnage et n'ajoute rien qu'il n'a pas sur le concept. Vu strictement de profil, tourné vers la droite, une seule ligne de 4 sprites bien séparés, même taille et même ligne de sol invisible : 4 images d'attente en boucle. Aucune lueur ni effet dessiné hors de son corps. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
+```
+2. ☐ planche D, avertissement :
+```text
+L'image jointe est le concept de Golem de lave froide, un mini-gardien de mon jeu de plateforme 2D ; sa vue du milieu le montre de profil. Garde exactement ce personnage, ses proportions, ses couleurs et son rendu peluche feutré : golem trapu de lave refroidie aux fissures rouge sombre. Ne le transforme pas en un autre personnage et n'ajoute rien qu'il n'a pas sur le concept. Vu strictement de profil, tourné vers la droite, une seule ligne de 4 sprites bien séparés, même taille et même ligne de sol invisible : 4 images d'avertissement clair avant son action ; il reste de profil strict, inquiet plutôt qu'en colère. Dessine le personnage aussi grand que sur la planche d'attente. Aucune lueur ni effet dessiné hors de son corps. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
+```
+3. ☐ planche E, action :
+```text
+L'image jointe est le concept de Golem de lave froide, un mini-gardien de mon jeu de plateforme 2D ; sa vue du milieu le montre de profil. Garde exactement ce personnage, ses proportions, ses couleurs et son rendu peluche feutré : golem trapu de lave refroidie aux fissures rouge sombre. Ne le transforme pas en un autre personnage et n'ajoute rien qu'il n'a pas sur le concept. Vu strictement de profil, tourné vers la droite, une seule ligne de 6 sprites bien séparés, même taille et même ligne de sol invisible : 6 images : il lève les bras, puis frappe le sol. Dessine le personnage aussi grand que sur la planche d'attente. Aucune lueur ni effet dessiné hors de son corps : aucun tourbillon, aucune traînée, aucun débris qui vole autour. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
+```
+4. ☐ planche I, apaisement :
+```text
+L'image jointe est le concept de Golem de lave froide, un mini-gardien de mon jeu de plateforme 2D ; sa vue du milieu le montre de profil. Garde exactement ce personnage, ses proportions, ses couleurs et son rendu peluche feutré : golem trapu de lave refroidie aux fissures rouge sombre. Ne le transforme pas en un autre personnage et n'ajoute rien qu'il n'a pas sur le concept. Vu strictement de profil, tourné vers la droite, une seule ligne de 4 sprites bien séparés, même taille et même ligne de sol invisible : 4 images d'apaisement, il se calme, ferme les yeux et sourit. Dessine le personnage aussi grand que sur la planche d'attente. Aucune lueur ni effet dessiné hors de son corps. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
 ```
 **Portrait — joindre :** le concept validé
 ```text
 L'image jointe est le concept de Golem de lave froide, un mini-gardien de mon jeu de plateforme 2D. Garde exactement ce personnage et son rendu. Crée un grand portrait amical et souriant, tête et épaules, vue de face, apaisé. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
 ```
 
-#### MG26 — Soufflet vivant · A ☐ · B-D-E-I ☐ · J ☐ · ☐ À FAIRE
-**Sert à :** fin du chapitre 3 (W09-30)
-**Concept — joindre :** R-PANDA, puis R-ENNEMI-1
-```text
-La première image jointe montre le héros de mon jeu de plateforme 2D, un petit panda roux en peluche ; la seconde montre un ennemi escargot de mousse. Sers-t'en uniquement comme références d'échelle et de rendu 3D doux, peluche et feutré, avec une lumière venant du haut à gauche ; ne dessine ni le panda ni l'escargot, et ignore leur fond. Crée un mini-gardien du monde des forges endormies, Soufflet vivant : grand soufflet de forge de cuir et de laiton, avec un visage, environ deux fois plus haut que le panda roux. Désorienté et triste plutôt que méchant, doux et lisible. Montre trois vues côte à côte à la même échelle, posées sur la même ligne de sol invisible : de face, de profil strict tourné vers la droite, et de trois quarts. Aucune lueur ni effet lumineux dessiné hors de son corps. Aucune ressemblance avec un personnage de Nintendo ou de Sega. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
-```
-**Animations — joindre :** le concept de Soufflet vivant validé
-```text
-L'image jointe est le concept de Soufflet vivant, un mini-gardien de mon jeu de plateforme 2D. Garde exactement ce personnage, ses proportions, ses couleurs et son rendu peluche feutré. Vu strictement de profil, tourné vers la droite, même taille et même ligne de sol invisible dans chaque case, grille régulière de 4 lignes : ligne 1 : 4 images d'attente en boucle ; ligne 2 : 4 images d'avertissement clair avant son action ; ligne 3 : 6 images : il se gonfle, puis souffle une bourrasque de fumée ; ligne 4 : 4 images d'apaisement, il se calme, ferme les yeux et sourit. Aucune lueur ni effet dessiné hors de son corps. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
-```
-**Portrait — joindre :** le concept validé
-```text
-L'image jointe est le concept de Soufflet vivant, un mini-gardien de mon jeu de plateforme 2D. Garde exactement ce personnage et son rendu. Crée un grand portrait amical et souriant, tête et épaules, vue de face, apaisé. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
-```
-
-#### MG27 — Chauve-souris de braise · A ☐ · B-D-E-I ☐ · J ☐ · ☐ À FAIRE
-**Sert à :** fin du chapitre 4 (W09-40)
-**Concept — joindre :** R-PANDA, puis R-ENNEMI-1
-```text
-La première image jointe montre le héros de mon jeu de plateforme 2D, un petit panda roux en peluche ; la seconde montre un ennemi escargot de mousse. Sers-t'en uniquement comme références d'échelle et de rendu 3D doux, peluche et feutré, avec une lumière venant du haut à gauche ; ne dessine ni le panda ni l'escargot, et ignore leur fond. Crée un mini-gardien du monde des forges endormies, Chauve-souris de braise : chauve-souris de basalte aux ailes veinées de braise, environ deux fois plus haut que le panda roux. Désorienté et triste plutôt que méchant, doux et lisible. Montre trois vues côte à côte à la même échelle, posées sur la même ligne de sol invisible : de face, de profil strict tourné vers la droite, et de trois quarts. Aucune lueur ni effet lumineux dessiné hors de son corps. Aucune ressemblance avec un personnage de Nintendo ou de Sega. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
-```
-**Animations — joindre :** le concept de Chauve-souris de braise validé
-```text
-L'image jointe est le concept de Chauve-souris de braise, un mini-gardien de mon jeu de plateforme 2D. Garde exactement ce personnage, ses proportions, ses couleurs et son rendu peluche feutré. Vu strictement de profil, tourné vers la droite, même taille et même ligne de sol invisible dans chaque case, grille régulière de 4 lignes : ligne 1 : 4 images d'attente en boucle ; ligne 2 : 4 images d'avertissement clair avant son action ; ligne 3 : 6 images de vol en piqué, puis de remontée ; ligne 4 : 4 images d'apaisement, il se calme, ferme les yeux et sourit. Aucune lueur ni effet dessiné hors de son corps. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
-```
-**Portrait — joindre :** le concept validé
-```text
-L'image jointe est le concept de Chauve-souris de braise, un mini-gardien de mon jeu de plateforme 2D. Garde exactement ce personnage et son rendu. Crée un grand portrait amical et souriant, tête et épaules, vue de face, apaisé. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
-```
-
-#### Météo et cœur du monde
+### Chapitre 3 (W09-21 à W09-30) — météo, un mini-gardien
 
 #### FX44 — Météo du monde 9 · ☐ À FAIRE
 **Sert à :** chapitre 3 (W09-21 à W09-30)
@@ -3316,6 +3448,66 @@ L'image jointe est le concept de Chauve-souris de braise, un mini-gardien de mon
 ```text
 L'image jointe montre des effets de mon jeu de plateforme 2D sur fond noir ; sers-t'en comme référence de style, sans recopier ses images. Pour la météo du monde des forges endormies, sur un fond noir uni parfait, sans aucun dégradé, quatre lignes de six petits sprites isolés et bien séparés, chacun entier : ligne 1 : flocons de cendre grise ; ligne 2 : petites braises rouges ; ligne 3 : bouffées de fumée ; ligne 4 : étincelles rouge-orangé. Pas de flash, pas de texte, pas de logo.
 ```
+
+#### MG26 — Soufflet vivant · A ☐ · B ☐ · D ☐ · E ☐ · I ☐ · J ☐ · ☐ À FAIRE
+**Sert à :** fin du chapitre 3 (W09-30)
+**Concept — joindre :** R-PANDA, puis R-ENNEMI-1
+```text
+La première image jointe montre le héros de mon jeu de plateforme 2D, un petit panda roux en peluche ; la seconde montre un ennemi escargot de mousse. Sers-t'en uniquement comme références d'échelle et de rendu 3D doux, peluche et feutré, avec une lumière venant du haut à gauche ; ne dessine ni le panda ni l'escargot, et ignore leur fond. Crée un mini-gardien du monde des forges endormies, Soufflet vivant : grand soufflet de forge de cuir et de laiton, avec un visage, environ deux fois plus haut que le panda roux. Désorienté et triste plutôt que méchant, doux et lisible. Montre trois vues côte à côte à la même échelle, posées sur la même ligne de sol invisible : de face, de profil strict tourné vers la droite, et de trois quarts. Aucune lueur ni effet lumineux dessiné hors de son corps. Aucune ressemblance avec un personnage de Nintendo ou de Sega. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
+```
+**Animations — quatre demandes, une planche par ligne. Joindre à chacune :** le concept de Soufflet vivant validé
+1. ☐ planche B, attente :
+```text
+L'image jointe est le concept de Soufflet vivant, un mini-gardien de mon jeu de plateforme 2D ; sa vue du milieu le montre de profil. Garde exactement ce personnage, ses proportions, ses couleurs et son rendu peluche feutré : grand soufflet de forge de cuir et de laiton, avec un visage. Ne le transforme pas en un autre personnage et n'ajoute rien qu'il n'a pas sur le concept. Vu strictement de profil, tourné vers la droite, une seule ligne de 4 sprites bien séparés, même taille et même ligne de sol invisible : 4 images d'attente en boucle. Aucune lueur ni effet dessiné hors de son corps. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
+```
+2. ☐ planche D, avertissement :
+```text
+L'image jointe est le concept de Soufflet vivant, un mini-gardien de mon jeu de plateforme 2D ; sa vue du milieu le montre de profil. Garde exactement ce personnage, ses proportions, ses couleurs et son rendu peluche feutré : grand soufflet de forge de cuir et de laiton, avec un visage. Ne le transforme pas en un autre personnage et n'ajoute rien qu'il n'a pas sur le concept. Vu strictement de profil, tourné vers la droite, une seule ligne de 4 sprites bien séparés, même taille et même ligne de sol invisible : 4 images d'avertissement clair avant son action ; il reste de profil strict, inquiet plutôt qu'en colère. Dessine le personnage aussi grand que sur la planche d'attente. Aucune lueur ni effet dessiné hors de son corps. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
+```
+3. ☐ planche E, action :
+```text
+L'image jointe est le concept de Soufflet vivant, un mini-gardien de mon jeu de plateforme 2D ; sa vue du milieu le montre de profil. Garde exactement ce personnage, ses proportions, ses couleurs et son rendu peluche feutré : grand soufflet de forge de cuir et de laiton, avec un visage. Ne le transforme pas en un autre personnage et n'ajoute rien qu'il n'a pas sur le concept. Vu strictement de profil, tourné vers la droite, une seule ligne de 6 sprites bien séparés, même taille et même ligne de sol invisible : 6 images : il se gonfle, puis souffle une bourrasque de fumée. Dessine le personnage aussi grand que sur la planche d'attente. Aucune lueur ni effet dessiné hors de son corps : aucun tourbillon, aucune traînée, aucun débris qui vole autour. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
+```
+4. ☐ planche I, apaisement :
+```text
+L'image jointe est le concept de Soufflet vivant, un mini-gardien de mon jeu de plateforme 2D ; sa vue du milieu le montre de profil. Garde exactement ce personnage, ses proportions, ses couleurs et son rendu peluche feutré : grand soufflet de forge de cuir et de laiton, avec un visage. Ne le transforme pas en un autre personnage et n'ajoute rien qu'il n'a pas sur le concept. Vu strictement de profil, tourné vers la droite, une seule ligne de 4 sprites bien séparés, même taille et même ligne de sol invisible : 4 images d'apaisement, il se calme, ferme les yeux et sourit. Dessine le personnage aussi grand que sur la planche d'attente. Aucune lueur ni effet dessiné hors de son corps. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
+```
+**Portrait — joindre :** le concept validé
+```text
+L'image jointe est le concept de Soufflet vivant, un mini-gardien de mon jeu de plateforme 2D. Garde exactement ce personnage et son rendu. Crée un grand portrait amical et souriant, tête et épaules, vue de face, apaisé. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
+```
+
+### Chapitre 4 (W09-31 à W09-40) — nuit : un mini-gardien
+
+#### MG27 — Chauve-souris de braise · A ☐ · B ☐ · D ☐ · E ☐ · I ☐ · J ☐ · ☐ À FAIRE
+**Sert à :** fin du chapitre 4 (W09-40)
+**Concept — joindre :** R-PANDA, puis R-ENNEMI-1
+```text
+La première image jointe montre le héros de mon jeu de plateforme 2D, un petit panda roux en peluche ; la seconde montre un ennemi escargot de mousse. Sers-t'en uniquement comme références d'échelle et de rendu 3D doux, peluche et feutré, avec une lumière venant du haut à gauche ; ne dessine ni le panda ni l'escargot, et ignore leur fond. Crée un mini-gardien du monde des forges endormies, Chauve-souris de braise : chauve-souris de basalte aux ailes veinées de braise, environ deux fois plus haut que le panda roux. Désorienté et triste plutôt que méchant, doux et lisible. Montre trois vues côte à côte à la même échelle, posées sur la même ligne de sol invisible : de face, de profil strict tourné vers la droite, et de trois quarts. Aucune lueur ni effet lumineux dessiné hors de son corps. Aucune ressemblance avec un personnage de Nintendo ou de Sega. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
+```
+**Animations — quatre demandes, une planche par ligne. Joindre à chacune :** le concept de Chauve-souris de braise validé
+1. ☐ planche B, attente :
+```text
+L'image jointe est le concept de Chauve-souris de braise, un mini-gardien de mon jeu de plateforme 2D ; sa vue du milieu le montre de profil. Garde exactement ce personnage, ses proportions, ses couleurs et son rendu peluche feutré : chauve-souris de basalte aux ailes veinées de braise. Ne le transforme pas en un autre personnage et n'ajoute rien qu'il n'a pas sur le concept. Vu strictement de profil, tourné vers la droite, une seule ligne de 4 sprites bien séparés, même taille et même ligne de sol invisible : 4 images d'attente en boucle. Aucune lueur ni effet dessiné hors de son corps. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
+```
+2. ☐ planche D, avertissement :
+```text
+L'image jointe est le concept de Chauve-souris de braise, un mini-gardien de mon jeu de plateforme 2D ; sa vue du milieu le montre de profil. Garde exactement ce personnage, ses proportions, ses couleurs et son rendu peluche feutré : chauve-souris de basalte aux ailes veinées de braise. Ne le transforme pas en un autre personnage et n'ajoute rien qu'il n'a pas sur le concept. Vu strictement de profil, tourné vers la droite, une seule ligne de 4 sprites bien séparés, même taille et même ligne de sol invisible : 4 images d'avertissement clair avant son action ; il reste de profil strict, inquiet plutôt qu'en colère. Dessine le personnage aussi grand que sur la planche d'attente. Aucune lueur ni effet dessiné hors de son corps. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
+```
+3. ☐ planche E, action :
+```text
+L'image jointe est le concept de Chauve-souris de braise, un mini-gardien de mon jeu de plateforme 2D ; sa vue du milieu le montre de profil. Garde exactement ce personnage, ses proportions, ses couleurs et son rendu peluche feutré : chauve-souris de basalte aux ailes veinées de braise. Ne le transforme pas en un autre personnage et n'ajoute rien qu'il n'a pas sur le concept. Vu strictement de profil, tourné vers la droite, une seule ligne de 6 sprites bien séparés, même taille et même ligne de sol invisible : 6 images de vol en piqué, puis de remontée. Dessine le personnage aussi grand que sur la planche d'attente. Aucune lueur ni effet dessiné hors de son corps : aucun tourbillon, aucune traînée, aucun débris qui vole autour. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
+```
+4. ☐ planche I, apaisement :
+```text
+L'image jointe est le concept de Chauve-souris de braise, un mini-gardien de mon jeu de plateforme 2D ; sa vue du milieu le montre de profil. Garde exactement ce personnage, ses proportions, ses couleurs et son rendu peluche feutré : chauve-souris de basalte aux ailes veinées de braise. Ne le transforme pas en un autre personnage et n'ajoute rien qu'il n'a pas sur le concept. Vu strictement de profil, tourné vers la droite, une seule ligne de 4 sprites bien séparés, même taille et même ligne de sol invisible : 4 images d'apaisement, il se calme, ferme les yeux et sourit. Dessine le personnage aussi grand que sur la planche d'attente. Aucune lueur ni effet dessiné hors de son corps. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
+```
+**Portrait — joindre :** le concept validé
+```text
+L'image jointe est le concept de Chauve-souris de braise, un mini-gardien de mon jeu de plateforme 2D. Garde exactement ce personnage et son rendu. Crée un grand portrait amical et souriant, tête et épaules, vue de face, apaisé. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
+```
+
+### Chapitre 5 (W09-41 à W09-50) — cœur du monde : parallaxe, arène finale
 
 #### W09-16 — Parallaxe du cœur du monde (4 images séparées) · ☐ À FAIRE
 **Sert à :** chapitre 5 (W09-41 à W09-50)
@@ -3542,7 +3734,9 @@ La première image jointe est la carte du premier monde de mon jeu de plateforme
 
 > Les chapitres 2 (crépuscule) et 4 (nuit) n'ont pas de décor à eux : le jeu teinte le décor de jour (guide § 8.4). Il faut deux ennemis de plus, trois mini-gardiens, la météo du chapitre 3 et le décor du cœur du monde pour le chapitre 5.
 
-#### Ennemis du chapitre 2
+Un mini-gardien se génère en six demandes, dans cet ordre : A concept, puis quatre planches d'animations d'une seule ligne chacune (B attente, D avertissement, E action, I apaisement), puis J portrait. Une planche par ligne : demandées toutes ensemble sur une seule image, les 18 poses reviennent avec un autre personnage (MG06, guide § 12.15). Deux fois la taille du panda environ.
+
+### Chapitre 2 (W10-11 à W10-20) — crépuscule : deux ennemis, un mini-gardien
 
 #### EN59 — Miroir errant · A ☐ · B ☐ · ☐ À FAIRE
 **Sert à :** chapitre 2 (W10-11 à W10-20) et suivants
@@ -3566,56 +3760,35 @@ Les deux premières images jointes montrent des ennemis de mon jeu de plateforme
 La première image jointe est la planche validée de Lueur égarée, un ennemi de mon jeu de plateforme 2D : reprends exactement ce personnage, ses couleurs, ses proportions et son rendu. Vu strictement de profil, tourné vers la droite, même taille et même ligne de sol invisible dans chaque case, grille régulière : 6 images : elle tremble, puis file en zigzag. Aucun effet, aucun trait de mouvement, aucun symbole dessiné. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
 ```
 
-#### Mini-gardiens (fins des chapitres 2, 3 et 4)
-
-Lots allégés d'un mini-gardien (guide § 9.2) : A concept, puis une planche B + D + E + I et un portrait J. Deux fois la taille du panda environ.
-
-#### MG28 — Écho des bois · A ☐ · B-D-E-I ☐ · J ☐ · ☐ À FAIRE
+#### MG28 — Écho des bois · A ☐ · B ☐ · D ☐ · E ☐ · I ☐ · J ☐ · ☐ À FAIRE
 **Sert à :** fin du chapitre 2 (W10-20)
 **Concept — joindre :** R-PANDA, puis R-ENNEMI-1
 ```text
 La première image jointe montre le héros de mon jeu de plateforme 2D, un petit panda roux en peluche ; la seconde montre un ennemi escargot de mousse. Sers-t'en uniquement comme références d'échelle et de rendu 3D doux, peluche et feutré, avec une lumière venant du haut à gauche ; ne dessine ni le panda ni l'escargot, et ignore leur fond. Crée un mini-gardien du monde du sanctuaire des lanternes perdues, Écho des bois : silhouette de lumière pâle d'un grand cerf de fougères, souvenir de la forêt, environ deux fois plus haut que le panda roux. Désorienté et triste plutôt que méchant, doux et lisible. Montre trois vues côte à côte à la même échelle, posées sur la même ligne de sol invisible : de face, de profil strict tourné vers la droite, et de trois quarts. Aucune lueur ni effet lumineux dessiné hors de son corps. Aucune ressemblance avec un personnage de Nintendo ou de Sega. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
 ```
-**Animations — joindre :** le concept de Écho des bois validé
+**Animations — quatre demandes, une planche par ligne. Joindre à chacune :** le concept de Écho des bois validé
+1. ☐ planche B, attente :
 ```text
-L'image jointe est le concept de Écho des bois, un mini-gardien de mon jeu de plateforme 2D. Garde exactement ce personnage, ses proportions, ses couleurs et son rendu peluche feutré. Vu strictement de profil, tourné vers la droite, même taille et même ligne de sol invisible dans chaque case, grille régulière de 4 lignes : ligne 1 : 4 images d'attente en boucle ; ligne 2 : 4 images d'avertissement clair avant son action ; ligne 3 : 6 images : il baisse ses bois, puis charge ; ligne 4 : 4 images d'apaisement, il se calme, ferme les yeux et sourit. Aucune lueur ni effet dessiné hors de son corps. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
+L'image jointe est le concept de Écho des bois, un mini-gardien de mon jeu de plateforme 2D ; sa vue du milieu le montre de profil. Garde exactement ce personnage, ses proportions, ses couleurs et son rendu peluche feutré : silhouette de lumière pâle d'un grand cerf de fougères, souvenir de la forêt. Ne le transforme pas en un autre personnage et n'ajoute rien qu'il n'a pas sur le concept. Vu strictement de profil, tourné vers la droite, une seule ligne de 4 sprites bien séparés, même taille et même ligne de sol invisible : 4 images d'attente en boucle. Aucune lueur ni effet dessiné hors de son corps. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
+```
+2. ☐ planche D, avertissement :
+```text
+L'image jointe est le concept de Écho des bois, un mini-gardien de mon jeu de plateforme 2D ; sa vue du milieu le montre de profil. Garde exactement ce personnage, ses proportions, ses couleurs et son rendu peluche feutré : silhouette de lumière pâle d'un grand cerf de fougères, souvenir de la forêt. Ne le transforme pas en un autre personnage et n'ajoute rien qu'il n'a pas sur le concept. Vu strictement de profil, tourné vers la droite, une seule ligne de 4 sprites bien séparés, même taille et même ligne de sol invisible : 4 images d'avertissement clair avant son action ; il reste de profil strict, inquiet plutôt qu'en colère. Dessine le personnage aussi grand que sur la planche d'attente. Aucune lueur ni effet dessiné hors de son corps. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
+```
+3. ☐ planche E, action :
+```text
+L'image jointe est le concept de Écho des bois, un mini-gardien de mon jeu de plateforme 2D ; sa vue du milieu le montre de profil. Garde exactement ce personnage, ses proportions, ses couleurs et son rendu peluche feutré : silhouette de lumière pâle d'un grand cerf de fougères, souvenir de la forêt. Ne le transforme pas en un autre personnage et n'ajoute rien qu'il n'a pas sur le concept. Vu strictement de profil, tourné vers la droite, une seule ligne de 6 sprites bien séparés, même taille et même ligne de sol invisible : 6 images : il baisse ses bois, puis charge. Dessine le personnage aussi grand que sur la planche d'attente. Aucune lueur ni effet dessiné hors de son corps : aucun tourbillon, aucune traînée, aucun débris qui vole autour. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
+```
+4. ☐ planche I, apaisement :
+```text
+L'image jointe est le concept de Écho des bois, un mini-gardien de mon jeu de plateforme 2D ; sa vue du milieu le montre de profil. Garde exactement ce personnage, ses proportions, ses couleurs et son rendu peluche feutré : silhouette de lumière pâle d'un grand cerf de fougères, souvenir de la forêt. Ne le transforme pas en un autre personnage et n'ajoute rien qu'il n'a pas sur le concept. Vu strictement de profil, tourné vers la droite, une seule ligne de 4 sprites bien séparés, même taille et même ligne de sol invisible : 4 images d'apaisement, il se calme, ferme les yeux et sourit. Dessine le personnage aussi grand que sur la planche d'attente. Aucune lueur ni effet dessiné hors de son corps. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
 ```
 **Portrait — joindre :** le concept validé
 ```text
 L'image jointe est le concept de Écho des bois, un mini-gardien de mon jeu de plateforme 2D. Garde exactement ce personnage et son rendu. Crée un grand portrait amical et souriant, tête et épaules, vue de face, apaisé. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
 ```
 
-#### MG29 — Écho des cristaux · A ☐ · B-D-E-I ☐ · J ☐ · ☐ À FAIRE
-**Sert à :** fin du chapitre 3 (W10-30)
-**Concept — joindre :** R-PANDA, puis R-ENNEMI-1
-```text
-La première image jointe montre le héros de mon jeu de plateforme 2D, un petit panda roux en peluche ; la seconde montre un ennemi escargot de mousse. Sers-t'en uniquement comme références d'échelle et de rendu 3D doux, peluche et feutré, avec une lumière venant du haut à gauche ; ne dessine ni le panda ni l'escargot, et ignore leur fond. Crée un mini-gardien du monde du sanctuaire des lanternes perdues, Écho des cristaux : silhouette de lumière pâle d'un lézard de cristal, environ deux fois plus haut que le panda roux. Désorienté et triste plutôt que méchant, doux et lisible. Montre trois vues côte à côte à la même échelle, posées sur la même ligne de sol invisible : de face, de profil strict tourné vers la droite, et de trois quarts. Aucune lueur ni effet lumineux dessiné hors de son corps. Aucune ressemblance avec un personnage de Nintendo ou de Sega. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
-```
-**Animations — joindre :** le concept de Écho des cristaux validé
-```text
-L'image jointe est le concept de Écho des cristaux, un mini-gardien de mon jeu de plateforme 2D. Garde exactement ce personnage, ses proportions, ses couleurs et son rendu peluche feutré. Vu strictement de profil, tourné vers la droite, même taille et même ligne de sol invisible dans chaque case, grille régulière de 4 lignes : ligne 1 : 4 images d'attente en boucle ; ligne 2 : 4 images d'avertissement clair avant son action ; ligne 3 : 6 images : il se fige, brille, puis bondit ; ligne 4 : 4 images d'apaisement, il se calme, ferme les yeux et sourit. Aucune lueur ni effet dessiné hors de son corps. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
-```
-**Portrait — joindre :** le concept validé
-```text
-L'image jointe est le concept de Écho des cristaux, un mini-gardien de mon jeu de plateforme 2D. Garde exactement ce personnage et son rendu. Crée un grand portrait amical et souriant, tête et épaules, vue de face, apaisé. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
-```
-
-#### MG30 — Écho des engrenages · A ☐ · B-D-E-I ☐ · J ☐ · ☐ À FAIRE
-**Sert à :** fin du chapitre 4 (W10-40)
-**Concept — joindre :** R-PANDA, puis R-ENNEMI-1
-```text
-La première image jointe montre le héros de mon jeu de plateforme 2D, un petit panda roux en peluche ; la seconde montre un ennemi escargot de mousse. Sers-t'en uniquement comme références d'échelle et de rendu 3D doux, peluche et feutré, avec une lumière venant du haut à gauche ; ne dessine ni le panda ni l'escargot, et ignore leur fond. Crée un mini-gardien du monde du sanctuaire des lanternes perdues, Écho des engrenages : silhouette de lumière pâle d'un automate ailé, environ deux fois plus haut que le panda roux. Désorienté et triste plutôt que méchant, doux et lisible. Montre trois vues côte à côte à la même échelle, posées sur la même ligne de sol invisible : de face, de profil strict tourné vers la droite, et de trois quarts. Aucune lueur ni effet lumineux dessiné hors de son corps. Aucune ressemblance avec un personnage de Nintendo ou de Sega. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
-```
-**Animations — joindre :** le concept de Écho des engrenages validé
-```text
-L'image jointe est le concept de Écho des engrenages, un mini-gardien de mon jeu de plateforme 2D. Garde exactement ce personnage, ses proportions, ses couleurs et son rendu peluche feutré. Vu strictement de profil, tourné vers la droite, même taille et même ligne de sol invisible dans chaque case, grille régulière de 4 lignes : ligne 1 : 4 images d'attente en boucle ; ligne 2 : 4 images d'avertissement clair avant son action ; ligne 3 : 6 images : il déploie ses ailes, puis plonge ; ligne 4 : 4 images d'apaisement, il se calme, ferme les yeux et sourit. Aucune lueur ni effet dessiné hors de son corps. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
-```
-**Portrait — joindre :** le concept validé
-```text
-L'image jointe est le concept de Écho des engrenages, un mini-gardien de mon jeu de plateforme 2D. Garde exactement ce personnage et son rendu. Crée un grand portrait amical et souriant, tête et épaules, vue de face, apaisé. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
-```
-
-#### Météo et cœur du monde
+### Chapitre 3 (W10-21 à W10-30) — météo, un mini-gardien
 
 #### FX45 — Météo du monde 10 · ☐ À FAIRE
 **Sert à :** chapitre 3 (W10-21 à W10-30)
@@ -3623,6 +3796,66 @@ L'image jointe est le concept de Écho des engrenages, un mini-gardien de mon je
 ```text
 L'image jointe montre des effets de mon jeu de plateforme 2D sur fond noir ; sers-t'en comme référence de style, sans recopier ses images. Pour la météo du monde du sanctuaire des lanternes perdues, sur un fond noir uni parfait, sans aucun dégradé, quatre lignes de six petits sprites isolés et bien séparés, chacun entier : ligne 1 : grains de poussière de lumière blanche ; ligne 2 : petites lueurs pâles de couleurs différentes (vert, turquoise, pêche, bleu, argent, or pâle) ; ligne 3 : pétales ivoire ; ligne 4 : volutes de fumée pâle. Pas de flash, pas de texte, pas de logo.
 ```
+
+#### MG29 — Écho des cristaux · A ☐ · B ☐ · D ☐ · E ☐ · I ☐ · J ☐ · ☐ À FAIRE
+**Sert à :** fin du chapitre 3 (W10-30)
+**Concept — joindre :** R-PANDA, puis R-ENNEMI-1
+```text
+La première image jointe montre le héros de mon jeu de plateforme 2D, un petit panda roux en peluche ; la seconde montre un ennemi escargot de mousse. Sers-t'en uniquement comme références d'échelle et de rendu 3D doux, peluche et feutré, avec une lumière venant du haut à gauche ; ne dessine ni le panda ni l'escargot, et ignore leur fond. Crée un mini-gardien du monde du sanctuaire des lanternes perdues, Écho des cristaux : silhouette de lumière pâle d'un lézard de cristal, environ deux fois plus haut que le panda roux. Désorienté et triste plutôt que méchant, doux et lisible. Montre trois vues côte à côte à la même échelle, posées sur la même ligne de sol invisible : de face, de profil strict tourné vers la droite, et de trois quarts. Aucune lueur ni effet lumineux dessiné hors de son corps. Aucune ressemblance avec un personnage de Nintendo ou de Sega. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
+```
+**Animations — quatre demandes, une planche par ligne. Joindre à chacune :** le concept de Écho des cristaux validé
+1. ☐ planche B, attente :
+```text
+L'image jointe est le concept de Écho des cristaux, un mini-gardien de mon jeu de plateforme 2D ; sa vue du milieu le montre de profil. Garde exactement ce personnage, ses proportions, ses couleurs et son rendu peluche feutré : silhouette de lumière pâle d'un lézard de cristal. Ne le transforme pas en un autre personnage et n'ajoute rien qu'il n'a pas sur le concept. Vu strictement de profil, tourné vers la droite, une seule ligne de 4 sprites bien séparés, même taille et même ligne de sol invisible : 4 images d'attente en boucle. Aucune lueur ni effet dessiné hors de son corps. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
+```
+2. ☐ planche D, avertissement :
+```text
+L'image jointe est le concept de Écho des cristaux, un mini-gardien de mon jeu de plateforme 2D ; sa vue du milieu le montre de profil. Garde exactement ce personnage, ses proportions, ses couleurs et son rendu peluche feutré : silhouette de lumière pâle d'un lézard de cristal. Ne le transforme pas en un autre personnage et n'ajoute rien qu'il n'a pas sur le concept. Vu strictement de profil, tourné vers la droite, une seule ligne de 4 sprites bien séparés, même taille et même ligne de sol invisible : 4 images d'avertissement clair avant son action ; il reste de profil strict, inquiet plutôt qu'en colère. Dessine le personnage aussi grand que sur la planche d'attente. Aucune lueur ni effet dessiné hors de son corps. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
+```
+3. ☐ planche E, action :
+```text
+L'image jointe est le concept de Écho des cristaux, un mini-gardien de mon jeu de plateforme 2D ; sa vue du milieu le montre de profil. Garde exactement ce personnage, ses proportions, ses couleurs et son rendu peluche feutré : silhouette de lumière pâle d'un lézard de cristal. Ne le transforme pas en un autre personnage et n'ajoute rien qu'il n'a pas sur le concept. Vu strictement de profil, tourné vers la droite, une seule ligne de 6 sprites bien séparés, même taille et même ligne de sol invisible : 6 images : il se fige, brille, puis bondit. Dessine le personnage aussi grand que sur la planche d'attente. Aucune lueur ni effet dessiné hors de son corps : aucun tourbillon, aucune traînée, aucun débris qui vole autour. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
+```
+4. ☐ planche I, apaisement :
+```text
+L'image jointe est le concept de Écho des cristaux, un mini-gardien de mon jeu de plateforme 2D ; sa vue du milieu le montre de profil. Garde exactement ce personnage, ses proportions, ses couleurs et son rendu peluche feutré : silhouette de lumière pâle d'un lézard de cristal. Ne le transforme pas en un autre personnage et n'ajoute rien qu'il n'a pas sur le concept. Vu strictement de profil, tourné vers la droite, une seule ligne de 4 sprites bien séparés, même taille et même ligne de sol invisible : 4 images d'apaisement, il se calme, ferme les yeux et sourit. Dessine le personnage aussi grand que sur la planche d'attente. Aucune lueur ni effet dessiné hors de son corps. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
+```
+**Portrait — joindre :** le concept validé
+```text
+L'image jointe est le concept de Écho des cristaux, un mini-gardien de mon jeu de plateforme 2D. Garde exactement ce personnage et son rendu. Crée un grand portrait amical et souriant, tête et épaules, vue de face, apaisé. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
+```
+
+### Chapitre 4 (W10-31 à W10-40) — nuit : un mini-gardien
+
+#### MG30 — Écho des engrenages · A ☐ · B ☐ · D ☐ · E ☐ · I ☐ · J ☐ · ☐ À FAIRE
+**Sert à :** fin du chapitre 4 (W10-40)
+**Concept — joindre :** R-PANDA, puis R-ENNEMI-1
+```text
+La première image jointe montre le héros de mon jeu de plateforme 2D, un petit panda roux en peluche ; la seconde montre un ennemi escargot de mousse. Sers-t'en uniquement comme références d'échelle et de rendu 3D doux, peluche et feutré, avec une lumière venant du haut à gauche ; ne dessine ni le panda ni l'escargot, et ignore leur fond. Crée un mini-gardien du monde du sanctuaire des lanternes perdues, Écho des engrenages : silhouette de lumière pâle d'un automate ailé, environ deux fois plus haut que le panda roux. Désorienté et triste plutôt que méchant, doux et lisible. Montre trois vues côte à côte à la même échelle, posées sur la même ligne de sol invisible : de face, de profil strict tourné vers la droite, et de trois quarts. Aucune lueur ni effet lumineux dessiné hors de son corps. Aucune ressemblance avec un personnage de Nintendo ou de Sega. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
+```
+**Animations — quatre demandes, une planche par ligne. Joindre à chacune :** le concept de Écho des engrenages validé
+1. ☐ planche B, attente :
+```text
+L'image jointe est le concept de Écho des engrenages, un mini-gardien de mon jeu de plateforme 2D ; sa vue du milieu le montre de profil. Garde exactement ce personnage, ses proportions, ses couleurs et son rendu peluche feutré : silhouette de lumière pâle d'un automate ailé. Ne le transforme pas en un autre personnage et n'ajoute rien qu'il n'a pas sur le concept. Vu strictement de profil, tourné vers la droite, une seule ligne de 4 sprites bien séparés, même taille et même ligne de sol invisible : 4 images d'attente en boucle. Aucune lueur ni effet dessiné hors de son corps. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
+```
+2. ☐ planche D, avertissement :
+```text
+L'image jointe est le concept de Écho des engrenages, un mini-gardien de mon jeu de plateforme 2D ; sa vue du milieu le montre de profil. Garde exactement ce personnage, ses proportions, ses couleurs et son rendu peluche feutré : silhouette de lumière pâle d'un automate ailé. Ne le transforme pas en un autre personnage et n'ajoute rien qu'il n'a pas sur le concept. Vu strictement de profil, tourné vers la droite, une seule ligne de 4 sprites bien séparés, même taille et même ligne de sol invisible : 4 images d'avertissement clair avant son action ; il reste de profil strict, inquiet plutôt qu'en colère. Dessine le personnage aussi grand que sur la planche d'attente. Aucune lueur ni effet dessiné hors de son corps. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
+```
+3. ☐ planche E, action :
+```text
+L'image jointe est le concept de Écho des engrenages, un mini-gardien de mon jeu de plateforme 2D ; sa vue du milieu le montre de profil. Garde exactement ce personnage, ses proportions, ses couleurs et son rendu peluche feutré : silhouette de lumière pâle d'un automate ailé. Ne le transforme pas en un autre personnage et n'ajoute rien qu'il n'a pas sur le concept. Vu strictement de profil, tourné vers la droite, une seule ligne de 6 sprites bien séparés, même taille et même ligne de sol invisible : 6 images : il déploie ses ailes, puis plonge. Dessine le personnage aussi grand que sur la planche d'attente. Aucune lueur ni effet dessiné hors de son corps : aucun tourbillon, aucune traînée, aucun débris qui vole autour. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
+```
+4. ☐ planche I, apaisement :
+```text
+L'image jointe est le concept de Écho des engrenages, un mini-gardien de mon jeu de plateforme 2D ; sa vue du milieu le montre de profil. Garde exactement ce personnage, ses proportions, ses couleurs et son rendu peluche feutré : silhouette de lumière pâle d'un automate ailé. Ne le transforme pas en un autre personnage et n'ajoute rien qu'il n'a pas sur le concept. Vu strictement de profil, tourné vers la droite, une seule ligne de 4 sprites bien séparés, même taille et même ligne de sol invisible : 4 images d'apaisement, il se calme, ferme les yeux et sourit. Dessine le personnage aussi grand que sur la planche d'attente. Aucune lueur ni effet dessiné hors de son corps. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
+```
+**Portrait — joindre :** le concept validé
+```text
+L'image jointe est le concept de Écho des engrenages, un mini-gardien de mon jeu de plateforme 2D. Garde exactement ce personnage et son rendu. Crée un grand portrait amical et souriant, tête et épaules, vue de face, apaisé. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
+```
+
+### Chapitre 5 (W10-41 à W10-50) — cœur du monde : parallaxe, arène finale
 
 #### W10-16 — Parallaxe du cœur du monde (4 images séparées) · ☐ À FAIRE
 **Sert à :** chapitre 5 (W10-41 à W10-50)
@@ -3654,4 +3887,210 @@ L'image jointe est un fond déjà validé de ce monde : reprends son style peint
 
 ---
 
-*Fin du fichier — version 2.1. À chaque tri, passer les fiches validées de « ☐ À FAIRE » à « ✅ DÉJÀ FAIT ET VALIDÉ » (avec la ligne « Déjà fait et validé — ne pas regénérer » sous le titre), en même temps que le guide.*
+# Commun à tous les mondes (ne bloque aucun niveau)
+
+> Cette partie est rangée après les mondes : aucune de ses images n'est nécessaire pour construire un niveau. À générer quand les mondes en cours ont ce qu'il leur faut, ou en parallèle si l'on veut soigner l'interface.
+
+## C.1 Habillage complet de l'interface
+
+> **But :** que chaque écran (accueil, carte, pause, résultats, réglages, introduction) soit habillé d'images, et plus de simples rectangles dessinés par le code.
+> **Joindre R-UI à chaque demande** (et **R-ICONE** en seconde image quand c'est indiqué). Une planche par demande.
+> **Règles propres à l'interface :** matières bois miel, bronze et or ; lumière ambre ; fonds de fenêtre vert sapin sombre. Pas de rose (vigueur), pas de violet (danger), pas de bleu. Aucune étoile, aucun cœur, aucune pièce. Aucun texte : le jeu écrit lui-même les mots (16 langues).
+> **Pièces étirables (« 9-slice ») :** les ornements ne sont que dans les coins ; entre les coins, les bords sont droits et unis ; le centre est uni, sans dégradé ni motif. C'est ce qui permet d'étirer la pièce à toutes les tailles.
+
+**Déjà validé, à ne pas refaire :** boutons bois UI01 et UI02, cadres parchemin UI03, bandeaux verts UI04, lotus UI07, compteurs UI08, anneau UI10, pouvoir UI11, contrôles tactiles UI17, distinctions UI20, icônes I01 à I12, pastilles de carte C01 et C03.
+
+| Code | Contenu | Où dans le jeu | Statut |
+|---|---|---|---|
+| UI21 | Fenêtres sombres étirables | pause, résultats, réglages, carte | ☐ à faire |
+| UI22 | Frontons et plaques de titre | haut des fenêtres, titre du monde sur la carte | ☐ à faire |
+| UI23 | Bouton vedette « Jouer » | accueil, carte, « Niveau suivant » | ☐ à faire |
+| UI24 | Curseurs, interrupteurs, cases | réglages | ☐ à faire |
+| UI25 | Barre de progression | chargement | ☐ à faire |
+| UI26 | Touches de clavier et bulle d'action | aide en jeu, tableau des touches | ☐ à faire |
+| UI27 | Bandeau de récit et bulle de dialogue | introduction, panneaux, pierres-indices | ☐ à faire |
+| UI28 | Jauge du gardien | combat de Sylvandre | ☐ à faire |
+| UI29 | Ornements et séparateurs | toutes les fenêtres | ☐ à faire |
+| UI30 | Emblème de réussite et rosette de record | résultats | ☐ à faire |
+| UI31 | Luciole d'attente (animation) | chargements courts | ☐ à faire |
+| I13 | Icônes de fenêtre | fermer, valider, précédent, suivant, plus, moins, tourner l'écran | ☐ à faire |
+| A02 | Logo-titre « Red Panda & the Lost Lanterns » | accueil, chargement | ☐ à faire |
+
+#### UI21 — Fenêtres sombres étirables · ☐ À FAIRE
+```text
+L'image jointe montre les boutons de mon jeu de plateforme 2D mobile : bois miel cerclé de bronze, touches dorées, rendu 3D doux et lumineux. Reprends exactement ces matières et ce rendu, sans recopier son contenu, et ignore son fond. Crée trois cadres de fenêtre de jeu, du plus petit au plus grand (carré, rectangle moyen, grand rectangle paysage) : bordure épaisse en bois miel sculpté, doublée d'un fin liseré de bronze doré, coins arrondis ornés chacun d'une petite feuille dorée en relief ; intérieur rempli d'un vert sapin sombre parfaitement uni, mat, sans dégradé, sans motif et sans reflet. Les ornements sont uniquement dans les quatre coins : entre les coins, les bords sont parfaitement droits et unis, pour que le cadre puisse être étiré. Vu de face. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre portée, pas de texte, pas de chiffres, pas de logo.
+```
+
+#### UI22 — Frontons et plaques de titre · ☐ À FAIRE
+```text
+L'image jointe montre les boutons de mon jeu de plateforme 2D mobile : bois miel cerclé de bronze, touches dorées, rendu 3D doux et lumineux. Reprends exactement ces matières et ce rendu, sans recopier son contenu, et ignore son fond. Ligne 1 : trois frontons décoratifs à poser au sommet d'une fenêtre, symétriques : une petite lanterne dorée allumée entourée de deux rameaux de feuilles ; une feuille dorée seule entre deux volutes de bois ; un rameau de feuilles avec deux lucioles ambre. Ligne 2 : trois plaques de titre vides en bois miel cerclé de bronze, de largeurs croissantes, suspendues par deux petites lianes, bords droits et centre uni pour pouvoir y écrire un titre. Vu de face. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre portée, pas de texte, pas de chiffres, pas de logo.
+```
+
+#### UI23 — Bouton vedette · ☐ À FAIRE
+```text
+L'image jointe montre les boutons de mon jeu de plateforme 2D mobile : bois miel cerclé de bronze, touches dorées, rendu 3D doux et lumineux. Reprends exactement ces matières et ce rendu, sans recopier son contenu, et ignore son fond. Crée un grand bouton vedette, plus précieux que les boutons de l'image jointe : forme de pilule large, surface or ambré lumineuse légèrement bombée, cerclage de bronze sculpté, une petite feuille dorée à chaque extrémité, centre uni et vide pour y écrire un mot. Quatre états alignés sur une ligne, même taille : normal ; pressé (enfoncé, plus sombre) ; sélectionné (halo ambre lumineux tout autour) ; désactivé (gris pierre, sans éclat). Les ornements sont aux extrémités seulement : le milieu du bouton est droit et uni, pour pouvoir l'étirer. Vu de face. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre portée, pas de texte, pas de chiffres, pas de logo.
+```
+
+#### UI24 — Curseurs, interrupteurs et cases · ☐ À FAIRE
+```text
+L'image jointe montre les boutons de mon jeu de plateforme 2D mobile : bois miel cerclé de bronze, touches dorées, rendu 3D doux et lumineux. Reprends exactement ces matières et ce rendu, sans recopier son contenu, et ignore son fond. Crée les pièces de réglage d'un menu, bien séparées. Ligne 1 : une longue rainure de curseur vide en bois sombre cerclée de bronze, extrémités arrondies, milieu droit et uni ; dessous, la même rainure remplie de lumière ambre. Ligne 2 : une poignée de curseur ronde en bronze doré avec une petite feuille en relief, en deux états (normal, pressée). Ligne 3 : un interrupteur à glissière en bois et bronze, en deux états (éteint : pastille à gauche, fond sombre ; allumé : pastille à droite, fond ambre lumineux). Ligne 4 : une case à cocher carrée arrondie vide, la même cochée d'une feuille dorée ; un bouton d'option rond vide, le même avec un point ambre lumineux. Vu de face. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre portée, pas de texte, pas de chiffres, pas de logo.
+```
+
+#### UI25 — Barre de progression · ☐ À FAIRE
+```text
+L'image jointe montre les boutons de mon jeu de plateforme 2D mobile : bois miel cerclé de bronze, touches dorées, rendu 3D doux et lumineux. Reprends exactement ces matières et ce rendu, sans recopier son contenu, et ignore son fond. Crée une barre de progression de chargement en trois pièces séparées, l'une sous l'autre : 1) une longue rainure vide en bois sombre cerclée de bronze, extrémités arrondies, milieu droit et uni ; 2) son remplissage seul, un long ruban de lumière ambre dorée aux extrémités arrondies, de la même longueur ; 3) deux petites lanternes de bronze à poser au bout de la barre, de même taille : l'une éteinte, l'autre allumée d'une lumière ambre. Vu de face. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre portée, pas de texte, pas de chiffres, pas de logo.
+```
+
+#### UI26 — Touches de clavier et bulle d'action · ☐ À FAIRE
+```text
+L'image jointe montre les boutons de mon jeu de plateforme 2D mobile : bois miel cerclé de bronze, touches dorées, rendu 3D doux et lumineux. Reprends exactement ces matières et ce rendu, sans recopier son contenu, et ignore son fond. Ligne 1 : trois touches de clavier vides en bois clair cerclé de bronze, légèrement bombées, vues de face : une touche carrée, une touche large (deux fois plus large), une touche très longue (barre d'espace) ; centre uni pour y écrire une lettre. Ligne 2 : les trois mêmes touches enfoncées, plus sombres. Ligne 3 : une bulle d'action vide en bois miel cerclée de bronze, forme de pilule avec une petite pointe vers le bas au milieu, bords droits et centre uni ; et la même bulle avec un liseré ambre lumineux. Vu de face. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre portée, pas de texte, pas de chiffres, pas de logo.
+```
+
+#### UI27 — Bandeau de récit et bulle de dialogue · ☐ À FAIRE
+```text
+L'image jointe montre les boutons de mon jeu de plateforme 2D mobile : bois miel cerclé de bronze, touches dorées, rendu 3D doux et lumineux. Reprends exactement ces matières et ce rendu, sans recopier son contenu, et ignore son fond. Ligne 1 : un long bandeau de récit vide pour raconter une histoire : parchemin crème déroulé à l'horizontale, enroulé sur deux baguettes de bois miel à embouts de bronze à gauche et à droite, bord haut et bord bas droits, centre uni. Ligne 2 : deux bulles de dialogue vides en parchemin crème bordé d'un fin liseré de bronze, coins arrondis : l'une avec une petite pointe en bas à gauche, l'autre avec une petite pointe en bas à droite ; bords droits et centre uni. Aucune écriture, aucun symbole sur le parchemin. Vu de face. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre portée, pas de texte, pas de chiffres, pas de logo.
+```
+
+#### UI28 — Jauge du gardien · ☐ À FAIRE
+```text
+L'image jointe montre les boutons de mon jeu de plateforme 2D mobile : bois miel cerclé de bronze, touches dorées, rendu 3D doux et lumineux. Reprends exactement ces matières et ce rendu, sans recopier son contenu, et ignore son fond. Crée la jauge d'un gardien à apaiser, en pièces séparées. Ligne 1 : une plaque horizontale en bois miel sculpté cerclée de bronze, ornée d'un rameau de feuilles à chaque extrémité, avec à gauche un espace uni pour écrire un nom et à droite trois alvéoles rondes vides alignées. Ligne 2 : deux petits relais de lumière ronds à poser dans les alvéoles, de même taille : l'un éteint (verre sombre, bronze terni), l'autre allumé (cœur de lumière ambre dorée, petit halo). Vu de face. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre portée, pas de texte, pas de chiffres, pas de logo.
+```
+
+#### UI29 — Ornements et séparateurs · ☐ À FAIRE
+```text
+L'image jointe montre les boutons de mon jeu de plateforme 2D mobile : bois miel cerclé de bronze, touches dorées, rendu 3D doux et lumineux. Reprends exactement ces matières et ce rendu, sans recopier son contenu, et ignore son fond. Crée une planche de petits ornements de menu, bien séparés, tous en bronze doré et feuilles : 1) un long séparateur horizontal très fin, avec une petite feuille dorée au centre et des extrémités qui s'affinent ; 2) le même avec une petite lanterne au centre ; 3) deux ornements d'angle en rameau de feuilles, l'un pour le coin haut gauche, l'autre pour le coin haut droit ; 4) trois puces de liste : une petite feuille dorée, une petite luciole ambre, un petit point de bronze ; 5) une guirlande horizontale de petites lanternes suspendues à une liane, régulière et répétable de gauche à droite. Vu de face. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre portée, pas de texte, pas de chiffres, pas de logo.
+```
+
+#### UI30 — Emblème de réussite et rosette de record · ☐ À FAIRE
+```text
+L'image jointe montre les boutons de mon jeu de plateforme 2D mobile : bois miel cerclé de bronze, touches dorées, rendu 3D doux et lumineux. Reprends exactement ces matières et ce rendu, sans recopier son contenu, et ignore son fond. Crée trois emblèmes de fin de niveau, de même taille, sans aucune étoile ni trophée : 1) une couronne de feuilles dorées ouverte en haut, avec une petite lanterne allumée au centre ; 2) une rosette de ruban vert mousse à cœur de bronze orné d'une feuille dorée, avec deux pans de ruban qui pendent (« nouveau record ») ; 3) un médaillon de bronze entouré de trois lucioles ambre (« sans dégât »). Vu de face. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre portée, pas de texte, pas de chiffres, pas de logo.
+```
+
+#### UI31 — Luciole d'attente · ☐ À FAIRE
+**Joindre :** R-FX (à la place de R-UI). Effet lumineux : fond noir.
+```text
+L'image jointe montre les effets lumineux de mon jeu de plateforme 2D ; reprends leur rendu (lumière ambre dorée, douce). Crée une planche d'animation de huit images, alignées sur une ligne, cases de même taille : une petite luciole ambre qui tourne en rond en laissant une courte traînée de lumière, comme l'aiguille d'une horloge. Image 1 : la luciole à 12 heures ; image 2 : à 1 h 30 ; image 3 : à 3 heures ; image 4 : à 4 h 30 ; image 5 : à 6 heures ; image 6 : à 7 h 30 ; image 7 : à 9 heures ; image 8 : à 10 h 30. Même cercle, même centre dans chaque case. Fond noir uni, pas de texte, pas de logo.
+```
+
+#### I13 — Icônes de fenêtre · ☐ À FAIRE
+**Joindre :** R-ICONE
+```text
+L'image jointe montre les boutons tactiles de mon jeu de plateforme 2D mobile, avec des symboles dorés en relief. Sers-t'en comme référence de style pour les symboles (simples, arrondis, dorés en relief), sans recopier les boutons, et ignore son fond. Crée une planche d'icônes, chacune sur une petite pastille ronde en bois miel cerclée de bronze, avec un symbole simple ambre doré en relief, toutes à la même taille, alignées en grille régulière : une croix de fermeture, une coche de validation, une flèche vers la gauche, une flèche vers la droite, un signe plus, un signe moins, un téléphone avec une flèche courbe qui indique de le tourner à l'horizontale. Symboles très lisibles même à 48 pixels, sans aucun texte, lettre ni chiffre. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de logo.
+```
+
+#### A02 — Logo-titre · ☐ À FAIRE
+**Joindre :** R-UI puis R-ILLU. **Seule exception à la règle « pas de texte » :** le titre doit être écrit, lettre pour lettre. Vérifier l'orthographe à la réception ; régénérer à la moindre lettre fausse.
+```text
+La première image jointe montre les matières de l'interface de mon jeu de plateforme 2D (bois miel, bronze, or) ; la seconde est une illustration du jeu. Reprends ces matières et cette lumière. Crée le logo-titre du jeu, sur deux lignes centrées. Ligne 1, en très grandes lettres : « Red Panda ». Ligne 2, en lettres deux fois plus petites : « & the Lost Lanterns ». Écris ces mots exactement, lettre pour lettre, sans rien ajouter. Lettres rondes et épaisses, très lisibles, en or ambré bombé avec un contour de bois brun foncé ; une petite lanterne dorée allumée suspendue au bout de la dernière lettre de « Panda », et deux petites feuilles dorées de part et d'autre de la seconde ligne. Aucun personnage, aucun décor, aucun cadre. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre portée.
+```
+
+**Dans la partie « Publication » (C.2), deux prompts touchent aussi l'interface :** A01 (emblème sans texte) et A03 (icône d'application).
+
+
+## C.2 Publication
+
+> Joindre **R-PANDA** (et **R-ILLU** pour le style).
+
+### A01 — Logo · ☐ À FAIRE
+```text
+Pour mon jeu de plateforme 2D « Panda aventurier », crée un emblème de logo sans aucun texte : une petite lanterne dorée et une feuille jaune entrelacées, silhouette simple, originale et lisible même en petit, rendu 3D doux et chaleureux. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de lettres.
+```
+
+### A03 — Icône d'application · ✅ DÉJÀ FAIT ET VALIDÉ
+> ✅ **Déjà fait et validé — ne pas regénérer.** Le prompt est gardé pour mémoire, au cas où il faudrait refaire la planche.
+**Résultat (tri du 8 déc. 2026, § 12.9) :** `05-illustrations/A03_icone-application_v2.png` (icône du jeu depuis la 0.6.0) et `A03_icone-notification_silhouette-blanche_v2.png` (silhouette blanche pour la barre d'état des notifications).
+```text
+L'image jointe montre le héros de mon jeu, un petit panda roux en peluche : reprends STRICTEMENT son visage, ses couleurs et ses lunettes d'aviateur relevées sur le front. Crée une icône d'application carrée : la tête du panda souriant, de face, sur un fond vert forêt avec une lueur dorée douce, lisible à 48 pixels, avec une marge de sécurité tout autour pour un masque rond. Pas de texte, pas de logo.
+```
+
+### A23 — Image de partage · ☐ À FAIRE
+```text
+La première image jointe montre le héros de mon jeu, un petit panda roux en peluche : reprends STRICTEMENT ce personnage. La seconde est une illustration du jeu : reprends son style peint. Crée une image de partage au format 1200 × 630 : le panda en vol plané, bras ouverts et queue déployée, au-dessus de la forêt des lucioles au crépuscule ; un grand espace libre à droite pour un titre. Pas de texte, pas de logo.
+```
+
+### M08 — Poses promotionnelles · ☐ À FAIRE
+```text
+L'image jointe montre le héros de mon jeu, un petit panda roux en peluche : reprends STRICTEMENT ce personnage (couleurs, proportions, accessoires, UNE SEULE lanterne). Crée deux illustrations séparées du panda en pied, vue trois quarts face : 1) il salue de la main avec un grand sourire ; 2) en explorateur, il tient sa lanterne en l'air et regarde au loin. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
+```
+
+### C12 — Carte des dix contrées · ☐ À FAIRE (à générer après validation des mondes W06 à W10, guide § 8.1)
+**Joindre :** R-ILLU
+```text
+L'image jointe est une illustration de mon jeu de plateforme 2D ; reprends son style peint et ses couleurs, sans recopier sa composition. Crée une carte globale illustrée vue de haut, format paysage 16:9, de dix contrées reliées par un sentier qui serpente de l'une à l'autre : la forêt des lucioles, les grottes de cristal, le village perché dans les arbres, les îles-nuages, le marais lunaire, des dunes de sable doré avec une oasis, des cimes enneigées, une lagune de coraux roses, un volcan endormi aux forges éteintes, et tout au bout un sanctuaire ivoire et or pâle rempli de lanternes éteintes. Aucun texte, aucun personnage, pas de logo, pas d'étoile.
+```
+
+
+## C.3 Portail de tous les mondes
+
+### FX30 — Voile de portail, ouverture et boucle · ☐ À FAIRE
+**Sert à :** la fin de chaque niveau, dans tous les mondes. Une seule planche : le voile est blanc doré, le jeu le teinte selon le monde et le pose dans le cadre du portail (W02-12, W03-12, W04-12…).
+**Joindre :** R-FX
+```text
+L'image jointe montre des effets lumineux de mon jeu de plateforme 2D sur fond noir ; sers-t'en comme référence de style, sans recopier ses images. Sur un fond noir uni parfait, sans aucun dégradé, crée une planche de 12 images en grille de 4 colonnes sur 3 lignes : un voile de lumière en forme d'arche (bas plat, haut arrondi, un peu plus haut que large), identique en taille et en position dans chaque case, sans aucun cadre autour. Images 1 à 3 : le voile s'allume, d'un point au centre jusqu'à remplir l'arche. Images 4 à 12 : le voile ondule doucement en boucle, avec de fines volutes qui montent ; la dernière image s'enchaîne avec la quatrième. Lumière blanc doré très pâle, presque blanche, pour pouvoir être teintée ensuite. Pas de flash, pas de cercle plein, pas de cadre, pas de texte, pas de logo.
+```
+
+
+## C.4 Bonus, emblèmes et effets communs
+
+### O15 + O16 — Emblèmes et souvenirs · ☐ À FAIRE
+**Joindre :** R-BOIS
+```text
+L'image jointe montre un objet en bois et bronze de mon jeu de plateforme 2D ; sers-t'en comme référence de style, et ignore son fond. Ligne 1 : cinq emblèmes de clé originaux sur des médaillons de bronze, sans aucune forme de clé connue : une feuille, un cristal, un engrenage, un nuage, un croissant de lune. Ligne 2 : cinq petites reliques posées : un gland doré, une géode miniature, un rouage gravé, une plume de nuage, une perle de lune. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
+```
+
+### O19 à O22 — Bonus · ☐ À FAIRE
+**Joindre :** R-BOIS
+```text
+L'image jointe montre un objet de mon jeu de plateforme 2D ; sers-t'en comme référence de style, et ignore son fond. Ligne 1 : quatre objets à ramasser qui flottent, à la même taille : un aimant en fer à cheval en cuivre décoré de fleurs, une bulle de feuille translucide, une paire d'ailes faites de feuilles, deux lucioles enlacées. Ligne 2 : les mêmes quatre objets en version icône, chacun sur une pastille ronde de bois cerclée de bronze. Pas d'étoile, pas de champignon, pas de cœur. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
+```
+
+### O15 + O16 (mondes 6 à 10) — Emblèmes et souvenirs · ☐ À FAIRE
+**Sert à :** clés et souvenirs des mondes 6 à 10
+**Joindre :** R-BOIS
+```text
+L'image jointe montre un objet en bois et bronze de mon jeu de plateforme 2D ; sers-t'en comme référence de style, et ignore son fond. Ligne 1 : cinq emblèmes de clé originaux sur des médaillons de bronze, sans aucune forme de clé connue : une dune ondulée, un flocon arrondi, une branche de corail, une enclume, une lanterne. Ligne 2 : cinq petites reliques posées : une fiole de sable doré, une plume de givre, un coquillage nacré, une braise dans un écrin de basalte, une mèche de lanterne dorée. Aucune étoile. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
+```
+
+### FX18 à FX21, FX24, FX26 + FX27 — Effets des bonus et de la météo commune · ☐ À FAIRE
+**Joindre :** R-FX. Une planche par ligne : remplacer `[EFFET]`.
+
+| Effets | `[EFFET]` | Statut |
+|---|---|---|
+| FX18 + FX19 | ligne 1 : 6 images d'arcs fins dorés d'un aimant qui attirent de petites lumières ; ligne 2 : 6 images d'apparition d'une bulle de feuille translucide, puis 4 images où elle éclate en petites feuilles | ☐ à faire |
+| FX20 + FX21 | ligne 1 : 6 images d'une brise de feuilles qui tourbillonne ; ligne 2 : 6 images de deux petites lucioles qui tournent l'une autour de l'autre | ☐ à faire |
+| FX24 | quatre lignes de six sprites de météo isolés : gouttes de pluie, flocons de neige, pétales, feuilles | ☐ à faire |
+| FX26 + FX27 | ligne 1 : 6 images d'une éclaboussure d'eau et de gouttes ; ligne 2 : six petites poussières et graines flottantes isolées | ☐ à faire |
+
+```text
+L'image jointe montre des effets lumineux de mon jeu de plateforme 2D sur fond noir ; sers-t'en comme référence de style, sans recopier ses images. Sur un fond noir uni parfait, sans aucun dégradé, grille régulière, effet centré au même endroit dans chaque case : [EFFET]. Pas de flash, pas de cercle plein, pas de texte, pas de logo.
+```
+
+## C.5 Tenues, saisons et accessoires
+
+
+> Joindre **R-PANDA**.
+
+### T01 — Variantes de couleur · ☐ À FAIRE
+```text
+L'image jointe montre le héros de mon jeu, un petit panda roux en peluche : reprends STRICTEMENT ce personnage, ses proportions et son rendu. Crée trois versions côte à côte de la même pose debout de profil tournée vers la droite, identiques sauf la couleur du foulard : bleu, rouge, violet. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
+```
+
+### T05 — Tenues thématiques · ☐ À FAIRE (une par demande)
+Remplacer `[TENUE]` par : botaniste · minéralogiste · artisan · navigateur du ciel · veilleur lunaire · nomade des dunes · alpiniste · plongeur · forgeron · gardien des lanternes.
+```text
+L'image jointe montre le héros de mon jeu, un petit panda roux en peluche : reprends STRICTEMENT ce personnage, sa silhouette, ses proportions et son rendu. Habille-le en [TENUE] en ajoutant quelques accessoires adaptés, sans changer sa forme, et garde UNE SEULE lanterne à la sacoche. Pose debout de profil strict tournée vers la droite. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
+```
+
+### S01 à S09 — Événements saisonniers · ☐ À FAIRE (un par événement)
+```text
+Pour l'événement saisonnier [NOM DE L'ÉVÉNEMENT] de mon jeu de plateforme 2D au rendu 3D doux, crée une planche avec : six accessoires de décor isolés sur le thème, trois icônes rondes, un bandeau vierge sans texte, et un portrait du panda roux de l'image jointe (reprends STRICTEMENT le personnage) costumé pour l'occasion. Motifs originaux. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
+```
+
+### M06 — Accessoires séparés · ☐ À FAIRE
+```text
+L'image jointe montre le héros de mon jeu, un petit panda roux en peluche. Crée une planche de huit accessoires de ce personnage, SANS le personnage, vus de face, grille de 4 colonnes sur 2 lignes, mêmes couleurs et matières que sur l'image : lunettes d'aviateur bronze à verres turquoise avec leur sangle, foulard vert mousse à petite feuille jaune brodée, tunique crème courte, ceinture de cuir brun à boucle dorée, sacoche de cuir brun, petite lanterne dorée allumée, paire de gants brun chocolat, paire de pieds brun chocolat. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
+```
+
+---
+
+*Fin du fichier. À chaque tri, passer les fiches validées de « ☐ À FAIRE » à « ✅ DÉJÀ FAIT ET VALIDÉ » (avec la ligne « Déjà fait et validé — ne pas regénérer » sous le titre), en même temps que le guide.*

@@ -9,7 +9,11 @@ import { createServer } from 'vite';
 const SOLID = 1;
 const R = 14;
 
-const vite = await createServer({ server: { middlewareMode: true, hmr: false }, appType: 'custom', logLevel: 'error' });
+// Cache à part et aucune préparation de dépendances : le script ne dérange pas un serveur de développement en marche.
+const vite = await createServer({
+  server: { middlewareMode: true, hmr: false, watch: null }, appType: 'custom', logLevel: 'error',
+  cacheDir: 'node_modules/.vite-scripts', optimizeDeps: { noDiscovery: true, include: [] },
+});
 let failures = 0;
 try {
   const { LEVELS, TRAINING } = await vite.ssrLoadModule('/src/game/level/index.ts');
