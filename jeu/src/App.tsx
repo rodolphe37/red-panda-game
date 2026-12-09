@@ -19,6 +19,7 @@ import { SettingsPanel } from './ui/SettingsPanel';
 import { readScreenProblem, subscribeScreen } from './ui/rotate';
 import { uiUrl } from './ui/util';
 import { TouchControls } from './ui/TouchControls';
+import { FullscreenButton } from './ui/Install';
 import { TuningPanel } from './ui/TuningPanel';
 import { UpdateBanner } from './ui/UpdateBanner';
 import { WelcomeScreen } from './ui/WelcomeScreen';
@@ -147,6 +148,8 @@ export default function App() {
         {ready && screen === 'map' && <MapScreen />}
         {ready && screen === 'home' && <HomeScreen />}
         {ready && screen === 'intro' && <IntroScreen />}
+        {/* Plein écran : proposé dès le premier écran (l'histoire, au tout premier lancement), pas seulement à l'accueil. */}
+        {ready && screen !== 'game' && <FullscreenButton />}
         {ready && (screen === 'home' || screen === 'map') && welcome && !settings && <WelcomeScreen />}
         {ready && conflict && !conflictLater && screen !== 'game' && !settings && !welcome && (
           <ConflictDialog onClose={chosen => { if (chosen) setConflict(false); else setConflictLater(true); }} />

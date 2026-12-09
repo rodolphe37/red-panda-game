@@ -2,11 +2,11 @@ import { fullscreenForPlay } from '../game/fullscreen';
 import { introSeen } from '../game/save';
 import { hud } from '../game/store';
 import { useWelcomeOpen } from '../game/welcome';
-import { FullscreenButton, InstallBanner } from './Install';
+import { InstallBanner } from './Install';
 import { Sprite } from './Sprite';
 import { uiUrl } from './util';
 
-/** Écran d'accueil : jouer, revoir l'histoire, régler le son, passer en plein écran, installer le jeu. Fond : l'illustration A05 (clé `loading_16x9`, son premier usage). */
+/** Écran d'accueil : jouer, revoir l'histoire, régler le son, installer le jeu (le bouton « plein écran » est posé par App.tsx). Fond : l'illustration A05 (clé `loading_16x9`, son premier usage). */
 export function HomeScreen() {
   // L'accueil des nouveaux joueurs a sa propre étape « Installer le jeu » : la fenêtre d'installation attend qu'il soit fini.
   const welcome = useWelcomeOpen();
@@ -22,7 +22,6 @@ export function HomeScreen() {
           </button>
         </nav>
       </div>
-      <FullscreenButton />
       {!welcome && <InstallBanner />}
       <span className="version">v{__APP_VERSION__}</span>
     </div>

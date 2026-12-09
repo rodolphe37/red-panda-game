@@ -181,7 +181,7 @@ export function WelcomeScreen() {
               <>
                 <button type="button" onClick={() => finish(false)}>Passer</button>
                 {!waiting && (
-                  <button type="button" className="primary" autoFocus onClick={() => go(index + 1)}>
+                  <button type="button" className="primary" autoFocus onClick={() => { if (index === 0) fullscreenForPlay(); /* « C'est parti » : plein écran dès ce toucher, comme « Jouer » */ go(index + 1); }}>
                     {index === 0 ? 'C’est parti' : step === 'backup' && cloud ? 'Code à l’abri' : 'Suivant'}
                   </button>
                 )}
