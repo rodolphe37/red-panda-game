@@ -36,8 +36,9 @@ let lastTab: TabId = 'son';
  * Réglages du joueur, sur le modèle de Gemmora Blast, rangés en onglets dans la fenêtre parchemin (le jeu se joue en paysage :
  * la rangée d'onglets reste en haut, seul le contenu de l'onglet défile) :
  *  - Son : sons, musique, leurs volumes, vibrations ;
- *  - Jeu : langue, plein écran, installation, commandes, accueil et histoire, réglage de la physique ;
- *  - Aventure : statistiques, carnet des rencontres, rappel du jour (notifications push) ;
+ *  - Jeu : langue, plein écran, installation, rappel du jour (notifications push, juste après l'installation, dont il a besoin
+ *    sur iPhone), difficulté, règles, commandes, accueil et histoire, réglage de la physique ;
+ *  - Aventure : statistiques, carnet des rencontres ;
  *  - Sauvegarde : sauvegarde automatique en ligne, fichier, effacement ;
  *  - À propos : version et mise à jour, crédits.
  */
@@ -98,8 +99,8 @@ export function SettingsPanel({ onTuning }: { onTuning: () => void }) {
 
         <div ref={pane} className="tab-pane" role="tabpanel" id={`set-pane-${tab}`} aria-labelledby={`set-tab-${tab}`} tabIndex={-1}>
           {tab === 'son' && <SoundTab />}
-          {tab === 'jeu' && <GameTab onTuning={() => { close(); onTuning(); }} />}
-          {tab === 'aventure' && <AdventureTab toast={toast} />}
+          {tab === 'jeu' && <GameTab toast={toast} onTuning={() => { close(); onTuning(); }} />}
+          {tab === 'aventure' && <AdventureTab />}
           {tab === 'sauvegarde' && <SaveTab toast={toast} />}
           {tab === 'apropos' && <AboutTab />}
         </div>
@@ -163,7 +164,7 @@ function AssistSection() {
   );
 }
 
-function GameTab({ onTuning }: { onTuning: () => void }) {
+function GameTab({ toast, onTuning }: { toast: (text: string) => void; onTuning: () => void }) {
   return (
     <>
       <Section title="Langue">
@@ -178,6 +179,7 @@ function GameTab({ onTuning }: { onTuning: () => void }) {
         <InstallIosHint />
         <div className="row"><InstallButton /></div>
       </Section>
+      <ReminderSection toast={toast} />
       <AssistSection />
       <Section title="Règles du jeu">
         <Rules />
@@ -202,7 +204,7 @@ function GameTab({ onTuning }: { onTuning: () => void }) {
 
 // ── Aventure ──
 
-function AdventureTab({ toast }: { toast: (text: string) => void }) {
+function AdventureTab() {
   useHud(s => s.saveTick);
   const carnet = useRef<HTMLDivElement>(null);
   useEffect(() => {
@@ -224,7 +226,6 @@ function AdventureTab({ toast }: { toast: (text: string) => void }) {
         </ul>
       </Section>
       <Section title="Carnet des rencontres"><div ref={carnet}><Bestiary /></div></Section>
-      <ReminderSection toast={toast} />
     </>
   );
 }

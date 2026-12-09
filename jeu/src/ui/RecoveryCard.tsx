@@ -31,9 +31,10 @@ async function printCard(card: HTMLElement | null) {
 const longDate = (at: number) => new Date(at).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
 
 /**
- * Carte de récupération (reprise de Gemmora Blast) : le code et la façon de s'en servir, avec « Copier le code »,
- * « Enregistrer la carte du code » (en image ou en PDF au code sélectionnable : game/recoveryFile.ts) et « Imprimer la carte ».
- * `compact` : dans une fenêtre, seuls le titre et le code s'affichent ; le papier garde le mode d'emploi.
+ * Carte de récupération, sur le modèle de Gemmora Blast et de Lumélia Tile : le code et la façon de s'en servir, avec « Copier
+ * le code » et « Imprimer la carte » côte à côte, puis « Enregistrer la carte du code » sur sa ligne (la carte entière, au choix
+ * en image, dans les photos, ou en PDF au code sélectionnable : game/recoveryFile.ts).
+ * `compact` : dans une fenêtre, seuls le titre et le code s'affichent ; le papier, l'image et le PDF gardent le mode d'emploi.
  */
 export function RecoveryCard({ code, since, compact, toast }: { code: string; since?: number; compact?: boolean; toast: (text: string) => void }) {
   const card = useRef<HTMLDivElement>(null);
@@ -100,15 +101,23 @@ export function RecoveryCard({ code, since, compact, toast }: { code: string; si
         <span className="rcard-date">{text.date}</span>
       </div>
       {choosing ? (
-        <div className="rcard-actions" role="group" aria-label="Enregistrer la carte du code">
-          <button type="button" className="small" disabled={saving} onClick={() => void saveAs('image')}>En image</button>
-          <button type="button" className="small" disabled={saving} onClick={() => void saveAs('pdf')}>En PDF</button>
-          <button type="button" className="link" disabled={saving} onClick={() => setChoosing(false)}>Annuler</button>
+        <div className="rcard-actions rcard-choice" role="group" aria-label="Enregistrer la carte du code">
+          <button type="button" className="small" disabled={saving} onClick={() => void saveAs('image')}>
+            En image
+            <small>dans tes photos</small>
+          </button>
+          <button type="button" className="small" disabled={saving} onClick={() => void saveAs('pdf')}>
+            En PDF
+            <small>code sélectionnable</small>
+          </button>
+          <button type="button" className="small quiet" disabled={saving} onClick={() => setChoosing(false)}>Annuler</button>
         </div>
       ) : (
         <div className="rcard-actions">
           <button type="button" className="small" onClick={() => void copy()}>{compact ? 'Copier' : 'Copier le code'}</button>
-          <button type="button" className="small" onClick={() => setChoosing(true)}>{compact ? 'Enregistrer' : 'Enregistrer la carte'}</button>
+          <button type="button" className="small rcard-save" onClick={() => setChoosing(true)}>
+            {compact ? 'Enregistrer la carte' : 'Enregistrer la carte du code'}
+          </button>
           {typeof window.print === 'function' && (
             <button type="button" className="small" onClick={() => void printCard(card.current)}>{compact ? 'Imprimer' : 'Imprimer la carte'}</button>
           )}

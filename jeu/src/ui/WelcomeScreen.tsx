@@ -29,7 +29,7 @@ const ART: Record<Step, string> = {
  * panda qui présente, et « Passer » toujours là. Bienvenue, langue, sons, installation du jeu (seulement si c'est possible et
  * pas déjà fait), sauvegarde automatique en ligne (une fois activée, la carte du code s'affiche, à copier, enregistrer ou
  * imprimer ; remise à plus tard, le chemin des réglages est rappelé), puis les commandes et « Jouer ». Pas de notifications
- * ici : le rappel du jour se propose dans les réglages, onglet « Aventure ».
+ * ici : le rappel du jour se propose dans les réglages, onglet « Jeu ».
  */
 export function WelcomeScreen() {
   const install = usePwaInstall();

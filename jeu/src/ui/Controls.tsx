@@ -1,5 +1,6 @@
 import { useEffect, useRef, type ReactNode } from 'react';
 import { Card } from './Card';
+import { createPortal } from 'react-dom';
 
 /**
  * Petits éléments des réglages et de l'accueil, sur le modèle de Gemmora Blast, habillés parchemin :
@@ -52,14 +53,21 @@ export function Dialog({ title, onClose, children, art }: { title: ReactNode; on
     window.addEventListener('keydown', onKey, true);
     return () => window.removeEventListener('keydown', onKey, true);
   }, []);
-  return (
+  // Croix « Fermer » dans le coin, comme la fenêtre des réglages : une fenêtre se ferme toujours sans rien valider.
+  const corner = onClose && (
+    <button type="button" className="card-close" aria-label="Fermer" title="Fermer" data-sfx="back" onClick={onClose}>×</button>
+  );
+  // Posée sur la scène entière (.stage), et non dans la fenêtre qui l'ouvre : ouverte depuis les réglages, elle n'assombrissait
+  // que leur cadre (son fond se calait sur lui), et leur contenu, qui ne défile pas, coupait le bas de la sienne.
+  return createPortal(
     <div className="overlay dialog" role="dialog" aria-modal="true" onPointerDown={e => { if (e.target === e.currentTarget) onClose?.(); }}>
       {art ? (
         <div className="card-wrap">
           <img className="card-art small" src={art} alt="" />
-          <Card title={title}>{children}</Card>
+          <Card title={title} corner={corner}>{children}</Card>
         </div>
-      ) : <Card title={title}>{children}</Card>}
-    </div>
+      ) : <Card title={title} corner={corner}>{children}</Card>}
+    </div>,
+    document.querySelector('.stage') ?? document.body,
   );
 }

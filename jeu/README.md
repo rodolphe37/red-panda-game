@@ -2,7 +2,7 @@
 
 Nom de travail : Panda aventurier (c'est encore le nom des dossiers et du paquet).
 
-Version 0.53.3 · React + Vite (TypeScript) + Phaser 4 · écran d'accueil, introduction, monde 1 « Forêt des lucioles » (carte, ses neuf niveaux et le gardien, puis le chapitre 2 « Crépuscule » : neuf niveaux et le mini-gardien, la Roncemère), monde 2 « Grottes de cristal » (ses neuf niveaux et le gardien Prismal, puis le chapitre 2 « Crépuscule » : neuf niveaux et le mini-gardien, le crabe-géode royal), monde 3 « Village perché » (ses neuf niveaux avec leurs ennemis et pièges à eux, et le gardien Brindacier, puis le chapitre 2 « Crépuscule » : neuf niveaux et le mini-gardien, le Grand Poupon-poulie), cartes des mondes 4 à 10 (leurs niveaux arrivent), météo dans quelques niveaux (feuilles, pluie, coup de vent, gouttes, pétales, copeaux), sons et musiques (chaque crépuscule a la sienne), fenêtres et boutons habillés, plein écran, fenêtre d'installation, jeu hors ligne, réglages en onglets, carnet des rencontres (ennemis croisés et gardiens apaisés, Réglages → Aventure ou bouton de la carte), accueil des nouveaux joueurs et niveau d'entraînement sur le modèle de Gemmora Blast, petit serveur (sauvegarde automatique en ligne chiffrée, rappel du jour par notification push), mise à jour automatique (phases 0 à 2 du guide, en partie).
+Version 0.54.0 · React + Vite (TypeScript) + Phaser 4 · écran d'accueil, introduction, monde 1 « Forêt des lucioles » (carte, ses neuf niveaux et le gardien, puis le chapitre 2 « Crépuscule » : neuf niveaux et le mini-gardien, la Roncemère), monde 2 « Grottes de cristal » (ses neuf niveaux et le gardien Prismal, puis le chapitre 2 « Crépuscule » : neuf niveaux et le mini-gardien, le crabe-géode royal), monde 3 « Village perché » (ses neuf niveaux avec leurs ennemis et pièges à eux, et le gardien Brindacier, puis le chapitre 2 « Crépuscule » : neuf niveaux et le mini-gardien, le Grand Poupon-poulie), cartes des mondes 4 à 10 (leurs niveaux arrivent), météo dans quelques niveaux (feuilles, pluie, coup de vent, gouttes, pétales, copeaux), sons et musiques (chaque crépuscule a la sienne), fenêtres et boutons habillés, plein écran, fenêtre d'installation, jeu hors ligne, réglages en onglets, carnet des rencontres (ennemis croisés et gardiens apaisés, Réglages → Aventure ou bouton de la carte), accueil des nouveaux joueurs et niveau d'entraînement sur le modèle de Gemmora Blast, petit serveur (sauvegarde automatique en ligne chiffrée, rappel du jour par notification push), mise à jour automatique (phases 0 à 2 du guide, en partie).
 
 ## Lancer
 
@@ -370,10 +370,13 @@ npm run test:server
 - **Sauvegarde automatique** (`src/game/cloud.ts`) : chiffrée de bout en bout avec une clé tirée d'un code de
   récupération de 16 caractères que seul le joueur connaît ; le serveur ne reçoit qu'un numéro et un paquet illisible.
   Envoyée 4 s après chaque progrès, relue au retour sur le jeu et au retour du réseau ; deux appareils qui ont avancé
-  chacun de leur côté ouvrent « Deux progressions » (`ui/ConflictDialog.tsx`). Carte du code à copier, enregistrer
-  (image ou PDF) ou imprimer. Export et import d'un fichier en plus, sans serveur.
-- **Rappel du jour** (`src/game/reminder.ts`) : une notification push par jour, à l'heure choisie, seulement si le
-  joueur n'a pas encore joué ce jour-là. Le serveur ne connaît que l'abonnement, l'heure, le fuseau, le prochain niveau
+  chacun de leur côté ouvrent « Deux progressions » (`ui/ConflictDialog.tsx`). Carte du code (`ui/RecoveryCard.tsx`) sur
+  le modèle de Gemmora Blast et de Lumélia Tile : « Copier » et « Imprimer » côte à côte, « Enregistrer la carte » dessous
+  (en image, dans les photos, ou en PDF au code sélectionnable) ; imprimée, elle est toujours entière, en noir sur blanc.
+  La fenêtre « Ton code » qui suit « Activer » se ferme par sa croix sans rien valider (la copie envoyée est effacée) ;
+  seul « J'ai noté mon code » garde la sauvegarde. Export et import d'un fichier en plus, sans serveur.
+- **Rappel du jour** (`src/game/reminder.ts`, Réglages → Jeu, juste après l'installation) : une notification push par
+  jour, à l'heure choisie, seulement si le joueur n'a pas encore joué ce jour-là. Le serveur ne connaît que l'abonnement, l'heure, le fuseau, le prochain niveau
   et le dernier jour joué. Ne marche que dans la version construite (service worker).
 - **Version** : `GET /api/health` donne la version du serveur, construite avec le jeu ; Réglages → À propos s'en sert
   pour dire si le jeu est à jour, et propose de forcer la mise à jour sinon.
