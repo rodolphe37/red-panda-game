@@ -99,6 +99,11 @@ export default defineConfig({
         // Les sources des sons ne servent qu'à la préparation.
         globIgnores: ['**/audio/sources.json'],
         maximumFileSizeToCacheInBytes: 6 * 1024 * 1024,
+        // Par défaut, tout ce qui est sous assets/ passe pour un fichier à nom haché, gardé sans numéro de révision : or nos
+        // images, sons et leur manifeste (public/assets/) gardent le même nom d'une version à l'autre. Sans révision, un
+        // appareil qui avait déjà le jeu gardait l'ancien manifeste et les anciennes images (mur de la 0.53.0 introuvable).
+        // Seuls le code et les styles construits par Vite ont un nom haché (index-AbCd1234.js).
+        dontCacheBustURLsMatching: /^assets\/[\w-]+-[\w-]{8}\.(js|css)$/,
       },
     }),
   ],
