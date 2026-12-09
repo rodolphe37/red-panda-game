@@ -67,8 +67,17 @@ export function Rules() {
       </Rule>
       <Rule pic={<Pic file="shared/ui/sylv_portrait" style={{ aspectRatio: '460 / 420' }} />} title="Les ennemis et les gardiens.">
         On ne détruit jamais personne : on évite les ennemis, on les calme à la lanterne ou en roulade rapide. Une consigne
-        s’affiche la première fois qu’on en croise un. Les gardiens et mini-gardiens s’apaisent : esquiver leurs gestes,
+        s’affiche la première fois qu’on en croise un. Se baisser aide souvent : on passe sous ceux qui volent, et le
+        souffle d’un ballotin de vent ne pousse pas un panda accroupi. Les gardiens et mini-gardiens s’apaisent : esquiver leurs gestes,
         puis la lanterne au bon moment.
+      </Rule>
+      <Rule pic={<Pic file="worlds/w03/cart" style={{ aspectRatio: '179 / 98' }} />} title="Les mécanismes.">
+        Leviers et relais mettent en marche plateformes, nacelles et chariots : tant qu’ils dorment, il faut d’abord
+        trouver ce qui les réveille (le levier à côté, ou l’onde de la lanterne sur chaque relais).
+      </Rule>
+      <Rule pic={<Pic file="worlds/w03/tilt" style={{ aspectRatio: '318 / 123' }} />} title="Ce qui cède sous le poids.">
+        Ponts de corde, dalles qui craquent, dalles basculantes : ils lâchent ou basculent peu après que le panda s’y pose,
+        puis reviennent. On les traverse sans s’arrêter.
       </Rule>
       <Rule pic={<span className="rule-lives">{[0, 2, 4].map(f => <Pic key={f} file="shared/ui/ui_dist" frames={6} frame={f} style={{ aspectRatio: '110 / 120' }} />)}</span>}
         title="Les distinctions.">
