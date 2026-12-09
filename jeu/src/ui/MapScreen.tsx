@@ -173,10 +173,10 @@ export function MapScreen() {
             <Sprite sheet="ui_node" frames={5} frame={frame} className="node-img" />
             {unlocked && !level!.guardian && !done && <span className={`node-num${num > 9 ? ' two' : ''}`}>{num}</span>}
             {isSel && (
-              <span
-                className="node-panda"
-                style={{ backgroundImage: `url(${base}assets/characters/panda/panda_idle.webp)` }}
-              />
+              // Le panda sautille (enveloppe), son image porte l'ombre : filtre et animation séparés (iPhone).
+              <span className="node-panda">
+                <span style={{ backgroundImage: `url(${base}assets/characters/panda/panda_idle.webp)` }} />
+              </span>
             )}
           </button>
         );

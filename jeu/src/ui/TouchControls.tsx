@@ -5,7 +5,8 @@ import { Sprite } from './Sprite';
 import { uiUrl } from './util';
 
 /** Entraînement : la main qui tapote le bouton à utiliser (`hud.tutoKey`). */
-const Hand = () => <img className="tuto-hand" src={uiUrl('tuto_hand')} alt="" draggable={false} />;
+/** Main de l'entraînement : l'enveloppe bouge, l'image porte l'ombre (jamais filtre et animation sur un même élément). */
+const Hand = () => <span className="tuto-hand"><img src={uiUrl('tuto_hand')} alt="" draggable={false} /></span>;
 
 type Finger = { x: number; y: number };
 type Fingers = ReadonlyMap<string, Finger>;

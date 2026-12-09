@@ -73,7 +73,8 @@ body { -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; }
 .counter b { font-size: calc(var(--u) * 24); color: var(--ambre); }
 .counter small { opacity: .75; font-size: calc(var(--u) * 15); }
 .lives { display: flex; align-items: center; gap: calc(var(--u) * 3); padding: calc(var(--u) * 4) calc(var(--u) * 8); border-radius: 999px; background: rgb(31 59 44 / .78); border: max(1px, calc(var(--u) * 2)) solid var(--bois); }
-.life { width: calc(var(--u) * 30); height: calc(var(--u) * 25); background-size: calc(var(--u) * 300) calc(var(--u) * 25); background-position: calc(var(--u) * -90) 0; background-repeat: no-repeat; transition: filter .25s, opacity .25s, transform .25s; }
+/* Jamais de filtre animé (transition ou @keyframes) : Safari sur iPhone peut cesser de dessiner l'élément. */
+.life { width: calc(var(--u) * 30); height: calc(var(--u) * 25); background-size: calc(var(--u) * 300) calc(var(--u) * 25); background-position: calc(var(--u) * -90) 0; background-repeat: no-repeat; transition: opacity .25s, transform .25s; }
 .life.spent { filter: grayscale(1) brightness(.5); opacity: .55; transform: scale(.8); }
 /* Dernier lotus : il palpite. */
 .lives.last .life:not(.spent) { animation: life-last 1s ease-in-out infinite; }
@@ -88,7 +89,7 @@ body { -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; }
 .firefly-icon { width: calc(var(--u) * 40); height: calc(var(--u) * 40); background-size: calc(var(--u) * 480) calc(var(--u) * 40); background-position: calc(var(--u) * -240) 0; }
 .fragments { padding: calc(var(--u) * 4) calc(var(--u) * 10); }
 .glides { display: flex; align-items: center; gap: calc(var(--u) * 5); padding: calc(var(--u) * 4) calc(var(--u) * 8); border-radius: 999px; background: rgb(31 59 44 / .78); border: max(1px, calc(var(--u) * 2)) solid var(--bois); }
-.glide-pip { width: calc(var(--u) * 32); height: calc(var(--u) * 32); background-size: 600% 100%; transition: filter .25s, opacity .25s, transform .25s; }
+.glide-pip { width: calc(var(--u) * 32); height: calc(var(--u) * 32); background-size: 600% 100%; transition: opacity .25s, transform .25s; }
 .glide-pip.spent { filter: grayscale(1) brightness(.5); opacity: .6; transform: scale(.86); }
 .frag { width: calc(var(--u) * 32); height: calc(var(--u) * 32); background-size: calc(var(--u) * 576) calc(var(--u) * 32); filter: grayscale(1) brightness(.45); opacity: .7; }
 .frag.got { filter: none; opacity: 1; }
@@ -504,7 +505,8 @@ button:focus-visible { outline: 3px solid var(--ambre); outline-offset: 2px; }
 .node.locked { cursor: default; }
 .node.soon { opacity: .6; transform: translate(-50%, -50%) scale(.78); }
 .node-num { position: absolute; inset: 0; display: grid; place-items: center; font-weight: 800; font-size: max(12px, calc(var(--u) * 24)); color: #5a3210; text-shadow: 0 1px 0 rgb(255 244 220 / .6); }
-.node-panda { position: absolute; left: 50%; bottom: 62%; width: calc(var(--u) * 66); height: calc(var(--u) * 66); transform: translateX(-50%); background-size: 600% 100%; background-position: 0 0; pointer-events: none; filter: drop-shadow(0 3px 4px rgb(0 0 0 / .5)); animation: node-bob 1.8s ease-in-out infinite; }
+.node-panda { position: absolute; left: 50%; bottom: 62%; width: calc(var(--u) * 66); height: calc(var(--u) * 66); transform: translateX(-50%); pointer-events: none; animation: node-bob 1.8s ease-in-out infinite; }
+.node-panda > span { position: absolute; inset: 0; background-size: 600% 100%; background-position: 0 0; background-repeat: no-repeat; filter: drop-shadow(0 3px 4px rgb(0 0 0 / .5)); }
 @keyframes node-pulse { 0%, 100% { opacity: .55; transform: scale(.94); } 50% { opacity: 1; transform: scale(1.06); } }
 @keyframes node-bob { 0%, 100% { transform: translate(-50%, 0); } 50% { transform: translate(-50%, -6%); } }
 .map-card { position: absolute; left: 50%; bottom: calc(var(--u) * 16 + var(--sb, 0px)); transform: translateX(-50%); display: flex; align-items: center; gap: calc(var(--u) * 22); --frame: max(14px, calc(var(--u) * 26)); padding: 0 calc(var(--u) * 2) 0 calc(var(--u) * 10); color: var(--brun); border: var(--frame) solid transparent; border-image: url(/assets/shared/ui/panel.webp) 58 fill / var(--frame) stretch; filter: drop-shadow(0 8px 16px rgb(0 0 0 / .5)); }
@@ -562,9 +564,13 @@ button:focus-visible { outline: 3px solid var(--ambre); outline-offset: 2px; }
 .touch-right .pad:not(:last-child)::after { bottom: -8cqw; }
 .pad .spr { width: 100%; height: 100%; pointer-events: none; }
 .pad.small { width: min(8.4cqw, 15dvh); height: min(8.4cqw, 15dvh); min-width: 48px; min-height: 48px; }
-.pad.down { opacity: 1; filter: brightness(1.25); transform: scale(.94); }
+.pad.down { opacity: 1; transform: scale(.94); }
+/* Éclairci sur l'image seule : un filtre sur le bouton, dont la zone tactile déborde de l'écran, peut l'effacer sur iPhone. */
+.pad.down .spr { filter: brightness(1.25); }
 /* Entraînement : la main pointe le bouton d'en haut (l'image pointe vers le haut à gauche : tournée de -135°) et tapote. */
-.tuto-hand { position: absolute; left: 50%; top: 50%; width: 78%; pointer-events: none; transform-origin: 17% 8%; translate: -17% -8%; rotate: -135deg; animation: tuto-tap .9s ease-in-out infinite; filter: drop-shadow(0 2px 3px rgb(0 0 0 / .4)); z-index: 2; }
+/* La main bouge (enveloppe) et l'image porte l'ombre : jamais filtre et animation sur le même élément (iPhone). */
+.tuto-hand { position: absolute; left: 50%; top: 50%; width: 78%; pointer-events: none; transform-origin: 17% 8%; translate: -17% -8%; rotate: -135deg; animation: tuto-tap .9s ease-in-out infinite; z-index: 2; }
+.tuto-hand img { display: block; width: 100%; height: auto; filter: drop-shadow(0 2px 3px rgb(0 0 0 / .4)); }
 @keyframes tuto-tap { 0%, 100% { scale: 1; transform: translate(12%, 12%); } 50% { scale: .94; transform: translate(0, 0); } }
 /* Bouton que le jeu conseille (la lanterne devant une plateforme lumineuse) : il bat, auréolé d'ambre. */
 /* Bouton que la consigne demande : il bat, avec un halo ambré dessous. Seuls transform et opacity sont animés : un filtre
@@ -678,9 +684,12 @@ button:focus-visible { outline: 3px solid var(--ambre); outline-offset: 2px; }
 }
 
 /* Fenêtre d'installation (accueil) et plein écran. */
-.install { position: absolute; left: 2cqw; bottom: calc(2cqw + var(--sb, 0px)); z-index: 3; display: flex; align-items: center; gap: 12px; max-width: min(430px, 46cqw); color: var(--brun);
-  --frame: 18px; border: var(--frame) solid transparent; border-image: url(/assets/shared/ui/panel.webp) 58 fill / var(--frame) stretch; padding: 0 16px 0 2px;
-  filter: drop-shadow(0 8px 14px rgb(0 0 0 / .5)); animation: install-in .45s .8s both cubic-bezier(.2, .9, .3, 1.2); }
+.install { position: absolute; left: 2cqw; bottom: calc(2cqw + var(--sb, 0px)); z-index: 3; max-width: min(430px, 46cqw); color: var(--brun); --frame: 18px;
+  animation: install-in .45s .8s both cubic-bezier(.2, .9, .3, 1.2); }
+/* Le cadre ombré ne bouge pas lui-même et ne contient pas la croix qui déborde : filtre et animation séparés (iPhone). */
+.install-panel { display: flex; align-items: center; gap: 12px;
+  border: var(--frame) solid transparent; border-image: url(/assets/shared/ui/panel.webp) 58 fill / var(--frame) stretch; padding: 0 16px 0 2px;
+  filter: drop-shadow(0 8px 14px rgb(0 0 0 / .5)); }
 @keyframes install-in { from { opacity: 0; transform: translateY(24px) scale(.96); } }
 .install-icon { flex: none; width: 52px; height: 52px; border-radius: 12px; box-shadow: 0 2px 5px rgb(0 0 0 / .35); }
 .install-body { min-width: 0; text-align: left; }
@@ -689,7 +698,8 @@ button:focus-visible { outline: 3px solid var(--ambre); outline-offset: 2px; }
 .install-glyph { vertical-align: -3px; color: var(--brun-vif); }
 .nowrap { white-space: nowrap; }
 .install .install-cta { flex: none; --bh: 44px; font-size: 16px; display: inline-flex; align-items: center; gap: 6px; }
-.install-close { position: absolute; top: -26px; right: -24px; width: 30px; height: 30px; padding: 0; border: 2px solid #5a3410; border-radius: 50%; background: #c9862f; color: var(--creme);
+/* Croix dans le coin du cadre : décalée de l'épaisseur du cadre, l'enveloppe qui la porte n'ayant pas de bordure. */
+.install-close { position: absolute; top: calc(var(--frame) - 26px); right: calc(var(--frame) - 24px); width: 30px; height: 30px; padding: 0; border: 2px solid #5a3410; border-radius: 50%; background: #c9862f; color: var(--creme);
   font: 800 20px/1 inherit; cursor: pointer; box-shadow: 0 2px 4px rgb(0 0 0 / .4); }
 .install-close:hover { filter: brightness(1.1); }
 .install-ios { margin: 0; font-size: 14px; line-height: 1.35; text-align: left; }
@@ -700,18 +710,19 @@ button:focus-visible { outline: 3px solid var(--ambre); outline-offset: 2px; }
 .fs-btn svg { width: 56%; height: 56%; }
 @media (prefers-reduced-motion: reduce) { .install { animation: none; } }
 @container (max-width: 700px) or (max-height: 470px) {
-  .install { --frame: 13px; gap: 8px; max-width: 52cqw; padding: 0 10px 0 0; }
+  .install { max-width: 52cqw; --frame: 13px; }
+  .install-panel { gap: 8px; padding: 0 10px 0 0; }
   .install-icon { width: 38px; height: 38px; border-radius: 9px; }
   .install-title { font-size: 14px; }
   .install-text { font-size: 11.5px; }
   .install .install-cta { --bh: 34px; font-size: 13px; }
-  .install-close { top: -20px; right: -18px; width: 26px; height: 26px; font-size: 17px; }
+  .install-close { top: calc(var(--frame) - 20px); right: calc(var(--frame) - 18px); width: 26px; height: 26px; font-size: 17px; }
 }
 
 /* Cadres parchemin : sur téléphone, le bord et le centre de l'image de cadre ne tombent pas sur des pixels entiers
    et laissent voir un filet de décor entre eux. Un fond couleur parchemin, glissé sous le raccord (il s'arrête au
    milieu de l'épaisseur du cadre, donc sous sa partie pleine), rend ce filet invisible. */
-.card, .map-title, .map-card, .install {
+.card, .map-title, .map-card, .install-panel {
   background: linear-gradient(#fbde98, #fbde98) center / calc(100% - var(--frame)) calc(100% - var(--frame)) no-repeat border-box;
 }
 

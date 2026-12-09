@@ -38,16 +38,20 @@ export function InstallBanner() {
 
   return (
     <div className="install" role="region" aria-label="Installer le jeu">
-      <img className="install-icon" src="/pwa-192.png" alt="" width={52} height={52} draggable={false} />
-      <div className="install-body">
-        <p className="install-title">Installe le jeu</p>
-        {nativeAvailable
-          ? <p className="install-text">Joue en plein écran depuis ton écran d’accueil, même sans réseau.</p>
-          : <p className="install-text">Touche <ShareIcon /> puis <span className="nowrap">« Sur l’écran d’accueil »</span> pour jouer en plein écran.</p>}
+      {/* Le cadre ombré à part de l'enveloppe qui entre en glissant : sur iPhone, filtre et animation sur un même élément
+          peuvent l'effacer. */}
+      <div className="install-panel">
+        <img className="install-icon" src="/pwa-192.png" alt="" width={52} height={52} draggable={false} />
+        <div className="install-body">
+          <p className="install-title">Installe le jeu</p>
+          {nativeAvailable
+            ? <p className="install-text">Joue en plein écran depuis ton écran d’accueil, même sans réseau.</p>
+            : <p className="install-text">Touche <ShareIcon /> puis <span className="nowrap">« Sur l’écran d’accueil »</span> pour jouer en plein écran.</p>}
+        </div>
+        {nativeAvailable && (
+          <button type="button" className="install-cta" onClick={() => void install()}><DownloadIcon />Installer</button>
+        )}
       </div>
-      {nativeAvailable && (
-        <button type="button" className="install-cta" onClick={() => void install()}><DownloadIcon />Installer</button>
-      )}
       <button type="button" className="install-close" aria-label="Plus tard" title="Plus tard" data-sfx="back" onClick={dismiss}>×</button>
     </div>
   );
