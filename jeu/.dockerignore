@@ -5,3 +5,6 @@ server/.env
 dist
 certificat-test
 .DS_Store
+data
+.env
+.github

@@ -6,12 +6,18 @@
 //   VAPID_SUBJECT contact donné aux services de notification (mailto:…)
 //   STATIC_DIR    si renseigné, le serveur sert aussi le jeu compilé (../dist)
 //   ALLOW_ORIGIN  adresse du jeu s'il est hébergé ailleurs que ce serveur
+//   ACCESS_PASSWORD  si renseigné, accès réservé : page de connexion, puis cookie signé (access.mjs) ; le site n'est
+//                 alors pas indexé (en-tête X-Robots-Tag, robots.txt qui interdit tout)
+//   NOINDEX       1 : pas d'indexation, même sans mot de passe
+//   TRUST_PROXY   1 : derrière Traefik, l'adresse du joueur est la dernière de X-Forwarded-For
+//   COOKIE_SECURE 0 : cookie d'accès aussi en http (essais en local) ; 1 par défaut
 
 import { createReadStream, existsSync, mkdirSync, readFileSync, renameSync, statSync, writeFileSync } from 'node:fs';
 import { createServer } from 'node:http';
 import { extname, join, normalize, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import * as webpush from 'web-push';
+import { createAccessGate } from './access.mjs';
 import { createBackupStore, validBackupId } from './backups.mjs';
 import { parseRange } from './range.mjs';
 import { localClock, reminderPayload, shouldSend, validReminder } from './reminder.mjs';
@@ -22,6 +28,9 @@ const PORT = Number(process.env.PORT ?? 8788);
 const DATA_DIR = resolve(process.env.DATA_DIR ?? join(here, '../data'));
 const STATIC_DIR = process.env.STATIC_DIR ? resolve(process.env.STATIC_DIR) : null;
 const ALLOW_ORIGIN = process.env.ALLOW_ORIGIN ?? '';
+const gate = process.env.ACCESS_PASSWORD ? createAccessGate({ password: process.env.ACCESS_PASSWORD, secure: process.env.COOKIE_SECURE !== '0' }) : null;
+const NOINDEX = !!gate || process.env.NOINDEX === '1';
+const TRUST_PROXY = process.env.TRUST_PROXY === '1';
 const TICK_MS = 60_000;
 
 mkdirSync(DATA_DIR, { recursive: true, mode: 0o700 });
@@ -89,6 +98,15 @@ setInterval(() => backups.sweep(), 24 * 3600_000).unref();
 
 // ---------- HTTP ----------
 
+/** Adresse du joueur. Derrière Traefik, la connexion vient de Traefik : il ajoute l'adresse réelle en fin de X-Forwarded-For. */
+function clientIp(req) {
+  if (TRUST_PROXY) {
+    const last = String(req.headers['x-forwarded-for'] ?? '').split(',').pop()?.trim();
+    if (last) return last;
+  }
+  return req.socket.remoteAddress ?? '';
+}
+
 const hits = new Map();
 /** Limite simple : 120 requêtes par minute et par adresse. */
 function limited(ip) {
@@ -145,7 +163,7 @@ function readJson(req, limit) {
 async function handleApi(req, res, url) {
   const route = `${req.method} ${url.pathname}`;
   if (req.method === 'OPTIONS') return reply(res, 204);
-  if (limited(req.socket.remoteAddress ?? '')) return reply(res, 429, { error: 'Trop de requêtes.' });
+  if (limited(clientIp(req))) return reply(res, 429, { error: 'Trop de requêtes.' });
 
   if (route === 'GET /api/health') {
     return reply(res, 200, { ok: true, version: VERSION, reminders: reminders.size, backups: backups.count() });
@@ -246,8 +264,14 @@ function serveStatic(req, res, url) {
   createReadStream(file, { start, end }).pipe(res);
 }
 
-const server = createServer((req, res) => {
+async function route(req, res) {
   const url = new URL(req.url ?? '/', 'http://localhost');
+  if (NOINDEX) res.setHeader('X-Robots-Tag', 'noindex, nofollow');
+  if (gate && (await gate.handle(req, res, url, clientIp(req)))) return;
+  if (NOINDEX && url.pathname === '/robots.txt') {
+    res.writeHead(200, { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'no-cache' });
+    return res.end('User-agent: *\nDisallow: /\n');
+  }
   if (url.pathname.startsWith('/api/')) {
     handleApi(req, res, url).catch((error) => reply(res, error?.status ?? 500, { error: error?.status ? error.message : 'Erreur du serveur.' }));
   } else if (STATIC_DIR && (req.method === 'GET' || req.method === 'HEAD')) {
@@ -255,8 +279,16 @@ const server = createServer((req, res) => {
   } else {
     reply(res, 404, { error: 'Introuvable.' });
   }
+}
+
+const server = createServer((req, res) => {
+  route(req, res).catch((error) => {
+    console.error(error);
+    if (!res.headersSent) reply(res, 500, { error: 'Erreur du serveur.' });
+    else res.end();
+  });
 });
 
 server.listen(PORT, () => {
-  console.log(`Serveur du panda ${VERSION} sur le port ${PORT}${STATIC_DIR ? `, jeu servi depuis ${STATIC_DIR}` : ''}.`);
+  console.log(`Serveur du panda ${VERSION} sur le port ${PORT}${STATIC_DIR ? `, jeu servi depuis ${STATIC_DIR}` : ''}${gate ? ', accès réservé' : ''}.`);
 });

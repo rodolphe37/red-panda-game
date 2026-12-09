@@ -2,7 +2,7 @@
 
 Nom de travail : Panda aventurier (c'est encore le nom des dossiers et du paquet).
 
-Version 0.40.0 · React + Vite (TypeScript) + Phaser 4 · écran d'accueil, introduction, monde 1 « Forêt des lucioles » (carte, ses neuf niveaux et le gardien), monde 2 « Grottes de cristal » (ses neuf niveaux et le gardien Prismal), monde 3 « Village perché » (ses neuf niveaux et le gardien Brindacier), cartes des mondes 4 à 6 (leurs niveaux arrivent), sons et musiques, fenêtres et boutons habillés, plein écran, fenêtre d'installation, jeu hors ligne, réglages en onglets, accueil des nouveaux joueurs et niveau d'entraînement sur le modèle de Gemmora Blast, petit serveur (sauvegarde automatique en ligne chiffrée, rappel du jour par notification push), mise à jour automatique (phases 0 à 2 du guide, en partie).
+Version 0.41.0 · React + Vite (TypeScript) + Phaser 4 · écran d'accueil, introduction, monde 1 « Forêt des lucioles » (carte, ses neuf niveaux et le gardien), monde 2 « Grottes de cristal » (ses neuf niveaux et le gardien Prismal), monde 3 « Village perché » (ses neuf niveaux et le gardien Brindacier), cartes des mondes 4 à 6 (leurs niveaux arrivent), sons et musiques, fenêtres et boutons habillés, plein écran, fenêtre d'installation, jeu hors ligne, réglages en onglets, accueil des nouveaux joueurs et niveau d'entraînement sur le modèle de Gemmora Blast, petit serveur (sauvegarde automatique en ligne chiffrée, rappel du jour par notification push), mise à jour automatique (phases 0 à 2 du guide, en partie).
 
 ## Lancer
 
@@ -267,8 +267,46 @@ npm run test:server
 - **Données** (`DATA_DIR`, `server/data/` en local, jamais versionné) : sauvegardes (5 dernières versions, effacées
   après un an sans envoi), abonnements, clés VAPID (`vapid.json`, à conserver : perdues, chaque appareil doit réactiver
   son rappel). `VAPID_SUBJECT` : voir `.env.example`.
-- **Déploiement** : `Dockerfile` et `docker-compose.yml` construisent le jeu et le servent avec le serveur, sur la même
-  origine (port 8788, à brancher derrière Traefik comme Gemmora Blast).
+- **Accès réservé** (`server/src/access.mjs`) : tant que `ACCESS_PASSWORD` est renseigné, le jeu et l'API ne
+  s'ouvrent qu'après le mot de passe (page de connexion, puis cookie signé d'un an, qui marche aussi dans le jeu
+  installé ; changer le mot de passe déconnecte tout le monde). Le site n'est alors pas indexé (`X-Robots-Tag`,
+  `robots.txt`). Restent ouverts : `/api/health`, le manifeste et les icônes. Pas d'authentification HTTP « Basic » :
+  un jeu installé sur iPhone la redemande sans cesse. 10 essais par quart d'heure et par adresse, une seconde
+  d'attente par erreur.
+
+## Déploiement sur le VPS
+
+Version de développement privée sur **https://panda-dev.rodolphe-augusto.fr**, comme Gemmora Blast : un seul
+conteneur Docker (`panda`) construit le jeu et le sert avec le serveur (`Dockerfile`), derrière le Traefik partagé
+(réseau `traefik-public`, certificats Let's Encrypt, `security-headers@file`), sans port publié
+(`docker-compose.vps.yml`). Le VPS suit `main` dans `/opt/panda-dev` (racine du dépôt ; le jeu est dans `jeu/`).
+
+Installation (une fois, faite le 9 déc. 2026) :
+
+```bash
+# Dépôt privé : clé de déploiement en lecture seule, alias github-red-panda dans ~/.ssh/config de deploy
+git clone git@github-red-panda:rodolphe37/red-panda-game.git /opt/panda-dev
+cd /opt/panda-dev/jeu && cp .env.example .env   # ACCESS_PASSWORD, COMPOSE_FILE, PANDA_HOST, PANDA_UID/GID
+mkdir -p data && scripts/deploy.sh
+```
+
+- **CI** (`.github/workflows/ci.yml`, à la racine du dépôt) : à chaque push et pull request, lint, tests (`npm test` :
+  contrôle des niveaux `scripts/check-levels.mjs` et tests du serveur) puis build. Si quelque chose échoue, rien
+  n'est déployé.
+- **Déploiement** : à chaque tag `vX.Y.Z`, la CI teste, construit, puis lance `jeu/scripts/deploy.sh` sur le VPS par
+  une clé SSH à commande forcée (secrets `VPS_SSH_KEY` et `VPS_KNOWN_HOSTS`). Le script fait `git pull` et
+  reconstruit le seul conteneur `panda` ; la CI vérifie ensuite que `/api/health` annonce la nouvelle version.
+- **Mot de passe** : `ACCESS_PASSWORD` dans `/opt/panda-dev/jeu/.env` (et sur le Mac, hors du dépôt, dans
+  `runner-game/panda-dev-mot-de-passe.txt`). Le changer : modifier `.env`, puis `docker compose up -d panda`.
+- **Données** : `/opt/panda-dev/jeu/data` (clés VAPID à conserver, abonnements, sauvegardes chiffrées).
+
+Publier une version : même numéro dans `package.json` et `server/package.json`, commit et push sur `main`, puis
+
+```bash
+git tag -a v0.41.0 -m "Red Panda v0.41.0" && git push origin v0.41.0
+```
+
+Redéployer à la main : `ssh -i ~/.ssh/id_ed25519_deploy deploy@164.132.79.143 /opt/panda-dev/jeu/scripts/deploy.sh`.
 
 ## Réglages, accueil et mises à jour
 

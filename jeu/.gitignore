@@ -29,3 +29,7 @@ certificat-test/
 # Serveur : données (sauvegardes chiffrées, abonnements aux rappels, clés VAPID) et réglages locaux, jamais versionnés.
 server/data/
 server/.env
+
+# Sur le VPS (docker-compose.vps.yml) : réglages et données du conteneur, à côté de ce fichier. Jamais versionnés.
+/.env
+/data/

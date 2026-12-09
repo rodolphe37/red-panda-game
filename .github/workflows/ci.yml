@@ -1,0 +1,98 @@
+name: CI
+
+# Tests et build à chaque push et pull request ; déploiement sur le VPS à chaque tag vX.Y.Z
+# (version incrémentée dans jeu/package.json et jeu/server/package.json, puis git tag vX.Y.Z && git push origin vX.Y.Z).
+# Même organisation que Gemmora Blast.
+on:
+  push:
+    branches: ['**']
+    tags: ['v*']
+  pull_request:
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    working-directory: jeu
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: |
+            jeu/package-lock.json
+            jeu/server/package-lock.json
+
+      # Le VPS déploie la branche main : un tag qui ne correspond pas à la version du code publierait autre chose.
+      - name: Le tag correspond à la version
+        if: startsWith(github.ref, 'refs/tags/v')
+        run: |
+          version="$(node -p "require('./package.json').version")"
+          server="$(node -p "require('./server/package.json').version")"
+          if [ "v$version" != "$GITHUB_REF_NAME" ] || [ "$version" != "$server" ]; then
+            echo "::error::Tag $GITHUB_REF_NAME, jeu/package.json $version, jeu/server/package.json $server : les trois doivent être identiques."
+            exit 1
+          fi
+
+      - name: Jeu - installation
+        run: npm ci
+
+      - name: Serveur - installation
+        working-directory: jeu/server
+        run: npm ci
+
+      - name: Lint
+        run: npm run lint
+
+      # Niveaux (construction, départ, portail, objets enterrés) et serveur (rappels, sauvegardes, accès réservé).
+      - name: Tests (niveaux et serveur)
+        run: npm test
+
+      - name: Jeu - build (types compris)
+        run: npm run build
+
+  deploy:
+    needs: test
+    if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    concurrency:
+      group: deploy
+      cancel-in-progress: false
+    steps:
+      # La clé ne peut lancer que /opt/panda-dev/jeu/scripts/deploy.sh (commande forcée sur le VPS).
+      - name: Déploiement sur le VPS
+        working-directory: .
+        env:
+          SSH_KEY: ${{ secrets.VPS_SSH_KEY }}
+          KNOWN_HOSTS: ${{ secrets.VPS_KNOWN_HOSTS }}
+        run: |
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$SSH_KEY" > ~/.ssh/deploy
+          chmod 600 ~/.ssh/deploy
+          printf '%s\n' "$KNOWN_HOSTS" > ~/.ssh/known_hosts
+          ssh -i ~/.ssh/deploy -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes deploy@164.132.79.143
+
+      # /api/health reste ouvert malgré le mot de passe : il ne dit que l'état et la version du serveur.
+      - name: Vérification de la version en ligne
+        working-directory: .
+        run: |
+          version="${GITHUB_REF_NAME#v}"
+          for i in $(seq 1 30); do
+            # Pendant le redémarrage du conteneur (et au premier déploiement, le temps du certificat), Traefik répond 404 :
+            # c'est normal, on réessaie sans afficher d'erreur.
+            if curl -fsS -m 10 https://panda-dev.rodolphe-augusto.fr/api/health 2>/dev/null | grep -qF "\"version\":\"$version\""; then
+              echo "Red Panda v$version en ligne sur https://panda-dev.rodolphe-augusto.fr"
+              exit 0
+            fi
+            echo "Pas encore en ligne, nouvel essai dans 10 s ($i/30)"
+            sleep 10
+          done
+          echo "::error::Red Panda v$version n'est pas en ligne après 5 minutes"
+          exit 1

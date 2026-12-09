@@ -1,7 +1,7 @@
 {
   "name": "panda-aventurier",
   "private": true,
-  "version": "0.40.0",
+  "version": "0.41.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -9,6 +9,8 @@
     "dev:tel:https": "VITE_TEL=https vite --host --port 5186 --strictPort --bypass-lock",
     "build": "tsc -b && vite build",
     "lint": "oxlint",
+    "test": "npm run test:levels && npm run test:server",
+    "test:levels": "node scripts/check-levels.mjs",
     "preview": "vite preview",
     "server": "npm --prefix server run dev",
     "test:server": "npm --prefix server test",

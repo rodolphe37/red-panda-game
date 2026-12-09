@@ -1,0 +1,32 @@
+# Surcouche pour le VPS, où Traefik est déjà en place (réseau externe traefik-public, certificats Let's Encrypt,
+# middleware security-headers@file), comme pour les autres projets. Même principe que Gemmora Blast.
+# Activée par COMPOSE_FILE=docker-compose.yml:docker-compose.vps.yml dans le .env (voir README, « Déploiement »).
+services:
+  panda:
+    # Pas de port publié : Traefik joint le conteneur par le réseau traefik-public.
+    ports: !reset []
+    # Données dans ./data (clés VAPID, abonnements aux rappels, sauvegardes chiffrées des joueurs).
+    user: "${PANDA_UID:-1000}:${PANDA_GID:-1000}"
+    volumes: !override
+      - ./data:/data
+    environment:
+      # Derrière Traefik : l'adresse du joueur est la dernière de X-Forwarded-For (limites de requêtes et d'essais).
+      TRUST_PROXY: "1"
+    networks:
+      - traefik-public
+    labels:
+      - traefik.enable=true
+      - traefik.docker.network=traefik-public
+      - traefik.http.routers.panda.rule=Host(`${PANDA_HOST:?indiquez PANDA_HOST dans le .env}`)
+      - traefik.http.routers.panda.entrypoints=websecure
+      - traefik.http.routers.panda.tls.certresolver=letsencrypt
+      - traefik.http.routers.panda.middlewares=security-headers@file,panda-compress
+      - traefik.http.routers.panda.service=panda
+      # Le code du jeu (texte) voyage compressé ; les images et les sons le sont déjà.
+      - traefik.http.middlewares.panda-compress.compress=true
+      - traefik.http.middlewares.panda-compress.compress.includedcontenttypes=text/html,text/css,text/javascript,application/json,application/manifest+json,image/svg+xml
+      - traefik.http.services.panda.loadbalancer.server.port=8788
+
+networks:
+  traefik-public:
+    external: true
