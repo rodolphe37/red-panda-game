@@ -4,7 +4,7 @@ Jeu de plateforme en 2D à défilement horizontal, en application web installabl
 
 - **Nom de travail :** « Panda aventurier ». C'est encore le nom des dossiers, du paquet npm et des clés de sauvegarde.
 - **Modèle :** gratuit, sans publicité ni achat réel.
-- **État :** en développement, version **0.53.2** du jeu (`jeu/package.json`).
+- **État :** en développement, version **0.53.3** du jeu (`jeu/package.json`).
 
 ---
 
@@ -103,7 +103,7 @@ Avec Claude Code, la configuration `.claude/launch.json` (dossier parent) lance 
 | `npm run audio` | Prépare les sons et les musiques à partir de `../audio/` (demande ffmpeg). |
 | `npm run icons` | Fabrique les icônes de l'application à partir des images A03. |
 | `npm run lint` | Vérifie le code (oxlint). |
-| `npm run build` | Vérifie les types et construit la version publiable dans `dist/`. |
+| `npm run build` | Vérifie les types, construit la version publiable dans `dist/`, puis contrôle le service worker (`scripts/check-sw.mjs`) : tout ce qu'il garde sur l'appareil doit pouvoir se mettre à jour. |
 
 ---
 

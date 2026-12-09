@@ -1,8 +1,8 @@
- Vérifie ensuite le service worker (`scripts/check-sw.mjs`) : tout fichier gardé sur l'appareil doit avoir un numéro de révision, sauf le code à nom haché, sinon une mise à jour ne le remplace jamais. |# Red Panda & the Lost Lanterns — le jeu
+# Red Panda & the Lost Lanterns — le jeu
 
 Nom de travail : Panda aventurier (c'est encore le nom des dossiers et du paquet).
 
-Version 0.53.2 · React + Vite (TypeScript) + Phaser 4 · écran d'accueil, introduction, monde 1 « Forêt des lucioles » (carte, ses neuf niveaux et le gardien, puis le chapitre 2 « Crépuscule » : neuf niveaux et le mini-gardien, la Roncemère), monde 2 « Grottes de cristal » (ses neuf niveaux et le gardien Prismal, puis le chapitre 2 « Crépuscule » : neuf niveaux et le mini-gardien, le crabe-géode royal), monde 3 « Village perché » (ses neuf niveaux avec leurs ennemis et pièges à eux, et le gardien Brindacier, puis le chapitre 2 « Crépuscule » : neuf niveaux et le mini-gardien, le Grand Poupon-poulie), cartes des mondes 4 à 10 (leurs niveaux arrivent), météo dans quelques niveaux (feuilles, pluie, coup de vent, gouttes, pétales, copeaux), sons et musiques (chaque crépuscule a la sienne), fenêtres et boutons habillés, plein écran, fenêtre d'installation, jeu hors ligne, réglages en onglets, carnet des rencontres (ennemis croisés et gardiens apaisés, Réglages → Aventure ou bouton de la carte), accueil des nouveaux joueurs et niveau d'entraînement sur le modèle de Gemmora Blast, petit serveur (sauvegarde automatique en ligne chiffrée, rappel du jour par notification push), mise à jour automatique (phases 0 à 2 du guide, en partie).
+Version 0.53.3 · React + Vite (TypeScript) + Phaser 4 · écran d'accueil, introduction, monde 1 « Forêt des lucioles » (carte, ses neuf niveaux et le gardien, puis le chapitre 2 « Crépuscule » : neuf niveaux et le mini-gardien, la Roncemère), monde 2 « Grottes de cristal » (ses neuf niveaux et le gardien Prismal, puis le chapitre 2 « Crépuscule » : neuf niveaux et le mini-gardien, le crabe-géode royal), monde 3 « Village perché » (ses neuf niveaux avec leurs ennemis et pièges à eux, et le gardien Brindacier, puis le chapitre 2 « Crépuscule » : neuf niveaux et le mini-gardien, le Grand Poupon-poulie), cartes des mondes 4 à 10 (leurs niveaux arrivent), météo dans quelques niveaux (feuilles, pluie, coup de vent, gouttes, pétales, copeaux), sons et musiques (chaque crépuscule a la sienne), fenêtres et boutons habillés, plein écran, fenêtre d'installation, jeu hors ligne, réglages en onglets, carnet des rencontres (ennemis croisés et gardiens apaisés, Réglages → Aventure ou bouton de la carte), accueil des nouveaux joueurs et niveau d'entraînement sur le modèle de Gemmora Blast, petit serveur (sauvegarde automatique en ligne chiffrée, rappel du jour par notification push), mise à jour automatique (phases 0 à 2 du guide, en partie).
 
 ## Lancer
 
@@ -227,6 +227,9 @@ l'arène seulement ; `dom`, jamais par Phaser, car seule l'interface React l'uti
 - **Hors ligne** : le service worker `src/sw.ts` (vite-plugin-pwa et Workbox, comme Gemmora Blast) garde tout le jeu sur
   l'appareil (code, images, sons, musiques : environ 18 Mo) ; les musiques, lues par morceaux, sont servies depuis cette
   copie. Il n'existe que dans la version construite (`npm run build` puis `npm run preview`), jamais en développement.
+  Chaque fichier gardé porte un numéro de révision, sauf le code et les styles à nom haché : sans lui, une image ou le
+  manifeste, qui gardent leur nom d'une version à l'autre, ne seraient jamais remplacés (bug de la 0.53.0, réparé en
+  0.53.2). `npm run build` le vérifie (`scripts/check-sw.mjs`).
   `src/game/appUpdate.ts` l'enregistre et, quand une nouvelle version est arrivée, recharge la page hors d'un niveau.
 - **Téléphone debout ou fenêtre trop petite** : le panneau « Tourne ton téléphone » n'arrive qu'après le chargement.
   Pendant le chargement, l'écran de chargement couvre toute la page (illustration en hauteur sur un téléphone debout).
