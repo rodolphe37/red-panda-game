@@ -33,21 +33,13 @@ export function BackupSection({ toast }: { toast: (text: string) => void }) {
     return () => { alive = false; };
   }, []);
 
-  /** « J'ai noté mon code » : la sauvegarde en ligne est gardée ; le code reste consultable ici. */
+  /**
+   * Ferme la fenêtre du code, par « J'ai noté mon code » comme par la croix, le fond ou Échap (comme Gemmora Blast) : la
+   * sauvegarde reste activée, rien n'oblige à noter le code tout de suite ; il reste consultable ici (« Voir mon code »).
+   */
   const closeCode = () => {
     setDialog(null);
     toast('Sauvegarde en ligne activée.');
-  };
-  /**
-   * Fenêtre du code fermée sans « J'ai noté mon code » (croix, fond, Échap) : rien n'est validé. La copie déjà envoyée est
-   * effacée du serveur et l'appareil oublie le code, comme si « Activer » n'avait pas été touché.
-   */
-  const cancelCode = () => {
-    setDialog(null);
-    void run(async () => {
-      await disableCloud(true);
-      return 'Sauvegarde en ligne non activée.';
-    });
   };
 
   const run = async (action: () => Promise<string | void>) => {
@@ -165,7 +157,7 @@ export function BackupSection({ toast }: { toast: (text: string) => void }) {
       )}
 
       {dialog?.kind === 'code' && (
-        <Dialog title="Ton code" onClose={cancelCode}>
+        <Dialog title="Ton code" onClose={closeCode}>
           <p>Sans lui, personne ne peut retrouver ta progression. Copie-le, enregistre la carte du code ou imprime-la, et garde-la hors du téléphone.</p>
           <RecoveryCard code={dialog.code} since={dialog.at} compact toast={toast} />
           <button type="button" className="primary" onClick={closeCode}>J’ai noté mon code</button>
