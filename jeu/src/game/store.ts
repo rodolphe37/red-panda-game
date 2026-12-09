@@ -26,6 +26,11 @@ export type HudState = {
   /** Niveau en cours affiché sur toute la largeur de l'écran (tout sauf l'arène du gardien). */
   wide: boolean;
   vigour: number;
+  /** Lotus restants et lotus du niveau ; `lotusMax` à 0 en mode assisté (retour à la balise sans limite). */
+  lotus: number;
+  lotusMax: number;
+  /** Message bref au début d'un niveau (« plus de lotus, le niveau recommence »). */
+  notice: string | null;
   fireflies: number;
   firefliesTotal: number;
   fragments: boolean[];
@@ -50,7 +55,7 @@ export type HudState = {
 
 let state: HudState = {
   loading: 0, ready: false, screen: 'home', settings: false, levelId: 'w01-01', levelName: '', packLoading: false, wide: false,
-  vigour: 3, fireflies: 0, firefliesTotal: 0, fragments: [false, false, false],
+  vigour: 3, lotus: 5, lotusMax: 0, notice: null, fireflies: 0, firefliesTotal: 0, fragments: [false, false, false],
   lanternReady: 1, glides: 0, glidesMax: 0, prompt: null, promptKey: 'F', tutoKey: null, boss: null, paused: false, results: null, saveTick: 0, debug: '',
 };
 const listeners = new Set<() => void>();

@@ -2,7 +2,7 @@
 
 Nom de travail : Panda aventurier (c'est encore le nom des dossiers et du paquet).
 
-Version 0.47.0 · React + Vite (TypeScript) + Phaser 4 · écran d'accueil, introduction, monde 1 « Forêt des lucioles » (carte, ses neuf niveaux et le gardien, puis le chapitre 2 « Crépuscule » : neuf niveaux et le mini-gardien, la Roncemère), monde 2 « Grottes de cristal » (ses neuf niveaux et le gardien Prismal, puis le chapitre 2 « Crépuscule » : neuf niveaux et le mini-gardien, le crabe-géode royal), monde 3 « Village perché » (ses neuf niveaux et le gardien Brindacier, puis le chapitre 2 « Crépuscule » : neuf niveaux et le mini-gardien, le Grand Poupon-poulie), cartes des mondes 4 à 6 (leurs niveaux arrivent), sons et musiques, fenêtres et boutons habillés, plein écran, fenêtre d'installation, jeu hors ligne, réglages en onglets, accueil des nouveaux joueurs et niveau d'entraînement sur le modèle de Gemmora Blast, petit serveur (sauvegarde automatique en ligne chiffrée, rappel du jour par notification push), mise à jour automatique (phases 0 à 2 du guide, en partie).
+Version 0.48.0 · React + Vite (TypeScript) + Phaser 4 · écran d'accueil, introduction, monde 1 « Forêt des lucioles » (carte, ses neuf niveaux et le gardien, puis le chapitre 2 « Crépuscule » : neuf niveaux et le mini-gardien, la Roncemère), monde 2 « Grottes de cristal » (ses neuf niveaux et le gardien Prismal, puis le chapitre 2 « Crépuscule » : neuf niveaux et le mini-gardien, le crabe-géode royal), monde 3 « Village perché » (ses neuf niveaux et le gardien Brindacier, puis le chapitre 2 « Crépuscule » : neuf niveaux et le mini-gardien, le Grand Poupon-poulie), cartes des mondes 4 à 6 (leurs niveaux arrivent), sons et musiques, fenêtres et boutons habillés, plein écran, fenêtre d'installation, jeu hors ligne, réglages en onglets, accueil des nouveaux joueurs et niveau d'entraînement sur le modèle de Gemmora Blast, petit serveur (sauvegarde automatique en ligne chiffrée, rappel du jour par notification push), mise à jour automatique (phases 0 à 2 du guide, en partie).
 
 ## Lancer
 
@@ -105,6 +105,9 @@ En développement, `?niveau=w01-02` dans l'adresse ouvre directement un niveau (
 Le jeu s'ouvre sur l'écran d'accueil ; le premier « Jouer » montre l'introduction en quatre images (rejouable par « Histoire »).
 La carte débloque les niveaux dans cet ordre ; ses flèches passent d'un monde à l'autre, et un monde qui a plusieurs chapitres montre leurs pastilles (« 1 · Jour », « 2 · Crépuscule » : dans la plaque du titre à la souris, dans la bande du bas au doigt). Seul W01-01 est ouvert au départ ; chaque niveau s'ouvre en finissant le précédent, chapitre après chapitre, puis le monde suivant (W02-01 après W01-20) ; un niveau déjà fini reste ouvert. Le chapitre 2 d'un monde s'ouvre quand son niveau 10 est terminé ; sa carte est la même image, teintée de nuit, ses pastilles sont numérotées 11 à 20. En développement, `?tout=1` ouvre tous les niveaux et `?niveau=w02-01` lance un niveau directement. La progression (niveaux terminés, distinctions, meilleur temps) est gardée
 dans le navigateur ; « Effacer la progression de la carte » est dans le panneau de réglage (T).
+Dans un niveau, le grand lotus a 3 pétales (un par coup) ; à côté, 5 petits lotus : un lotus est perdu quand ses
+pétales le sont, et l'on repart de la dernière balise ; le dernier perdu, le niveau recommence depuis le début. Le mode
+assisté (Réglages → Jeu → Difficulté) retire cette limite et rend le jeu plus tolérant (guide § 4.5 et § 6.3).
 
 ## Commandes
 

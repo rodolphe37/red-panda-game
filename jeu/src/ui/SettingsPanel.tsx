@@ -5,6 +5,7 @@ import { resetSave, getSave } from '../game/save';
 import { computeStats } from '../game/stats';
 import { hud, useHud } from '../game/store';
 import { startTraining } from '../game/training';
+import { saveTuning, tuning } from '../game/tuning';
 import { reopenWelcome } from '../game/welcome';
 import { Card } from './Card';
 import { Dialog, Notice, Section, Toggle } from './Controls';
@@ -135,6 +136,25 @@ function SoundTab() {
 
 // ── Jeu ──
 
+/** Mode assisté (guide § 6.3) : un choix du joueur, gardé avec les réglages de la physique. */
+function AssistSection() {
+  const [on, setOn] = useState(tuning.assisted);
+  const change = (v: boolean) => {
+    tuning.assisted = v; saveTuning(); setOn(v);
+    // En plein niveau : le compteur de lotus apparaît ou disparaît tout de suite.
+    hud.set({ lotusMax: v ? 0 : tuning.lives });
+  };
+  return (
+    <Section title="Difficulté">
+      <div className="checks">
+        <Toggle label="Mode assisté" on={on} onChange={change}
+          hint="Sauts plus tolérants, plané plus long, gardiens plus lents, roulade qui casse plus tôt ; et pas de limite de lotus : on repart toujours de la dernière balise." />
+      </div>
+      <p className="set-text">Sans le mode assisté, chaque niveau donne {tuning.lives} lotus de 3 pétales ; le dernier perdu, le niveau recommence depuis le début.</p>
+    </Section>
+  );
+}
+
 function GameTab({ onTuning }: { onTuning: () => void }) {
   return (
     <>
@@ -150,6 +170,7 @@ function GameTab({ onTuning }: { onTuning: () => void }) {
         <InstallIosHint />
         <div className="row"><InstallButton /></div>
       </Section>
+      <AssistSection />
       <Section title="Comment jouer">
         <HowToPlay />
       </Section>

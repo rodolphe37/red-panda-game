@@ -32,6 +32,8 @@ export const DEFAULT_TUNING = {
   hurtKnockX: 160,
   hurtKnockY: 220,
   invulnerability: 1.2,
+  // Lotus par niveau : chaque lotus a 3 pétales ; le dernier perdu, le niveau recommence (pas en mode assisté).
+  lives: 5,
   // Options du prototype
   // Plané ouvert dès le premier niveau (décision du 8 déc. 2026) ; le guide le prévoyait au niveau 6.
   glideUnlocked: true,
@@ -63,8 +65,10 @@ export function saveTuning() {
   localStorage.setItem(STORAGE_KEY, JSON.stringify(diff));
 }
 
+/** Remet la physique d'origine ; le mode assisté, choix du joueur dans Réglages → Jeu, reste tel quel. */
 export function resetTuning() {
-  Object.assign(tuning, DEFAULT_TUNING);
+  const assisted = tuning.assisted;
+  Object.assign(tuning, DEFAULT_TUNING, { assisted });
   localStorage.removeItem(STORAGE_KEY);
 }
 
@@ -105,10 +109,10 @@ export const SLIDERS: { key: NumericKey; label: string; min: number; max: number
   { key: 'lanternRadius', label: 'Rayon de lanterne', min: 48, max: 300, step: 4, group: 'Divers' },
   { key: 'lanternCooldown', label: 'Recharge lanterne (s)', min: 0.2, max: 4, step: 0.1, group: 'Divers' },
   { key: 'invulnerability', label: 'Invulnérabilité (s)', min: 0.2, max: 3, step: 0.1, group: 'Divers' },
+  { key: 'lives', label: 'Lotus par niveau', min: 1, max: 9, step: 1, group: 'Divers' },
 ];
 
 export const TOGGLES: { key: BoolKey; label: string }[] = [
   { key: 'glideUnlocked', label: 'Plané débloqué' },
-  { key: 'assisted', label: 'Mode assisté' },
   { key: 'showHitboxes', label: 'Afficher les hitbox' },
 ];

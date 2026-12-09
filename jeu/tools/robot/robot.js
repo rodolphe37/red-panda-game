@@ -925,6 +925,7 @@ export async function run(opts = {}) {
   // doit se finir quel que soit le moment où l'on part.
   for (let n = 0; n < (opts.wait ?? 0); n++) L.stepSim(DT);
   let lastI = -1, lastX = 0, since = 0, stuck = null, hurts = 0;
+  const restarts = L.lotusRestarts ?? 0;
   const trace = [], hits = [], ring = [], why = [];
   for (let n = 0; n < max && !L.finished; n++) {
     // `until` : s'arrêter sur une situation précise (pour une capture d'écran de contrôle).
@@ -944,6 +945,8 @@ export async function run(opts = {}) {
     if (L.hurts !== hurts) { hurts = L.hurts; hits.push(`${(n * DT).toFixed(1)}s x${Math.round(L.player.centerX)} étape ${robot.i} « ${robot.note} »`); }
     if (robot.i !== lastI || Math.abs(L.player.centerX - lastX) > 60) { lastI = robot.i; lastX = L.player.centerX; since = 0; } else since++;
     if (opts.trace && n % opts.trace === 0) trace.push(`${(n * DT).toFixed(1)}s i${robot.i} x${Math.round(L.player.centerX)} y${Math.round(L.player.bottom)} ${robot.note}`);
+    // Le dernier lotus perdu, le niveau recommence depuis le début : la partie est perdue.
+    if ((L.lotusRestarts ?? 0) !== restarts) { stuck = `plus de lotus : le niveau a recommencé (étape ${robot.i})`; break; }
     if (robot.deaths > 12) { stuck = `abandon après ${robot.deaths} retours à la balise : étape ${robot.i} x=${Math.round(L.player.centerX)}`; break; }
     if (since > 25 / DT) { stuck = `bloqué : étape ${robot.i} ${JSON.stringify(robot.plan[robot.i] ?? null)} x=${Math.round(L.player.centerX)} y=${Math.round(L.player.bottom)} « ${robot.note} »`; break; }
   }

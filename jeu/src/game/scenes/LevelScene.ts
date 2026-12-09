@@ -20,6 +20,8 @@ import { PouponFight } from './PouponFight';
 import { RoyalCrabFight } from './RoyalCrabFight';
 
 const DT = 1 / 60;
+/** Le niveau recommence parce que le dernier lotus est perdu : message au départ (lu une fois par `create`). */
+let outOfLotus = false;
 const MAX_STEPS = 5;
 
 /** Hauteur affichée du panda debout, en unités (guide § 10.7). */
@@ -439,6 +441,10 @@ export class LevelScene extends Phaser.Scene {
   private lookAhead = 0;
   private respawnPoint = { x: 0, y: 0 };
   private vigour = 3;
+  /** Lotus restants (3 pétales chacun) ; le dernier perdu, le niveau recommence depuis le début. */
+  private lotus = 5;
+  /** Niveaux recommencés faute de lotus depuis la construction de la scène (le robot s'arrête alors). */
+  lotusRestarts = 0;
   private collected = 0;
   private bonusTotal = 0;
   private hurts = 0;
@@ -494,7 +500,7 @@ export class LevelScene extends Phaser.Scene {
     this.timers = [];
     this.art = THEMES[this.level.theme === 'arena' ? this.level.arena?.art ?? 'forest' : this.level.theme];
     this.farTint = (this.level.mood === 'dusk' ? this.art.dusk?.farTint : undefined) ?? this.art.farTint;
-    this.acc = 0; this.vigour = 3; this.collected = 0; this.bonusTotal = 0; this.hurts = 0; this.elapsed = 0;
+    this.acc = 0; this.vigour = 3; this.lotus = tuning.lives; this.collected = 0; this.bonusTotal = 0; this.hurts = 0; this.elapsed = 0;
     this.paused = false; this.finished = false; this.perfect = false; this.pendingRespawn = 0; this.lookAhead = 0;
 
     this.buildBackground();
@@ -565,9 +571,11 @@ export class LevelScene extends Phaser.Scene {
     this.camY = this.world.height - this.viewH;
 
     input.clearPresses();
+    const notice = outOfLotus ? 'Plus de lotus : le niveau recommence depuis le début' : null;
+    outOfLotus = false;
     hud.set({
       screen: 'game', levelId: this.levelId, levelName: this.level.name, packLoading: false, wide: this.level.theme !== 'arena',
-      vigour: 3, fireflies: 0, firefliesTotal: this.fireflies.reduce((n, f) => n + f.value, 0) + this.bonusTotal,
+      vigour: 3, ...this.lotusHud(), notice, fireflies: 0, firefliesTotal: this.fireflies.reduce((n, f) => n + f.value, 0) + this.bonusTotal,
       fragments: [false, false, false], lanternReady: 1, prompt: null, paused: false, results: null,
     });
 
@@ -2608,8 +2616,24 @@ export class LevelScene extends Phaser.Scene {
     this.pendingRespawn = 0.35;
   }
 
-  /** Retour à la dernière balise. À 0 pétale, la vigueur est restaurée (guide § 4.5). */
+  /** Lotus pour le HUD ; en mode assisté, pas de compteur : le retour à la balise est sans limite. */
+  private lotusHud() { return { lotus: Math.max(0, this.lotus), lotusMax: tuning.assisted ? 0 : tuning.lives }; }
+
+  /**
+   * Retour à la dernière balise. À 0 pétale, un lotus est perdu et la vigueur restaurée (guide § 4.5) ; le dernier
+   * lotus perdu, le niveau recommence depuis le début (lucioles et fragments remis en place). Pas en mode assisté.
+   */
   private respawn(fromDamage: boolean) {
+    if (fromDamage && this.vigour <= 0 && !tuning.assisted) {
+      this.lotus--;
+      if (this.lotus <= 0) {
+        outOfLotus = true; this.lotusRestarts++;
+        this.scene.restart();
+        return;
+      }
+      hud.set({ notice: this.lotus === 1 ? 'Un lotus perdu : c\'est le dernier ! Perdu, le niveau recommence'
+        : `Un lotus perdu : encore ${this.lotus}. Au dernier perdu, le niveau recommence` });
+    }
     if (!fromDamage || this.vigour <= 0) this.vigour = 3;
     for (const f of this.fragiles) if (f.state !== 'idle') this.restoreFragile(f);
     this.resetCrates();
@@ -2622,7 +2646,7 @@ export class LevelScene extends Phaser.Scene {
     sfx('respawn');
     this.camX = Phaser.Math.Clamp(this.player.centerX - this.viewW / 2, 0, this.world.width - this.viewW);
     this.cameras.main.fadeIn(260, 20, 30, 24);
-    hud.set({ vigour: this.vigour });
+    hud.set({ vigour: this.vigour, ...this.lotusHud() });
   }
 
   private win() {
