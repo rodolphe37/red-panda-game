@@ -210,7 +210,11 @@ function AdventureTab() {
   useEffect(() => {
     if (!carnetRequest.scroll) return;
     carnetRequest.scroll = false;
-    carnet.current?.closest('section')?.scrollIntoView({ block: 'start' });
+    // Seul le contenu de l'onglet défile : `scrollIntoView` faisait aussi défiler la scène et la page entière (même
+    // masquées), et sur iPhone le jeu remontait, haut de la fenêtre coupé et bande noire en bas.
+    const section = carnet.current?.closest('section');
+    const box = section?.closest<HTMLElement>('.tab-pane');
+    if (section && box) box.scrollTo({ top: section.getBoundingClientRect().top - box.getBoundingClientRect().top + box.scrollTop });
   }, []);
   const s = computeStats(getSave());
   return (
