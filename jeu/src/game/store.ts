@@ -10,6 +10,8 @@ export type Results = {
   next: string | null;
   /** Entraînement : rien n'est enregistré, l'écran de fin le dit. */
   training?: boolean;
+  /** Le mode assisté accordé pour ce niveau (coup de pouce) vient de repasser en normal. */
+  assistEnded?: boolean;
 };
 
 export type HudState = {
@@ -31,6 +33,8 @@ export type HudState = {
   lotusMax: number;
   /** Message bref au début d'un niveau (« plus de lotus, le niveau recommence »). */
   notice: string | null;
+  /** Le joueur bloque sur ce niveau : le jeu, en pause, propose le mode assisté pour ce niveau. */
+  assistOffer: boolean;
   fireflies: number;
   firefliesTotal: number;
   fragments: boolean[];
@@ -55,7 +59,7 @@ export type HudState = {
 
 let state: HudState = {
   loading: 0, ready: false, screen: 'home', settings: false, levelId: 'w01-01', levelName: '', packLoading: false, wide: false,
-  vigour: 3, lotus: 5, lotusMax: 0, notice: null, fireflies: 0, firefliesTotal: 0, fragments: [false, false, false],
+  vigour: 3, lotus: 5, lotusMax: 0, notice: null, assistOffer: false, fireflies: 0, firefliesTotal: 0, fragments: [false, false, false],
   lanternReady: 1, glides: 0, glidesMax: 0, prompt: null, promptKey: 'F', tutoKey: null, boss: null, paused: false, results: null, saveTick: 0, debug: '',
 };
 const listeners = new Set<() => void>();
@@ -80,7 +84,7 @@ export function useHud<T>(select: (s: HudState) => T): T {
  * Commandes envoyées par l'interface au jeu.
  * `start` lance le niveau `hud.levelId` ; `next` lance le niveau suivant des résultats ; `map` revient à la carte.
  */
-export type Command = 'restart' | 'resume' | 'pause' | 'respawn' | 'start' | 'next' | 'map';
+export type Command = 'restart' | 'resume' | 'pause' | 'respawn' | 'start' | 'next' | 'map' | 'assist-yes' | 'assist-no';
 const commandListeners = new Set<(c: Command) => void>();
 export const commands = {
   send: (c: Command) => [...commandListeners].forEach(l => l(c)),

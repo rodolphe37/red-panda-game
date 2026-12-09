@@ -262,6 +262,15 @@ button:focus-visible { outline: 3px solid var(--ambre); outline-offset: 2px; }
 .set-section + .set-section { margin-top: 10px; padding-top: 12px; border-top: 1px dashed rgb(90 50 10 / .3); }
 .set-section h2 { margin: 0; font-size: 16px; color: var(--brun-vif); letter-spacing: .02em; }
 .set-text { margin: 0; font-size: 14px; line-height: 1.4; }
+/* Règles du jeu : une image, puis la règle. */
+.rules { list-style: none; margin: 0; padding: 0; text-align: left; font-size: 14px; line-height: 1.4; }
+.rules li { display: flex; align-items: center; gap: 10px; padding: 6px 0; border-top: 1px solid rgb(90 50 10 / .2); }
+.rules li:first-child { border-top: 0; }
+.rules b { color: var(--brun-vif); }
+.rule-pic { flex: none; display: block; width: 40px; aspect-ratio: 1; background-repeat: no-repeat; }
+.rule-lives { flex: none; display: flex; width: 40px; justify-content: center; }
+.rule-lives .rule-pic { width: 15px; }
+.assist-ended { margin: 8px 0 4px; padding: 6px 10px; border-radius: 10px; background: rgb(255 220 150 / .35); }
 .card .set-section .row, .welcome .row { flex-wrap: wrap; }
 
 /* Croix « Fermer » posée dans le coin haut droit du cadre (la hauteur va au contenu). */

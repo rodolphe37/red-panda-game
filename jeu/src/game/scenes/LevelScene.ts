@@ -10,6 +10,7 @@ import type { CaveFoe } from '../save';
 import { glideKnown, markGlideKnown, markShellKnown, markVineKnown, markPushKnown, markSpringKnown, markDropKnown, dropKnown, markPrismKnown, prismKnown, markCrusherKnown, crusherKnown, foeKnown, markFoeKnown, jellyKnown, markJellyKnown, linkKnown, markLinkKnown, markTrained, markWindKnown, pushKnown, recordResult, shellKnown, springKnown, vineKnown, windKnown } from '../save';
 import { commands, hud } from '../store';
 import { eff, tuning } from '../tuning';
+import { acceptAssist, clearStuck, declineAssist, endTempAssist, lotusLost, shouldOfferAssist, tempAssistLevel } from '../assist';
 import { readScreenProblem } from '../../ui/rotate';
 import { ensureAnims } from './anims';
 import { SylvandreFight } from './SylvandreFight';
@@ -571,8 +572,12 @@ export class LevelScene extends Phaser.Scene {
     this.camY = this.world.height - this.viewH;
 
     input.clearPresses();
-    const notice = outOfLotus ? 'Plus de lotus : le niveau recommence depuis le début' : null;
+    let notice = outOfLotus ? 'Plus de lotus : le niveau recommence depuis le début' : null;
     outOfLotus = false;
+    // Coup de pouce accordé pour un autre niveau : on revient au mode normal.
+    if (tempAssistLevel() !== null && tempAssistLevel() !== this.levelId && endTempAssist()) {
+      notice = 'Le mode assisté est repassé en normal (Réglages → Jeu → Difficulté pour le garder)';
+    }
     hud.set({
       screen: 'game', levelId: this.levelId, levelName: this.level.name, packLoading: false, wide: this.level.theme !== 'arena',
       vigour: 3, ...this.lotusHud(), notice, fireflies: 0, firefliesTotal: this.fireflies.reduce((n, f) => n + f.value, 0) + this.bonusTotal,
@@ -585,7 +590,18 @@ export class LevelScene extends Phaser.Scene {
       else if (c === 'pause') { if (!this.finished) this.setPaused(true); }
       else if (c === 'resume') this.setPaused(false);
       else if (c === 'respawn') this.respawn(false);
+      else if (c === 'assist-yes') {
+        acceptAssist(this.levelId);
+        hud.set({ assistOffer: false, ...this.lotusHud(), notice: 'Mode assisté pour ce niveau : il repassera en normal une fois le niveau fini' });
+        this.setPaused(false);
+      } else if (c === 'assist-no') {
+        declineAssist(this.levelId);
+        hud.set({ assistOffer: false });
+        this.setPaused(false);
+      }
     });
+    // Le joueur bloque sur ce niveau (lotus perdus d'une partie à l'autre) : on propose le coup de pouce dès le départ.
+    if (!isTraining(this.levelId) && shouldOfferAssist(this.levelId)) this.offerAssist();
     this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => { this.offCommands?.(); this.offCommands = null; });
     this.game.events.on(Phaser.Core.Events.BLUR, this.onBlur, this);
     // Niveau ouvert sur un écran trop petit : il attend en pause derrière le panneau (ui/RotateHint.tsx).
@@ -2616,6 +2632,12 @@ export class LevelScene extends Phaser.Scene {
     this.pendingRespawn = 0.35;
   }
 
+  /** Le jeu se met en pause et propose le mode assisté pour ce niveau (`assist.ts`). */
+  private offerAssist() {
+    this.setPaused(true);
+    hud.set({ assistOffer: true, notice: null });
+  }
+
   /** Lotus pour le HUD ; en mode assisté, pas de compteur : le retour à la balise est sans limite. */
   private lotusHud() { return { lotus: Math.max(0, this.lotus), lotusMax: tuning.assisted ? 0 : tuning.lives }; }
 
@@ -2624,8 +2646,10 @@ export class LevelScene extends Phaser.Scene {
    * lotus perdu, le niveau recommence depuis le début (lucioles et fragments remis en place). Pas en mode assisté.
    */
   private respawn(fromDamage: boolean) {
+    let offer = false;
     if (fromDamage && this.vigour <= 0 && !tuning.assisted) {
       this.lotus--;
+      if (!isTraining(this.levelId)) { lotusLost(this.levelId); offer = shouldOfferAssist(this.levelId); }
       if (this.lotus <= 0) {
         outOfLotus = true; this.lotusRestarts++;
         this.scene.restart();
@@ -2647,6 +2671,7 @@ export class LevelScene extends Phaser.Scene {
     this.camX = Phaser.Math.Clamp(this.player.centerX - this.viewW / 2, 0, this.world.width - this.viewW);
     this.cameras.main.fadeIn(260, 20, 30, 24);
     hud.set({ vigour: this.vigour, ...this.lotusHud() });
+    if (offer) this.offerAssist();
   }
 
   private win() {
@@ -2665,6 +2690,9 @@ export class LevelScene extends Phaser.Scene {
     if (this.exit) this.fx('fx_portal', this.exit.def.x, this.exit.def.y - 66, 1.1, { depth: Z.object });
     // Gardien : la deuxième distinction récompense un combat presque sans faute. L'entraînement n'enregistre rien.
     const training = isTraining(this.levelId);
+    // Niveau passé : le compte des lotus perdus repart de zéro, et un coup de pouce accordé pour lui prend fin.
+    const assistEnded = tempAssistLevel() === this.levelId && endTempAssist();
+    if (!training) clearStuck(this.levelId);
     if (training) markTrained();
     else recordResult(this.levelId, {
       time: this.elapsed, fireflies: this.collected, hurts: this.hurts,
@@ -2675,7 +2703,7 @@ export class LevelScene extends Phaser.Scene {
       results: {
         levelId: this.levelId, levelName: this.level.name, guardian, next: training ? null : nextLevel(this.levelId), training,
         time: this.elapsed, fireflies: this.collected, firefliesTotal: hud.get().firefliesTotal,
-        fragments: fragments.filter(Boolean).length, hurts: this.hurts,
+        fragments: fragments.filter(Boolean).length, hurts: this.hurts, assistEnded,
       },
     }));
   }

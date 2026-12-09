@@ -2,7 +2,7 @@
 
 Nom de travail : Panda aventurier (c'est encore le nom des dossiers et du paquet).
 
-Version 0.48.0 · React + Vite (TypeScript) + Phaser 4 · écran d'accueil, introduction, monde 1 « Forêt des lucioles » (carte, ses neuf niveaux et le gardien, puis le chapitre 2 « Crépuscule » : neuf niveaux et le mini-gardien, la Roncemère), monde 2 « Grottes de cristal » (ses neuf niveaux et le gardien Prismal, puis le chapitre 2 « Crépuscule » : neuf niveaux et le mini-gardien, le crabe-géode royal), monde 3 « Village perché » (ses neuf niveaux et le gardien Brindacier, puis le chapitre 2 « Crépuscule » : neuf niveaux et le mini-gardien, le Grand Poupon-poulie), cartes des mondes 4 à 6 (leurs niveaux arrivent), sons et musiques, fenêtres et boutons habillés, plein écran, fenêtre d'installation, jeu hors ligne, réglages en onglets, accueil des nouveaux joueurs et niveau d'entraînement sur le modèle de Gemmora Blast, petit serveur (sauvegarde automatique en ligne chiffrée, rappel du jour par notification push), mise à jour automatique (phases 0 à 2 du guide, en partie).
+Version 0.49.0 · React + Vite (TypeScript) + Phaser 4 · écran d'accueil, introduction, monde 1 « Forêt des lucioles » (carte, ses neuf niveaux et le gardien, puis le chapitre 2 « Crépuscule » : neuf niveaux et le mini-gardien, la Roncemère), monde 2 « Grottes de cristal » (ses neuf niveaux et le gardien Prismal, puis le chapitre 2 « Crépuscule » : neuf niveaux et le mini-gardien, le crabe-géode royal), monde 3 « Village perché » (ses neuf niveaux et le gardien Brindacier, puis le chapitre 2 « Crépuscule » : neuf niveaux et le mini-gardien, le Grand Poupon-poulie), cartes des mondes 4 à 6 (leurs niveaux arrivent), sons et musiques, fenêtres et boutons habillés, plein écran, fenêtre d'installation, jeu hors ligne, réglages en onglets, accueil des nouveaux joueurs et niveau d'entraînement sur le modèle de Gemmora Blast, petit serveur (sauvegarde automatique en ligne chiffrée, rappel du jour par notification push), mise à jour automatique (phases 0 à 2 du guide, en partie).
 
 ## Lancer
 
@@ -107,7 +107,9 @@ La carte débloque les niveaux dans cet ordre ; ses flèches passent d'un monde 
 dans le navigateur ; « Effacer la progression de la carte » est dans le panneau de réglage (T).
 Dans un niveau, le grand lotus a 3 pétales (un par coup) ; à côté, 5 petits lotus : un lotus est perdu quand ses
 pétales le sont, et l'on repart de la dernière balise ; le dernier perdu, le niveau recommence depuis le début. Le mode
-assisté (Réglages → Jeu → Difficulté) retire cette limite et rend le jeu plus tolérant (guide § 4.5 et § 6.3).
+assisté (Réglages → Jeu → Difficulté) retire cette limite et rend le jeu plus tolérant (guide § 4.5 et § 6.3). Après 10
+lotus perdus sur un même niveau, le jeu le propose pour ce niveau seulement (`src/game/assist.ts`) ; le niveau fini, il
+repasse en normal. Réglages → Jeu montre aussi les règles du jeu, illustrées (`src/ui/Rules.tsx`).
 
 ## Commandes
 

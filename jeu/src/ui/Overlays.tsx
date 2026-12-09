@@ -23,6 +23,7 @@ export function Overlays() {
   const paused = useHud(s => s.paused);
   const results = useHud(s => s.results);
   const packLoading = useHud(s => s.packLoading);
+  const assistOffer = useHud(s => s.assistOffer);
 
   if (packLoading) {
     return <div className="overlay"><Card title="Le sanctuaire s’éveille…" /></div>;
@@ -74,6 +75,11 @@ export function Overlays() {
           <ul className="distinctions">
             {labels.map((l, i) => <li key={l} className={got[i] ? 'ok' : ''}>{l}</li>)}
           </ul>
+          {results.assistEnded && (
+            <p className="set-text assist-ended">
+              Le mode assisté est repassé en normal. Pour le garder ou le retrouver : Réglages → Jeu → Difficulté.
+            </p>
+          )}
           {results.next
             ? <button className="primary" autoFocus onClick={() => commands.send('next')}>Niveau suivant</button>
             : <button className="primary" autoFocus onClick={() => commands.send('map')}>Retour à la carte</button>}
@@ -81,6 +87,27 @@ export function Overlays() {
             <button className="with-ico" onClick={() => commands.send('restart')}><Sprite sheet="ui_modes" frames={5} frame={0} className="ico" />Rejouer</button>
             {results.next && <button className="with-ico" onClick={() => commands.send('map')}><Sprite sheet="ui_prog" frames={2} frame={1} className="ico" />Carte</button>}
           </div>
+        </Card>
+        </div>
+      </div>
+    );
+  }
+
+  // Le joueur bloque : coup de pouce proposé, le jeu attend en pause.
+  if (assistOffer) {
+    return (
+      <div className="overlay">
+        <div className="card-wrap">
+        <img className="card-art small" src={uiUrl('panda_retry')} alt="" />
+        <Card title="Un coup de pouce ?">
+          <p className="sub">Ce niveau te donne du fil à retordre.</p>
+          <p className="set-text">
+            Le mode assisté rend les sauts plus tolérants, le plané plus long, les gardiens plus lents, et retire la limite
+            de lotus : tu repars toujours de la dernière balise. Il ne vaut que pour ce niveau : une fois fini, le jeu
+            repasse en mode normal.
+          </p>
+          <button className="primary" autoFocus onClick={() => commands.send('assist-yes')}>Activer pour ce niveau</button>
+          <button onClick={() => commands.send('assist-no')}>Non merci, je continue</button>
         </Card>
         </div>
       </div>

@@ -59,9 +59,21 @@ function load(): Tuning {
 /** Objet unique lu par la simulation à chaque pas : une modification s'applique immédiatement. */
 export const tuning: Tuning = load();
 
+/**
+ * Mode assisté accordé pour un seul niveau (coup de pouce, `assist.ts`) : il s'applique, mais n'est pas enregistré ;
+ * `saved` garde le choix du joueur pendant ce temps.
+ */
+let temp: { saved: boolean } | null = null;
+export function setTempAssist(on: boolean | null) {
+  if (on === true) { if (!temp) temp = { saved: tuning.assisted }; tuning.assisted = true; }
+  else if (on === false) { if (temp) { tuning.assisted = temp.saved; temp = null; } }
+  else temp = null; // le joueur a choisi lui-même : son réglage reste
+}
+
 export function saveTuning() {
   const diff: Partial<Record<keyof Tuning, unknown>> = {};
   for (const k of Object.keys(DEFAULT_TUNING) as (keyof Tuning)[]) if (tuning[k] !== DEFAULT_TUNING[k]) diff[k] = tuning[k];
+  if (temp) { if (temp.saved) diff.assisted = true; else delete diff.assisted; }
   localStorage.setItem(STORAGE_KEY, JSON.stringify(diff));
 }
 

@@ -1,0 +1,80 @@
+// Règles du jeu (Réglages → Jeu) : ce que montre le HUD et ce qui compte dans un niveau, chaque règle avec son image.
+import type { CSSProperties, ReactNode } from 'react';
+import { tuning } from '../game/tuning';
+
+const base = import.meta.env.BASE_URL;
+
+/** Une image d'une planche du jeu : `frames` images côte à côte, on montre la `frame`-ième. */
+function Pic({ file, frames = 1, frame = 0, style }: { file: string; frames?: number; frame?: number; style?: CSSProperties }) {
+  return (
+    <span
+      className="rule-pic"
+      aria-hidden
+      style={{
+        backgroundImage: `url(${base}assets/${file}.webp)`,
+        backgroundSize: `${frames * 100}% 100%`,
+        backgroundPosition: `${frames > 1 ? (frame / (frames - 1)) * 100 : 0}% 0`,
+        ...style,
+      }}
+    />
+  );
+}
+
+function Rule({ pic, title, children }: { pic: ReactNode; title: string; children: ReactNode }) {
+  return (
+    <li>
+      {pic}
+      <span><b>{title}</b> {children}</span>
+    </li>
+  );
+}
+
+export function Rules() {
+  const lives = tuning.lives;
+  return (
+    <ul className="rules">
+      <Rule pic={<Pic file="shared/objects/portal_frame" style={{ aspectRatio: '411 / 360' }} />} title="Le but.">
+        Traverser le niveau jusqu’au portail. Chaque niveau terminé ouvre le suivant sur la carte.
+      </Rule>
+      <Rule pic={<Pic file="shared/ui/lotus" frames={10} frame={3} style={{ aspectRatio: '192 / 160' }} />} title="Le lotus de vigueur.">
+        Ses 3 pétales sont la santé du panda : un coup en retire un, une chute dans le vide aussi.
+      </Rule>
+      <Rule pic={<span className="rule-lives">{Array.from({ length: 3 }, (_, i) => <Pic key={i} file="shared/ui/lotus" frames={10} frame={3} style={{ aspectRatio: '192 / 160' }} />)}</span>}
+        title="Les lotus du niveau.">
+        Chaque niveau en donne {lives} (les petits lotus du haut de l’écran). Quand le grand lotus n’a plus de pétale, un
+        lotus est perdu et le panda repart de la dernière balise. Le dernier perdu, le niveau recommence depuis le début.
+        En mode assisté, pas de limite.
+      </Rule>
+      <Rule pic={<Pic file="shared/objects/checkpoint" frames={9} frame={8} style={{ aspectRatio: '192 / 256' }} />} title="Les balises.">
+        Le panda les allume en passant : c’est de là qu’il repart après un lotus perdu ou une chute.
+      </Rule>
+      <Rule pic={<Pic file="shared/objects/firefly" frames={12} />} title="Les lucioles.">
+        À ramasser tout le long du chemin ; la carte garde le meilleur score de chaque niveau.
+      </Rule>
+      <Rule pic={<Pic file="shared/objects/fragment" frames={18} />} title="Les fragments de lanterne.">
+        Trois par niveau, souvent hors du chemin : en haut d’une liane, au bout d’un détour, dans un coffre ou derrière un
+        passage secret.
+      </Rule>
+      <Rule pic={<Pic file="shared/objects/chest" frames={9} style={{ aspectRatio: '192 / 200' }} />} title="Les passages secrets.">
+        Un mur fissuré s’effrite à l’onde de la lanterne ; la terre fissurée se brise en roulade, quand la boule est dorée.
+      </Rule>
+      <Rule pic={<Pic file="shared/ui/ui_lantern" frames={3} frame={1} />} title="La lanterne.">
+        Son onde calme les ennemis proches quelques secondes, actionne les leviers et les relais, effrite les murs
+        fissurés. Elle se recharge entre deux ondes (l’anneau autour de son bouton).
+      </Rule>
+      <Rule pic={<Pic file="shared/ui/ui_power" frames={6} frame={1} />} title="Les planés.">
+        Saut tenu en descendant : le panda plane. Dans les premiers niveaux, les planés sont comptés (les plumes du haut).
+      </Rule>
+      <Rule pic={<Pic file="shared/ui/sylv_portrait" style={{ aspectRatio: '460 / 420' }} />} title="Les ennemis et les gardiens.">
+        On ne détruit jamais personne : on évite les ennemis, on les calme à la lanterne ou en roulade rapide. Une consigne
+        s’affiche la première fois qu’on en croise un. Les gardiens et mini-gardiens s’apaisent : esquiver leurs gestes,
+        puis la lanterne au bon moment.
+      </Rule>
+      <Rule pic={<span className="rule-lives">{[0, 2, 4].map(f => <Pic key={f} file="shared/ui/ui_dist" frames={6} frame={f} style={{ aspectRatio: '110 / 120' }} />)}</span>}
+        title="Les distinctions.">
+        Trois par niveau : le terminer, trouver ses 3 fragments, et le défi de le finir sans un dégât. Pour un gardien :
+        l’apaiser, au plus un dégât, et sans dégât.
+      </Rule>
+    </ul>
+  );
+}

@@ -6,11 +6,13 @@ import { computeStats } from '../game/stats';
 import { hud, useHud } from '../game/store';
 import { startTraining } from '../game/training';
 import { saveTuning, tuning } from '../game/tuning';
+import { forgetTempAssist } from '../game/assist';
 import { reopenWelcome } from '../game/welcome';
 import { Card } from './Card';
 import { Dialog, Notice, Section, Toggle } from './Controls';
 import { useToast } from './useToast';
 import { HowToPlay } from './HowToPlay';
+import { Rules } from './Rules';
 import { FullscreenCheck, InstallButton, InstallIosHint } from './Install';
 import { BackupSection } from './settings/BackupSection';
 import { ReminderSection } from './settings/ReminderSection';
@@ -140,6 +142,7 @@ function SoundTab() {
 function AssistSection() {
   const [on, setOn] = useState(tuning.assisted);
   const change = (v: boolean) => {
+    forgetTempAssist();
     tuning.assisted = v; saveTuning(); setOn(v);
     // En plein niveau : le compteur de lotus apparaît ou disparaît tout de suite.
     hud.set({ lotusMax: v ? 0 : tuning.lives });
@@ -171,6 +174,9 @@ function GameTab({ onTuning }: { onTuning: () => void }) {
         <div className="row"><InstallButton /></div>
       </Section>
       <AssistSection />
+      <Section title="Règles du jeu">
+        <Rules />
+      </Section>
       <Section title="Comment jouer">
         <HowToPlay />
       </Section>
