@@ -36,12 +36,12 @@ export function buildW0305() {
   // C. Balise. Une plateforme plonge vers l'atelier du bas : le coffre du fragment 1 est au fond, à gauche.
   deck(24, 36, 6);
   b.add('checkpoint', 25.5 * TILE, top(6));
-  b.add('branchotin', 31 * TILE, top(6), { minX: 28 * TILE, maxX: 34 * TILE });
+  b.add('beetle', 31 * TILE, top(6), { minX: 29 * TILE, maxX: 34 * TILE });
   lift(38.5, top(6), 6 * TILE, 7, 0);
   deck(40, 52, 12);
   b.add('chest', 41 * TILE, top(12), { reward: 'fragment', index: 0 });
   b.fireflies(43, 47, top(12) - 30);
-  b.add('snail', 47 * TILE, top(12), { minX: 44 * TILE, maxX: 50 * TILE });
+  b.add('paperbird', 47 * TILE, top(12), { minX: 43 * TILE, maxX: 50 * TILE });
 
   // D. Échelle vers le plancher du milieu (balise). Deux plateformes en opposition : quand l'une est en haut, l'autre
   // est en bas ; on passe de la première à la seconde, qui monte au sommet.
@@ -53,10 +53,10 @@ export function buildW0305() {
   lift(68.5, top(7), -3 * TILE, 5, 0, 0);
   lift(70.8, top(6), -4 * TILE, 5, 0.5);
 
-  // E. Plancher du sommet : fragment 2 gardé par un Branchotin. On redescend en sautant.
+  // E. Plancher du sommet : fragment 2 gardé par un ballotin de vent. On redescend en sautant.
   deck(73, 90, 2);
   b.add('checkpoint', 74.5 * TILE, top(2));
-  b.add('branchotin', 81 * TILE, top(2), { minX: 78 * TILE, maxX: 86 * TILE });
+  b.add('windbag', 81 * TILE, top(2));
   b.add('fragment', 87.5 * TILE, top(2) - 40, { index: 1 });
   b.fireflies(75, 78, top(2) - 30);
 

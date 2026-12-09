@@ -71,6 +71,21 @@ const ANIMS: [string, string, number[], number, boolean][] = [
   ['spider_shelter', 'spider_shelter', range(0, 3), 9, false],
   ['spider_drop', 'spider_hang', [1, 2, 3], 16, false],
   ['spider_climb', 'spider_hang', [4, 5, 0], 3.2, false],
+  // Chapitre 1 du village. Poupon-poulie : il se balance au bout de sa corde, d'un côté puis de l'autre. Scarabée de
+  // cuivre : marche rapide. Oiseau de papier : vol. Ballotin de vent : il se gonfle, souffle, puis se dégonfle.
+  ['poupon_idle', 'poupon_idle', range(0, 3), 5, true],
+  ['poupon_shelter', 'poupon_shelter', range(0, 3), 7, false],
+  ['poupon_swing', 'poupon_swing', [0, 1, 2, 3, 4, 5, 4, 3, 2, 1], 9, true],
+  ['beetle_idle', 'beetle_idle', range(0, 3), 6, true],
+  ['beetle_shelter', 'beetle_shelter', range(0, 3), 9, false],
+  ['beetle_walk', 'beetle_move', range(0, 5), 16, true],
+  ['paperbird_idle', 'paperbird_idle', range(0, 3), 6, true],
+  ['paperbird_shelter', 'paperbird_shelter', range(0, 3), 8, false],
+  ['paperbird_fly', 'paperbird_move', range(0, 5), 12, true],
+  ['windbag_idle', 'windbag_idle', range(0, 3), 5, true],
+  ['windbag_shelter', 'windbag_shelter', range(0, 3), 7, false],
+  ['windbag_inflate', 'windbag_move', [0, 1, 2], 3.75, false],
+  ['windbag_blow', 'windbag_move', [3, 4], 6, true],
   ['snail_crawl', 'snail', range(0, 3), 5, true],
   ['snail_hide', 'snail', [4, 5, 6], 9, false],
 

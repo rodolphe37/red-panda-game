@@ -40,7 +40,7 @@ export function buildW0304() {
   const l2 = lift(38.7, top(6), -4 * TILE, 6);
   relay(25.5, top(6), l2);
   relay(34, top(6), l2);
-  b.add('branchotin', 29.5 * TILE, top(6), { minX: 27 * TILE, maxX: 32 * TILE });
+  b.add('beetle', 29.5 * TILE, top(6), { minX: 27 * TILE, maxX: 32 * TILE });
 
   // C. Sommet de la tour (balise). Au bout, un plané vers la planche du fragment 1 ; l'échelle redescend.
   deck(41, 55, 2);
@@ -53,7 +53,7 @@ export function buildW0304() {
   // D. Plancher du milieu. Un levier haut perché pour la nacelle.
   deck(54, 76, 8);
   b.add('checkpoint', 59 * TILE, top(8));
-  b.add('snail', 66 * TILE, top(8), { minX: 63 * TILE, maxX: 68 * TILE });
+  b.add('windbag', 66 * TILE, top(8));
   const n1 = nacelle(77.6, top(8), 6 * TILE, 150, 7);
   highLever(72, top(8) - 114, n1);
   b.arc(78, 84, top(8) - 60, 20);
@@ -64,7 +64,7 @@ export function buildW0304() {
   const l3 = lift(102.5, top(8), -5 * TILE, 6);
   relay(90, top(8), l3);
   relay(97.5, top(8), l3);
-  b.add('branchotin', 94 * TILE, top(8), { minX: 92 * TILE, maxX: 96 * TILE });
+  b.add('puppet', 94 * TILE, top(8));
 
   // F. Plancher haut : coffre du fragment 2 ; au bout, un plané vers la planche du fragment 3, puis on descend.
   deck(104, 118, 3);

@@ -19,6 +19,8 @@ export function buildW0307() {
     b.add('fragile', x, top(row), { kind: 1 });
     return x;
   };
+  /** Dalle basculante (P12) au milieu du vide qui suit un plancher fini en colonne `end`. */
+  const tiltAfter = (end: number, row: number) => b.add('tilt', (end + 1) * TILE + 96, top(row));
   const rope = (col: number, topY: number, h: number) => b.add('vine', col * TILE, topY, { kind: 0, h });
   const ladder = (col: number, topY: number, h: number) => b.add('vine', col * TILE, topY, { kind: 1, h });
 
@@ -28,20 +30,20 @@ export function buildW0307() {
   b.fireflies(4, 8, top(10) - 30);
   bridgeAfter(12, 10);
 
-  // B. Balise. Trois ponts, entre de petits planchers.
+  // B. Balise. Un pont, puis deux dalles basculantes, entre de petits planchers.
   deck(17, 26, 10);
   b.add('checkpoint', 19 * TILE, top(10));
   b.fireflies(21, 25, top(10) - 30);
   bridgeAfter(26, 10);
   deck(31, 32, 10);
-  bridgeAfter(32, 10);
+  tiltAfter(32, 10);
   deck(37, 38, 10);
-  bridgeAfter(38, 10);
+  tiltAfter(38, 10);
 
   // C. Balise. Une corde monte vers un pont haut : le fragment 1 est sur le petit plancher au bout.
   deck(43, 56, 10);
   b.add('checkpoint', 44.5 * TILE, top(10));
-  b.add('branchotin', 46 * TILE, top(10), { minX: 44 * TILE, maxX: 48 * TILE });
+  b.add('beetle', 53 * TILE, top(10), { minX: 51.5 * TILE, maxX: 55 * TILE });
   beam(49, 51, 1);
   rope(50, top(2), top(10) - top(2) - 10);
   b.add('fragile', 2535, top(5), { kind: 1 });
@@ -57,7 +59,7 @@ export function buildW0307() {
   // E. Balise. Deux ponts : le fragment 2 au-dessus du second, d'un saut sans s'arrêter.
   deck(67, 84, 5);
   b.add('checkpoint', 68.5 * TILE, top(5));
-  b.add('branchotin', 77 * TILE, top(5), { minX: 73 * TILE, maxX: 81 * TILE });
+  b.add('paperbird', 77 * TILE, top(5), { minX: 73 * TILE, maxX: 81 * TILE });
   bridgeAfter(84, 5);
   deck(89, 90, 5);
   const x2 = bridgeAfter(90, 5);
@@ -70,7 +72,7 @@ export function buildW0307() {
   ladder(111.5, top(5), 5 * TILE);
   deck(98, 116, 10);
   b.add('chest', 100 * TILE, top(10), { reward: 'fragment', index: 2 });
-  b.add('snail', 106 * TILE, top(10), { minX: 103 * TILE, maxX: 109 * TILE });
+  b.add('windbag', 106 * TILE, top(10));
   bridgeAfter(116, 10);
 
   // G. Portail.

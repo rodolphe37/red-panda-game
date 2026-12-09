@@ -37,7 +37,7 @@ export function buildW0306() {
 
   // C. Balise. Une fleur au bout du plancher : le rebond appuyé porte jusqu'au grenier 2.
   b.add('checkpoint', 36.5 * TILE, top(10));
-  b.add('snail', 41 * TILE, top(10), { minX: 38.5 * TILE, maxX: 44 * TILE });
+  b.add('windbag', 41 * TILE, top(10));
   b.add('flower', 47 * TILE, top(10));
   b.arc(47, 51, top(6) - 40, 50);
 
@@ -59,7 +59,7 @@ export function buildW0306() {
   // E. Dehors, au niveau des toits (balise). Une échelle redescend au grenier 3.
   deck(73, 90, 3);
   b.add('checkpoint', 74.5 * TILE, top(3));
-  b.add('branchotin', 82 * TILE, top(3), { minX: 78 * TILE, maxX: 87 * TILE });
+  b.add('paperbird', 82 * TILE, top(3), { minX: 78 * TILE, maxX: 87 * TILE });
   b.fireflies(77, 80, top(3) - 30);
   ladder(91.5, top(3), 7 * TILE);
 
@@ -77,7 +77,7 @@ export function buildW0306() {
   b.block(114, 114, 4, 7);
   const door2 = b.door(114, 10);
   b.add('lever', 102 * TILE, top(6), { target: door2.id });
-  b.add('snail', 109 * TILE, top(10), { minX: 107.5 * TILE, maxX: 112 * TILE });
+  b.add('beetle', 109 * TILE, top(10), { minX: 107.5 * TILE, maxX: 112 * TILE });
   pot(101, 10, 5);
 
   // G. Sortie, portail.

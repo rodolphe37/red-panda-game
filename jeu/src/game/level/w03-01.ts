@@ -2,7 +2,7 @@
 // Le village est bâti dans les arbres : le sol est fait de planchers suspendus, le vide est dessous.
 // Déroulé : plancher d'entrée → saut → ennemi → planches montantes → balise et coffre → planches fragiles
 // → ennemi → plateforme suspendue qui monte → balise → descente → ennemi → dernier saut → portail.
-// Ennemis : le Branchotin de la forêt, en attendant ceux du village (EN09 à EN12, pas encore générés).
+// Ennemi : le scarabée de cuivre (EN10), qui file d'un bout à l'autre de sa patrouille.
 import { LevelBuilder } from './builder';
 import { TILE } from './types';
 
@@ -19,7 +19,7 @@ export function buildW0301() {
   b.fireflies(5, 10, top(10) - 30);
   b.arc(16, 19, top(10) - 40, 48);
   deck(19, 28, 10);
-  b.add('branchotin', 24 * TILE, top(10), { minX: 20.5 * TILE, maxX: 27.5 * TILE });
+  b.add('beetle', 24 * TILE, top(10), { minX: 22.5 * TILE, maxX: 27 * TILE });
 
   // B. Planches qui montent vers la terrasse.
   b.plank(29.5, 3, top(10) - 34);
@@ -40,7 +40,7 @@ export function buildW0301() {
   b.add('fragile', 2632, top(8) + 16);
   b.add('fragile', 2788, top(8) + 32);
   deck(60, 72, 9);
-  b.add('branchotin', 66 * TILE, top(9), { minX: 62 * TILE, maxX: 71 * TILE });
+  b.add('beetle', 66 * TILE, top(9), { minX: 63.5 * TILE, maxX: 71 * TILE });
   b.fireflies(61, 64, top(9) - 30);
 
   // D. Plateforme suspendue à ses cordes : elle monte jusqu'à la terrasse haute.
@@ -56,7 +56,7 @@ export function buildW0301() {
   b.plank(91.5, 2.5, top(5) + 44);
   b.plank(95.5, 2.5, top(5) + 100);
   deck(99, 112, 8);
-  b.add('branchotin', 106 * TILE, top(8), { minX: 101 * TILE, maxX: 111 * TILE });
+  b.add('beetle', 106 * TILE, top(8), { minX: 102.5 * TILE, maxX: 111 * TILE });
 
   // F. Dernier saut. Le fragment 3 est dans un coffre, sur une planche haute.
   b.arc(112, 115, top(8) - 40, 48);

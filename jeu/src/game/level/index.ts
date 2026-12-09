@@ -188,7 +188,7 @@ export const WORLDS = [
   { n: 10, name: 'Sanctuaire des lanternes perdues', map: 'map_w10' },
 ] as const;
 
-/** Ambiance des chapitres d'un monde (guide § 8.4), dans l'ordre ; les chapitres 3 à 5 ne sont pas encore construits. */
+/** Ambiance des chapitres d'un monde (guide § 8.4), dans l'ordre ; les chapitres 3 à 5 sont en réserve (objectif de 200 niveaux, 2 chapitres par monde). */
 export const CHAPTERS = ['Jour', 'Crépuscule'] as const;
 
 /** Numéro du niveau dans son monde : 1 à 50 (W02-11 est le niveau 11). */

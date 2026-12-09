@@ -475,3 +475,40 @@ SHEETS.push(
 IMAGES.push(
   { key: 'mg07_portrait', src: EN + 'MG07-J_grand-poupon-poulie_portrait_v2.png', height: 420, pack: 'dom', out: 'shared/ui/mg07_portrait' },
 );
+
+// Chapitre 1 du village perché (W03-01 à W03-09, guide § 12.16 et § 12.19). Planche A : 0 face, 1 profil, 2–5 attente,
+// 6–9 abri. Les voiles presque transparents (opacité < 40) qui entourent les sprites sont effacés (`alphaFloor`).
+const EN09A = EN + 'EN09_poupon-poulie_A_face-profil-attente-abri_10_v2.png';
+const EN09B = EN + 'EN09_poupon-poulie_B_balancement_6_v2_images-5-6-a-intervertir.png';
+/** Poupon-poulie (EN09) : pendu à sa poulie, chaque image calée sur elle (`alignX: 'top'`). Planche B (balancement) :
+ *  dessinée 1,45 fois plus grande que la A, et ses images 5 et 6 se jouent dans l'ordre inverse. */
+const pp = (key, src, pick, scale, fps, loop) => ({
+  key, src, out: 'characters/enemies/' + key, pick, cell: [260, 270], anchor: 'top', topY: 4, alignX: 'top',
+  minArea: 8000, alphaFloor: 40, scale, meta: { fps, loop },
+});
+const EN10A = EN + 'EN10_scarabee-cuivre_A_face-profil-attente-abri_10_v2_voile-a-couper.png', EN10B = EN + 'EN10_scarabee-cuivre_B_marche-rapide_6_v2.png';
+const EN11A = EN + 'EN11_oiseau-papier_A_face-profil-attente-abri_10_v2_voile-a-couper.png', EN11B = EN + 'EN11_oiseau-papier_B_vol_6_v2.png';
+const EN12A = EN + 'EN12_ballotin-vent_A_face-profil-attente-abri_10_v2.png', EN12B = EN + 'EN12_ballotin-vent_B_gonfle-souffle_6_v2.png';
+const VEIL = { alphaFloor: 40 };
+SHEETS.push(
+  pp('poupon_idle', EN09A, [2, 3, 4, 5], 0.85, 5, true),
+  pp('poupon_shelter', EN09A, [6, 7, 8, 9], 0.85, 7, false),
+  pp('poupon_swing', EN09B, [0, 1, 2, 3, 5, 4], 0.85 / 1.45, 8, true),
+  // Scarabée de cuivre (EN10) : sa marche (B) est dessinée un peu plus petite que l'attente (aire 0,82).
+  ...enemy('beetle', EN10A, EN10B, [200, 150], 0.5, 0.55, 14, VEIL, VEIL),
+  // Oiseau de papier (EN11) : vol (B) dessiné plus petit que la planche A (aire 0,65).
+  ...enemy('paperbird', EN11A, EN11B, [200, 170], 0.46, 0.57, 12, VEIL, VEIL),
+  // Ballotin de vent (EN12) : planche B, il se gonfle (0–2), souffle (3–4), revient (5).
+  ...enemy('windbag', EN12A, EN12B, [200, 190], 0.54, 0.565, 8, VEIL, { ...VEIL, meta: { fps: 8, loop: false } }),
+);
+// Pièges du village (P11 + P12 + P13) : caisse du chariot et une roue (le jeu fait tourner la roue, ses quatre images
+// sont identiques), dalle basculante (dessinée penchée de 10° ; le jeu la tourne autour de son disque de bronze, le pivot
+// seul est posé dessus) et grande roue dentée. Aucun rail n'est dessiné : le jeu les trace.
+const P1X = OB + 'P11-P12-P13_chariot-dalle-basculante-roue-dentee_12_v2_voile-a-couper.png';
+IMAGES.push(
+  { key: 'vg_cart', src: P1X, crop: { left: 463, top: 64, width: 356, height: 195 }, alphaFloor: 40, height: 98, out: w3 + 'cart' },
+  { key: 'vg_cart_wheel', src: P1X, crop: { left: 845, top: 79, width: 185, height: 185 }, alphaFloor: 40, height: 46, out: w3 + 'cart_wheel' },
+  { key: 'vg_tilt', src: P1X, crop: { left: 309, top: 310, width: 636, height: 246 }, alphaFloor: 40, height: 123, out: w3 + 'tilt' },
+  { key: 'vg_tilt_pivot', src: P1X, crop: { left: 1072, top: 396, width: 200, height: 154 }, alphaFloor: 40, height: 77, out: w3 + 'tilt_pivot' },
+  { key: 'vg_bigwheel', src: P1X, crop: { left: 140, top: 590, width: 308, height: 304 }, alphaFloor: 40, height: 152, out: w3 + 'bigwheel' },
+);

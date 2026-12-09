@@ -35,10 +35,10 @@ export function buildW0309() {
   highLever(9, top(10) - 120, l1);
   gear(12.4, top(3), 0.7, true);
 
-  // B. Balise, Branchotin, puis deux ponts de cordes.
+  // B. Balise, scarabée de cuivre, puis deux ponts de cordes.
   deck(17, 30, 6);
   b.add('checkpoint', 18.5 * TILE, top(6));
-  b.add('branchotin', 25 * TILE, top(6), { minX: 22 * TILE, maxX: 28 * TILE });
+  b.add('beetle', 25 * TILE, top(6), { minX: 22 * TILE, maxX: 28 * TILE });
   bridgeAfter(30, 6);
   deck(35, 36, 6);
   bridgeAfter(36, 6);
@@ -54,14 +54,14 @@ export function buildW0309() {
   ladder(49, top(6), 5 * TILE);
   deck(40, 57, 11);
   b.add('chest', 55 * TILE, top(11), { reward: 'fragment', index: 0 });
-  b.add('snail', 44.5 * TILE, top(11), { minX: 42 * TILE, maxX: 47 * TILE });
+  b.add('paperbird', 54 * TILE, top(11), { minX: 51 * TILE, maxX: 56.5 * TILE });
   b.fireflies(51, 54, top(11) - 30);
   gear(53, top(8), 0.8);
 
   // D. Le sommet (balise). Une vague de trois plateformes de l'horloger redescend vers le grand atelier.
   deck(61, 75, 2);
   b.add('checkpoint', 62.5 * TILE, top(2));
-  b.add('branchotin', 69 * TILE, top(2), { minX: 66 * TILE, maxX: 72 * TILE });
+  b.add('windbag', 69 * TILE, top(2));
   b.fireflies(63, 65, top(2) - 30);
   lift(77.6, top(2), 6 * TILE, 6, 0);
   lift(80.3, top(2), 6 * TILE, 6, 0.25);

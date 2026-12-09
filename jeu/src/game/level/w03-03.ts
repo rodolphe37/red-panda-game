@@ -1,9 +1,9 @@
 // W03-03 « Le marché suspendu » : chariots et chemins alternatifs (guide § 8.2).
-// Les nacelles du marché roulent seules sous leurs câbles. Deux fois, le chemin se dédouble : en haut, plus
-// difficile, un fragment ; en bas, plus sûr, des ennemis.
-// Déroulé : entrée, échelle vers l'allée haute (fragment 1) ou allée basse (Branchotin) → nacelle → balise →
+// Les chariots du marché (P11) roulent seuls sur leurs rails, les nacelles sous leurs câbles. Deux fois, le chemin se
+// dédouble : en haut, plus difficile, un fragment ; en bas, plus sûr, des ennemis.
+// Déroulé : entrée, échelle vers l'allée haute (fragment 1) ou allée basse (scarabée) → chariot → balise →
 // corde vers les planches fragiles du haut (fragment 2) ou nacelle du bas → balise → nacelle qui monte au grenier
-// (coffre du fragment 3) → dernière nacelle → portail.
+// (coffre du fragment 3) → dernier chariot → portail.
 import { LevelBuilder } from './builder';
 import { TILE } from './types';
 
@@ -15,6 +15,8 @@ export function buildW0303() {
   const beam = (c0: number, c1: number, row: number) => b.block(c0, c1, row, row);
   const nacelle = (col: number, y: number, dx: number, dy: number, period: number, h?: number) =>
     b.add('mover', col * TILE, y, { kind: 4, dx, dy, period, h });
+  /** Chariot sur son rail : il roule seul d'un bout à l'autre. */
+  const cart = (col: number, y: number, dx: number, period: number) => b.add('mover', col * TILE, y, { kind: 5, dx, dy: 0, period });
   const ladder = (col: number, topY: number, h: number) => b.add('vine', col * TILE, topY, { kind: 1, h });
   const rope = (col: number, topY: number, h: number) => b.add('vine', col * TILE, topY, { kind: 0, h });
   const item = (col: number, row: number, frame: number, flip = false) => b.add('decor', col * TILE, top(row), { sheet: 'vg_item', frame, flip });
@@ -26,23 +28,23 @@ export function buildW0303() {
   item(7, 10, 1);
   ladder(15.5, top(5), 5 * TILE);
 
-  // B. Allée haute : fragment 1 au bout. Allée basse : un Branchotin entre les étals, un coffre de lucioles.
+  // B. Allée haute : fragment 1 au bout. Allée basse : un scarabée de cuivre entre les étals, un coffre de lucioles.
   deck(16, 28, 5);
   b.fireflies(18, 24, top(5) - 30);
   b.add('fragment', 27.3 * TILE, top(5) - 40, { index: 0 });
   deck(20, 37, 10);
-  b.add('branchotin', 24 * TILE, top(10), { minX: 21 * TILE, maxX: 27 * TILE });
+  b.add('beetle', 26 * TILE, top(10), { minX: 23.5 * TILE, maxX: 30 * TILE });
   b.add('chest', 35 * TILE, top(10), { reward: 'fireflies' });
   item(21, 10, 3);
 
-  // C. Première nacelle : elle roule seule, on monte quand elle arrive.
-  nacelle(39.8, top(10), 6.5 * TILE, 0, 6, 150);
+  // C. Premier chariot : il roule seul, on monte quand il arrive.
+  cart(39.52, top(10), 7.04 * TILE, 6);
   b.arc(40, 46, top(10) - 60, 20);
 
   // D. Balise. En haut, une corde puis trois planches fragiles (fragment 2) ; en bas, une seconde nacelle.
   deck(48, 64, 10);
   b.add('checkpoint', 49.5 * TILE, top(10));
-  b.add('snail', 61 * TILE, top(10), { minX: 59 * TILE, maxX: 63.5 * TILE });
+  b.add('windbag', 61 * TILE, top(10));
   item(62, 10, 5, true);
   beam(55, 58, 1);
   rope(57, top(2), top(10) - top(2) - 10);
@@ -62,10 +64,10 @@ export function buildW0303() {
   deck(90, 96, 4);
   b.add('chest', 94 * TILE, top(4), { reward: 'fragment', index: 2 });
   b.fireflies(91, 93, top(4) - 30, 'gold');
-  b.add('branchotin', 96 * TILE, top(10), { minX: 92 * TILE, maxX: 99 * TILE });
+  b.add('paperbird', 96 * TILE, top(10), { minX: 92 * TILE, maxX: 99 * TILE });
 
-  // F. Dernière nacelle, portail.
-  nacelle(102.6, top(10), 8 * TILE, 0, 7, 160);
+  // F. Dernier chariot, portail.
+  cart(102.33, top(10), 8.54 * TILE, 7);
   b.arc(103, 110, top(10) - 60, 20);
   deck(113, 131, 10);
   b.add('checkpoint', 115 * TILE, top(10));

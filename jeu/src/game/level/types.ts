@@ -20,7 +20,7 @@ export type EntityType =
   | 'firefly' | 'gold' | 'fragment' | 'checkpoint' | 'flower' | 'roncebulle' | 'exit'
   | 'branchotin' | 'chest' | 'mover' | 'fragile' | 'lumi' | 'lever' | 'door'
   | 'sign' | 'hint' | 'decor' | 'animal' | 'water' | 'relay'
-  | 'eclatillon' | 'crab' | 'shade' | 'top' | 'slug' | 'mole' | 'hog' | 'crow' | 'squirrel' | 'spider' | 'snail' | 'slab' | 'seal' | 'spikes' | 'vine' | 'wind' | 'crate' | 'prism' | 'bridge' | 'crusher' | 'cog';
+  | 'eclatillon' | 'crab' | 'shade' | 'top' | 'slug' | 'mole' | 'hog' | 'crow' | 'squirrel' | 'spider' | 'puppet' | 'beetle' | 'paperbird' | 'windbag' | 'tilt' | 'snail' | 'slab' | 'seal' | 'spikes' | 'vine' | 'wind' | 'crate' | 'prism' | 'bridge' | 'crusher' | 'cog';
 
 export type EntityDef = {
   id: string;
@@ -34,7 +34,11 @@ export type EntityDef = {
    * (`mole`) : le terrain où elle suit le panda sous le sol. Hérisson-bogues (`hog`) : les deux bouts de sa roulade.
    * Corbeau-brindilles (`crow`) : `x` sa souche, les bouts de son piqué. Écureuil à ressort (`squirrel`) : `x` son poste.
    * Araignée de laiton (`spider`) : `x` son fil, `y` le plancher sous elle, `h` (facultatif) la hauteur de la poutre où
-   * son fil s'attache (sinon, le haut du niveau). */
+   * son fil s'attache (sinon, le haut du niveau). Poupon-poulie (`puppet`) : `x` sa corde, `y` le plancher sous lui, `h`
+   * (facultatif) la hauteur de la poutre où sa corde s'attache, `phase` (0 à 1) où il en est de sa descente au départ.
+   * Scarabée de cuivre (`beetle`) : sa patrouille. Oiseau de papier (`paperbird`) : les deux bouts de son vol ; il part
+   * de `maxX` (de `minX` avec `flip`). Ballotin de vent (`windbag`) : `x` son poste ; il souffle vers la gauche (vers la
+   * droite avec `flip`). */
   minX?: number;
   maxX?: number;
   /** Fragment : numéro 0 à 2. */

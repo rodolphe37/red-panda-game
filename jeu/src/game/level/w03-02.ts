@@ -33,13 +33,14 @@ export function buildW0302() {
   beam(15, 17, 2);
   const l1 = lift(16.5, top(10), -4 * TILE, 2);
   lever(11.5, top(10), l1);
+  // La grande roue du mécanisme (P13), à moitié dans le plancher : elle tourne quand la poulie est en marche.
+  b.add('decor', 13.7 * TILE, top(10) - 12, { sheet: 'vg_bigwheel', scale: 1.4, target: l1.id });
   for (let y = top(10) - 60; y > top(6); y -= 50) b.add('firefly', mid(16), y);
 
-  // B. L'atelier : balise, roues dentées sous la poutre, Branchotin. Un levier pour la nacelle.
+  // B. L'atelier : balise, un Poupon-poulie. Un levier pour la nacelle.
   deck(18, 33, 6);
   b.add('checkpoint', 19.5 * TILE, top(6));
-  gear(15.3, top(3), 0.8);
-  b.add('branchotin', 26 * TILE, top(6), { minX: 22 * TILE, maxX: 30 * TILE });
+  b.add('puppet', 26 * TILE, top(6));
   b.add('chest', 24 * TILE, top(6), { reward: 'fireflies' });
   const n1 = nacelle(35.3, top(6), 5.5 * TILE, 160, 7);
   lever(31.5, top(6), n1);
@@ -57,11 +58,11 @@ export function buildW0302() {
   // D. Plancher bas (on y saute), balise. Levier, seconde poulie vers le plancher haut.
   deck(59, 75, 10);
   b.add('checkpoint', 61.5 * TILE, top(10));
-  b.add('branchotin', 67 * TILE, top(10), { minX: 63 * TILE, maxX: 71 * TILE });
+  b.add('beetle', 68 * TILE, top(10), { minX: 65 * TILE, maxX: 71 * TILE });
   beam(76, 79, 1);
   const l2 = lift(77.5, top(10), -5 * TILE, 1, 7);
   lever(73.5, top(10), l2);
-  gear(78.8, top(2), 0.9);
+  b.add('decor', 75.2 * TILE, top(10) - 12, { sheet: 'vg_bigwheel', scale: 1.4, flip: true, target: l2.id });
   for (let y = top(10) - 60; y > top(5); y -= 50) b.add('firefly', mid(77), y);
 
   // E. Plancher haut. Une corde pend de la poutre : en haut, un saut vers la planche du fragment 2.
@@ -89,7 +90,7 @@ export function buildW0302() {
 
   // H. Dernier plancher, portail.
   deck(124, 141, 5);
-  b.add('branchotin', 130 * TILE, top(5), { minX: 127 * TILE, maxX: 133 * TILE });
+  b.add('puppet', 130 * TILE, top(5), { phase: 0.5 });
   b.fireflies(127, 131, top(5) - 30);
   b.add('exit', 137 * TILE, top(5));
 

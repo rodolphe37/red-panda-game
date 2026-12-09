@@ -2,7 +2,7 @@
 // On court sur les toits au soleil couchant : de grands vides à planer d'un toit à l'autre, une marche d'où l'on
 // retombe en boule pour traverser le mur fissuré sous une maison, des fleurs pour remonter sur les toits hauts.
 // Déroulé : toit de départ, plané → balise, marche et roulade sous la maison → balise, fleur vers le toit haut,
-// seconde fleur vers la cheminée du fragment 1 → grand plané → balise, Branchotin, niche fissurée au pied du toit
+// seconde fleur vers la cheminée du fragment 1 → grand plané → balise, scarabée, niche fissurée au pied du toit
 // (fragment 2, en roulade vers la gauche) → balise, fleur vers le dernier toit → plané au-dessus de la planche du
 // fragment 3 → portail.
 import { LevelBuilder } from './builder';
@@ -45,10 +45,10 @@ export function buildW0308() {
   // D. Grand plané vers le toit bas.
   b.arc(65, 69, top(5) + 20, 50);
 
-  // E. Balise, Branchotin. Au pied du toit, une niche fermée de terre fissurée : en roulade vers la gauche (fragment 2).
+  // E. Balise, scarabée de cuivre. Au pied du toit, une niche fermée de terre fissurée : en roulade vers la gauche (fragment 2).
   b.block(70, 84, 8, 10);
   b.add('checkpoint', 71.5 * TILE, top(8));
-  b.add('branchotin', 77 * TILE, top(8), { minX: 74 * TILE, maxX: 81 * TILE });
+  b.add('beetle', 77 * TILE, top(8), { minX: 74.5 * TILE, maxX: 81 * TILE });
   b.clear(80, 84, 9, 9);
   b.block(84, 84, 9, 9, BREAKABLE);
   b.shade(80, 84, 9, 9);
@@ -58,7 +58,7 @@ export function buildW0308() {
   // F. Balise. Une fleur au bout du toit bas : elle porte au dernier toit, seul chemin vers le portail.
   deck(85, 113, 10);
   b.add('checkpoint', 87 * TILE, top(10));
-  b.add('snail', 100 * TILE, top(10), { minX: 96 * TILE, maxX: 104 * TILE });
+  b.add('windbag', 100 * TILE, top(10));
   b.fireflies(90, 94, top(10) - 30);
   b.add('flower', 112 * TILE, top(10));
 

@@ -7,7 +7,7 @@ import { BREAKABLE, DOOR, EMPTY, SECRET, SOLID, TILE, type EntityDef, type Level
 import { overlaps, World } from '../physics';
 import { LOW_H, Player, type Vine, type Wind } from '../player';
 import type { CaveFoe } from '../save';
-import { glideKnown, markGlideKnown, markShellKnown, markVineKnown, markPushKnown, markSpringKnown, markDropKnown, dropKnown, markPrismKnown, prismKnown, markCrusherKnown, crusherKnown, foeKnown, markFoeKnown, jellyKnown, markJellyKnown, linkKnown, markLinkKnown, markTrained, markWindKnown, pushKnown, recordResult, shellKnown, springKnown, vineKnown, windKnown } from '../save';
+import { glideKnown, markGlideKnown, markShellKnown, markVineKnown, markPushKnown, markSpringKnown, markDropKnown, dropKnown, markPrismKnown, prismKnown, markCrusherKnown, crusherKnown, markTiltKnown, tiltKnown, foeKnown, markFoeKnown, jellyKnown, markJellyKnown, linkKnown, markLinkKnown, markTrained, markWindKnown, pushKnown, recordResult, shellKnown, springKnown, vineKnown, windKnown } from '../save';
 import { commands, hud } from '../store';
 import { eff, tuning } from '../tuning';
 import { acceptAssist, clearStuck, declineAssist, endTempAssist, lotusLost, shouldOfferAssist, tempAssistLevel } from '../assist';
@@ -196,6 +196,8 @@ const FOOT: Record<string, [number, number]> = {
   vg_ornament: [4 / 236, 0.42], vg_fg: [4 / 264, 0.8],
   // Roues dentées et poulies du décor : accrochées par le haut, elles tournent.
   vg_gear: [4 / 240, 0.5], vg_pulley: [4 / 240, 0.5],
+  // Grande roue de mécanisme (P13) : posée par son milieu, elle tourne d'un bloc.
+  vg_bigwheel: [0.5, 1],
 };
 /** Pointes dangereuses : boîte de contact (u), plus petite que le dessin pour rester juste. */
 const SPIKE_W = 30, SPIKE_H = 34;
@@ -206,6 +208,10 @@ type MoverKind = {
   /** Plateforme suspendue : écart des cordes au milieu (px de l'image). Nacelle : ligne de son crochet (px de l'image). */
   ropeX?: number; hook?: number;
 };
+/** Chariot (P11) : largeur de marche (u), ligne des essieux et du rail sous le dessus de la caisse (u), écart des roues au milieu (u). */
+const CART_W = 84, CART_AXLE = 45, CART_RAIL = 56, CART_WHEEL_X = 27;
+/** Chariot du village (P11) : sa caisse ; le dessus des planches est la ligne de marche. */
+const CART: MoverKind = { sheet: 'vg_cart', frame: 0, oy: 4 / 98, w: CART_W, scale: 1 };
 const MOVER_KINDS: MoverKind[] = [
   { sheet: 'isle', frame: 0, oy: 26 / 136, w: 70, scale: 0.9 },
   { sheet: 'isle', frame: 1, oy: 24 / 136, w: 116, scale: 0.9 },
@@ -221,7 +227,7 @@ type Flower = { def: EntityDef; sprite: Phaser.GameObjects.Sprite; cooldown: num
 /** Caisse à pousser : milieu de la base (x, y), dessus marchable (plateforme qui la suit). */
 type Crate = { def: EntityDef; x: number; y: number; vy: number; sprite: Phaser.GameObjects.Image; plat: Platform; pushed: number };
 type Enemy = {
-  kind: 'roncebulle' | 'branchotin' | 'eclatillon' | 'snail' | 'crab' | 'shade' | 'top' | 'slug' | 'mole' | 'hog' | 'crow' | 'squirrel' | 'spider'; def: EntityDef; sprite: Phaser.GameObjects.Sprite;
+  kind: 'roncebulle' | 'branchotin' | 'eclatillon' | 'snail' | 'crab' | 'shade' | 'top' | 'slug' | 'mole' | 'hog' | 'crow' | 'squirrel' | 'spider' | 'puppet' | 'beetle' | 'paperbird' | 'windbag'; def: EntityDef; sprite: Phaser.GameObjects.Sprite;
   x: number; prevX: number; dir: number;
   /** Éclatillon : hauteur du bond au-dessus du sol (u), et la même au pas précédent. Luciole d'ombre : hauteur de vol. */
   hop: number; prevHop: number;
@@ -234,9 +240,11 @@ type Enemy = {
   bounds?: number; thread?: Phaser.GameObjects.Rectangle;
 };
 /** Demi-largeur de la boîte de contact de chaque ennemi (u) : un carré posé sur sa ligne de sol, ou de vol. */
-const FOE_HALF: Record<Enemy['kind'], number> = { roncebulle: 17, snail: 16, branchotin: 15, eclatillon: 15, crab: 17, shade: 14, top: 15, slug: 14, mole: 17, hog: 16, crow: 14, squirrel: 15, spider: 17 };
+const FOE_HALF: Record<Enemy['kind'], number> = { roncebulle: 17, snail: 16, branchotin: 15, eclatillon: 15, crab: 17, shade: 14, top: 15, slug: 14, mole: 17, hog: 16, crow: 14, squirrel: 15, spider: 17, puppet: 16, beetle: 16, paperbird: 14, windbag: 16 };
 /** Ennemis (grottes, chapitres 2 de la forêt et du village) dont la consigne est écrite tant que le joueur n'en a pas passé deux. */
-const HINTED_FOES = ['crab', 'shade', 'top', 'slug', 'mole', 'hog', 'crow', 'squirrel', 'spider'] as const;
+const HINTED_FOES = ['crab', 'shade', 'top', 'slug', 'mole', 'hog', 'crow', 'squirrel', 'spider', 'puppet', 'beetle', 'paperbird', 'windbag'] as const;
+/** Planches des ennemis dont le nom de planche n'est pas celui de l'espèce. */
+const FOE_SHEET: Partial<Record<Enemy['kind'], string>> = { puppet: 'poupon' };
 const isHintedFoe = (k: Enemy['kind']): k is CaveFoe => (HINTED_FOES as readonly string[]).includes(k);
 const STEPS = ['step1', 'step2', 'step3'] as const;
 type Block = { col: number; row: number; sprite: Phaser.GameObjects.Image };
@@ -248,9 +256,16 @@ type Mover = {
   pulley?: Phaser.GameObjects.Sprite; block?: Phaser.GameObjects.Image; lines?: Phaser.GameObjects.Graphics;
   /** Arrêtée tant que son levier ou ses relais ne l'ont pas mise en marche. */
   asleep: boolean;
+  /** Chariot (P11) : ses deux roues, qui tournent quand il roule. */
+  wheels?: Phaser.GameObjects.Image[];
 };
 /** Roues dentées et poulies du décor : elles tournent. */
-type Spinner = { sprite: Phaser.GameObjects.Image; phase: number; dir: number };
+type Spinner = { sprite: Phaser.GameObjects.Image; phase: number; dir: number;
+  /** Grande roue de mécanisme (P13) : elle tourne d'un bloc (une seule image) ; avec `target`, seulement quand la
+   *  plateforme que son levier met en marche est en marche. */
+  rot?: boolean; target?: string };
+type Tilt = { def: EntityDef; plat: Platform; sprite: Phaser.GameObjects.Image; pivot: Phaser.GameObjects.Image;
+  state: 'idle' | 'shake' | 'tipped' | 'back'; timer: number; side: number; angle: number };
 type Fragile = { def: EntityDef; plat: Platform; sprite: Phaser.GameObjects.Sprite; state: 'idle' | 'shake' | 'gone'; timer: number };
 type Slab = { def: EntityDef; sprite: Phaser.GameObjects.Image; glow: Phaser.GameObjects.Image; plat: Platform; lit: boolean; timer: number; done: boolean };
 /** Sceau : `locked` tant que ses dalles ne sont pas toutes allumées ensemble. */
@@ -347,6 +362,36 @@ const SQ_SEE = 230, SQ_CROUCH = 0.55, SQ_CROUCH2 = 0.3, SQ_AIR = 0.9, SQ_HIGH = 
  * SP_BODY : du haut du dôme (où le fil s'attache) au bas du corps (u).
  */
 const SP_HANG = 104, SP_SEE = 56, SP_WARN = 0.35, SP_DROP = 520, SP_LOW = 4, SP_HOLD = 0.6, SP_CLIMB = 115, SP_COOL = 0.9, SP_BODY = 40;
+/**
+ * Poupon-poulie (EN09, chapitre 1 du village) : pendu à sa poulie, il descend puis remonte en rythme, sans s'occuper du
+ * panda. En haut PP_UP s, le bas de ses pieds à PP_HIGH u du plancher (au-dessus de la tête du panda) ; il frémit
+ * PP_WARN s (avertissement), descend à PP_DROP u/s jusqu'à PP_LOW u, s'y balance PP_SWING s, puis remonte à PP_CLIMB
+ * u/s. On passe dessous pendant qu'il est en haut, ou par-dessus quand il se balance en bas. PP_BODY : de la poulie au
+ * bas de ses pieds (u).
+ */
+const PP_HIGH = 96, PP_LOW = 6, PP_UP = 1.6, PP_WARN = 0.5, PP_DROP = 260, PP_SWING = 1.3, PP_CLIMB = 150, PP_BODY = 65;
+/** Scarabée de cuivre (EN10) : il file d'un bout à l'autre de sa patrouille à BT_SPEED, s'arrête BT_PAUSE s à chaque bout. */
+const BT_SPEED = 80, BT_PAUSE = 0.9, BT_SCALE = 0.5;
+/**
+ * Oiseau de papier (EN11) : il fait la navette entre les deux bouts de son vol, à PB_FLY u du plancher (le bas de ses
+ * pattes : accroupi, le panda passe dessous ; d'un saut, par-dessus). À chaque bout, il bat des ailes sur place PB_TURN s,
+ * dont PB_WARN s d'avertissement avant de repartir. Apaisé, il se pose au sol, replié, puis remonte.
+ */
+const PB_FLY = 30, PB_SPEED = 128, PB_TURN = 1, PB_WARN = 0.5;
+/**
+ * Ballotin de vent (EN12) : assis à son poste, il guette. Le panda à moins de WB_SEE u sur son plancher, il se gonfle
+ * (WB_INFLATE s, avertissement), souffle WB_BLOW s, puis se repose WB_REST s. Son souffle repousse le panda debout
+ * (WB_PUSH u/s) jusqu'à WB_REACH u devant lui ; accroupi, on y résiste. On passe par-dessus quand il se repose.
+ */
+const WB_SEE = 280, WB_INFLATE = 0.8, WB_BLOW = 1.3, WB_REST = 1.3, WB_PUSH = 210, WB_REACH = 210, WB_HIGH = 80;
+/**
+ * Dalle basculante (P12) : une dalle de pierre sur un pivot de bronze. Le panda dessus, elle craque TILT_SHAKE s, puis
+ * bascule du côté où il se tient (TILT_ANGLE degrés) et le laisse tomber ; elle se remet à plat TILT_BACK s plus tard.
+ * L'image est dessinée penchée de TILT_DRAWN degrés. TILT_W : largeur de marche (u) ; TILT_PIVOT : du dessus de la
+ * dalle à plat au centre du disque (u) ; TILT_FOOT : du disque au bas du pivot (u), d'où part son poteau ; TILT_SCALE :
+ * échelle d'affichage.
+ */
+const TILT_SHAKE = 0.5, TILT_ANGLE = 32, TILT_BACK = 1.6, TILT_DRAWN = 12.2, TILT_W = 140, TILT_PIVOT = 26, TILT_SCALE = 1, TILT_FOOT = 27;
 type Water = { def: EntityDef; body: Phaser.GameObjects.TileSprite; top: Phaser.GameObjects.TileSprite };
 type Target = { x: number; y: number; label: string; chest?: Chest; lever?: Lever; locked?: boolean };
 
@@ -401,6 +446,9 @@ export class LevelScene extends Phaser.Scene {
   /** Prismes réveillés : à trois, la consigne est comprise. */
   private prismWakes = 0;
   private slabs: Slab[] = [];
+  private tilts: Tilt[] = [];
+  /** Souffle des ballotins : délai avant le prochain trait de vent dessiné. */
+  private gustFx = 0;
   private vines: Vine[] = [];
   private crates: Crate[] = [];
   private pushing = false;
@@ -492,7 +540,7 @@ export class LevelScene extends Phaser.Scene {
     this.world = new World(this.level);
     this.parallax = []; this.fireflies = []; this.fragments = []; this.checkpoints = [];
     this.flowers = []; this.enemies = []; this.blocks = []; this.grassUnder.clear(); this.exit = null;
-    this.chests = []; this.movers = []; this.spinners = []; this.linkUses = 0; this.fragiles = []; this.lumis = []; this.prisms = []; this.crushers = []; this.relays = []; this.crushPassed.clear(); this.foesPassed.clear(); this.bridges = []; this.prismWakes = 0; this.slabs = []; this.vines = []; this.crates = []; this.winds = []; this.seals = []; this.levers = []; this.doors = [];
+    this.chests = []; this.movers = []; this.spinners = []; this.linkUses = 0; this.fragiles = []; this.lumis = []; this.prisms = []; this.crushers = []; this.relays = []; this.crushPassed.clear(); this.foesPassed.clear(); this.bridges = []; this.prismWakes = 0; this.slabs = []; this.tilts = []; this.vines = []; this.crates = []; this.winds = []; this.seals = []; this.levers = []; this.doors = [];
     this.hasJumped = false; this.glideTime = 0;
     this.tutoHand = this.level.lessons ? this.add.image(0, 0, 'tuto_hand').setOrigin(0.17, 0.08).setScale(64 * RS / 210).setDepth(Z.top).setVisible(false) : null;
     this.hints = []; this.animals = []; this.waters = []; this.fight = null; this.target = null; this.mist = null;
@@ -939,6 +987,52 @@ export class LevelScene extends Phaser.Scene {
           this.enemies.push({ kind: 'spider', def, sprite, x: def.x, prevX: def.x, dir: def.flip ? -1 : 1, mode: 'move', timer: 0, warned: false, cool: 0, hop: SP_HANG, prevHop: SP_HANG, thread });
           break;
         }
+        case 'puppet': {
+          // Poupon-poulie : sa corde part du haut du niveau, ou d'une poutre `h` u au-dessus du plancher. Il commence là où
+          // `phase` le met dans son cycle (valeur fixe : la même à chaque partie).
+          const rope = this.add.rectangle(x, 0, 4, 1, 0xc39a5c).setOrigin(0.5, 0).setDepth(Z.enemy - 0.01);
+          const sprite = this.add.sprite(x, y, 'poupon_idle', 0).setOrigin(0.5, 4 / 270).setScale(FOE_SCALE).setDepth(Z.enemy);
+          sprite.play({ key: 'poupon_idle', startFrame: Math.floor(def.x / 13) % 4 });
+          const cycle = PP_UP + PP_WARN + (PP_HIGH - PP_LOW) / PP_DROP + PP_SWING;
+          this.enemies.push({ kind: 'puppet', def, sprite, x: def.x, prevX: def.x, dir: def.flip ? -1 : 1, mode: 'move', timer: PP_UP - ((def.phase ?? 0) * cycle) % PP_UP, warned: false, cool: 0, hop: PP_HIGH, prevHop: PP_HIGH, thread: rope });
+          break;
+        }
+        case 'beetle': {
+          // Scarabée de cuivre : dessiné tourné vers la droite.
+          const sprite = this.add.sprite(x, y, 'beetle_move', 0).setOrigin(0.5, 144 / 150).setScale(FOE_SCALE).setDepth(Z.enemy);
+          sprite.play({ key: 'beetle_walk', startFrame: Math.floor(def.x / 7) % 6 });
+          this.enemies.push({ kind: 'beetle', def, sprite, x: def.x, prevX: def.x, dir: def.flip ? 1 : -1, mode: 'move', timer: 0, warned: false, cool: 0, hop: 0, prevHop: 0 });
+          break;
+        }
+        case 'paperbird': {
+          // Oiseau de papier : il part d'un bout de son vol (`maxX`, ou `minX` avec `flip`), en battant des ailes sur place.
+          const minX = def.minX ?? def.x - 160, maxX = def.maxX ?? def.x + 160, at = def.flip ? minX : maxX;
+          const sprite = this.add.sprite(at * RS, (def.y - PB_FLY) * RS, 'paperbird_move', 0).setOrigin(0.5, 164 / 170).setScale(FOE_SCALE).setDepth(Z.enemy);
+          sprite.play({ key: 'paperbird_fly', startFrame: Math.floor(def.x / 11) % 6 });
+          this.enemies.push({ kind: 'paperbird', def, sprite, x: at, prevX: at, dir: def.flip ? 1 : -1, mode: 'rest', timer: PB_TURN, warned: false, cool: 0, hop: PB_FLY, prevHop: PB_FLY });
+          break;
+        }
+        case 'windbag': {
+          // Ballotin de vent : dessiné tourné vers la droite ; il souffle vers la gauche (vers la droite avec `flip`).
+          const sprite = this.add.sprite(x, y, 'windbag_idle', 0).setOrigin(0.5, 184 / 190).setScale(FOE_SCALE).setDepth(Z.enemy);
+          sprite.play({ key: 'windbag_idle', startFrame: Math.floor(def.x / 11) % 4 });
+          this.enemies.push({ kind: 'windbag', def, sprite, x: def.x, prevX: def.x, dir: def.flip ? 1 : -1, mode: 'move', timer: 0, warned: false, cool: 0, hop: 0, prevHop: 0 });
+          break;
+        }
+        case 'tilt': {
+          // Dalle basculante : `y` est le dessus de la dalle à plat ; le pivot, posé sur son disque, cache celui de la dalle.
+          const py = (def.y + TILT_PIVOT) * RS;
+          const sprite = this.add.image(x, py, 'vg_tilt').setOrigin(158 / 318, 80 / 123).setScale(TILT_SCALE).setAngle(TILT_DRAWN).setDepth(Z.plank);
+          // Le poteau de bois qui porte le pivot, jusqu'en bas du niveau (décor : il ne retient pas le panda).
+          const foot = py + TILT_FOOT * RS;
+          this.add.graphics().setDepth(Z.plank - 0.2).fillStyle(0x6e4a2a, 1).fillRect(x - 9, foot - 2, 18, this.world.height * RS - foot + 2)
+            .fillStyle(0x8a5a30, 1).fillRect(x - 9, foot - 2, 5, this.world.height * RS - foot + 2);
+          const pivot = this.add.image(x, py, 'vg_tilt_pivot').setOrigin(0.5, 22 / 77).setScale(TILT_SCALE).setDepth(Z.plank + 0.05);
+          const plat: Platform = { x: def.x - TILT_W / 2, y: def.y, w: TILT_W, style: 'none' };
+          this.world.platforms.push(plat);
+          this.tilts.push({ def, plat, sprite, pivot, state: 'idle', timer: 0, side: 1, angle: 0 });
+          break;
+        }
         case 'snail': {
           // Dessiné tourné vers la droite ; il rampe lentement entre minX et maxX.
           const sprite = this.add.sprite(x, y, 'snail', 0).setOrigin(0.5, 180 / 184).setScale(SNAIL_SCALE).setDepth(Z.enemy);
@@ -979,7 +1073,7 @@ export class LevelScene extends Phaser.Scene {
           break;
         }
         case 'mover': {
-          const own = def.kind === 3 ? this.art.hang : def.kind === 4 ? this.art.nacelle : undefined;
+          const own = def.kind === 3 ? this.art.hang : def.kind === 4 ? this.art.nacelle : def.kind === 5 ? CART : undefined;
           const k = own ?? ((def.kind !== 3 && this.art.movers?.[def.kind ?? 1]) || MOVER_KINDS[Math.min(def.kind ?? 1, 3)]);
           const sprite = this.add.image(x, y, k.sheet, k.frame).setOrigin(0.5, k.oy).setScale(k.scale).setDepth(Z.plank);
           const plat: Platform = { x: def.x - k.w / 2, y: def.y, w: k.w, style: 'none' };
@@ -990,6 +1084,17 @@ export class LevelScene extends Phaser.Scene {
           if (y0 !== def.y || x0 !== def.x) { sprite.setPosition(x0 * RS, y0 * RS); plat.x = x0 - k.w / 2; plat.y = y0; }
           const m: Mover = { def, plat, sprite, ropes: [], w: k.w, t: t0, x: x0, y: y0, prevX: x0, prevY: y0, asleep: false };
           const hanging = def.kind === 3 || def.kind === 4;
+          if (def.kind === 5) {
+            // Chariot (P11) : il roule sur un rail tracé par le jeu, d'un bout à l'autre de son trajet, et un peu au-delà.
+            const ry = (def.y + CART_RAIL) * RS, x0 = (Math.min(def.x, def.x + (def.dx ?? 0)) - CART_W / 2 - 20) * RS;
+            const x1 = (Math.max(def.x, def.x + (def.dx ?? 0)) + CART_W / 2 + 20) * RS;
+            // Une poutre de bois sous un rail de laiton, et des traverses tous les 40 u.
+            const g = this.add.graphics().setDepth(Z.plank - 0.2).fillStyle(0x6e4a2a, 1).fillRect(x0, ry + 2, x1 - x0, 18)
+              .fillStyle(0x4f341d, 1).fillRect(x0, ry + 16, x1 - x0, 4);
+            for (let tx = x0 + 20; tx < x1 - 10; tx += 80) g.fillStyle(0x8a5a30, 1).fillRect(tx - 5, ry - 2, 10, 22);
+            g.fillStyle(0xd9b36a, 1).fillRect(x0, ry - 4, x1 - x0, 6).fillStyle(0x4f341d, 1).fillCircle(x0, ry + 9, 11).fillCircle(x1, ry + 9, 11);
+            m.wheels = [-1, 1].map(sd => this.add.image(x0, ry, 'vg_cart_wheel').setScale(1).setDepth(Z.plank + 0.05).setData('side', sd));
+          }
           if (hanging && def.h !== undefined) {
             // Cordes tendues vers une poulie accrochée `h` u plus haut ; nacelle qui roule : moufle sur un câble.
             m.lines = this.add.graphics().setDepth(Z.plank - 0.1);
@@ -1210,6 +1315,7 @@ export class LevelScene extends Phaser.Scene {
           if (def.layer === 'far') img.setDepth(Z.far).setTint(this.farTint);
           else img.setDepth(def.layer === 'front' ? Z.front : Z.decor);
           if (sheet === 'vg_gear' || sheet === 'vg_pulley') this.spinners.push({ sprite: img, phase: Math.random() * 4, dir: def.flip ? -1 : 1 });
+          if (sheet === 'vg_bigwheel') this.spinners.push({ sprite: img, phase: (def.x % 90) / 90, dir: def.flip ? -1 : 1, rot: true, target: def.target });
           break;
         }
         case 'animal': {
@@ -1470,6 +1576,8 @@ export class LevelScene extends Phaser.Scene {
     const liftHint = !sleeper ? null : this.levers.some(l => !l.used && l.def.target === sleeper.def.id)
       ? (this.info.link ? 'Lanterne : son onde actionne le levier, la poulie met la plateforme en marche' : 'Actionne le levier : la poulie met la plateforme en marche')
       : this.relays.some(rl => !rl.lit && rl.def.target === sleeper.def.id) ? 'Lanterne : allume les relais, ils mettent la plateforme en marche' : null;
+    const tiltHint = !tiltKnown() && this.tilts.some(tl => tl.def.x - p.centerX < 240 && tl.def.x - p.centerX > -TILT_W && Math.abs(tl.def.y - p.bottom) < 120)
+      ? 'Dalle basculante : elle craque puis bascule sous ton poids ; traverse-la sans t\'arrêter' : null;
     const crushHint = !crusherKnown() && this.crushers.some(c => c.def.x - p.centerX < 260 && c.def.x - p.centerX > -30 && Math.abs(c.def.y + (c.def.h ?? 150) + CRUSH_LEN - p.bottom) < 120)
       ? 'Le cristal s\'illumine puis tombe : passe dessous pendant qu\'il remonte' : null;
     // Stalactites qui se détachent : écrit tant que le joueur n'en a pas évité deux.
@@ -1514,6 +1622,18 @@ export class LevelScene extends Phaser.Scene {
         foeHint = e.mode === 'warn' ? 'L\'écureuil se ramasse sur son ressort : passe dessous quand il bondit !'
           : e.mode === 'dash' ? 'L\'écureuil est en l\'air : file dessous maintenant'
           : 'Écureuil à ressort : il bondit sur place ; passe dessous quand il est en l\'air, ou calme-le avec la lanterne';
+      } else if (e.kind === 'puppet' && !foeKnown('puppet')) {
+        foeHint = e.mode === 'warn' ? 'Le Poupon-poulie frémit : il va descendre, ne reste pas dessous !'
+          : 'Poupon-poulie : il descend puis remonte en rythme ; passe dessous quand il est en haut, ou calme-le avec la lanterne';
+      } else if (e.kind === 'beetle' && !foeKnown('beetle')) {
+        foeHint = 'Scarabée de cuivre : il file d\'un bout à l\'autre ; saute par-dessus, ou calme-le avec la lanterne';
+      } else if (e.kind === 'paperbird' && !foeKnown('paperbird')) {
+        foeHint = e.mode === 'rest' && e.timer <= PB_WARN ? 'L\'oiseau de papier bat des ailes : il repart, baisse-toi !'
+          : 'Oiseau de papier : il fait la navette ; baisse-toi ou saute quand il passe, ou calme-le avec la lanterne';
+      } else if (e.kind === 'windbag' && !foeKnown('windbag')) {
+        foeHint = e.mode === 'warn' ? 'Le ballotin se gonfle : accroupis-toi, son souffle va te repousser !'
+          : e.mode === 'dash' ? 'Accroupi, tu résistes au souffle du ballotin'
+          : 'Ballotin de vent : son souffle repousse ; saute par-dessus quand il se repose, ou calme-le avec la lanterne';
       } else if (e.kind === 'spider' && !foeKnown('spider')) {
         foeHint = e.mode === 'warn' ? 'L\'araignée frémit : elle va descendre, ne reste pas dessous !'
           : 'Araignée de laiton : elle descend sur qui s\'arrête sous elle ; passe sans t\'arrêter, ou calme-la avec la lanterne';
@@ -1539,7 +1659,7 @@ export class LevelScene extends Phaser.Scene {
         this.tutoHand.setPosition((at.x + 6 + bob) * RS, (at.y + 6 + bob) * RS);
       }
     }
-    const other = lessonHint ?? this.fight?.hint ?? vineHint ?? windHint ?? springHint ?? pushHint ?? dropHint ?? crushHint ?? jellyHint ?? foeHint ?? linkHint ?? liftHint ?? relayHint ?? prismHint ?? lumiHint ?? crackHint ?? sealHint ?? shellHint ?? introHint;
+    const other = lessonHint ?? this.fight?.hint ?? vineHint ?? windHint ?? springHint ?? pushHint ?? dropHint ?? crushHint ?? tiltHint ?? jellyHint ?? foeHint ?? linkHint ?? liftHint ?? relayHint ?? prismHint ?? lumiHint ?? crackHint ?? sealHint ?? shellHint ?? introHint;
     // Touche affichée devant la consigne : Espace pour un saut, E pour la lanterne, rien pour le reste (roulade, texte
     // d'introduction du niveau).
     const otherKey = !other ? null : other === lessonHint ? (lesson?.key ? LESSON_KEYS[lesson.key] : null)
@@ -1736,6 +1856,32 @@ export class LevelScene extends Phaser.Scene {
         f.timer -= dt;
         if (f.timer <= 0) this.restoreFragile(f);
       }
+    }
+
+    for (const tl of this.tilts) {
+      if (tl.state === 'idle') {
+        if (p.platform === tl.plat && p.onGround) { tl.state = 'shake'; tl.timer = TILT_SHAKE; sfx('creak', { rate: 1.1, vol: 0.55 }); }
+      } else if (tl.state === 'shake') {
+        tl.timer -= dt;
+        if (p.platform === tl.plat) tl.side = p.centerX < tl.def.x ? -1 : 1;
+        if (tl.timer <= 0) {
+          // Elle bascule du côté du panda, et le laisse tomber.
+          tl.state = 'tipped'; tl.timer = TILT_BACK; tl.plat.off = true;
+          sfx('thud', { vol: 0.5, rate: 0.9 });
+          this.tweens.add({ targets: tl, angle: tl.side * TILT_ANGLE, duration: 180, ease: 'Quad.easeIn' });
+        }
+      } else if (tl.state === 'tipped') {
+        tl.timer -= dt;
+        if (tl.timer <= 0) { tl.state = 'back'; this.tweens.add({ targets: tl, angle: 0, duration: 420, ease: 'Sine.easeInOut' }); tl.timer = 0.42; }
+      } else {
+        tl.timer -= dt;
+        // De nouveau à plat : marchable, sauf si le panda est dans son épaisseur (il passerait à travers par le bas).
+        if (tl.timer <= 0 && !(p.x + p.w > tl.plat.x && p.x < tl.plat.x + tl.plat.w && p.bottom > tl.def.y + 2 && p.y < tl.def.y + 30)) {
+          tl.state = 'idle'; tl.plat.off = false;
+        }
+      }
+      // Passée sans tomber : la consigne n'est plus écrite.
+      if (tl.state !== 'idle' && !tiltKnown() && p.onGround && p.platform !== tl.plat && p.centerX > tl.def.x + TILT_W && Math.abs(p.bottom - tl.def.y) < 60) markTiltKnown();
     }
 
     for (const sl of this.slabs) {
@@ -2425,6 +2571,75 @@ export class LevelScene extends Phaser.Scene {
           e.hop = Math.min(SP_HANG, e.hop + 300 * dt);
           if (e.timer <= 0 && e.hop >= SP_HANG) { e.mode = 'move'; e.cool = SP_COOL; e.sprite.clearTint().play('spider_idle'); }
         }
+      } else if (e.kind === 'puppet') {
+        // Poupon-poulie : en haut ('move'), il frémit ('warn'), descend puis se balance en bas ('dash'), remonte ('rest').
+        e.prevHop = e.hop;
+        if (e.mode === 'move') {
+          if (e.timer <= 0) {
+            e.mode = 'warn'; e.timer = PP_WARN;
+            if (dist < 520) sfx('creak', { rate: 1.4, vol: 0.45 });
+          }
+        } else if (e.mode === 'warn') {
+          if (e.timer <= 0) { e.mode = 'dash'; e.timer = PP_SWING; e.sprite.play('poupon_swing'); }
+        } else if (e.mode === 'dash') {
+          // Le balancement ne compte qu'une fois en bas.
+          if (e.hop > PP_LOW) { e.hop = Math.max(PP_LOW, e.hop - PP_DROP * dt); e.timer = PP_SWING; }
+          else if (e.timer <= 0) e.mode = 'rest';
+        } else if (e.mode === 'rest') {
+          e.hop = Math.min(PP_HIGH, e.hop + PP_CLIMB * dt);
+          if (e.hop >= PP_HIGH) { e.mode = 'move'; e.timer = PP_UP; e.sprite.play('poupon_idle'); }
+        } else {
+          // Apaisé : bras croisés, il remonte vite en haut et y reste.
+          e.hop = Math.min(PP_HIGH, e.hop + 300 * dt);
+          if (e.timer <= 0 && e.hop >= PP_HIGH) { e.mode = 'move'; e.timer = PP_UP; e.sprite.clearTint().play('poupon_idle'); }
+        }
+      } else if (e.kind === 'beetle') {
+        // Scarabée de cuivre : il file d'un bout à l'autre, s'arrête un instant à chaque bout et repart en sens inverse.
+        if (e.mode === 'move') {
+          e.x += e.dir * BT_SPEED * dt;
+          if (e.x <= minX || e.x >= maxX) {
+            e.x = Phaser.Math.Clamp(e.x, minX, maxX); e.dir = -e.dir;
+            e.mode = 'rest'; e.timer = BT_PAUSE; e.sprite.play('beetle_idle');
+          }
+        } else if (e.timer <= 0) { e.mode = 'move'; e.sprite.clearTint().play('beetle_walk'); }
+      } else if (e.kind === 'paperbird') {
+        // Oiseau de papier : navette entre les deux bouts ; à chaque bout il bat des ailes sur place ('rest'), dont un
+        // avertissement juste avant de repartir.
+        e.prevHop = e.hop;
+        if (e.mode === 'move') {
+          e.x += e.dir * PB_SPEED * dt;
+          if (e.x <= minX || e.x >= maxX) { e.x = Phaser.Math.Clamp(e.x, minX, maxX); e.dir = -e.dir; e.mode = 'rest'; e.timer = PB_TURN; }
+        } else if (e.mode === 'rest') {
+          if (e.timer <= PB_WARN && !e.warned) { e.warned = true; if (dist < 520) sfx('swipe', { rate: 1.7, vol: 0.35 }); }
+          if (e.timer <= 0) { e.mode = 'move'; e.warned = false; }
+        } else {
+          // Apaisé : replié, il se pose au sol ; puis il remonte à sa hauteur de vol.
+          if (e.timer > 0) e.hop = Math.max(0, e.hop - 90 * dt);
+          else {
+            e.hop = Math.min(PB_FLY, e.hop + 70 * dt);
+            if (e.hop >= PB_FLY) { e.mode = 'rest'; e.timer = PB_TURN; e.sprite.clearTint().play('paperbird_fly'); }
+          }
+        }
+      } else if (e.kind === 'windbag') {
+        // Ballotin de vent : il se gonfle ('warn'), souffle ('dash'), se repose ('rest').
+        if (e.mode === 'move') {
+          if (e.cool <= 0 && sameFloor && dist < WB_SEE) {
+            e.mode = 'warn'; e.timer = WB_INFLATE; e.sprite.play('windbag_inflate');
+            if (dist < 520) sfx('creak', { rate: 0.8, vol: 0.4 });
+          }
+        } else if (e.mode === 'warn') {
+          if (e.timer <= 0) { e.mode = 'dash'; e.timer = WB_BLOW; e.sprite.play('windbag_blow'); if (dist < 520) sfx('swipe', { rate: 0.6, vol: 0.6 }); }
+        } else if (e.mode === 'dash') {
+          // Le souffle : il repousse le panda debout qui est devant lui, à portée ; accroupi, il y résiste.
+          const x0 = e.x + e.dir * 14, x1 = e.x + e.dir * WB_REACH;
+          const inGust = p.x + p.w > Math.min(x0, x1) && p.x < Math.max(x0, x1) && p.bottom > e.def.y - WB_HIGH && p.y < e.def.y;
+          if (inGust && !p.low && !this.finished) p.carry(e.dir * WB_PUSH * dt, 0);
+          this.gustFx -= dt;
+          if (this.gustFx <= 0 && Math.abs(e.x - p.centerX) < 700) { this.gustFx = 0.05; this.gustStreak(e); }
+          if (e.timer <= 0) { e.mode = 'rest'; e.timer = WB_REST; e.sprite.anims.stop(); e.sprite.setTexture('windbag_move', 5); }
+        } else if (e.mode === 'rest') {
+          if (e.timer <= 0) { e.mode = 'move'; e.cool = 0.3; e.sprite.play('windbag_idle'); }
+        } else if (e.timer <= 0) { e.mode = 'move'; e.cool = 1; e.sprite.clearTint().play('windbag_idle'); }
       } else if (e.mode === 'move') {
         // Branchotin : il trottine, se fige en voyant le panda, puis charge droit devant.
         if (e.cool <= 0 && dist < 190 && sameFloor) {
@@ -2471,6 +2686,13 @@ export class LevelScene extends Phaser.Scene {
     }
   }
 
+  /** Un trait de vent qui part de la bouche du ballotin et file devant lui. */
+  private gustStreak(e: Enemy) {
+    const y = (e.def.y - 8 - Math.random() * (WB_HIGH - 16)) * RS, len = 26 + Math.random() * 30;
+    const line = this.add.rectangle((e.x + e.dir * 20) * RS, y, len * RS, 3, 0xffffff, 0.75).setOrigin(e.dir > 0 ? 0 : 1, 0.5).setDepth(Z.fx);
+    this.tweens.add({ targets: line, x: line.x + e.dir * (WB_REACH - 30) * RS, alpha: 0, duration: 420, ease: 'Sine.easeOut', onComplete: () => line.destroy() });
+  }
+
   /** Lanterne ou roulade : l'ennemi se calme trois secondes et ne blesse plus. */
   private shelter(e: Enemy) {
     const hide = e.kind === 'snail' ? SNAIL_HIDE : e.kind === 'slug' ? SLUG_HIDE : 3;
@@ -2493,7 +2715,9 @@ export class LevelScene extends Phaser.Scene {
     else if (e.kind === 'eclatillon') { e.hop = 0; e.sprite.play('eclat_shelter'); }
     else if (e.kind === 'crab' || e.kind === 'shade' || e.kind === 'top') { e.sprite.anims.timeScale = 1; e.sprite.clearTint().play(e.kind + '_shelter'); }
     else if (e.kind === 'slug') { e.sprite.anims.timeScale = 1; e.sprite.clearTint().setScale(FOE_SCALE).play('slug_shelter'); }
-    else if (e.kind === 'hog' || e.kind === 'crow' || e.kind === 'squirrel' || e.kind === 'spider') { e.sprite.clearTint().setRotation(0).setScale(FOE_SCALE).play(e.kind + '_shelter'); }
+    else if (e.kind === 'hog' || e.kind === 'crow' || e.kind === 'squirrel' || e.kind === 'spider' || e.kind === 'puppet' || e.kind === 'beetle' || e.kind === 'paperbird' || e.kind === 'windbag') {
+      e.sprite.clearTint().setRotation(0).setScale(FOE_SCALE).play((FOE_SHEET[e.kind] ?? e.kind) + '_shelter');
+    }
     else if (e.kind === 'mole') {
       // Dehors, elle se couche et s'endort ; sous le sol, ses cristaux s'arrêtent.
       e.sprite.clearTint();
@@ -2660,6 +2884,7 @@ export class LevelScene extends Phaser.Scene {
     }
     if (!fromDamage || this.vigour <= 0) this.vigour = 3;
     for (const f of this.fragiles) if (f.state !== 'idle') this.restoreFragile(f);
+    for (const tl of this.tilts) { this.tweens.killTweensOf(tl); tl.state = 'idle'; tl.angle = 0; tl.timer = 0; tl.plat.off = false; }
     this.resetCrates();
     this.resetDrops();
     this.fight?.onRespawn();
@@ -2822,6 +3047,33 @@ export class LevelScene extends Phaser.Scene {
         // Le fil : du haut du niveau (ou de sa poutre) au haut du dôme.
         const top = (e.def.h ? e.def.y - e.def.h : 0) * RS, dome = e.sprite.y - (hang ? 0 : (SP_BODY - 2) * RS);
         e.thread?.setPosition(e.sprite.x, top).setSize(3, Math.max(0, dome - top));
+      } else if (e.kind === 'puppet') {
+        // Pendu par sa poulie (le haut de l'image) ; la corde descend de sa poutre, ou du haut du niveau, jusqu'à elle.
+        e.sprite.setScale(FOE_SCALE).setFlipX(e.dir < 0);
+        e.sprite.y -= PP_BODY * RS;
+        if (e.mode === 'move') e.sprite.setRotation(Math.sin(t * 1.8 + e.def.x) * 0.04);
+        else e.sprite.setRotation(0);
+        if (e.mode === 'warn') { e.sprite.x += Math.sin(t * 60) * 2; e.sprite.setTint(Math.sin(t * 24) > 0 ? 0xffffff : 0xffc890); }
+        else if (e.mode !== 'shelter') e.sprite.clearTint();
+        const top = (e.def.h ? e.def.y - e.def.h : 0) * RS;
+        e.thread?.setPosition(e.sprite.x, top).setSize(4, Math.max(0, e.sprite.y + 3 * RS - top));
+      } else if (e.kind === 'beetle' || e.kind === 'windbag') {
+        // Dessinés tournés vers la droite. Le ballotin enfle pendant qu'il se gonfle.
+        const puff = e.kind === 'windbag' && e.mode === 'warn' ? 1 + 0.1 * Phaser.Math.Clamp(1 - e.timer / WB_INFLATE, 0, 1) : 1;
+        e.sprite.setScale((e.kind === 'beetle' ? BT_SCALE : FOE_SCALE) * puff);
+        if (e.mode !== 'shelter') e.sprite.setFlipX(e.dir < 0);
+        if (e.mode === 'warn') e.sprite.setTint(Math.sin(t * 24) > 0 ? 0xffffff : 0xffc890);
+        else if (e.mode !== 'shelter') e.sprite.clearTint();
+      } else if (e.kind === 'paperbird') {
+        // Dessiné tourné vers la droite. Il flotte un peu en vol ; avant de repartir, il bat des ailes plus vite.
+        e.sprite.setScale(FOE_SCALE);
+        if (e.mode !== 'shelter') {
+          e.sprite.setFlipX(e.dir < 0);
+          e.sprite.y += Math.sin(t * 5 + e.def.x) * 1.5 * RS;
+          e.sprite.anims.timeScale = e.mode === 'rest' && e.timer <= PB_WARN ? 1.8 : 1;
+        }
+        if (e.mode === 'rest' && e.timer <= PB_WARN) e.sprite.setTint(Math.sin(t * 24) > 0 ? 0xffffff : 0xffc890);
+        else if (e.mode !== 'shelter') e.sprite.clearTint();
       } else if (e.kind === 'branchotin') {
         // Tremblement pendant l'avertissement, tassé quand il est apaisé.
         e.sprite.setFlipX(e.dir < 0).setScale(0.56, e.mode === 'shelter' ? 0.48 : 0.56);
@@ -2833,6 +3085,11 @@ export class LevelScene extends Phaser.Scene {
     for (const m of this.movers) {
       const mx = Phaser.Math.Linear(m.prevX, m.x, alpha) * RS, my = Phaser.Math.Linear(m.prevY, m.y, alpha) * RS;
       m.sprite.setPosition(mx, my);
+      // Chariot : ses roues tournent sur le rail, d'un angle qui suit la distance parcourue.
+      for (const w of m.wheels ?? []) {
+        w.setPosition(mx + (w.getData('side') as number) * CART_WHEEL_X * RS, my + CART_AXLE * RS);
+        w.setRotation(mx / (w.displayWidth / 2));
+      }
       const ropeTop = my - m.sprite.displayHeight * m.sprite.originY;
       const k = m.def.kind === 3 ? this.art.hang : m.def.kind === 4 ? this.art.nacelle : undefined;
       const rx = (k?.ropeX ?? 101) * m.sprite.scaleX, hookY = ropeTop + (k?.hook ?? 6) * m.sprite.scaleY;
@@ -2853,8 +3110,18 @@ export class LevelScene extends Phaser.Scene {
         }
       }
     }
-    for (const sp of this.spinners) sp.sprite.setFrame(Math.floor(((t * 5 * sp.dir + sp.phase) % 4 + 4) % 4));
+    for (const sp of this.spinners) {
+      if (!sp.rot) { sp.sprite.setFrame(Math.floor(((t * 5 * sp.dir + sp.phase) % 4 + 4) % 4)); continue; }
+      // Grande roue : elle tourne tant que sa plateforme est en marche (toujours, si elle n'en a pas).
+      const m = sp.target ? this.movers.find(mv => mv.def.id === sp.target) : undefined;
+      if (!m || !m.asleep) sp.phase += sp.dir * 0.6 * (this.game.loop.delta / 1000);
+      sp.sprite.setRotation(sp.phase * Math.PI * 2);
+    }
     for (const f of this.fragiles) f.sprite.x = (f.def.x + (f.state === 'shake' ? Math.sin(t * 70) * 1.5 : 0)) * RS;
+    for (const tl of this.tilts) {
+      const shake = tl.state === 'shake' ? Math.sin(t * 70) * 1.2 : 0;
+      tl.sprite.setAngle(TILT_DRAWN + tl.angle + shake);
+    }
     for (const b of this.bridges) {
       const pr = this.prisms.find(q => q.def.id === b.def.target);
       if (b.on && pr && pr.timer < PRISM_FADE) b.sprite.setAlpha(0.55 + 0.45 * Math.sin(t * 22));

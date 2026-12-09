@@ -1318,6 +1318,102 @@
       "pack": "mini3",
       "fps": 4,
       "loop": false
+    },
+    "poupon_idle": {
+      "file": "assets/characters/enemies/poupon_idle.webp",
+      "frameWidth": 260,
+      "frameHeight": 270,
+      "frames": 4,
+      "fps": 5,
+      "loop": true
+    },
+    "poupon_shelter": {
+      "file": "assets/characters/enemies/poupon_shelter.webp",
+      "frameWidth": 260,
+      "frameHeight": 270,
+      "frames": 4,
+      "fps": 7,
+      "loop": false
+    },
+    "poupon_swing": {
+      "file": "assets/characters/enemies/poupon_swing.webp",
+      "frameWidth": 260,
+      "frameHeight": 270,
+      "frames": 6,
+      "fps": 8,
+      "loop": true
+    },
+    "beetle_idle": {
+      "file": "assets/characters/enemies/beetle_idle.webp",
+      "frameWidth": 200,
+      "frameHeight": 150,
+      "frames": 4,
+      "fps": 6,
+      "loop": true
+    },
+    "beetle_shelter": {
+      "file": "assets/characters/enemies/beetle_shelter.webp",
+      "frameWidth": 200,
+      "frameHeight": 150,
+      "frames": 4,
+      "fps": 8,
+      "loop": false
+    },
+    "beetle_move": {
+      "file": "assets/characters/enemies/beetle_move.webp",
+      "frameWidth": 200,
+      "frameHeight": 150,
+      "frames": 6,
+      "fps": 14,
+      "loop": true
+    },
+    "paperbird_idle": {
+      "file": "assets/characters/enemies/paperbird_idle.webp",
+      "frameWidth": 200,
+      "frameHeight": 170,
+      "frames": 4,
+      "fps": 6,
+      "loop": true
+    },
+    "paperbird_shelter": {
+      "file": "assets/characters/enemies/paperbird_shelter.webp",
+      "frameWidth": 200,
+      "frameHeight": 170,
+      "frames": 4,
+      "fps": 8,
+      "loop": false
+    },
+    "paperbird_move": {
+      "file": "assets/characters/enemies/paperbird_move.webp",
+      "frameWidth": 200,
+      "frameHeight": 170,
+      "frames": 6,
+      "fps": 12,
+      "loop": true
+    },
+    "windbag_idle": {
+      "file": "assets/characters/enemies/windbag_idle.webp",
+      "frameWidth": 200,
+      "frameHeight": 190,
+      "frames": 4,
+      "fps": 6,
+      "loop": true
+    },
+    "windbag_shelter": {
+      "file": "assets/characters/enemies/windbag_shelter.webp",
+      "frameWidth": 200,
+      "frameHeight": 190,
+      "frames": 4,
+      "fps": 8,
+      "loop": false
+    },
+    "windbag_move": {
+      "file": "assets/characters/enemies/windbag_move.webp",
+      "frameWidth": 200,
+      "frameHeight": 190,
+      "frames": 6,
+      "fps": 8,
+      "loop": false
     }
   },
   "images": {
@@ -1728,6 +1824,31 @@
       "width": 1600,
       "height": 900,
       "pack": "dom"
+    },
+    "vg_cart": {
+      "file": "assets/worlds/w03/cart.webp",
+      "width": 179,
+      "height": 98
+    },
+    "vg_cart_wheel": {
+      "file": "assets/worlds/w03/cart_wheel.webp",
+      "width": 46,
+      "height": 46
+    },
+    "vg_tilt": {
+      "file": "assets/worlds/w03/tilt.webp",
+      "width": 318,
+      "height": 123
+    },
+    "vg_tilt_pivot": {
+      "file": "assets/worlds/w03/tilt_pivot.webp",
+      "width": 100,
+      "height": 77
+    },
+    "vg_bigwheel": {
+      "file": "assets/worlds/w03/bigwheel.webp",
+      "width": 154,
+      "height": 152
     }
   }
 }
