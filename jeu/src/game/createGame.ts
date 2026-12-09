@@ -15,7 +15,10 @@ export async function createGame(parent: HTMLElement): Promise<Phaser.Game> {
     height: VIEW_H * RS,
     backgroundColor: '#1d2a24',
     scale: { mode: Phaser.Scale.FIT, autoCenter: Phaser.Scale.CENTER_BOTH },
-    render: { antialias: true, roundPixels: false },
+    // antialiasGL : le lissage des bords du contexte WebGL (4 passes par pixel) coûtait l'essentiel du dessin : 15 images/s
+    // sur un Galaxy A55 et 22 sur un Mac à puce Intel, 60 sans lui. Il ne lisse que les bords des formes vectorielles
+    // (pointillés, anneaux), sans différence visible ; les images restent lissées par `antialias` (filtrage des textures).
+    render: { antialias: true, antialiasGL: false, roundPixels: false },
     input: { keyboard: false },
     audio: { noAudio: true }, // les sons passent par src/game/audio.ts, pas par Phaser
     callbacks: { preBoot: g => g.registry.set('manifest', manifest) },
