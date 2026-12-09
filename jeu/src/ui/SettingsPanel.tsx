@@ -13,6 +13,8 @@ import { Dialog, Notice, Section, Toggle } from './Controls';
 import { useToast } from './useToast';
 import { HowToPlay } from './HowToPlay';
 import { Rules } from './Rules';
+import { Bestiary } from './Bestiary';
+import { carnetRequest } from './settings/openCarnet';
 import { FullscreenCheck, InstallButton, InstallIosHint } from './Install';
 import { BackupSection } from './settings/BackupSection';
 import { ReminderSection } from './settings/ReminderSection';
@@ -35,12 +37,15 @@ let lastTab: TabId = 'son';
  * la rangée d'onglets reste en haut, seul le contenu de l'onglet défile) :
  *  - Son : sons, musique, leurs volumes, vibrations ;
  *  - Jeu : langue, plein écran, installation, commandes, accueil et histoire, réglage de la physique ;
- *  - Aventure : statistiques, rappel du jour (notifications push) ;
+ *  - Aventure : statistiques, carnet des rencontres, rappel du jour (notifications push) ;
  *  - Sauvegarde : sauvegarde automatique en ligne, fichier, effacement ;
  *  - À propos : version et mise à jour, crédits.
  */
 export function SettingsPanel({ onTuning }: { onTuning: () => void }) {
-  const [tab, setTabState] = useState<TabId>(lastTab);
+  const [tab, setTabState] = useState<TabId>(() => {
+    if (carnetRequest.tab) { carnetRequest.tab = false; lastTab = 'aventure'; }
+    return lastTab;
+  });
   const tabRefs = useRef<Partial<Record<TabId, HTMLButtonElement | null>>>({});
   const pane = useRef<HTMLDivElement>(null);
   const [toastNode, toast] = useToast();
@@ -199,6 +204,12 @@ function GameTab({ onTuning }: { onTuning: () => void }) {
 
 function AdventureTab({ toast }: { toast: (text: string) => void }) {
   useHud(s => s.saveTick);
+  const carnet = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (!carnetRequest.scroll) return;
+    carnetRequest.scroll = false;
+    carnet.current?.closest('section')?.scrollIntoView({ block: 'start' });
+  }, []);
   const s = computeStats(getSave());
   return (
     <>
@@ -212,6 +223,7 @@ function AdventureTab({ toast }: { toast: (text: string) => void }) {
           <li><span>Temps (meilleurs temps)</span><b>{formatTime(s.time)}</b></li>
         </ul>
       </Section>
+      <Section title="Carnet des rencontres"><div ref={carnet}><Bestiary /></div></Section>
       <ReminderSection toast={toast} />
     </>
   );

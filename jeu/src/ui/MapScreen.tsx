@@ -3,6 +3,8 @@ import { fullscreenForPlay } from '../game/fullscreen';
 import { CHAPTERS, LEVELS, WORLDS, levelNumber } from '../game/level';
 import { isUnlocked, levelSave } from '../game/save';
 import { commands, hud, useHud } from '../game/store';
+import { openCarnet } from './settings/openCarnet';
+import { Pic } from './Rules';
 import { Distinctions, Sprite } from './Sprite';
 import { formatTime, uiUrl } from './util';
 
@@ -128,6 +130,11 @@ export function MapScreen() {
           <Sprite sheet="ui_set" frames={2} frame={0} />
         </button>
       </div>
+      {/* Hors de la barre : sur écran tactile, il descend au-dessus de la flèche du monde suivant (voir index.css). */}
+      <button className="hud-icon carnet-btn" onClick={openCarnet} title="Carnet des rencontres" aria-label="Carnet des rencontres">
+        <Sprite sheet="ui_node" frames={5} frame={1} />
+        <Pic file="characters/enemies/roncebulle_roll" frames={8} frame={0} />
+      </button>
       <header className="map-title">
         <small>Monde {world.n}</small>
         <b>{world.name}</b>

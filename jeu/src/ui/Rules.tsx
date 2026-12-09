@@ -5,10 +5,10 @@ import { tuning } from '../game/tuning';
 const base = import.meta.env.BASE_URL;
 
 /** Une image d'une planche du jeu : `frames` images côte à côte, on montre la `frame`-ième. */
-function Pic({ file, frames = 1, frame = 0, style }: { file: string; frames?: number; frame?: number; style?: CSSProperties }) {
+export function Pic({ file, frames = 1, frame = 0, style, className = '' }: { file: string; frames?: number; frame?: number; style?: CSSProperties; className?: string }) {
   return (
     <span
-      className="rule-pic"
+      className={className ? 'rule-pic ' + className : 'rule-pic'}
       aria-hidden
       style={{
         backgroundImage: `url(${base}assets/${file}.webp)`,

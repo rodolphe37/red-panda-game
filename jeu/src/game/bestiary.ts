@@ -1,0 +1,92 @@
+// Carnet des rencontres (Réglages → Aventure, bouton feuille de la carte) : les ennemis et les gardiens de chaque monde,
+// leur image et la façon de les passer. Un ennemi y entre dès qu'il est passé à l'écran (`markFoeSeen`), ou si le niveau
+// où il apparaît pour la première fois est déjà terminé (parties commencées avant le carnet) ; un gardien, une fois apaisé.
+// La consigne écrite en jeu la première fois qu'on croise un ennemi est la même phrase (`foeTip`).
+import { getSave } from './save';
+
+/** Une image d'une planche : `frames` images sur une rangée, on montre la `frame`-ième ; `w` × `h` : taille d'une image. */
+export type BestiaryPic = { file: string; frames: number; frame: number; w: number; h: number };
+
+export type BestiaryEntry = {
+  /** `kind` de l'ennemi dans `LevelScene`, ou identifiant du gardien. */
+  id: string;
+  name: string;
+  world: number;
+  chapter: 1 | 2;
+  guardian?: boolean;
+  /** Ennemi : premier niveau où il apparaît. Gardien : son niveau. */
+  level: string;
+  pic: BestiaryPic;
+  /** Ce qu'il fait et comment le passer, sans son nom (le jeu écrit « Nom : consigne »). */
+  tip: string;
+};
+
+const foe = (file: string, frames: number, w: number, h: number, frame = 0): BestiaryPic => ({ file: 'characters/enemies/' + file, frames, frame, w, h });
+const portrait = (file: string, w = 420, h = 420): BestiaryPic => ({ file: 'shared/ui/' + file, frames: 1, frame: 0, w, h });
+
+export const BESTIARY: readonly BestiaryEntry[] = [
+  // Monde 1, forêt des lucioles.
+  { id: 'roncebulle', name: 'Roncebulle', world: 1, chapter: 1, level: 'w01-01', pic: foe('roncebulle_roll', 8, 192, 192),
+    tip: 'elle roule sur son chemin et se ramasse avant de te heurter ; saute par-dessus, ou calme-la avec la lanterne' },
+  { id: 'branchotin', name: 'Branchotin', world: 1, chapter: 1, level: 'w01-02', pic: foe('branchotin', 10, 160, 160, 4),
+    tip: 'ses feuilles frémissent, puis il fonce droit devant ; saute par-dessus, ou calme-le avec la lanterne' },
+  { id: 'snail', name: 'Escargot de mousse', world: 1, chapter: 1, level: 'w01-03', pic: foe('snail', 8, 216, 184),
+    tip: 'il rampe lentement ; la lanterne le fait rentrer dans sa coquille, et sa coquille fermée te fait rebondir' },
+  { id: 'sylvandre', name: 'Sylvandre', world: 1, chapter: 1, guardian: true, level: 'w01-10', pic: portrait('sylv_portrait', 460, 420),
+    tip: 'il annonce chaque geste, frappe, puis reprend son souffle : rallume alors un relais avec la lanterne. Trois relais, et il retrouve son calme' },
+  { id: 'hog', name: 'Hérisson-bogues', world: 1, chapter: 2, level: 'w01-11', pic: foe('hog_idle', 4, 220, 180),
+    tip: 'en boule, il fonce droit devant ; saute par-dessus, ou calme-le avec la lanterne' },
+  { id: 'crow', name: 'Corbeau-brindilles', world: 1, chapter: 2, level: 'w01-11', pic: foe('crow_idle', 4, 220, 190),
+    tip: 'passé sous sa souche, il pique là où tu es ; ne t\'arrête pas, ou calme-le avec la lanterne' },
+  { id: 'roncemere', name: 'La Roncemère', world: 1, chapter: 2, guardian: true, level: 'w01-20', pic: portrait('mg01_portrait'),
+    tip: 'elle roule d\'un mur à l\'autre : esquive-la sur les branches hautes ; étourdie contre le mur, calme-la avec la lanterne. Deux fois, et elle s\'apaise' },
+  // Monde 2, grottes de cristal.
+  { id: 'eclatillon', name: 'Éclatillon', world: 2, chapter: 1, level: 'w02-01', pic: foe('eclat_idle', 4, 200, 176),
+    tip: 'ses élytres s\'allument quand il te voit, puis il bondit vers toi ; écarte-toi, ou calme-le avec la lanterne' },
+  { id: 'crab', name: 'Crabe-géode', world: 2, chapter: 1, level: 'w02-02', pic: foe('crab_idle', 4, 240, 200),
+    tip: 'il pince de côté, passe quand il se repose, ou calme-le avec la lanterne' },
+  { id: 'top', name: 'Toupie de quartz', world: 2, chapter: 1, level: 'w02-04', pic: foe('top_idle', 4, 200, 220),
+    tip: 'elle suit ses balises, passe quand elle s\'éloigne ou saute par-dessus' },
+  { id: 'shade', name: 'Luciole d\'ombre', world: 2, chapter: 1, level: 'w02-06', pic: foe('shade_idle', 4, 240, 210),
+    tip: 'elle traverse son couloir d\'un trait, baisse-toi ou roule dessous' },
+  { id: 'prismal', name: 'Prismal', world: 2, chapter: 1, guardian: true, level: 'w02-10', pic: portrait('prism_portrait'),
+    tip: 'coup de queue, chute de stalactites, roulade : esquive, puis fais résonner un prisme pendant qu\'il reprend son souffle. Trois prismes, et son cœur se rallume' },
+  { id: 'slug', name: 'Limace-cristal', world: 2, chapter: 2, level: 'w02-11', pic: foe('slug_idle', 4, 220, 180),
+    tip: 'elle se ramasse puis s\'étire d\'un coup ; saute par-dessus, ou endors-la avec la lanterne' },
+  { id: 'mole', name: 'Taupe de géode', world: 2, chapter: 2, level: 'w02-11', pic: foe('mole_idle', 4, 264, 190),
+    tip: 'ses cristaux te suivent sous le sol ; ne reste pas sur place, elle surgit sous toi' },
+  { id: 'royalcrab', name: 'Le crabe-géode royal', world: 2, chapter: 2, guardian: true, level: 'w02-20', pic: portrait('mg04_portrait'),
+    tip: 'saute ses vagues de cristaux, écarte-toi de la marque de son bond ; essoufflé, fais résonner un prisme. Deux prismes, et il s\'apaise' },
+  // Monde 3, village perché.
+  { id: 'beetle', name: 'Scarabée de cuivre', world: 3, chapter: 1, level: 'w03-01', pic: foe('beetle_idle', 4, 200, 150),
+    tip: 'il file d\'un bout à l\'autre ; saute par-dessus, ou calme-le avec la lanterne' },
+  { id: 'puppet', name: 'Poupon-poulie', world: 3, chapter: 1, level: 'w03-02', pic: foe('poupon_idle', 4, 260, 270),
+    tip: 'il descend puis remonte en rythme ; passe dessous quand il est en haut, ou calme-le avec la lanterne' },
+  { id: 'paperbird', name: 'Oiseau de papier', world: 3, chapter: 1, level: 'w03-03', pic: foe('paperbird_idle', 4, 200, 170),
+    tip: 'il fait la navette ; baisse-toi ou saute quand il passe, ou calme-le avec la lanterne' },
+  { id: 'windbag', name: 'Ballotin de vent', world: 3, chapter: 1, level: 'w03-03', pic: foe('windbag_idle', 4, 200, 190),
+    tip: 'son souffle repousse ; saute par-dessus quand il se repose, ou calme-le avec la lanterne' },
+  { id: 'brindacier', name: 'Brindacier', world: 3, chapter: 1, guardian: true, level: 'w03-10', pic: portrait('brind_portrait'),
+    tip: 'écarte-toi de la marque de son piqué, accroupis-toi contre sa rafale ; à terre, relance un rouage avec la lanterne. Trois rouages, et son cœur se rallume' },
+  { id: 'squirrel', name: 'Écureuil à ressort', world: 3, chapter: 2, level: 'w03-11', pic: foe('squirrel_idle', 4, 230, 190),
+    tip: 'il bondit sur place ; passe dessous quand il est en l\'air, ou calme-le avec la lanterne' },
+  { id: 'spider', name: 'Araignée de laiton', world: 3, chapter: 2, level: 'w03-11', pic: foe('spider_idle', 4, 220, 190),
+    tip: 'elle descend sur qui s\'arrête sous elle ; passe sans t\'arrêter, ou calme-la avec la lanterne' },
+  { id: 'grandpoupon', name: 'Le Grand Poupon-poulie', world: 3, chapter: 2, guardian: true, level: 'w03-20', pic: portrait('mg07_portrait', 425, 420),
+    tip: 'écarte-toi de sa marque, baisse-toi sous ses bras ; ses cordes emmêlées, calme-le avec la lanterne. Deux fois, et il s\'apaise' },
+];
+
+const BY_ID = new Map(BESTIARY.map(b => [b.id, b]));
+
+/** La consigne écrite en jeu pour cet ennemi : « Nom : ce qu'il fait ». */
+export function foeTip(id: string): string {
+  const b = BY_ID.get(id);
+  return b ? `${b.name} : ${b.tip}` : '';
+}
+
+/** L'ennemi est dans le carnet (croisé) ; le gardien, apaisé. */
+export function inBestiary(b: BestiaryEntry): boolean {
+  const save = getSave();
+  if (save.levels[b.level]?.done) return true;
+  return !b.guardian && (save.seen?.includes(b.id) ?? false);
+}

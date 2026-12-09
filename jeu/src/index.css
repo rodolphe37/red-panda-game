@@ -724,3 +724,21 @@ button:focus-visible { outline: 3px solid var(--ambre); outline-offset: 2px; }
    les marges à la place du noir. */
 .app { position: relative; isolation: isolate; }
 .app.arena::before { content: ''; position: fixed; inset: -48px; z-index: -1; background: var(--arena) center / cover no-repeat; filter: blur(22px) brightness(.5) saturate(.9); }
+/* Carnet des rencontres : une rubrique par monde ; les créatures pas encore croisées restent des silhouettes. */
+.bestiary h3 { display: flex; justify-content: space-between; align-items: baseline; margin: 10px 0 2px; font-size: 15px; color: var(--brun-vif); }
+.bestiary h3:first-child { margin-top: 4px; }
+.bestiary h3 small { font-size: 13px; font-weight: normal; opacity: .75; }
+.bestiary-pic { flex: none; display: flex; width: 52px; height: 52px; align-items: center; justify-content: center; }
+.bestiary-pic .rule-pic { width: auto; height: 100%; max-width: 100%; }
+.bestiary-pic .rule-pic.unknown { filter: brightness(0) opacity(.3); }
+.bestiary li.unknown b { opacity: .6; }
+.bestiary-more { margin-top: 8px; opacity: .75; }
+/* Bouton du carnet sur la carte : un médaillon de bois et la Roncebulle dedans. À gauche des boutons Accueil et Réglages ;
+   sur écran tactile (boutons grossis, posés au milieu du haut), un troisième bouton y couvrait la septième clairière des
+   mondes 1 et 2 : il descend au-dessus de la flèche du monde suivant, où aucune carte n'a de clairière. */
+.hud-icon.carnet-btn { position: absolute; z-index: 2; top: calc(var(--u) * 14);
+  right: calc(var(--u) * 18 + var(--sr, 0px) + 2 * max(34px, calc(var(--u) * 54)) + var(--u) * 20); }
+@media (pointer: coarse) {
+  .hud-icon.carnet-btn { top: auto; right: calc(var(--u) * 18 + var(--sr, 0px)); bottom: calc(var(--u) * 16 + var(--sb, 0px) + var(--aw) + 10px); }
+}
+.hud-icon.carnet-btn .rule-pic { position: absolute; left: 27%; top: 24%; width: 46%; height: 46%; }

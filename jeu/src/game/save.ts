@@ -18,7 +18,13 @@ type Flag = typeof FLAGS[number];
  * Toute la progression : niveaux, drapeaux des explications déjà données, dernier jour joué (pour le rappel du jour).
  * C'est elle qui part dans la sauvegarde en ligne et dans le fichier de sauvegarde (game/cloud.ts).
  */
-export type SaveData = { levels: Record<string, LevelSave>; /** Dernier jour joué, « AAAA-MM-JJ », heure de l'appareil. */ played?: string } & Partial<Record<Flag, boolean>>;
+export type SaveData = {
+  levels: Record<string, LevelSave>;
+  /** Dernier jour joué, « AAAA-MM-JJ », heure de l'appareil. */
+  played?: string;
+  /** Ennemis déjà croisés (leur `kind`), pour le carnet des rencontres (`game/bestiary.ts`). */
+  seen?: string[];
+} & Partial<Record<Flag, boolean>>;
 type Save = SaveData;
 
 const KEY = 'panda-aventurier.save.v1';
@@ -33,6 +39,7 @@ export function parseSave(raw: unknown): SaveData | null {
   const out: SaveData = { levels: s.levels as Record<string, LevelSave> };
   for (const f of FLAGS) if (s[f] === true) out[f] = true;
   if (typeof s.played === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(s.played)) out.played = s.played;
+  if (Array.isArray(s.seen)) out.seen = [...new Set(s.seen.filter((k): k is string => typeof k === 'string' && /^[a-z]{1,24}$/.test(k)))];
   return out;
 }
 
@@ -209,6 +216,13 @@ export function foeKnown(kind: CaveFoe): boolean { return save[kind] === true; }
 export function markFoeKnown(kind: CaveFoe) {
   if (save[kind]) return;
   save[kind] = true;
+  write();
+}
+
+/** Un ennemi est passé à l'écran : il entre dans le carnet des rencontres. */
+export function markFoeSeen(kind: string) {
+  if (save.seen?.includes(kind)) return;
+  save.seen = [...(save.seen ?? []), kind];
   write();
 }
 

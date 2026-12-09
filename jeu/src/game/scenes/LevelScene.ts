@@ -7,7 +7,8 @@ import { BREAKABLE, DOOR, EMPTY, SECRET, SOLID, TILE, type EntityDef, type Level
 import { overlaps, World } from '../physics';
 import { LOW_H, Player, type Vine, type Wind } from '../player';
 import type { CaveFoe } from '../save';
-import { glideKnown, markGlideKnown, markShellKnown, markVineKnown, markPushKnown, markSpringKnown, markDropKnown, dropKnown, markPrismKnown, prismKnown, markCrusherKnown, crusherKnown, markTiltKnown, tiltKnown, foeKnown, markFoeKnown, jellyKnown, markJellyKnown, linkKnown, markLinkKnown, markTrained, markWindKnown, pushKnown, recordResult, shellKnown, springKnown, vineKnown, windKnown } from '../save';
+import { foeTip } from '../bestiary';
+import { getSave, glideKnown, markGlideKnown, markShellKnown, markVineKnown, markPushKnown, markSpringKnown, markDropKnown, dropKnown, markPrismKnown, prismKnown, markCrusherKnown, crusherKnown, markTiltKnown, tiltKnown, foeKnown, markFoeKnown, markFoeSeen, jellyKnown, markJellyKnown, linkKnown, markLinkKnown, markTrained, markWindKnown, pushKnown, recordResult, shellKnown, springKnown, vineKnown, windKnown } from '../save';
 import { commands, hud } from '../store';
 import { eff, tuning } from '../tuning';
 import { acceptAssist, clearStuck, declineAssist, endTempAssist, lotusLost, shouldOfferAssist, tempAssistLevel } from '../assist';
@@ -440,6 +441,8 @@ export class LevelScene extends Phaser.Scene {
   private relays: Relay[] = [];
   /** Cristaux-pilons passés sans dommage : à trois, la consigne est comprise. */
   private crushPassed = new Set<Crusher>();
+  /** Ennemis déjà inscrits au carnet des rencontres (voir `markFoeSeen`). */
+  private seenFoes = new Set<string>();
   /** Ennemis des grottes déjà passés sans dommage (voir `markFoeKnown`). */
   private foesPassed = new Set<Enemy>();
   private bridges: Bridge[] = [];
@@ -540,7 +543,7 @@ export class LevelScene extends Phaser.Scene {
     this.world = new World(this.level);
     this.parallax = []; this.fireflies = []; this.fragments = []; this.checkpoints = [];
     this.flowers = []; this.enemies = []; this.blocks = []; this.grassUnder.clear(); this.exit = null;
-    this.chests = []; this.movers = []; this.spinners = []; this.linkUses = 0; this.fragiles = []; this.lumis = []; this.prisms = []; this.crushers = []; this.relays = []; this.crushPassed.clear(); this.foesPassed.clear(); this.bridges = []; this.prismWakes = 0; this.slabs = []; this.tilts = []; this.vines = []; this.crates = []; this.winds = []; this.seals = []; this.levers = []; this.doors = [];
+    this.chests = []; this.movers = []; this.spinners = []; this.linkUses = 0; this.fragiles = []; this.lumis = []; this.prisms = []; this.crushers = []; this.relays = []; this.crushPassed.clear(); this.foesPassed.clear(); this.bridges = []; this.prismWakes = 0; this.slabs = []; this.tilts = []; this.seenFoes = new Set(getSave().seen); this.vines = []; this.crates = []; this.winds = []; this.seals = []; this.levers = []; this.doors = [];
     this.hasJumped = false; this.glideTime = 0;
     this.tutoHand = this.level.lessons ? this.add.image(0, 0, 'tuto_hand').setOrigin(0.17, 0.08).setScale(64 * RS / 210).setDepth(Z.top).setVisible(false) : null;
     this.hints = []; this.animals = []; this.waters = []; this.fight = null; this.target = null; this.mist = null;
@@ -1588,6 +1591,13 @@ export class LevelScene extends Phaser.Scene {
         dropHint = 'Des gravillons tombent : la stalactite va se détacher, passe dessous sans t\'arrêter';
       }
     }
+    // Carnet des rencontres : un ennemi passé à l'écran y entre.
+    const view = this.cameras.main.worldView;
+    for (const e of this.enemies) {
+      if (this.seenFoes.has(e.kind) || !view.contains(e.sprite.x, e.sprite.y)) continue;
+      this.seenFoes.add(e.kind);
+      markFoeSeen(e.kind);
+    }
     // Ennemis des grottes et du crépuscule de la forêt : ce que fait chacun, écrit tant que le joueur n'en a pas passé deux.
     let foeHint: string | null = null;
     for (const e of this.enemies) {
@@ -1599,44 +1609,44 @@ export class LevelScene extends Phaser.Scene {
         const prism = this.prisms.some(q => !q.on && !this.relays.some(r => r.def.target === q.def.id) && Math.hypot(e.x - q.def.x, e.def.y - q.def.y) <= PRISM_CHAIN);
         foeHint = e.mode === 'warn' ? 'Le crabe-géode tremble : recule, il va pincer de côté !'
           : prism ? 'Crabe-géode : fais résonner le prisme avec la lanterne, l\'onde le fait rentrer sous sa carapace'
-          : 'Crabe-géode : il pince de côté, passe quand il se repose, ou calme-le avec la lanterne';
+          : foeTip('crab');
       }
-      else if (e.kind === 'shade' && !foeKnown('shade')) foeHint = e.mode === 'warn' ? 'La luciole d\'ombre s\'assombrit : baisse-toi, elle va traverser !' : 'Luciole d\'ombre : elle traverse son couloir d\'un trait, baisse-toi ou roule dessous';
-      else if (e.kind === 'top' && !foeKnown('top')) foeHint = 'Toupie de quartz : elle suit ses balises, passe quand elle s\'éloigne ou saute par-dessus';
+      else if (e.kind === 'shade' && !foeKnown('shade')) foeHint = e.mode === 'warn' ? 'La luciole d\'ombre s\'assombrit : baisse-toi, elle va traverser !' : foeTip('shade');
+      else if (e.kind === 'top' && !foeKnown('top')) foeHint = foeTip('top');
       else if (e.kind === 'slug' && !foeKnown('slug')) {
         foeHint = e.mode === 'warn' ? 'La limace-cristal se ramasse : attends, elle va s\'étirer d\'un coup !'
-          : 'Limace-cristal : elle se ramasse puis s\'étire d\'un coup ; saute par-dessus, ou endors-la avec la lanterne';
+          : foeTip('slug');
       } else if (e.kind === 'mole' && !foeKnown('mole')) {
         foeHint = e.mode === 'warn' ? 'Le monticule tremble : écarte-toi, la taupe de géode surgit !'
           : e.mode === 'dash' ? 'La taupe de géode est sortie : saute par-dessus, ou calme-la avec la lanterne'
-          : 'Taupe de géode : ses cristaux te suivent sous le sol ; ne reste pas sur place, elle surgit sous toi';
+          : foeTip('mole');
       }
       else if (e.kind === 'hog' && !foeKnown('hog')) {
         foeHint = e.mode === 'warn' ? 'Le hérisson se met en boule : il va foncer droit devant, saute par-dessus !'
           : e.mode === 'rest' ? 'Le hérisson se relève au bout de sa course : saute par-dessus maintenant'
-          : 'Hérisson-bogues : en boule, il fonce droit devant ; saute par-dessus, ou calme-le avec la lanterne';
+          : foeTip('hog');
       } else if (e.kind === 'crow' && !foeKnown('crow')) {
         foeHint = e.mode === 'warn' ? 'Le corbeau bat des ailes : il va piquer là où tu es, ne t\'arrête pas !'
-          : 'Corbeau-brindilles : passé sous sa souche, il pique là où tu es ; ne t\'arrête pas, ou calme-le avec la lanterne';
+          : foeTip('crow');
       } else if (e.kind === 'squirrel' && !foeKnown('squirrel')) {
         foeHint = e.mode === 'warn' ? 'L\'écureuil se ramasse sur son ressort : passe dessous quand il bondit !'
           : e.mode === 'dash' ? 'L\'écureuil est en l\'air : file dessous maintenant'
-          : 'Écureuil à ressort : il bondit sur place ; passe dessous quand il est en l\'air, ou calme-le avec la lanterne';
+          : foeTip('squirrel');
       } else if (e.kind === 'puppet' && !foeKnown('puppet')) {
         foeHint = e.mode === 'warn' ? 'Le Poupon-poulie frémit : il va descendre, ne reste pas dessous !'
-          : 'Poupon-poulie : il descend puis remonte en rythme ; passe dessous quand il est en haut, ou calme-le avec la lanterne';
+          : foeTip('puppet');
       } else if (e.kind === 'beetle' && !foeKnown('beetle')) {
-        foeHint = 'Scarabée de cuivre : il file d\'un bout à l\'autre ; saute par-dessus, ou calme-le avec la lanterne';
+        foeHint = foeTip('beetle');
       } else if (e.kind === 'paperbird' && !foeKnown('paperbird')) {
         foeHint = e.mode === 'rest' && e.timer <= PB_WARN ? 'L\'oiseau de papier bat des ailes : il repart, baisse-toi !'
-          : 'Oiseau de papier : il fait la navette ; baisse-toi ou saute quand il passe, ou calme-le avec la lanterne';
+          : foeTip('paperbird');
       } else if (e.kind === 'windbag' && !foeKnown('windbag')) {
         foeHint = e.mode === 'warn' ? 'Le ballotin se gonfle : accroupis-toi, son souffle va te repousser !'
           : e.mode === 'dash' ? 'Accroupi, tu résistes au souffle du ballotin'
-          : 'Ballotin de vent : son souffle repousse ; saute par-dessus quand il se repose, ou calme-le avec la lanterne';
+          : foeTip('windbag');
       } else if (e.kind === 'spider' && !foeKnown('spider')) {
         foeHint = e.mode === 'warn' ? 'L\'araignée frémit : elle va descendre, ne reste pas dessous !'
-          : 'Araignée de laiton : elle descend sur qui s\'arrête sous elle ; passe sans t\'arrêter, ou calme-la avec la lanterne';
+          : foeTip('spider');
       }
       if (foeHint) break;
     }
