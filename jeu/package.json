@@ -1,7 +1,7 @@
 {
   "name": "panda-aventurier",
   "private": true,
-  "version": "0.38.1",
+  "version": "0.40.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -10,6 +10,8 @@
     "build": "tsc -b && vite build",
     "lint": "oxlint",
     "preview": "vite preview",
+    "server": "npm --prefix server run dev",
+    "test:server": "npm --prefix server test",
     "assets": "node tools/slice-sprites/slice.mjs",
     "audio": "node tools/audio/build.mjs",
     "icons": "node tools/icons/build.mjs"

@@ -43,7 +43,8 @@ export function buildW0108() {
   b.clear(49, 60, 7, 8);
   b.block(48, 48, 7, 8, BREAKABLE);
   b.shade(48, 60, 7, 8);
-  b.arc(40, 44, S1 + 10, -40);
+  // La courbe part du bord de la marche : son premier point juste au-dessus de l'herbe, pas dans la terre.
+  b.arc(40, 44, S1 - 20, -40);
   b.fireflies(45, 47, S2 - 30);
   b.fireflies(50, 58, S2 - 30);
   b.fireflies(51, 54, S2 - 30, 'gold');

@@ -93,7 +93,8 @@ export function buildW0107() {
   b.add('fragment', 115.5 * TILE, 520 - 110, { index: 1 });
   b.arc(105, 108, S4, -60);
   b.arc(110, 113, top(6) - 100, 40);
-  b.arc(115, 119, top(9) - 150, 60);
+  // La courbe finit sur le pilier : son dernier point à 30 u au-dessus de lui, comme les autres lucioles posées.
+  b.arc(115, 119, top(9) - 174, 60);
   b.arc(121, 124, top(6) - 80, 20);
 
   // F. Balise, Branchotin, puis une dernière falaise de cinq tuiles : rebond appuyé, et le portail.

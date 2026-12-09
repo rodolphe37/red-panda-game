@@ -1,9 +1,14 @@
-import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
+import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import type * as Phaser from 'phaser';
 import { startAudio } from './game/audio';
+import { getCloud, syncCloud } from './game/cloud';
+import { reminderInfo, syncReminder } from './game/reminder';
+import { getSave, introSeen, markPlayedToday, replaceSave } from './game/save';
+import { initWelcome, useWelcomeOpen } from './game/welcome';
 import { createGame } from './game/createGame';
-import { commands, useHud } from './game/store';
+import { commands, hud, useHud } from './game/store';
 import { Card } from './ui/Card';
+import { ConflictDialog } from './ui/ConflictDialog';
 import { HomeScreen } from './ui/HomeScreen';
 import { Hud } from './ui/Hud';
 import { IntroScreen } from './ui/IntroScreen';
@@ -15,6 +20,11 @@ import { readScreenProblem, subscribeScreen } from './ui/rotate';
 import { uiUrl } from './ui/util';
 import { TouchControls } from './ui/TouchControls';
 import { TuningPanel } from './ui/TuningPanel';
+import { UpdateBanner } from './ui/UpdateBanner';
+import { WelcomeScreen } from './ui/WelcomeScreen';
+
+// Accueil des nouveaux joueurs : décidé une fois, au lancement (game/welcome.ts).
+initWelcome(getSave());
 
 /** Arènes (16:9) : leur illustration, floutée, remplit les marges d'un écran plus allongé. */
 const ARENA_BG: Record<string, string> = { 'w01-10': 'assets/worlds/w01/bg_arena.webp' };
@@ -32,7 +42,52 @@ export default function App() {
   const levelId = useHud(s => s.levelId);
   const playing = ready && screen === 'game';
 
+  const saveTick = useHud(s => s.saveTick);
+  const welcome = useWelcomeOpen();
+
   useEffect(startAudio, []);
+  // Tout premier lancement : l'histoire d'abord, dès la fin du chargement ; l'accueil des nouveaux joueurs (réglages rapides)
+  // s'ouvre ensuite sur la carte du monde.
+  const firstRun = useRef(welcome && !introSeen());
+  useEffect(() => {
+    if (!ready || !firstRun.current) return;
+    firstRun.current = false;
+    hud.set({ screen: 'intro' });
+  }, [ready]);
+  // Une partie commence : le rappel du jour n'a plus à sonner aujourd'hui.
+  useEffect(() => { if (screen === 'game') markPlayedToday(); }, [screen]);
+
+  // Sauvegarde automatique en ligne (game/cloud.ts, comme Gemmora Blast) : envoyée peu après chaque changement, relue au
+  // retour sur le jeu et au retour du réseau. Deux progressions différentes (cet appareil et la version en ligne) : la
+  // fenêtre « Deux progressions » s'ouvre hors d'un niveau ; « Choisir plus tard » la ferme jusqu'au prochain lancement.
+  const [conflict, setConflict] = useState(() => !!getCloud()?.conflict);
+  const [conflictLater, setConflictLater] = useState(false);
+  const sync = useCallback(async () => {
+    const result = await syncCloud(getSave());
+    if (result.status === 'received') replaceSave(result.save);
+    setConflict(result.status === 'conflict');
+  }, []);
+  useEffect(() => {
+    const timer = setTimeout(() => void sync(), 4000);
+    return () => clearTimeout(timer);
+  }, [saveTick, sync]);
+  useEffect(() => {
+    const onVisible = () => { if (document.visibilityState === 'visible') void sync(); };
+    const onOnline = () => void sync();
+    document.addEventListener('visibilitychange', onVisible);
+    window.addEventListener('online', onOnline);
+    return () => {
+      document.removeEventListener('visibilitychange', onVisible);
+      window.removeEventListener('online', onOnline);
+    };
+  }, [sync]);
+  // Choix fait depuis l'onglet « Sauvegarde » des réglages : relu à leur fermeture.
+  useEffect(() => { if (!settings) setConflict(!!getCloud()?.conflict); }, [settings]);
+  // Rappel du jour : le serveur apprend la partie du jour et le prochain niveau (seulement si le rappel est activé).
+  useEffect(() => {
+    const timer = setTimeout(() => void syncReminder(reminderInfo(getSave())), 3000);
+    return () => clearTimeout(timer);
+  }, [saveTick]);
   // Ouvrir les réglages en pleine partie met le jeu en pause.
   useEffect(() => { if (settings && playing && !paused) commands.send('pause'); }, [settings, playing, paused]);
 
@@ -87,6 +142,10 @@ export default function App() {
         {ready && screen === 'map' && <MapScreen />}
         {ready && screen === 'home' && <HomeScreen />}
         {ready && screen === 'intro' && <IntroScreen />}
+        {ready && (screen === 'home' || screen === 'map') && welcome && !settings && <WelcomeScreen />}
+        {ready && conflict && !conflictLater && screen !== 'game' && !settings && !welcome && (
+          <ConflictDialog onClose={chosen => { if (chosen) setConflict(false); else setConflictLater(true); }} />
+        )}
         {settings && <SettingsPanel onTuning={() => setTuningOpen(true)} />}
         {!shape && loadingScreen}
         {error && <div className="overlay"><Card title="Erreur"><p>{error}</p></Card></div>}
@@ -95,6 +154,7 @@ export default function App() {
       {shape && loadingScreen}
       {problem && <RotateHint problem={problem} />}
       {tuningOpen && <TuningPanel onClose={() => setTuningOpen(false)} />}
+      <UpdateBanner safe={screen !== 'game'} />
     </div>
   );
 }

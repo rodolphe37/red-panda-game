@@ -25,3 +25,7 @@ dist-ssr
 
 # Certificat du test https sur téléphone (npm run dev:tel:https) : propre à cet ordinateur, contient une clé privée
 certificat-test/
+
+# Serveur : données (sauvegardes chiffrées, abonnements aux rappels, clés VAPID) et réglages locaux, jamais versionnés.
+server/data/
+server/.env

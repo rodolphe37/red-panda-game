@@ -8,6 +8,8 @@ export type Results = {
   guardian: boolean;
   /** Niveau suivant débloqué, s'il existe. */
   next: string | null;
+  /** Entraînement : rien n'est enregistré, l'écran de fin le dit. */
+  training?: boolean;
 };
 
 export type HudState = {
@@ -34,7 +36,9 @@ export type HudState = {
   /** Action proposée près d'un objet : « Ouvrir », « Actionner ». */
   prompt: string | null;
   /** Touche de cette action : F pour interagir, E pour la lanterne. */
-  promptKey: 'F' | 'E' | 'Espace' | null;
+  promptKey: 'F' | 'E' | 'Espace' | '→' | '↓' | null;
+  /** Entraînement : le bouton tactile que la main montre. */
+  tutoKey: 'right' | 'jump' | 'down' | 'lantern' | 'interact' | null;
   /** Gardien : relais rallumés. */
   boss: { name: string; lit: number; total: number } | null;
   paused: boolean;
@@ -47,7 +51,7 @@ export type HudState = {
 let state: HudState = {
   loading: 0, ready: false, screen: 'home', settings: false, levelId: 'w01-01', levelName: '', packLoading: false, wide: false,
   vigour: 3, fireflies: 0, firefliesTotal: 0, fragments: [false, false, false],
-  lanternReady: 1, glides: 0, glidesMax: 0, prompt: null, promptKey: 'F', boss: null, paused: false, results: null, saveTick: 0, debug: '',
+  lanternReady: 1, glides: 0, glidesMax: 0, prompt: null, promptKey: 'F', tutoKey: null, boss: null, paused: false, results: null, saveTick: 0, debug: '',
 };
 const listeners = new Set<() => void>();
 

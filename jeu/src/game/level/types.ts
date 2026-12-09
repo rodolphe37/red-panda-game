@@ -85,4 +85,15 @@ export type LevelData = {
   /** Arène d'un autre monde que la forêt : son illustration, le décor de son monde, et un sol dessiné si
    *  l'illustration n'en montre pas. */
   arena?: { bg: string; art: 'forest' | 'caves' | 'village'; ground?: boolean };
+  /** Niveau d'entraînement : la consigne écrite tant que le panda est entre `x0` et `x1` (u). */
+  lessons?: Lesson[];
 };
+
+/** Bouton qu'une consigne de l'entraînement demande d'utiliser. */
+export type LessonKey = 'right' | 'jump' | 'down' | 'lantern' | 'interact';
+
+/**
+ * Une consigne de l'entraînement, liée à un tronçon du niveau. `key` : le bouton à utiliser (la main le montre sur les
+ * boutons tactiles, la touche s'écrit devant la consigne au clavier) ; `at` : l'endroit que la main montre dans le niveau.
+ */
+export type Lesson = { x0: number; x1: number; text: string; key?: LessonKey; at?: { x: number; y: number } };

@@ -2,6 +2,10 @@ import { useEffect, useRef, useState, type RefObject } from 'react';
 import { input, type Action } from '../game/input';
 import { useHud } from '../game/store';
 import { Sprite } from './Sprite';
+import { uiUrl } from './util';
+
+/** Entraînement : la main qui tapote le bouton à utiliser (`hud.tutoKey`). */
+const Hand = () => <img className="tuto-hand" src={uiUrl('tuto_hand')} alt="" draggable={false} />;
 
 type Finger = { x: number; y: number };
 type Fingers = ReadonlyMap<string, Finger>;
@@ -101,7 +105,7 @@ function useFingers(el: RefObject<HTMLElement | null>, onChange: (fingers: Finge
  * `minHold` : durée minimale de l'appui transmis au jeu. Un tapotement du pouce dure 60 à 90 ms, bien moins qu'une touche
  * de clavier ; sans ce plancher, le saut serait coupé aussitôt et le panda ne ferait qu'un petit bond.
  */
-function Pad({ action, label, frame, className, minHold = 0 }: { action: Action; label: string; frame: number; className: string; minHold?: number }) {
+function Pad({ action, label, frame, className, minHold = 0, hand = false }: { action: Action; label: string; frame: number; className: string; minHold?: number; hand?: boolean }) {
   const button = useRef<HTMLButtonElement>(null);
   const [down, setDown] = useState(false);
   const pressed = useRef(false);
@@ -130,6 +134,7 @@ function Pad({ action, label, frame, className, minHold = 0 }: { action: Action;
   return (
     <button ref={button} className={`pad ${className}${down ? ' down' : ''}`} aria-label={label} tabIndex={-1}>
       <Sprite sheet="ui_pad" frames={7} frame={frame} />
+      {hand && <Hand />}
     </button>
   );
 }
@@ -143,7 +148,7 @@ type Dir = (typeof DIRS)[number];
  * glisse de gauche à droite, ou qui déborde un peu, ne l'active jamais (sinon : glissade, roulade ou chute
  * à travers la plateforme au moment de sauter).
  */
-function DirPad() {
+function DirPad({ hand }: { hand: Dir | null }) {
   const zone = useRef<HTMLDivElement>(null);
   /** Direction de chaque doigt posé sur la croix. */
   const dirs = useRef(new Map<string, Dir>());
@@ -186,6 +191,7 @@ function DirPad() {
   const pad = (dir: Dir, frame: number, cls: string) => (
     <span className={`pad dir ${cls}${held.has(dir) ? ' down' : ''}`} data-dir={dir}>
       <Sprite sheet="ui_pad" frames={7} frame={frame} />
+      {hand === dir && <Hand />}
     </span>
   );
   return (
@@ -205,15 +211,16 @@ export function TouchControls() {
   const lanternCall = useHud(s => s.prompt != null && s.promptKey === 'E');
   // Le jeu explique le plané : c'est le bouton de saut qui bat.
   const jumpCall = useHud(s => s.prompt != null && s.promptKey === 'Espace');
+  const tuto = useHud(s => s.tutoKey);
   if (!touch) return null;
   return (
     <div className="touch">
-      <DirPad />
+      <DirPad hand={tuto === 'right' || tuto === 'down' ? tuto : null} />
       <div className="touch-right">
-        <Pad action="interact" label="Interagir" frame={5} className="act small" />
-        <Pad action="lantern" label="Lanterne" frame={6} className={lanternCall ? 'act small call' : 'act small'} />
+        <Pad action="interact" label="Interagir" frame={5} className="act small" hand={tuto === 'interact'} />
+        <Pad action="lantern" label="Lanterne" frame={6} className={lanternCall ? 'act small call' : 'act small'} hand={tuto === 'lantern'} />
         {/* Flèche vers le haut : sur téléphone, la patte de la planche I10 ne se lisait pas comme « sauter ». */}
-        <Pad action="jump" label="Saut" frame={2} className={jumpCall ? 'act call' : 'act'} minHold={130} />
+        <Pad action="jump" label="Saut" frame={2} className={jumpCall ? 'act call' : 'act'} minHold={130} hand={tuto === 'jump'} />
       </div>
     </div>
   );

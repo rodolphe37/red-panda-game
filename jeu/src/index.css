@@ -97,8 +97,9 @@ body { -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; }
 .boss-pips i { width: calc(var(--u) * 18); height: calc(var(--u) * 18); border-radius: 50%; background: rgb(255 255 255 / .18); border: max(1px, calc(var(--u) * 2)) solid rgb(255 244 220 / .5); }
 .boss-pips i.lit { background: var(--ambre); box-shadow: 0 0 calc(var(--u) * 10) var(--ambre); border-color: var(--creme); }
 /* Action proposée près d'un objet. */
-.prompt { position: absolute; left: 50%; bottom: calc(var(--u) * 26); transform: translateX(-50%); display: flex; align-items: center; gap: calc(var(--u) * 8); padding: calc(var(--u) * 6) calc(var(--u) * 16); border-radius: 999px; background: rgb(31 59 44 / .88); border: max(1px, calc(var(--u) * 2)) solid var(--ambre); font-size: max(12px, calc(var(--u) * 18)); font-weight: 700; white-space: nowrap; }
-.prompt kbd { font: inherit; min-width: 1.5em; text-align: center; padding: 0 .35em; border-radius: .35em; background: var(--creme); color: var(--sapin); }
+.prompt { position: absolute; left: 50%; bottom: calc(var(--u) * 26); transform: translateX(-50%); display: flex; align-items: center; gap: calc(var(--u) * 8); padding: calc(var(--u) * 6) calc(var(--u) * 16); border-radius: calc(var(--u) * 24); background: rgb(31 59 44 / .88); border: max(1px, calc(var(--u) * 2)) solid var(--ambre); font-size: max(12px, calc(var(--u) * 18)); font-weight: 700; width: max-content; max-width: 90cqw; text-align: center; text-wrap: balance; }
+/* Consigne longue (entraînement) : elle passe sur deux lignes plutôt que de sortir de l'écran. */
+.prompt kbd { flex: none; font: inherit; min-width: 1.5em; text-align: center; padding: 0 .35em; border-radius: .35em; background: var(--creme); color: var(--sapin); }
 @media (pointer: coarse) { .prompt kbd { display: none; } .prompt { bottom: auto; top: calc(var(--u) * 86); } }
 .hud-btn, .tuning button {
   font: inherit; font-weight: 700; color: var(--creme); cursor: pointer;
@@ -221,19 +222,192 @@ button:focus-visible { outline: 3px solid var(--ambre); outline-offset: 2px; }
 @media (prefers-reduced-motion: reduce) { .intro-img { transition: none; } .intro-box p { animation: none; } }
 
 /* ── Réglages : volumes et crédits ── */
+/* ── Réglages (sur le modèle de Gemmora Blast) : la fenêtre parchemin, des onglets en haut, seul le contenu défile ── */
 .overlay.settings { z-index: 30; }
-.settings .card { width: min(470px, 92%); }
-.vol { display: grid; grid-template-columns: auto 4.6em 1fr 2.2em; align-items: center; gap: 8px; text-align: left; }
-.vol .ico { margin: 0; width: 34px; height: 34px; }
+/* Hauteur fixe : la fenêtre ne saute pas d'un onglet à l'autre. Le jeu se joue couché : la rangée d'onglets reste en haut,
+   le contenu de l'onglet défile dessous. */
+/* Hauteurs en cqh (hauteur de la scène) : un pourcentage ne s'appliquerait pas ici (le fond prend la taille de son contenu),
+   et un onglet long faisait déborder la fenêtre sous le bas de l'écran. */
+.settings .card { width: min(600px, 94cqw); max-width: none; height: min(600px, 88cqh); max-height: 88cqh; }
+.settings .card-body { overflow: hidden; flex: 1; gap: 0; padding-bottom: 0; }
+.card .tabs { display: flex; gap: 2px; flex: none; border-bottom: 2px solid rgb(90 50 10 / .28); }
+.card .tabs button {
+  --bh: 38px; flex: 1 1 auto; min-width: 0; padding: 0 8px; font-size: 15px; color: rgb(59 37 8 / .62); text-shadow: none;
+  border-radius: 10px 10px 0 0; margin-bottom: -2px; border-bottom: 3px solid transparent;
+}
+.card .tabs button::before { content: none; }
+.card .tabs button:hover { color: var(--brun); background: rgb(156 76 12 / .08); filter: none; }
+.card .tabs button.on { color: var(--brun-vif); border-bottom-color: #c9781a; background: rgb(255 236 180 / .55); }
+.card .tabs button:active { transform: none; }
+.card .tabs button:focus-visible { outline: 3px solid var(--ambre); outline-offset: -3px; }
+.tab-pane {
+  flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch;
+  display: flex; flex-direction: column; gap: 4px; padding: 10px 6px 14px; text-align: left; outline: none;
+  scrollbar-width: thin; scrollbar-color: rgb(156 76 12 / .5) transparent;
+}
+.set-section { display: flex; flex-direction: column; gap: 8px; }
+.set-section + .set-section { margin-top: 10px; padding-top: 12px; border-top: 1px dashed rgb(90 50 10 / .3); }
+.set-section h2 { margin: 0; font-size: 16px; color: var(--brun-vif); letter-spacing: .02em; }
+.set-text { margin: 0; font-size: 14px; line-height: 1.4; }
+.card .set-section .row, .welcome .row { flex-wrap: wrap; }
+
+/* Croix « Fermer » posée dans le coin haut droit du cadre (la hauteur va au contenu). */
+.card button.card-close {
+  --bh: 40px; position: absolute; top: -18px; right: -16px; z-index: 2; width: 40px; padding: 0; border-radius: 50%;
+  font-size: 26px; line-height: 1; color: var(--creme); background: radial-gradient(circle at 35% 30%, #c3772a, #7a4a1e); border: 2px solid #f3cf8a;
+  box-shadow: 0 3px 6px rgb(0 0 0 / .4);
+}
+.card button.card-close::before { content: none; }
+
+/* Boutons secondaires des réglages : plus petits ; « lien » pour les actions discrètes ; « danger » pour effacer. */
+.card button.small { --bh: 40px; font-size: 15px; }
+.card button.link {
+  --bh: 32px; align-self: center; padding: 0 6px; font-size: 14px; font-weight: 600; color: var(--brun-vif); text-shadow: none;
+  text-decoration: underline; text-underline-offset: 3px;
+}
+.card button.link::before { content: none; }
+.card button.danger { color: #fff3ea; text-shadow: 0 1px 2px rgb(60 0 0 / .9); }
+.card button.danger::before { filter: hue-rotate(-28deg) saturate(1.7) brightness(.85) drop-shadow(0 2px 3px rgb(0 0 0 / .35)); }
+.card button.small.danger { align-self: flex-start; }
+
+/* Interrupteur (une case à cocher habillée) : intitulé et explication à gauche, curseur à droite. */
+.toggle { position: relative; display: flex; align-items: center; gap: 12px; min-height: 44px; cursor: pointer; }
+.toggle.off { opacity: .55; cursor: default; }
+.toggle-text { flex: 1; display: flex; flex-direction: column; gap: 1px; }
+.toggle-label { font-weight: 700; }
+.toggle small { font-size: 12.5px; opacity: .8; line-height: 1.3; }
+.toggle input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.switch { flex: none; position: relative; width: 50px; height: 28px; border-radius: 14px; background: #b9a27c; box-shadow: inset 0 2px 3px rgb(0 0 0 / .3); transition: background .15s; }
+.switch::after { content: ''; position: absolute; top: 3px; left: 3px; width: 22px; height: 22px; border-radius: 50%; background: #fff8e6; box-shadow: 0 1px 3px rgb(0 0 0 / .4); transition: transform .15s; }
+.toggle input:checked + .switch { background: #5f8f3a; }
+.toggle input:checked + .switch::after { transform: translateX(22px); }
+.toggle input:focus-visible + .switch { outline: 3px solid var(--ambre); outline-offset: 2px; }
+
+.vol { display: grid; grid-template-columns: 10.5em 1fr 2.2em; align-items: center; gap: 10px; text-align: left; font-size: 14px; }
 .vol input { width: 100%; min-height: 32px; accent-color: #c9781a; }
+.vol input:disabled { opacity: .45; }
 .vol b { text-align: right; color: var(--brun-vif); font-variant-numeric: tabular-nums; }
 .check { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 36px; cursor: pointer; }
 .check input { width: 22px; height: 22px; accent-color: #c9781a; }
-.checks { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 26px; }
+.checks { display: flex; flex-wrap: wrap; justify-content: flex-start; gap: 0 26px; }
 .card-body > * { flex-shrink: 0; }
 .credits { text-align: left; font-size: 13px; }
-.credits summary { cursor: pointer; color: var(--brun-vif); font-weight: 700; padding: 6px 0; }
 .credits p { margin: 4px 0; opacity: .9; overflow-wrap: anywhere; }
+
+.notice { margin: 0; padding: 8px 12px; border-radius: 10px; font-size: 13.5px; line-height: 1.4; background: rgb(255 248 230 / .75); border: 1px solid rgb(156 76 12 / .3); }
+.notice.tip { background: rgb(214 236 190 / .7); border-color: rgb(80 120 40 / .4); }
+.notice.warn { background: rgb(255 214 190 / .7); border-color: rgb(170 60 20 / .45); }
+.field { display: flex; align-items: center; justify-content: space-between; gap: 12px; font-weight: 700; }
+.field input, .text-input {
+  font: inherit; font-weight: 700; color: var(--brun); background: #fff8e6; border: 2px solid #c98a3c; border-radius: 10px; padding: 6px 10px; min-height: 40px;
+}
+.text-input { width: 100%; text-align: center; letter-spacing: .08em; text-transform: uppercase; font-family: 'Courier New', monospace; font-size: 18px; }
+.lang-row { display: flex; align-items: center; gap: 12px; padding: 6px 10px; border-radius: 12px; background: rgb(255 248 230 / .6); border: 1px solid rgb(156 76 12 / .25); }
+.flag { border-radius: 50%; box-shadow: 0 1px 3px rgb(0 0 0 / .35); }
+.lang-name { font-weight: 700; font-size: 16px; }
+.about { display: flex; align-items: center; gap: 12px; }
+.about img { border-radius: 12px; box-shadow: 0 2px 5px rgb(0 0 0 / .3); }
+.about div { display: flex; flex-direction: column; gap: 1px; font-size: 14px; }
+.about b { font-size: 16px; }
+.about-status { font-weight: 700; }
+.about-status.latest { color: #3f6f22; }
+.about-status.newer, .about-status.updating { color: var(--brun-vif); }
+.about-status.unknown, .about-status.checking { opacity: .7; }
+
+/* Message bref, au-dessus de tout. */
+.toast {
+  position: absolute; left: 50%; bottom: 6%; transform: translateX(-50%); z-index: 60; max-width: min(90%, 460px);
+  padding: 9px 18px; border-radius: 22px; background: rgb(31 59 44 / .95); color: var(--creme); font-size: 14px; text-align: center;
+  border: 2px solid var(--bois); box-shadow: 0 6px 16px rgb(0 0 0 / .45); animation: toast-in .25s ease-out;
+}
+@keyframes toast-in { from { opacity: 0; transform: translate(-50%, 10px); } }
+
+/* Fenêtre par-dessus les réglages ou l'accueil (code, confirmation, conflit) : elle défile si l'écran est bas. */
+.overlay.dialog { z-index: 40; background: rgb(10 20 15 / .5); }
+.overlay.dialog .card { width: min(520px, 80cqw); max-height: 88cqh; }
+.overlay.dialog .card-body { text-align: left; font-size: 14.5px; line-height: 1.4; }
+.overlay.dialog .card-body > button { align-self: stretch; }
+
+/* Carte du code de récupération (comme Gemmora Blast), aux couleurs du parchemin. */
+.rcard-wrap { display: flex; flex-direction: column; gap: 8px; }
+.rcard {
+  display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 12px 14px; text-align: center; color: var(--brun);
+  background: #fbeac0; border: 3px dashed #c98a3c; border-radius: 16px;
+}
+.rcard-title { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 14px; }
+.rcard-title img { border-radius: 7px; }
+.rcard-code {
+  display: flex; flex-wrap: wrap; justify-content: center; column-gap: .6ch; padding: 6px 12px; border-radius: 10px; background: #fff8e6;
+  border: 2px solid var(--brun-vif); font: 700 22px/1.2 'Courier New', monospace; letter-spacing: .04em; user-select: all; direction: ltr;
+}
+.rcard ol { margin: 2px 0 0; padding-left: 1.3em; text-align: left; font-size: 13px; }
+.rcard-warn { font-weight: 700; font-size: 13px; }
+.rcard-date { font-size: 12px; opacity: .75; }
+.rcard.compact ol, .rcard.compact .rcard-warn, .rcard.compact .rcard-date { display: none; }
+.rcard-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.rcard-actions button { flex: 1; }
+#print-root { display: none; }
+@media print {
+  body.printing-card > :not(#print-root) { display: none !important; }
+  body.printing-card #print-root { display: block; padding: 1.5cm; }
+  body.printing-card #print-root .rcard { max-width: 14cm; margin: 0 auto; }
+  body.printing-card, body.printing-card #root { height: auto; overflow: visible; background: #fff; }
+}
+
+/* « Deux progressions » : les deux côte à côte, la plus avancée marquée. */
+.conflict-sides { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.conflict-side { position: relative; display: flex; flex-direction: column; gap: 6px; padding: 12px 10px 10px; border-radius: 12px; background: rgb(255 248 230 / .7); border: 2px solid rgb(156 76 12 / .3); text-align: center; }
+.conflict-side.best { border-color: #5f8f3a; background: rgb(226 240 205 / .8); }
+.conflict-side h3 { margin: 0; font-size: 15px; }
+.conflict-best { position: absolute; top: -10px; left: 50%; transform: translateX(-50%); padding: 1px 10px; border-radius: 10px; background: #5f8f3a; color: #fff; font-size: 11.5px; font-weight: 700; white-space: nowrap; }
+.conflict-counts, .conflict-when, .conflict-effect, .conflict-note { margin: 0; font-size: 13px; }
+.conflict-counts b { color: var(--brun-vif); }
+.conflict-effect, .conflict-note { opacity: .8; }
+.conflict-error { margin: 0; color: #a3341a; font-weight: 700; }
+
+/* ── Accueil des nouveaux joueurs (comme Gemmora Blast) : le panda présente, les pages se suivent ── */
+.overlay.welcome { z-index: 35; }
+.welcome .card { width: min(520px, 80cqw); max-height: 88cqh; }
+.welcome-body { display: flex; flex-direction: column; gap: 10px; text-align: left; line-height: 1.4; animation: welcome-in .25s ease-out; }
+.welcome-body .lang-row { align-self: center; }
+.welcome-body .keys { margin: 0 auto; }
+/* Comment jouer, sur écran tactile : les boutons du jeu en petit, à gauche de leur rôle. */
+.touch-keys td:first-child { white-space: nowrap; }
+.touch-keys td { vertical-align: middle; }
+.pad-ico { display: inline-block; width: 34px; height: 34px; vertical-align: middle; filter: drop-shadow(0 1px 2px rgb(0 0 0 / .35)); }
+.pad-ico + .pad-ico { margin-left: 4px; }
+.welcome-note { opacity: .8; font-size: 14px; }
+@keyframes welcome-in { from { opacity: 0; transform: translateX(14px); } }
+.welcome-dots { display: flex; justify-content: center; gap: 7px; padding: 2px 0; }
+.welcome-dot { width: 9px; height: 9px; border-radius: 50%; background: rgb(90 50 10 / .25); transition: background .2s, transform .2s; }
+.welcome-dot.past { background: rgb(156 76 12 / .55); }
+.welcome-dot.on { background: #c9781a; transform: scale(1.35); }
+/* Boutons de l'accueil : même largeur, même hauteur, le principal compris. */
+.card .welcome-actions { flex-wrap: nowrap; }
+.card .welcome-actions button { flex: 1 1 0; min-width: 0; }
+/* Accueil et fenêtres par-dessus les réglages : tous les boutons à la même hauteur, le principal (bois clair) compris. */
+.welcome .card button:not(.link):not(.small), .overlay.dialog .card button:not(.link):not(.small) { --bh: 48px; font-size: 17px; }
+.welcome .row button, .overlay.dialog .row button { flex: 1 1 0; min-width: 0; }
+@media (prefers-reduced-motion: reduce) { .welcome-body, .toast { animation: none; } }
+
+/* ── Mise à jour (comme Gemmora Blast) : bandeau en haut, au-dessus de tout ── */
+.update { position: fixed; top: calc(env(safe-area-inset-top) + 10px); left: 0; right: 0; z-index: 120; display: flex; justify-content: center; padding: 0 12px; pointer-events: none; }
+.update-card {
+  position: relative; display: flex; align-items: center; gap: 11px; width: min(100%, 400px); padding: 10px 16px 11px 12px; overflow: hidden;
+  border-radius: 18px; border: 2px solid var(--ambre); background: rgb(31 59 44 / .96); color: var(--creme); box-shadow: 0 10px 24px rgb(0 0 0 / .5);
+  animation: update-in .35s cubic-bezier(.2, 1.3, .4, 1);
+}
+.update-icon { flex: none; display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; background: rgb(255 207 112 / .18); color: var(--ambre); }
+.update-card.restarting .update-icon { background: rgb(125 234 143 / .2); color: #7dea8f; }
+.update-spin { animation: update-spin .9s linear infinite; }
+.update-text { display: flex; flex-direction: column; gap: 1px; min-width: 0; text-align: left; }
+.update-text strong { font-size: 15px; }
+.update-text span { font-size: 13px; line-height: 1.25; opacity: .88; }
+.update-bar { position: absolute; left: 0; bottom: 0; width: 40%; height: 3px; border-radius: 3px; background: var(--ambre); animation: update-bar 1.2s ease-in-out infinite; }
+@keyframes update-in { from { opacity: 0; transform: translateY(-24px) scale(.96); } }
+@keyframes update-spin { to { transform: rotate(360deg); } }
+@keyframes update-bar { from { transform: translateX(-100%); } to { transform: translateX(250%); } }
+@media (prefers-reduced-motion: reduce) { .update-card, .update-bar { animation: none; } }
 
 /* ── Chargement : l'illustration A05, le titre en haut, la barre en bas ── */
 .loading { position: absolute; inset: 0; background: #16241d center / cover no-repeat; display: flex; align-items: flex-end; justify-content: center; }
@@ -321,6 +495,9 @@ button:focus-visible { outline: 3px solid var(--ambre); outline-offset: 2px; }
 .pad .spr { width: 100%; height: 100%; pointer-events: none; }
 .pad.small { width: min(8.4cqw, 15dvh); height: min(8.4cqw, 15dvh); min-width: 48px; min-height: 48px; }
 .pad.down { opacity: 1; filter: brightness(1.25); transform: scale(.94); }
+/* Entraînement : la main pointe le bouton d'en haut (l'image pointe vers le haut à gauche : tournée de -135°) et tapote. */
+.tuto-hand { position: absolute; left: 50%; top: 50%; width: 78%; pointer-events: none; transform-origin: 17% 8%; translate: -17% -8%; rotate: -135deg; animation: tuto-tap .9s ease-in-out infinite; filter: drop-shadow(0 2px 3px rgb(0 0 0 / .4)); z-index: 2; }
+@keyframes tuto-tap { 0%, 100% { scale: 1; transform: translate(12%, 12%); } 50% { scale: .94; transform: translate(0, 0); } }
 /* Bouton que le jeu conseille (la lanterne devant une plateforme lumineuse) : il bat, auréolé d'ambre. */
 .pad.call:not(.down) { opacity: 1; animation: pad-call 1s ease-in-out infinite; }
 @keyframes pad-call {
@@ -371,6 +548,16 @@ button:focus-visible { outline: 3px solid var(--ambre); outline-offset: 2px; }
   .card-art.small { height: 44%; margin-left: -34px; max-width: calc(var(--side) + 30px); object-position: left bottom; }
   .dists.big .dist { width: 38px; height: 41px; }
   .results li:nth-child(n + 2), .distinctions { display: none; }
+  /* Réglages et accueil : rien n'y est caché, leur contenu défile. Fenêtre plus large et plus haute sur téléphone couché. */
+  .settings .card { width: min(600px, 92cqw); height: 90cqh; max-height: 90cqh; }
+  .settings .keys, .welcome .keys { display: table; }
+  .settings .results li { display: flex; }
+  .card .tabs button { --bh: clamp(32px, 10cqh, 38px); font-size: clamp(13px, 3.8cqh, 15px); padding: 0 4px; }
+  .card button.small { --bh: clamp(34px, 10.5cqh, 40px); font-size: clamp(13px, 3.9cqh, 15px); }
+  .card button.card-close { --bh: 36px; width: 36px; top: -12px; right: -8px; font-size: 22px; }
+  .welcome .card-body, .overlay.dialog .card-body { gap: clamp(6px, 2.4cqh, 10px); }
+  .welcome .card button:not(.link):not(.small), .overlay.dialog .card button:not(.link):not(.small) { --bh: clamp(38px, 11.5cqh, 46px); font-size: clamp(14px, 4.2cqh, 17px); }
+  .welcome-body, .overlay.dialog .card-body { font-size: clamp(13px, 3.9cqh, 15px); }
 }
 
 

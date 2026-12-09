@@ -20,6 +20,29 @@ export function Overlays() {
     return <div className="overlay"><Card title="Le sanctuaire s’éveille…" /></div>;
   }
 
+  // Fin de l'entraînement : rien n'est enregistré, pas de distinctions ; on part vers l'aventure ou on recommence.
+  if (results?.training) {
+    return (
+      <div className="overlay">
+        <div className="card-wrap">
+        <img className="card-art left" src={uiUrl('panda_success')} alt="" />
+        <Card title="Entraînement fini">
+          <p className="sub">Tu connais tous les gestes du panda !</p>
+          <ul className="results">
+            <li><span>Lucioles</span><b>{results.fireflies} / {results.firefliesTotal}</b></li>
+            <li><span>Fragments</span><b>{results.fragments} / 3</b></li>
+          </ul>
+          <p className="welcome-note">L’entraînement ne compte pas dans ta progression. Tu peux le refaire quand tu veux, depuis Réglages → Jeu.</p>
+          <button className="primary" autoFocus onClick={() => commands.send('map')}>Partir à l’aventure</button>
+          <div className="row">
+            <button className="with-ico" onClick={() => commands.send('restart')}><Sprite sheet="ui_modes" frames={5} frame={0} className="ico" />Recommencer</button>
+          </div>
+        </Card>
+        </div>
+      </div>
+    );
+  }
+
   if (results) {
     const g = results.guardian;
     const guardian = GUARDIANS[levelInfo(results.levelId)?.world ?? 1] ?? GUARDIANS[1];

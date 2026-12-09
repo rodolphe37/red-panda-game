@@ -24,16 +24,26 @@ const MUSIC = { menu: 0.5, w01: 0.5, boss: 0.55 } as const;
 export type Track = keyof typeof MUSIC;
 
 // ── Réglages du joueur ──
-export type AudioSettings = { music: number; sfx: number; muted: boolean };
+/**
+ * Comme dans Gemmora Blast : les sons et la musique s'allument chacun à part (`sfxOn`, `musicOn`), avec leur volume, plus les
+ * vibrations (Android : iPhone et iPad ne savent pas vibrer depuis une page web).
+ */
+export type AudioSettings = { music: number; sfx: number; musicOn: boolean; sfxOn: boolean; haptics: boolean };
 const KEY = 'panda-aventurier.audio.v1';
 const clamp01 = (v: unknown, d: number) => (typeof v === 'number' && v >= 0 && v <= 1 ? v : d);
 
 function readSettings(): AudioSettings {
   try {
     const s = JSON.parse(localStorage.getItem(KEY) ?? '{}') ?? {};
-    return { music: clamp01(s.music, 0.7), sfx: clamp01(s.sfx, 0.8), muted: s.muted === true };
+    // Réglage d'avant (0.38) : une seule case « Couper tous les sons ».
+    const muted = s.muted === true;
+    return {
+      music: clamp01(s.music, 0.7), sfx: clamp01(s.sfx, 0.8),
+      musicOn: typeof s.musicOn === 'boolean' ? s.musicOn : !muted, sfxOn: typeof s.sfxOn === 'boolean' ? s.sfxOn : !muted,
+      haptics: s.haptics !== false,
+    };
   } catch {
-    return { music: 0.7, sfx: 0.8, muted: false };
+    return { music: 0.7, sfx: 0.8, musicOn: true, sfxOn: true, haptics: true };
   }
 }
 
@@ -69,8 +79,8 @@ const FADE = 0.6;
 function applyVolumes() {
   if (!ctx || !sfxGain || !musicGain) return;
   const t = ctx.currentTime;
-  sfxGain.gain.setTargetAtTime(settings.muted ? 0 : settings.sfx, t, 0.03);
-  musicGain.gain.setTargetAtTime(settings.muted ? 0 : settings.music * (ducked ? 0.35 : 1), t, 0.12);
+  sfxGain.gain.setTargetAtTime(settings.sfxOn ? settings.sfx : 0, t, 0.03);
+  musicGain.gain.setTargetAtTime(settings.musicOn ? settings.music * (ducked ? 0.35 : 1) : 0, t, 0.12);
 }
 
 async function loadSfx(id: SfxId) {
@@ -134,9 +144,19 @@ function syncMusic() {
   }
 }
 
-/** Joue un effet. `rate` change la hauteur (1 = normal), `vol` multiplie le volume de mixage. */
+/** L'appareil sait-il vibrer depuis une page web ? Android oui ; iPhone et iPad non ; un ordinateur dit oui mais ne vibre pas. */
+export const CAN_VIBRATE = typeof navigator !== 'undefined' && typeof navigator.vibrate === 'function' && window.matchMedia('(pointer: coarse)').matches;
+
+/** Vibrations courtes qui accompagnent certains effets (en millisecondes), seulement si le joueur les a gardées. */
+const BUZZ: Partial<Record<SfxId, number | number[]>> = {
+  hurt: 60, fall: 40, land_heavy: 18, fragment: 25, chest: [20, 40, 20], victory: [30, 60, 30, 60, 60], crack: 15, collapse: 30,
+};
+
+/** Joue un effet (et sa vibration). `rate` change la hauteur (1 = normal), `vol` multiplie le volume de mixage. */
 export function sfx(id: SfxId, opts: { rate?: number; vol?: number } = {}) {
-  if (!ctx || ctx.state !== 'running' || settings.muted || settings.sfx <= 0) return;
+  const buzz = BUZZ[id];
+  if (buzz && settings.haptics && CAN_VIBRATE) { try { navigator.vibrate(buzz); } catch { /* refusé */ } }
+  if (!ctx || ctx.state !== 'running' || !settings.sfxOn || settings.sfx <= 0) return;
   const buffer = buffers.get(id);
   if (!buffer) return;
   // Le même son ne se superpose pas à lui-même à moins de 45 ms.

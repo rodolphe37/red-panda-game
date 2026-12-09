@@ -1,12 +1,12 @@
 import * as Phaser from 'phaser';
 import { RS, VIEW_H, VIEW_W, type Manifest } from '../assets';
 import { input } from '../input';
-import { levelInfo, nextLevel, type LevelInfo } from '../level';
+import { isTraining, levelInfo, nextLevel, type LevelInfo } from '../level';
 import { sfx } from '../audio';
 import { BREAKABLE, DOOR, EMPTY, SECRET, SOLID, TILE, type EntityDef, type LevelData, type Platform } from '../level/types';
 import { overlaps, World } from '../physics';
 import { LOW_H, Player, type Vine, type Wind } from '../player';
-import { glideKnown, markGlideKnown, markShellKnown, markVineKnown, markPushKnown, markSpringKnown, markDropKnown, dropKnown, markPrismKnown, prismKnown, markCrusherKnown, crusherKnown, linkKnown, markLinkKnown, markWindKnown, pushKnown, recordResult, shellKnown, springKnown, vineKnown, windKnown } from '../save';
+import { glideKnown, markGlideKnown, markShellKnown, markVineKnown, markPushKnown, markSpringKnown, markDropKnown, dropKnown, markPrismKnown, prismKnown, markCrusherKnown, crusherKnown, linkKnown, markLinkKnown, markTrained, markWindKnown, pushKnown, recordResult, shellKnown, springKnown, vineKnown, windKnown } from '../save';
 import { commands, hud } from '../store';
 import { tuning } from '../tuning';
 import { readScreenProblem } from '../../ui/rotate';
@@ -47,6 +47,9 @@ const SLAB_SCALE = 0.6, SLAB_W = 60, SLAB_H = 35, SLAB_TIME = 6, SLAB_FADE = 1.6
  * que les mains ne dépassent pas. Dans la pose de grimpe, les mains sont à 24 u devant le centre du panda.
  */
 const VINE_SCALE = 0.75, VINE_KNOT_PX = 170, VINE_FADE_PX = 110, VINE_MID_PX = 744, VINE_END_PX = 755, VINE_BRANCH = 96, CLIMB_HANDS = 24;
+/** Entraînement : la touche écrite devant chaque consigne, au clavier. */
+const LESSON_KEYS = { right: '→', jump: 'Espace', down: '↓', lantern: 'E', interact: 'F' } as const;
+
 const Z = { far: -20, shade: -1, water: -0.5, ground: 0, decor: 0.5, grass: 1, plank: 3, object: 5, block: 6, item: 7, enemy: 8, glow: 9, panda: 10, fx: 11, top: 12, front: 13, mist: 14, debug: 50 };
 
 /**
@@ -287,6 +290,8 @@ export class LevelScene extends Phaser.Scene {
   private hints: Hint[] = [];
   /** Apprentissage du plané : le panda a déjà sauté dans ce niveau, et temps passé à planer. */
   private hasJumped = false;
+  /** Entraînement : la main qui montre l'endroit de la consigne. */
+  private tutoHand: Phaser.GameObjects.Image | null = null;
   private glideTime = 0;
   private animals: Animal[] = [];
   private waters: Water[] = [];
@@ -345,6 +350,8 @@ export class LevelScene extends Phaser.Scene {
       }
     }
     if (queued) hud.set({ packLoading: true });
+    // Entraînement : la main qui montre où agir (découpée de l'icône I08 « tactile »). Petite : pas d'écran d'attente.
+    if (isTraining(this.levelId) && !this.textures.exists('tuto_hand')) this.load.image('tuto_hand', base + 'assets/shared/ui/tuto_hand.webp');
   }
 
   create() {
@@ -355,6 +362,7 @@ export class LevelScene extends Phaser.Scene {
     this.flowers = []; this.enemies = []; this.blocks = []; this.grassUnder.clear(); this.exit = null;
     this.chests = []; this.movers = []; this.spinners = []; this.linkUses = 0; this.fragiles = []; this.lumis = []; this.prisms = []; this.crushers = []; this.relays = []; this.crushPassed.clear(); this.bridges = []; this.prismWakes = 0; this.slabs = []; this.vines = []; this.crates = []; this.winds = []; this.seals = []; this.levers = []; this.doors = [];
     this.hasJumped = false; this.glideTime = 0;
+    this.tutoHand = this.level.lessons ? this.add.image(0, 0, 'tuto_hand').setOrigin(0.17, 0.08).setScale(64 * RS / 210).setDepth(Z.top).setVisible(false) : null;
     this.hints = []; this.animals = []; this.waters = []; this.fight = null; this.target = null; this.mist = null;
     this.spikes = [];
     this.drops = 0;
@@ -1192,18 +1200,32 @@ export class LevelScene extends Phaser.Scene {
       }
     }
     const introHint = this.info.intro && p.centerX < this.level.spawn.x + 10 * TILE ? this.info.intro : null;
-    const other = this.fight?.hint ?? vineHint ?? windHint ?? springHint ?? pushHint ?? dropHint ?? crushHint ?? linkHint ?? liftHint ?? relayHint ?? prismHint ?? lumiHint ?? crackHint ?? sealHint ?? shellHint ?? introHint;
+    // Entraînement : la consigne du tronçon où se trouve le panda passe avant les explications habituelles, et la main
+    // montre l'endroit où agir en allant et venant vers lui.
+    const lesson = this.level.lessons?.find(l => p.centerX >= l.x0 && p.centerX < l.x1) ?? null;
+    const lessonHint = lesson?.text ?? null;
+    if (this.tutoHand) {
+      const at = lesson?.at;
+      this.tutoHand.setVisible(!!at && !this.finished);
+      if (at) {
+        const bob = (Math.sin(this.time.now / 160) + 1) * 9;
+        this.tutoHand.setPosition((at.x + 6 + bob) * RS, (at.y + 6 + bob) * RS);
+      }
+    }
+    const other = lessonHint ?? this.fight?.hint ?? vineHint ?? windHint ?? springHint ?? pushHint ?? dropHint ?? crushHint ?? linkHint ?? liftHint ?? relayHint ?? prismHint ?? lumiHint ?? crackHint ?? sealHint ?? shellHint ?? introHint;
     // Touche affichée devant la consigne : Espace pour un saut, E pour la lanterne, rien pour le reste (roulade, texte
     // d'introduction du niveau).
-    const otherKey = !other ? null : other.startsWith('Saut') ? 'Espace' : /lanterne/i.test(other) ? 'E' : null;
+    const otherKey = !other ? null : other === lessonHint ? (lesson?.key ? LESSON_KEYS[lesson.key] : null)
+      : other.startsWith('Saut') ? 'Espace' : /lanterne/i.test(other) ? 'E' : null;
 
     hud.set({
       vigour: this.vigour, fireflies: this.collected,
       lanternReady: 1 - p.lanternCooldown / tuning.lanternCooldown,
       glides: this.info.glides ? Math.max(0, p.glideCharges) : 0,
       glidesMax: tuning.glideUnlocked ? this.info.glides ?? 0 : 0,
-      prompt: this.target?.label ?? other ?? glideHint,
-      promptKey: this.target ? (this.target.locked ? null : 'F') : other ? otherKey : glideHint ? 'Espace' : 'E',
+      prompt: this.target?.label ?? other ?? (this.level.lessons ? null : glideHint),
+      promptKey: this.target ? (this.target.locked ? null : 'F') : other ? otherKey : glideHint && !this.level.lessons ? 'Espace' : 'E',
+      tutoKey: this.finished ? null : lesson?.key ?? null,
     });
   }
 
@@ -2009,15 +2031,17 @@ export class LevelScene extends Phaser.Scene {
     this.confetti.explode(this.perfect ? 60 : 34, p.centerX * RS, (p.y - 10) * RS);
     sfx('victory');
     if (this.exit) this.fx('fx_portal', this.exit.def.x, this.exit.def.y - 66, 1.1, { depth: Z.object });
-    // Gardien : la deuxième distinction récompense un combat presque sans faute.
-    recordResult(this.levelId, {
+    // Gardien : la deuxième distinction récompense un combat presque sans faute. L'entraînement n'enregistre rien.
+    const training = isTraining(this.levelId);
+    if (training) markTrained();
+    else recordResult(this.levelId, {
       time: this.elapsed, fireflies: this.collected, hurts: this.hurts,
       fragments: guardian ? [0, 1, 2].map(() => this.hurts <= 1) : fragments,
     });
     this.time.delayedCall(guardian ? 1200 : 1900, () => hud.set({
       prompt: null,
       results: {
-        levelId: this.levelId, levelName: this.level.name, guardian, next: nextLevel(this.levelId),
+        levelId: this.levelId, levelName: this.level.name, guardian, next: training ? null : nextLevel(this.levelId), training,
         time: this.elapsed, fireflies: this.collected, firefliesTotal: hud.get().firefliesTotal,
         fragments: fragments.filter(Boolean).length, hurts: this.hurts,
       },

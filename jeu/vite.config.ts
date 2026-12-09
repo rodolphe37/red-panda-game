@@ -89,7 +89,12 @@ export default defineConfig({
     }),
   ],
   define: { __APP_VERSION__: JSON.stringify(version) },
-  server: process.env.VITE_TEL === 'https' ? { https: testCertificate() } : undefined,
+  // Le petit serveur du jeu (server/, `npm run server`) : sauvegarde en ligne et rappel du jour, sur la même origine.
+  server: {
+    ...(process.env.VITE_TEL === 'https' ? { https: testCertificate() } : {}),
+    proxy: { '/api': 'http://localhost:8788' },
+  },
+  preview: { proxy: { '/api': 'http://localhost:8788' } },
   // `npm run dev:tel` (test sur téléphone, même Wi-Fi) tourne à côté du serveur habituel : chacun son cache.
   cacheDir: process.env.VITE_TEL === 'https' ? 'node_modules/.vite-tel-https' : process.env.VITE_TEL ? 'node_modules/.vite-tel' : 'node_modules/.vite',
 })

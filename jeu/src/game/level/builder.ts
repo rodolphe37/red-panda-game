@@ -1,4 +1,4 @@
-import { DOOR, EMPTY, SOLID, TILE, type EntityDef, type EntityType, type LevelData, type Platform } from './types';
+import { DOOR, EMPTY, SOLID, TILE, type EntityDef, type EntityType, type LevelData, type Lesson, type Platform } from './types';
 
 /** Petit constructeur de niveau en code, en attendant l'éditeur LDtk (guide § 10.1). */
 export class LevelBuilder {
@@ -11,6 +11,7 @@ export class LevelBuilder {
   boss: LevelData['boss'];
   arena: LevelData['arena'];
   readonly shades: LevelData['shades'] = [];
+  readonly lessons: NonNullable<LevelData['lessons']> = [];
 
   readonly id: string;
   readonly name: string;
@@ -147,10 +148,16 @@ export class LevelBuilder {
     }
   }
 
+  /** Entraînement : consigne écrite tant que le panda est entre les colonnes `c0` et `c1` (incluses). */
+  lesson(c0: number, c1: number, text: string, opts: Pick<Lesson, 'key' | 'at'> = {}) {
+    this.lessons.push({ x0: c0 * TILE, x1: (c1 + 1) * TILE, text, ...opts });
+  }
+
   build(): LevelData {
     return {
       id: this.id, name: this.name, cols: this.cols, rows: this.rows, grid: this.grid,
       platforms: this.platforms, entities: this.entities, spawn: this.spawn, theme: this.theme, shades: this.shades, boss: this.boss, arena: this.arena,
+      ...(this.lessons.length ? { lessons: this.lessons } : {}),
     };
   }
 }

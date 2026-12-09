@@ -1,64 +1,279 @@
-import { useEffect } from 'react';
-import { setAudioSettings, sfx, useAudioSettings } from '../game/audio';
-import { hud } from '../game/store';
+import { useEffect, useRef, useState, type KeyboardEvent as ReactKeyboardEvent } from 'react';
+import { fetchLatestVersion, forceUpdate, isNewer } from '../game/appUpdate';
+import { CAN_VIBRATE, setAudioSettings, sfx, useAudioSettings } from '../game/audio';
+import { resetSave, getSave } from '../game/save';
+import { computeStats } from '../game/stats';
+import { hud, useHud } from '../game/store';
+import { startTraining } from '../game/training';
+import { reopenWelcome } from '../game/welcome';
 import { Card } from './Card';
+import { Dialog, Notice, Section, Toggle, useToast } from './Controls';
+import { HowToPlay } from './HowToPlay';
 import { FullscreenCheck, InstallButton, InstallIosHint } from './Install';
-import { Sprite } from './Sprite';
+import { BackupSection } from './settings/BackupSection';
+import { ReminderSection } from './settings/ReminderSection';
+import { formatTime, uiUrl } from './util';
 
-/** Réglages du joueur : volume de la musique et des effets, plein écran, installation, crédits des sons. */
+const TABS = [
+  { id: 'son', label: 'Son' },
+  { id: 'jeu', label: 'Jeu' },
+  { id: 'aventure', label: 'Aventure' },
+  { id: 'sauvegarde', label: 'Sauvegarde' },
+  { id: 'apropos', label: 'À propos' },
+] as const;
+type TabId = typeof TABS[number]['id'];
+
+/** Dernier onglet ouvert : la fenêtre se rouvre dessus pendant la visite. */
+let lastTab: TabId = 'son';
+
+/**
+ * Réglages du joueur, sur le modèle de Gemmora Blast, rangés en onglets dans la fenêtre parchemin (le jeu se joue en paysage :
+ * la rangée d'onglets reste en haut, seul le contenu de l'onglet défile) :
+ *  - Son : sons, musique, leurs volumes, vibrations ;
+ *  - Jeu : langue, plein écran, installation, commandes, accueil et histoire, réglage de la physique ;
+ *  - Aventure : statistiques, rappel du jour (notifications push) ;
+ *  - Sauvegarde : sauvegarde automatique en ligne, fichier, effacement ;
+ *  - À propos : version et mise à jour, crédits.
+ */
 export function SettingsPanel({ onTuning }: { onTuning: () => void }) {
-  const a = useAudioSettings();
+  const [tab, setTabState] = useState<TabId>(lastTab);
+  const tabRefs = useRef<Partial<Record<TabId, HTMLButtonElement | null>>>({});
+  const pane = useRef<HTMLDivElement>(null);
+  const [toastNode, toast] = useToast();
   const close = () => hud.set({ settings: false });
+  const setTab = (t: TabId) => {
+    lastTab = t;
+    setTabState(t);
+    pane.current?.scrollTo({ top: 0 });
+  };
 
   useEffect(() => {
-    const onKey = (e: KeyboardEvent) => { if (e.code === 'Escape') { e.stopImmediatePropagation(); hud.set({ settings: false }); } };
+    const onKey = (e: KeyboardEvent) => {
+      // Une fenêtre ouverte par-dessus (code, confirmation) se ferme d'abord : elle gère sa touche Échap.
+      if (e.code !== 'Escape' || document.querySelector('.overlay.dialog')) return;
+      e.stopImmediatePropagation();
+      hud.set({ settings: false });
+    };
     window.addEventListener('keydown', onKey, true);
     return () => window.removeEventListener('keydown', onKey, true);
   }, []);
 
-  const pct = (v: number) => Math.round(v * 100);
+  // Flèches gauche et droite (et Début, Fin) : passer d'un onglet à l'autre, comme le veut le motif « tablist ».
+  const onTabKey = (e: ReactKeyboardEvent) => {
+    const i = TABS.findIndex(t => t.id === tab);
+    const to = e.key === 'ArrowRight' ? (i + 1) % TABS.length
+      : e.key === 'ArrowLeft' ? (i + TABS.length - 1) % TABS.length
+      : e.key === 'Home' ? 0 : e.key === 'End' ? TABS.length - 1 : -1;
+    if (to < 0) return;
+    e.preventDefault();
+    e.stopPropagation();
+    setTab(TABS[to].id);
+    tabRefs.current[TABS[to].id]?.focus();
+  };
+
   return (
     <div className="overlay settings" role="dialog" aria-modal="true" aria-label="Réglages">
-      <Card title="Réglages">
+      <Card
+        title="Réglages"
+        corner={<button type="button" className="card-close" aria-label="Fermer" title="Fermer" data-sfx="back" onClick={close}>×</button>}
+      >
+        <div className="tabs" role="tablist" aria-label="Rubriques des réglages" onKeyDown={onTabKey}>
+          {TABS.map(t => (
+            <button
+              key={t.id} ref={el => { tabRefs.current[t.id] = el; }} type="button" role="tab" id={`set-tab-${t.id}`}
+              aria-selected={tab === t.id} aria-controls={`set-pane-${t.id}`} tabIndex={tab === t.id ? 0 : -1}
+              className={tab === t.id ? 'tab on' : 'tab'} autoFocus={tab === t.id} onClick={() => setTab(t.id)}
+            >{t.label}</button>
+          ))}
+        </div>
+
+        <div ref={pane} className="tab-pane" role="tabpanel" id={`set-pane-${tab}`} aria-labelledby={`set-tab-${tab}`} tabIndex={-1}>
+          {tab === 'son' && <SoundTab />}
+          {tab === 'jeu' && <GameTab onTuning={() => { close(); onTuning(); }} />}
+          {tab === 'aventure' && <AdventureTab toast={toast} />}
+          {tab === 'sauvegarde' && <SaveTab toast={toast} />}
+          {tab === 'apropos' && <AboutTab />}
+        </div>
+      </Card>
+      {toastNode}
+    </div>
+  );
+}
+
+// ── Son ──
+
+function SoundTab() {
+  const a = useAudioSettings();
+  const pct = (v: number) => Math.round(v * 100);
+  return (
+    <>
+      <Section title="Sons et musique">
+        <Toggle label="Sons" hint="Les pas, les sauts, les lucioles, les coffres et les gardiens." on={a.sfxOn} onChange={sfxOn => setAudioSettings({ sfxOn })} />
         <label className="vol">
-          <Sprite sheet="ui_set" frames={2} frame={1} className="ico" />
-          <span>Musique</span>
-          <input type="range" min={0} max={100} step={5} value={pct(a.music)} disabled={a.muted}
+          <span>Volume des sons</span>
+          <input type="range" min={0} max={100} step={5} value={pct(a.sfx)} disabled={!a.sfxOn}
+            onChange={e => setAudioSettings({ sfx: Number(e.target.value) / 100 })} onPointerUp={() => sfx('firefly')} onKeyUp={() => sfx('firefly')} />
+          <b>{pct(a.sfx)}</b>
+        </label>
+        <Toggle label="Musique" hint="La musique des menus, des mondes et des gardiens, réglable à part des sons." on={a.musicOn} onChange={musicOn => setAudioSettings({ musicOn })} />
+        <label className="vol">
+          <span>Volume de la musique</span>
+          <input type="range" min={0} max={100} step={5} value={pct(a.music)} disabled={!a.musicOn}
             onChange={e => setAudioSettings({ music: Number(e.target.value) / 100 })} />
           <b>{pct(a.music)}</b>
         </label>
-        <label className="vol">
-          <Sprite sheet="ui_set" frames={2} frame={1} className="ico" />
-          <span>Effets</span>
-          <input type="range" min={0} max={100} step={5} value={pct(a.sfx)} disabled={a.muted}
-            onChange={e => { setAudioSettings({ sfx: Number(e.target.value) / 100 }); sfx('firefly'); }} />
-          <b>{pct(a.sfx)}</b>
-        </label>
-        <div className="checks">
-          <label className="check">
-            <input type="checkbox" checked={a.muted} onChange={e => setAudioSettings({ muted: e.target.checked })} />
-            Couper tous les sons
-          </label>
-          <FullscreenCheck />
-        </div>
-        <InstallIosHint />
+        {/* iPhone et iPad ne savent pas vibrer depuis une page web : le réglage n'y est pas montré. */}
+        {CAN_VIBRATE && (
+          <Toggle label="Vibrations" hint="Un léger retour quand le panda se cogne, trouve un fragment ou ouvre un coffre."
+            on={a.haptics} onChange={haptics => { setAudioSettings({ haptics }); if (haptics) navigator.vibrate?.(30); }} />
+        )}
+      </Section>
+    </>
+  );
+}
 
-        <details className="credits">
-          <summary>Crédits</summary>
+// ── Jeu ──
+
+function GameTab({ onTuning }: { onTuning: () => void }) {
+  return (
+    <>
+      <Section title="Langue">
+        <div className="lang-row">
+          <img className="flag" src={uiUrl('flag_fr')} width={36} height={36} alt="" draggable={false} />
+          <span className="lang-name" lang="fr">Français</span>
+        </div>
+        <p className="set-text">Le jeu n’existe qu’en français pour l’instant. D’autres langues arriveront.</p>
+      </Section>
+      <Section title="Affichage">
+        <div className="checks"><FullscreenCheck /></div>
+        <InstallIosHint />
+        <div className="row"><InstallButton /></div>
+      </Section>
+      <Section title="Comment jouer">
+        <HowToPlay />
+      </Section>
+      <Section title="Revoir">
+        <div className="row">
+          <button type="button" className="small" onClick={() => { hud.set({ settings: false, screen: 'home' }); reopenWelcome(); }}>L’accueil</button>
+          <button type="button" className="small" onClick={() => hud.set({ settings: false, screen: 'intro' })}>L’histoire</button>
+          <button type="button" className="small" onClick={startTraining}>L’entraînement</button>
+        </div>
+      </Section>
+      <Section title="Physique">
+        <p className="set-text">Vitesse, saut, plané : le réglage fin du panda (touche T au clavier).</p>
+        <div className="row"><button type="button" className="small" onClick={onTuning}>Réglage de la physique</button></div>
+      </Section>
+    </>
+  );
+}
+
+// ── Aventure ──
+
+function AdventureTab({ toast }: { toast: (text: string) => void }) {
+  useHud(s => s.saveTick);
+  const s = computeStats(getSave());
+  return (
+    <>
+      <Section title="Mes statistiques">
+        <ul className="results">
+          <li><span>Niveaux terminés</span><b>{s.levelsDone} / {s.levelsTotal}</b></li>
+          <li><span>Gardiens apaisés</span><b>{s.guardians} / {s.guardiansTotal}</b></li>
+          <li><span>Fragments de lanterne</span><b>{s.fragments} / {s.fragmentsTotal}</b></li>
+          <li><span>Niveaux sans une égratignure</span><b>{s.noHurt}</b></li>
+          <li><span>Lucioles (meilleurs scores)</span><b>{s.fireflies}</b></li>
+          <li><span>Temps (meilleurs temps)</span><b>{formatTime(s.time)}</b></li>
+        </ul>
+      </Section>
+      <ReminderSection toast={toast} />
+    </>
+  );
+}
+
+// ── Sauvegarde ──
+
+function SaveTab({ toast }: { toast: (text: string) => void }) {
+  const [erase, setErase] = useState(false);
+  return (
+    <>
+      <BackupSection toast={toast} />
+      <Section title="Données">
+        <Notice kind="warn">Efface toute ta progression (niveaux, fragments, distinctions) sur cet appareil. C’est définitif.</Notice>
+        <button type="button" className="small danger" onClick={() => setErase(true)}>Effacer ma progression</button>
+      </Section>
+      {erase && (
+        <Dialog title="Tout effacer ?" onClose={() => setErase(false)}>
+          <p>Tes niveaux, tes fragments et tes distinctions disparaîtront de cet appareil. Impossible de revenir en arrière.</p>
+          <div className="row">
+            <button type="button" onClick={() => setErase(false)}>Non, je garde tout</button>
+            <button type="button" className="primary danger" onClick={() => { setErase(false); resetSave(); toast('Progression effacée.'); }}>Oui, tout effacer</button>
+          </div>
+        </Dialog>
+      )}
+    </>
+  );
+}
+
+// ── À propos ──
+
+type VersionCheck = { kind: 'checking' } | { kind: 'latest' } | { kind: 'newer'; version: string } | { kind: 'unknown' } | { kind: 'updating'; version: string };
+
+/**
+ * Nom et version du jeu, et si c'est la dernière publiée (demandé au serveur à chaque ouverture). Si une version plus récente
+ * existe et que la mise à jour automatique ne l'a pas encore installée, un bouton la force (comme dans Gemmora Blast).
+ */
+function AboutTab() {
+  const [check, setCheck] = useState<VersionCheck>({ kind: 'checking' });
+  const run = () => {
+    setCheck({ kind: 'checking' });
+    void fetchLatestVersion().then(latest => {
+      if (!latest) setCheck({ kind: 'unknown' });
+      else if (isNewer(latest, __APP_VERSION__)) setCheck({ kind: 'newer', version: latest });
+      else setCheck({ kind: 'latest' });
+    });
+  };
+  useEffect(run, []);
+
+  return (
+    <>
+      <Section title="Le jeu">
+        <div className="about">
+          <img src="/pwa-192.png" alt="" width={56} height={56} draggable={false} />
+          <div>
+            <b>Red Panda &amp; the Lost Lanterns</b>
+            <span>version {__APP_VERSION__}</span>
+            <span className={`about-status ${check.kind}`} role="status">
+              {check.kind === 'checking' && 'Recherche d’une mise à jour…'}
+              {check.kind === 'latest' && '✓ C’est la dernière version'}
+              {check.kind === 'newer' && `Version ${check.version} disponible`}
+              {check.kind === 'updating' && `Mise à jour vers la version ${check.version}…`}
+              {check.kind === 'unknown' && 'Impossible de vérifier (pas de réseau ?)'}
+            </span>
+          </div>
+        </div>
+        {(check.kind === 'newer' || check.kind === 'updating') && (
+          <>
+            <p className="set-text">Elle s’installe d’habitude toute seule. Si ce n’est pas le cas, mets le jeu à jour ici : il redémarre, et ta progression est gardée.</p>
+            <button type="button" className="primary small" disabled={check.kind === 'updating'}
+              onClick={() => { setCheck({ kind: 'updating', version: check.version }); void forceUpdate(); }}>
+              {check.kind === 'updating' ? 'Mise à jour…' : 'Mettre à jour'}
+            </button>
+          </>
+        )}
+        {check.kind === 'unknown' && <button type="button" className="link" onClick={run}>Vérifier de nouveau</button>}
+        <p className="set-text">
+          Un petit panda roux part rallumer les lanternes perdues, monde après monde. Tout se joue à ton rythme, sans achat ni publicité.
+        </p>
+      </Section>
+      <Section title="Crédits">
+        <div className="credits">
           <p><b>Musique</b></p>
           <p>Contains music ©2025 Retro Indie Josh (https://retroindiejosh.itch.io)<br />Licensed under Creative Commons Attribution 4.0 International</p>
           <p>Menu Music Loops by SamWritesMusic</p>
           <p>Guardian themes rendered with the TimGM6mb soundfont by Tim Brechbill</p>
           <p><b>Effets sonores</b></p>
           <p>Triple Treat by Sable Bloom · Crisp Puzzle · Raw Signal · Free Puzzle Sounds · UI Pack by Kenney (CC0)</p>
-        </details>
-
-        <div className="row">
-          <InstallButton />
-          <button onClick={() => { close(); onTuning(); }}>Physique (T)</button>
-          <button className="primary" autoFocus data-sfx="back" onClick={close}>Fermer</button>
         </div>
-      </Card>
-    </div>
+      </Section>
+    </>
   );
 }

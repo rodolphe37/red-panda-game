@@ -1,0 +1,195 @@
+import { useEffect, useState } from 'react';
+import { serverAvailable } from '../game/api';
+import { setAudioSettings, CAN_VIBRATE, useAudioSettings } from '../game/audio';
+import { enableCloud, getCloud, type CloudConfig } from '../game/cloud';
+import { fullscreenForPlay } from '../game/fullscreen';
+import { usePwaInstall } from '../game/install';
+import { getSave, introSeen } from '../game/save';
+import { startTraining } from '../game/training';
+import { hud } from '../game/store';
+import { finishWelcome, readWelcomeStep, saveWelcomeStep } from '../game/welcome';
+import { Card } from './Card';
+import { Notice, Toggle, useToast } from './Controls';
+import { HowToPlay } from './HowToPlay';
+import { InstallIosHint } from './Install';
+import { RecoveryCard } from './RecoveryCard';
+import { uiUrl } from './util';
+
+type Step = 'hello' | 'lang' | 'sound' | 'install' | 'backup' | 'play';
+
+/** Pose du panda à chaque étape (les deux illustrations de fin de niveau). */
+const ART: Record<Step, string> = {
+  hello: 'panda_success', lang: 'panda_retry', sound: 'panda_success', install: 'panda_retry', backup: 'panda_retry', play: 'panda_success',
+};
+
+/**
+ * Accueil des nouveaux joueurs, sur le modèle de Gemmora Blast. Au tout premier lancement, il vient après l'histoire et
+ * s'ouvre sur la carte du monde (App.tsx) : quelques pages qui se suivent dans la fenêtre parchemin, le
+ * panda qui présente, et « Passer » toujours là. Bienvenue, langue, sons, installation du jeu (seulement si c'est possible et
+ * pas déjà fait), sauvegarde automatique en ligne (une fois activée, la carte du code s'affiche, à copier, enregistrer ou
+ * imprimer ; remise à plus tard, le chemin des réglages est rappelé), puis les commandes et « Jouer ». Pas de notifications
+ * ici : le rappel du jour se propose dans les réglages, onglet « Aventure ».
+ */
+export function WelcomeScreen() {
+  const install = usePwaInstall();
+  const canInstall = !install.installed && (install.nativeAvailable || install.iosManual);
+  const steps: Step[] = ['hello', 'lang', 'sound', ...(canInstall ? (['install'] as const) : []), 'backup', 'play'];
+  const [index, setIndex] = useState(() => Math.min(readWelcomeStep(), steps.length - 1));
+  const step = steps[Math.min(index, steps.length - 1)];
+  const a = useAudioSettings();
+
+  const [cloud, setCloud] = useState<CloudConfig | null>(getCloud);
+  const [server, setServer] = useState(true);
+  const [busy, setBusy] = useState(false);
+  const [later, setLater] = useState(false);
+  const [toastNode, toast] = useToast();
+
+  useEffect(() => {
+    let alive = true;
+    void serverAvailable().then(ok => alive && setServer(ok));
+    return () => { alive = false; };
+  }, []);
+
+  const go = (to: number) => {
+    const next = Math.max(0, Math.min(to, steps.length - 1));
+    saveWelcomeStep(next);
+    setIndex(next);
+  };
+  const finish = (play: boolean | 'training') => {
+    finishWelcome();
+    if (play === 'training') { startTraining(); return; }
+    // Au premier lancement, l'accueil s'ouvre sur la carte, après l'histoire : « Jouer » y laisse le joueur, devant le
+    // premier niveau. Rouvert depuis les réglages (sur l'écran d'accueil), « Jouer » mène à la carte.
+    if (play) {
+      fullscreenForPlay();
+      hud.set({ screen: introSeen() ? 'map' : 'intro' });
+    }
+  };
+  const activate = async () => {
+    setBusy(true);
+    try {
+      setCloud(await enableCloud(getSave()));
+    } catch (error) {
+      toast(error instanceof Error ? error.message : 'Une erreur est survenue.');
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  let title: string;
+  let body;
+  switch (step) {
+    case 'hello':
+      title = 'Bienvenue !';
+      body = (
+        <>
+          <p>Un petit panda roux part rallumer les lanternes perdues de la forêt, des grottes et du village perché. Saute, roule, plane, et trouve les fragments cachés.</p>
+          <p className="welcome-note">Tout se joue à ton rythme : pas de vies à attendre, aucun achat. Quelques réglages rapides, et c’est parti.</p>
+        </>
+      );
+      break;
+    case 'lang':
+      title = 'Ta langue';
+      body = (
+        <>
+          <div className="lang-row">
+            <img className="flag" src={uiUrl('flag_fr')} width={36} height={36} alt="" draggable={false} />
+            <span className="lang-name" lang="fr">Français</span>
+          </div>
+          <p className="welcome-note">Le jeu n’existe qu’en français pour l’instant. D’autres langues arriveront ; tu les choisiras dans les réglages.</p>
+        </>
+      );
+      break;
+    case 'sound':
+      title = 'Sons et musique';
+      body = (
+        <>
+          <Toggle label="Sons" on={a.sfxOn} onChange={sfxOn => setAudioSettings({ sfxOn })} />
+          <Toggle label="Musique" on={a.musicOn} onChange={musicOn => setAudioSettings({ musicOn })} />
+          {CAN_VIBRATE && <Toggle label="Vibrations" on={a.haptics} onChange={haptics => setAudioSettings({ haptics })} />}
+          <p className="welcome-note">Les volumes se règlent dans les réglages.</p>
+        </>
+      );
+      break;
+    case 'install':
+      title = 'Installer le jeu';
+      body = (
+        <>
+          <p>Sur ton écran d’accueil, le jeu s’ouvre en plein écran et se joue même sans réseau.</p>
+          {install.nativeAvailable ? (
+            <button type="button" className="primary" onClick={() => void install.promptInstall().then(() => go(index + 1))}>Ajouter à l’écran d’accueil</button>
+          ) : <InstallIosHint />}
+        </>
+      );
+      break;
+    case 'backup':
+      title = 'Ta sauvegarde';
+      body = cloud ? (
+        <>
+          <p>Sauvegarde automatique activée. Voici ton code de récupération : c’est la seule clé de ta progression. Sans lui, personne ne peut la retrouver, pas même nous.</p>
+          <RecoveryCard code={cloud.code} since={cloud.enabledAt} compact toast={toast} />
+          <p className="welcome-note">Garde-le hors du téléphone. Tu le retrouves à tout moment dans Réglages, onglet « Sauvegarde », « Voir mon code ».</p>
+        </>
+      ) : (
+        <>
+          <p>Active la sauvegarde automatique : une copie chiffrée de ta progression, envoyée toute seule à chaque progrès, à retrouver sur n’importe quel appareil avec un code de récupération.</p>
+          {later ? (
+            <Notice>Pas de souci. Tu peux l’activer à tout moment dans Réglages, onglet « Sauvegarde », bouton « Activer ».</Notice>
+          ) : !server ? (
+            <Notice>Le serveur de sauvegarde n’est pas joignable pour l’instant. Tu pourras l’activer plus tard dans Réglages, onglet « Sauvegarde ».</Notice>
+          ) : (
+            <div className="row">
+              <button type="button" disabled={busy} onClick={() => setLater(true)}>Pas maintenant</button>
+              <button type="button" className="primary" disabled={busy} onClick={() => void activate()}>{busy ? 'Activation…' : 'Activer'}</button>
+            </div>
+          )}
+        </>
+      );
+      break;
+    default:
+      title = 'Prêt à jouer ?';
+      body = (
+        <>
+          <p>Un petit entraînement pour essayer chaque geste ? La main te montre où appuyer, et il ne compte pas dans ta progression.</p>
+          <HowToPlay />
+        </>
+      );
+  }
+
+  const last = step === 'play';
+  // Sauvegarde : « Suivant » seulement une fois le choix fait (activée, remise à plus tard, ou serveur injoignable).
+  const waiting = step === 'backup' && !cloud && !later && server;
+  return (
+    <div className="overlay welcome" role="dialog" aria-modal="true" aria-label="Accueil">
+      <div className="card-wrap">
+        <img className="card-art" src={uiUrl(ART[step])} alt="" />
+        <Card title={title}>
+          <div className="welcome-body" key={step}>{body}</div>
+          <div className="welcome-dots" role="img" aria-label={`Étape ${index + 1} sur ${steps.length}`}>
+            {steps.map((s, i) => <span key={s} className={i === index ? 'welcome-dot on' : i < index ? 'welcome-dot past' : 'welcome-dot'} />)}
+          </div>
+          {/* Tous les boutons sur une rangée, à la même taille ; l'action principale en bois clair. */}
+          <div className="row welcome-actions">
+            {index > 0 && <button type="button" onClick={() => go(index - 1)}>Retour</button>}
+            {last ? (
+              <>
+                <button type="button" onClick={() => finish(true)}>Jouer</button>
+                <button type="button" className="primary" autoFocus onClick={() => finish('training')}>M’entraîner</button>
+              </>
+            ) : (
+              <>
+                <button type="button" onClick={() => finish(false)}>Passer</button>
+                {!waiting && (
+                  <button type="button" className="primary" autoFocus onClick={() => go(index + 1)}>
+                    {index === 0 ? 'C’est parti' : step === 'backup' && cloud ? 'Code à l’abri' : 'Suivant'}
+                  </button>
+                )}
+              </>
+            )}
+          </div>
+        </Card>
+      </div>
+      {toastNode}
+    </div>
+  );
+}

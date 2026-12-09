@@ -3,6 +3,8 @@ import { loadManifest, RS, VIEW_H, VIEW_W } from './assets';
 import { BootScene } from './scenes/BootScene';
 import { LevelScene } from './scenes/LevelScene';
 import { commands, hud } from './store';
+import { isTraining } from './level';
+import { furthestLevelId } from './save';
 
 export async function createGame(parent: HTMLElement): Promise<Phaser.Game> {
   const manifest = await loadManifest();
@@ -28,11 +30,13 @@ export async function createGame(parent: HTMLElement): Promise<Phaser.Game> {
       hud.set({ levelId: next });
     }
     if (c === 'start' || c === 'next') {
-      hud.set({ screen: 'game', results: null, paused: false, prompt: null, boss: null });
+      hud.set({ screen: 'game', results: null, paused: false, prompt: null, tutoKey: null, boss: null });
       game.scene.start('level', { id: hud.get().levelId });
     } else if (c === 'map') {
       game.scene.stop('level');
-      hud.set({ screen: 'map', results: null, paused: false, prompt: null, boss: null, packLoading: false, wide: false });
+      // Retour de l'entraînement : la carte s'ouvre sur le niveau le plus avancé, comme au lancement.
+      const levelId = isTraining(hud.get().levelId) ? furthestLevelId() : hud.get().levelId;
+      hud.set({ screen: 'map', levelId, results: null, paused: false, prompt: null, tutoKey: null, boss: null, packLoading: false, wide: false });
     }
   });
   game.events.once(Phaser.Core.Events.DESTROY, off);

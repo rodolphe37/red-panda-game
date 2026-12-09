@@ -2,7 +2,7 @@
 
 Nom de travail : Panda aventurier (c'est encore le nom des dossiers et du paquet).
 
-Version 0.38.1 · React + Vite (TypeScript) + Phaser 4 · écran d'accueil, introduction, monde 1 « Forêt des lucioles » (carte, ses neuf niveaux et le gardien), monde 2 « Grottes de cristal » (ses neuf niveaux et le gardien Prismal), monde 3 « Village perché » (ses neuf niveaux et le gardien Brindacier), cartes des mondes 4 à 6 (leurs niveaux arrivent), sons et musiques, fenêtres et boutons habillés, plein écran, fenêtre d'installation, jeu hors ligne (phases 0 à 2 du guide, en partie).
+Version 0.40.0 · React + Vite (TypeScript) + Phaser 4 · écran d'accueil, introduction, monde 1 « Forêt des lucioles » (carte, ses neuf niveaux et le gardien), monde 2 « Grottes de cristal » (ses neuf niveaux et le gardien Prismal), monde 3 « Village perché » (ses neuf niveaux et le gardien Brindacier), cartes des mondes 4 à 6 (leurs niveaux arrivent), sons et musiques, fenêtres et boutons habillés, plein écran, fenêtre d'installation, jeu hors ligne, réglages en onglets, accueil des nouveaux joueurs et niveau d'entraînement sur le modèle de Gemmora Blast, petit serveur (sauvegarde automatique en ligne chiffrée, rappel du jour par notification push), mise à jour automatique (phases 0 à 2 du guide, en partie).
 
 ## Lancer
 
@@ -243,6 +243,52 @@ l'arène seulement ; `dom`, jamais par Phaser, car seule l'interface React l'uti
   son ombre (`::before`), et non plus un élément à part : posé en dessous, il laissait l'ombre passer par la fente,
   d'où un trait de chaque côté du bouton, visible aussi sur ordinateur.
 
+## Serveur (sauvegarde en ligne, rappel du jour)
+
+Dossier `server/`, sur le modèle du serveur de Gemmora Blast (Node 22, une seule dépendance : `web-push`). Il est
+facultatif : sans lui, le jeu fonctionne entièrement, seules la sauvegarde en ligne et le rappel restent indisponibles.
+
+```bash
+npm --prefix server install
+npm run server        # port 8788 ; `npm run dev` lui passe /api (proxy de Vite)
+npm run test:server
+```
+
+- **Sauvegarde automatique** (`src/game/cloud.ts`) : chiffrée de bout en bout avec une clé tirée d'un code de
+  récupération de 16 caractères que seul le joueur connaît ; le serveur ne reçoit qu'un numéro et un paquet illisible.
+  Envoyée 4 s après chaque progrès, relue au retour sur le jeu et au retour du réseau ; deux appareils qui ont avancé
+  chacun de leur côté ouvrent « Deux progressions » (`ui/ConflictDialog.tsx`). Carte du code à copier, enregistrer
+  (image ou PDF) ou imprimer. Export et import d'un fichier en plus, sans serveur.
+- **Rappel du jour** (`src/game/reminder.ts`) : une notification push par jour, à l'heure choisie, seulement si le
+  joueur n'a pas encore joué ce jour-là. Le serveur ne connaît que l'abonnement, l'heure, le fuseau, le prochain niveau
+  et le dernier jour joué. Ne marche que dans la version construite (service worker).
+- **Version** : `GET /api/health` donne la version du serveur, construite avec le jeu ; Réglages → À propos s'en sert
+  pour dire si le jeu est à jour, et propose de forcer la mise à jour sinon.
+- **Données** (`DATA_DIR`, `server/data/` en local, jamais versionné) : sauvegardes (5 dernières versions, effacées
+  après un an sans envoi), abonnements, clés VAPID (`vapid.json`, à conserver : perdues, chaque appareil doit réactiver
+  son rappel). `VAPID_SUBJECT` : voir `.env.example`.
+- **Déploiement** : `Dockerfile` et `docker-compose.yml` construisent le jeu et le servent avec le serveur, sur la même
+  origine (port 8788, à brancher derrière Traefik comme Gemmora Blast).
+
+## Réglages, accueil et mises à jour
+
+- **Réglages** (`ui/SettingsPanel.tsx`) : la fenêtre parchemin, en cinq onglets (Son, Jeu, Aventure, Sauvegarde,
+  À propos). Le jeu se joue couché : la rangée d'onglets reste en haut, seul le contenu de l'onglet défile.
+- **Accueil des nouveaux joueurs** (`ui/WelcomeScreen.tsx`, `game/welcome.ts`) : au tout premier lancement, l'histoire
+  passe d'abord, puis l'accueil s'ouvre sur la carte (bienvenue, langue, sons, installation, sauvegarde, commandes).
+  Une seule fois par appareil ; « Revoir l'accueil » dans Réglages → Jeu. En développement, `?accueil` le montre à
+  chaque chargement.
+- **Mise à jour automatique** (`game/appUpdate.ts`, `ui/UpdateBanner.tsx`), comme Gemmora Blast : bandeau « Nouvelle
+  version trouvée », puis « installée, redémarrage… » ; jamais en plein niveau (elle attend le retour sur la carte).
+  En développement : `?maj=installing`, `?maj=ready`, `?derniere=9.9.9`.
+- **Entraînement** (`game/level/training.ts`, lancé par `game/training.ts`) : un petit parcours en forêt qui montre
+  chaque geste (marcher, sauter, saut tenu, traverser une planche, planer, glisser, roulade dans la terre fissurée,
+  lanterne, fleur, levier, coffre, Roncebulle), chacun avec sa consigne écrite (`lesson` du `LevelBuilder`). Une main
+  (`tuto_hand.webp`, découpée de l'icône I08 « tactile ») montre l'endroit dans le niveau et, sur écran tactile, tapote
+  le bouton à utiliser (`hud.tutoKey`). Proposé à la dernière étape de l'accueil (« M'entraîner ») et dans
+  Réglages → Jeu. Il n'est pas sur la carte et n'enregistre rien, sauf `trained` dans la sauvegarde. En développement :
+  `?niveau=entrainement`. Parcours vérifié par un robot clavier (saut du bord ou plus tôt, rebond droit ou en avançant).
+
 ## Sons
 
 Les sons sont préparés par `npm run audio` (`tools/audio/build.mjs`, qui demande `ffmpeg`) : il lit les sources de
@@ -251,9 +297,9 @@ Les sons sont préparés par `npm run audio` (`tools/audio/build.mjs`, qui deman
 son : modifier la table du script, relancer, puis ajuster son volume de mixage dans `src/game/audio.ts`.
 
 Les effets sont décodés au premier geste du joueur ; les musiques sont lues en flux (menu, forêt, gardien), baissent en
-pause et sur les résultats. Volumes et coupure du son se règlent dans Réglages et sont gardés dans le navigateur.
+pause et sur les résultats. Sons, musique, leurs volumes et les vibrations (Android) se règlent dans Réglages et sont gardés dans le navigateur.
 
-**Licences :** les crédits obligatoires (`../audio/CREDITS.md`) sont affichés dans Réglages → Crédits. Ne pas publier
+**Licences :** les crédits obligatoires (`../audio/CREDITS.md`) sont affichés dans Réglages → À propos. Ne pas publier
 `../audio/` ni `public/assets/audio/` dans un dépôt public.
 
 ## Organisation
@@ -273,8 +319,8 @@ pause et sur les résultats. Volumes et coupure du son se règlent dans Réglage
 
 ## Pas encore fait
 
-Pentes, accrochage, plaques de pression (O12, la caisse pourra s'y poser), boutique, notifications (l'icône de la barre d'état est prête), manette, tests automatisés,
-traduction (l'interface est en français), reste de l'habillage de l'interface (curseurs, barre de chargement, HUD,
+Pentes, accrochage, plaques de pression (O12, la caisse pourra s'y poser), boutique, manette, tests automatisés,
+traduction (l'interface est en français ; Réglages et accueil montrent déjà la langue), reste de l'habillage de l'interface (curseurs, barre de chargement, HUD,
 logo-titre : prompts dans `../prompts-chatgpt.md`, partie commune C.1), suite des mondes 2 et 3 (neuf niveaux aux grottes, neuf au village ; restent les ennemis EN06 à EN12, les gardiens Prismal et Brindacier, les pièges, les cartes et l'animation des portails : guide § 12.10), mécanismes du village (poulies, nacelles, cordes, échelles, ponts de cordes : en jeu depuis W03-02).
 Les sons retenus sont un premier choix : à écouter en jouant et à ajuster.
 Le poids de `public/assets/` (19 Mo, dont 5 Mo de sons lus à la demande) dépasse le budget de 6 Mo du premier chargement :

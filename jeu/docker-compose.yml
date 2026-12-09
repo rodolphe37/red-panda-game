@@ -1,0 +1,14 @@
+services:
+  # Un seul conteneur : il construit le jeu et le sert avec le serveur (rappel du jour, sauvegarde en ligne).
+  # Sur le VPS, Traefik s'y branche par ses labels (voir README, « Serveur »).
+  panda:
+    build: .
+    restart: unless-stopped
+    env_file: .env
+    ports:
+      - "127.0.0.1:8788:8788"
+    volumes:
+      - panda-data:/data
+
+volumes:
+  panda-data:

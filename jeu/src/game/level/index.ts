@@ -31,6 +31,9 @@ import { buildW0307 } from './w03-07';
 import { buildW0308 } from './w03-08';
 import { buildW0309 } from './w03-09';
 import { buildW0310 } from './w03-10';
+import { buildTraining, TRAINING_ID } from './training';
+
+export { TRAINING_ID };
 
 export type LevelInfo = {
   id: string;
@@ -117,7 +120,15 @@ export const WORLDS = [
   { n: 6, name: 'Dunes chantantes', map: 'map_w06' },
 ] as const;
 
-export function levelInfo(id: string): LevelInfo { return LEVELS.find(l => l.id === id) ?? LEVELS[0]; }
+/**
+ * L'entraînement (training.ts) : hors de la chaîne des niveaux. Il n'est pas sur la carte, ne débloque rien et ne compte
+ * pas dans les statistiques ; il se lance depuis l'accueil des nouveaux joueurs et Réglages → Jeu.
+ */
+export const TRAINING: LevelInfo = { id: TRAINING_ID, name: 'L’entraînement', world: 1, slot: 0, build: buildTraining };
+
+export const isTraining = (id: string) => id === TRAINING_ID;
+
+export function levelInfo(id: string): LevelInfo { return isTraining(id) ? TRAINING : LEVELS.find(l => l.id === id) ?? LEVELS[0]; }
 
 export function nextLevel(id: string): string | null {
   const i = LEVELS.findIndex(l => l.id === id);

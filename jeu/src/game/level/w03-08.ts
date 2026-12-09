@@ -30,7 +30,8 @@ export function buildW0308() {
   b.block(34, 34, 7, 8, BREAKABLE);
   b.shade(35, 44, 7, 8);
   b.fireflies(36, 43, top(9) - 30);
-  b.arc(28, 32, top(7) + 10, -40);
+  // La courbe part du bord de la marche : son premier point juste au-dessus du plancher, pas dedans.
+  b.arc(28, 32, top(7) - 20, -40);
 
   // C. Balise. Fleur vers le toit haut ; une seconde fleur, sur le toit, mène en haut de la cheminée (fragment 1).
   b.add('checkpoint', 45.5 * TILE, top(9));

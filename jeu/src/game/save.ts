@@ -11,16 +11,34 @@ export type LevelSave = {
   bestTime: number;
   bestFireflies: number;
 };
-type Save = { levels: Record<string, LevelSave>; /** L'introduction a déjà été montrée. */ intro?: boolean; /** Le joueur a déjà plané : on ne lui explique plus. */ glide?: boolean; /** Il a déjà rebondi sur la coquille d'un escargot. */ shell?: boolean; /** Il a déjà sauté d'une liane. */ vine?: boolean; /** Il est déjà monté dans un courant ascendant. */ wind?: boolean; /** Il a déjà fait un rebond appuyé sur une fleur. */ spring?: boolean; /** Il a déjà poussé une caisse. */ push?: boolean; /** Il a déjà évité une stalactite qui tombe. */ drop?: boolean; /** Il a déjà fait résonner des prismes. */ prism?: boolean; /** Il est déjà passé sous des cristaux-pilons. */ crusher?: boolean; /** Il a déjà actionné un levier à distance (lien des sentiers). */ link?: boolean };
+/** Drapeaux « le joueur sait déjà faire ceci » : on ne lui explique plus. */
+const FLAGS = ['intro', 'glide', 'shell', 'vine', 'wind', 'spring', 'push', 'drop', 'prism', 'crusher', 'link', 'trained'] as const;
+type Flag = typeof FLAGS[number];
+/**
+ * Toute la progression : niveaux, drapeaux des explications déjà données, dernier jour joué (pour le rappel du jour).
+ * C'est elle qui part dans la sauvegarde en ligne et dans le fichier de sauvegarde (game/cloud.ts).
+ */
+export type SaveData = { levels: Record<string, LevelSave>; /** Dernier jour joué, « AAAA-MM-JJ », heure de l'appareil. */ played?: string } & Partial<Record<Flag, boolean>>;
+type Save = SaveData;
 
 const KEY = 'panda-aventurier.save.v1';
 /** En développement, « ?tout=1 » ouvre tous les niveaux pour les essayer sans refaire la chaîne. */
 const ALL_OPEN = import.meta.env.DEV && new URLSearchParams(window.location.search).has('tout');
 
+/** Lit une progression venue du stockage, d'un fichier ou du serveur ; `null` si ce n'en est pas une. */
+export function parseSave(raw: unknown): SaveData | null {
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return null;
+  const s = raw as Record<string, unknown>;
+  if (!s.levels || typeof s.levels !== 'object' || Array.isArray(s.levels)) return null;
+  const out: SaveData = { levels: s.levels as Record<string, LevelSave> };
+  for (const f of FLAGS) if (s[f] === true) out[f] = true;
+  if (typeof s.played === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(s.played)) out.played = s.played;
+  return out;
+}
+
 function read(): Save {
   try {
-    const s = JSON.parse(localStorage.getItem(KEY) ?? '{}');
-    return { levels: s && typeof s.levels === 'object' && s.levels ? s.levels : {}, intro: s?.intro === true, glide: s?.glide === true, shell: s?.shell === true, vine: s?.vine === true, wind: s?.wind === true, spring: s?.spring === true, push: s?.push === true, drop: s?.drop === true, prism: s?.prism === true, crusher: s?.crusher === true, link: s?.link === true };
+    return parseSave(JSON.parse(localStorage.getItem(KEY) ?? '{}')) ?? { levels: {} };
   } catch {
     return { levels: {} };
   }
@@ -31,6 +49,31 @@ let save = read();
 function write() {
   try { localStorage.setItem(KEY, JSON.stringify(save)); } catch { /* stockage refusé : la partie continue sans sauvegarde */ }
   hud.set({ saveTick: hud.get().saveTick + 1 });
+}
+
+/** La progression telle qu'elle est (à ne pas modifier : passer par les fonctions de ce fichier). */
+export const getSave = (): SaveData => save;
+
+/** Remplace toute la progression (fichier importé, code de récupération, sauvegarde en ligne d'un autre appareil). */
+export function replaceSave(next: SaveData) {
+  const played = save.played;
+  save = parseSave(next) ?? { levels: {} };
+  // Le dernier jour joué reste le plus récent des deux (il sert au rappel du jour).
+  if (played && (!save.played || played > save.played)) save.played = played;
+  write();
+}
+
+/** Jour local « AAAA-MM-JJ ». */
+export function dayKey(date = new Date()): string {
+  return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
+}
+
+/** Une partie commence aujourd'hui : le rappel du jour n'a plus à sonner. */
+export function markPlayedToday() {
+  const today = dayKey();
+  if (save.played === today) return;
+  save.played = today;
+  write();
 }
 
 export function levelSave(id: string): LevelSave | undefined { return save.levels[id]; }
@@ -57,6 +100,19 @@ export function recordResult(id: string, r: { time: number; fireflies: number; f
     bestFireflies: Math.max(old?.bestFireflies ?? 0, r.fireflies),
   };
   write();
+}
+
+/** L'entraînement a été fini au moins une fois. */
+export function trainedOnce(): boolean { return save.trained === true; }
+export function markTrained() {
+  if (save.trained) return;
+  save.trained = true;
+  write();
+}
+
+/** Le niveau sur lequel la carte s'ouvre : le plus avancé des niveaux ouverts. */
+export function furthestLevelId(): string {
+  return ([...LEVELS].reverse().find(l => isUnlocked(l.id)) ?? LEVELS[0]).id;
 }
 
 export function introSeen(): boolean { return save.intro === true; }
