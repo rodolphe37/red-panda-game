@@ -2,7 +2,7 @@
 
 Nom de travail : Panda aventurier (c'est encore le nom des dossiers et du paquet).
 
-Version 0.53.0 · React + Vite (TypeScript) + Phaser 4 · écran d'accueil, introduction, monde 1 « Forêt des lucioles » (carte, ses neuf niveaux et le gardien, puis le chapitre 2 « Crépuscule » : neuf niveaux et le mini-gardien, la Roncemère), monde 2 « Grottes de cristal » (ses neuf niveaux et le gardien Prismal, puis le chapitre 2 « Crépuscule » : neuf niveaux et le mini-gardien, le crabe-géode royal), monde 3 « Village perché » (ses neuf niveaux avec leurs ennemis et pièges à eux, et le gardien Brindacier, puis le chapitre 2 « Crépuscule » : neuf niveaux et le mini-gardien, le Grand Poupon-poulie), cartes des mondes 4 à 10 (leurs niveaux arrivent), météo dans quelques niveaux (feuilles, pluie, coup de vent, gouttes, pétales, copeaux), sons et musiques (chaque crépuscule a la sienne), fenêtres et boutons habillés, plein écran, fenêtre d'installation, jeu hors ligne, réglages en onglets, carnet des rencontres (ennemis croisés et gardiens apaisés, Réglages → Aventure ou bouton de la carte), accueil des nouveaux joueurs et niveau d'entraînement sur le modèle de Gemmora Blast, petit serveur (sauvegarde automatique en ligne chiffrée, rappel du jour par notification push), mise à jour automatique (phases 0 à 2 du guide, en partie).
+Version 0.53.1 · React + Vite (TypeScript) + Phaser 4 · écran d'accueil, introduction, monde 1 « Forêt des lucioles » (carte, ses neuf niveaux et le gardien, puis le chapitre 2 « Crépuscule » : neuf niveaux et le mini-gardien, la Roncemère), monde 2 « Grottes de cristal » (ses neuf niveaux et le gardien Prismal, puis le chapitre 2 « Crépuscule » : neuf niveaux et le mini-gardien, le crabe-géode royal), monde 3 « Village perché » (ses neuf niveaux avec leurs ennemis et pièges à eux, et le gardien Brindacier, puis le chapitre 2 « Crépuscule » : neuf niveaux et le mini-gardien, le Grand Poupon-poulie), cartes des mondes 4 à 10 (leurs niveaux arrivent), météo dans quelques niveaux (feuilles, pluie, coup de vent, gouttes, pétales, copeaux), sons et musiques (chaque crépuscule a la sienne), fenêtres et boutons habillés, plein écran, fenêtre d'installation, jeu hors ligne, réglages en onglets, carnet des rencontres (ennemis croisés et gardiens apaisés, Réglages → Aventure ou bouton de la carte), accueil des nouveaux joueurs et niveau d'entraînement sur le modèle de Gemmora Blast, petit serveur (sauvegarde automatique en ligne chiffrée, rappel du jour par notification push), mise à jour automatique (phases 0 à 2 du guide, en partie).
 
 ## Lancer
 
@@ -102,6 +102,10 @@ En développement, `?niveau=w01-02` dans l'adresse ouvre directement un niveau (
 | W03-09 | Le grand atelier | Séquence mixte avant le gardien : levier haut perché et poulie, deux ponts de cordes, deux relais pour la poulie du sommet, échelle dans un trou du plancher vers l'atelier du bas (coffre du fragment), vague de trois plateformes qui descendent, herse levée par un levier haut perché, deux ponts, fleur vers la soupente (fragment), plané vers la planche d'un fragment |
 | W03-10 | Le nid de Brindacier | Gardien à apaiser : s'écarter de l'endroit marqué de son piqué (les corniches n'abritent pas), s'accroupir au sol sous sa rafale, sauter les engrenages qu'il fait rouler, puis relancer trois rouages avec la lanterne quand il s'effondre |
 
+Météo (depuis la 0.53.0, `src/game/weather.ts`, pur décor) : feuilles en W01-12, pluie en W01-13, coup de vent en
+W01-16, gouttes en W02-13 et W02-16, pétales en W03-05 et W03-12, copeaux en W03-16, pluie du village en W03-18. Dans
+la forêt, la terre fissurée qui barre un passage (W01-08, W01-09) est le mur coiffé de feuilles P14.
+
 Le jeu s'ouvre sur l'écran d'accueil ; le premier « Jouer » montre l'introduction en quatre images (rejouable par « Histoire »).
 La carte débloque les niveaux dans cet ordre ; ses flèches passent d'un monde à l'autre, et un monde qui a plusieurs chapitres montre leurs pastilles (« 1 · Jour », « 2 · Crépuscule » : dans la plaque du titre à la souris, dans la bande du bas au doigt). Seul W01-01 est ouvert au départ ; chaque niveau s'ouvre en finissant le précédent, chapitre après chapitre, puis le monde suivant (W02-01 après W01-20) ; un niveau déjà fini reste ouvert. Le chapitre 2 d'un monde s'ouvre quand son niveau 10 est terminé ; sa carte est la même image, teintée de nuit, ses pastilles sont numérotées 11 à 20. En développement, `?tout=1` ouvre tous les niveaux et `?niveau=w02-01` lance un niveau directement. La progression (niveaux terminés, distinctions, meilleur temps) est gardée
 dans le navigateur ; « Effacer la progression de la carte » est dans le panneau de réglage (T).
@@ -197,6 +201,10 @@ Options utiles du découpeur : `blackKey` (planche sur fond noir : l'opacité su
 `cellCut` + `feather` (grille découpée case par case, bords fondus, pour les lueurs qui se touchent), `scale` imposé en
 mode grille (deux lignes dessinées à des tailles différentes), `desaturate` (effet passé en blanc que le jeu teinte),
 `alphaFloor` (voile presque transparent à retirer).
+
+La météo vient des planches `wx_forest`, `wx_caves` et `wx_village` (`public/assets/shared/fx/`, découpées de FX36 à
+FX38) ; le mur cassable de la forêt, de `wall_break` (P14). L'icône du carnet est `ui_carnet` (I14, image 1 ; les
+images 2 et 3 sont deux variantes non utilisées).
 
 Chaque image du manifeste peut porter un lot (`pack`) : sans lot, elle est chargée au démarrage ; `boss`, à l'entrée de
 l'arène seulement ; `dom`, jamais par Phaser, car seule l'interface React l'utilise (carte, icônes, illustrations).
@@ -437,8 +445,8 @@ Les sons sont préparés par `npm run audio` (`tools/audio/build.mjs`, qui deman
 son : modifier la table du script, relancer, puis ajuster son volume de mixage dans `src/game/audio.ts`.
 
 Les effets sont décodés au premier geste du joueur ; les musiques sont lues en flux, baissent en pause et sur les
-résultats. Chaque monde a la sienne : forêt « Forested », grottes « Sparkly » (« Lac water » au crépuscule du chapitre 2),
-village « Doo doo doo » ; chaque arène, mini-gardiens compris, joue le thème du gardien de son monde (Sylvandre, Prismal,
+résultats. Chaque monde a la sienne, et chaque crépuscule (chapitre 2) aussi : forêt « Forested » (« Bright Days » au
+crépuscule), grottes « Sparkly » (« Lac water »), village « Doo doo doo » (« Afternoon ») ; chaque arène, mini-gardiens compris, joue le thème du gardien de son monde (Sylvandre, Prismal,
 Brindacier). Le menu et la carte gardent leur musique. Sons, musique, leurs volumes et les vibrations (Android) se règlent dans Réglages et sont gardés dans le navigateur.
 
 **Licences :** les crédits obligatoires (`../audio/CREDITS.md`) sont affichés dans Réglages → À propos. Ne pas publier
@@ -464,11 +472,11 @@ Brindacier). Le menu et la carte gardent leur musique. Sons, musique, leurs volu
 
 Pentes, accrochage, plaques de pression (O12, la caisse pourra s'y poser), boutique, manette, tests automatisés,
 traduction (l'interface est en français ; Réglages et accueil montrent déjà la langue), reste de l'habillage de l'interface (curseurs, barre de chargement, HUD,
-logo-titre : prompts dans `../prompts-chatgpt.md`, partie commune C.1), réserve du monde 3 (MG08, MG09, FX38, W03-16 et W03-17 gardés pour les chapitres 3 à 5), mécanismes du village (poulies, nacelles, cordes, échelles, ponts de cordes : en jeu depuis W03-02).
+logo-titre : prompts dans `../prompts-chatgpt.md`, partie commune C.1), réserve du monde 3 (MG08, MG09, W03-16 et W03-17 gardés pour les chapitres 3 à 5), mécanismes du village (poulies, nacelles, cordes, échelles, ponts de cordes : en jeu depuis W03-02).
 Chapitres : seuls les chapitres 2 de la forêt (W01-11 à W01-20), des grottes (W02-11 à W02-20) et du village (W03-11 à W03-20) existent ; le village au crépuscule est son décor de jour teinté par le jeu ; la
-forêt au crépuscule est son décor de jour teinté par le jeu, sans musique à elle (la mare cassable et la trappe P14 +
-P15 attendent un usage) ; chapitres 3 à 5 : en réserve (objectif de 200 niveaux, 2 chapitres par monde, guide § 8.4) ; leurs images validées
-(FX36 à FX38, MG02, MG03, MG05, MG06, MG08, MG09, W01-16 à W03-17) restent dans `references/`, non découpées. Grottes : décor du chapitre 1 teinté par le jeu, sa carte la carte du monde 2 teintée. Le robot clavier ne tourne que dans l'aperçu : le robot sans navigateur du guide (§ 10.11, recherche en faisceau, lancé par le générateur et par la CI) reste à écrire, `npm test` ne rejoue donc pas les niveaux.
-Les sons retenus sont un premier choix : à écouter en jouant et à ajuster.
-Le poids de `public/assets/` (19 Mo, dont 5 Mo de sons lus à la demande) dépasse le budget de 6 Mo du premier chargement :
+forêt au crépuscule est son décor de jour teinté par le jeu, avec sa musique depuis la 0.53.0 (la trappe P15 attend un
+usage : le jeu n'a pas de mécanisme de trappe) ; chapitres 3 à 5 : en réserve (objectif de 200 niveaux, 2 chapitres par monde, guide § 8.4) ; leurs images validées
+(MG02, MG03, MG05, MG06, MG08, MG09, W01-16 à W03-17) restent dans `references/`, non découpées. Grottes : décor du chapitre 1 teinté par le jeu, sa carte la carte du monde 2 teintée. Le robot clavier ne tourne que dans l'aperçu : le robot sans navigateur du guide (§ 10.11, recherche en faisceau, lancé par le générateur et par la CI) reste à écrire, `npm test` ne rejoue donc pas les niveaux.
+Les sons retenus sont un premier choix ; leurs volumes ont été mesurés et égalisés en 0.53.0 (`src/game/audio.ts`), reste à les écouter en jouant.
+Le poids de `public/assets/` (42 Mo, dont 18 Mo de sons lus à la demande) dépasse le budget de 6 Mo du premier chargement :
 à réduire avant publication.
