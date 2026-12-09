@@ -249,8 +249,8 @@ type Enemy = {
 };
 /** Demi-largeur de la boîte de contact de chaque ennemi (u) : un carré posé sur sa ligne de sol, ou de vol. */
 const FOE_HALF: Record<Enemy['kind'], number> = { roncebulle: 17, snail: 16, branchotin: 15, eclatillon: 15, crab: 17, shade: 14, top: 15, slug: 14, mole: 17, hog: 16, crow: 14, squirrel: 15, spider: 17, puppet: 16, beetle: 16, paperbird: 14, windbag: 16 };
-/** Ennemis (grottes, chapitres 2 de la forêt et du village) dont la consigne est écrite tant que le joueur n'en a pas passé deux. */
-const HINTED_FOES = ['crab', 'shade', 'top', 'slug', 'mole', 'hog', 'crow', 'squirrel', 'spider', 'puppet', 'beetle', 'paperbird', 'windbag'] as const;
+/** Ennemis dont la consigne est écrite tant que le joueur n'en a pas passé deux (tous sauf l'escargot, qui a la sienne). */
+const HINTED_FOES = ['roncebulle', 'branchotin', 'eclatillon', 'crab', 'shade', 'top', 'slug', 'mole', 'hog', 'crow', 'squirrel', 'spider', 'puppet', 'beetle', 'paperbird', 'windbag'] as const;
 /** Planches des ennemis dont le nom de planche n'est pas celui de l'espèce. */
 const FOE_SHEET: Partial<Record<Enemy['kind'], string>> = { puppet: 'poupon' };
 const isHintedFoe = (k: Enemy['kind']): k is CaveFoe => (HINTED_FOES as readonly string[]).includes(k);
@@ -1539,10 +1539,13 @@ export class LevelScene extends Phaser.Scene {
     for (const b of this.blocks) {
       const code = this.world.code(b.col, b.row);
       if (code !== SECRET && code !== BREAKABLE) continue;
-      if (Math.hypot((b.col + 0.5) * TILE - lcx, (b.row + 0.5) * TILE - lcy) > tuning.lanternRadius + 90) continue;
+      // Écrit dès que le mur est en vue devant le panda (six tuiles), pas seulement à portée de lanterne : le joueur
+      // doit savoir quoi faire avant d'y arriver.
+      const dx = (b.col + 0.5) * TILE - lcx;
+      if (dx > 6 * TILE || dx < -2 * TILE || Math.abs((b.row + 0.5) * TILE - lcy) > 3 * TILE) continue;
       // Roche fissurée sous une stalactite qui se détache : c'est elle qui la brise.
       const above = code === BREAKABLE && this.spikes.some(sp => sp.drop?.mode === 'hang' && Math.abs(sp.def.x - (b.col + 0.5) * TILE) < TILE && sp.y < b.row * TILE);
-      crackHint = code === SECRET ? 'Lanterne : le mur fissuré s\'effrite'
+      crackHint = code === SECRET ? 'Lanterne près du mur fissuré : il s\'effrite et ouvre le passage'
         : above ? 'Arrête-toi sous la stalactite puis écarte-toi : en tombant, elle brise la roche fissurée'
         : 'Roulade : Bas en l\'air, puis tape Bas au sol pour lancer la boule ; dorée, elle brise la terre fissurée';
       break;
@@ -1557,7 +1560,8 @@ export class LevelScene extends Phaser.Scene {
     let shellHint: string | null = null;
     if (!shellKnown()) {
       const near = this.enemies.find(e => e.kind === 'snail' && Math.abs(e.x - p.centerX) < 260 && Math.abs(e.def.y - p.bottom) < 140);
-      if (near) shellHint = near.mode === 'shelter' ? 'Saute sur la coquille : elle te fait rebondir' : 'Lanterne : l\'escargot rentre dans sa coquille';
+      if (near) shellHint = near.mode === 'shelter' ? 'Saute sur la coquille : elle te fait rebondir bien plus haut qu\'un saut'
+        : 'Saute sur l\'escargot : il rentre dans sa coquille et te fait rebondir très haut';
     }
     // Liane : comment grimper et comment en partir, tant que le joueur n'en a jamais sauté.
     if (p.vineJumps > 0) markVineKnown();
@@ -1625,7 +1629,18 @@ export class LevelScene extends Phaser.Scene {
       if (e.mode === 'shelter' || Math.abs(e.def.y - p.bottom) > 140) continue;
       const lo = e.def.minX ?? e.def.x - 96, hi = e.def.maxX ?? e.def.x + 96;
       if (p.centerX < lo - 260 || p.centerX > hi + 40) continue;
-      if (e.kind === 'crab' && !foeKnown('crab')) {
+      // Forêt et entrée des grottes : les premiers ennemis du jeu, expliqués comme les autres.
+      if (e.kind === 'roncebulle' && !foeKnown('roncebulle')) {
+        foeHint = e.mode === 'warn' ? 'La Roncebulle se ramasse : saute par-dessus maintenant !'
+          : 'Roncebulle : saute par-dessus, ou Lanterne pour la calmer et passer sans risque';
+      } else if (e.kind === 'branchotin' && !foeKnown('branchotin')) {
+        foeHint = e.mode === 'warn' ? 'Les feuilles du Branchotin frémissent : il va foncer, saute par-dessus !'
+          : e.mode === 'rest' ? 'Le Branchotin reprend son souffle : passe maintenant'
+          : 'Branchotin : saute par-dessus quand il fonce, ou Lanterne pour le calmer';
+      } else if (e.kind === 'eclatillon' && !foeKnown('eclatillon')) {
+        foeHint = e.mode === 'warn' ? 'Les élytres de l\'Éclatillon s\'allument : il va bondir vers toi, écarte-toi !'
+          : 'Éclatillon : il bondit quand tu approches ; Lanterne pour le calmer, ou passe après son bond';
+      } else if (e.kind === 'crab' && !foeKnown('crab')) {
         // Un prisme à portée d'onde : c'est lui qu'on montre, sa résonance calme le crabe de loin.
         const prism = this.prisms.some(q => !q.on && !this.relays.some(r => r.def.target === q.def.id) && Math.hypot(e.x - q.def.x, e.def.y - q.def.y) <= PRISM_CHAIN);
         foeHint = e.mode === 'warn' ? 'Le crabe-géode tremble : recule, il va pincer de côté !'
@@ -1691,10 +1706,10 @@ export class LevelScene extends Phaser.Scene {
       }
     }
     const other = lessonHint ?? this.fight?.hint ?? vineHint ?? windHint ?? springHint ?? pushHint ?? dropHint ?? crushHint ?? tiltHint ?? jellyHint ?? foeHint ?? linkHint ?? liftHint ?? relayHint ?? prismHint ?? lumiHint ?? crackHint ?? sealHint ?? shellHint ?? introHint;
-    // Touche affichée devant la consigne : Espace pour un saut, E pour la lanterne, rien pour le reste (roulade, texte
-    // d'introduction du niveau).
+    // Touche affichée devant la consigne (sur écran tactile, l'image du bouton) : Espace pour un saut, E pour la lanterne,
+    // Bas pour la roulade, rien pour le reste (texte d'introduction du niveau).
     const otherKey = !other ? null : other === lessonHint ? (lesson?.key ? LESSON_KEYS[lesson.key] : null)
-      : other.startsWith('Saut') ? 'Espace' : /lanterne/i.test(other) ? 'E' : null;
+      : other.startsWith('Saut') ? 'Espace' : /lanterne/i.test(other) ? 'E' : other.startsWith('Roulade') ? '↓' : null;
 
     hud.set({
       vigour: this.vigour, fireflies: this.collected,
@@ -2703,6 +2718,17 @@ export class LevelScene extends Phaser.Scene {
       if (e.kind === 'mole' && e.mode !== 'dash') continue;
       // Le corbeau ne blesse que pendant son piqué.
       if (e.kind === 'crow' && e.mode !== 'dash') continue;
+      // Escargot : retomber sur son dos le fait rentrer dans sa coquille, qui renvoie le panda en l'air (seul un contact de
+      // côté blesse). C'est le geste que tout joueur essaie d'abord ; la lanterne reste l'autre moyen.
+      if (e.kind === 'snail' && e.mode !== 'shelter' && p.vy > 0 && p.bottom <= e.def.y - SNAIL_SHELL + 16
+        && Math.abs(p.centerX - e.x) < 24 + p.w / 2 && p.bottom >= e.def.y - half * 2 - 2) {
+        this.shelter(e);
+        p.y = e.def.y - SNAIL_SHELL - p.h;
+        p.bounce(tuning.flowerBounce * 0.86);
+        sfx('bounce');
+        markShellKnown();
+        continue;
+      }
       if (e.mode !== 'shelter' && overlaps(p.x, p.y, p.w, p.h, e.x - half, e.def.y - e.hop - half * 2 - 2, half * 2, half * 2)) {
         if (p.state === 'roll' && Math.abs(p.vx) >= tuning.rollShelterSpeed) this.shelter(e);
         else p.hurt(e.x);

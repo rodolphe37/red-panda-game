@@ -3,6 +3,8 @@ import { commands, hud, useHud } from '../game/store';
 import { Sprite } from './Sprite';
 
 const base = import.meta.env.BASE_URL;
+/** Image du bouton tactile (planche `ui_pad`) qui fait l'action de chaque touche affichée dans la consigne. */
+const PAD_FRAME = { F: 5, E: 6, Espace: 2, '→': 1, '↓': 3 } as const;
 
 /** Lotus de vigueur (D13) : une image par nombre de pétales, de 0 à 3. */
 function Lotus({ vigour }: { vigour: number }) {
@@ -112,7 +114,14 @@ export function Hud() {
         </button>
       </div>
 
-      {prompt && <div className="prompt" role="status">{promptKey && <kbd>{promptKey}</kbd>}{prompt}</div>}
+      {prompt && (
+        <div className="prompt" role="status">
+          {promptKey && <kbd>{promptKey}</kbd>}
+          {/* Écran tactile : pas de touche à lire, on montre le bouton à presser. */}
+          {promptKey && <Sprite sheet="ui_pad" frames={7} frame={PAD_FRAME[promptKey]} className="prompt-pad" />}
+          {prompt}
+        </div>
+      )}
     </div>
   );
 }

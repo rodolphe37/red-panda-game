@@ -1,6 +1,6 @@
 // W01-03 « Le ruisseau des feuilles » : passerelles et rebonds (guide § 8.2).
-// Déroulé (§ 8.3) : entrée calme, une pierre sur un petit bassin → premier escargot de mousse (la lanterne le fait
-// rentrer dans sa coquille, qui fait rebondir) → balise → gué de pierres et tronc → fleur vers le plateau → balise
+// Déroulé (§ 8.3) : entrée calme, une pierre sur un petit bassin → premier escargot de mousse (un saut sur son dos ou la
+// lanterne le font rentrer dans sa coquille, qui fait rebondir) → balise → gué de pierres et tronc → fleur vers le plateau → balise
 // → pont de corde gardé par un escargot → passage secret → balise → long gué avec un îlot → deux escargots → portail.
 // Sauts obligatoires : 2 tuiles d'écart au plus (≈ 75 u entre deux appuis ici), 1,5 tuile de hauteur au plus.
 import { LevelBuilder } from './builder';
@@ -52,7 +52,7 @@ export function buildW0103() {
   b.add('animal', 9 * TILE, G, { sheet: 'env_squirrel' });
 
   // B. Premier escargot de mousse. Au-dessus de lui, une planche trop haute pour un saut :
-  // fragment 3, atteint en rebondissant sur sa coquille fermée par la lanterne.
+  // fragment 3, atteint en rebondissant sur sa coquille (fermée d'un saut sur son dos ou par la lanterne).
   b.ground(16, 31, 11);
   b.add('hint', 18.4 * TILE, G, { frame: 0 });
   b.add('snail', 24 * TILE, G, { minX: 20.5 * TILE, maxX: 27.5 * TILE });

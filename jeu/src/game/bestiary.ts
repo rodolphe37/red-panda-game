@@ -31,7 +31,7 @@ export const BESTIARY: readonly BestiaryEntry[] = [
   { id: 'branchotin', name: 'Branchotin', world: 1, chapter: 1, level: 'w01-02', pic: foe('branchotin', 10, 160, 160, 4),
     tip: 'ses feuilles frémissent, puis il fonce droit devant ; saute par-dessus, ou calme-le avec la lanterne' },
   { id: 'snail', name: 'Escargot de mousse', world: 1, chapter: 1, level: 'w01-03', pic: foe('snail', 8, 216, 184),
-    tip: 'il rampe lentement ; la lanterne le fait rentrer dans sa coquille, et sa coquille fermée te fait rebondir' },
+    tip: 'il rampe lentement ; saute sur son dos (ou Lanterne) : il rentre dans sa coquille, qui te fait rebondir très haut' },
   { id: 'sylvandre', name: 'Sylvandre', world: 1, chapter: 1, guardian: true, level: 'w01-10', pic: portrait('sylv_portrait', 460, 420),
     tip: 'il annonce chaque geste, frappe, puis reprend son souffle : rallume alors un relais avec la lanterne. Trois relais, et il retrouve son calme' },
   { id: 'hog', name: 'Hérisson-bogues', world: 1, chapter: 2, level: 'w01-11', pic: foe('hog_idle', 4, 220, 180),
