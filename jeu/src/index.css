@@ -704,12 +704,13 @@ button:focus-visible { outline: 3px solid var(--ambre); outline-offset: 2px; }
 .map-board > * { pointer-events: auto; }
 /* Scène plus allongée que la carte : l'image est rognée en haut et en bas. */
 @container (min-aspect-ratio: 17 / 9) {
-  /* Cartes C09 à C11 (mondes 4 à 6) : emplacements imposés entre 22 et 56 % de la hauteur, quart bas vide. L'image y est
+  /* Cartes C09 à C11 et C13 à C16 (mondes 4 à 10) : emplacements imposés entre 20 et 56 % de la hauteur, quart bas vide. L'image y est
      calée en haut, seul ce quart bas est rogné : centrée, elle perdait aussi le haut, et la dixième clairière des dunes
      passait sous les boutons Accueil et Réglages. Les cartes C06 à C08 ont des clairières plus basses : elles restent
      centrées, sinon la fiche du niveau en cacherait. */
-  .map.w4, .map.w5, .map.w6 { background-position: center top; }
-  .map.w4 .map-board, .map.w5 .map-board, .map.w6 .map-board { top: 0; transform: none; }
+  .map.w4, .map.w5, .map.w6, .map.w7, .map.w8, .map.w9, .map.w10 { background-position: center top; }
+  .map.w4 .map-board, .map.w5 .map-board, .map.w6 .map-board, .map.w7 .map-board, .map.w8 .map-board, .map.w9 .map-board,
+  .map.w10 .map-board { top: 0; transform: none; }
 }
 /* Écran tactile : boutons grossis au doigt. Plaque et boutons Accueil et Réglages côte à côte au milieu du haut, où aucune
    carte n'a de clairière : dans les coins, les boutons recouvraient la clairière du gardien (en haut à droite des mondes

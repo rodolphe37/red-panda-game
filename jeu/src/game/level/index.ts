@@ -173,15 +173,19 @@ export const LEVELS: LevelInfo[] = [
     intro: 'Écarte-toi de sa marque, baisse-toi sous ses bras ; ses cordes emmêlées, calme-le avec la lanterne' },
 ];
 
-/** Les mondes, dans l'ordre. `map` : image de la carte (C06 à C11). */
+/** Les mondes, dans l'ordre. `map` : image de la carte (C06 à C11, puis C13 à C16). */
 export const WORLDS = [
   { n: 1, name: 'Forêt des lucioles', map: 'map_w01' },
   { n: 2, name: 'Grottes de cristal', map: 'map_w02' },
   { n: 3, name: 'Village perché', map: 'map_w03' },
-  // Mondes 4 à 6 : leurs cartes (C09 à C11) sont prêtes, leurs niveaux pas encore.
+  // Mondes 4 à 10 : leurs cartes (C09 à C11, C13 à C16) sont prêtes, leurs niveaux pas encore.
   { n: 4, name: 'Îles-nuages', map: 'map_w04' },
   { n: 5, name: 'Marais lunaire', map: 'map_w05' },
   { n: 6, name: 'Dunes chantantes', map: 'map_w06' },
+  { n: 7, name: 'Cimes de givre', map: 'map_w07' },
+  { n: 8, name: 'Lagune des coraux', map: 'map_w08' },
+  { n: 9, name: 'Forges endormies', map: 'map_w09' },
+  { n: 10, name: 'Sanctuaire des lanternes perdues', map: 'map_w10' },
 ] as const;
 
 /** Ambiance des chapitres d'un monde (guide § 8.4), dans l'ordre ; les chapitres 3 à 5 ne sont pas encore construits. */

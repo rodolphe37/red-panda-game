@@ -315,6 +315,11 @@ IMAGES.push(
   { key: 'map_w04', src: OB + 'C09_carte-iles-nuages_16x9_v2.png', height: 900, jpg: true, pack: 'dom', out: 'shared/ui/map_w04' },
   { key: 'map_w05', src: OB + 'C10_carte-marais-lunaire_16x9_v2.png', height: 900, jpg: true, pack: 'dom', out: 'shared/ui/map_w05' },
   { key: 'map_w06', src: OB + 'C11_carte-dunes-chantantes_16x9_v2.png', height: 900, jpg: true, pack: 'dom', out: 'shared/ui/map_w06' },
+  // Cartes des mondes 7 à 10 (C13 à C16), triées le 9 déc. 2026 : mêmes positions imposées que C09 à C11.
+  { key: 'map_w07', src: OB + 'C13_carte-cimes-givre_16x9_v2.png', height: 900, jpg: true, pack: 'dom', out: 'shared/ui/map_w07' },
+  { key: 'map_w08', src: OB + 'C14_carte-lagune-coraux_16x9_v2.png', height: 900, jpg: true, pack: 'dom', out: 'shared/ui/map_w08' },
+  { key: 'map_w09', src: OB + 'C15_carte-forges-endormies_16x9_v2.png', height: 900, jpg: true, pack: 'dom', out: 'shared/ui/map_w09' },
+  { key: 'map_w10', src: OB + 'C16_carte-sanctuaire-lanternes_16x9_v2.png', height: 900, jpg: true, pack: 'dom', out: 'shared/ui/map_w10' },
   { key: 'vg_portal_frame', src: OB + 'W03-12_portail-bois_cadre_v2.png', height: 360, out: w3 + 'portal_frame' },
 );
 

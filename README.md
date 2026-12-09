@@ -120,7 +120,7 @@ Avec Claude Code, la configuration `.claude/launch.json` (dossier parent) lance 
 | Coffre, levier | F ou Haut | Main |
 | Pause | Échap | Bouton Pause |
 
-**Ce qui est jouable :** l'écran d'accueil, l'introduction, la carte des mondes (six cartes ; les mondes 4 à 6 n'ont encore que la leur), les niveaux W01-01 à W01-09, l'arène du gardien Sylvandre (W01-10), les neuf niveaux des grottes de cristal (W02-01 à W02-09) et l'arène de leur gardien Prismal (W02-10) et les neuf du village perché (W03-01 à W03-09) avec l'arène de leur gardien Brindacier (W03-10) : les trois premiers mondes sont complets. Le jeu a aussi les sons et les musiques, les réglages, le plein écran, l'installation et le mode hors ligne.
+**Ce qui est jouable :** l'écran d'accueil, l'introduction, la carte des mondes (dix cartes ; les mondes 4 à 10 n'ont encore que la leur), les niveaux W01-01 à W01-09, l'arène du gardien Sylvandre (W01-10), les neuf niveaux des grottes de cristal (W02-01 à W02-09) et l'arène de leur gardien Prismal (W02-10) et les neuf du village perché (W03-01 à W03-09) avec l'arène de leur gardien Brindacier (W03-10) : les trois premiers mondes sont complets. Le jeu a aussi les sons et les musiques, les réglages, le plein écran, l'installation et le mode hors ligne.
 
 ---
 

@@ -36,7 +36,27 @@ const W06_SLOTS: [number, number][] = [
   [13.9, 44.7], [23.8, 53.1], [32.2, 38.3], [41.8, 50.3], [49.8, 38.6],
   [58.6, 49.3], [65.4, 35.8], [74.4, 45.8], [79.7, 34.0], [89.8, 22.9],
 ];
-const SLOTS: Record<number, [number, number][]> = { 1: W01_SLOTS, 2: W02_SLOTS, 3: W03_SLOTS, 4: W04_SLOTS, 5: W05_SLOTS, 6: W06_SLOTS };
+/** Mondes 7 à 10 : cartes C13 à C16, mêmes positions imposées que C09 à C11. */
+const W07_SLOTS: [number, number][] = [
+  [14.7, 44.7], [24.2, 53.2], [33.3, 38.6], [41.5, 49.7], [50.4, 39.3],
+  [58.4, 47.6], [65.3, 36.1], [73.5, 44.2], [79.8, 31.0], [90.2, 20.8],
+];
+const W08_SLOTS: [number, number][] = [
+  [12.3, 43.9], [23.0, 54.2], [31.6, 40.0], [41.4, 51.4], [49.6, 40.6],
+  [58.2, 50.4], [64.8, 37.8], [74.2, 46.9], [79.7, 31.9], [90.6, 27.1],
+];
+const W09_SLOTS: [number, number][] = [
+  [14.5, 45.8], [24.1, 54.6], [32.8, 40.3], [41.4, 51.1], [49.8, 40.7],
+  [58.3, 50.4], [65.7, 36.8], [74.5, 44.9], [77.5, 31.7], [90.2, 22.9],
+];
+const W10_SLOTS: [number, number][] = [
+  [11.9, 42.4], [22.9, 53.1], [32.6, 39.6], [41.6, 50.4], [50.0, 39.6],
+  [58.3, 48.2], [65.3, 37.2], [74.2, 45.6], [79.7, 31.7], [90.6, 20.8],
+];
+const SLOTS: Record<number, [number, number][]> = {
+  1: W01_SLOTS, 2: W02_SLOTS, 3: W03_SLOTS, 4: W04_SLOTS, 5: W05_SLOTS,
+  6: W06_SLOTS, 7: W07_SLOTS, 8: W08_SLOTS, 9: W09_SLOTS, 10: W10_SLOTS,
+};
 
 /** Carte du monde : choisir un niveau débloqué, voir ses distinctions, jouer. */
 export function MapScreen() {

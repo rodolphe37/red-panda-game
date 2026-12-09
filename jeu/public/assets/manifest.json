@@ -1704,6 +1704,30 @@
       "width": 425,
       "height": 420,
       "pack": "dom"
+    },
+    "map_w07": {
+      "file": "assets/shared/ui/map_w07.webp",
+      "width": 1600,
+      "height": 900,
+      "pack": "dom"
+    },
+    "map_w08": {
+      "file": "assets/shared/ui/map_w08.webp",
+      "width": 1600,
+      "height": 900,
+      "pack": "dom"
+    },
+    "map_w09": {
+      "file": "assets/shared/ui/map_w09.webp",
+      "width": 1600,
+      "height": 900,
+      "pack": "dom"
+    },
+    "map_w10": {
+      "file": "assets/shared/ui/map_w10.webp",
+      "width": 1600,
+      "height": 900,
+      "pack": "dom"
     }
   }
 }
