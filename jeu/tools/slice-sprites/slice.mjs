@@ -16,8 +16,8 @@ function extract(img, labels, comp) {
   const w = comp.x1 - comp.x0 + 1, h = comp.y1 - comp.y0 + 1;
   const out = Buffer.alloc(w * h * 4);
   const members = new Set(comp.members);
-  let sx = 0, sw = 0, fx = 0, fw = 0;
-  const footY = h * 0.88;
+  let sx = 0, sw = 0, fx = 0, fw = 0, tx = 0, tw = 0;
+  const footY = h * 0.88, headY = h * 0.1;
   for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
     const p = (comp.y0 + y) * img.width + comp.x0 + x;
     // Les pixels faiblement opaques n'ont pas de label : on les garde s'ils touchent la pose (anti-crénelage).
@@ -28,8 +28,10 @@ function extract(img, labels, comp) {
     out.set(img.data.subarray(p * 4, p * 4 + 4), (y * w + x) * 4);
     sx += x * a; sw += a;
     if (y >= footY) { fx += x * a; fw += a; }
+    if (y < headY) { tx += x * a; tw += a; }
   }
-  return { buf: out, w, h, cx: sw ? sx / sw : w / 2, feetX: fw ? fx / fw : (sw ? sx / sw : w / 2) };
+  const cx = sw ? sx / sw : w / 2;
+  return { buf: out, w, h, cx, feetX: fw ? fx / fw : cx, topX: tw ? tx / tw : cx };
 }
 
 /** Mode grille : chaque case régulière devient une pose, avec toutes les composantes dont le centre y tombe.
@@ -187,8 +189,9 @@ async function sliceSheet(sheet) {
       left = Math.round((pose.x0 - pose.cellX) * scale + (cw - pose.cellW * scale) / 2);
       top = Math.round((pose.y0 - pose.cellY) * scale + (ch - pose.cellH * scale) / 2);
     } else if (sheet.anchor === 'top') {
-      // Pièces suspendues (stalactites, guirlandes) : alignées par le haut.
-      left = Math.round(cw / 2 - e.cx * scale + (sheet.dx ?? 0));
+      // Pièces suspendues (stalactites, guirlandes) : alignées par le haut. `alignX: 'top'` : centrées sur ce qui les
+      // tient (le dixième du haut : les poulies d'un pantin), pas sur leur masse, qui bouge avec les bras.
+      left = Math.round(cw / 2 - (sheet.alignX === 'top' ? e.topX : e.cx) * scale + (sheet.dx ?? 0));
       top = sheet.topY ?? 4;
     } else if (sheet.anchor === 'feet') {
       // « feet » : les pieds (bas de la pose) restent au milieu de la case, même quand la queue ou les bras s'étirent.

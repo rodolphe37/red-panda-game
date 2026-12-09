@@ -16,6 +16,7 @@ import { SylvandreFight } from './SylvandreFight';
 import { PrismalFight } from './PrismalFight';
 import { BrindacierFight } from './BrindacierFight';
 import { RoncemereFight } from './RoncemereFight';
+import { PouponFight } from './PouponFight';
 import { RoyalCrabFight } from './RoyalCrabFight';
 
 const DT = 1 / 60;
@@ -172,6 +173,9 @@ const THEMES: Record<ThemeKey, ThemeArt> = {
     fragile: { sheet: 'vg_rbridge', w: 150, scale: 0.78, ox: 262 / 574, oy: 104 / 204, shake: 0.9 },
     climb: true,
     keepTop: true,
+    // Crépuscule : un couchant cuivré au loin, des passerelles qui passent au mauve ; poussières de pollen doré (ni rose
+    // ni violet vif, qui restent la vigueur et le danger).
+    dusk: { layers: [0xffb894, 0xb593b4, 0x93799f, 0x6f6188], farTint: 0x86729a, mist: 0xb79ac0, arena: 0xc8a8c4, motes: [0xffe39a, 0xffcf7a, 0xfff3c8] },
   },
 };
 
@@ -214,7 +218,7 @@ type Flower = { def: EntityDef; sprite: Phaser.GameObjects.Sprite; cooldown: num
 /** Caisse à pousser : milieu de la base (x, y), dessus marchable (plateforme qui la suit). */
 type Crate = { def: EntityDef; x: number; y: number; vy: number; sprite: Phaser.GameObjects.Image; plat: Platform; pushed: number };
 type Enemy = {
-  kind: 'roncebulle' | 'branchotin' | 'eclatillon' | 'snail' | 'crab' | 'shade' | 'top' | 'slug' | 'mole' | 'hog' | 'crow'; def: EntityDef; sprite: Phaser.GameObjects.Sprite;
+  kind: 'roncebulle' | 'branchotin' | 'eclatillon' | 'snail' | 'crab' | 'shade' | 'top' | 'slug' | 'mole' | 'hog' | 'crow' | 'squirrel' | 'spider'; def: EntityDef; sprite: Phaser.GameObjects.Sprite;
   x: number; prevX: number; dir: number;
   /** Éclatillon : hauteur du bond au-dessus du sol (u), et la même au pas précédent. Luciole d'ombre : hauteur de vol. */
   hop: number; prevHop: number;
@@ -223,11 +227,13 @@ type Enemy = {
   up?: boolean; trail?: number;
   /** Corbeau-brindilles : départ et point visé de son piqué ; `calm` : apaisé en vol, il se tassera une fois sur sa souche. */
   from?: number; to?: number; calm?: boolean;
+  /** Écureuil à ressort : bonds qui restent dans la série en cours. Araignée de laiton : son fil. */
+  bounds?: number; thread?: Phaser.GameObjects.Rectangle;
 };
 /** Demi-largeur de la boîte de contact de chaque ennemi (u) : un carré posé sur sa ligne de sol, ou de vol. */
-const FOE_HALF: Record<Enemy['kind'], number> = { roncebulle: 17, snail: 16, branchotin: 15, eclatillon: 15, crab: 17, shade: 14, top: 15, slug: 14, mole: 17, hog: 16, crow: 14 };
-/** Ennemis (grottes, chapitre 2 de la forêt) dont la consigne est écrite tant que le joueur n'en a pas passé deux. */
-const HINTED_FOES = ['crab', 'shade', 'top', 'slug', 'mole', 'hog', 'crow'] as const;
+const FOE_HALF: Record<Enemy['kind'], number> = { roncebulle: 17, snail: 16, branchotin: 15, eclatillon: 15, crab: 17, shade: 14, top: 15, slug: 14, mole: 17, hog: 16, crow: 14, squirrel: 15, spider: 17 };
+/** Ennemis (grottes, chapitres 2 de la forêt et du village) dont la consigne est écrite tant que le joueur n'en a pas passé deux. */
+const HINTED_FOES = ['crab', 'shade', 'top', 'slug', 'mole', 'hog', 'crow', 'squirrel', 'spider'] as const;
 const isHintedFoe = (k: Enemy['kind']): k is CaveFoe => (HINTED_FOES as readonly string[]).includes(k);
 const STEPS = ['step1', 'step2', 'step3'] as const;
 type Block = { col: number; row: number; sprite: Phaser.GameObjects.Image };
@@ -322,6 +328,22 @@ const CROW_SEE = 36, CROW_WARN = 0.7, CROW_DIVE = 0.8, CROW_LOW = 3, CROW_BACK =
 /** Souche du corbeau (W01-02, image 4) : échelle, pied et dessus de la planche (px) ; le corbeau se pose sur le dessus. */
 const STUMP_SCALE = 1, STUMP_FOOT = 126, STUMP_TOP = 20;
 const CROW_PERCH = ((STUMP_FOOT - STUMP_TOP) * STUMP_SCALE) / RS;
+/**
+ * Écureuil à ressort (EN45, chapitre 2 du village) : assis à son poste, il guette. Le panda à moins de SQ_SEE u sur son
+ * plancher, il se ramasse sur son ressort (SQ_CROUCH s, avertissement) et bondit droit en l'air, SQ_BOUNDS fois de suite :
+ * SQ_AIR s de vol jusqu'à SQ_HIGH u, SQ_LAND s posé entre deux bonds (où il se ramasse de nouveau, SQ_CROUCH2 s). Puis il
+ * se rassoit SQ_PAUSE s. On passe dessous pendant qu'il est en l'air (plus de 46 u : la hauteur du panda, pendant les
+ * trois quarts du vol), ou par-dessus pendant qu'il se repose.
+ */
+const SQ_SEE = 230, SQ_CROUCH = 0.55, SQ_CROUCH2 = 0.3, SQ_AIR = 0.9, SQ_HIGH = 140, SQ_LAND = 0.4, SQ_BOUNDS = 3, SQ_PAUSE = 1.6, SQ_FOOT = 184 / 190;
+/**
+ * Araignée de laiton (EN46, chapitre 2 du village) : elle pend à son fil, SP_HANG u au-dessus du plancher (le bas de son
+ * corps : au-dessus de la tête du panda). Le panda sous elle (à moins de SP_SEE u), elle frémit (SP_WARN s), se laisse
+ * tomber (SP_DROP u/s) jusqu'à SP_LOW u du plancher, y reste SP_HOLD s et remonte (SP_CLIMB u/s), puis attend SP_COOL s.
+ * Un panda qui passe sans ralentir est loin quand elle arrive en bas ; qui s'arrête sous elle est touché.
+ * SP_BODY : du haut du dôme (où le fil s'attache) au bas du corps (u).
+ */
+const SP_HANG = 104, SP_SEE = 56, SP_WARN = 0.35, SP_DROP = 520, SP_LOW = 4, SP_HOLD = 0.6, SP_CLIMB = 115, SP_COOL = 0.9, SP_BODY = 40;
 type Water = { def: EntityDef; body: Phaser.GameObjects.TileSprite; top: Phaser.GameObjects.TileSprite };
 type Target = { x: number; y: number; label: string; chest?: Chest; lever?: Lever; locked?: boolean };
 
@@ -392,7 +414,7 @@ export class LevelScene extends Phaser.Scene {
   private exit: { def: EntityDef; sprite: Phaser.GameObjects.Sprite; open: boolean; glow?: Phaser.GameObjects.Image; veil?: Phaser.GameObjects.Sprite } | null = null;
   private spikes: Spike[] = [];
   private art: ThemeArt = THEMES.forest;
-  private fight: SylvandreFight | PrismalFight | BrindacierFight | RoyalCrabFight | RoncemereFight | null = null;
+  private fight: SylvandreFight | PrismalFight | BrindacierFight | RoyalCrabFight | RoncemereFight | PouponFight | null = null;
   /** Suites de gestes en attente, comptées par la simulation (`after`). */
   private timers: { t: number; run: () => void }[] = [];
   /** Teinte des décors lointains : celle du monde, ou celle de l'ambiance du chapitre. */
@@ -510,7 +532,7 @@ export class LevelScene extends Phaser.Scene {
 
     if (this.level.boss) {
       const kind = this.level.boss.kind ?? 'sylvandre';
-      const name = kind === 'prismal' ? 'Prismal' : kind === 'brindacier' ? 'Brindacier' : kind === 'royalcrab' ? 'Crabe-géode royal' : kind === 'roncemere' ? 'Roncemère' : 'Sylvandre';
+      const name = kind === 'prismal' ? 'Prismal' : kind === 'brindacier' ? 'Brindacier' : kind === 'royalcrab' ? 'Crabe-géode royal' : kind === 'roncemere' ? 'Roncemère' : kind === 'poupon' ? 'Grand Poupon-poulie' : 'Sylvandre';
       const host = {
         fx: (key: string, x: number, y: number, scale?: number) => { this.fx(key, x, y, scale); },
         sparks: (x: number, y: number, n: number) => this.sparks.explode(n, x * RS, y * RS),
@@ -520,6 +542,7 @@ export class LevelScene extends Phaser.Scene {
       };
       this.fight = kind === 'royalcrab' ? new RoyalCrabFight(this, this.level, this.player, host)
         : kind === 'roncemere' ? new RoncemereFight(this, this.level, this.player, host)
+        : kind === 'poupon' ? new PouponFight(this, this.level, this.player, host)
         : kind === 'prismal' ? new PrismalFight(this, this.level, this.player, host)
         : kind === 'brindacier' ? new BrindacierFight(this, this.level, this.player, host)
         : new SylvandreFight(this, this.level, this.player, host);
@@ -868,6 +891,21 @@ export class LevelScene extends Phaser.Scene {
           const sprite = this.add.sprite(x, y - CROW_PERCH * RS, 'crow_idle', 0).setOrigin(0.5, 184 / 190).setScale(CROW_SCALE).setDepth(Z.enemy);
           sprite.play({ key: 'crow_idle', startFrame: Math.floor(def.x / 13) % 4 });
           this.enemies.push({ kind: 'crow', def, sprite, x: def.x, prevX: def.x, dir: def.flip ? 1 : -1, mode: 'move', timer: 0, warned: false, cool: 0, hop: CROW_PERCH, prevHop: CROW_PERCH });
+          break;
+        }
+        case 'squirrel': {
+          // Écureuil à ressort : dessiné tourné vers la droite ; il regarde d'où vient le panda (`flip` : l'inverse).
+          const sprite = this.add.sprite(x, y, 'squirrel_idle', 0).setOrigin(0.5, SQ_FOOT).setScale(FOE_SCALE).setDepth(Z.enemy);
+          sprite.play({ key: 'squirrel_idle', startFrame: Math.floor(def.x / 11) % 4 });
+          this.enemies.push({ kind: 'squirrel', def, sprite, x: def.x, prevX: def.x, dir: def.flip ? 1 : -1, mode: 'move', timer: 0, warned: false, cool: 0, hop: 0, prevHop: 0, bounds: 0 });
+          break;
+        }
+        case 'spider': {
+          // Araignée de laiton : son fil part du haut du niveau, ou d'une poutre `h` u au-dessus du plancher.
+          const thread = this.add.rectangle(x, 0, 3 * RS / 2, 1, 0xc8a06a).setOrigin(0.5, 0).setDepth(Z.enemy - 0.01);
+          const sprite = this.add.sprite(x, y, 'spider_idle', 0).setScale(FOE_SCALE).setDepth(Z.enemy);
+          sprite.play({ key: 'spider_idle', startFrame: Math.floor(def.x / 13) % 4 });
+          this.enemies.push({ kind: 'spider', def, sprite, x: def.x, prevX: def.x, dir: def.flip ? -1 : 1, mode: 'move', timer: 0, warned: false, cool: 0, hop: SP_HANG, prevHop: SP_HANG, thread });
           break;
         }
         case 'snail': {
@@ -1440,6 +1478,13 @@ export class LevelScene extends Phaser.Scene {
       } else if (e.kind === 'crow' && !foeKnown('crow')) {
         foeHint = e.mode === 'warn' ? 'Le corbeau bat des ailes : il va piquer là où tu es, ne t\'arrête pas !'
           : 'Corbeau-brindilles : passé sous sa souche, il pique là où tu es ; ne t\'arrête pas, ou calme-le avec la lanterne';
+      } else if (e.kind === 'squirrel' && !foeKnown('squirrel')) {
+        foeHint = e.mode === 'warn' ? 'L\'écureuil se ramasse sur son ressort : passe dessous quand il bondit !'
+          : e.mode === 'dash' ? 'L\'écureuil est en l\'air : file dessous maintenant'
+          : 'Écureuil à ressort : il bondit sur place ; passe dessous quand il est en l\'air, ou calme-le avec la lanterne';
+      } else if (e.kind === 'spider' && !foeKnown('spider')) {
+        foeHint = e.mode === 'warn' ? 'L\'araignée frémit : elle va descendre, ne reste pas dessous !'
+          : 'Araignée de laiton : elle descend sur qui s\'arrête sous elle ; passe sans t\'arrêter, ou calme-la avec la lanterne';
       }
       if (foeHint) break;
     }
@@ -2284,6 +2329,70 @@ export class LevelScene extends Phaser.Scene {
           e.mode = 'move'; e.cool = CROW_COOL / 2;
           e.sprite.clearTint().play('crow_idle');
         }
+      } else if (e.kind === 'squirrel') {
+        // Écureuil à ressort : il bondit sur place, toujours tourné vers le panda ; une série de bonds, puis une pause.
+        e.prevHop = e.hop;
+        if (e.mode !== 'shelter' && e.mode !== 'dash' && dist > 8) e.dir = p.centerX < e.x ? -1 : 1;
+        if (e.mode === 'move') {
+          if (e.cool <= 0 && sameFloor && dist < SQ_SEE) {
+            e.mode = 'warn'; e.timer = SQ_CROUCH; e.bounds = SQ_BOUNDS;
+            e.sprite.anims.stop(); e.sprite.setTexture('squirrel_move', 0);
+            if (dist < 520) sfx('creak', { rate: 1.6, vol: 0.5 });
+          }
+        } else if (e.mode === 'warn') {
+          if (e.timer <= 0) {
+            e.mode = 'dash'; e.timer = SQ_AIR;
+            e.sprite.play('squirrel_hop');
+            if (dist < 520) sfx('bounce', { rate: 1.3, vol: 0.45 });
+          }
+        } else if (e.mode === 'dash') {
+          const k = 1 - e.timer / SQ_AIR;
+          e.hop = 4 * SQ_HIGH * k * (1 - k);
+          if (e.timer <= 0) {
+            e.hop = 0; e.bounds = (e.bounds ?? 1) - 1;
+            this.puff(e.x, e.def.y, 2);
+            e.mode = 'rest'; e.timer = SQ_LAND;
+            e.sprite.anims.stop(); e.sprite.setTexture('squirrel_move', 5);
+          }
+        } else if (e.mode === 'rest') {
+          if (e.timer <= 0) {
+            if ((e.bounds ?? 0) > 0) { e.mode = 'warn'; e.timer = SQ_CROUCH2; e.sprite.setTexture('squirrel_move', 0); }
+            else { e.mode = 'move'; e.cool = SQ_PAUSE; e.sprite.clearTint().play('squirrel_idle'); }
+          }
+        } else {
+          // Apaisé : il redescend s'il était en l'air, et reste assis.
+          e.hop = Math.max(0, e.hop - 320 * dt);
+          if (e.timer <= 0) { e.mode = 'move'; e.cool = 1; e.sprite.clearTint().play('squirrel_idle'); }
+        }
+      } else if (e.kind === 'spider') {
+        // Araignée de laiton : elle se laisse tomber sur le panda passé sous elle, puis remonte à son fil.
+        e.prevHop = e.hop;
+        if (e.mode === 'move') {
+          const under = p.bottom > e.def.y - 90 && p.bottom < e.def.y + 12;
+          if (e.cool <= 0 && under && dist < SP_SEE) {
+            e.mode = 'warn'; e.timer = SP_WARN;
+            e.sprite.anims.stop(); e.sprite.setTexture('spider_hang', 0);
+            if (dist < 520) sfx('creak', { rate: 1.8, vol: 0.5 });
+          }
+        } else if (e.mode === 'warn') {
+          if (e.timer <= 0) { e.mode = 'dash'; e.sprite.play('spider_drop'); }
+        } else if (e.mode === 'dash') {
+          // Elle tombe, puis reste en bas SP_HOLD s avant de remonter.
+          if (e.hop > SP_LOW) {
+            e.hop = Math.max(SP_LOW, e.hop - SP_DROP * dt);
+            if (e.hop <= SP_LOW) {
+              e.timer = SP_HOLD; e.sprite.anims.stop(); e.sprite.setTexture('spider_hang', 3);
+              if (dist < 520) sfx('thud', { vol: 0.35, rate: 1.6 });
+            }
+          } else if (e.timer <= 0) { e.mode = 'rest'; e.sprite.play('spider_climb'); }
+        } else if (e.mode === 'rest') {
+          e.hop = Math.min(SP_HANG, e.hop + SP_CLIMB * dt);
+          if (e.hop >= SP_HANG) { e.mode = 'move'; e.cool = SP_COOL; e.sprite.play('spider_idle'); }
+        } else {
+          // Apaisée : repliée sous son dôme, elle remonte vite à son fil et y reste.
+          e.hop = Math.min(SP_HANG, e.hop + 300 * dt);
+          if (e.timer <= 0 && e.hop >= SP_HANG) { e.mode = 'move'; e.cool = SP_COOL; e.sprite.clearTint().play('spider_idle'); }
+        }
       } else if (e.mode === 'move') {
         // Branchotin : il trottine, se fige en voyant le panda, puis charge droit devant.
         if (e.cool <= 0 && dist < 190 && sameFloor) {
@@ -2352,7 +2461,7 @@ export class LevelScene extends Phaser.Scene {
     else if (e.kind === 'eclatillon') { e.hop = 0; e.sprite.play('eclat_shelter'); }
     else if (e.kind === 'crab' || e.kind === 'shade' || e.kind === 'top') { e.sprite.anims.timeScale = 1; e.sprite.clearTint().play(e.kind + '_shelter'); }
     else if (e.kind === 'slug') { e.sprite.anims.timeScale = 1; e.sprite.clearTint().setScale(FOE_SCALE).play('slug_shelter'); }
-    else if (e.kind === 'hog' || e.kind === 'crow') { e.sprite.clearTint().setRotation(0).play(e.kind + '_shelter'); }
+    else if (e.kind === 'hog' || e.kind === 'crow' || e.kind === 'squirrel' || e.kind === 'spider') { e.sprite.clearTint().setRotation(0).setScale(FOE_SCALE).play(e.kind + '_shelter'); }
     else if (e.kind === 'mole') {
       // Dehors, elle se couche et s'endort ; sous le sol, ses cristaux s'arrêtent.
       e.sprite.clearTint();
@@ -2634,6 +2743,25 @@ export class LevelScene extends Phaser.Scene {
         if (e.mode !== 'shelter') e.sprite.setFlipX(e.dir < 0);
         if (e.mode === 'warn') { e.sprite.y -= Math.abs(Math.sin(t * 14)) * 6; e.sprite.setTint(Math.sin(t * 24) > 0 ? 0xffffff : 0xffc890); }
         else if (e.mode !== 'shelter') e.sprite.clearTint();
+      } else if (e.kind === 'squirrel') {
+        // Dessiné tourné vers la droite. Ramassé sur son ressort pendant l'avertissement.
+        const low = e.mode === 'warn' ? 1 - 0.14 * Phaser.Math.Clamp(1 - e.timer / SQ_CROUCH2, 0, 1) : 1;
+        e.sprite.setScale(FOE_SCALE * (2 - low), FOE_SCALE * low);
+        if (e.mode !== 'shelter') e.sprite.setFlipX(e.dir < 0);
+        if (e.mode === 'warn') { e.sprite.x += Math.sin(t * 60) * 2; e.sprite.setTint(Math.sin(t * 24) > 0 ? 0xffffff : 0xffc890); }
+        else if (e.mode !== 'shelter') e.sprite.clearTint();
+      } else if (e.kind === 'spider') {
+        // Dessinée tournée vers la droite. Sur son fil, l'image tient par le haut du dôme ; les images d'attente et d'abri
+        // (planche A), par le bas du corps. Elle se balance un peu en attendant, frémit avant de tomber.
+        const hang = e.sprite.texture.key === 'spider_hang';
+        e.sprite.setScale(FOE_SCALE).setFlipX(e.dir < 0);
+        if (hang) { e.sprite.setOrigin(0.5, 4 / 200); e.sprite.y -= SP_BODY * RS; } else e.sprite.setOrigin(0.5, 184 / 190);
+        if (e.mode === 'move') e.sprite.y += Math.sin(t * 2.2 + e.def.x) * 2 * RS;
+        if (e.mode === 'warn') { e.sprite.x += Math.sin(t * 60) * 2; e.sprite.setTint(Math.sin(t * 24) > 0 ? 0xffffff : 0xffc890); }
+        else if (e.mode !== 'shelter') e.sprite.clearTint();
+        // Le fil : du haut du niveau (ou de sa poutre) au haut du dôme.
+        const top = (e.def.h ? e.def.y - e.def.h : 0) * RS, dome = e.sprite.y - (hang ? 0 : (SP_BODY - 2) * RS);
+        e.thread?.setPosition(e.sprite.x, top).setSize(3, Math.max(0, dome - top));
       } else if (e.kind === 'branchotin') {
         // Tremblement pendant l'avertissement, tassé quand il est apaisé.
         e.sprite.setFlipX(e.dir < 0).setScale(0.56, e.mode === 'shelter' ? 0.48 : 0.56);

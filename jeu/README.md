@@ -2,7 +2,7 @@
 
 Nom de travail : Panda aventurier (c'est encore le nom des dossiers et du paquet).
 
-Version 0.45.0 · React + Vite (TypeScript) + Phaser 4 · écran d'accueil, introduction, monde 1 « Forêt des lucioles » (carte, ses neuf niveaux et le gardien, puis le chapitre 2 « Crépuscule » : neuf niveaux et le mini-gardien, la Roncemère), monde 2 « Grottes de cristal » (ses neuf niveaux et le gardien Prismal, puis le chapitre 2 « Crépuscule » : neuf niveaux et le mini-gardien, le crabe-géode royal), monde 3 « Village perché » (ses neuf niveaux et le gardien Brindacier), cartes des mondes 4 à 6 (leurs niveaux arrivent), sons et musiques, fenêtres et boutons habillés, plein écran, fenêtre d'installation, jeu hors ligne, réglages en onglets, accueil des nouveaux joueurs et niveau d'entraînement sur le modèle de Gemmora Blast, petit serveur (sauvegarde automatique en ligne chiffrée, rappel du jour par notification push), mise à jour automatique (phases 0 à 2 du guide, en partie).
+Version 0.46.0 · React + Vite (TypeScript) + Phaser 4 · écran d'accueil, introduction, monde 1 « Forêt des lucioles » (carte, ses neuf niveaux et le gardien, puis le chapitre 2 « Crépuscule » : neuf niveaux et le mini-gardien, la Roncemère), monde 2 « Grottes de cristal » (ses neuf niveaux et le gardien Prismal, puis le chapitre 2 « Crépuscule » : neuf niveaux et le mini-gardien, le crabe-géode royal), monde 3 « Village perché » (ses neuf niveaux et le gardien Brindacier, puis le chapitre 2 « Crépuscule » : neuf niveaux et le mini-gardien, le Grand Poupon-poulie), cartes des mondes 4 à 6 (leurs niveaux arrivent), sons et musiques, fenêtres et boutons habillés, plein écran, fenêtre d'installation, jeu hors ligne, réglages en onglets, accueil des nouveaux joueurs et niveau d'entraînement sur le modèle de Gemmora Blast, petit serveur (sauvegarde automatique en ligne chiffrée, rappel du jour par notification push), mise à jour automatique (phases 0 à 2 du guide, en partie).
 
 ## Lancer
 
@@ -123,16 +123,18 @@ dans le navigateur ; « Effacer la progression de la carte » est dans le pannea
 
 ## Niveaux en tronçons, générateur et robot
 
-Les chapitres 2 des grottes (0.43.0) et de la forêt (0.45.0) sont construits en tronçons (guide § 8.4 et § 10.11) :
+Les chapitres 2 des grottes (0.43.0), de la forêt (0.45.0) et du village (0.46.0) sont construits en tronçons (guide § 8.4 et § 10.11) :
 
 - **Tronçons** (`src/game/level/chunks/`) : des morceaux de niveau faits main (`caves.ts` : limaces, corniche de gelée,
   taupes, cristaux-pilons, pont de prisme, relais, plateformes lumineuses, lac, courant, stalactites, salle secrète,
   toupies, lucioles d'ombre, crabes, Éclatillons, dalles ; `forest.ts` : hérissons, corbeaux, corbeau après une
   trouée, la garde de la clairière, branchotins, plateformes lumineuses, courant, rondins, trouées, planches en
-  escalier, île mobile, terrier secret), chacun avec sa fiche (mécaniques, difficulté, emplacements de fragment) et le
+  escalier, île mobile, terrier secret ; `village.ts` : écureuils à ressort, araignées de laiton, écureuil sur plancher
+  étroit, araignée après une trouée, la garde du village, branchotins, ponts de cordes, trouées, planches, plateformes
+  lumineuses, nacelle, grenier secret), chacun avec sa fiche (mécaniques, difficulté, emplacements de fragment) et le
   parcours qu'un joueur y suit (`plan`). `kit.ts` les assemble bout à bout (`assemble`, dans le décor demandé).
 - **Générateur** : `npm run niveaux` (`scripts/make-levels.mjs`) tire les niveaux des places 2 à 4 et 6 à 8 d'un
-  chapitre (graine fixe : même graine, même niveau) et écrit `src/game/level/generated/w01.ts` et `w02.ts`, où le
+  chapitre (graine fixe : même graine, même niveau) et écrit `src/game/level/generated/w01.ts`, `w02.ts` et `w03.ts`, où le
   tirage est figé (chaque chapitre dit son jeu de tronçons : `SETS` dans le script) :
   la liste des tronçons de chaque niveau et leurs réglages. Ce fichier ne se modifie pas à la main. Les places 1
   (découverte), 5 (niveau spécial) et 10 (mini-gardien) sont faites main ; la place 9 est tirée
@@ -160,6 +162,11 @@ Les chapitres 2 des grottes (0.43.0) et de la forêt (0.45.0) sont construits en
   « sauteur », un seul des trois réglages de retard : il retombe sur un branchotin qui se remet à marcher dans son sens). Durées du
   robot : 36 à 72 s par niveau, 19 s pour la Roncemère (le robot a sa conduite à lui dans l'arène : marche, branche
   haute, lanterne quand elle est étourdie).
+
+  Chapitre 2 du village (0.46.0), W03-11 à W03-20 : 3 styles × 2 réglages de retard × 3 moments de départ, 180 parties :
+  180 terminées, aucun dégât. Le robot a sa conduite à lui dans l'arène du Grand Poupon-poulie (s'écarter de la marque,
+  se baisser sous les bras, lanterne quand ses cordes sont emmêlées) ; il passe dessous l'écureuil quand celui-ci est en
+  l'air, et sous l'araignée sans s'arrêter.
 
 Ce que le robot a fait corriger dans le jeu : l'îlot du lac n'atteignait aucune des deux rives ; au bord du relais, un
 saut en courant tombait à l'eau ; au pied de la corniche de gelée, un panda tombé contre le mur restait à portée de
@@ -387,7 +394,7 @@ mkdir -p data && scripts/deploy.sh
 Publier une version (un numéro neuf à chaque fois, jamais un tag réutilisé) : même numéro dans `package.json` et `server/package.json`, commit et push sur `main`, puis
 
 ```bash
-git tag -a v0.45.0 -m "Red Panda v0.45.0" && git push origin v0.45.0
+git tag -a v0.46.0 -m "Red Panda v0.46.0" && git push origin v0.46.0
 ```
 
 Redéployer à la main : `ssh -i ~/.ssh/id_ed25519_deploy deploy@164.132.79.143 /opt/panda-dev/jeu/scripts/deploy.sh`.
@@ -446,8 +453,8 @@ Brindacier). Le menu et la carte gardent leur musique. Sons, musique, leurs volu
 
 Pentes, accrochage, plaques de pression (O12, la caisse pourra s'y poser), boutique, manette, tests automatisés,
 traduction (l'interface est en français ; Réglages et accueil montrent déjà la langue), reste de l'habillage de l'interface (curseurs, barre de chargement, HUD,
-logo-titre : prompts dans `../prompts-chatgpt.md`, partie commune C.1), suite du monde 3 (ennemis EN10 à EN12 et pièges P11 à P13 à générer ; le Poupon-poulie EN09 attend d'être découpé), mécanismes du village (poulies, nacelles, cordes, échelles, ponts de cordes : en jeu depuis W03-02).
-Chapitres : seuls les chapitres 2 de la forêt (W01-11 à W01-20) et des grottes (W02-11 à W02-20) existent ; la
+logo-titre : prompts dans `../prompts-chatgpt.md`, partie commune C.1), suite du monde 3 (ennemis EN09 à EN12 et pièges P11 à P13 validés, à découper et mettre dans le chapitre 1 ; MG08, MG09, FX38, W03-16 et W03-17 pour les chapitres 3 à 5), mécanismes du village (poulies, nacelles, cordes, échelles, ponts de cordes : en jeu depuis W03-02).
+Chapitres : seuls les chapitres 2 de la forêt (W01-11 à W01-20), des grottes (W02-11 à W02-20) et du village (W03-11 à W03-20) existent ; le village au crépuscule est son décor de jour teinté par le jeu ; la
 forêt au crépuscule est son décor de jour teinté par le jeu, sans musique à elle (la mare cassable et la trappe P14 +
 P15 attendent un usage) ; chapitres 3 à 5 de la forêt : météo FX36 et Hulotte des averses MG02, nuit et Phalène MG03,
 cœur du monde W01-16 et W01-17, à faire. Grottes : décor du chapitre 1 teinté par le jeu (les couches W02-16 et W02-17, le mini-gardien MG05 et ses effets attendent d'être découpés), sa carte la carte du monde 2 teintée. Le robot clavier ne tourne que dans l'aperçu : le robot sans navigateur du guide (§ 10.11, recherche en faisceau, lancé par le générateur et par la CI) reste à écrire, `npm test` ne rejoue donc pas les niveaux.

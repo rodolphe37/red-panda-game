@@ -439,3 +439,34 @@ SHEETS.push(
 IMAGES.push(
   { key: 'mg01_portrait', src: EN + 'MG01-J_roncemere_portrait_v2.png', height: 420, pack: 'dom', out: 'shared/ui/mg01_portrait' },
 );
+
+// Chapitre 2 du village perché (W03-11 à W03-20, guide § 12.19). Planche A : 0 face, 1 profil, 2–5 attente, 6–9 abri.
+// Écureuil à ressort (EN45) : la planche B est un bond, 6 images (0 ramassé, 1 détente, 2–3 en l'air, 4 retombée,
+// 5 posé) ; dessinées à la hauteur de leur arc, elles sont posées sur leurs pieds : la hauteur du bond vient du jeu.
+const EN45A = EN + 'EN45_ecureuil-ressort_A_face-profil-attente-abri_10_v2.png', EN45B = EN + 'EN45_ecureuil-ressort_B_bonds_6_v2.png';
+// Araignée de laiton (EN46) : la planche B est la descente au bout de son fil (0 en haut, 1–3 elle descend, 4–5 elle
+// remonte). Le fil peint est effacé (le jeu le dessine, de la longueur voulue) ; chaque image est calée sur le haut du
+// dôme, où le fil s'attache. Dôme et yeux violets, la couleur des dangers : passés au vert d'eau.
+const EN46A = EN + 'EN46_araignee-laiton_A_face-profil-attente-abri_10_v2_violet-a-reteinter.png';
+const EN46B = EN + 'EN46_araignee-laiton_B_descente-remontee_6_v2_violet-a-reteinter.png';
+const SPIDER_GLASS = [{ hue: [262, 342], sat: [0.15, 1], shift: -125, satMul: 0.75 }];
+/** Grand Poupon-poulie (MG07) : mini-gardien de W03-20, lot `mini3`. Il pend à ses deux poulies : chaque image est calée
+ *  sur elles (`alignX: 'top'`). La planche d'action (E) est dessinée 6 % plus petite que l'attente. */
+const poupon = (key, file, scale, fps, loop = false, extra = {}) => ({
+  key, src: EN + file, out: 'characters/guardians/' + key, cell: [300, 372], anchor: 'top', topY: 4, alignX: 'top',
+  minArea: 20000, scale, pack: 'mini3', meta: { fps, loop }, ...extra,
+});
+SHEETS.push(
+  ...enemy('squirrel', EN45A, EN45B, [230, 190], 0.58, 0.58, 12, {}, { grid: [6, 1], meta: { fps: 12, loop: false } }),
+  { key: 'spider_idle', src: EN46A, out: 'characters/enemies/spider_idle', pick: [2, 3, 4, 5], cell: [220, 190], anchor: 'feet', groundY: 184, minArea: 8000, scale: 0.55, recolor: SPIDER_GLASS, meta: { fps: 6, loop: true } },
+  { key: 'spider_shelter', src: EN46A, out: 'characters/enemies/spider_shelter', pick: [6, 7, 8, 9], cell: [220, 190], anchor: 'feet', groundY: 184, minArea: 8000, scale: 0.55, recolor: SPIDER_GLASS, meta: { fps: 8, loop: false } },
+  { key: 'spider_hang', src: EN46B, out: 'characters/enemies/spider_hang', grid: [6, 1], cell: [230, 200], anchor: 'top', topY: 4, minArea: 8000, scale: 0.66, recolor: SPIDER_GLASS,
+    erase: [[51, 0, 332, 114], [412, 0, 692, 188], [773, 0, 1058, 291], [1135, 0, 1427, 412], [1487, 0, 1783, 264], [1854, 0, 2138, 122]], meta: { fps: 10, loop: false } },
+  poupon('mg07_idle', 'MG07-B_grand-poupon-poulie_attente_4_v2.png', 0.5, 5, true),
+  poupon('mg07_warn', 'MG07-D_grand-poupon-poulie_avertissement_4_v2.png', 0.5, 6),
+  poupon('mg07_swing', 'MG07-E_grand-poupon-poulie_balance-lance-bras_6_v2.png', 0.53, 10),
+  poupon('mg07_appease', 'MG07-I_grand-poupon-poulie_apaisement_4_v2.png', 0.493, 4),
+);
+IMAGES.push(
+  { key: 'mg07_portrait', src: EN + 'MG07-J_grand-poupon-poulie_portrait_v2.png', height: 420, pack: 'dom', out: 'shared/ui/mg07_portrait' },
+);

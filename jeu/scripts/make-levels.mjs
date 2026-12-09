@@ -59,6 +59,24 @@ const SETS = {
       terrier: [{ o: {}, d: 0 }],
     },
   },
+  village: {
+    module: 'village', list: 'VILLAGE_CHUNKS', theme: 'village', secret: 'grenier', always: ['grenier'],
+    withFragment: ['lumis', 'trouees', 'planches', 'pontsCordes'],
+    variants: {
+      ecureuils: [{ o: {}, d: 0 }, { o: { n: 2 }, d: 1 }],
+      araignees: [{ o: {}, d: 0 }, { o: { n: 2 }, d: 1 }],
+      ecureuilEtroit: [{ o: {}, d: 0 }],
+      araigneeTrouee: [{ o: {}, d: 0 }],
+      garde: [{ o: {}, d: 0 }],
+      branchotins: [{ o: {}, d: 0 }, { o: { n: 2 }, d: 1 }],
+      pontsCordes: [{ o: {}, d: 0 }, { o: { n: 2 }, d: 1 }],
+      trouees: [{ o: {}, d: 0 }],
+      planches: [{ o: {}, d: 0 }],
+      lumis: [{ o: {}, d: 0 }],
+      nacelle: [{ o: {}, d: 0 }],
+      grenier: [{ o: {}, d: 0 }],
+    },
+  },
 };
 
 /**
@@ -103,6 +121,23 @@ const CHAPITRES = [
         must: ['courant', 'taupes', 'taupes', 'limaces'], pool: ['lac', 'eclats', 'lumis', 'falaise', 'toupies', 'pilons', 'relais', 'crabes', 'stalactites'] },
       { id: 'w02-19', rank: 69, name: 'Le dernier écho', trials: 8, cap: 5, essai: 0, draft: true,
         must: ['pilons', 'falaise', 'taupes', 'relais', 'ombres', 'crabes', 'eclats'], pool: ['toupies', 'pontPrisme', 'courant', 'stalactites', 'limaces'] },
+    ],
+  },
+  {
+    file: 'w03', world: 3, chapter: 2, mood: 'dusk', set: 'village',
+    levels: [
+      { id: 'w03-12', rank: 112, name: 'Les ressorts du soir', trials: 6, cap: 3, essai: 0,
+        must: ['ecureuils', 'araignees'], pool: ['trouees', 'pontsCordes', 'planches', 'nacelle', 'lumis', 'branchotins'] },
+      { id: 'w03-13', rank: 113, name: 'Les nacelles du couchant', trials: 7, cap: 3, essai: 0,
+        must: ['nacelle', 'araignees', 'ecureuils'], pool: ['pontsCordes', 'trouees', 'lumis', 'araigneeTrouee', 'planches', 'branchotins'] },
+      { id: 'w03-14', rank: 114, name: 'Les ponts aux araignées', trials: 7, cap: 4, essai: 0,
+        must: ['pontsCordes', 'araigneeTrouee', 'araignees'], pool: ['ecureuils', 'trouees', 'nacelle', 'planches', 'lumis', 'branchotins'] },
+      { id: 'w03-16', rank: 116, name: 'Les greniers à ressorts', trials: 7, cap: 4, essai: 0,
+        must: ['ecureuilEtroit', 'ecureuils', 'lumis'], pool: ['pontsCordes', 'araignees', 'trouees', 'nacelle', 'araigneeTrouee', 'planches'] },
+      { id: 'w03-17', rank: 117, name: 'Les poutres de l\'horloger', trials: 8, cap: 5, essai: 0,
+        must: ['garde', 'araigneeTrouee', 'pontsCordes'], pool: ['ecureuilEtroit', 'nacelle', 'lumis', 'trouees', 'ecureuils', 'branchotins'] },
+      { id: 'w03-18', rank: 118, name: 'Le guet des toits', trials: 8, cap: 5, essai: 0,
+        must: ['garde', 'ecureuilEtroit', 'araignees', 'branchotins'], pool: ['pontsCordes', 'lumis', 'trouees', 'nacelle', 'araigneeTrouee', 'planches'] },
     ],
   },
 ];

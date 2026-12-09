@@ -15,6 +15,7 @@ const GUARDIANS: Record<number, { name: string; portrait: string }> = {
 const MINI_GUARDIANS: Record<string, { name: string; portrait: string }> = {
   'w01-20': { name: 'la Roncemère', portrait: 'mg01_portrait' },
   'w02-20': { name: 'le crabe-géode royal', portrait: 'mg04_portrait' },
+  'w03-20': { name: 'le Grand Poupon-poulie', portrait: 'mg07_portrait' },
 };
 const capital = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 

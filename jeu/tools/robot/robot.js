@@ -23,7 +23,7 @@ const DT = 1 / 60;
 const TILE = 48;
 const SPEED = 220;
 const KEYS = { left: 'ArrowLeft', right: 'ArrowRight', down: 'ArrowDown', jump: 'Space', lantern: 'KeyE', interact: 'KeyF' };
-const FOE_HALF = { roncebulle: 17, snail: 16, branchotin: 15, eclatillon: 15, crab: 17, shade: 14, top: 15, slug: 14, mole: 17, hog: 16, crow: 14 };
+const FOE_HALF = { roncebulle: 17, snail: 16, branchotin: 15, eclatillon: 15, crab: 17, shade: 14, top: 15, slug: 14, mole: 17, hog: 16, crow: 14, squirrel: 15, spider: 17 };
 
 const scene = () => window.__level;
 const sleep = ms => new Promise(r => setTimeout(r, ms));
@@ -169,6 +169,8 @@ class Robot {
           const [a, b] = e.zone(f);
           if (f.kind === 'mole') return x > a - 44 && x < b + 44;
           if (f.kind === 'shade') return x > a - 30 && x < b + 30;
+          // Sous l'araignée, on ne s'arrête jamais : elle descend sur qui attend.
+          if (f.kind === 'spider') return Math.abs(x - f.x) < 92;
           return x > a - 40 && x < b + 40;
         })
         || e.support(x) === null || Math.abs((e.support(x) ?? 0) - e.feet) > 8;
@@ -276,14 +278,15 @@ class Robot {
     }
 
     // Appui devant : on n'avance pas dans le vide (pont éteint, plateforme mobile au loin).
-    // Un trou de moins de 20 u se franchit en marchant (le panda en fait 30) ; plus large, on s'arrête avant.
+    // Un trou de moins de 24 u se franchit en marchant (le panda en fait 30 : le bord d'un pont de cordes du village est à
+    // 20 et 22 u des planchers) ; plus large, on s'arrête avant.
     const look = 24 + Math.abs(p.vx) * (0.06 + lag);
     let hole = null, gap = 0;
     for (let d = 6; d <= look + 44; d += 4) {
       if (e.support(cx + dir * d) === null) { if (hole === null) { if (d > look) break; hole = d; } gap = d + 4 - hole; }
       else if (hole !== null) break;
     }
-    if (hole !== null && gap >= 20) { this.note = 'vide'; this.keys({}); return 'hold'; }
+    if (hole !== null && gap > 24) { this.note = 'vide'; this.keys({}); return 'hold'; }
     this.keys({ left: dir < 0, right: dir > 0 });
     return 'go';
   }
@@ -328,6 +331,38 @@ class Robot {
       }
       const calm = this.style === 'lanterne' || (this.style === 'fonceur' && this.lanternReady());
       if (calm && (f.mode === 'move' || f.mode === 'warn') && d <= 100 && d > -30 && this.lanternReady()) { this.press('lantern'); this.note = 'lanterne'; }
+      return null;
+    }
+    // Araignée de laiton : elle descend sur qui s'arrête sous elle. On passe dessous lancé ; si elle est en bas, ou sur
+    // le point de descendre devant nous, on attend en retrait qu'elle soit remontée. Style lanterne : on la calme au
+    // passage, juste sous elle (elle pend haut : la lanterne ne porte pas plus loin).
+    if (f.kind === 'spider') {
+      const down = f.mode === 'warn' || f.mode === 'dash' || (f.mode === 'rest' && f.hop < 62);
+      if (down && d > -36 && d < 150) {
+        if (f.mode === 'warn' && d < 20) return null; // déjà dessous : on file
+        this.note = 'l\'araignée descend'; this.holdAt(this.safeHold(f.x - dir * 130, dir)); return 'hold';
+      }
+      // Partir de près : sans élan, elle aurait le temps de nous attraper. On recule prendre de la vitesse.
+      if (f.mode === 'move' && f.cool <= 0 && d > 30 && d < 100 && p.vx * dir < 20 && p.onGround) {
+        this.note = 'élan sous l\'araignée'; this.keys({ left: dir > 0, right: dir < 0 }); return 'hold';
+      }
+      if (this.style === 'lanterne' && f.mode === 'move' && Math.abs(d) < 30 && this.lanternReady()) { this.press('lantern'); this.note = 'lanterne'; }
+      return null;
+    }
+    // Écureuil à ressort : il bondit sur place. On attend à deux pas qu'il s'envole, puis on file dessous tant qu'il est
+    // haut. Assis après sa série de bonds, il se saute. Style lanterne : on le calme d'abord.
+    if (f.kind === 'squirrel') {
+      const lag = this.delayed ? 0.07 : 0;
+      if (this.style === 'lanterne' && f.mode !== 'dash' && d <= 95 && d > -20 && this.lanternReady()) { this.press('lantern'); this.note = 'lanterne'; }
+      if (f.mode === 'dash') {
+        // Il reste plus haut que le panda jusqu'à 9 % de la fin du vol.
+        const high = f.timer - 0.09, cross = (Math.max(0, d) + 36) / SPEED + lag + 0.08;
+        if (d < 0 || (f.hop > 30 && cross < high)) return null;
+        this.note = 'attend le prochain bond'; this.holdAt(this.safeHold(f.x - dir * 66, dir)); return 'hold';
+      }
+      if (f.mode === 'move' && f.cool > 1.1 && d > 20) return this.jumpOver(f, dir);
+      if (d < -10) return null;
+      if (d < 120) { this.note = 'attend que l\'écureuil bondisse'; this.holdAt(this.safeHold(f.x - dir * 66, dir)); return 'hold'; }
       return null;
     }
     // Chacun son style, mais personne ne s'entête : là où il n'y a pas la place d'attendre ni de prendre son élan
@@ -822,11 +857,48 @@ class RoncemereRobot extends Robot {
   }
 }
 
+/**
+ * Arène du Grand Poupon-poulie : pendant qu'il roule sur son rail, on reste sur place ; sa marque allumée, on s'en écarte
+ * du côté où il y a la place ; quand il lance ses bras et qu'on est à leur portée, on se baisse. Emmêlé, on s'approche
+ * et on le calme.
+ */
+class PouponRobot extends Robot {
+  decide() {
+    const L = this.L, p = this.p, f = L.fight;
+    if (L.finished || !f) return;
+    if (L.pendingRespawn > 0 || p.state === 'respawn') { if (!this.respawning) { this.respawning = true; this.deaths++; } this.keys({}); return; }
+    this.respawning = false;
+    if (p.state === 'hurt') { this.keys({}); return; }
+    const cx = p.centerX, k = {};
+    const lo = f.boss.minX - 40, hi = f.boss.maxX + 40;
+    if (f.state === 'tangled') {
+      const d = Math.abs(f.x - cx);
+      if (d < 110 && this.lanternReady()) this.press('lantern');
+      if (d > 80) { k.left = f.x < cx; k.right = f.x > cx; }
+    } else if (f.state === 'warn' || f.state === 'drop') {
+      // On s'écarte de la marque, du côté où il y a la place.
+      const m = f.mark;
+      const side = Math.abs(cx - m) > 6 ? Math.sign(cx - m) : (m - lo > hi - m ? -1 : 1);
+      let goal = m + side * 165;
+      if (goal < lo || goal > hi) goal = m - side * 165;
+      if (Math.abs(goal - cx) > 10) { k.left = goal < cx; k.right = goal > cx; }
+    } else if (f.state === 'swing') {
+      if (Math.abs(f.x - cx) < 150) k.down = true;
+    } else if (f.state === 'track' || f.state === 'intro') {
+      // Loin d'un mur : il faut la place de s'écarter des deux côtés.
+      const goal = Math.min(hi - 200, Math.max(lo + 200, cx));
+      if (Math.abs(goal - cx) > 10) { k.left = goal < cx; k.right = goal > cx; }
+    }
+    this.keys(k);
+  }
+}
+
 /** Une partie du niveau affiché. `style` : lanterne, sauteur ou fonceur ; `delay` : graine des réactions retardées. */
 export async function run(opts = {}) {
   const L = scene();
   if (!L) throw new Error('Aucun niveau affiché');
-  const robot = L.level.boss?.kind === 'roncemere' ? new RoncemereRobot(opts) : L.level.boss ? new ArenaRobot(opts) : new Robot(opts);
+  const kind = L.level.boss?.kind;
+  const robot = kind === 'roncemere' ? new RoncemereRobot(opts) : kind === 'poupon' ? new PouponRobot(opts) : L.level.boss ? new ArenaRobot(opts) : new Robot(opts);
   const max = (opts.max ?? 420) / DT;
   // Le jeu en pause : seul le robot fait avancer la simulation, pas à pas, comme le ferait la boucle du jeu.
   L.paused = true;

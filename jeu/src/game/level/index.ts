@@ -41,6 +41,11 @@ import { buildW0307 } from './w03-07';
 import { buildW0308 } from './w03-08';
 import { buildW0309 } from './w03-09';
 import { buildW0310 } from './w03-10';
+import { buildW0311 } from './w03-11';
+import { buildW0315 } from './w03-15';
+import { buildW0319 } from './w03-19';
+import { buildW0320 } from './w03-20';
+import { buildW0312, buildW0313, buildW0314, buildW0316, buildW0317, buildW0318 } from './generated/w03';
 import { buildTraining, TRAINING_ID } from './training';
 
 export { TRAINING_ID };
@@ -151,6 +156,21 @@ export const LEVELS: LevelInfo[] = [
     intro: 'Le grand atelier : relais, leviers, poulies et ponts, tout ce que le village t\'a appris' },
   { id: 'w03-10', name: 'Le nid de Brindacier', world: 3, slot: 10, build: buildW0310, packs: ['boss3'], guardian: true,
     intro: 'Esquive ses gestes ; quand Brindacier s\'effondre, relance un rouage avec la lanterne' },
+  // Chapitre 2 du village, au crépuscule (guide § 8.4) : 11, 15, 19 et 20 faits main, les autres par `npm run niveaux`.
+  { id: 'w03-11', name: 'Les ressorts du couchant', world: 3, chapter: 2, slot: 1, build: buildW0311, link: true,
+    intro: 'Le soir tombe sur le village : deux habitants nouveaux, chacun seul d\'abord sur un long plancher' },
+  { id: 'w03-12', name: 'Les ressorts du soir', world: 3, chapter: 2, slot: 2, build: buildW0312, link: true },
+  { id: 'w03-13', name: 'Les nacelles du couchant', world: 3, chapter: 2, slot: 3, build: buildW0313, link: true },
+  { id: 'w03-14', name: 'Les ponts aux araignées', world: 3, chapter: 2, slot: 4, build: buildW0314, link: true },
+  { id: 'w03-15', name: 'La tour du sonneur', world: 3, chapter: 2, slot: 5, build: buildW0315, link: true,
+    intro: 'Les planches montent à la galerie du sonneur ; son araignée guette sous la charpente' },
+  { id: 'w03-16', name: 'Les greniers à ressorts', world: 3, chapter: 2, slot: 6, build: buildW0316, link: true },
+  { id: 'w03-17', name: 'Les poutres de l\'horloger', world: 3, chapter: 2, slot: 7, build: buildW0317, link: true },
+  { id: 'w03-18', name: 'Le guet des toits', world: 3, chapter: 2, slot: 8, build: buildW0318, link: true },
+  { id: 'w03-19', name: 'Le dernier atelier', world: 3, chapter: 2, slot: 9, build: buildW0319, link: true,
+    intro: 'Tout le crépuscule à la suite : une balise avant chaque épreuve, la plus dure pour finir' },
+  { id: 'w03-20', name: 'L\'atelier du Grand Poupon-poulie', world: 3, chapter: 2, slot: 10, build: buildW0320, packs: ['mini3'], extra: ['bg_arena_w03'], guardian: true,
+    intro: 'Écarte-toi de sa marque, baisse-toi sous ses bras ; ses cordes emmêlées, calme-le avec la lanterne' },
 ];
 
 /** Les mondes, dans l'ordre. `map` : image de la carte (C06 à C11). */

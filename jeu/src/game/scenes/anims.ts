@@ -62,6 +62,15 @@ const ANIMS: [string, string, number[], number, boolean][] = [
   ['crow_fly', 'crow_fly', [0, 1, 2, 1], 12, true],
   ['crow_dive', 'crow_fly', [3], 1, false],
   ['crow_rise', 'crow_fly', [4, 5, 0, 1, 2, 1], 12, true],
+  // Chapitre 2 du village. Écureuil à ressort : bond sur place (la hauteur vient du jeu). Araignée de laiton : descente
+  // et remontée au bout de son fil.
+  ['squirrel_idle', 'squirrel_idle', range(0, 3), 6, true],
+  ['squirrel_shelter', 'squirrel_shelter', range(0, 3), 7, false],
+  ['squirrel_hop', 'squirrel_move', [1, 2, 3, 3, 4], 5.6, false],
+  ['spider_idle', 'spider_idle', range(0, 3), 5, true],
+  ['spider_shelter', 'spider_shelter', range(0, 3), 9, false],
+  ['spider_drop', 'spider_hang', [1, 2, 3], 16, false],
+  ['spider_climb', 'spider_hang', [4, 5, 0], 3.2, false],
   ['snail_crawl', 'snail', range(0, 3), 5, true],
   ['snail_hide', 'snail', [4, 5, 6], 9, false],
 
@@ -120,6 +129,14 @@ const ANIMS: [string, string, number[], number, boolean][] = [
   ['mg01_roll', 'mg01_roll', range(0, 7), 16, true],
   ['mg01_tired', 'mg01_appease', [0, 1, 2, 2, 1], 3, true],
   ['mg01_appease', 'mg01_appease', range(0, 3), 3, false],
+
+  // Grand Poupon-poulie (MG07, W03-20) : il ramène ses bras en arrière (avertissement), lance ses bras au sol, puis,
+  // ses cordes emmêlées, s'essouffle, les yeux mi-clos.
+  ['mg07_idle', 'mg07_idle', range(0, 3), 5, true],
+  ['mg07_warn', 'mg07_warn', range(0, 3), 4.5, false],
+  ['mg07_swing', 'mg07_swing', range(0, 5), 8, false],
+  ['mg07_tired', 'mg07_appease', [0, 1, 2, 2, 1], 3, true],
+  ['mg07_appease', 'mg07_appease', range(0, 3), 3, false],
 
   ['brind_idle', 'brind_idle', range(0, 5), 5, true],
   ['brind_fly', 'brind_fly', range(0, 7), 11, true],

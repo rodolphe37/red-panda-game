@@ -20,7 +20,7 @@ export type EntityType =
   | 'firefly' | 'gold' | 'fragment' | 'checkpoint' | 'flower' | 'roncebulle' | 'exit'
   | 'branchotin' | 'chest' | 'mover' | 'fragile' | 'lumi' | 'lever' | 'door'
   | 'sign' | 'hint' | 'decor' | 'animal' | 'water' | 'relay'
-  | 'eclatillon' | 'crab' | 'shade' | 'top' | 'slug' | 'mole' | 'hog' | 'crow' | 'snail' | 'slab' | 'seal' | 'spikes' | 'vine' | 'wind' | 'crate' | 'prism' | 'bridge' | 'crusher' | 'cog';
+  | 'eclatillon' | 'crab' | 'shade' | 'top' | 'slug' | 'mole' | 'hog' | 'crow' | 'squirrel' | 'spider' | 'snail' | 'slab' | 'seal' | 'spikes' | 'vine' | 'wind' | 'crate' | 'prism' | 'bridge' | 'crusher' | 'cog';
 
 export type EntityDef = {
   id: string;
@@ -32,7 +32,9 @@ export type EntityDef = {
   /** Ennemis : limites de patrouille. Luciole d'ombre (`shade`) : les deux bouts de son couloir ; `y` est le sol sous elle.
    * Toupie (`top`) : les deux bouts de son trajet balisé. Limace-cristal (`slug`) : sa patrouille. Taupe de géode
    * (`mole`) : le terrain où elle suit le panda sous le sol. Hérisson-bogues (`hog`) : les deux bouts de sa roulade.
-   * Corbeau-brindilles (`crow`) : `x` sa souche, les bouts de son piqué. */
+   * Corbeau-brindilles (`crow`) : `x` sa souche, les bouts de son piqué. Écureuil à ressort (`squirrel`) : `x` son poste.
+   * Araignée de laiton (`spider`) : `x` son fil, `y` le plancher sous elle, `h` (facultatif) la hauteur de la poutre où
+   * son fil s'attache (sinon, le haut du niveau). */
   minX?: number;
   maxX?: number;
   /** Fragment : numéro 0 à 2. */
@@ -85,8 +87,8 @@ export type LevelData = {
   shades: { x: number; y: number; w: number; h: number }[];
   /** Ambiance du chapitre (guide § 8.4), obtenue dans le moteur à partir du décor de jour : `dusk` = crépuscule. */
   mood?: 'dusk';
-  /** Arène : le gardien à apaiser (Sylvandre si `kind` est absent). `royalcrab`, `roncemere` : les mini-gardiens du chapitre 2. */
-  boss?: { x: number; minX: number; maxX: number; groundY: number; kind?: 'sylvandre' | 'prismal' | 'brindacier' | 'royalcrab' | 'roncemere' };
+  /** Arène : le gardien à apaiser (Sylvandre si `kind` est absent). `royalcrab`, `roncemere`, `poupon` : les mini-gardiens du chapitre 2. */
+  boss?: { x: number; minX: number; maxX: number; groundY: number; kind?: 'sylvandre' | 'prismal' | 'brindacier' | 'royalcrab' | 'roncemere' | 'poupon' };
   /** Arène d'un autre monde que la forêt : son illustration, le décor de son monde, et un sol dessiné si
    *  l'illustration n'en montre pas. */
   arena?: { bg: string; art: 'forest' | 'caves' | 'village'; ground?: boolean };
