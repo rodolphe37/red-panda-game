@@ -7,7 +7,8 @@ import { hud, useHud } from '../game/store';
 import { startTraining } from '../game/training';
 import { reopenWelcome } from '../game/welcome';
 import { Card } from './Card';
-import { Dialog, Notice, Section, Toggle, useToast } from './Controls';
+import { Dialog, Notice, Section, Toggle } from './Controls';
+import { useToast } from './useToast';
 import { HowToPlay } from './HowToPlay';
 import { FullscreenCheck, InstallButton, InstallIosHint } from './Install';
 import { BackupSection } from './settings/BackupSection';
@@ -221,17 +222,23 @@ type VersionCheck = { kind: 'checking' } | { kind: 'latest' } | { kind: 'newer';
  * Nom et version du jeu, et si c'est la dernière publiée (demandé au serveur à chaque ouverture). Si une version plus récente
  * existe et que la mise à jour automatique ne l'a pas encore installée, un bouton la force (comme dans Gemmora Blast).
  */
+/** Demande au serveur la dernière version publiée et la compare à celle-ci. */
+const checkLatest = () => fetchLatestVersion().then((latest): VersionCheck =>
+  !latest ? { kind: 'unknown' } : isNewer(latest, __APP_VERSION__) ? { kind: 'newer', version: latest } : { kind: 'latest' });
+
 function AboutTab() {
   const [check, setCheck] = useState<VersionCheck>({ kind: 'checking' });
+  /** « Vérifier de nouveau » (clic). */
   const run = () => {
     setCheck({ kind: 'checking' });
-    void fetchLatestVersion().then(latest => {
-      if (!latest) setCheck({ kind: 'unknown' });
-      else if (isNewer(latest, __APP_VERSION__)) setCheck({ kind: 'newer', version: latest });
-      else setCheck({ kind: 'latest' });
-    });
+    void checkLatest().then(setCheck);
   };
-  useEffect(run, []);
+  // À l'ouverture : « vérification… » est déjà l'état de départ ; la réponse arrive plus tard. Onglet fermé avant : ignorée.
+  useEffect(() => {
+    let alive = true;
+    void checkLatest().then(result => { if (alive) setCheck(result); });
+    return () => { alive = false; };
+  }, []);
 
   return (
     <>

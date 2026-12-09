@@ -2,7 +2,7 @@
 
 Nom de travail : Panda aventurier (c'est encore le nom des dossiers et du paquet).
 
-Version 0.41.0 · React + Vite (TypeScript) + Phaser 4 · écran d'accueil, introduction, monde 1 « Forêt des lucioles » (carte, ses neuf niveaux et le gardien), monde 2 « Grottes de cristal » (ses neuf niveaux et le gardien Prismal), monde 3 « Village perché » (ses neuf niveaux et le gardien Brindacier), cartes des mondes 4 à 6 (leurs niveaux arrivent), sons et musiques, fenêtres et boutons habillés, plein écran, fenêtre d'installation, jeu hors ligne, réglages en onglets, accueil des nouveaux joueurs et niveau d'entraînement sur le modèle de Gemmora Blast, petit serveur (sauvegarde automatique en ligne chiffrée, rappel du jour par notification push), mise à jour automatique (phases 0 à 2 du guide, en partie).
+Version 0.41.1 · React + Vite (TypeScript) + Phaser 4 · écran d'accueil, introduction, monde 1 « Forêt des lucioles » (carte, ses neuf niveaux et le gardien), monde 2 « Grottes de cristal » (ses neuf niveaux et le gardien Prismal), monde 3 « Village perché » (ses neuf niveaux et le gardien Brindacier), cartes des mondes 4 à 6 (leurs niveaux arrivent), sons et musiques, fenêtres et boutons habillés, plein écran, fenêtre d'installation, jeu hors ligne, réglages en onglets, accueil des nouveaux joueurs et niveau d'entraînement sur le modèle de Gemmora Blast, petit serveur (sauvegarde automatique en ligne chiffrée, rappel du jour par notification push), mise à jour automatique (phases 0 à 2 du guide, en partie).
 
 ## Lancer
 
@@ -290,7 +290,7 @@ cd /opt/panda-dev/jeu && cp .env.example .env   # ACCESS_PASSWORD, COMPOSE_FILE,
 mkdir -p data && scripts/deploy.sh
 ```
 
-- **CI** (`.github/workflows/ci.yml`, à la racine du dépôt) : à chaque push et pull request, lint, tests (`npm test` :
+- **CI** (`.github/workflows/ci.yml`, à la racine du dépôt) : à chaque push et pull request, lint (le moindre avertissement fait échouer), tests (`npm test` :
   contrôle des niveaux `scripts/check-levels.mjs` et tests du serveur) puis build. Si quelque chose échoue, rien
   n'est déployé.
 - **Déploiement** : à chaque tag `vX.Y.Z`, la CI teste, construit, puis lance `jeu/scripts/deploy.sh` sur le VPS par
@@ -300,10 +300,10 @@ mkdir -p data && scripts/deploy.sh
   `runner-game/panda-dev-mot-de-passe.txt`). Le changer : modifier `.env`, puis `docker compose up -d panda`.
 - **Données** : `/opt/panda-dev/jeu/data` (clés VAPID à conserver, abonnements, sauvegardes chiffrées).
 
-Publier une version : même numéro dans `package.json` et `server/package.json`, commit et push sur `main`, puis
+Publier une version (un numéro neuf à chaque fois, jamais un tag réutilisé) : même numéro dans `package.json` et `server/package.json`, commit et push sur `main`, puis
 
 ```bash
-git tag -a v0.41.0 -m "Red Panda v0.41.0" && git push origin v0.41.0
+git tag -a v0.41.1 -m "Red Panda v0.41.1" && git push origin v0.41.1
 ```
 
 Redéployer à la main : `ssh -i ~/.ssh/id_ed25519_deploy deploy@164.132.79.143 /opt/panda-dev/jeu/scripts/deploy.sh`.

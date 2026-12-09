@@ -66,8 +66,22 @@ const serveTestCertificate: Plugin = {
 }
 
 // https://vite.dev/config/
+/** Avertit si un morceau du jeu (hors moteur Phaser) dépasse 500 ko : la limite habituelle, gardée pour notre code. */
+const chunkSizeGuard: Plugin = {
+  name: 'chunk-size-guard',
+  apply: 'build',
+  generateBundle(_options, bundle) {
+    for (const file of Object.values(bundle)) {
+      if (file.type === 'chunk' && file.name !== 'phaser' && file.code.length > 500 * 1024) {
+        this.warn(`${file.fileName} : ${Math.round(file.code.length / 1024)} ko, plus de 500 ko de code du jeu`)
+      }
+    }
+  },
+}
+
 export default defineConfig({
   plugins: [
+    chunkSizeGuard,
     react(),
     restartOnVersionChange,
     serveTestCertificate,
@@ -89,6 +103,15 @@ export default defineConfig({
     }),
   ],
   define: { __APP_VERSION__: JSON.stringify(version) },
+  build: {
+    rolldownOptions: {
+      // Phaser (un seul fichier déjà compacté de 1,4 Mo) dans son propre morceau : une mise à jour du jeu ne fait plus
+      // retélécharger le moteur, qui reste en cache tant que sa version ne change pas.
+      output: { codeSplitting: { groups: [{ name: 'phaser', test: /node_modules[\\/]phaser[\\/]/ }] } },
+    },
+    // Seul le moteur dépasse 500 ko, et il ne se découpe pas ; le code du jeu reste surveillé par chunkSizeGuard.
+    chunkSizeWarningLimit: 1500,
+  },
   // Le petit serveur du jeu (server/, `npm run server`) : sauvegarde en ligne et rappel du jour, sur la même origine.
   server: {
     ...(process.env.VITE_TEL === 'https' ? { https: testCertificate() } : {}),

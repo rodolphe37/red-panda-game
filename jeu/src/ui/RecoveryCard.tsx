@@ -38,6 +38,8 @@ const longDate = (at: number) => new Date(at).toLocaleDateString('fr-FR', { day:
 export function RecoveryCard({ code, since, compact, toast }: { code: string; since?: number; compact?: boolean; toast: (text: string) => void }) {
   const card = useRef<HTMLDivElement>(null);
   const [saving, setSaving] = useState(false);
+  /** Carte sans date d'activation : date de création, prise une seule fois. */
+  const [createdAt] = useState(() => Date.now());
   const [choosing, setChoosing] = useState(false);
   const formatted = formatCode(code);
   // Mêmes textes à l'écran, sur le papier, dans l'image et dans le PDF.
@@ -49,7 +51,7 @@ export function RecoveryCard({ code, since, compact, toast }: { code: string; si
       'Tape ce code : ta progression revient.',
     ],
     warn: 'Garde ce papier en lieu sûr. Sans ce code, personne ne peut retrouver ta sauvegarde, pas même nous.',
-    date: since ? `Sauvegarde activée le ${longDate(since)}` : `Carte créée le ${longDate(Date.now())}`,
+    date: since ? `Sauvegarde activée le ${longDate(since)}` : `Carte créée le ${longDate(createdAt)}`,
   };
 
   async function saveAs(format: CardFormat) {

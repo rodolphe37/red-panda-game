@@ -81,8 +81,13 @@ export default function App() {
       window.removeEventListener('online', onOnline);
     };
   }, [sync]);
-  // Choix fait depuis l'onglet « Sauvegarde » des réglages : relu à leur fermeture.
-  useEffect(() => { if (!settings) setConflict(!!getCloud()?.conflict); }, [settings]);
+  // Choix fait depuis l'onglet « Sauvegarde » des réglages : relu à leur fermeture, pendant le rendu (un effet ferait
+  // un second rendu pour rien).
+  const [settingsBefore, setSettingsBefore] = useState(settings);
+  if (settings !== settingsBefore) {
+    setSettingsBefore(settings);
+    if (!settings) setConflict(!!getCloud()?.conflict);
+  }
   // Rappel du jour : le serveur apprend la partie du jour et le prochain niveau (seulement si le rappel est activé).
   useEffect(() => {
     const timer = setTimeout(() => void syncReminder(reminderInfo(getSave())), 3000);

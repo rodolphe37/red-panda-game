@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { MIN_INSTALL_MS, RESTART_MS, applyUpdate, setReloadSafe, updatePhase, useAppUpdate, useFoundVersion, type UpdatePhase } from '../game/appUpdate';
+import { MIN_INSTALL_MS, RESTART_MS, applyUpdate, setReloadSafe, updatePhase, useAppUpdate, useFoundVersion, useUpdateStartedAt, type UpdatePhase } from '../game/appUpdate';
 
 /** Pendant un niveau, le bandeau « prête » s'efface de lui-même pour ne pas gêner le jeu. */
 const WAITING_SHOWN_MS = 6000;
@@ -36,13 +36,9 @@ function Icon({ phase }: { phase: UpdatePhase }) {
 export function UpdateBanner({ safe }: { safe: boolean }) {
   const update = useAppUpdate();
   const version = useFoundVersion();
-  const [startedAt, setStartedAt] = useState<number | null>(null);
+  const startedAt = useUpdateStartedAt();
   const [now, setNow] = useState(() => Date.now());
   const [quiet, setQuiet] = useState(false);
-
-  useEffect(() => {
-    setStartedAt(update === 'idle' ? null : previous => previous ?? Date.now());
-  }, [update]);
 
   // Le premier temps reste affiché au moins MIN_INSTALL_MS, même si tout était déjà prêt.
   useEffect(() => {
@@ -62,8 +58,14 @@ export function UpdateBanner({ safe }: { safe: boolean }) {
     return () => clearTimeout(timer);
   }, [phase]);
 
-  useEffect(() => {
+  // Chaque changement de temps réaffiche le bandeau ; remis à zéro pendant le rendu (un effet ferait un second rendu).
+  const [phaseBefore, setPhaseBefore] = useState(phase);
+  if (phase !== phaseBefore) {
+    setPhaseBefore(phase);
     setQuiet(false);
+  }
+
+  useEffect(() => {
     if (phase !== 'waiting') return;
     const timer = setTimeout(() => setQuiet(true), WAITING_SHOWN_MS);
     return () => clearTimeout(timer);

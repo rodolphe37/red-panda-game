@@ -8,7 +8,7 @@ import { RecoveryCard } from '../RecoveryCard';
 
 type Pending =
   | { kind: 'import'; file: File }
-  | { kind: 'code'; code: string }
+  | { kind: 'code'; code: string; at: number }
   | { kind: 'restore' }
   | { kind: 'disable' }
   | { kind: 'conflict' }
@@ -102,7 +102,7 @@ export function BackupSection({ toast }: { toast: (text: string) => void }) {
                 type="button" className="primary small" disabled={busy}
                 onClick={() => void run(async () => {
                   const config = await enableCloud(getSave());
-                  setDialog({ kind: 'code', code: config.code });
+                  setDialog({ kind: 'code', code: config.code, at: Date.now() });
                 })}
               >Activer</button>
               <button type="button" className="small" disabled={busy} onClick={() => setDialog({ kind: 'restore' })}>Retrouver avec mon code</button>
@@ -156,7 +156,7 @@ export function BackupSection({ toast }: { toast: (text: string) => void }) {
       {dialog?.kind === 'code' && (
         <Dialog title="Ton code" onClose={closeCode}>
           <p>Sans lui, personne ne peut retrouver ta progression. Copie-le, enregistre la carte du code ou imprime-la, et garde-la hors du téléphone.</p>
-          <RecoveryCard code={dialog.code} since={Date.now()} compact toast={toast} />
+          <RecoveryCard code={dialog.code} since={dialog.at} compact toast={toast} />
           <button type="button" className="primary" onClick={closeCode}>J’ai noté mon code</button>
         </Dialog>
       )}

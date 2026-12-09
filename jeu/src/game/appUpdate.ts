@@ -56,6 +56,8 @@ function markReloadForUpdate(now = Date.now()) {
 let state: UpdateState = 'idle';
 /** Numéro de la version trouvée, dès que son service worker l'a dit ; `null` avant. */
 let found: string | null = null;
+/** Moment où la mise à jour a commencé (sortie de « idle ») : le bandeau en tire la durée de son premier temps. */
+let since: number | null = null;
 let registration: ServiceWorkerRegistration | undefined;
 let lastCheck = 0;
 const listeners = new Set<() => void>();
@@ -76,6 +78,7 @@ function set(next: UpdateState) {
   }
   if (state === next || (state === 'ready' && next !== 'ready')) return;
   state = next;
+  since ??= Date.now();
   notify();
   // Prête sans qu'on sache laquelle : le service worker qui contrôle la page le dit.
   const controller = navigator.serviceWorker?.controller;
@@ -86,6 +89,7 @@ function set(next: UpdateState) {
 function giveUp() {
   state = 'idle';
   found = null;
+  since = null;
   notify();
 }
 
@@ -223,6 +227,13 @@ const subscribe = (listener: () => void) => {
 export function useAppUpdate(): UpdateState {
   const real = useSyncExternalStore(subscribe, () => state);
   return preview ?? real;
+}
+
+const previewSince = Date.now();
+/** Moment où la mise à jour a commencé ; `null` sans mise à jour en cours. */
+export function useUpdateStartedAt(): number | null {
+  const real = useSyncExternalStore(subscribe, () => since);
+  return preview ? previewSince : real;
 }
 
 /** La version trouvée, à afficher dans le déroulé ; `null` tant qu'on ne la connaît pas. */
