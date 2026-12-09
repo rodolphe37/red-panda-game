@@ -3343,11 +3343,16 @@ export class LevelScene extends Phaser.Scene {
     this.camX = Phaser.Math.Clamp(this.camX, 0, this.world.width - this.viewW);
     this.camY = Phaser.Math.Clamp(this.camY, 0, this.world.height - this.viewH);
     // Phaser zoome autour du centre de l'écran : on décale le défilement pour que (camX, camY) reste le coin haut-gauche visible.
-    this.cameras.main.setScroll(
-      Math.round((this.camX - (this.screenW - this.viewW) / 2) * RS),
-      Math.round((this.camY - (VIEW_H - this.viewH) / 2) * RS),
-    );
-    for (const l of this.parallax) l.sprite.tilePositionX = this.camX * RS * l.factor;
+    // Arrondi au pixel du canevas, pas au pixel du décor : avec le rapprochement des téléphones (× 1,6), un pixel du décor
+    // en fait 1,6 à l'écran, et la caméra avançait par crans inégaux (4,8 puis 6,4 px par image à 120 images/s), d'où
+    // une saccade du décor quand le panda court. Sans rapprochement (ordinateur), le calcul est le même qu'avant.
+    const z = this.zoom;
+    const sx = Math.round((this.camX - (this.screenW - this.viewW) / 2) * RS * z) / z;
+    const sy = Math.round((this.camY - (VIEW_H - this.viewH) / 2) * RS * z) / z;
+    this.cameras.main.setScroll(sx, sy);
+    // Fond en parallaxe : suit la position arrondie de la caméra, comme le sol, pour ne pas glisser contre lui.
+    const shownX = sx / RS + (this.screenW - this.viewW) / 2;
+    for (const l of this.parallax) l.sprite.tilePositionX = shownX * RS * l.factor;
   }
 
   private drawDebug() {
