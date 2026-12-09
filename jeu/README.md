@@ -464,11 +464,11 @@ Brindacier). Le menu et la carte gardent leur musique. Sons, musique, leurs volu
 
 Pentes, accrochage, plaques de pression (O12, la caisse pourra s'y poser), boutique, manette, tests automatisés,
 traduction (l'interface est en français ; Réglages et accueil montrent déjà la langue), reste de l'habillage de l'interface (curseurs, barre de chargement, HUD,
-logo-titre : prompts dans `../prompts-chatgpt.md`, partie commune C.1), suite du monde 3 (ennemis EN09 à EN12 et pièges P11 à P13 validés, à découper et mettre dans le chapitre 1 ; MG08, MG09, FX38, W03-16 et W03-17 pour les chapitres 3 à 5), mécanismes du village (poulies, nacelles, cordes, échelles, ponts de cordes : en jeu depuis W03-02).
+logo-titre : prompts dans `../prompts-chatgpt.md`, partie commune C.1), suite du monde 3 (ennemis EN09 à EN12 et pièges P11 à P13 validés, à découper et mettre dans le chapitre 1 ; MG08, MG09, FX38, W03-16 et W03-17 gardés en réserve pour les chapitres 3 à 5), mécanismes du village (poulies, nacelles, cordes, échelles, ponts de cordes : en jeu depuis W03-02).
 Chapitres : seuls les chapitres 2 de la forêt (W01-11 à W01-20), des grottes (W02-11 à W02-20) et du village (W03-11 à W03-20) existent ; le village au crépuscule est son décor de jour teinté par le jeu ; la
 forêt au crépuscule est son décor de jour teinté par le jeu, sans musique à elle (la mare cassable et la trappe P14 +
-P15 attendent un usage) ; chapitres 3 à 5 de la forêt : météo FX36 et Hulotte des averses MG02, nuit et Phalène MG03,
-cœur du monde W01-16 et W01-17, à faire. Grottes : décor du chapitre 1 teinté par le jeu (les couches W02-16 et W02-17, le mini-gardien MG05 et ses effets attendent d'être découpés), sa carte la carte du monde 2 teintée. Le robot clavier ne tourne que dans l'aperçu : le robot sans navigateur du guide (§ 10.11, recherche en faisceau, lancé par le générateur et par la CI) reste à écrire, `npm test` ne rejoue donc pas les niveaux.
+P15 attendent un usage) ; chapitres 3 à 5 : en réserve (objectif de 200 niveaux, 2 chapitres par monde, guide § 8.4) ; leurs images validées
+(FX36 à FX38, MG02, MG03, MG05, MG06, MG08, MG09, W01-16 à W03-17) restent dans `references/`, non découpées. Grottes : décor du chapitre 1 teinté par le jeu, sa carte la carte du monde 2 teintée. Le robot clavier ne tourne que dans l'aperçu : le robot sans navigateur du guide (§ 10.11, recherche en faisceau, lancé par le générateur et par la CI) reste à écrire, `npm test` ne rejoue donc pas les niveaux.
 Les sons retenus sont un premier choix : à écouter en jouant et à ajuster.
 Le poids de `public/assets/` (19 Mo, dont 5 Mo de sons lus à la demande) dépasse le budget de 6 Mo du premier chargement :
 à réduire avant publication.

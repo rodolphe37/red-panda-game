@@ -1,6 +1,6 @@
 # Panda aventurier — Prompts de génération d'images, rangés par monde
 
-**Version 2.15 — 9 décembre 2026** · Compagnon du `GUIDE-COMPLET-panda-aventurier.md` (v2.65). v2.15 : cartes C13 (cimes de givre), C14 (lagune des coraux), C15 (forges endormies, avec réserve) et C16 (sanctuaire) validées du premier coup avec la version 2 de leur prompt, recopiée en anglais dans chaque fiche (§ 12.20 du guide) ; il ne reste comme carte que C12. v2.14 : tri du § 12.19 du guide (46 images, 35 validées, 11 écartées) : **le monde 3 n'a plus rien à générer** ; EN10, EN11, EN12, P11 + P12 + P13, EN45, EN46, MG07 (avertissement refait avec « MG07-D bis »), FX38, MG08 (vu de face), MG09, les quatre couches de W03-16 (couches 2 et 4 refaites avec les prompts « bis ») et l'arène W03-17 validés ; les prompts anglais qui ont marché sont recopiés dans leurs fiches ; deux références de plus pour les parallaxes des mondes suivants, R-ARBRE-LOINTAIN et R-COUCHE-PROCHE (34 fichiers) ; trois leçons ajoutées (décrire chaque pose d'un avertissement, aucune corde ni échelle suspendue dans le décor, bords vides d'une couche proche). v2.13 : tri du § 12.18 (20 images) : **Roncemère MG01 complète** (D, E, I, J), **météo FX36 validée**, **Hulotte des averses MG02 complète**, **Phalène des fougères MG03 : concept et animations validés, reste le portrait J** (prompt réécrit avec la description du personnage) ; quatre images écartées (MG01-E avec tourbillon dessiné, planche de cristaux hors fiche, une attente et un avertissement de MG03) ; nouvelle référence R-MG03 (32 fichiers) ; deux leçons ajoutées ; premier portrait MG03-J écarté (crinière de pétales et antennes vert foncé ajoutées), prompt « MG03-J bis » plus précis, **validé du premier coup : Phalène des fougères MG03 complète**, le monde 1 n'a plus que son chapitre 5 à générer (W01-16, W01-17) ; **couche 1 de W01-16 validée**, prompt de la couche 2 précisé (pas de ciel ni de feuillage en haut, ligne de collines à hauteur constante pour le raccord), couches 3 et 4 aussi ; **monde 2 : nouvelle fiche W02-07** (plateformes lumineuses en quartz : les niveaux des grottes utilisent encore celles de la forêt, P04), le voile de portail FX30 signalé comme manquant aux grottes ; **couches 2 à 4 de W01-16 et arène W01-17 validées : le monde 1 n'a plus rien à générer** ; une leçon ajoutée (bords d'une couche proche) ; **W02-07 et FX30 validés** ; nouvelles fiches **W02-18** (bloc secret des grottes) et **W03-18** (blocs cassable et secret du village) : ces deux mondes utilisent encore les blocs de terre de la forêt (TL06, TL09). Leçon : vérifier ce qu'un monde emprunte à la forêt dans le jeu, pas seulement les fiches. **W02-18 et W03-18 validés** du premier coup : le monde 2 n'a plus rien à générer. v2.12 : tri du § 12.17, **P14 + P15, EN41 et EN42 validés** ; Roncemère MG01 : concept et planche d'attente validés, prompts des trois planches restantes et du portrait réécrits pour son œil unique, nouvelle référence R-MG01 (31 fichiers). v2.11 : **fiches remises dans l'ordre de construction des niveaux** : dans chaque monde, les chapitres 2 à 5 sont rangés chapitre par chapitre (2 : deux ennemis et un mini-gardien ; 3 : météo et un mini-gardien ; 4 : un mini-gardien ; 5 : parallaxe et arène finale) ; la partie commune (interface, publication, bonus, tenues), qui ne bloque aucun niveau, passe après le monde 10 ; les 27 mini-gardiens à faire se demandent en une planche par ligne (quatre demandes au lieu d'une) ; ordre de génération écrit au § 4 ; **EN09 (Poupon-poulie) validé**, deux références de plus pour les concepts des mini-gardiens MG01 et MG07 (R-RONCEBULLE, R-POUPON : 30 fichiers). v2.10 : animations de MG06 refaites et validées (4 planches, une par ligne, § 12.15 du guide) : **le monde 2 n'a plus rien à générer**. v2.9 : suite du second tri (§ 12.15 du guide, 2 images de plus) : couche 4 de W02-16 et arène finale W02-17 validées ; pour le monde 2 il ne reste que la planche d'animations de MG06. v2.8 : second tri du 9 décembre (§ 12.15 du guide, 10 images de `last-assets/assets-09-12/new-series/`) : MG06 a son concept et son portrait, ses animations sont à refaire (le personnage avait changé) ; météo FX37 validée ; parallaxe W02-16, couches 1 à 3 validées, couche 4 à générer ; trois planches hors fiche écartées ; nouvelle référence R-MG06 ; les ennemis EN06 à EN08, les pièges P09 + P10 et les effets FX03 + FX04 sont en jeu (0.42.0). v2.7 : tri du 9 décembre (§ 12.14 du guide, 19 images de `last-assets/assets-09-12/`) : les grottes de cristal ont tous leurs ennemis du chapitre 1 (EN06 crabe-géode, EN07 luciole d'ombre, EN08 toupie de quartz), leurs pièges P09 + P10 et les effets FX03 + FX04 ; pour les chapitres 2 à 4, EN43, EN44 et les mini-gardiens MG04 et MG05 sont validés ; nouvelle référence R-LUCIOLE-OMBRE, à joindre au concept de MG06 ; une leçon ajoutée (sol dessiné dans une planche d'ennemi) · v2.6 : cartes C09 (îles-nuages), C10 (marais lunaire) et C11 (dunes chantantes) validées du premier coup avec la version 2 de leur prompt · v2.5 : cartes C09 à C11, version 2 des prompts anglais : positions des dix emplacements imposées et recompte demandé (le premier C09 n'en avait que neuf) · v2.4 : planches de Brindacier triées (§ 12.12 du guide) : B à J validées, E refaite avec le prompt « G03-E bis » (nouvelle référence R-BRINDACIER-VOL) : Brindacier est complet · v2.3 : Prismal complet (G02-B à G02-J validés) ; prompts anglais complets de Brindacier G03-B à G03-J · v2.2 : concepts G02-A (Prismal) et G03-A (Brindacier) validés ; références R-PRISMAL et R-BRINDACIER pour leurs planches B à J · v2.1 : chaque fiche porte en clair « ✅ DÉJÀ FAIT ET VALIDÉ » ou « ☐ À FAIRE », et la consigne 6 demande au générateur de ne jamais refaire une fiche validée · v2.0 : fichier réorganisé **par monde** pour l'objectif de 500 niveaux (guide § 8.4) : pour chaque monde, tout ce qu'il faut générer, dans l'ordre, avec un prompt complet par planche et le niveau qui en a besoin ; prompts complets des mondes 4 et 5 (jusqu'ici résumés) et des mondes 6 à 10 ; ennemis EN21 à EN60, gardiens G06 à G10, mini-gardiens MG01 à MG30, météo FX36 à FX45, pouvoirs FX31 à FX35, cœur du monde et arène finale de chaque monde · v1.9 : objectif de 500 niveaux sur dix mondes (guide § 8) : la carte globale C12 montre désormais dix contrées · v1.8 : deuxième tri de la phase 3 (§ 12.10 du guide, 31 images) : décor des grottes complet, décor du village perché complet, Éclatillon validé ; trois nouvelles références (R-VILLAGE, R-VILLAGE-FOND, R-CARTE) ; nouveaux prompts § 3.6 (cartes des mondes 2 et 3, voile de portail) ; trois leçons ajoutées · v1.7 : nouveau prompt O26, herse du rempart, pour remplacer la porte O14 du niveau 2 (§ 2.4) · v1.6 : icône d'application A03 validée, avec sa silhouette blanche pour les notifications (§ 12.9 du guide) · v1.5 : premier tri de la phase 3 (§ 12.8 du guide, 11 images des grottes de cristal) : terrain, plateformes, cristaux, portail et trois couches de parallaxe validés ; deux nouvelles références R-GROTTE et R-GROTTE-FOND ; prompts restants des grottes renforcés · v1.4 : § 2.11, treize prompts pour habiller toute l'interface (fenêtres, boutons, curseurs, barres, logo-titre) · v1.3 : la phase 2 est entièrement générée (tri du § 12.7 du guide : I02, I04, I06, I07, I08, A04, A19 image 2) · v1.2 : dossier `prompts-reference/` avec les 17 images à joindre, A12 + A14 validés, A19 corrigé (le panda ne porte la lanterne qu'à la dernière image), carte C06 retenue · v1.1 : statuts de la phase 2 mis à jour après le tri de 95 images (détail au § 12.6 du guide). Ce fichier ne contient que ce qu'il faut pour générer les images : les règles, puis un prompt complet par planche.
+**Version 2.16 — 9 décembre 2026** · Compagnon du `GUIDE-COMPLET-panda-aventurier.md` (v2.66). v2.16 : **objectif ramené à 200 niveaux** (10 mondes de 2 chapitres, guide § 8.4) : dans chaque monde, seul le chapitre 2 reste à faire après le chapitre 1 (deux ennemis, un mini-gardien) ; les fiches des chapitres 3 à 5 sont marquées « ⏸ EN RÉSERVE », à ne pas générer (consigne 6) ; tableau de bord recompté (§ 4) : pour les mondes 4 à 10, 3 fiches au chapitre 2 au lieu de 8 aux chapitres 2 à 5. v2.15 : cartes C13 (cimes de givre), C14 (lagune des coraux), C15 (forges endormies, avec réserve) et C16 (sanctuaire) validées du premier coup avec la version 2 de leur prompt, recopiée en anglais dans chaque fiche (§ 12.20 du guide) ; il ne reste comme carte que C12. v2.14 : tri du § 12.19 du guide (46 images, 35 validées, 11 écartées) : **le monde 3 n'a plus rien à générer** ; EN10, EN11, EN12, P11 + P12 + P13, EN45, EN46, MG07 (avertissement refait avec « MG07-D bis »), FX38, MG08 (vu de face), MG09, les quatre couches de W03-16 (couches 2 et 4 refaites avec les prompts « bis ») et l'arène W03-17 validés ; les prompts anglais qui ont marché sont recopiés dans leurs fiches ; deux références de plus pour les parallaxes des mondes suivants, R-ARBRE-LOINTAIN et R-COUCHE-PROCHE (34 fichiers) ; trois leçons ajoutées (décrire chaque pose d'un avertissement, aucune corde ni échelle suspendue dans le décor, bords vides d'une couche proche). v2.13 : tri du § 12.18 (20 images) : **Roncemère MG01 complète** (D, E, I, J), **météo FX36 validée**, **Hulotte des averses MG02 complète**, **Phalène des fougères MG03 : concept et animations validés, reste le portrait J** (prompt réécrit avec la description du personnage) ; quatre images écartées (MG01-E avec tourbillon dessiné, planche de cristaux hors fiche, une attente et un avertissement de MG03) ; nouvelle référence R-MG03 (32 fichiers) ; deux leçons ajoutées ; premier portrait MG03-J écarté (crinière de pétales et antennes vert foncé ajoutées), prompt « MG03-J bis » plus précis, **validé du premier coup : Phalène des fougères MG03 complète**, le monde 1 n'a plus que son chapitre 5 à générer (W01-16, W01-17) ; **couche 1 de W01-16 validée**, prompt de la couche 2 précisé (pas de ciel ni de feuillage en haut, ligne de collines à hauteur constante pour le raccord), couches 3 et 4 aussi ; **monde 2 : nouvelle fiche W02-07** (plateformes lumineuses en quartz : les niveaux des grottes utilisent encore celles de la forêt, P04), le voile de portail FX30 signalé comme manquant aux grottes ; **couches 2 à 4 de W01-16 et arène W01-17 validées : le monde 1 n'a plus rien à générer** ; une leçon ajoutée (bords d'une couche proche) ; **W02-07 et FX30 validés** ; nouvelles fiches **W02-18** (bloc secret des grottes) et **W03-18** (blocs cassable et secret du village) : ces deux mondes utilisent encore les blocs de terre de la forêt (TL06, TL09). Leçon : vérifier ce qu'un monde emprunte à la forêt dans le jeu, pas seulement les fiches. **W02-18 et W03-18 validés** du premier coup : le monde 2 n'a plus rien à générer. v2.12 : tri du § 12.17, **P14 + P15, EN41 et EN42 validés** ; Roncemère MG01 : concept et planche d'attente validés, prompts des trois planches restantes et du portrait réécrits pour son œil unique, nouvelle référence R-MG01 (31 fichiers). v2.11 : **fiches remises dans l'ordre de construction des niveaux** : dans chaque monde, les chapitres 2 à 5 sont rangés chapitre par chapitre (2 : deux ennemis et un mini-gardien ; 3 : météo et un mini-gardien ; 4 : un mini-gardien ; 5 : parallaxe et arène finale) ; la partie commune (interface, publication, bonus, tenues), qui ne bloque aucun niveau, passe après le monde 10 ; les 27 mini-gardiens à faire se demandent en une planche par ligne (quatre demandes au lieu d'une) ; ordre de génération écrit au § 4 ; **EN09 (Poupon-poulie) validé**, deux références de plus pour les concepts des mini-gardiens MG01 et MG07 (R-RONCEBULLE, R-POUPON : 30 fichiers). v2.10 : animations de MG06 refaites et validées (4 planches, une par ligne, § 12.15 du guide) : **le monde 2 n'a plus rien à générer**. v2.9 : suite du second tri (§ 12.15 du guide, 2 images de plus) : couche 4 de W02-16 et arène finale W02-17 validées ; pour le monde 2 il ne reste que la planche d'animations de MG06. v2.8 : second tri du 9 décembre (§ 12.15 du guide, 10 images de `last-assets/assets-09-12/new-series/`) : MG06 a son concept et son portrait, ses animations sont à refaire (le personnage avait changé) ; météo FX37 validée ; parallaxe W02-16, couches 1 à 3 validées, couche 4 à générer ; trois planches hors fiche écartées ; nouvelle référence R-MG06 ; les ennemis EN06 à EN08, les pièges P09 + P10 et les effets FX03 + FX04 sont en jeu (0.42.0). v2.7 : tri du 9 décembre (§ 12.14 du guide, 19 images de `last-assets/assets-09-12/`) : les grottes de cristal ont tous leurs ennemis du chapitre 1 (EN06 crabe-géode, EN07 luciole d'ombre, EN08 toupie de quartz), leurs pièges P09 + P10 et les effets FX03 + FX04 ; pour les chapitres 2 à 4, EN43, EN44 et les mini-gardiens MG04 et MG05 sont validés ; nouvelle référence R-LUCIOLE-OMBRE, à joindre au concept de MG06 ; une leçon ajoutée (sol dessiné dans une planche d'ennemi) · v2.6 : cartes C09 (îles-nuages), C10 (marais lunaire) et C11 (dunes chantantes) validées du premier coup avec la version 2 de leur prompt · v2.5 : cartes C09 à C11, version 2 des prompts anglais : positions des dix emplacements imposées et recompte demandé (le premier C09 n'en avait que neuf) · v2.4 : planches de Brindacier triées (§ 12.12 du guide) : B à J validées, E refaite avec le prompt « G03-E bis » (nouvelle référence R-BRINDACIER-VOL) : Brindacier est complet · v2.3 : Prismal complet (G02-B à G02-J validés) ; prompts anglais complets de Brindacier G03-B à G03-J · v2.2 : concepts G02-A (Prismal) et G03-A (Brindacier) validés ; références R-PRISMAL et R-BRINDACIER pour leurs planches B à J · v2.1 : chaque fiche porte en clair « ✅ DÉJÀ FAIT ET VALIDÉ » ou « ☐ À FAIRE », et la consigne 6 demande au générateur de ne jamais refaire une fiche validée · v2.0 : fichier réorganisé **par monde** pour l'objectif de 500 niveaux (guide § 8.4) : pour chaque monde, tout ce qu'il faut générer, dans l'ordre, avec un prompt complet par planche et le niveau qui en a besoin ; prompts complets des mondes 4 et 5 (jusqu'ici résumés) et des mondes 6 à 10 ; ennemis EN21 à EN60, gardiens G06 à G10, mini-gardiens MG01 à MG30, météo FX36 à FX45, pouvoirs FX31 à FX35, cœur du monde et arène finale de chaque monde · v1.9 : objectif de 500 niveaux sur dix mondes (guide § 8) : la carte globale C12 montre désormais dix contrées · v1.8 : deuxième tri de la phase 3 (§ 12.10 du guide, 31 images) : décor des grottes complet, décor du village perché complet, Éclatillon validé ; trois nouvelles références (R-VILLAGE, R-VILLAGE-FOND, R-CARTE) ; nouveaux prompts § 3.6 (cartes des mondes 2 et 3, voile de portail) ; trois leçons ajoutées · v1.7 : nouveau prompt O26, herse du rempart, pour remplacer la porte O14 du niveau 2 (§ 2.4) · v1.6 : icône d'application A03 validée, avec sa silhouette blanche pour les notifications (§ 12.9 du guide) · v1.5 : premier tri de la phase 3 (§ 12.8 du guide, 11 images des grottes de cristal) : terrain, plateformes, cristaux, portail et trois couches de parallaxe validés ; deux nouvelles références R-GROTTE et R-GROTTE-FOND ; prompts restants des grottes renforcés · v1.4 : § 2.11, treize prompts pour habiller toute l'interface (fenêtres, boutons, curseurs, barres, logo-titre) · v1.3 : la phase 2 est entièrement générée (tri du § 12.7 du guide : I02, I04, I06, I07, I08, A04, A19 image 2) · v1.2 : dossier `prompts-reference/` avec les 17 images à joindre, A12 + A14 validés, A19 corrigé (le panda ne porte la lanterne qu'à la dernière image), carte C06 retenue · v1.1 : statuts de la phase 2 mis à jour après le tri de 95 images (détail au § 12.6 du guide). Ce fichier ne contient que ce qu'il faut pour générer les images : les règles, puis un prompt complet par planche.
 
 ---
 
@@ -12,16 +12,16 @@
 > 3. **Fond** : vraie transparence (canal alpha). Ne dessine jamais un damier gris et blanc pour imiter la transparence. Exception : les effets lumineux sont demandés sur fond noir uni.
 > 4. **Jamais** de texte, de chiffres, de logo, de filigrane, d'ombre portée, de traits de vitesse, ni d'élément rappelant Mario, Sonic ou un autre jeu existant (champignon rouge à pois blancs, bloc « ? », tuyau vert, pièce dorée, anneau, étoile d'invincibilité, gant blanc).
 > 5. Pour une planche d'animation : même taille, même ligne de sol invisible et même position dans chaque case, cases bien séparées, rien de coupé.
-> 6. **Ne génère jamais une fiche marquée « ✅ DÉJÀ FAIT ET VALIDÉ »** : elle est déjà dans le jeu ou prête, son prompt n'est gardé que pour mémoire. Ne génère que les fiches marquées « ☐ À FAIRE », une à la fois, quand je te les demande.
+> 6. **Ne génère jamais une fiche marquée « ✅ DÉJÀ FAIT ET VALIDÉ »** : elle est déjà dans le jeu ou prête, son prompt n'est gardé que pour mémoire. Ne génère pas non plus une fiche marquée « ⏸ EN RÉSERVE » (chapitres 3 à 5, mis de côté). Ne génère que les fiches marquées « ☐ À FAIRE », une à la fois, quand je te les demande.
 
 ## 2. Mode d'emploi
 
-- **Organisation : l'ordre du fichier est l'ordre de génération.** Une partie par monde, dans l'ordre des mondes, puis la partie « Commun à tous les mondes » (interface, publication, bonus, tenues), qui ne bloque aucun niveau. Dans chaque monde : le chapitre 1 (niveaux 01 à 10 : décor, ennemis, pouvoir, objets, pièges, gardien, carte), puis les chapitres 2, 3, 4 et 5 l'un après l'autre (niveaux 11 à 50), chacun avec ce qu'il lui faut. Pour savoir quoi générer ensuite : la première fiche « ☐ À FAIRE » en descendant le fichier (ou la liste du § 4). La ligne **Sert à** dit quel niveau a besoin de l'image.
+- **Organisation : l'ordre du fichier est l'ordre de génération.** Une partie par monde, dans l'ordre des mondes, puis la partie « Commun à tous les mondes » (interface, publication, bonus, tenues), qui ne bloque aucun niveau. Dans chaque monde : le chapitre 1 (niveaux 01 à 10 : décor, ennemis, pouvoir, objets, pièges, gardien, carte), puis le chapitre 2 (niveaux 11 à 20 : deux ennemis et un mini-gardien). Les chapitres 3 à 5 suivent, marqués « ⏸ EN RÉSERVE » : objectif de 200 niveaux depuis le 9 décembre 2026, ils ne sont pas à générer. Pour savoir quoi générer ensuite : la première fiche « ☐ À FAIRE » en descendant le fichier (ou la liste du § 4). La ligne **Sert à** dit quel niveau a besoin de l'image.
 - **Planches en plusieurs demandes :** quand une fiche contient plusieurs blocs de texte (planche A puis B, couches de parallaxe, concept puis animations), faire une demande par bloc, dans l'ordre, en joignant chaque fois ce qui est indiqué juste au-dessus.
 
 - Joindre les images listées sous **Joindre**, dans l'ordre indiqué : les prompts parlent de « la première » et de « la seconde » image jointe. Toutes ces images sont dans le dossier `prompts-reference/`, nommées par leur code (§ 3).
 - Déposer les résultats dans `last-assets/` (ou `new-planches/`) ; ils sont vérifiés, renommés et rangés dans `references/`, puis le statut est coché ici et dans le guide.
-- **Statuts** : **☐ À FAIRE** · **◐ généré, en attente de tri** · **✅ DÉJÀ FAIT ET VALIDÉ** (ne pas regénérer ; le prompt reste à sa place pour mémoire). Dans les tableaux : « ☐ à faire » et « ✅ fait et validé ».
+- **Statuts** : **☐ À FAIRE** · **◐ généré, en attente de tri** · **⏸ EN RÉSERVE** (chapitres 3 à 5, pas à générer) · **✅ DÉJÀ FAIT ET VALIDÉ** (ne pas regénérer ; le prompt reste à sa place pour mémoire). Dans les tableaux : « ☐ à faire » et « ✅ fait et validé ».
 - Sur un site autre que ChatGPT (OpenArt, Lumina…), traduire le prompt en anglais : ces sites le suivent mieux.
 
 ### Leçons apprises (ne pas répéter les erreurs)
@@ -107,30 +107,30 @@
 
 ## 4. Tableau de bord : ce qui reste à générer
 
-Compte des fiches (une fiche = une ou plusieurs demandes) : « Validées » = ✅ déjà fait et validé ; « À faire » = ☐. Le chapitre 1 d'un monde est ce qu'il faut pour ses niveaux 01 à 10 ; les chapitres 2 à 5 pour ses niveaux 11 à 50.
+Compte des fiches (une fiche = une ou plusieurs demandes) : « Validées » = ✅ déjà fait et validé ; « À faire » = ☐ ; « En réserve » = ⏸, fiches des chapitres 3 à 5 mises de côté (objectif de 200 niveaux, 9 déc. 2026) et à ne pas générer. Le chapitre 1 d'un monde est ce qu'il faut pour ses niveaux 01 à 10, le chapitre 2 pour ses niveaux 11 à 20.
 
-| Monde | Validées | À faire, chapitre 1 | À faire, chapitres 2 à 5 |
-|---|---|---|---|
-| Monde 1 — Forêt des lucioles (W01) | 54 | 0 | 0 |
-| Monde 2 — Grottes de cristal (W02) | 26 | 0 | 0 |
-| Monde 3 — Village perché (W03) | 23 | 0 | 0 |
-| Monde 4 — Îles-nuages (W04) | 1 | 19 | 8 |
-| Monde 5 — Marais lunaire (W05) | 1 | 17 | 8 |
-| Monde 6 — Dunes chantantes (W06) | 1 | 18 | 8 |
-| Monde 7 — Cimes de givre (W07) | 1 | 18 | 8 |
-| Monde 8 — Lagune des coraux (W08) | 1 | 18 | 8 |
-| Monde 9 — Forges endormies (W09) | 1 | 18 | 8 |
-| Monde 10 — Sanctuaire des lanternes perdues (W10) | 1 | 18 | 8 |
-| Commun (interface, publication, bonus, tenues) | 2 | 25 | — |
+| Monde | Validées | À faire, chapitre 1 | À faire, chapitre 2 | En réserve, chapitres 3 à 5 |
+|---|---|---|---|---|
+| Monde 1 — Forêt des lucioles (W01) | 54 | 0 | 0 | 0 |
+| Monde 2 — Grottes de cristal (W02) | 26 | 0 | 0 | 0 |
+| Monde 3 — Village perché (W03) | 24 | 0 | 0 | 0 |
+| Monde 4 — Îles-nuages (W04) | 1 | 19 | 3 | 5 |
+| Monde 5 — Marais lunaire (W05) | 1 | 17 | 3 | 5 |
+| Monde 6 — Dunes chantantes (W06) | 1 | 18 | 3 | 5 |
+| Monde 7 — Cimes de givre (W07) | 1 | 18 | 3 | 5 |
+| Monde 8 — Lagune des coraux (W08) | 1 | 18 | 3 | 5 |
+| Monde 9 — Forges endormies (W09) | 1 | 18 | 3 | 5 |
+| Monde 10 — Sanctuaire des lanternes perdues (W10) | 1 | 18 | 3 | 5 |
+| Commun (interface, publication, bonus, tenues) | 2 | 25 | — | — |
 
 ### Ordre de génération : ce qu'il faut pour que tous les niveaux d'un monde soient faisables
 
 L'ordre est celui du fichier. Dans un monde, chaque chapitre demande ses images avant que ses dix niveaux puissent être construits.
 
-1. **Monde 1 — Forêt des lucioles** : plus rien à générer, les 50 niveaux ont leurs images.
+1. **Monde 1 — Forêt des lucioles** : plus rien à générer, ses 20 niveaux ont leurs images (et ceux des chapitres 3 à 5 aussi, en réserve).
 2. **Monde 2 — Grottes de cristal** : plus rien à générer (W02-07, W02-18 et le voile de portail FX30 validés ; reste à les découper et à les mettre en jeu à la place des images de la forêt).
 3. **Monde 3 — Village perché** : plus rien à générer (tri du 9 décembre, guide § 12.19).
-4. **Mondes 4 à 10**, l'un après l'autre : tout le chapitre 1 dans l'ordre du fichier (décor, ennemis, pouvoir et pièges, gardien ; la carte est déjà validée pour les mondes 4 à 10), puis les chapitres 2 à 5.
+4. **Mondes 4 à 10**, l'un après l'autre : tout le chapitre 1 dans l'ordre du fichier (décor, ennemis, pouvoir et pièges, gardien ; la carte est déjà validée pour les mondes 4 à 10), puis le chapitre 2 (deux ennemis et un mini-gardien). Les chapitres 3 à 5 sont en réserve.
 5. **Commun** (interface, publication, bonus, tenues ; le voile de portail FX30 est validé) : ne bloque aucun niveau, à la fin du fichier.
 
 Les mondes 1, 2 et 3 n'ont plus rien à générer : la suite commence au monde 4.
@@ -573,9 +573,9 @@ La première image jointe montre le héros de mon jeu, un petit panda roux en pe
 L'image jointe est le terrain de mon jeu de plateforme 2D, vu strictement de profil ; reprends sa matière et son échelle. Ligne 1 : un mur de terre et de pierre de la hauteur d'un panda (environ une tuile de large) en trois états au même endroit : intact, fissuré avec des fissures ambre bien visibles, et six débris séparés. Ligne 2 : une trappe de bois horizontale à ferrures de bronze, encastrée dans le sol, en 6 images : fermée, 4 images d'ouverture vers le bas, ouverte. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
 ```
 
-## 1.3 Chapitres 2 à 5 (W01-11 à W01-50)
+## 1.3 Chapitre 2 (W01-11 à W01-20), puis chapitres 3 à 5 en réserve
 
-> Les chapitres 2 (crépuscule) et 4 (nuit) n'ont pas de décor à eux : le jeu teinte le décor de jour (guide § 8.4). Il faut deux ennemis de plus, trois mini-gardiens, la météo du chapitre 3 et le décor du cœur du monde pour le chapitre 5.
+> **Objectif de 200 niveaux** (9 déc. 2026, guide § 8.4) : seul le **chapitre 2** est à faire, avec deux ennemis de plus et un mini-gardien ; son crépuscule est une teinte du décor de jour, faite par le jeu. Les **chapitres 3 à 5** (météo, deux autres mini-gardiens, cœur du monde et arène finale) sont **en réserve** pour une extension éventuelle : leurs fiches restent plus bas, marquées « ⏸ EN RÉSERVE », à ne pas générer.
 
 Un mini-gardien se génère en six demandes, dans cet ordre : A concept, puis quatre planches d'animations d'une seule ligne chacune (B attente, D avertissement, E action, I apaisement), puis J portrait. Une planche par ligne : demandées toutes ensemble sur une seule image, les 18 poses reviennent avec un autre personnage (MG06, guide § 12.15). Deux fois la taille du panda environ.
 
@@ -635,6 +635,8 @@ L'image jointe est le concept de Roncemère, un mini-gardien de mon jeu de plate
 ```text
 L'image jointe est le concept de Roncemère, un mini-gardien de mon jeu de plateforme 2D. Garde exactement ce personnage et son rendu. Crée un grand portrait amical, vue de face, cadré serré sur le haut de la boule, apaisé : son œil unique à demi fermé, plissé de contentement par les feuilles qui l'entourent. Un seul œil, pas de bouche. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
 ```
+
+> ⏸ **En réserve : chapitres 3 à 5.** Objectif ramené à 200 niveaux le 9 décembre 2026 (guide § 8.4) : ces fiches ne sont **pas à générer** pour l'instant. Elles serviront si une extension ajoute un jour les chapitres 3 à 5. Les fiches « ✅ » de cette partie sont validées et gardées dans `references/`, non découpées.
 
 ### Chapitre 3 (W01-21 à W01-30) — météo, un mini-gardien
 
@@ -927,14 +929,14 @@ L'arène (W02-15) est déjà validée : voir le décor du chapitre 1 plus haut.
 
 ### G02-A — Prismal, concept · ✅ DÉJÀ FAIT ET VALIDÉ
 **Résultat (tri du 8 déc. 2026, § 12.11 du guide) :** `06-ennemis/G02_prismal_concept_v2.png`, devenu la référence R-PRISMAL. Généré avec la version anglaise du prompt, en joignant R-PANDA, R-SYLVANDRE puis le kit du monde.
-**Sert à :** W02-10 (première rencontre) et W02-50 (apaisement final)
+**Sert à :** W02-10 (rencontre et apaisement)
 **Joindre :** R-PANDA, puis R-ENNEMI-1
 ```text
 La première image jointe montre le héros de mon jeu de plateforme 2D, un petit panda roux en peluche ; la seconde montre un ennemi escargot de mousse. Sers-t'en uniquement comme références d'échelle et de rendu 3D doux, peluche et feutré, avec une lumière venant du haut à gauche ; ne dessine ni le panda ni l'escargot, et ignore leur fond. Crée le gardien du monde des grottes de cristal, Prismal : un grand lézard-géode aux plaques minérales violettes et turquoise, une queue de cristaux, des yeux prismatiques, un cœur de cristal éteint dans la poitrine, environ trois fois plus haut que le panda roux. Désorienté et triste plutôt que méchant, doux et lisible. Montre trois vues côte à côte à la même échelle, posées sur la même ligne de sol invisible : de face, de profil strict tourné vers la droite, et de trois quarts. Aucune lueur ni effet lumineux dessiné hors de son corps. Aucune ressemblance avec un personnage de Nintendo ou de Sega. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
 ```
 
 ### G02-B à G02-J — Prismal, animations · ✅ DÉJÀ FAIT ET VALIDÉ (une planche par ligne)
-**Sert à :** W02-10 (première rencontre) et W02-50 (apaisement final)
+**Sert à :** W02-10 (rencontre et apaisement)
 **Joindre :** R-PRISMAL (le concept G02-A validé). Remplacer `[PLANCHE]` par le texte de la ligne (pour J, remplacer aussi « Vu strictement de profil… grille régulière » par « Vue de face »).
 
 | Planche | `[PLANCHE]` | Statut |
@@ -956,15 +958,15 @@ L'image jointe est le concept de Prismal, un gardien de mon jeu de plateforme 2D
 ### C07 — Carte des grottes de cristal · ✅ DÉJÀ FAIT ET VALIDÉ
 > ✅ **Déjà fait et validé — ne pas regénérer.** Le prompt est gardé pour mémoire, au cas où il faudrait refaire la planche.
 **Résultat (8 déc. 2026) :** `02-objets-decors-ui/C07_carte-grottes_16x9_v2.png`, en jeu depuis la 0.15.1 (dix dalles rondes, la dixième dans la géode, même tracé que C06).
-**Sert à :** carte du monde 2 (les dix niveaux d'un chapitre ; le jeu la teinte pour les chapitres 2 à 5)
+**Sert à :** carte du monde 2 (les dix niveaux d'un chapitre ; le jeu la teinte pour le chapitre 2)
 **Joindre :** R-CARTE, puis R-GROTTE-FOND
 ```text
 La première image jointe est la carte du premier monde de mon jeu de plateforme 2D : reprends exactement son principe (vue de haut légèrement inclinée, un sentier sinueux de gauche à droite, dix emplacements ronds et vides le long du sentier, format paysage 16:9, style peint doux), sans recopier sa forêt. La seconde image donne les couleurs et les matières du monde des grottes de cristal. Crée la carte illustrée de ce monde : une immense caverne vue de haut, un sentier de pierre claire qui serpente entre des amas de cristaux et des bassins d'eau turquoise, dix emplacements ronds et vides en pierre, bien espacés, le dixième étant l'intérieur d'une grande géode ouverte. Laisse le quart bas de l'image plus calme, sans emplacement. Aucune lanterne, aucune lueur ambre, aucune plante verte, aucun champignon. Aucun numéro, aucun texte, aucun personnage, aucun logo.
 ```
 
-## 2.5 Chapitres 2 à 5 (W02-11 à W02-50)
+## 2.5 Chapitre 2 (W02-11 à W02-20), puis chapitres 3 à 5 en réserve
 
-> Les chapitres 2 (crépuscule) et 4 (nuit) n'ont pas de décor à eux : le jeu teinte le décor de jour (guide § 8.4). Il faut deux ennemis de plus, trois mini-gardiens, la météo du chapitre 3 et le décor du cœur du monde pour le chapitre 5.
+> **Objectif de 200 niveaux** (9 déc. 2026, guide § 8.4) : seul le **chapitre 2** est à faire, avec deux ennemis de plus et un mini-gardien ; son crépuscule est une teinte du décor de jour, faite par le jeu. Les **chapitres 3 à 5** (météo, deux autres mini-gardiens, cœur du monde et arène finale) sont **en réserve** pour une extension éventuelle : leurs fiches restent plus bas, marquées « ⏸ EN RÉSERVE », à ne pas générer.
 
 Un mini-gardien se génère en six demandes, dans cet ordre : A concept, puis quatre planches d'animations d'une seule ligne chacune (B attente, D avertissement, E action, I apaisement), puis J portrait. Une planche par ligne : demandées toutes ensemble sur une seule image, les 18 poses reviennent avec un autre personnage (MG06, guide § 12.15). Deux fois la taille du panda environ.
 
@@ -1012,6 +1014,8 @@ L'image jointe est le concept de Crabe-géode royal, un mini-gardien de mon jeu 
 ```text
 L'image jointe est le concept de Crabe-géode royal, un mini-gardien de mon jeu de plateforme 2D. Garde exactement ce personnage et son rendu. Crée un grand portrait amical et souriant, tête et épaules, vue de face, apaisé. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
 ```
+
+> ⏸ **En réserve : chapitres 3 à 5.** Objectif ramené à 200 niveaux le 9 décembre 2026 (guide § 8.4) : ces fiches ne sont **pas à générer** pour l'instant. Elles serviront si une extension ajoute un jour les chapitres 3 à 5. Les fiches « ✅ » de cette partie sont validées et gardées dans `references/`, non découpées.
 
 ### Chapitre 3 (W02-21 à W02-30) — météo, un mini-gardien
 
@@ -1237,7 +1241,7 @@ L'arène (W03-15) est déjà validée : voir le décor du chapitre 1 plus haut.
 
 ### G03-A — Brindacier, concept · ✅ DÉJÀ FAIT ET VALIDÉ
 **Résultat (tri du 8 déc. 2026, § 12.11 du guide) :** `06-ennemis/G03_brindacier_concept_v2.png`, devenu la référence R-BRINDACIER. Généré avec la version anglaise du prompt, en joignant R-PANDA, R-SYLVANDRE puis le kit du monde.
-**Sert à :** W03-10 (première rencontre) et W03-50 (apaisement final)
+**Sert à :** W03-10 (rencontre et apaisement)
 **Joindre :** R-PANDA, puis R-ENNEMI-1
 ```text
 La première image jointe montre le héros de mon jeu de plateforme 2D, un petit panda roux en peluche ; la seconde montre un ennemi escargot de mousse. Sers-t'en uniquement comme références d'échelle et de rendu 3D doux, peluche et feutré, avec une lumière venant du haut à gauche ; ne dessine ni le panda ni l'escargot, et ignore leur fond. Crée le gardien du monde du village perché, Brindacier : un automate de bois miel et de laiton aux ailes de toile tendue, aux engrenages visibles, à tête de chouette mécanique, avec un cœur-lanterne éteint dans la poitrine, environ trois fois plus haut que le panda roux. Désorienté et triste plutôt que méchant, doux et lisible. Montre trois vues côte à côte à la même échelle, posées sur la même ligne de sol invisible : de face, de profil strict tourné vers la droite, et de trois quarts. Aucune lueur ni effet lumineux dessiné hors de son corps. Aucune ressemblance avec un personnage de Nintendo ou de Sega. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
@@ -1245,7 +1249,7 @@ La première image jointe montre le héros de mon jeu de plateforme 2D, un petit
 
 ### G03-B à G03-J — Brindacier, animations · ✅ DÉJÀ FAIT ET VALIDÉ (une planche par ligne)
 **Résultat (tri du 8 déc. 2026, § 12.12 du guide) :** les neuf planches B à J sont validées, rangées dans `06-ennemis/` sous `G03-{lettre}_brindacier_…_v2` ; ne pas les refaire. E a été refaite avec le prompt « G03-E bis » plus bas (le premier essai montrait un vol de trois quarts, le regard tourné vers nous).
-**Sert à :** W03-10 (première rencontre) et W03-50 (apaisement final)
+**Sert à :** W03-10 (rencontre et apaisement)
 **Joindre :** R-BRINDACIER (le concept G03-A validé). Remplacer `[PLANCHE]` par le texte de la ligne (pour J, remplacer aussi « Vu strictement de profil… grille régulière » par « Vue de face »).
 
 | Planche | `[PLANCHE]` | Statut |
@@ -1303,15 +1307,15 @@ La première image jointe est la carte du premier monde de mon jeu de plateforme
 ```
 
 **Prompt d'origine (gardé pour mémoire) — joindre :** R-CARTE, puis R-VILLAGE-FOND
-**Sert à :** carte du monde 3 (les dix niveaux d'un chapitre ; le jeu la teinte pour les chapitres 2 à 5)
+**Sert à :** carte du monde 3 (les dix niveaux d'un chapitre ; le jeu la teinte pour le chapitre 2)
 **Joindre :** R-CARTE, puis R-VILLAGE-FOND
 ```text
 La première image jointe est la carte du premier monde de mon jeu de plateforme 2D : reprends exactement son principe (vue de haut légèrement inclinée, un sentier sinueux de gauche à droite, dix emplacements ronds et vides le long du sentier, format paysage 16:9, style peint doux), sans recopier sa forêt. La seconde image donne les couleurs et les matières du monde du village perché. Crée la carte illustrée de ce monde : la cime d'arbres géants vue de haut, des passerelles de planches et de cordes qui relient dix plateformes rondes de bois, vides, bien espacées, la dixième étant un grand atelier circulaire à engrenages de laiton au sommet du plus grand arbre. Laisse le quart bas de l'image plus calme, sans emplacement. Toits de bardeaux cuivre, fanions pêche unis, aucun violet, aucun bleu vif. Aucun numéro, aucun texte, aucun personnage, aucun logo.
 ```
 
-## 3.5 Chapitres 2 à 5 (W03-11 à W03-50)
+## 3.5 Chapitre 2 (W03-11 à W03-20), puis chapitres 3 à 5 en réserve
 
-> Les chapitres 2 (crépuscule) et 4 (nuit) n'ont pas de décor à eux : le jeu teinte le décor de jour (guide § 8.4). Il faut deux ennemis de plus, trois mini-gardiens, la météo du chapitre 3 et le décor du cœur du monde pour le chapitre 5.
+> **Objectif de 200 niveaux** (9 déc. 2026, guide § 8.4) : seul le **chapitre 2** est à faire, avec deux ennemis de plus et un mini-gardien ; son crépuscule est une teinte du décor de jour, faite par le jeu. Les **chapitres 3 à 5** (météo, deux autres mini-gardiens, cœur du monde et arène finale) sont **en réserve** pour une extension éventuelle : leurs fiches restent plus bas, marquées « ⏸ EN RÉSERVE », à ne pas générer.
 
 Un mini-gardien se génère en six demandes, dans cet ordre : A concept, puis quatre planches d'animations d'une seule ligne chacune (B attente, D avertissement, E action, I apaisement), puis J portrait. Une planche par ligne : demandées toutes ensemble sur une seule image, les 18 poses reviennent avec un autre personnage (MG06, guide § 12.15). Deux fois la taille du panda environ.
 
@@ -1374,6 +1378,8 @@ L'image jointe est le concept de Grand Poupon-poulie, un mini-gardien de mon jeu
 ```text
 L'image jointe est le concept de Grand Poupon-poulie, un mini-gardien de mon jeu de plateforme 2D. Garde exactement ce personnage et son rendu. Crée un grand portrait amical et souriant, tête et épaules, vue de face, apaisé. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
 ```
+
+> ⏸ **En réserve : chapitres 3 à 5.** Objectif ramené à 200 niveaux le 9 décembre 2026 (guide § 8.4) : ces fiches ne sont **pas à générer** pour l'instant. Elles serviront si une extension ajoute un jour les chapitres 3 à 5. Les fiches « ✅ » de cette partie sont validées et gardées dans `references/`, non découpées.
 
 ### Chapitre 3 (W03-21 à W03-30) — météo, un mini-gardien
 
@@ -1693,14 +1699,14 @@ L'image jointe est une couche de fond déjà validée de ce monde : reprends son
 ```
 
 ### G04-A — Nimbélis, concept · ☐ À FAIRE
-**Sert à :** W04-10 (première rencontre) et W04-50 (apaisement final)
+**Sert à :** W04-10 (rencontre et apaisement)
 **Joindre :** R-PANDA, puis R-ENNEMI-1
 ```text
 La première image jointe montre le héros de mon jeu de plateforme 2D, un petit panda roux en peluche ; la seconde montre un ennemi escargot de mousse. Sers-t'en uniquement comme références d'échelle et de rendu 3D doux, peluche et feutré, avec une lumière venant du haut à gauche ; ne dessine ni le panda ni l'escargot, et ignore leur fond. Crée le gardien du monde des îles-nuages, Nimbélis : une raie céleste immense aux nageoires de nuages, au ventre nacré, aux motifs d'aurore éteints sur le dos, environ trois fois plus haut que le panda roux. Désorienté et triste plutôt que méchant, doux et lisible. Montre trois vues côte à côte à la même échelle, posées sur la même ligne de sol invisible : de face, de profil strict tourné vers la droite, et de trois quarts. Aucune lueur ni effet lumineux dessiné hors de son corps. Aucune ressemblance avec un personnage de Nintendo ou de Sega. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
 ```
 
 ### G04-B à G04-J — Nimbélis, animations · ☐ À FAIRE (une planche par ligne)
-**Sert à :** W04-10 (première rencontre) et W04-50 (apaisement final)
+**Sert à :** W04-10 (rencontre et apaisement)
 **Joindre :** le concept G04-A validé. Remplacer `[PLANCHE]` par le texte de la ligne (pour J, remplacer aussi « Vu strictement de profil… grille régulière » par « Vue de face »).
 
 | Planche | `[PLANCHE]` | Statut |
@@ -1721,7 +1727,7 @@ L'image jointe est le concept de Nimbélis, un gardien de mon jeu de plateforme 
 
 ### C09 — Carte des îles-nuages · ✅ DÉJÀ FAIT ET VALIDÉ
 **Résultat (tri du 8 déc. 2026, § 12.13 du guide) :** `02-objets-decors-ui/C09_carte-iles-nuages_16x9_v2.png`, faite avec la « Version 2, recommandée » ci-dessous : dix emplacements aux positions demandées. Ne pas la refaire.
-**Sert à :** carte du monde 4 (les dix niveaux d'un chapitre ; le jeu la teinte pour les chapitres 2 à 5)
+**Sert à :** carte du monde 4 (les dix niveaux d'un chapitre ; le jeu la teinte pour le chapitre 2)
 **Joindre :** R-CARTE, puis R-NUAGES-FOND
 ```text
 La première image jointe est la carte du premier monde de mon jeu de plateforme 2D : reprends exactement son principe (vue de haut légèrement inclinée, un sentier sinueux de gauche à droite, dix emplacements ronds et vides le long du sentier, format paysage 16:9, style peint doux), sans recopier sa forêt. La seconde image donne les couleurs et les matières du monde des îles-nuages. Crée la carte illustrée de ce monde : un archipel d'îlots flottants vu de haut, reliés par des ponts de corde et des arches de nuage, dix îlots ronds et vides bien espacés, le dixième étant un grand îlot couronné de trois voiles immobiles. Laisse le quart bas de l'image plus calme, sans emplacement. Aucune lanterne, aucune lueur ambre, aucun rose vif. Aucun numéro, aucun texte, aucun personnage, aucun logo.
@@ -1737,9 +1743,9 @@ The attached image is the map of the third world of my 2D platformer. It shows e
 The first attached image is the map of the first world of my 2D platformer, the second is the map of its third world. Use them only for the principle, the rendering and the count: a top-down, slightly tilted view, one winding path from left to right with exactly TEN round empty spots along it, landscape 16:9, soft painted style. Do not copy their forest or their village, and ignore their colours. Create the illustrated map of the cloud-islands world, in pastel blue, soft lilac and cream: an archipelago of small floating islands seen from above, drifting over a sea of soft clouds, linked by rope bridges and arches of cloud; nine round, empty grassy islands, well spaced, and a tenth, larger island crowned with three still, furled sails, on the right. No lantern, no amber glow, no bright pink. Count them: ten in all, nine small spots and the large tenth one at the right end. The path starts near the left edge, with no fork and no loop. Keep the bottom quarter of the image calmer, with no spot. No numbers, no text, no characters, no logo.
 ```
 
-## 4.5 Chapitres 2 à 5 (W04-11 à W04-50)
+## 4.5 Chapitre 2 (W04-11 à W04-20), puis chapitres 3 à 5 en réserve
 
-> Les chapitres 2 (crépuscule) et 4 (nuit) n'ont pas de décor à eux : le jeu teinte le décor de jour (guide § 8.4). Il faut deux ennemis de plus, trois mini-gardiens, la météo du chapitre 3 et le décor du cœur du monde pour le chapitre 5.
+> **Objectif de 200 niveaux** (9 déc. 2026, guide § 8.4) : seul le **chapitre 2** est à faire, avec deux ennemis de plus et un mini-gardien ; son crépuscule est une teinte du décor de jour, faite par le jeu. Les **chapitres 3 à 5** (météo, deux autres mini-gardiens, cœur du monde et arène finale) sont **en réserve** pour une extension éventuelle : leurs fiches restent plus bas, marquées « ⏸ EN RÉSERVE », à ne pas générer.
 
 Un mini-gardien se génère en six demandes, dans cet ordre : A concept, puis quatre planches d'animations d'une seule ligne chacune (B attente, D avertissement, E action, I apaisement), puis J portrait. Une planche par ligne : demandées toutes ensemble sur une seule image, les 18 poses reviennent avec un autre personnage (MG06, guide § 12.15). Deux fois la taille du panda environ.
 
@@ -1795,16 +1801,18 @@ L'image jointe est le concept de Grande méduse de nuage, un mini-gardien de mon
 L'image jointe est le concept de Grande méduse de nuage, un mini-gardien de mon jeu de plateforme 2D. Garde exactement ce personnage et son rendu. Crée un grand portrait amical et souriant, tête et épaules, vue de face, apaisé. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
 ```
 
+> ⏸ **En réserve : chapitres 3 à 5.** Objectif ramené à 200 niveaux le 9 décembre 2026 (guide § 8.4) : ces fiches ne sont **pas à générer** pour l'instant. Elles serviront si une extension ajoute un jour les chapitres 3 à 5. Les fiches « ✅ » de cette partie sont validées et gardées dans `references/`, non découpées.
+
 ### Chapitre 3 (W04-21 à W04-30) — météo, un mini-gardien
 
-#### FX39 — Météo du monde 4 · ☐ À FAIRE
+#### FX39 — Météo du monde 4 · ⏸ EN RÉSERVE
 **Sert à :** chapitre 3 (W04-21 à W04-30)
 **Joindre :** R-FX
 ```text
 L'image jointe montre des effets de mon jeu de plateforme 2D sur fond noir ; sers-t'en comme référence de style, sans recopier ses images. Pour la météo du monde des îles-nuages, sur un fond noir uni parfait, sans aucun dégradé, quatre lignes de six petits sprites isolés et bien séparés, chacun entier : ligne 1 : gouttes de pluie fine ; ligne 2 : flocons de nuage cotonneux ; ligne 3 : traits de vent courbes lilas ; ligne 4 : petites plumes blanches. Pas de flash, pas de texte, pas de logo.
 ```
 
-#### MG11 — Bélier d'orage · A ☐ · B ☐ · D ☐ · E ☐ · I ☐ · J ☐ · ☐ À FAIRE
+#### MG11 — Bélier d'orage · A ☐ · B ☐ · D ☐ · E ☐ · I ☐ · J ☐ · ⏸ EN RÉSERVE
 **Sert à :** fin du chapitre 3 (W04-30)
 **Concept — joindre :** R-PANDA, puis R-ENNEMI-1
 ```text
@@ -1834,7 +1842,7 @@ L'image jointe est le concept de Bélier d'orage, un mini-gardien de mon jeu de 
 
 ### Chapitre 4 (W04-31 à W04-40) — nuit : un mini-gardien
 
-#### MG12 — Baleineau de brume · A ☐ · B ☐ · D ☐ · E ☐ · I ☐ · J ☐ · ☐ À FAIRE
+#### MG12 — Baleineau de brume · A ☐ · B ☐ · D ☐ · E ☐ · I ☐ · J ☐ · ⏸ EN RÉSERVE
 **Sert à :** fin du chapitre 4 (W04-40)
 **Concept — joindre :** R-PANDA, puis R-ENNEMI-1
 ```text
@@ -1864,7 +1872,7 @@ L'image jointe est le concept de Baleineau de brume, un mini-gardien de mon jeu 
 
 ### Chapitre 5 (W04-41 à W04-50) — cœur du monde : parallaxe, arène finale
 
-#### W04-16 — Parallaxe du cœur du monde (4 images séparées) · ☐ À FAIRE
+#### W04-16 — Parallaxe du cœur du monde (4 images séparées) · ⏸ EN RÉSERVE
 **Sert à :** chapitre 5 (W04-41 à W04-50)
 **Joindre :** R-NUAGES-FOND (couleurs et matières du monde)
 Une couche par demande ; refuser un panorama complet ou une couche percée de trous.
@@ -1885,7 +1893,7 @@ Pour mon jeu de plateforme 2D, crée UNE seule couche de décor de fond pour le 
 Pour mon jeu de plateforme 2D, crée UNE seule couche de décor de fond pour le défilement en parallaxe du monde des îles-nuages, format paysage très large (au moins 2048 × 1152) : colonnes de nuage et rubans d'aurore espacés. Tout ce qui est au-dessus des éléments est transparent. Les bords gauche et droit se raccordent sans couture pour être répétés horizontalement. Style peint doux, couleurs bleu pastel, lilas, crème, contraste réduit pour que l'action reste lisible. Une seule couche : pas de panorama complet, pas de trous transparents dans la masse. Aucun sol jouable, aucun personnage. Aucune lanterne, aucune lueur ambre, aucun rose vif. Vrai fond transparent (canal alpha) sauf pour le ciel, pas de damier dessiné, pas de texte, pas de logo.
 ```
 
-#### W04-17 — Arène finale du grand gardien · ☐ À FAIRE
+#### W04-17 — Arène finale du grand gardien · ⏸ EN RÉSERVE
 **Sert à :** W04-50
 **Joindre :** R-NUAGES-FOND
 ```text
@@ -2044,14 +2052,14 @@ L'image jointe est une couche de fond déjà validée de ce monde : reprends son
 ```
 
 ### G05-A — Sélunacre, concept · ☐ À FAIRE
-**Sert à :** W05-10 (première rencontre) et W05-50 (apaisement final)
+**Sert à :** W05-10 (rencontre et apaisement)
 **Joindre :** R-PANDA, puis R-ENNEMI-1
 ```text
 La première image jointe montre le héros de mon jeu de plateforme 2D, un petit panda roux en peluche ; la seconde montre un ennemi escargot de mousse. Sers-t'en uniquement comme références d'échelle et de rendu 3D doux, peluche et feutré, avec une lumière venant du haut à gauche ; ne dessine ni le panda ni l'escargot, et ignore leur fond. Crée le gardien du monde du marais lunaire, Sélunacre : un grand amphibien lunaire à carapace de nacre, un croissant de lune terne sur le front, des reflets argentés, environ trois fois plus haut que le panda roux. Désorienté et triste plutôt que méchant, doux et lisible. Montre trois vues côte à côte à la même échelle, posées sur la même ligne de sol invisible : de face, de profil strict tourné vers la droite, et de trois quarts. Aucune lueur ni effet lumineux dessiné hors de son corps. Aucune ressemblance avec un personnage de Nintendo ou de Sega. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
 ```
 
 ### G05-B à G05-J — Sélunacre, animations · ☐ À FAIRE (une planche par ligne)
-**Sert à :** W05-10 (première rencontre) et W05-50 (apaisement final)
+**Sert à :** W05-10 (rencontre et apaisement)
 **Joindre :** le concept G05-A validé. Remplacer `[PLANCHE]` par le texte de la ligne (pour J, remplacer aussi « Vu strictement de profil… grille régulière » par « Vue de face »).
 
 | Planche | `[PLANCHE]` | Statut |
@@ -2072,7 +2080,7 @@ L'image jointe est le concept de Sélunacre, un gardien de mon jeu de plateforme
 
 ### C10 — Carte du marais lunaire · ✅ DÉJÀ FAIT ET VALIDÉ
 **Résultat (tri du 8 déc. 2026, § 12.13 du guide) :** `02-objets-decors-ui/C10_carte-marais-lunaire_16x9_v2.png`, faite avec la « Version 2, recommandée » ci-dessous : dix emplacements aux positions demandées (six socles autour de la source au lieu de cinq, simple décor). Ne pas la refaire.
-**Sert à :** carte du monde 5 (les dix niveaux d'un chapitre ; le jeu la teinte pour les chapitres 2 à 5)
+**Sert à :** carte du monde 5 (les dix niveaux d'un chapitre ; le jeu la teinte pour le chapitre 2)
 **Joindre :** R-CARTE, puis R-MARAIS-FOND
 ```text
 La première image jointe est la carte du premier monde de mon jeu de plateforme 2D : reprends exactement son principe (vue de haut légèrement inclinée, un sentier sinueux de gauche à droite, dix emplacements ronds et vides le long du sentier, format paysage 16:9, style peint doux), sans recopier sa forêt. La seconde image donne les couleurs et les matières du monde du marais lunaire. Crée la carte illustrée de ce monde : un marais vu de haut, des passerelles de bois et des pierres de gué relient dix îlots ronds et vides bien espacés, le dixième étant une source de nacre entourée de cinq socles. Laisse le quart bas de l'image plus calme, sans emplacement. Aucune lanterne allumée, aucune lueur ambre, aucun rose. Aucun numéro, aucun texte, aucun personnage, aucun logo.
@@ -2088,9 +2096,9 @@ The attached image is the map of the third world of my 2D platformer. It shows e
 The first attached image is the map of the first world of my 2D platformer, the second is the map of its third world. Use them only for the principle, the rendering and the count: a top-down, slightly tilted view, one winding path from left to right with exactly TEN round empty spots along it, landscape 16:9, soft painted style. Do not copy their forest or their village, and ignore their colours. Create the illustrated map of the moonlit-marsh world, in night blue, water green and silver: a calm marsh seen from above under soft moonlight, with reeds, water lilies and misty pools; wooden boardwalks and stepping stones link nine round, empty little islands, well spaced, and a tenth, larger one on the right: a mother-of-pearl spring surrounded by five stone pedestals. No lit lantern, no amber glow, no pink. Count them: ten in all, nine small spots and the large tenth one at the right end. The path starts near the left edge, with no fork and no loop. Keep the bottom quarter of the image calmer, with no spot. No numbers, no text, no characters, no logo.
 ```
 
-## 5.5 Chapitres 2 à 5 (W05-11 à W05-50)
+## 5.5 Chapitre 2 (W05-11 à W05-20), puis chapitres 3 à 5 en réserve
 
-> Les chapitres 2 (crépuscule) et 4 (nuit) n'ont pas de décor à eux : le jeu teinte le décor de jour (guide § 8.4). Il faut deux ennemis de plus, trois mini-gardiens, la météo du chapitre 3 et le décor du cœur du monde pour le chapitre 5.
+> **Objectif de 200 niveaux** (9 déc. 2026, guide § 8.4) : seul le **chapitre 2** est à faire, avec deux ennemis de plus et un mini-gardien ; son crépuscule est une teinte du décor de jour, faite par le jeu. Les **chapitres 3 à 5** (météo, deux autres mini-gardiens, cœur du monde et arène finale) sont **en réserve** pour une extension éventuelle : leurs fiches restent plus bas, marquées « ⏸ EN RÉSERVE », à ne pas générer.
 
 Un mini-gardien se génère en six demandes, dans cet ordre : A concept, puis quatre planches d'animations d'une seule ligne chacune (B attente, D avertissement, E action, I apaisement), puis J portrait. Une planche par ligne : demandées toutes ensemble sur une seule image, les 18 poses reviennent avec un autre personnage (MG06, guide § 12.15). Deux fois la taille du panda environ.
 
@@ -2146,16 +2154,18 @@ L'image jointe est le concept de Grenouille de nacre géante, un mini-gardien de
 L'image jointe est le concept de Grenouille de nacre géante, un mini-gardien de mon jeu de plateforme 2D. Garde exactement ce personnage et son rendu. Crée un grand portrait amical et souriant, tête et épaules, vue de face, apaisé. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
 ```
 
+> ⏸ **En réserve : chapitres 3 à 5.** Objectif ramené à 200 niveaux le 9 décembre 2026 (guide § 8.4) : ces fiches ne sont **pas à générer** pour l'instant. Elles serviront si une extension ajoute un jour les chapitres 3 à 5. Les fiches « ✅ » de cette partie sont validées et gardées dans `references/`, non découpées.
+
 ### Chapitre 3 (W05-21 à W05-30) — météo, un mini-gardien
 
-#### FX40 — Météo du monde 5 · ☐ À FAIRE
+#### FX40 — Météo du monde 5 · ⏸ EN RÉSERVE
 **Sert à :** chapitre 3 (W05-21 à W05-30)
 **Joindre :** R-FX
 ```text
 L'image jointe montre des effets de mon jeu de plateforme 2D sur fond noir ; sers-t'en comme référence de style, sans recopier ses images. Pour la météo du monde du marais lunaire, sur un fond noir uni parfait, sans aucun dégradé, quatre lignes de six petits sprites isolés et bien séparés, chacun entier : ligne 1 : nappes de brume basse ; ligne 2 : gouttes de pluie argentée ; ligne 3 : ronds dans l'eau ; ligne 4 : grains de pollen argenté. Pas de flash, pas de texte, pas de logo.
 ```
 
-#### MG14 — Héron de brume · A ☐ · B ☐ · D ☐ · E ☐ · I ☐ · J ☐ · ☐ À FAIRE
+#### MG14 — Héron de brume · A ☐ · B ☐ · D ☐ · E ☐ · I ☐ · J ☐ · ⏸ EN RÉSERVE
 **Sert à :** fin du chapitre 3 (W05-30)
 **Concept — joindre :** R-PANDA, puis R-ENNEMI-1
 ```text
@@ -2185,7 +2195,7 @@ L'image jointe est le concept de Héron de brume, un mini-gardien de mon jeu de 
 
 ### Chapitre 4 (W05-31 à W05-40) — nuit : un mini-gardien
 
-#### MG15 — Anguille d'ombre · A ☐ · B ☐ · D ☐ · E ☐ · I ☐ · J ☐ · ☐ À FAIRE
+#### MG15 — Anguille d'ombre · A ☐ · B ☐ · D ☐ · E ☐ · I ☐ · J ☐ · ⏸ EN RÉSERVE
 **Sert à :** fin du chapitre 4 (W05-40)
 **Concept — joindre :** R-PANDA, puis R-ENNEMI-1
 ```text
@@ -2215,7 +2225,7 @@ L'image jointe est le concept de Anguille d'ombre, un mini-gardien de mon jeu de
 
 ### Chapitre 5 (W05-41 à W05-50) — cœur du monde : parallaxe, arène finale
 
-#### W05-16 — Parallaxe du cœur du monde (4 images séparées) · ☐ À FAIRE
+#### W05-16 — Parallaxe du cœur du monde (4 images séparées) · ⏸ EN RÉSERVE
 **Sert à :** chapitre 5 (W05-41 à W05-50)
 **Joindre :** R-MARAIS-FOND (couleurs et matières du monde)
 Une couche par demande ; refuser un panorama complet ou une couche percée de trous.
@@ -2236,7 +2246,7 @@ Pour mon jeu de plateforme 2D, crée UNE seule couche de décor de fond pour le 
 Pour mon jeu de plateforme 2D, crée UNE seule couche de décor de fond pour le défilement en parallaxe du monde du marais lunaire, format paysage très large (au moins 2048 × 1152) : saules aux feuilles argentées espacés. Tout ce qui est au-dessus des éléments est transparent. Les bords gauche et droit se raccordent sans couture pour être répétés horizontalement. Style peint doux, couleurs bleu nuit, vert d'eau, argent, contraste réduit pour que l'action reste lisible. Une seule couche : pas de panorama complet, pas de trous transparents dans la masse. Aucun sol jouable, aucun personnage. Aucune lanterne allumée, aucune lueur ambre, aucun rose. Vrai fond transparent (canal alpha) sauf pour le ciel, pas de damier dessiné, pas de texte, pas de logo.
 ```
 
-#### W05-17 — Arène finale du grand gardien · ☐ À FAIRE
+#### W05-17 — Arène finale du grand gardien · ⏸ EN RÉSERVE
 **Sert à :** W05-50
 **Joindre :** R-MARAIS-FOND
 ```text
@@ -2380,7 +2390,7 @@ L'image jointe montre des effets lumineux de mon jeu de plateforme 2D sur fond n
 ```
 
 ### O27 — Puits de l'oasis · ☐ À FAIRE
-**Sert à :** chapitre 1 (W06-01 à W06-10) et W06-50 (mécanisme du gardien)
+**Sert à :** chapitre 1 (W06-01 à W06-10)
 **Joindre :** R-DUNES (le kit W06-01 validé)
 ```text
 L'image jointe est le kit de terrain du monde des dunes chantantes de mon jeu de plateforme 2D : reprends ses matières, son rendu et son échelle. Vu de profil : un puits de pierre ronde en trois états au même endroit : sec et fissuré, eau qui remonte, plein d'une eau turquoise avec un petit palmier en fleur à côté. Le sable reste jaune pâle et ocre, jamais ambre lumineux ; aucune lanterne allumée, aucun rose, aucun violet. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
@@ -2403,14 +2413,14 @@ L'image jointe est une couche de fond déjà validée de ce monde : reprends son
 ```
 
 ### G06-A — Dunaroc, concept · ☐ À FAIRE
-**Sert à :** W06-10 (première rencontre) et W06-50 (apaisement final)
+**Sert à :** W06-10 (rencontre et apaisement)
 **Joindre :** R-PANDA, puis R-ENNEMI-1
 ```text
 La première image jointe montre le héros de mon jeu de plateforme 2D, un petit panda roux en peluche ; la seconde montre un ennemi escargot de mousse. Sers-t'en uniquement comme références d'échelle et de rendu 3D doux, peluche et feutré, avec une lumière venant du haut à gauche ; ne dessine ni le panda ni l'escargot, et ignore leur fond. Crée le gardien du monde des dunes chantantes, Dunaroc : une immense tortue de grès terre cuite dont la carapace couverte de dunes porte une petite oasis asséchée et deux palmiers flétris, des yeux doux et fatigués, un cœur de turquoise éteint au centre de la carapace, environ trois fois plus haut que le panda roux. Désorienté et triste plutôt que méchant, doux et lisible. Montre trois vues côte à côte à la même échelle, posées sur la même ligne de sol invisible : de face, de profil strict tourné vers la droite, et de trois quarts. Aucune lueur ni effet lumineux dessiné hors de son corps. Aucune ressemblance avec un personnage de Nintendo ou de Sega. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
 ```
 
 ### G06-B à G06-J — Dunaroc, animations · ☐ À FAIRE (une planche par ligne)
-**Sert à :** W06-10 (première rencontre) et W06-50 (apaisement final)
+**Sert à :** W06-10 (rencontre et apaisement)
 **Joindre :** le concept G06-A validé. Remplacer `[PLANCHE]` par le texte de la ligne (pour J, remplacer aussi « Vu strictement de profil… grille régulière » par « Vue de face »).
 
 | Planche | `[PLANCHE]` | Statut |
@@ -2431,7 +2441,7 @@ L'image jointe est le concept de Dunaroc, un gardien de mon jeu de plateforme 2D
 
 ### C11 — Carte des dunes chantantes · ✅ DÉJÀ FAIT ET VALIDÉ
 **Résultat (tri du 8 déc. 2026, § 12.13 du guide) :** `02-objets-decors-ui/C11_carte-dunes-chantantes_16x9_v2.png`, faite avec la « Version 2, recommandée » ci-dessous : dix emplacements aux positions demandées, oasis asséchée et trois puits. Ne pas la refaire.
-**Sert à :** carte du monde 6 (les dix niveaux d'un chapitre ; le jeu la teinte pour les chapitres 2 à 5)
+**Sert à :** carte du monde 6 (les dix niveaux d'un chapitre ; le jeu la teinte pour le chapitre 2)
 **Joindre :** R-CARTE, puis R-DUNES-FOND
 ```text
 La première image jointe est la carte du premier monde de mon jeu de plateforme 2D : reprends exactement son principe (vue de haut légèrement inclinée, un sentier sinueux de gauche à droite, dix emplacements ronds et vides le long du sentier, format paysage 16:9, style peint doux), sans recopier sa forêt. La seconde image donne les couleurs et les matières du monde des dunes chantantes. Crée la carte illustrée de ce monde : un désert de dunes vu de haut, une piste de pierres plates qui serpente entre les dunes et les palmiers, dix emplacements ronds de grès vides bien espacés, le dixième étant une oasis asséchée entourée de trois puits. Laisse le quart bas de l'image plus calme, sans emplacement. Le sable reste jaune pâle et ocre, jamais ambre lumineux ; aucune lanterne allumée, aucun rose, aucun violet. Aucun numéro, aucun texte, aucun personnage, aucun logo.
@@ -2447,9 +2457,9 @@ The attached image is the map of the third world of my 2D platformer. It shows e
 The first attached image is the map of the first world of my 2D platformer, the second is the map of its third world. Use them only for the principle, the rendering and the count: a top-down, slightly tilted view, one winding path from left to right with exactly TEN round empty spots along it, landscape 16:9, soft painted style. Do not copy their forest or their village, and ignore their colours. Create the illustrated map of the singing-dunes world, in pale golden sand, terracotta and oasis turquoise: a desert of rolling dunes seen from above, with a few palm trees and wind-carved rocks; a trail of flat stones winds between the dunes and links nine round, empty sandstone spots, well spaced, and a tenth, larger one on the right: a dried-up oasis surrounded by three wells. The sand stays pale yellow and ochre, never glowing amber; no lit lantern, no pink, no violet. Count them: ten in all, nine small spots and the large tenth one at the right end. The path starts near the left edge, with no fork and no loop. Keep the bottom quarter of the image calmer, with no spot. No numbers, no text, no characters, no logo.
 ```
 
-## 6.5 Chapitres 2 à 5 (W06-11 à W06-50)
+## 6.5 Chapitre 2 (W06-11 à W06-20), puis chapitres 3 à 5 en réserve
 
-> Les chapitres 2 (crépuscule) et 4 (nuit) n'ont pas de décor à eux : le jeu teinte le décor de jour (guide § 8.4). Il faut deux ennemis de plus, trois mini-gardiens, la météo du chapitre 3 et le décor du cœur du monde pour le chapitre 5.
+> **Objectif de 200 niveaux** (9 déc. 2026, guide § 8.4) : seul le **chapitre 2** est à faire, avec deux ennemis de plus et un mini-gardien ; son crépuscule est une teinte du décor de jour, faite par le jeu. Les **chapitres 3 à 5** (météo, deux autres mini-gardiens, cœur du monde et arène finale) sont **en réserve** pour une extension éventuelle : leurs fiches restent plus bas, marquées « ⏸ EN RÉSERVE », à ne pas générer.
 
 Un mini-gardien se génère en six demandes, dans cet ordre : A concept, puis quatre planches d'animations d'une seule ligne chacune (B attente, D avertissement, E action, I apaisement), puis J portrait. Une planche par ligne : demandées toutes ensemble sur une seule image, les 18 poses reviennent avec un autre personnage (MG06, guide § 12.15). Deux fois la taille du panda environ.
 
@@ -2505,16 +2515,18 @@ L'image jointe est le concept de Scarabée roule-dune, un mini-gardien de mon je
 L'image jointe est le concept de Scarabée roule-dune, un mini-gardien de mon jeu de plateforme 2D. Garde exactement ce personnage et son rendu. Crée un grand portrait amical et souriant, tête et épaules, vue de face, apaisé. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
 ```
 
+> ⏸ **En réserve : chapitres 3 à 5.** Objectif ramené à 200 niveaux le 9 décembre 2026 (guide § 8.4) : ces fiches ne sont **pas à générer** pour l'instant. Elles serviront si une extension ajoute un jour les chapitres 3 à 5. Les fiches « ✅ » de cette partie sont validées et gardées dans `references/`, non découpées.
+
 ### Chapitre 3 (W06-21 à W06-30) — météo, un mini-gardien
 
-#### FX41 — Météo du monde 6 · ☐ À FAIRE
+#### FX41 — Météo du monde 6 · ⏸ EN RÉSERVE
 **Sert à :** chapitre 3 (W06-21 à W06-30)
 **Joindre :** R-FX
 ```text
 L'image jointe montre des effets de mon jeu de plateforme 2D sur fond noir ; sers-t'en comme référence de style, sans recopier ses images. Pour la météo du monde des dunes chantantes, sur un fond noir uni parfait, sans aucun dégradé, quatre lignes de six petits sprites isolés et bien séparés, chacun entier : ligne 1 : grains et volutes de sable ; ligne 2 : traînées de sable portées par le vent ; ligne 3 : petites feuilles de palme sèches ; ligne 4 : petits tourbillons de poussière. Pas de flash, pas de texte, pas de logo.
 ```
 
-#### MG17 — Tourbillon masqué · A ☐ · B ☐ · D ☐ · E ☐ · I ☐ · J ☐ · ☐ À FAIRE
+#### MG17 — Tourbillon masqué · A ☐ · B ☐ · D ☐ · E ☐ · I ☐ · J ☐ · ⏸ EN RÉSERVE
 **Sert à :** fin du chapitre 3 (W06-30)
 **Concept — joindre :** R-PANDA, puis R-ENNEMI-1
 ```text
@@ -2544,7 +2556,7 @@ L'image jointe est le concept de Tourbillon masqué, un mini-gardien de mon jeu 
 
 ### Chapitre 4 (W06-31 à W06-40) — nuit : un mini-gardien
 
-#### MG18 — Fennec-mirage · A ☐ · B ☐ · D ☐ · E ☐ · I ☐ · J ☐ · ☐ À FAIRE
+#### MG18 — Fennec-mirage · A ☐ · B ☐ · D ☐ · E ☐ · I ☐ · J ☐ · ⏸ EN RÉSERVE
 **Sert à :** fin du chapitre 4 (W06-40)
 **Concept — joindre :** R-PANDA, puis R-ENNEMI-1
 ```text
@@ -2574,7 +2586,7 @@ L'image jointe est le concept de Fennec-mirage, un mini-gardien de mon jeu de pl
 
 ### Chapitre 5 (W06-41 à W06-50) — cœur du monde : parallaxe, arène finale
 
-#### W06-16 — Parallaxe du cœur du monde (4 images séparées) · ☐ À FAIRE
+#### W06-16 — Parallaxe du cœur du monde (4 images séparées) · ⏸ EN RÉSERVE
 **Sert à :** chapitre 5 (W06-41 à W06-50)
 **Joindre :** R-DUNES-FOND (couleurs et matières du monde)
 Une couche par demande ; refuser un panorama complet ou une couche percée de trous.
@@ -2595,7 +2607,7 @@ Pour mon jeu de plateforme 2D, crée UNE seule couche de décor de fond pour le 
 Pour mon jeu de plateforme 2D, crée UNE seule couche de décor de fond pour le défilement en parallaxe du monde des dunes chantantes, format paysage très large (au moins 2048 × 1152) : statues de grès érodées et palmes espacées. Tout ce qui est au-dessus des éléments est transparent. Les bords gauche et droit se raccordent sans couture pour être répétés horizontalement. Style peint doux, couleurs sable doré pâle, terre cuite, turquoise d'oasis, contraste réduit pour que l'action reste lisible. Une seule couche : pas de panorama complet, pas de trous transparents dans la masse. Aucun sol jouable, aucun personnage. Le sable reste jaune pâle et ocre, jamais ambre lumineux ; aucune lanterne allumée, aucun rose, aucun violet. Vrai fond transparent (canal alpha) sauf pour le ciel, pas de damier dessiné, pas de texte, pas de logo.
 ```
 
-#### W06-17 — Arène finale du grand gardien · ☐ À FAIRE
+#### W06-17 — Arène finale du grand gardien · ⏸ EN RÉSERVE
 **Sert à :** W06-50
 **Joindre :** R-DUNES-FOND
 ```text
@@ -2739,7 +2751,7 @@ L'image jointe montre des effets lumineux de mon jeu de plateforme 2D sur fond n
 ```
 
 ### O28 — Nid gelé · ☐ À FAIRE
-**Sert à :** chapitre 1 (W07-01 à W07-10) et W07-50 (mécanisme du gardien)
+**Sert à :** chapitre 1 (W07-01 à W07-10)
 **Joindre :** R-GIVRE (le kit W07-01 validé)
 ```text
 L'image jointe est le kit de terrain du monde des cimes de givre de mon jeu de plateforme 2D : reprends ses matières, son rendu et son échelle. Vu de profil : un nid de branches pris dans un bloc de glace, en trois états au même endroit : gelé, à moitié dégelé, libre avec trois œufs bleu pâle. Aucune lanterne allumée, aucune lueur ambre, aucun rose, aucun violet. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
@@ -2762,14 +2774,14 @@ L'image jointe est une couche de fond déjà validée de ce monde : reprends son
 ```
 
 ### G07-A — Givrelune, concept · ☐ À FAIRE
-**Sert à :** W07-10 (première rencontre) et W07-50 (apaisement final)
+**Sert à :** W07-10 (rencontre et apaisement)
 **Joindre :** R-PANDA, puis R-ENNEMI-1
 ```text
 La première image jointe montre le héros de mon jeu de plateforme 2D, un petit panda roux en peluche ; la seconde montre un ennemi escargot de mousse. Sers-t'en uniquement comme références d'échelle et de rendu 3D doux, peluche et feutré, avec une lumière venant du haut à gauche ; ne dessine ni le panda ni l'escargot, et ignore leur fond. Crée le gardien du monde des cimes de givre, Givrelune : un grand hibou des neiges majestueux aux plumes de givre bleu glacier, une collerette de glaçons, des yeux bleu clair fatigués, un cœur de glace éteint dans la poitrine, environ trois fois plus haut que le panda roux. Désorienté et triste plutôt que méchant, doux et lisible. Montre trois vues côte à côte à la même échelle, posées sur la même ligne de sol invisible : de face, de profil strict tourné vers la droite, et de trois quarts. Aucune lueur ni effet lumineux dessiné hors de son corps. Aucune ressemblance avec un personnage de Nintendo ou de Sega. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
 ```
 
 ### G07-B à G07-J — Givrelune, animations · ☐ À FAIRE (une planche par ligne)
-**Sert à :** W07-10 (première rencontre) et W07-50 (apaisement final)
+**Sert à :** W07-10 (rencontre et apaisement)
 **Joindre :** le concept G07-A validé. Remplacer `[PLANCHE]` par le texte de la ligne (pour J, remplacer aussi « Vu strictement de profil… grille régulière » par « Vue de face »).
 
 | Planche | `[PLANCHE]` | Statut |
@@ -2790,7 +2802,7 @@ L'image jointe est le concept de Givrelune, un gardien de mon jeu de plateforme 
 
 ### C13 — Carte des cimes de givre · ✅ DÉJÀ FAIT ET VALIDÉ
 **Résultat (tri du 9 déc. 2026, § 12.20 du guide) :** `02-objets-decors-ui/C13_carte-cimes-givre_16x9_v2.png`, faite avec la « Version 2, recommandée » ci-dessous : dix emplacements aux positions demandées, col de glace aux trois nids. En jeu depuis la 0.50.0. Ne pas la refaire.
-**Sert à :** carte du monde 7 (les dix niveaux d'un chapitre ; le jeu la teinte pour les chapitres 2 à 5)
+**Sert à :** carte du monde 7 (les dix niveaux d'un chapitre ; le jeu la teinte pour le chapitre 2)
 **Joindre (première version, jamais utilisée : le fond du monde n'existait pas) :** R-CARTE, puis R-GIVRE-FOND
 ```text
 La première image jointe est la carte du premier monde de mon jeu de plateforme 2D : reprends exactement son principe (vue de haut légèrement inclinée, un sentier sinueux de gauche à droite, dix emplacements ronds et vides le long du sentier, format paysage 16:9, style peint doux), sans recopier sa forêt. La seconde image donne les couleurs et les matières du monde des cimes de givre. Crée la carte illustrée de ce monde : une montagne enneigée vue de haut, un sentier de pierres et de ponts de neige qui grimpe en lacets, dix emplacements ronds vides bien espacés, le dixième étant un col où trois nids sont pris dans la glace. Laisse le quart bas de l'image plus calme, sans emplacement. Aucune lanterne allumée, aucune lueur ambre, aucun rose, aucun violet. Aucun numéro, aucun texte, aucun personnage, aucun logo.
@@ -2801,9 +2813,9 @@ La première image jointe est la carte du premier monde de mon jeu de plateforme
 The attached image is the map of the third world of my 2D platformer. It shows exactly the layout I need: one winding path from left to right with exactly TEN round spots, the tenth being a larger one at the right end. Use it only for this layout, the count and the rendering; do not copy its trees, its village or its colours. Create the illustrated map of the frosty-peaks world, landscape 16:9, top-down slightly tilted view, soft painted style, in snow white, pale ice blue and slate grey. LAYOUT — place exactly ten round, empty spots on a single winding path, at these positions (share of the image width, then of its height, from the top-left corner): spot 1 at 12% / 46%; spot 2 at 22% / 56%; spot 3 at 32% / 41%; spot 4 at 41% / 52%; spot 5 at 50% / 41%; spot 6 at 59% / 51%; spot 7 at 66% / 38%; spot 8 at 74% / 47%; spot 9 at 81% / 33%; spot 10 at 90% / 30%. Spots 1 to 9 are identical small round flat stone platforms dusted with snow, all the same size, well apart, none touching another, none cut by the edge of the image. Spot 10 is about three times wider than the others: a mountain pass where three large nests are trapped in clear ice. The path links 1 to 2 to 3 and so on up to 10, and nothing else: no fork, no loop, no extra spot, no path leaving the image. The bottom quarter of the image holds only scenery, no spot. Before you finish, count the spots: nine small ones plus the large one, ten in all. If you count nine or eleven, fix the image. Scenery: a snowy mountain seen from above, frosted pine trees, icy rocks and frozen streams; the path is a trail of stepping stones and short snow bridges that climbs in gentle switchbacks. No lit lantern, no amber glow, no pink, no violet. No numbers, no text, no characters, no logo.
 ```
 
-## 7.5 Chapitres 2 à 5 (W07-11 à W07-50)
+## 7.5 Chapitre 2 (W07-11 à W07-20), puis chapitres 3 à 5 en réserve
 
-> Les chapitres 2 (crépuscule) et 4 (nuit) n'ont pas de décor à eux : le jeu teinte le décor de jour (guide § 8.4). Il faut deux ennemis de plus, trois mini-gardiens, la météo du chapitre 3 et le décor du cœur du monde pour le chapitre 5.
+> **Objectif de 200 niveaux** (9 déc. 2026, guide § 8.4) : seul le **chapitre 2** est à faire, avec deux ennemis de plus et un mini-gardien ; son crépuscule est une teinte du décor de jour, faite par le jeu. Les **chapitres 3 à 5** (météo, deux autres mini-gardiens, cœur du monde et arène finale) sont **en réserve** pour une extension éventuelle : leurs fiches restent plus bas, marquées « ⏸ EN RÉSERVE », à ne pas générer.
 
 Un mini-gardien se génère en six demandes, dans cet ordre : A concept, puis quatre planches d'animations d'une seule ligne chacune (B attente, D avertissement, E action, I apaisement), puis J portrait. Une planche par ligne : demandées toutes ensemble sur une seule image, les 18 poses reviennent avec un autre personnage (MG06, guide § 12.15). Deux fois la taille du panda environ.
 
@@ -2859,16 +2871,18 @@ L'image jointe est le concept de Bouquetin de glace, un mini-gardien de mon jeu 
 L'image jointe est le concept de Bouquetin de glace, un mini-gardien de mon jeu de plateforme 2D. Garde exactement ce personnage et son rendu. Crée un grand portrait amical et souriant, tête et épaules, vue de face, apaisé. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
 ```
 
+> ⏸ **En réserve : chapitres 3 à 5.** Objectif ramené à 200 niveaux le 9 décembre 2026 (guide § 8.4) : ces fiches ne sont **pas à générer** pour l'instant. Elles serviront si une extension ajoute un jour les chapitres 3 à 5. Les fiches « ✅ » de cette partie sont validées et gardées dans `references/`, non découpées.
+
 ### Chapitre 3 (W07-21 à W07-30) — météo, un mini-gardien
 
-#### FX42 — Météo du monde 7 · ☐ À FAIRE
+#### FX42 — Météo du monde 7 · ⏸ EN RÉSERVE
 **Sert à :** chapitre 3 (W07-21 à W07-30)
 **Joindre :** R-FX
 ```text
 L'image jointe montre des effets de mon jeu de plateforme 2D sur fond noir ; sers-t'en comme référence de style, sans recopier ses images. Pour la météo du monde des cimes de givre, sur un fond noir uni parfait, sans aucun dégradé, quatre lignes de six petits sprites isolés et bien séparés, chacun entier : ligne 1 : flocons de neige de tailles différentes ; ligne 2 : bouffées de poudrerie ; ligne 3 : petits glaçons ; ligne 4 : éclats de givre. Pas de flash, pas de texte, pas de logo.
 ```
 
-#### MG20 — Boule d'avalanche · A ☐ · B ☐ · D ☐ · E ☐ · I ☐ · J ☐ · ☐ À FAIRE
+#### MG20 — Boule d'avalanche · A ☐ · B ☐ · D ☐ · E ☐ · I ☐ · J ☐ · ⏸ EN RÉSERVE
 **Sert à :** fin du chapitre 3 (W07-30)
 **Concept — joindre :** R-PANDA, puis R-ENNEMI-1
 ```text
@@ -2898,7 +2912,7 @@ L'image jointe est le concept de Boule d'avalanche, un mini-gardien de mon jeu d
 
 ### Chapitre 4 (W07-31 à W07-40) — nuit : un mini-gardien
 
-#### MG21 — Lynx des aurores · A ☐ · B ☐ · D ☐ · E ☐ · I ☐ · J ☐ · ☐ À FAIRE
+#### MG21 — Lynx des aurores · A ☐ · B ☐ · D ☐ · E ☐ · I ☐ · J ☐ · ⏸ EN RÉSERVE
 **Sert à :** fin du chapitre 4 (W07-40)
 **Concept — joindre :** R-PANDA, puis R-ENNEMI-1
 ```text
@@ -2928,7 +2942,7 @@ L'image jointe est le concept de Lynx des aurores, un mini-gardien de mon jeu de
 
 ### Chapitre 5 (W07-41 à W07-50) — cœur du monde : parallaxe, arène finale
 
-#### W07-16 — Parallaxe du cœur du monde (4 images séparées) · ☐ À FAIRE
+#### W07-16 — Parallaxe du cœur du monde (4 images séparées) · ⏸ EN RÉSERVE
 **Sert à :** chapitre 5 (W07-41 à W07-50)
 **Joindre :** R-GIVRE-FOND (couleurs et matières du monde)
 Une couche par demande ; refuser un panorama complet ou une couche percée de trous.
@@ -2949,7 +2963,7 @@ Pour mon jeu de plateforme 2D, crée UNE seule couche de décor de fond pour le 
 Pour mon jeu de plateforme 2D, crée UNE seule couche de décor de fond pour le défilement en parallaxe du monde des cimes de givre, format paysage très large (au moins 2048 × 1152) : piliers de glace espacés. Tout ce qui est au-dessus des éléments est transparent. Les bords gauche et droit se raccordent sans couture pour être répétés horizontalement. Style peint doux, couleurs blanc neige, bleu glacier, pêche pâle d'aube, contraste réduit pour que l'action reste lisible. Une seule couche : pas de panorama complet, pas de trous transparents dans la masse. Aucun sol jouable, aucun personnage. Aucune lanterne allumée, aucune lueur ambre, aucun rose, aucun violet. Vrai fond transparent (canal alpha) sauf pour le ciel, pas de damier dessiné, pas de texte, pas de logo.
 ```
 
-#### W07-17 — Arène finale du grand gardien · ☐ À FAIRE
+#### W07-17 — Arène finale du grand gardien · ⏸ EN RÉSERVE
 **Sert à :** W07-50
 **Joindre :** R-GIVRE-FOND
 ```text
@@ -3093,7 +3107,7 @@ L'image jointe montre des effets lumineux de mon jeu de plateforme 2D sur fond n
 ```
 
 ### O29 — Corail à rallumer · ☐ À FAIRE
-**Sert à :** chapitre 1 (W08-01 à W08-10) et W08-50 (mécanisme du gardien)
+**Sert à :** chapitre 1 (W08-01 à W08-10)
 **Joindre :** R-CORAIL (le kit W08-01 validé)
 ```text
 L'image jointe est le kit de terrain du monde de la lagune des coraux de mon jeu de plateforme 2D : reprends ses matières, son rendu et son échelle. Vu de profil : un massif de corail en trois états au même endroit : terne et gris, qui reprend ses couleurs, éclatant orangé et turquoise. Aucune lanterne allumée, aucune lueur ambre, aucun rose vif, aucun violet. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
@@ -3116,14 +3130,14 @@ L'image jointe est une couche de fond déjà validée de ce monde : reprends son
 ```
 
 ### G08-A — Corallène, concept · ☐ À FAIRE
-**Sert à :** W08-10 (première rencontre) et W08-50 (apaisement final)
+**Sert à :** W08-10 (rencontre et apaisement)
 **Joindre :** R-PANDA, puis R-ENNEMI-1
 ```text
 La première image jointe montre le héros de mon jeu de plateforme 2D, un petit panda roux en peluche ; la seconde montre un ennemi escargot de mousse. Sers-t'en uniquement comme références d'échelle et de rendu 3D doux, peluche et feutré, avec une lumière venant du haut à gauche ; ne dessine ni le panda ni l'escargot, et ignore leur fond. Crée le gardien du monde de la lagune des coraux, Corallène : un hippocampe géant couronné de coraux orangés et turquoise ternis, aux nageoires translucides, à la queue enroulée, avec un cœur de nacre éteint dans la poitrine, environ trois fois plus haut que le panda roux. Désorienté et triste plutôt que méchant, doux et lisible. Montre trois vues côte à côte à la même échelle, posées sur la même ligne de sol invisible : de face, de profil strict tourné vers la droite, et de trois quarts. Aucune lueur ni effet lumineux dessiné hors de son corps. Aucune ressemblance avec un personnage de Nintendo ou de Sega. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
 ```
 
 ### G08-B à G08-J — Corallène, animations · ☐ À FAIRE (une planche par ligne)
-**Sert à :** W08-10 (première rencontre) et W08-50 (apaisement final)
+**Sert à :** W08-10 (rencontre et apaisement)
 **Joindre :** le concept G08-A validé. Remplacer `[PLANCHE]` par le texte de la ligne (pour J, remplacer aussi « Vu strictement de profil… grille régulière » par « Vue de face »).
 
 | Planche | `[PLANCHE]` | Statut |
@@ -3144,7 +3158,7 @@ L'image jointe est le concept de Corallène, un gardien de mon jeu de plateforme
 
 ### C14 — Carte de la lagune des coraux · ✅ DÉJÀ FAIT ET VALIDÉ
 **Résultat (tri du 9 déc. 2026, § 12.20 du guide) :** `02-objets-decors-ui/C14_carte-lagune-coraux_16x9_v2.png`, faite avec la « Version 2, recommandée » ci-dessous : dix emplacements aux positions demandées, récif circulaire aux coraux ternis. En jeu depuis la 0.50.0. Ne pas la refaire.
-**Sert à :** carte du monde 8 (les dix niveaux d'un chapitre ; le jeu la teinte pour les chapitres 2 à 5)
+**Sert à :** carte du monde 8 (les dix niveaux d'un chapitre ; le jeu la teinte pour le chapitre 2)
 **Joindre (première version, jamais utilisée : le fond du monde n'existait pas) :** R-CARTE, puis R-CORAIL-FOND
 ```text
 La première image jointe est la carte du premier monde de mon jeu de plateforme 2D : reprends exactement son principe (vue de haut légèrement inclinée, un sentier sinueux de gauche à droite, dix emplacements ronds et vides le long du sentier, format paysage 16:9, style peint doux), sans recopier sa forêt. La seconde image donne les couleurs et les matières du monde de la lagune des coraux. Crée la carte illustrée de ce monde : une lagune vue de haut, des pontons et des récifs forment un chemin entre les îlots de sable, dix emplacements ronds vides bien espacés, le dixième étant un récif circulaire aux trois coraux ternis. Laisse le quart bas de l'image plus calme, sans emplacement. Aucune lanterne allumée, aucune lueur ambre, aucun rose vif, aucun violet. Aucun numéro, aucun texte, aucun personnage, aucun logo.
@@ -3155,9 +3169,9 @@ La première image jointe est la carte du premier monde de mon jeu de plateforme
 The attached image is the map of the third world of my 2D platformer. It shows exactly the layout I need: one winding path from left to right with exactly TEN round spots, the tenth being a larger one at the right end. Use it only for this layout, the count and the rendering; do not copy its trees, its village or its colours. Create the illustrated map of the coral-lagoon world, landscape 16:9, top-down slightly tilted view, soft painted style, in lagoon turquoise, pale sand and soft coral orange. LAYOUT — place exactly ten round, empty spots on a single winding path, at these positions (share of the image width, then of its height, from the top-left corner): spot 1 at 12% / 46%; spot 2 at 22% / 56%; spot 3 at 32% / 41%; spot 4 at 41% / 52%; spot 5 at 50% / 41%; spot 6 at 59% / 51%; spot 7 at 66% / 38%; spot 8 at 74% / 47%; spot 9 at 81% / 33%; spot 10 at 90% / 30%. Spots 1 to 9 are identical small round sandy islets, all the same size, well apart, none touching another, none cut by the edge of the image. Spot 10 is about three times wider than the others: a circular reef ringing a calm pool, with three large faded, greyish corals. The path links 1 to 2 to 3 and so on up to 10, and nothing else: no fork, no loop, no extra spot, no path leaving the image. The bottom quarter of the image holds only scenery, no spot. Before you finish, count the spots: nine small ones plus the large one, ten in all. If you count nine or eleven, fix the image. Scenery: a clear shallow lagoon seen from above, coral reefs under the water, a few palm trees and rocks; the path is a line of wooden pontoons and reef walkways between the islets. No lit lantern, no amber glow, no bright pink, no violet. No numbers, no text, no characters, no logo.
 ```
 
-## 8.5 Chapitres 2 à 5 (W08-11 à W08-50)
+## 8.5 Chapitre 2 (W08-11 à W08-20), puis chapitres 3 à 5 en réserve
 
-> Les chapitres 2 (crépuscule) et 4 (nuit) n'ont pas de décor à eux : le jeu teinte le décor de jour (guide § 8.4). Il faut deux ennemis de plus, trois mini-gardiens, la météo du chapitre 3 et le décor du cœur du monde pour le chapitre 5.
+> **Objectif de 200 niveaux** (9 déc. 2026, guide § 8.4) : seul le **chapitre 2** est à faire, avec deux ennemis de plus et un mini-gardien ; son crépuscule est une teinte du décor de jour, faite par le jeu. Les **chapitres 3 à 5** (météo, deux autres mini-gardiens, cœur du monde et arène finale) sont **en réserve** pour une extension éventuelle : leurs fiches restent plus bas, marquées « ⏸ EN RÉSERVE », à ne pas générer.
 
 Un mini-gardien se génère en six demandes, dans cet ordre : A concept, puis quatre planches d'animations d'une seule ligne chacune (B attente, D avertissement, E action, I apaisement), puis J portrait. Une planche par ligne : demandées toutes ensemble sur une seule image, les 18 poses reviennent avec un autre personnage (MG06, guide § 12.15). Deux fois la taille du panda environ.
 
@@ -3213,16 +3227,18 @@ L'image jointe est le concept de Crabe-ermite géant, un mini-gardien de mon jeu
 L'image jointe est le concept de Crabe-ermite géant, un mini-gardien de mon jeu de plateforme 2D. Garde exactement ce personnage et son rendu. Crée un grand portrait amical et souriant, tête et épaules, vue de face, apaisé. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
 ```
 
+> ⏸ **En réserve : chapitres 3 à 5.** Objectif ramené à 200 niveaux le 9 décembre 2026 (guide § 8.4) : ces fiches ne sont **pas à générer** pour l'instant. Elles serviront si une extension ajoute un jour les chapitres 3 à 5. Les fiches « ✅ » de cette partie sont validées et gardées dans `references/`, non découpées.
+
 ### Chapitre 3 (W08-21 à W08-30) — météo, un mini-gardien
 
-#### FX43 — Météo du monde 8 · ☐ À FAIRE
+#### FX43 — Météo du monde 8 · ⏸ EN RÉSERVE
 **Sert à :** chapitre 3 (W08-21 à W08-30)
 **Joindre :** R-FX
 ```text
 L'image jointe montre des effets de mon jeu de plateforme 2D sur fond noir ; sers-t'en comme référence de style, sans recopier ses images. Pour la météo du monde de la lagune des coraux, sur un fond noir uni parfait, sans aucun dégradé, quatre lignes de six petits sprites isolés et bien séparés, chacun entier : ligne 1 : gerbes d'embruns ; ligne 2 : bulles de tailles différentes ; ligne 3 : gouttes de pluie tropicale ; ligne 4 : petites feuilles de palmier. Pas de flash, pas de texte, pas de logo.
 ```
 
-#### MG23 — Poulpe des marées · A ☐ · B ☐ · D ☐ · E ☐ · I ☐ · J ☐ · ☐ À FAIRE
+#### MG23 — Poulpe des marées · A ☐ · B ☐ · D ☐ · E ☐ · I ☐ · J ☐ · ⏸ EN RÉSERVE
 **Sert à :** fin du chapitre 3 (W08-30)
 **Concept — joindre :** R-PANDA, puis R-ENNEMI-1
 ```text
@@ -3252,7 +3268,7 @@ L'image jointe est le concept de Poulpe des marées, un mini-gardien de mon jeu 
 
 ### Chapitre 4 (W08-31 à W08-40) — nuit : un mini-gardien
 
-#### MG24 — Baudroie de corail · A ☐ · B ☐ · D ☐ · E ☐ · I ☐ · J ☐ · ☐ À FAIRE
+#### MG24 — Baudroie de corail · A ☐ · B ☐ · D ☐ · E ☐ · I ☐ · J ☐ · ⏸ EN RÉSERVE
 **Sert à :** fin du chapitre 4 (W08-40)
 **Concept — joindre :** R-PANDA, puis R-ENNEMI-1
 ```text
@@ -3282,7 +3298,7 @@ L'image jointe est le concept de Baudroie de corail, un mini-gardien de mon jeu 
 
 ### Chapitre 5 (W08-41 à W08-50) — cœur du monde : parallaxe, arène finale
 
-#### W08-16 — Parallaxe du cœur du monde (4 images séparées) · ☐ À FAIRE
+#### W08-16 — Parallaxe du cœur du monde (4 images séparées) · ⏸ EN RÉSERVE
 **Sert à :** chapitre 5 (W08-41 à W08-50)
 **Joindre :** R-CORAIL-FOND (couleurs et matières du monde)
 Une couche par demande ; refuser un panorama complet ou une couche percée de trous.
@@ -3303,7 +3319,7 @@ Pour mon jeu de plateforme 2D, crée UNE seule couche de décor de fond pour le 
 Pour mon jeu de plateforme 2D, crée UNE seule couche de décor de fond pour le défilement en parallaxe du monde de la lagune des coraux, format paysage très large (au moins 2048 × 1152) : coraux en éventail espacés. Tout ce qui est au-dessus des éléments est transparent. Les bords gauche et droit se raccordent sans couture pour être répétés horizontalement. Style peint doux, couleurs corail orangé, turquoise, sable crème, contraste réduit pour que l'action reste lisible. Une seule couche : pas de panorama complet, pas de trous transparents dans la masse. Aucun sol jouable, aucun personnage. Aucune lanterne allumée, aucune lueur ambre, aucun rose vif, aucun violet. Vrai fond transparent (canal alpha) sauf pour le ciel, pas de damier dessiné, pas de texte, pas de logo.
 ```
 
-#### W08-17 — Arène finale du grand gardien · ☐ À FAIRE
+#### W08-17 — Arène finale du grand gardien · ⏸ EN RÉSERVE
 **Sert à :** W08-50
 **Joindre :** R-CORAIL-FOND
 ```text
@@ -3447,7 +3463,7 @@ L'image jointe montre des effets lumineux de mon jeu de plateforme 2D sur fond n
 ```
 
 ### O30 — Forge à rallumer · ☐ À FAIRE
-**Sert à :** chapitre 1 (W09-01 à W09-10) et W09-50 (mécanisme du gardien)
+**Sert à :** chapitre 1 (W09-01 à W09-10)
 **Joindre :** R-FORGE (le kit W09-01 validé)
 ```text
 L'image jointe est le kit de terrain du monde des forges endormies de mon jeu de plateforme 2D : reprends ses matières, son rendu et son échelle. Vu de profil : une forge de pierre et de laiton en trois états au même endroit : éteinte et froide, braises qui rougeoient, feu vif et cheminée qui fume. Les braises sont rouge-orangé sombre, jamais ambre doré ; aucune lanterne allumée, aucun rose, aucun violet. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
@@ -3470,14 +3486,14 @@ L'image jointe est une couche de fond déjà validée de ce monde : reprends son
 ```
 
 ### G09-A — Braséole, concept · ☐ À FAIRE
-**Sert à :** W09-10 (première rencontre) et W09-50 (apaisement final)
+**Sert à :** W09-10 (rencontre et apaisement)
 **Joindre :** R-PANDA, puis R-ENNEMI-1
 ```text
 La première image jointe montre le héros de mon jeu de plateforme 2D, un petit panda roux en peluche ; la seconde montre un ennemi escargot de mousse. Sers-t'en uniquement comme références d'échelle et de rendu 3D doux, peluche et feutré, avec une lumière venant du haut à gauche ; ne dessine ni le panda ni l'escargot, et ignore leur fond. Crée le gardien du monde des forges endormies, Braséole : une grande salamandre de basalte noir aux veines de braise rouge sombre, une crête de colonnes de basalte, des yeux doux et fatigués, un cœur de braise éteint et gris dans la poitrine, environ trois fois plus haut que le panda roux. Désorienté et triste plutôt que méchant, doux et lisible. Montre trois vues côte à côte à la même échelle, posées sur la même ligne de sol invisible : de face, de profil strict tourné vers la droite, et de trois quarts. Aucune lueur ni effet lumineux dessiné hors de son corps. Aucune ressemblance avec un personnage de Nintendo ou de Sega. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
 ```
 
 ### G09-B à G09-J — Braséole, animations · ☐ À FAIRE (une planche par ligne)
-**Sert à :** W09-10 (première rencontre) et W09-50 (apaisement final)
+**Sert à :** W09-10 (rencontre et apaisement)
 **Joindre :** le concept G09-A validé. Remplacer `[PLANCHE]` par le texte de la ligne (pour J, remplacer aussi « Vu strictement de profil… grille régulière » par « Vue de face »).
 
 | Planche | `[PLANCHE]` | Statut |
@@ -3498,7 +3514,7 @@ L'image jointe est le concept de Braséole, un gardien de mon jeu de plateforme 
 
 ### C15 — Carte des forges endormies · ✅ DÉJÀ FAIT ET VALIDÉ
 **Résultat (tri du 9 déc. 2026, § 12.20 du guide) :** `02-objets-decors-ui/C15_carte-forges-endormies_16x9_v2.png`, faite avec la « Version 2, recommandée » ci-dessous : dix emplacements aux positions demandées, salle aux trois forges éteintes. Réserve : lave plus abondante et plus vive que demandé (volcan moins « endormi »). En jeu depuis la 0.50.0. Ne pas la refaire.
-**Sert à :** carte du monde 9 (les dix niveaux d'un chapitre ; le jeu la teinte pour les chapitres 2 à 5)
+**Sert à :** carte du monde 9 (les dix niveaux d'un chapitre ; le jeu la teinte pour le chapitre 2)
 **Joindre (première version, jamais utilisée : le fond du monde n'existait pas) :** R-CARTE, puis R-FORGE-FOND
 ```text
 La première image jointe est la carte du premier monde de mon jeu de plateforme 2D : reprends exactement son principe (vue de haut légèrement inclinée, un sentier sinueux de gauche à droite, dix emplacements ronds et vides le long du sentier, format paysage 16:9, style peint doux), sans recopier sa forêt. La seconde image donne les couleurs et les matières du monde des forges endormies. Crée la carte illustrée de ce monde : le flanc d'un volcan endormi vu de haut, une route de dalles et de passerelles de laiton qui serpente entre les forges et les coulées refroidies, dix emplacements ronds vides bien espacés, le dixième étant une grande salle aux trois forges éteintes. Laisse le quart bas de l'image plus calme, sans emplacement. Les braises sont rouge-orangé sombre, jamais ambre doré ; aucune lanterne allumée, aucun rose, aucun violet. Aucun numéro, aucun texte, aucun personnage, aucun logo.
@@ -3509,9 +3525,9 @@ La première image jointe est la carte du premier monde de mon jeu de plateforme
 The attached image is the map of the third world of my 2D platformer. It shows exactly the layout I need: one winding path from left to right with exactly TEN round spots, the tenth being a larger one at the right end. Use it only for this layout, the count and the rendering; do not copy its trees, its village or its colours. Create the illustrated map of the sleeping-forges world, landscape 16:9, top-down slightly tilted view, soft painted style, in charcoal grey, warm basalt brown, dull brass and a few deep red-orange embers. LAYOUT — place exactly ten round, empty spots on a single winding path, at these positions (share of the image width, then of its height, from the top-left corner): spot 1 at 12% / 46%; spot 2 at 22% / 56%; spot 3 at 32% / 41%; spot 4 at 41% / 52%; spot 5 at 50% / 41%; spot 6 at 59% / 51%; spot 7 at 66% / 38%; spot 8 at 74% / 47%; spot 9 at 81% / 33%; spot 10 at 90% / 30%. Spots 1 to 9 are identical small round flat basalt slabs with a brass rim, all the same size, well apart, none touching another, none cut by the edge of the image. Spot 10 is about three times wider than the others: a large round hall open to the sky, holding three cold, extinguished forges. The path links 1 to 2 to 3 and so on up to 10, and nothing else: no fork, no loop, no extra spot, no path leaving the image. The bottom quarter of the image holds only scenery, no spot. Before you finish, count the spots: nine small ones plus the large one, ten in all. If you count nine or eleven, fix the image. Scenery: the slope of a dormant volcano seen from above, cooled lava flows, small stone forge buildings with cold chimneys; the path is a road of paving slabs and short brass footbridges. Embers stay deep red-orange and rare, never golden amber; no lit lantern, no pink, no violet. No numbers, no text, no characters, no logo.
 ```
 
-## 9.5 Chapitres 2 à 5 (W09-11 à W09-50)
+## 9.5 Chapitre 2 (W09-11 à W09-20), puis chapitres 3 à 5 en réserve
 
-> Les chapitres 2 (crépuscule) et 4 (nuit) n'ont pas de décor à eux : le jeu teinte le décor de jour (guide § 8.4). Il faut deux ennemis de plus, trois mini-gardiens, la météo du chapitre 3 et le décor du cœur du monde pour le chapitre 5.
+> **Objectif de 200 niveaux** (9 déc. 2026, guide § 8.4) : seul le **chapitre 2** est à faire, avec deux ennemis de plus et un mini-gardien ; son crépuscule est une teinte du décor de jour, faite par le jeu. Les **chapitres 3 à 5** (météo, deux autres mini-gardiens, cœur du monde et arène finale) sont **en réserve** pour une extension éventuelle : leurs fiches restent plus bas, marquées « ⏸ EN RÉSERVE », à ne pas générer.
 
 Un mini-gardien se génère en six demandes, dans cet ordre : A concept, puis quatre planches d'animations d'une seule ligne chacune (B attente, D avertissement, E action, I apaisement), puis J portrait. Une planche par ligne : demandées toutes ensemble sur une seule image, les 18 poses reviennent avec un autre personnage (MG06, guide § 12.15). Deux fois la taille du panda environ.
 
@@ -3567,16 +3583,18 @@ L'image jointe est le concept de Golem de lave froide, un mini-gardien de mon je
 L'image jointe est le concept de Golem de lave froide, un mini-gardien de mon jeu de plateforme 2D. Garde exactement ce personnage et son rendu. Crée un grand portrait amical et souriant, tête et épaules, vue de face, apaisé. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
 ```
 
+> ⏸ **En réserve : chapitres 3 à 5.** Objectif ramené à 200 niveaux le 9 décembre 2026 (guide § 8.4) : ces fiches ne sont **pas à générer** pour l'instant. Elles serviront si une extension ajoute un jour les chapitres 3 à 5. Les fiches « ✅ » de cette partie sont validées et gardées dans `references/`, non découpées.
+
 ### Chapitre 3 (W09-21 à W09-30) — météo, un mini-gardien
 
-#### FX44 — Météo du monde 9 · ☐ À FAIRE
+#### FX44 — Météo du monde 9 · ⏸ EN RÉSERVE
 **Sert à :** chapitre 3 (W09-21 à W09-30)
 **Joindre :** R-FX
 ```text
 L'image jointe montre des effets de mon jeu de plateforme 2D sur fond noir ; sers-t'en comme référence de style, sans recopier ses images. Pour la météo du monde des forges endormies, sur un fond noir uni parfait, sans aucun dégradé, quatre lignes de six petits sprites isolés et bien séparés, chacun entier : ligne 1 : flocons de cendre grise ; ligne 2 : petites braises rouges ; ligne 3 : bouffées de fumée ; ligne 4 : étincelles rouge-orangé. Pas de flash, pas de texte, pas de logo.
 ```
 
-#### MG26 — Soufflet vivant · A ☐ · B ☐ · D ☐ · E ☐ · I ☐ · J ☐ · ☐ À FAIRE
+#### MG26 — Soufflet vivant · A ☐ · B ☐ · D ☐ · E ☐ · I ☐ · J ☐ · ⏸ EN RÉSERVE
 **Sert à :** fin du chapitre 3 (W09-30)
 **Concept — joindre :** R-PANDA, puis R-ENNEMI-1
 ```text
@@ -3606,7 +3624,7 @@ L'image jointe est le concept de Soufflet vivant, un mini-gardien de mon jeu de 
 
 ### Chapitre 4 (W09-31 à W09-40) — nuit : un mini-gardien
 
-#### MG27 — Chauve-souris de braise · A ☐ · B ☐ · D ☐ · E ☐ · I ☐ · J ☐ · ☐ À FAIRE
+#### MG27 — Chauve-souris de braise · A ☐ · B ☐ · D ☐ · E ☐ · I ☐ · J ☐ · ⏸ EN RÉSERVE
 **Sert à :** fin du chapitre 4 (W09-40)
 **Concept — joindre :** R-PANDA, puis R-ENNEMI-1
 ```text
@@ -3636,7 +3654,7 @@ L'image jointe est le concept de Chauve-souris de braise, un mini-gardien de mon
 
 ### Chapitre 5 (W09-41 à W09-50) — cœur du monde : parallaxe, arène finale
 
-#### W09-16 — Parallaxe du cœur du monde (4 images séparées) · ☐ À FAIRE
+#### W09-16 — Parallaxe du cœur du monde (4 images séparées) · ⏸ EN RÉSERVE
 **Sert à :** chapitre 5 (W09-41 à W09-50)
 **Joindre :** R-FORGE-FOND (couleurs et matières du monde)
 Une couche par demande ; refuser un panorama complet ou une couche percée de trous.
@@ -3657,7 +3675,7 @@ Pour mon jeu de plateforme 2D, crée UNE seule couche de décor de fond pour le 
 Pour mon jeu de plateforme 2D, crée UNE seule couche de décor de fond pour le défilement en parallaxe du monde des forges endormies, format paysage très large (au moins 2048 × 1152) : colonnes de basalte et chaînes espacées. Tout ce qui est au-dessus des éléments est transparent. Les bords gauche et droit se raccordent sans couture pour être répétés horizontalement. Style peint doux, couleurs basalte, rouge braise sombre, laiton, contraste réduit pour que l'action reste lisible. Une seule couche : pas de panorama complet, pas de trous transparents dans la masse. Aucun sol jouable, aucun personnage. Les braises sont rouge-orangé sombre, jamais ambre doré ; aucune lanterne allumée, aucun rose, aucun violet. Vrai fond transparent (canal alpha) sauf pour le ciel, pas de damier dessiné, pas de texte, pas de logo.
 ```
 
-#### W09-17 — Arène finale du grand gardien · ☐ À FAIRE
+#### W09-17 — Arène finale du grand gardien · ⏸ EN RÉSERVE
 **Sert à :** W09-50
 **Joindre :** R-FORGE-FOND
 ```text
@@ -3801,7 +3819,7 @@ L'image jointe montre des effets lumineux de mon jeu de plateforme 2D sur fond n
 ```
 
 ### O31 — Lueurs des contrées et lanterne ancestrale · ☐ À FAIRE
-**Sert à :** chapitre 1 (W10-01 à W10-10) et W10-50 (mécanisme du gardien)
+**Sert à :** chapitre 1 (W10-01 à W10-10)
 **Joindre :** R-SANCTUAIRE (le kit W10-01 validé)
 ```text
 L'image jointe est le kit de terrain du monde du sanctuaire des lanternes perdues de mon jeu de plateforme 2D : reprends ses matières, son rendu et son échelle. Vu de profil : Ligne 1 : dix petites lueurs flottantes, une par contrée (vert mousse, turquoise, miel, bleu pastel, argent, turquoise d'oasis, bleu glacier, corail, rouge braise, or pâle). Ligne 2 : la grande lanterne ancestrale en trois états (éteinte et terne, à moitié rallumée, rayonnante d'une lumière ambre chaude).  Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
@@ -3824,14 +3842,14 @@ L'image jointe est une couche de fond déjà validée de ce monde : reprends son
 ```
 
 ### G10-A — Lumaëlle, concept · ☐ À FAIRE
-**Sert à :** W10-10 (première rencontre) et W10-50 (apaisement final)
+**Sert à :** W10-10 (rencontre et apaisement)
 **Joindre :** R-PANDA, puis R-ENNEMI-1
 ```text
 La première image jointe montre le héros de mon jeu de plateforme 2D, un petit panda roux en peluche ; la seconde montre un ennemi escargot de mousse. Sers-t'en uniquement comme références d'échelle et de rendu 3D doux, peluche et feutré, avec une lumière venant du haut à gauche ; ne dessine ni le panda ni l'escargot, et ignore leur fond. Crée le gardien du monde du sanctuaire des lanternes perdues, Lumaëlle : un grand esprit-lanterne gracieux : une silhouette de tissu ivoire et d'or pâle, une tête en forme de lanterne ancienne dont la flamme est éteinte, de longues mains douces, des rubans pâles qui flottent derrière elle, environ trois fois plus haut que le panda roux. Désorienté et triste plutôt que méchant, doux et lisible. Montre trois vues côte à côte à la même échelle, posées sur la même ligne de sol invisible : de face, de profil strict tourné vers la droite, et de trois quarts. Aucune lueur ni effet lumineux dessiné hors de son corps. Aucune ressemblance avec un personnage de Nintendo ou de Sega. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
 ```
 
 ### G10-B à G10-J — Lumaëlle, animations · ☐ À FAIRE (une planche par ligne)
-**Sert à :** W10-10 (première rencontre) et W10-50 (apaisement final)
+**Sert à :** W10-10 (rencontre et apaisement)
 **Joindre :** le concept G10-A validé. Remplacer `[PLANCHE]` par le texte de la ligne (pour J, remplacer aussi « Vu strictement de profil… grille régulière » par « Vue de face »).
 
 | Planche | `[PLANCHE]` | Statut |
@@ -3852,7 +3870,7 @@ L'image jointe est le concept de Lumaëlle, un gardien de mon jeu de plateforme 
 
 ### C16 — Carte du sanctuaire des lanternes perdues · ✅ DÉJÀ FAIT ET VALIDÉ
 **Résultat (tri du 9 déc. 2026, § 12.20 du guide) :** `02-objets-decors-ui/C16_carte-sanctuaire-lanternes_16x9_v2.png`, faite avec la « Version 2, recommandée » ci-dessous : dix emplacements aux positions demandées, grande salle de la lanterne ancestrale éteinte. Réserve : les terrasses flottent sur des nuages, comme le monde 4. En jeu depuis la 0.50.0. Ne pas la refaire.
-**Sert à :** carte du monde 10 (les dix niveaux d'un chapitre ; le jeu la teinte pour les chapitres 2 à 5)
+**Sert à :** carte du monde 10 (les dix niveaux d'un chapitre ; le jeu la teinte pour le chapitre 2)
 **Joindre (première version, jamais utilisée : le fond du monde n'existait pas) :** R-CARTE, puis R-SANCTUAIRE-FOND
 ```text
 La première image jointe est la carte du premier monde de mon jeu de plateforme 2D : reprends exactement son principe (vue de haut légèrement inclinée, un sentier sinueux de gauche à droite, dix emplacements ronds et vides le long du sentier, format paysage 16:9, style peint doux), sans recopier sa forêt. La seconde image donne les couleurs et les matières du monde du sanctuaire des lanternes perdues. Crée la carte illustrée de ce monde : le sanctuaire vu de haut, des escaliers et des ponts fins relient des terrasses ivoire, dix emplacements ronds vides bien espacés, le dixième étant la grande salle de la lanterne ancestrale. Laisse le quart bas de l'image plus calme, sans emplacement. Toutes les lanternes du décor sont éteintes ; aucune lueur ambre, aucun rose, aucun violet, aucune étoile. Aucun numéro, aucun texte, aucun personnage, aucun logo.
@@ -3863,9 +3881,9 @@ La première image jointe est la carte du premier monde de mon jeu de plateforme
 The attached image is the map of the third world of my 2D platformer. It shows exactly the layout I need: one winding path from left to right with exactly TEN round spots, the tenth being a larger one at the right end. Use it only for this layout, the count and the rendering; do not copy its trees, its village or its colours. Create the illustrated map of the sanctuary-of-lost-lanterns world, landscape 16:9, top-down slightly tilted view, soft painted style, in ivory, pale stone and pale gold. LAYOUT — place exactly ten round, empty spots on a single winding path, at these positions (share of the image width, then of its height, from the top-left corner): spot 1 at 12% / 46%; spot 2 at 22% / 56%; spot 3 at 32% / 41%; spot 4 at 41% / 52%; spot 5 at 50% / 41%; spot 6 at 59% / 51%; spot 7 at 66% / 38%; spot 8 at 74% / 47%; spot 9 at 81% / 33%; spot 10 at 90% / 30%. Spots 1 to 9 are identical small round ivory terraces, all the same size, well apart, none touching another, none cut by the edge of the image. Spot 10 is about three times wider than the others: a great round hall seen from above, with one large ancestral lantern, unlit, at its centre. The path links 1 to 2 to 3 and so on up to 10, and nothing else: no fork, no loop, no extra spot, no path leaving the image. The bottom quarter of the image holds only scenery, no spot. Before you finish, count the spots: nine small ones plus the large one, ten in all. If you count nine or eleven, fix the image. Scenery: an ancient sanctuary of ivory terraces and pale gardens seen from above, with small unlit lanterns on posts; the path is made of short stairways and thin stone bridges between the terraces. Every lantern is unlit; no amber glow, no pink, no violet, no stars. No numbers, no text, no characters, no logo.
 ```
 
-## 10.5 Chapitres 2 à 5 (W10-11 à W10-50)
+## 10.5 Chapitre 2 (W10-11 à W10-20), puis chapitres 3 à 5 en réserve
 
-> Les chapitres 2 (crépuscule) et 4 (nuit) n'ont pas de décor à eux : le jeu teinte le décor de jour (guide § 8.4). Il faut deux ennemis de plus, trois mini-gardiens, la météo du chapitre 3 et le décor du cœur du monde pour le chapitre 5.
+> **Objectif de 200 niveaux** (9 déc. 2026, guide § 8.4) : seul le **chapitre 2** est à faire, avec deux ennemis de plus et un mini-gardien ; son crépuscule est une teinte du décor de jour, faite par le jeu. Les **chapitres 3 à 5** (météo, deux autres mini-gardiens, cœur du monde et arène finale) sont **en réserve** pour une extension éventuelle : leurs fiches restent plus bas, marquées « ⏸ EN RÉSERVE », à ne pas générer.
 
 Un mini-gardien se génère en six demandes, dans cet ordre : A concept, puis quatre planches d'animations d'une seule ligne chacune (B attente, D avertissement, E action, I apaisement), puis J portrait. Une planche par ligne : demandées toutes ensemble sur une seule image, les 18 poses reviennent avec un autre personnage (MG06, guide § 12.15). Deux fois la taille du panda environ.
 
@@ -3921,16 +3939,18 @@ L'image jointe est le concept de Écho des bois, un mini-gardien de mon jeu de p
 L'image jointe est le concept de Écho des bois, un mini-gardien de mon jeu de plateforme 2D. Garde exactement ce personnage et son rendu. Crée un grand portrait amical et souriant, tête et épaules, vue de face, apaisé. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre, pas de texte, pas de logo.
 ```
 
+> ⏸ **En réserve : chapitres 3 à 5.** Objectif ramené à 200 niveaux le 9 décembre 2026 (guide § 8.4) : ces fiches ne sont **pas à générer** pour l'instant. Elles serviront si une extension ajoute un jour les chapitres 3 à 5. Les fiches « ✅ » de cette partie sont validées et gardées dans `references/`, non découpées.
+
 ### Chapitre 3 (W10-21 à W10-30) — météo, un mini-gardien
 
-#### FX45 — Météo du monde 10 · ☐ À FAIRE
+#### FX45 — Météo du monde 10 · ⏸ EN RÉSERVE
 **Sert à :** chapitre 3 (W10-21 à W10-30)
 **Joindre :** R-FX
 ```text
 L'image jointe montre des effets de mon jeu de plateforme 2D sur fond noir ; sers-t'en comme référence de style, sans recopier ses images. Pour la météo du monde du sanctuaire des lanternes perdues, sur un fond noir uni parfait, sans aucun dégradé, quatre lignes de six petits sprites isolés et bien séparés, chacun entier : ligne 1 : grains de poussière de lumière blanche ; ligne 2 : petites lueurs pâles de couleurs différentes (vert, turquoise, pêche, bleu, argent, or pâle) ; ligne 3 : pétales ivoire ; ligne 4 : volutes de fumée pâle. Pas de flash, pas de texte, pas de logo.
 ```
 
-#### MG29 — Écho des cristaux · A ☐ · B ☐ · D ☐ · E ☐ · I ☐ · J ☐ · ☐ À FAIRE
+#### MG29 — Écho des cristaux · A ☐ · B ☐ · D ☐ · E ☐ · I ☐ · J ☐ · ⏸ EN RÉSERVE
 **Sert à :** fin du chapitre 3 (W10-30)
 **Concept — joindre :** R-PANDA, puis R-ENNEMI-1
 ```text
@@ -3960,7 +3980,7 @@ L'image jointe est le concept de Écho des cristaux, un mini-gardien de mon jeu 
 
 ### Chapitre 4 (W10-31 à W10-40) — nuit : un mini-gardien
 
-#### MG30 — Écho des engrenages · A ☐ · B ☐ · D ☐ · E ☐ · I ☐ · J ☐ · ☐ À FAIRE
+#### MG30 — Écho des engrenages · A ☐ · B ☐ · D ☐ · E ☐ · I ☐ · J ☐ · ⏸ EN RÉSERVE
 **Sert à :** fin du chapitre 4 (W10-40)
 **Concept — joindre :** R-PANDA, puis R-ENNEMI-1
 ```text
@@ -3990,7 +4010,7 @@ L'image jointe est le concept de Écho des engrenages, un mini-gardien de mon je
 
 ### Chapitre 5 (W10-41 à W10-50) — cœur du monde : parallaxe, arène finale
 
-#### W10-16 — Parallaxe du cœur du monde (4 images séparées) · ☐ À FAIRE
+#### W10-16 — Parallaxe du cœur du monde (4 images séparées) · ⏸ EN RÉSERVE
 **Sert à :** chapitre 5 (W10-41 à W10-50)
 **Joindre :** R-SANCTUAIRE-FOND (couleurs et matières du monde)
 Une couche par demande ; refuser un panorama complet ou une couche percée de trous.
@@ -4011,7 +4031,7 @@ Pour mon jeu de plateforme 2D, crée UNE seule couche de décor de fond pour le 
 Pour mon jeu de plateforme 2D, crée UNE seule couche de décor de fond pour le défilement en parallaxe du monde du sanctuaire des lanternes perdues, format paysage très large (au moins 2048 × 1152) : colonnes et lanternes éteintes espacées. Tout ce qui est au-dessus des éléments est transparent. Les bords gauche et droit se raccordent sans couture pour être répétés horizontalement. Style peint doux, couleurs ivoire, or pâle, bleu nuit, contraste réduit pour que l'action reste lisible. Une seule couche : pas de panorama complet, pas de trous transparents dans la masse. Aucun sol jouable, aucun personnage. Toutes les lanternes du décor sont éteintes ; aucune lueur ambre, aucun rose, aucun violet, aucune étoile. Vrai fond transparent (canal alpha) sauf pour le ciel, pas de damier dessiné, pas de texte, pas de logo.
 ```
 
-#### W10-17 — Arène finale du grand gardien · ☐ À FAIRE
+#### W10-17 — Arène finale du grand gardien · ⏸ EN RÉSERVE
 **Sert à :** W10-50
 **Joindre :** R-SANCTUAIRE-FOND
 ```text

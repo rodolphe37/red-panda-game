@@ -129,7 +129,7 @@ Avec Claude Code, la configuration `.claude/launch.json` (dossier parent) lance 
 | Sujet | Résumé | Détail |
 | --- | --- | --- |
 | Pile technique | React 19, Vite 8, TypeScript, Phaser 4 ; physique écrite à la main, à pas fixe de 60 Hz, déterministe ; vite-plugin-pwa + Workbox pour le hors-ligne | Guide § 10, `jeu/README.md` |
-| Campagne visée | **500 niveaux** : 10 mondes de 5 chapitres de 10 niveaux. Le lancement compte 30 niveaux (chapitre 1 des mondes 1 à 3). | Guide § 7, § 8 |
+| Campagne visée | **200 niveaux** : 10 mondes de 2 chapitres de 10 niveaux (décidé le 9 décembre 2026 ; 60 sont faits, les deux chapitres des mondes 1 à 3). Les chapitres 3 à 5 sont en réserve pour une extension, si les joueurs en redemandent. | Guide § 7, § 8.4 |
 | Fabrication des niveaux | Les niveaux clés sont faits à la main. Les autres sont assemblés par un générateur à partir de tronçons dessinés à la main, puis gardés seulement si un robot panda les finit (méthode de Gemmora Blast). | Guide § 8.4, § 10.11 |
 | Mondes | Forêt des lucioles, Grottes de cristal, Village perché, Îles-nuages, Marais lunaire, puis cinq mondes proposés (Dunes chantantes, Cimes de givre, Lagune des coraux, Forges endormies, Sanctuaire des lanternes perdues) | Guide § 8.1 |
 | Images | Générées avec ChatGPT à partir des prompts, triées, puis découpées par `npm run assets`. `prompts-chatgpt.md` range tout ce qu'il faut générer **par monde**, avec un prompt complet par planche et le niveau qui en a besoin. | `prompts-chatgpt.md` (tableau de bord au § 4), guide § 12 à § 14 |
