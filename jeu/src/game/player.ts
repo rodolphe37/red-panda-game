@@ -28,6 +28,12 @@ const CLIMB_SPEED = 120, CLIMB_REACH = 30;
 const SPRING_LATE = 0.2;
 /** Retombée en boule : part de la vitesse de chute rendue vers l'avant. */
 const ROLL_LAND_GAIN = 0.35;
+/**
+ * Pompe : en boule au sol, chaque nouvel appui sur Bas relance la boule vers l'avant (u/s), pas plus d'une fois tous
+ * les ROLL_PUMP_COOL s. Bas lâché, la boule roule encore ROLL_GRACE s : le temps de rappuyer. Au doigt, tenir Bas sans
+ * jamais le lâcher de l'air jusqu'au mur était presque impossible ; des appuis répétés le sont beaucoup moins.
+ */
+const ROLL_PUMP = 110, ROLL_PUMP_COOL = 0.12, ROLL_GRACE = 0.4;
 
 export type PlayerEvent =
   | { type: 'jump' }
@@ -38,7 +44,8 @@ export type PlayerEvent =
   | { type: 'fell' }
   | { type: 'break'; col: number; row: number }
   | { type: 'slide' }
-  | { type: 'roll' };
+  | { type: 'roll' }
+  | { type: 'pump' };
 
 export class Player implements Body {
   x = 0; y = 0; w = STAND_W; h = STAND_H;
@@ -74,6 +81,11 @@ export class Player implements Body {
   private dropTime = 0;
   private stateTime = 0;
   private downWasHeld = false;
+  /** En boule au sol : temps depuis que Bas est lâché ; attente avant la pompe suivante. */
+  private rollLoose = 0;
+  private pumpCool = 0;
+  /** Pompes données depuis le début du niveau (essais). */
+  pumps = 0;
 
   lanternCooldown = 0;
   invulnerable = 0;
@@ -219,6 +231,7 @@ export class Player implements Body {
     this.lanternCooldown = Math.max(0, this.lanternCooldown - dt);
     this.slideCooldown = Math.max(0, this.slideCooldown - dt);
     this.rollCooldown = Math.max(0, this.rollCooldown - dt);
+    this.pumpCool = Math.max(0, this.pumpCool - dt);
     this.dropTime = Math.max(0, this.dropTime - dt);
     this.landTime = Math.max(0, this.landTime - dt);
     this.pulseTime = Math.max(0, this.pulseTime - dt);
@@ -230,7 +243,8 @@ export class Player implements Body {
     const downPressed = down && !this.downWasHeld;
     this.downWasHeld = down;
     const dir = (right ? 1 : 0) - (left ? 1 : 0);
-    if (input.consume('jump')) { this.jumpBuffer = eff.jumpBuffer(); if (!this.onGround) this.glideArmed = true; }
+    const jumpPressed = input.consume('jump');
+    if (jumpPressed) { this.jumpBuffer = eff.jumpBuffer(); if (!this.onGround) this.glideArmed = true; }
     // Saut appuyé juste après avoir touché une fleur : le rebond part plus haut.
     this.springLate = Math.max(0, this.springLate - dt);
     if (this.springLate > 0 && this.jumpBuffer > 0 && this.vy < 0) {
@@ -310,7 +324,9 @@ export class Player implements Body {
         this.slideProgress = 1 - Math.max(0, this.slideTime) / t.slideDuration;
         if (this.slideTime <= 0) this.endLowState(down, t.slideCooldown);
       } else if (this.state === 'roll') {
-        if (!down || Math.abs(this.vx) < t.rollMinSpeed) this.endLowState(down, 0);
+        this.rollLoose = down ? 0 : this.rollLoose + dt;
+        if (downPressed && this.pumpCool <= 0) this.pump();
+        if (this.rollLoose > ROLL_GRACE || Math.abs(this.vx) < t.rollMinSpeed) this.endLowState(down, 0);
       }
     } else {
       this.coyote = Math.max(0, this.coyote - dt);
@@ -318,7 +334,8 @@ export class Player implements Body {
         // Bas en l'air : le panda se met en boule.
         this.setLow(true); this.setState('roll'); this.gliding = false;
         this.events.push({ type: 'roll' });
-      } else if (this.state === 'roll' && !down) {
+      } else if (this.state === 'roll' && jumpPressed) {
+        // En l'air, la boule tient jusqu'au sol, Bas lâché ou non ; Saut la défait (pour planer).
         if (this.setLow(false)) { this.setState('normal'); this.rollCooldown = t.rollCooldown; }
       } else if (this.state === 'crouch' || this.state === 'slide') {
         // A quitté un rebord en position basse.
@@ -423,11 +440,11 @@ export class Player implements Body {
       this.events.push({ type: 'land', speed: fallSpeed });
       // Retombée en boule : une part de la vitesse de chute part vers l'avant. Un saut sur le plat suffit à dépasser le
       // seuil de casse de la terre fissurée (220 + 0,35 × 540 ≈ 380 u/s).
-      if (this.state === 'roll' && down && fallSpeed > 150) {
+      if (this.state === 'roll' && fallSpeed > 150) {
         const s = Math.sign(this.vx || dir || this.facing);
         this.vx = s * Math.min(t.rollMaxSpeed, Math.abs(this.vx) + fallSpeed * ROLL_LAND_GAIN);
       }
-      if (this.state === 'roll' && (!down || Math.abs(this.vx) < t.rollMinSpeed)) this.endLowState(down, 0);
+      if (this.state === 'roll') { this.rollLoose = 0; if (Math.abs(this.vx) < t.rollMinSpeed) this.endLowState(down, 0); }
     }
     if (this.state === 'roll' && this.onGround && this.hitWall) this.endLowState(false, 0);
 
@@ -485,6 +502,14 @@ export class Player implements Body {
   }
 
   /** Sortie de glissade ou de roulade : debout si possible, sinon accroupi. */
+  /** Pompe : relance la boule dans le sens où elle roule. */
+  private pump() {
+    const s = Math.sign(this.vx || this.facing);
+    this.vx = s * Math.min(tuning.rollMaxSpeed, Math.abs(this.vx) + ROLL_PUMP);
+    this.pumpCool = ROLL_PUMP_COOL; this.rollLoose = 0; this.pumps++;
+    this.events.push({ type: 'pump' });
+  }
+
   private endLowState(down: boolean, slideCooldown: number) {
     const wasRoll = this.state === 'roll';
     if (slideCooldown) this.slideCooldown = slideCooldown;

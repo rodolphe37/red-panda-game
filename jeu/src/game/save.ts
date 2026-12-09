@@ -79,15 +79,15 @@ export function markPlayedToday() {
 export function levelSave(id: string): LevelSave | undefined { return save.levels[id]; }
 
 /**
- * Un niveau s'ouvre quand le précédent de la chaîne est terminé.
- * Le premier niveau de chaque monde est ouvert d'emblée : provisoire, tant que les mondes sont en construction
- * (un seul niveau dans les grottes et au village), pour pouvoir les essayer sans finir le monde d'avant.
+ * Un niveau s'ouvre quand le précédent de la chaîne est terminé ; seul le tout premier niveau du jeu est ouvert
+ * d'emblée. La chaîne suit l'ordre des niveaux : les chapitres d'un monde, puis le monde suivant (W02-01 s'ouvre en
+ * finissant W01-20). Un niveau déjà fini reste ouvert (sauvegardes d'avant la 0.47.0, où le premier niveau de chaque
+ * monde était ouvert d'office pour essayer les mondes en construction).
  */
 export function isUnlocked(id: string): boolean {
   const i = LEVELS.findIndex(l => l.id === id);
   if (i < 0) return false;
-  // Le premier niveau d'un chapitre suivant, lui, s'ouvre en finissant le chapitre d'avant.
-  if (ALL_OPEN || (LEVELS[i].slot === 1 && (LEVELS[i].chapter ?? 1) === 1)) return true;
+  if (ALL_OPEN || i === 0 || save.levels[id]?.done) return true;
   return !!save.levels[LEVELS[i - 1].id]?.done;
 }
 

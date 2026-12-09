@@ -90,19 +90,33 @@ class Keyboard {
 
 /** Ce que le robot lit du niveau, comme un joueur regarde l'écran. */
 class Eyes {
-  constructor(L) { this.L = L; this.p = L.player; this.w = L.world; }
+  constructor(L) { this.L = L; this.p = L.player; this.w = L.world; this.last = new Map(); this.pv = new Map(); }
+  /** Vitesse de chaque plateforme mobile, vue d'un pas à l'autre (comme un joueur voit une nacelle s'éloigner). */
+  track() {
+    for (const pl of this.w.platforms) {
+      const was = this.last.get(pl);
+      this.pv.set(pl, was === undefined ? 0 : (pl.x - was) / DT);
+      this.last.set(pl, pl.x);
+    }
+  }
   get cx() { return this.p.centerX; }
   get feet() { return this.p.bottom; }
 
-  /** Hauteur du premier appui sous le point (sol ou plateforme allumée), à partir de `fromY` ; `null` : le vide ou l'eau. */
-  support(x, fromY = this.feet) {
+  /**
+   * Hauteur du premier appui sous le point (sol ou plateforme allumée), à partir de `fromY` ; `null` : le vide ou l'eau.
+   * `tau` : dans combien de secondes on y sera (une plateforme mobile qui s'en va d'ici là ne compte pas).
+   */
+  support(x, fromY = this.feet, tau = 0) {
     let best = null;
     const col = Math.floor(x / TILE);
     for (let r = Math.max(0, Math.floor((fromY - 6) / TILE)); r < this.w.rows; r++) {
       if (this.w.solid(col, r)) { if (r * TILE >= fromY - 6) best = r * TILE; else best = fromY; break; }
     }
     for (const pl of this.w.platforms) {
-      if (pl.off || x < pl.x || x > pl.x + pl.w || pl.y < fromY - 6) continue;
+      // Une plateforme mobile ne compte que si elle est sous ce point maintenant ET quand on y sera : elle peut partir,
+      // pas arriver plus tôt qu'elle n'arrive (une nacelle ralentit au bout de sa course).
+      const px = pl.x + (tau ? (this.pv.get(pl) ?? 0) * tau : 0);
+      if (pl.off || x < Math.max(pl.x, px) || x > Math.min(pl.x, px) + pl.w || pl.y < fromY - 6) continue;
       if (best === null || pl.y < best) best = pl.y;
     }
     return best;
@@ -279,11 +293,13 @@ class Robot {
 
     // Appui devant : on n'avance pas dans le vide (pont éteint, plateforme mobile au loin).
     // Un trou de moins de 24 u se franchit en marchant (le panda en fait 30 : le bord d'un pont de cordes du village est à
-    // 20 et 22 u des planchers) ; plus large, on s'arrête avant.
+    // 20 et 22 u des planchers) ; plus large, on s'arrête avant. Une plateforme mobile est lue là où elle sera quand le
+    // panda y arrivera : une nacelle qui s'éloigne ouvre le trou pendant qu'on marche.
     const look = 24 + Math.abs(p.vx) * (0.06 + lag);
+    const pace = Math.max(120, Math.abs(p.vx));
     let hole = null, gap = 0;
     for (let d = 6; d <= look + 44; d += 4) {
-      if (e.support(cx + dir * d) === null) { if (hole === null) { if (d > look) break; hole = d; } gap = d + 4 - hole; }
+      if (e.support(cx + dir * d, e.feet, d / pace + lag) === null) { if (hole === null) { if (d > look) break; hole = d; } gap = d + 4 - hole; }
       else if (hole !== null) break;
     }
     if (hole !== null && gap > 24) { this.note = 'vide'; this.keys({}); return 'hold'; }
@@ -475,8 +491,10 @@ class Robot {
     const wait = (at, note) => { this.braking = { at, f }; this.note = note; this.holdAt(at); return 'hold'; };
     const at = t => (this.foeAt(f, t + lag) - (cx + p.vx * lag)) * dir;
     const d0 = at(0.07), d1 = at(0.65), half = FOE_HALF[f.kind] ?? 16;
-    // D'assez près pour retomber à 40 u derrière lui (le saut fait 158 u lancé, 132 u à l'arrêt).
-    const far = (run ? 158 : 132) - 42 - half;
+    // D'assez près pour retomber derrière lui (le saut fait 158 u lancé, 132 u à l'arrêt) : à 50 u lancé (un ennemi au
+    // repos qui se remet à marcher dans notre sens avance encore d'une dizaine d'unités pendant le saut), à 40 u à l'arrêt
+    // (un saut sans élan ne va pas plus loin : 50 u ne laisserait aucune place pour sauter un hérisson arrêté tout près).
+    const far = run ? 158 - 52 - half : 132 - 42 - half;
     if (d0 < -20) return null;
     if (d1 > far) {
       // Trop loin encore. Une toupie qui s'éloigne ne se rattrape pas d'un saut : on la suit de loin, elle reviendra.
@@ -729,6 +747,7 @@ class Robot {
 
   /** Un pas : décision, touches, simulation. */
   step() {
+    this.eyes.track();
     this.decide();
     for (const name of ['lantern', 'interact']) {
       if (this.tap[name] > 0) { this.kb.set(name, this.tap[name] > 1); this.tap[name]--; }

@@ -9,7 +9,7 @@ export function HowToPlay({ touch = isTouch() }: { touch?: boolean }) {
     <table className="keys touch-keys">
       <tbody>
         <tr><td>{pad(0)}{pad(1)}</td><td>Marcher, courir (le pouce glisse d’une flèche à l’autre)</td></tr>
-        <tr><td>{pad(3)}</td><td>Glissade en courant, roulade en l’air, qui brise la terre fissurée</td></tr>
+        <tr><td>{pad(3)}</td><td>Glissade en courant ; en l’air, roulade : au sol, tape Bas pour lancer la boule, dorée elle brise la terre fissurée</td></tr>
         <tr><td>{pad(2)}</td><td>Sauter (maintenir pour sauter plus haut, puis planer)</td></tr>
         <tr><td>{pad(6)}</td><td>L’onde de la lanterne</td></tr>
         <tr><td>{pad(5)}</td><td>Ouvrir un coffre, actionner un levier</td></tr>
@@ -21,7 +21,7 @@ export function HowToPlay({ touch = isTouch() }: { touch?: boolean }) {
         <tr><td>Flèches ou Q / D</td><td>Marcher, courir</td></tr>
         <tr><td>Espace</td><td>Sauter (maintenir pour sauter plus haut)</td></tr>
         <tr><td>Bas en courant</td><td>Glissade</td></tr>
-        <tr><td>Bas en l’air</td><td>Roulade (maintenir), qui brise la terre fissurée</td></tr>
+        <tr><td>Bas en l’air</td><td>Roulade ; au sol, chaque appui sur Bas lance la boule : dorée, elle brise la terre fissurée</td></tr>
         <tr><td>Bas + Espace</td><td>Traverser une plateforme fine</td></tr>
         <tr><td>E</td><td>Lanterne</td></tr>
         <tr><td>F ou Haut</td><td>Ouvrir un coffre, actionner un levier</td></tr>

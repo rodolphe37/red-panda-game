@@ -111,7 +111,7 @@ export function Overlays() {
               <tr><td>Flèches ou Q / D</td><td>Marcher, courir</td></tr>
               <tr><td>Espace</td><td>Sauter (maintenir pour sauter plus haut)</td></tr>
               <tr><td>Bas en courant</td><td>Glissade</td></tr>
-              <tr><td>Bas en l’air</td><td>Roulade (maintenir), qui brise la terre fissurée</td></tr>
+              <tr><td>Bas en l’air</td><td>Roulade ; au sol, chaque appui sur Bas lance la boule : dorée, elle brise la terre fissurée</td></tr>
               <tr><td>Bas + Espace</td><td>Traverser une plateforme fine</td></tr>
               <tr><td>E</td><td>Lanterne</td></tr>
               <tr><td>F ou Haut</td><td>Ouvrir un coffre, actionner un levier</td></tr>

@@ -58,7 +58,7 @@ export function buildTraining() {
   b.shade(48, 51, 10, 11);
   b.fireflies(44, 46, P - 30);
   b.fireflies(49, 51, P - 30);
-  b.lesson(42, 48, 'Saute du bord, puis garde Bas en l’air : retombé en boule, le panda brise la terre fissurée', { key: 'down', at: { x: 48.5 * TILE, y: top(11) } });
+  b.lesson(42, 48, 'Saute, appuie sur Bas en l’air, puis tape Bas au sol pour lancer la boule : dorée, elle brise la terre fissurée', { key: 'down', at: { x: 48.5 * TILE, y: top(11) } });
   // Sortie du tunnel : deux tuiles à ciel ouvert avant la marche, sinon la tête cogne la roche au moment de sauter.
   b.fireflies(52, 53, P - 30);
   b.lesson(49, 54, 'Bravo ! Saute pour remonter la marche', { key: 'jump', at: { x: 55 * TILE, y: G } });

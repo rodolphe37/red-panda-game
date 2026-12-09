@@ -9,7 +9,7 @@ import { LOW_H, Player, type Vine, type Wind } from '../player';
 import type { CaveFoe } from '../save';
 import { glideKnown, markGlideKnown, markShellKnown, markVineKnown, markPushKnown, markSpringKnown, markDropKnown, dropKnown, markPrismKnown, prismKnown, markCrusherKnown, crusherKnown, foeKnown, markFoeKnown, jellyKnown, markJellyKnown, linkKnown, markLinkKnown, markTrained, markWindKnown, pushKnown, recordResult, shellKnown, springKnown, vineKnown, windKnown } from '../save';
 import { commands, hud } from '../store';
-import { tuning } from '../tuning';
+import { eff, tuning } from '../tuning';
 import { readScreenProblem } from '../../ui/rotate';
 import { ensureAnims } from './anims';
 import { SylvandreFight } from './SylvandreFight';
@@ -355,6 +355,10 @@ export class LevelScene extends Phaser.Scene {
   private player!: Player;
   private pandaSprite!: Phaser.GameObjects.Sprite;
   private lanternGlow!: Phaser.GameObjects.Image;
+  /** Halo doré de la boule lancée assez vite pour briser la terre fissurée ; minuterie de ses étincelles. */
+  private rollGlow!: Phaser.GameObjects.Image;
+  private rollShine!: Phaser.GameObjects.Image;
+  private rollSpark = 0;
   private glideFx!: Phaser.GameObjects.Sprite;
   private handIcon!: Phaser.GameObjects.Image;
   private debug!: Phaser.GameObjects.Graphics;
@@ -509,6 +513,9 @@ export class LevelScene extends Phaser.Scene {
     this.prev = { x: this.player.x, y: this.player.y };
 
     this.lanternGlow = this.add.image(0, 0, 'glow').setBlendMode(Phaser.BlendModes.ADD).setDepth(Z.glow).setAlpha(0);
+    this.rollGlow = this.add.image(0, 0, 'glow').setBlendMode(Phaser.BlendModes.ADD).setDepth(Z.glow).setTint(0xffc45a).setAlpha(0);
+    // Par-dessus la boule : elle-même dorée.
+    this.rollShine = this.add.image(0, 0, 'glow').setBlendMode(Phaser.BlendModes.ADD).setDepth(Z.fx).setTint(0xffd27a).setAlpha(0);
     this.glideFx = this.add.sprite(0, 0, 'fx_glide', 0).setScale(0.6).setDepth(Z.glow).setVisible(false);
     this.glideFx.play('fx_glide');
     this.pandaSprite = this.add.sprite(0, 0, 'panda_idle', 0).setOrigin(0.5, PANDA_ORIGIN_Y).setScale(PANDA_SCALE).setDepth(Z.panda);
@@ -1262,6 +1269,7 @@ export class LevelScene extends Phaser.Scene {
           else if (ev.speed > 90) sfx('land');
           break;
         case 'roll': sfx('roll'); break;
+        case 'pump': this.puff(p.centerX - Math.sign(p.vx) * 12, p.bottom, 4); sfx('roll', { rate: 1.25, vol: 0.55 }); break;
         case 'slide':
           sfx('slide');
           this.puff(p.centerX - p.facing * 10, p.bottom, 6);
@@ -1382,7 +1390,7 @@ export class LevelScene extends Phaser.Scene {
       const above = code === BREAKABLE && this.spikes.some(sp => sp.drop?.mode === 'hang' && Math.abs(sp.def.x - (b.col + 0.5) * TILE) < TILE && sp.y < b.row * TILE);
       crackHint = code === SECRET ? 'Lanterne : le mur fissuré s\'effrite'
         : above ? 'Arrête-toi sous la stalactite puis écarte-toi : en tombant, elle brise la roche fissurée'
-        : 'Roulade : en l\'air, garde Bas, le panda retombe en boule et brise la terre fissurée';
+        : 'Roulade : Bas en l\'air, puis tape Bas au sol pour lancer la boule ; dorée, elle brise la terre fissurée';
       break;
     }
 
@@ -2881,6 +2889,16 @@ export class LevelScene extends Phaser.Scene {
     // Clignotement pendant l'invulnérabilité.
     s.setAlpha(p.invulnerable > 0 && p.state !== 'respawn' && Math.floor(this.time.now / 70) % 2 === 0 ? 0.45 : 1);
     this.lanternGlow.setPosition(px * RS, (py - p.h / 2) * RS);
+    // Boule assez rapide pour briser la terre fissurée : halo doré qui palpite, et des étincelles derrière elle.
+    const breaking = p.state === 'roll' && Math.abs(p.vx) >= eff.breakSpeed();
+    const glowA = this.rollGlow.alpha + ((breaking ? 1 : 0) - this.rollGlow.alpha) * 0.3;
+    const beat = Math.sin(this.time.now / 70);
+    this.rollGlow.setAlpha(glowA).setPosition(px * RS, (py - LOW_H * 0.92) * RS).setScale(1.15 + 0.1 * beat);
+    this.rollShine.setAlpha(glowA * (0.75 + 0.15 * beat)).setPosition(this.rollGlow.x, this.rollGlow.y).setScale(0.62);
+    if (breaking && (this.rollSpark -= 1) <= 0) {
+      this.rollSpark = 3;
+      this.sparks.explode(2, (px - Math.sign(p.vx) * 18) * RS, (py - 14) * RS);
+    }
     // Traînée de vent pendant le plané.
     this.glideFx.setVisible(p.gliding).setFlipX(p.facing < 0).setPosition((px - p.facing * 30) * RS, (py - 44) * RS);
   }

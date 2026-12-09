@@ -2,7 +2,7 @@
 
 Nom de travail : Panda aventurier (c'est encore le nom des dossiers et du paquet).
 
-Version 0.46.0 · React + Vite (TypeScript) + Phaser 4 · écran d'accueil, introduction, monde 1 « Forêt des lucioles » (carte, ses neuf niveaux et le gardien, puis le chapitre 2 « Crépuscule » : neuf niveaux et le mini-gardien, la Roncemère), monde 2 « Grottes de cristal » (ses neuf niveaux et le gardien Prismal, puis le chapitre 2 « Crépuscule » : neuf niveaux et le mini-gardien, le crabe-géode royal), monde 3 « Village perché » (ses neuf niveaux et le gardien Brindacier, puis le chapitre 2 « Crépuscule » : neuf niveaux et le mini-gardien, le Grand Poupon-poulie), cartes des mondes 4 à 6 (leurs niveaux arrivent), sons et musiques, fenêtres et boutons habillés, plein écran, fenêtre d'installation, jeu hors ligne, réglages en onglets, accueil des nouveaux joueurs et niveau d'entraînement sur le modèle de Gemmora Blast, petit serveur (sauvegarde automatique en ligne chiffrée, rappel du jour par notification push), mise à jour automatique (phases 0 à 2 du guide, en partie).
+Version 0.47.0 · React + Vite (TypeScript) + Phaser 4 · écran d'accueil, introduction, monde 1 « Forêt des lucioles » (carte, ses neuf niveaux et le gardien, puis le chapitre 2 « Crépuscule » : neuf niveaux et le mini-gardien, la Roncemère), monde 2 « Grottes de cristal » (ses neuf niveaux et le gardien Prismal, puis le chapitre 2 « Crépuscule » : neuf niveaux et le mini-gardien, le crabe-géode royal), monde 3 « Village perché » (ses neuf niveaux et le gardien Brindacier, puis le chapitre 2 « Crépuscule » : neuf niveaux et le mini-gardien, le Grand Poupon-poulie), cartes des mondes 4 à 6 (leurs niveaux arrivent), sons et musiques, fenêtres et boutons habillés, plein écran, fenêtre d'installation, jeu hors ligne, réglages en onglets, accueil des nouveaux joueurs et niveau d'entraînement sur le modèle de Gemmora Blast, petit serveur (sauvegarde automatique en ligne chiffrée, rappel du jour par notification push), mise à jour automatique (phases 0 à 2 du guide, en partie).
 
 ## Lancer
 
@@ -103,7 +103,7 @@ En développement, `?niveau=w01-02` dans l'adresse ouvre directement un niveau (
 | W03-10 | Le nid de Brindacier | Gardien à apaiser : s'écarter de l'endroit marqué de son piqué (les corniches n'abritent pas), s'accroupir au sol sous sa rafale, sauter les engrenages qu'il fait rouler, puis relancer trois rouages avec la lanterne quand il s'effondre |
 
 Le jeu s'ouvre sur l'écran d'accueil ; le premier « Jouer » montre l'introduction en quatre images (rejouable par « Histoire »).
-La carte débloque les niveaux dans cet ordre ; ses flèches passent d'un monde à l'autre, et un monde qui a plusieurs chapitres montre leurs pastilles (« 1 · Jour », « 2 · Crépuscule » : dans la plaque du titre à la souris, dans la bande du bas au doigt). Le chapitre 2 s'ouvre quand W02-10 est terminé ; sa carte est la même image, teintée de nuit, ses pastilles sont numérotées 11 à 20 (pour l'instant, le premier niveau de chaque monde est ouvert d'emblée, le temps de construire les mondes). En développement, `?tout=1` ouvre tous les niveaux et `?niveau=w02-01` lance un niveau directement. La progression (niveaux terminés, distinctions, meilleur temps) est gardée
+La carte débloque les niveaux dans cet ordre ; ses flèches passent d'un monde à l'autre, et un monde qui a plusieurs chapitres montre leurs pastilles (« 1 · Jour », « 2 · Crépuscule » : dans la plaque du titre à la souris, dans la bande du bas au doigt). Seul W01-01 est ouvert au départ ; chaque niveau s'ouvre en finissant le précédent, chapitre après chapitre, puis le monde suivant (W02-01 après W01-20) ; un niveau déjà fini reste ouvert. Le chapitre 2 d'un monde s'ouvre quand son niveau 10 est terminé ; sa carte est la même image, teintée de nuit, ses pastilles sont numérotées 11 à 20. En développement, `?tout=1` ouvre tous les niveaux et `?niveau=w02-01` lance un niveau directement. La progression (niveaux terminés, distinctions, meilleur temps) est gardée
 dans le navigateur ; « Effacer la progression de la carte » est dans le panneau de réglage (T).
 
 ## Commandes
@@ -113,7 +113,7 @@ dans le navigateur ; « Effacer la progression de la carte » est dans le pannea
 | Marcher, courir | Flèches ou Q / D | flèches gauche et droite |
 | Sauter (maintenir = plus haut) | Espace | patte |
 | Glissade | Bas en courant | flèche bas en courant |
-| Roulade | Bas en l'air (maintenir) | flèche bas en l'air |
+| Roulade | Bas en l'air, puis Bas plusieurs fois au sol pour la relancer (dorée, elle casse) | flèche bas en l'air, puis tapes sur la flèche bas |
 | Traverser une plateforme fine | Bas + Espace | flèche bas + patte |
 | Lanterne | E | lanterne |
 | Ouvrir un coffre, actionner un levier | F ou Haut | main |
@@ -167,6 +167,12 @@ Les chapitres 2 des grottes (0.43.0), de la forêt (0.45.0) et du village (0.46.
   180 terminées, aucun dégât. Le robot a sa conduite à lui dans l'arène du Grand Poupon-poulie (s'écarter de la marque,
   se baisser sous les bras, lanterne quand ses cordes sont emmêlées) ; il passe dessous l'écureuil quand celui-ci est en
   l'air, et sous l'araignée sans s'arrêter.
+
+  Après la 0.47.0 (roulade relancée par des appuis sur Bas), les trois chapitres 2 rejoués ensemble, W01-11 à W01-20,
+  W02-11 à W02-20 et W03-11 à W03-20 : 3 styles × 2 réglages de retard × 3 moments de départ, 540 parties, 540 terminées,
+  aucun dégât, aucun retour à la balise. Le robot lit une plateforme mobile là où elle sera quand il y arrivera (une
+  nacelle qui s'éloigne ouvre le trou pendant qu'il marche) et, lancé, retombe à 50 u derrière l'ennemi qu'il saute
+  (un branchotin au repos qui se remet à marcher dans son sens le rattrapait) : les deux dégâts de W01-18 ont disparu.
 
 Ce que le robot a fait corriger dans le jeu : l'îlot du lac n'atteignait aucune des deux rives ; au bord du relais, un
 saut en courant tombait à l'eau ; au pied de la corniche de gelée, un panda tombé contre le mur restait à portée de
