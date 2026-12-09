@@ -1,0 +1,367 @@
+// Contrôle des écrans, lancé par `npm test` et la CI. Le jeu est ouvert dans Chromium sans tête (Playwright), servi par
+// Vite en développement (les raccourcis `?niveau`, `?tout`, `?accueil`, `?installer` n'existent qu'en développement), à
+// quatre tailles : iPhone 12 et Android couchés, un petit téléphone couché, un ordinateur. Sur chaque écran et chaque
+// fenêtre on vérifie :
+// 1. ni la page, ni #root, ni .app, ni .stage n'ont défilé (0.52.0 à 0.55.1 : le carnet faisait remonter la scène de
+//    42 px, haut des fenêtres coupé et bande noire en bas) ;
+// 2. la scène remplit l'écran d'un téléphone couché, et reste centrée ailleurs ;
+// 3. chaque fenêtre (.card) et son bandeau de titre sont entiers dans la scène, et chaque bouton visible est dans l'écran
+//    (sauf dans un contenu qui défile) ;
+// 4. chaque croix de fermeture est posée sur le coin haut droit de son cadre, son centre dedans (0.55.1 : la croix de la
+//    fenêtre d'installation était sortie du cadre) ;
+// 5. dans un niveau, les boutons tactiles sont visibles et rien ne les recouvre, y compris quand l'un d'eux bat.
+// Le serveur de sauvegarde est simulé dans le navigateur : ses fenêtres s'ouvrent sans lui.
+import { chromium } from 'playwright';
+import { createServer } from 'vite';
+
+const SIZES = [
+  { name: 'iPhone 12 couché', width: 844, height: 390, phone: true },
+  { name: 'Android couché', width: 915, height: 412, phone: true },
+  { name: 'petit téléphone couché', width: 760, height: 342, phone: true },
+  { name: 'ordinateur', width: 1280, height: 800, phone: false },
+];
+/** Écart toléré, en pixels CSS (arrondis du navigateur). */
+const EPS = 1.5;
+/** Distance maximale entre le centre d'une croix et le coin haut droit de son cadre. */
+const CORNER = 30;
+
+const SAVE_KEY = 'panda-aventurier.save.v1';
+const WELCOME_KEY = 'panda-aventurier.welcome';
+const INSTALL_KEY = 'panda-aventurier.install-dismissed';
+
+// Cache à part : le script ne dérange pas un serveur de développement en marche.
+const vite = await createServer({
+  server: { port: 5190, strictPort: false, host: '127.0.0.1', hmr: false, watch: null },
+  cacheDir: 'node_modules/.vite-screens', logLevel: process.env.VITE_LOG ?? 'error', clearScreen: false,
+  // Toutes les dépendances préparées dès le départ : une dépendance découverte en cours de route fait recharger la page.
+  optimizeDeps: { entries: ['index.html', 'src/**/*.{ts,tsx}'] },
+});
+// vite.config.ts relance le serveur quand package.json change (pour relire le numéro de version) : pendant le contrôle, une
+// version montée ailleurs rechargerait les pages en pleine vérification. Le serveur du contrôle ne se relance donc jamais.
+vite.restart = async () => {};
+await vite.listen();
+const origin = vite.resolvedUrls.local[0].replace(/\/$/, '');
+
+const browser = await chromium.launch({ args: ['--autoplay-policy=no-user-gesture-required', '--mute-audio'] });
+const failures = [];
+let checks = 0;
+
+/** Mesures prises dans la page ; renvoie la liste des problèmes. */
+function measure({ phone, eps, corner }) {
+  const out = [];
+  const vw = window.innerWidth, vh = window.innerHeight;
+  const r = el => el.getBoundingClientRect();
+  const fmt = n => Math.round(n * 10) / 10;
+  const visible = el => {
+    if (!el.checkVisibility({ opacityProperty: true, visibilityProperty: true })) return false;
+    const b = r(el);
+    return b.width > 0 && b.height > 0;
+  };
+  const name = el => {
+    const label = el.getAttribute('aria-label') || el.textContent.trim().slice(0, 30);
+    return `${el.tagName.toLowerCase()}${el.className && typeof el.className === 'string' ? '.' + el.className.trim().split(/\s+/).join('.') : ''}${label ? ` « ${label} »` : ''}`;
+  };
+
+  // 1. Rien ne défile hors des contenus prévus pour.
+  if (window.scrollX || window.scrollY) out.push(`la page a défilé de ${window.scrollX}, ${window.scrollY} px`);
+  for (const sel of ['#root', '.app', '.stage']) {
+    const el = document.querySelector(sel);
+    if (el && (el.scrollTop || el.scrollLeft)) out.push(`${sel} a défilé de ${el.scrollLeft}, ${el.scrollTop} px`);
+  }
+
+  for (const shift of window.__shifts?.splice(0) ?? []) out.push(`${shift} (puis remis en place)`);
+
+  // 2. La scène : dans l'écran, pleine hauteur sur un téléphone couché, centrée ailleurs.
+  const stage = document.querySelector('.stage');
+  if (!stage) return [...out, 'pas de scène (.stage)'];
+  const s = r(stage);
+  if (s.top < -eps || s.left < -eps || s.bottom > vh + eps || s.right > vw + eps) {
+    out.push(`scène hors de l'écran : ${fmt(s.left)}, ${fmt(s.top)} → ${fmt(s.right)}, ${fmt(s.bottom)} pour ${vw} × ${vh}`);
+  }
+  if (phone && stage.classList.contains('wide') && (Math.abs(s.top) > eps || Math.abs(s.bottom - vh) > eps)) {
+    out.push(`la scène ne remplit pas la hauteur de l'écran : de ${fmt(s.top)} à ${fmt(s.bottom)} px sur ${vh}`);
+  }
+  if (Math.abs(s.top - (vh - s.bottom)) > eps + 1) out.push(`scène décentrée : ${fmt(s.top)} px au-dessus, ${fmt(vh - s.bottom)} px en dessous`);
+  const inStage = b => b.top >= s.top - eps && b.left >= s.left - eps && b.bottom <= s.bottom + eps && b.right <= s.right + eps;
+  const inScreen = b => b.top >= -eps && b.left >= -eps && b.bottom <= vh + eps && b.right <= vw + eps;
+
+  // 3. Fenêtres entières, bandeau compris ; boutons dans l'écran.
+  for (const card of document.querySelectorAll('.card')) {
+    if (!visible(card)) continue;
+    const title = card.querySelector(':scope > .card-title')?.textContent.trim() ?? '';
+    for (const el of [card, card.querySelector(':scope > .card-title')]) {
+      if (!el || !visible(el)) continue;
+      const b = r(el);
+      if (!inStage(b)) out.push(`fenêtre « ${title} » coupée (${el === card ? 'cadre' : 'bandeau'}) : ${fmt(b.top)} → ${fmt(b.bottom)} px, scène ${fmt(s.top)} → ${fmt(s.bottom)}`);
+    }
+  }
+  for (const el of document.querySelectorAll('.install-panel, .prompt, .hud-notice')) {
+    if (visible(el) && !inStage(r(el))) out.push(`${name(el)} sort de la scène`);
+  }
+  const scrolls = el => {
+    for (let p = el.parentElement; p && p !== stage; p = p.parentElement) {
+      const o = getComputedStyle(p).overflowY;
+      if ((o === 'auto' || o === 'scroll') && p.scrollHeight > p.clientHeight) return true;
+    }
+    return false;
+  };
+  for (const b of document.querySelectorAll('button')) {
+    if (!visible(b) || scrolls(b) || b.closest('.tuning')) continue;
+    if (!inScreen(r(b))) { const x = r(b); out.push(`bouton hors de l'écran : ${name(b)} (${fmt(x.left)}, ${fmt(x.top)} → ${fmt(x.right)}, ${fmt(x.bottom)})`); }
+  }
+
+  // 4. Croix sur le coin de leur cadre : centre dans le cadre (bordure dessinée comprise), près du coin haut droit.
+  for (const [btn, frame] of [['.card-close', '.card'], ['.install-close', '.install-panel']]) {
+    for (const x of document.querySelectorAll(btn)) {
+      if (!visible(x)) continue;
+      const f = x.closest(frame) ?? x.parentElement.querySelector(frame);
+      if (!f) { out.push(`${btn} sans son cadre ${frame}`); continue; }
+      const b = r(x), c = r(f);
+      const cx = (b.left + b.right) / 2, cy = (b.top + b.bottom) / 2;
+      const d = Math.hypot(cx - c.right, cy - c.top);
+      const border = Math.max(parseFloat(getComputedStyle(f).borderTopWidth) || 0, parseFloat(getComputedStyle(f).borderRightWidth) || 0);
+      if (cx > c.right + eps || cy < c.top - eps || d > border + corner) {
+        out.push(`croix ${btn} hors du coin de son cadre : centre à ${fmt(cx - c.right)}, ${fmt(cy - c.top)} px du coin haut droit`);
+      }
+    }
+  }
+
+  // 5. Boutons tactiles : visibles, opaques, dans l'écran, rien par-dessus (hors pause et résultats, dont la fenêtre les
+  //    couvre exprès).
+  const covered = [...document.querySelectorAll('.overlay')].some(visible);
+  for (const pad of document.querySelectorAll('.pad')) {
+    const b = r(pad);
+    const label = pad.getAttribute('aria-label') || pad.querySelector('[data-dir]')?.dataset.dir || 'bouton';
+    if (!pad.checkVisibility({ visibilityProperty: true }) || b.width < 20 || b.height < 20) { out.push(`bouton tactile « ${label} » invisible`); continue; }
+    if (Number(getComputedStyle(pad).opacity) < 0.5) out.push(`bouton tactile « ${label} » presque transparent`);
+    if (!inScreen(b)) out.push(`bouton tactile « ${label} » hors de l'écran`);
+    const top = document.elementFromPoint((b.left + b.right) / 2, (b.top + b.bottom) / 2);
+    if (!covered && top && !pad.contains(top) && !top.closest('.touch-left') && !top.closest('.tuto-hand')) out.push(`bouton tactile « ${label} » recouvert par ${name(top)}`);
+  }
+  return out;
+}
+
+/** Un navigateur à une taille ; ses pages partagent le cache (les images ne sont chargées qu'une fois). */
+async function device(size) {
+  const context = await browser.newContext({
+    viewport: { width: size.width, height: size.height }, deviceScaleFactor: 1,
+    isMobile: size.phone, hasTouch: size.phone, locale: 'fr-FR',
+  });
+  // Serveur de sauvegarde simulé : il répond présent et accepte les envois.
+  await context.route('**/api/**', route => {
+    const url = new URL(route.request().url());
+    if (url.pathname === '/api/health') return route.fulfill({ json: { ok: true, version: 'test' } });
+    if (url.pathname.startsWith('/api/backup') && route.request().method() === 'PUT') return route.fulfill({ json: { at: Date.now() } });
+    return route.fulfill({ status: 404, body: '' });
+  });
+  return context;
+}
+
+/** Une page neuve, avec une progression donnée (posée avant le premier script de la page, une seule fois). */
+async function open(context, { path = '/', save = { levels: {}, intro: true, trained: true }, welcome = 'done', install = true } = {}) {
+  const page = await context.newPage();
+  await page.addInitScript(([saveKey, save, welcomeKey, welcome, installKey, install]) => {
+    if (sessionStorage.getItem('__screens')) return;
+    sessionStorage.setItem('__screens', '1');
+    localStorage.clear();
+    localStorage.setItem(saveKey, JSON.stringify(save));
+    if (welcome) localStorage.setItem(welcomeKey, welcome);
+    if (install) localStorage.setItem(installKey, '1');
+  }, [SAVE_KEY, save, WELCOME_KEY, welcome, INSTALL_KEY, install]);
+  // Relevé de tout défilement de la page ou de la scène, posé avant les scripts du jeu : game/pinPage.ts remet tout à zéro
+  // dans la même image, la mesure seule ne verrait plus rien, alors que le joueur, lui, voit le jeu sauter.
+  await page.addInitScript(() => {
+    window.__shifts = [];
+    document.addEventListener('scroll', e => {
+      const t = e.target === document ? document.scrollingElement : e.target;
+      if (!(t instanceof Element) || !t.matches('html, body, #root, .app, .stage')) return;
+      if (t.scrollTop || t.scrollLeft) window.__shifts.push(`${t.matches('html, body') ? 'la page' : t.id ? '#' + t.id : '.' + t.className.split(' ')[0]} a défilé de ${t.scrollLeft}, ${t.scrollTop} px`);
+    }, { capture: true });
+  });
+  const errors = [];
+  page.on('pageerror', e => errors.push(e.message));
+  pageErrors.set(page, errors);
+  await page.goto(origin + path);
+  await page.waitForFunction(() => document.querySelector('.stage') && !document.querySelector('.loading'), null, { timeout: 90_000 });
+  // Une fois le jeu chargé, la page ne doit plus jamais se recharger d'elle-même.
+  page.on('framenavigated', frame => { if (frame === page.mainFrame()) errors.push('la page s\'est rechargée toute seule'); });
+  // Une page sans tête ne reçoit jamais le focus, et Phaser ralentit alors son horloge (une image de 16 ms au plus) : les
+  // minuteries du jeu, comme l'écran de fin de niveau, mettraient des dizaines de secondes. Un joueur a la fenêtre au premier
+  // plan : on le lui dit.
+  await page.evaluate(() => window.dispatchEvent(new Event('focus')));
+  return { page, errors };
+}
+
+/** Erreurs JavaScript et rechargements de chaque page, signalés à la vérification suivante. */
+const pageErrors = new WeakMap();
+
+async function check(page, size, label) {
+  checks++;
+  const problems = await page.evaluate(measure, { phone: size.phone, eps: EPS, corner: CORNER });
+  problems.push(...(pageErrors.get(page) ?? []).splice(0).map(e => e.startsWith('la page') ? e : `erreur JavaScript : ${e}`));
+  if (problems.length) failures.push({ where: `${size.name} · ${label}`, problems });
+  return problems;
+}
+
+/** Laisse l'écran se poser : un court délai (rendu React, sons), puis la fin de toutes les animations CSS qui ne bouclent pas. */
+async function settle(page, ms = 400) {
+  await page.waitForTimeout(ms);
+  await page.waitForFunction(() => document.getAnimations().every(a => a.playState !== 'running' || a.effect?.getComputedTiming().iterations === Infinity), null, { timeout: 10_000 });
+}
+const button = (page, name) => page.getByRole('button', { name, exact: true });
+async function click(page, name) {
+  await button(page, name).first().click();
+  await settle(page);
+}
+
+async function runSize(size) {
+  const context = await device(size);
+  try { await runScreens(size, context); } finally { await context.close(); }
+}
+
+async function runScreens(size, context) {
+  // Accueil, histoire, carte, réglages, carnet, fenêtres de sauvegarde.
+  {
+    const { page, errors } = await open(context);
+    await check(page, size, 'écran d\'accueil');
+    await click(page, 'Histoire');
+    await check(page, size, 'histoire');
+    for (let i = 0; i < 8 && await button(page, 'Suivant').count(); i++) { await click(page, 'Suivant'); await check(page, size, `histoire, image ${i + 2}`); }
+    await click(page, 'En route !');
+    await page.waitForSelector('.map');
+    await check(page, size, 'carte');
+
+    await click(page, 'Réglages');
+    for (const tab of ['Son', 'Jeu', 'Aventure', 'Sauvegarde', 'À propos']) {
+      await page.getByRole('tab', { name: tab }).click();
+      await settle(page);
+      await check(page, size, `réglages, onglet ${tab}`);
+    }
+    await page.getByRole('tab', { name: 'Sauvegarde' }).click();
+    await settle(page);
+    await click(page, 'Retrouver avec mon code');
+    await check(page, size, 'fenêtre « Retrouver »');
+    await page.locator('.overlay.dialog .card-close').click();
+    await settle(page);
+    await click(page, 'Activer');
+    await page.waitForSelector('.overlay.dialog');
+    await settle(page);
+    await check(page, size, 'fenêtre « Ton code »');
+    await click(page, 'J’ai noté mon code');
+    await page.locator('.settings .card-close').click();
+    await settle(page);
+
+    await click(page, 'Carnet des rencontres');
+    await check(page, size, 'carnet ouvert depuis la carte');
+    await page.locator('.settings .card-close').click();
+    await settle(page);
+    await check(page, size, 'carte, après le carnet');
+    if (errors.length) failures.push({ where: `${size.name} · accueil et réglages`, problems: errors.map(e => `erreur JavaScript : ${e}`) });
+    await page.close();
+  }
+
+  // Accueil des nouveaux joueurs, étape par étape.
+  {
+    const { page } = await open(context, { path: '/?accueil', welcome: null });
+    await page.waitForSelector('.welcome .card');
+    for (let i = 0; i < 8; i++) {
+      await settle(page);
+      await check(page, size, `accueil des nouveaux joueurs, étape ${i + 1}`);
+      if (await button(page, 'M’entraîner').count()) break;
+      const next = ['Pas maintenant', 'C’est parti', 'Suivant', 'Code à l’abri'];
+      let moved = false;
+      for (const n of next) if (await button(page, n).count()) { await button(page, n).first().click(); moved = true; break; }
+      if (!moved) break;
+    }
+    await page.close();
+  }
+
+  // Fenêtre d'installation, iPhone puis Android.
+  for (const kind of ['ios', 'android']) {
+    const { page } = await open(context, { path: `/?installer=${kind}`, install: false });
+    await page.waitForSelector('.install-panel');
+    await settle(page);
+    await check(page, size, `fenêtre d'installation (${kind === 'ios' ? 'iPhone' : 'Android'})`);
+    await page.close();
+  }
+
+  // Un niveau : boutons tactiles, consigne qui fait battre un bouton, pause, résultats.
+  {
+    const { page, errors } = await open(context, { path: '/?niveau=w01-03&tout=1' });
+    await page.waitForFunction(() => window.__level?.player, null, { timeout: 60_000 });
+    await settle(page, 1200);
+    await check(page, size, 'niveau W01-03');
+    // Près de l'escargot : la consigne demande de sauter, le bouton de saut bat.
+    await page.evaluate(() => { const p = window.__level.player; p.x = 20 * 48; p.y = 11 * 48 - p.h - 1; p.vx = 0; p.vy = 0; });
+    await settle(page, 900);
+    const called = await page.evaluate(() => document.querySelectorAll('.pad.call').length);
+    if (size.phone && !called) failures.push({ where: `${size.name} · niveau W01-03`, problems: ['aucun bouton tactile ne bat près de l\'escargot'] });
+    await check(page, size, 'niveau W01-03, consigne près de l\'escargot');
+    await page.keyboard.press('Escape');
+    await settle(page);
+    await check(page, size, 'pause');
+    await click(page, 'Reprendre');
+    await page.waitForFunction(() => !document.querySelector('.overlay'), null, { timeout: 10_000 });
+    await settle(page, 600);
+    // L'écran de fin vient 1,9 s après la victoire (minuterie Phaser). Le rendu logiciel du navigateur sans tête tombe à
+    // quelques images par seconde avec les confettis, et Phaser plafonne alors chaque image à 16 ms : on avance son horloge
+    // de 2,5 s d'un coup. C'est la mise en page de l'écran qu'on vérifie ici, pas sa minuterie.
+    await page.evaluate(() => { const L = window.__level; if (!L) throw new Error(`plus de niveau après la pause (écran : ${document.querySelector('.stage')?.innerText.slice(0, 60)})`); L.win(); L.time.preUpdate(L.time.now, 0); L.time.update(L.time.now, 2500); });
+    await page.waitForSelector('.overlay .card', { timeout: 20_000 }).catch(async e => {
+      const state = await page.evaluate(() => ({ paused: window.__level.scene.isPaused(), finished: window.__level.finished, now: window.__level.time.now }));
+      throw new Error(`${e.message.split('\n')[0]} ; état du niveau : ${JSON.stringify(state)}`);
+    });
+    await settle(page, 1200);
+    await check(page, size, 'niveau terminé');
+    if (errors.length) failures.push({ where: `${size.name} · niveau`, problems: errors.map(e => `erreur JavaScript : ${e}`) });
+    await page.close();
+  }
+
+  // L'entraînement : la main qui montre le bouton.
+  {
+    const { page } = await open(context, { path: '/?niveau=entrainement' });
+    await page.waitForFunction(() => window.__level?.player, null, { timeout: 60_000 });
+    await settle(page, 1200);
+    await check(page, size, 'entraînement');
+    await page.close();
+  }
+}
+
+const started = Date.now();
+try {
+  // Échauffement : Vite prépare ses dépendances au premier chargement, et peut alors recharger la page. Une page jetable
+  // l'essuie, les vraies vérifications partent ensuite d'un serveur prêt.
+  {
+    const context = await device(SIZES[0]);
+    const page = await context.newPage();
+    await page.goto(origin + '/?niveau=entrainement');
+    await page.waitForFunction(() => window.__level?.player, null, { timeout: 120_000 });
+    await context.close();
+  }
+  // `TAILLE=844` : une seule taille, pour aller vite pendant une correction.
+  // Deux tailles à la fois : le rendu logiciel de Chromium occupe un cœur par page.
+  const queue = SIZES.filter(z => !process.env.TAILLE || String(z.width) === process.env.TAILLE);
+  const worker = async () => {
+    for (let size = queue.shift(); size; size = queue.shift()) {
+      const before = failures.filter(f => f.where.startsWith(size.name)).length;
+      await runSize(size).catch(e => failures.push({ where: `${size.name} · parcours`, problems: [e.message.split('\n')[0]] }));
+      const after = failures.filter(f => f.where.startsWith(size.name)).length;
+      console.log(`${after === before ? '✓' : '✗'} ${size.name} (${size.width} × ${size.height})`);
+    }
+  };
+  await Promise.all(Array.from({ length: Number(process.env.EN_PARALLELE ?? 2) }, worker));
+} catch (error) {
+  failures.push({ where: 'parcours', problems: [error.message.split('\n')[0]] });
+} finally {
+  await browser.close();
+  await vite.close();
+}
+if (failures.length) {
+  for (const f of failures) {
+    console.error(`✗ ${f.where}`);
+    for (const p of f.problems) console.error(`    ${p}`);
+  }
+  console.error(`\n${failures.reduce((n, f) => n + f.problems.length, 0)} problème(s) sur les écrans.`);
+  process.exit(1);
+}
+console.log(`\nÉcrans : ${checks} vérifications, tout est en place (${Math.round((Date.now() - started) / 1000)} s).`);

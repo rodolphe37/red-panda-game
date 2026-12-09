@@ -2,7 +2,7 @@
 
 Nom de travail : Panda aventurier (c'est encore le nom des dossiers et du paquet).
 
-Version 0.55.5 · React + Vite (TypeScript) + Phaser 4 · écran d'accueil, introduction, monde 1 « Forêt des lucioles » (carte, ses neuf niveaux et le gardien, puis le chapitre 2 « Crépuscule » : neuf niveaux et le mini-gardien, la Roncemère), monde 2 « Grottes de cristal » (ses neuf niveaux et le gardien Prismal, puis le chapitre 2 « Crépuscule » : neuf niveaux et le mini-gardien, le crabe-géode royal), monde 3 « Village perché » (ses neuf niveaux avec leurs ennemis et pièges à eux, et le gardien Brindacier, puis le chapitre 2 « Crépuscule » : neuf niveaux et le mini-gardien, le Grand Poupon-poulie), cartes des mondes 4 à 10 (leurs niveaux arrivent), météo dans quelques niveaux (feuilles, pluie, coup de vent, gouttes, pétales, copeaux), sons et musiques (chaque crépuscule a la sienne), fenêtres et boutons habillés, plein écran, fenêtre d'installation, jeu hors ligne, réglages en onglets, carnet des rencontres (ennemis croisés et gardiens apaisés, Réglages → Aventure ou bouton de la carte), accueil des nouveaux joueurs et niveau d'entraînement sur le modèle de Gemmora Blast, petit serveur (sauvegarde automatique en ligne chiffrée, rappel du jour par notification push), mise à jour automatique (phases 0 à 2 du guide, en partie).
+Version 0.56.0 · React + Vite (TypeScript) + Phaser 4 · écran d'accueil, introduction, monde 1 « Forêt des lucioles » (carte, ses neuf niveaux et le gardien, puis le chapitre 2 « Crépuscule » : neuf niveaux et le mini-gardien, la Roncemère), monde 2 « Grottes de cristal » (ses neuf niveaux et le gardien Prismal, puis le chapitre 2 « Crépuscule » : neuf niveaux et le mini-gardien, le crabe-géode royal), monde 3 « Village perché » (ses neuf niveaux avec leurs ennemis et pièges à eux, et le gardien Brindacier, puis le chapitre 2 « Crépuscule » : neuf niveaux et le mini-gardien, le Grand Poupon-poulie), cartes des mondes 4 à 10 (leurs niveaux arrivent), météo dans quelques niveaux (feuilles, pluie, coup de vent, gouttes, pétales, copeaux), sons et musiques (chaque crépuscule a la sienne), fenêtres et boutons habillés, plein écran, fenêtre d'installation, jeu hors ligne, réglages en onglets, carnet des rencontres (ennemis croisés et gardiens apaisés, Réglages → Aventure ou bouton de la carte), accueil des nouveaux joueurs et niveau d'entraînement sur le modèle de Gemmora Blast, petit serveur (sauvegarde automatique en ligne chiffrée, rappel du jour par notification push), mise à jour automatique (phases 0 à 2 du guide, en partie).
 
 ## Lancer
 
@@ -407,7 +407,14 @@ mkdir -p data && scripts/deploy.sh
 ```
 
 - **CI** (`.github/workflows/ci.yml`, à la racine du dépôt) : à chaque push et pull request, lint (le moindre avertissement fait échouer), tests (`npm test` :
-  contrôle des niveaux `scripts/check-levels.mjs` et tests du serveur) puis build. Si quelque chose échoue, rien
+  règles CSS `scripts/check-css.mjs`, contrôle des niveaux `scripts/check-levels.mjs`, contrôle des écrans
+  `scripts/check-screens.mjs` et tests du serveur) puis build. Le contrôle des écrans ouvre le jeu dans Chromium sans
+  tête (Playwright, version figée) à 844 × 390 (iPhone 12 couché), 915 × 412 (Android), 760 × 342 et 1280 × 800 :
+  accueil, histoire, carte, réglages (5 onglets), carnet, fenêtres de sauvegarde, accueil des nouveaux joueurs,
+  fenêtre d'installation iPhone et Android, niveau W01-03 (consigne, pause, fin) et entraînement. Il échoue si la page
+  ou la scène défile (même remise en place aussitôt), si la scène ne remplit pas la hauteur d'un téléphone couché, si
+  une fenêtre ou un bouton sort de l'écran, si une croix quitte le coin de son cadre, ou si un bouton tactile est
+  invisible ou recouvert. `TAILLE=844 npm run test:screens` : une seule taille. Si quelque chose échoue, rien
   n'est déployé.
 - **Déploiement** : à chaque tag `vX.Y.Z`, la CI teste, construit, puis lance `jeu/scripts/deploy.sh` sur le VPS par
   une clé SSH à commande forcée (secrets `VPS_SSH_KEY` et `VPS_KNOWN_HOSTS`). Le script fait `git pull` et

@@ -51,8 +51,13 @@ jobs:
       - name: Lint
         run: npm run lint
 
-      # Niveaux (construction, départ, portail, objets enterrés) et serveur (rappels, sauvegardes, accès réservé).
-      - name: Tests (niveaux et serveur)
+      # Navigateur du contrôle des écrans (même version que Playwright dans package-lock.json).
+      - name: Chromium pour le contrôle des écrans
+        run: npx playwright install --with-deps --only-shell chromium
+
+      # Règles CSS, niveaux (construction, départ, portail, objets enterrés), écrans (rien ne défile ni ne sort de
+      # l'écran, croix dans leur coin, boutons tactiles visibles, à quatre tailles) et serveur.
+      - name: Tests (CSS, niveaux, écrans, serveur)
         run: npm test
 
       - name: Jeu - build (types compris)
