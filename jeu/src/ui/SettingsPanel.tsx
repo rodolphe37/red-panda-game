@@ -14,6 +14,7 @@ import { useToast } from './useToast';
 import { HowToPlay } from './HowToPlay';
 import { Rules } from './Rules';
 import { Bestiary } from './Bestiary';
+import { Inventory } from './Inventory';
 import { carnetRequest } from './settings/openCarnet';
 import { FullscreenCheck, InstallButton, InstallIosHint } from './Install';
 import { BackupSection } from './settings/BackupSection';
@@ -38,7 +39,7 @@ let lastTab: TabId = 'son';
  *  - Son : sons, musique, leurs volumes, vibrations ;
  *  - Jeu : langue, plein écran, installation, rappel du jour (notifications push, juste après l'installation, dont il a besoin
  *    sur iPhone), difficulté, règles, commandes, accueil et histoire, réglage de la physique ;
- *  - Aventure : statistiques, carnet des rencontres ;
+ *  - Aventure : inventaire des pouvoirs, statistiques, carnet des rencontres ;
  *  - Sauvegarde : sauvegarde automatique en ligne, fichier, effacement ;
  *  - À propos : version et mise à jour, crédits.
  */
@@ -219,6 +220,7 @@ function AdventureTab() {
   const s = computeStats(getSave());
   return (
     <>
+      <Section title="Inventaire"><Inventory /></Section>
       <Section title="Mes statistiques">
         <ul className="results">
           <li><span>Niveaux terminés</span><b>{s.levelsDone} / {s.levelsTotal}</b></li>

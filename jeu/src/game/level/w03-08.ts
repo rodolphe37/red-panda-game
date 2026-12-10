@@ -55,6 +55,8 @@ export function buildW0308() {
   b.block(84, 84, 9, 9, BREAKABLE);
   b.shade(80, 84, 9, 9);
   b.add('fragment', mid(81), top(10) - 24, { index: 1 });
+  // Lunettes ailées (0.59.0, `game/powers.ts`) : au fond de la niche fissurée, derrière le fragment.
+  b.add('power', 80.5 * TILE, top(10) - 24, { power: 'goggles' });
   b.fireflies(82, 83, top(10) - 24, 'gold');
 
   // F. Balise. Une fleur au bout du toit bas : elle porte au dernier toit, seul chemin vers le portail.

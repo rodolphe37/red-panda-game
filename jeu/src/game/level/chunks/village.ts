@@ -282,8 +282,11 @@ export const grenier: Chunk = {
     s.plank(7.3, 1.2, s.top(11) + 2);
     s.chest(3.5, s.top(13), o.plain);
     s.fireflies(9, 11, s.top(13) - 30);
+    // Objet à pouvoir (W03-15, foulard des nuées) : tout au fond du grenier, derrière le coffre.
+    if (o.power) s.add('power', 2.6, s.top(13) - 34, { power: o.power });
     s.opt(() => {
       s.pulse(7.5);
+      if (o.power) s.go(2.6);
       s.open(3.5);
       s.jump(5.2, 6.2);
       s.jump(6.6, 7.9);

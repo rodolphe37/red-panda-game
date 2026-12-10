@@ -11,6 +11,9 @@ import { foeTip } from '../bestiary';
 import { Weather, WEATHER } from '../weather';
 import { getSave, glideKnown, markGlideKnown, markShellKnown, markVineKnown, markPushKnown, markSpringKnown, markDropKnown, dropKnown, markPrismKnown, prismKnown, markCrusherKnown, crusherKnown, markTiltKnown, tiltKnown, foeKnown, markFoeKnown, markFoeSeen, jellyKnown, markJellyKnown, linkKnown, markLinkKnown, markTrained, markWindKnown, pushKnown, recordResult, shellKnown, springKnown, vineKnown, windKnown } from '../save';
 import { commands, hud } from '../store';
+import { JAR_RADIUS, JAR_SPEED, POWER, syncPerks } from '../powers';
+import { markPowerFound, markPowerHintSeen, powerFound, powerHintSeen, powerOn } from '../save';
+import type { PowerId } from '../save';
 import { eff, tuning } from '../tuning';
 import { acceptAssist, clearStuck, declineAssist, endTempAssist, lotusLost, shouldOfferAssist, tempAssistLevel } from '../assist';
 import { readScreenProblem } from '../../ui/rotate';
@@ -60,6 +63,12 @@ const VINE_SCALE = 0.75, VINE_KNOT_PX = 170, VINE_FADE_PX = 110, VINE_MID_PX = 7
 /** Entraînement : la touche écrite devant chaque consigne, au clavier. */
 const LESSON_KEYS = { right: '→', jump: 'Espace', down: '↓', lantern: 'E', interact: 'F' } as const;
 
+/**
+ * Voile de la lanterne-lotus : rayon (u) et hauteur de son centre au-dessus des pieds. Le panda dessiné fait ~73 u de
+ * haut sur ~70 u de large (oreilles et queue comprises), bien plus que son corps physique (46 u) : le voile est centré
+ * sur le dessin pour l'englober entier. L'aiguille de la boussole tourne juste au-delà.
+ */
+const VEIL_R = 44, VEIL_LIFT = 37;
 const Z = { far: -20, shade: -1, water: -0.5, ground: 0, decor: 0.5, grass: 1, plank: 3, object: 5, block: 6, item: 7, enemy: 8, glow: 9, panda: 10, fx: 11, top: 12, front: 13, mist: 14, debug: 50 };
 
 /**
@@ -257,6 +266,8 @@ const FOE_SHEET: Partial<Record<Enemy['kind'], string>> = { puppet: 'poupon' };
 const isHintedFoe = (k: Enemy['kind']): k is CaveFoe => (HINTED_FOES as readonly string[]).includes(k);
 const STEPS = ['step1', 'step2', 'step3'] as const;
 type Block = { col: number; row: number; sprite: Phaser.GameObjects.Image; debris?: [string, number[]] };
+/** Objet à pouvoir posé dans le niveau (`game/powers.ts`) ; `glow` : halo qui palpite derrière lui. */
+type PowerItem = { def: EntityDef; sprite: Phaser.GameObjects.Sprite; glow: Phaser.GameObjects.Image; taken: boolean; phase: number };
 type Chest = { def: EntityDef; sprite: Phaser.GameObjects.Sprite; state: 'closed' | 'opening' | 'open' | 'empty'; timer: number };
 type Mover = {
   def: EntityDef; plat: Platform; sprite: Phaser.GameObjects.Image; ropes: Phaser.GameObjects.Rectangle[];
@@ -426,6 +437,14 @@ export class LevelScene extends Phaser.Scene {
   private mist: Phaser.GameObjects.TileSprite | null = null;
 
   private fireflies: Collectible[] = [];
+  /** Lucioles attirées par le bocal : elles volent vers le panda. */
+  private pulled = new Set<Collectible>();
+  /** Explications de pouvoir en attente : chacune attend que la bande des messages soit libre (`powerHint`). */
+  private hintQueue: PowerId[] = [];
+  private powerItems: PowerItem[] = [];
+  /** Boussole : aiguille autour du panda ; voile de la lanterne-lotus autour de lui. */
+  private needle: Phaser.GameObjects.Graphics | null = null;
+  private veil: Phaser.GameObjects.Graphics | null = null;
   private fragments: Collectible[] = [];
   private checkpoints: Checkpoint[] = [];
   private flowers: Flower[] = [];
@@ -553,7 +572,7 @@ export class LevelScene extends Phaser.Scene {
     ensureAnims(this);
     this.level = this.info.build();
     this.world = new World(this.level);
-    this.parallax = []; this.fireflies = []; this.fragments = []; this.checkpoints = [];
+    this.parallax = []; this.fireflies = []; this.fragments = []; this.checkpoints = []; this.pulled.clear(); this.powerItems = []; this.hintQueue = [];
     this.flowers = []; this.enemies = []; this.blocks = []; this.grassUnder.clear(); this.exit = null;
     this.chests = []; this.movers = []; this.spinners = []; this.linkUses = 0; this.fragiles = []; this.lumis = []; this.prisms = []; this.crushers = []; this.relays = []; this.crushPassed.clear(); this.foesPassed.clear(); this.bridges = []; this.prismWakes = 0; this.slabs = []; this.tilts = []; this.weather = null; this.seenFoes = new Set(getSave().seen); this.vines = []; this.crates = []; this.winds = []; this.seals = []; this.levers = []; this.doors = [];
     this.hasJumped = false; this.glideTime = 0;
@@ -586,11 +605,20 @@ export class LevelScene extends Phaser.Scene {
     this.respawnPoint = { ...this.level.spawn };
     this.player.placeAt(this.level.spawn.x, this.level.spawn.y);
     this.prev = { x: this.player.x, y: this.player.y };
+    syncPerks(this.player.perks, powerOn);
+    this.player.shield = powerOn('lotus');
 
     this.lanternGlow = this.add.image(0, 0, 'glow').setBlendMode(Phaser.BlendModes.ADD).setDepth(Z.glow).setAlpha(0);
     this.rollGlow = this.add.image(0, 0, 'glow').setBlendMode(Phaser.BlendModes.ADD).setDepth(Z.glow).setTint(0xffc45a).setAlpha(0);
     // Par-dessus la boule : elle-même dorée.
     this.rollShine = this.add.image(0, 0, 'glow').setBlendMode(Phaser.BlendModes.ADD).setDepth(Z.fx).setTint(0xffd27a).setAlpha(0);
+    // Voile de la lanterne-lotus : une bulle rose pâle autour du panda, tant qu'il est prêt (dessinée une fois, autour
+    // de son centre ; la scène la déplace).
+    this.veil = this.add.graphics().setDepth(Z.fx).setAlpha(0);
+    this.veil.fillStyle(0xff9fd2, 0.16).fillCircle(0, 0, VEIL_R * RS);
+    this.veil.lineStyle(2.5 * RS, 0xffc6e8, 0.85).strokeCircle(0, 0, VEIL_R * RS);
+    this.veil.lineStyle(1.5 * RS, 0xffffff, 0.5).beginPath().arc(0, 0, (VEIL_R - 6) * RS, -2.6, -1.7).strokePath();
+    this.needle = this.add.graphics().setDepth(Z.fx).setVisible(false);
     this.glideFx = this.add.sprite(0, 0, 'fx_glide', 0).setScale(0.6).setDepth(Z.glow).setVisible(false);
     this.glideFx.play('fx_glide');
     this.pandaSprite = this.add.sprite(0, 0, 'panda_idle', 0).setOrigin(0.5, PANDA_ORIGIN_Y).setScale(PANDA_SCALE).setDepth(Z.panda);
@@ -894,6 +922,15 @@ export class LevelScene extends Phaser.Scene {
           const sprite = this.add.sprite(x, y, 'fragment').setScale(0.7).setDepth(5);
           sprite.play('fragment_spin');
           this.fragments.push({ def, sprite, taken: false, value: 1, baseY: def.y, phase: Math.random() * 6.28 });
+          break;
+        }
+        case 'power': {
+          // Objet déjà trouvé : rien à reprendre.
+          const entry = def.power && POWER[def.power];
+          if (!entry || powerFound(entry.id)) break;
+          const glow = this.add.image(x, y, 'glow').setBlendMode(Phaser.BlendModes.ADD).setTint(0xffd98a).setAlpha(0.55).setScale(0.62).setDepth(Z.object);
+          const sprite = this.add.sprite(x, y, entry.sheet, entry.frame).setScale(0.62).setDepth(Z.item);
+          this.powerItems.push({ def, sprite, glow, taken: false, phase: Math.random() * 6.28 });
           break;
         }
         case 'checkpoint': {
@@ -1435,6 +1472,9 @@ export class LevelScene extends Phaser.Scene {
       for (const tm of due) tm.run();
     }
     this.stepPlatforms(dt);
+    // Interrupteurs de l'inventaire (réglages ouverts pendant la pause) : pris en compte au pas suivant.
+    syncPerks(p.perks, powerOn);
+    if (!powerOn('lotus')) p.shield = false;
     p.step(dt);
     this.stepCrates(dt);
     this.stepDrops(dt);
@@ -1442,7 +1482,18 @@ export class LevelScene extends Phaser.Scene {
 
     for (const ev of p.events) {
       switch (ev.type) {
-        case 'jump': this.puff(p.centerX, p.bottom, 5); sfx('jump'); break;
+        case 'jump': this.puff(p.centerX, p.bottom, 5); sfx('jump'); if (p.perks.scarf) this.powerHint('scarf'); break;
+        case 'airjump':
+          // Foulard des nuées : une bouffée de poussière sous les pieds.
+          this.puff(p.centerX, p.bottom, 12);
+          sfx('jump', { rate: 1.18 });
+          break;
+        case 'shield':
+          // Le voile éclate à la place d'un pétale : ce n'est pas un dégât.
+          this.sparks.explode(16, p.centerX * RS, (p.bottom - VEIL_LIFT) * RS);
+          if (this.veil) this.tweens.add({ targets: this.veil, scale: 1.5, alpha: 0, duration: 280, ease: 'Quad.easeOut' });
+          sfx('bounce', { rate: 1.3 });
+          break;
         case 'spring': this.puff(p.centerX, p.bottom, 10); break;
         case 'land':
           if (ev.speed > 260) { this.puff(p.centerX, p.bottom, 8); sfx('land_heavy'); }
@@ -1479,7 +1530,34 @@ export class LevelScene extends Phaser.Scene {
     }
     this.stepObjects(dt, wantInteract);
 
-    // Collectes.
+    // Collectes. Bocal à lucioles : celles qui sont à portée volent vers le panda (pas à travers un bloc qui les cache).
+    if (powerOn('jar')) {
+      const cx = p.centerX, cy = p.y + p.h / 2;
+      for (const f of this.fireflies) {
+        if (f.taken) continue;
+        const d = Math.hypot(f.def.x - cx, f.def.y - cy);
+        if (!this.pulled.has(f) && (d > JAR_RADIUS || this.insideBlock(f.def))) continue;
+        this.pulled.add(f);
+        this.powerHint('jar');
+        const step = Math.min(d, JAR_SPEED * dt);
+        if (d > 0.01) { f.def.x += ((cx - f.def.x) / d) * step; f.def.y += ((cy - f.def.y) / d) * step; }
+        f.baseY = f.def.y;
+      }
+    }
+    for (const it of this.powerItems) {
+      if (it.taken || this.insideBlock(it.def) || !overlaps(p.x, p.y, p.w, p.h, it.def.x - 20, it.def.y - 22, 40, 44)) continue;
+      it.taken = true;
+      const entry = POWER[it.def.power!];
+      if (!this.finished && !isTraining(this.levelId)) markPowerFound(entry.id);
+      if (entry.id === 'lotus') p.shield = true;
+      sfx('fragment');
+      this.sparks.explode(26, it.sprite.x, it.sprite.y);
+      this.fx('fx_chest', it.def.x, it.def.y + 10, 0.7, { depth: Z.fx });
+      this.tweens.add({ targets: it.glow, alpha: 0, scale: 0.8, duration: 420, onComplete: () => it.glow.destroy() });
+      this.collectFx(it.sprite, true);
+      // Message court, sur une ligne (la bande ne passe pas à la ligne) : l'effet est expliqué dans l'inventaire.
+      hud.set({ notice: `Nouveau pouvoir : ${entry.the} (Réglages → Aventure)` });
+    }
     for (const f of this.fireflies) {
       if (f.taken || !overlaps(p.x - 6, p.y - 6, p.w + 12, p.h + 12, f.def.x - 12, f.def.y - 12, 24, 24)) continue;
       f.taken = true;
@@ -1506,6 +1584,7 @@ export class LevelScene extends Phaser.Scene {
       if (c.lit || Math.abs(p.centerX - c.def.x) > 26 || Math.abs(p.bottom - c.def.y) > 70) continue;
       c.lit = true;
       sfx('checkpoint');
+      if (powerOn('lotus')) p.shield = true;
       this.respawnPoint = { x: c.def.x - 20, y: c.def.y };
       c.sprite.play('checkpoint_light').chain('checkpoint_lit');
       this.sparks.explode(14, (c.def.x + 22) * RS, (c.def.y - 80) * RS);
@@ -2982,6 +3061,7 @@ export class LevelScene extends Phaser.Scene {
     for (const w of this.wardens) w.onRespawn();
     this.player.respawnAt(this.respawnPoint.x, this.respawnPoint.y);
     this.player.glideCharges = this.info.glides ?? Infinity; // les planés sont rendus à chaque réapparition
+    this.player.shield = powerOn('lotus'); // la balise rallume le voile de la lanterne-lotus
     this.prev = { x: this.player.x, y: this.player.y };
     this.pandaSprite.play('panda_respawn');
     sfx('respawn');
@@ -3056,6 +3136,15 @@ export class LevelScene extends Phaser.Scene {
 
     const t = this.time.now / 1000;
     for (const f of this.fireflies) if (!f.taken) f.sprite.y = (f.baseY + Math.sin(t * 2.2 + f.phase) * 4) * RS;
+    for (const f of this.pulled) if (!f.taken) f.sprite.x = f.def.x * RS;
+    for (const it of this.powerItems) {
+      if (it.taken) continue;
+      const hidden = this.insideBlock(it.def);
+      const y = (it.def.y + Math.sin(t * 1.8 + it.phase) * 4) * RS;
+      it.sprite.setVisible(!hidden).setY(y);
+      it.glow.setVisible(!hidden).setY(y).setAlpha(0.45 + Math.sin(t * 3 + it.phase) * 0.15);
+    }
+    this.renderPerks(px, py, t);
     for (const f of this.fragments) {
       if (f.taken) continue;
       f.sprite.setVisible(!this.insideBlock(f.def));
@@ -3242,6 +3331,52 @@ export class LevelScene extends Phaser.Scene {
 
     this.debug.clear();
     if (tuning.showHitboxes) this.drawDebug();
+  }
+
+  /** Le pouvoir agit pour la première fois : sa phrase d'explication sera montrée dès que la bande des messages est libre. */
+  private powerHint(id: PowerId) {
+    if (!powerOn(id) || powerHintSeen(id) || this.hintQueue.includes(id)) return;
+    this.hintQueue.push(id);
+  }
+
+  /** Voile de la lanterne-lotus et aiguille de la boussole, autour du panda (position interpolée, pieds en `py`). */
+  private renderPerks(px: number, py: number, t: number) {
+    const p = this.player, cy = py - VEIL_LIFT;
+    // Première fois qu'un pouvoir agit : sa phrase d'explication, une seule fois.
+    if (p.gliding && p.perks.feather) this.powerHint('feather');
+    if (p.state === 'roll' && p.perks.goggles) this.powerHint('goggles');
+    if (this.hintQueue.length && !hud.get().notice && !this.finished) {
+      const id = this.hintQueue.shift()!;
+      markPowerHintSeen(id);
+      hud.set({ notice: POWER[id].hint });
+    }
+    if (this.veil) {
+      const on = p.shield && !this.finished && p.state !== 'respawn';
+      if (on) this.powerHint('lotus');
+      if (on) this.veil.setPosition(px * RS, cy * RS).setScale(1 + Math.sin(t * 2.4) * 0.03).setAlpha(0.8 + Math.sin(t * 2.4) * 0.15);
+      else if (!this.tweens.isTweening(this.veil)) this.veil.setAlpha(0);
+    }
+    const needle = this.needle;
+    if (!needle) return;
+    // Boussole : le fragment le plus proche pas encore pris, posé ou dans un coffre fermé.
+    let target: { x: number; y: number } | null = null, best = Infinity;
+    if (powerOn('compass') && !this.finished && !this.info.guardian) {
+      const consider = (x: number, y: number) => { const d = Math.hypot(x - px, y - cy); if (d < best) { best = d; target = { x, y }; } };
+      for (const f of this.fragments) if (!f.taken) consider(f.def.x, f.def.y);
+      for (const c of this.chests) if (c.def.reward === 'fragment' && c.state === 'closed') consider(c.def.x, c.def.y - 30);
+    }
+    if (!target || best < 70) { needle.setVisible(false); return; }
+    this.powerHint('compass');
+    const { x: tx, y: ty } = target as { x: number; y: number };
+    const a = Math.atan2(ty - cy, tx - px), r = (VEIL_R + 8) * RS;
+    const ox = px * RS + Math.cos(a) * r, oy = cy * RS + Math.sin(a) * r;
+    const len = 20 * RS, half = 9 * RS;
+    const tip = [ox + Math.cos(a) * len, oy + Math.sin(a) * len];
+    const l = [ox + Math.cos(a + Math.PI / 2) * half, oy + Math.sin(a + Math.PI / 2) * half];
+    const rr = [ox + Math.cos(a - Math.PI / 2) * half, oy + Math.sin(a - Math.PI / 2) * half];
+    needle.clear().setVisible(true).setAlpha(0.75 + Math.sin(t * 4) * 0.2);
+    needle.lineStyle(2 * RS, 0x5a3a12, 1).fillStyle(0xffd451, 1);
+    needle.fillTriangle(tip[0], tip[1], l[0], l[1], rr[0], rr[1]).strokeTriangle(tip[0], tip[1], l[0], l[1], rr[0], rr[1]);
   }
 
   private renderPanda(px: number, py: number) {

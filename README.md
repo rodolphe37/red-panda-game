@@ -4,7 +4,7 @@ Jeu de plateforme en 2D à défilement horizontal, en application web installabl
 
 - **Nom de travail :** « Panda aventurier ». C'est encore le nom des dossiers, du paquet npm et des clés de sauvegarde.
 - **Modèle :** gratuit, sans publicité ni achat réel.
-- **État :** en développement, version **0.58.1** du jeu (`jeu/package.json`).
+- **État :** en développement, version **0.59.0** du jeu (`jeu/package.json`).
 
 ---
 
@@ -120,7 +120,7 @@ Avec Claude Code, la configuration `.claude/launch.json` (dossier parent) lance 
 | Coffre, levier | F ou Haut | Main |
 | Pause | Échap | Bouton Pause |
 
-**Ce qui est jouable :** l'écran d'accueil, l'introduction, la carte des mondes (dix cartes ; les mondes 4 à 10 n'ont encore que la leur) et les trois premiers mondes complets, soit 60 niveaux : forêt des lucioles, grottes de cristal et village perché, chacun avec son chapitre 1 (jour, neuf niveaux et l'arène du gardien : Sylvandre, Prismal, Brindacier) et son chapitre 2 (crépuscule, neuf niveaux et l'arène d'un mini-gardien : la Roncemère, le crabe-géode royal, le Grand Poupon-poulie). S'y ajoutent un niveau d'entraînement, la météo de quelques niveaux, le carnet des rencontres, les règles du jeu illustrées, le mode assisté, les sons et les musiques (une par monde et par crépuscule), les réglages, le plein écran, l'installation, le mode hors ligne et la sauvegarde en ligne.
+**Ce qui est jouable :** l'écran d'accueil, l'introduction, la carte des mondes (dix cartes ; les mondes 4 à 10 n'ont encore que la leur) et les trois premiers mondes complets, soit 60 niveaux : forêt des lucioles, grottes de cristal et village perché, chacun avec son chapitre 1 (jour, neuf niveaux et l'arène du gardien : Sylvandre, Prismal, Brindacier) et son chapitre 2 (crépuscule, neuf niveaux et l'arène d'un mini-gardien : la Roncemère, le crabe-géode royal, le Grand Poupon-poulie). S'y ajoutent un niveau d'entraînement, la météo de quelques niveaux, le carnet des rencontres, six objets à pouvoir cachés et leur inventaire (Réglages → Aventure), les règles du jeu illustrées, le mode assisté, les sons et les musiques (une par monde et par crépuscule), les réglages, le plein écran, l'installation, le mode hors ligne et la sauvegarde en ligne.
 
 ---
 

@@ -206,6 +206,14 @@ SHEETS.push(
   ui('ui_carnet', 'I14_carnet-rencontres_3_v2.png', [128, 128], { minArea: 30000 }),
 );
 
+// Objets à pouvoir cachés dans les niveaux (0.59.0, `game/powers.ts`) : en jeu et dans l'inventaire (pas de lot : chargés
+// au démarrage, ils servent aussi à l'écran). Le bocal à lucioles vient de OBJ07 (image 7) ; plume, boussole,
+// lanterne-lotus, lunettes ailées et foulard des nuées, de la planche d'accessoires T01 (b), dans cet ordre.
+SHEETS.push(
+  { key: 'power_jar', src: OB + 'OBJ07_coffre-caisse-tonneau-bocal_12_v2.png', out: 'shared/objects/power_jar', cell: [200, 160], pick: [6], anchor: 'center', minArea: 8000, meta: {} },
+  { key: 'power_kit', src: '03-cosmetiques/T01_accessoires_b.png', out: 'shared/objects/power_kit', cell: [200, 160], pick: [66, 55, 51, 3, 19], anchor: 'center', minArea: 3000, meta: {} },
+);
+
 IMAGES.push(
   { key: 'vplat', src: OB + 'P01-P02_plateformes-mobiles_7_v2.png', crop: { left: 161, top: 391, width: 493, height: 399 }, height: 240, out: 'worlds/w01/vplat' },
   { key: 'water_top', src: OB + 'TL05_eau_8_v2.png', crop: { left: 39, top: 155, width: 500, height: 85 }, tileX: 0.15, height: 44, out: 'worlds/w01/water_top' },

@@ -78,6 +78,8 @@ export function buildW0206() {
   b.shade(147, 149, 8, 9);
   b.add('lumi', 144.5 * TILE, top(10) - 70);
   b.add('chest', 148.5 * TILE, top(10), { reward: 'fragment', index: 2 });
+  // Boussole (0.59.0, `game/powers.ts`) : à l'entrée du rocher secret, devant le coffre.
+  b.add('power', 147.35 * TILE, top(10) - 34, { power: 'compass' });
   b.add('exit', 155.5 * TILE, top(10));
 
   b.dress(20206);

@@ -50,7 +50,7 @@ export const buildW0111 = () => assemble('w01-11', 'Le sentier des bogues', 2011
   [herissons],
   [balise],
   [trouees, { frag: true }],
-  [planches],
+  [planches, { power: 'feather' }],
   [balise],
   [roncebulles],
   [buttes],

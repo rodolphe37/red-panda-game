@@ -34,6 +34,8 @@ const puits: Chunk = {
     s.fireflies(9, 22, s.G - 30, 'gold');
     s.fireflies(10, 21, s.G - 84, 'gold');
     s.chest(8, s.G);
+    // Lanterne-lotus (0.59.0, `game/powers.ts`) : juste derrière la paroi fissurée ; le détour du robot passe dessus.
+    s.add('power', 23.4, s.G - 34, { power: 'lotus' });
     s.rise(2.3, 4.5, s.top(5) - 12, 7.2);
     s.go(27);
     s.opt(() => {

@@ -4,6 +4,7 @@
 // temps que lui : ce qu'un joueur fait à cet endroit, avec les seules touches du jeu.
 import { LevelBuilder } from '../builder';
 import { DOOR, EMPTY, SOLID, TILE, type EntityDef, type EntityType, type LevelData, type PlanStep, type WardenSpecies } from '../types';
+import type { PowerId } from '../../save';
 
 export type Fiche = {
   /** Mondes où le tronçon peut servir. */
@@ -21,8 +22,10 @@ export type Fiche = {
 };
 
 /** Réglages d'un tronçon, figés par le tirage : `frag` pose son fragment, `n` répète son motif, `hard` le durcit ;
- * `plain` : la salle secrète garde son coffre, mais il donne des lucioles (passage d'un niveau du chapitre 1, `lengthen`). */
-export type Opts = { frag?: boolean; n?: number; hard?: boolean; foe?: EntityType; plain?: boolean; warden?: WardenSpecies };
+ * `plain` : la salle secrète garde son coffre, mais il donne des lucioles (passage d'un niveau du chapitre 1, `lengthen`) ;
+ * `power` : le tronçon cache cet objet à pouvoir (`game/powers.ts`), pour les tronçons qui le prévoient (planches de la
+ * forêt, grenier du village). */
+export type Opts = { frag?: boolean; n?: number; hard?: boolean; foe?: EntityType; plain?: boolean; warden?: WardenSpecies; power?: PowerId };
 
 export type Chunk = {
   id: string;

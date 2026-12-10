@@ -235,11 +235,18 @@ export const planches: Chunk = {
     s.plank(6.5, 2, s.G - 160);
     if (o.frag) s.fragment(7.5, s.G - 250);
     else { s.fireflies(3, 4, s.G - 110); s.fireflies(6.5, 7.5, s.G - 190); }
+    // Objet à pouvoir (W01-11, plume des brises) : sur une branche haute, à près de quatre tuiles de la dernière planche,
+    // hors de portée d'un saut ; on l'atteint en planant.
+    if (o.power) {
+      s.plank(12.2, 1.6, s.G - 176);
+      s.add('power', 13, s.G - 176 - 34, { power: o.power });
+    }
     s.opt(() => {
       s.jump(2.4, 4);
       s.jump(4.6, 7.5);
       if (o.frag) s.jump(7.5, 7.5);
-      s.jump(8.2, 10.5);
+      if (o.power) s.jump(8.2, 13, { glide: true });
+      else s.jump(8.2, 10.5);
     });
     s.go(13.5);
   },

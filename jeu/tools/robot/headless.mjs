@@ -5,6 +5,8 @@
 //   node tools/robot/headless.mjs --tout                 # les 54 niveaux qui ne sont pas des arènes
 //   node tools/robot/headless.mjs w01-03 --vite          # 3 styles, sans retard, un seul départ
 //   options : --styles lanterne,sauteur  --delays 0,3  --waits 0,51  --pages 6  --why (détail des dégâts)
+//             --pouvoirs : chaque partie avec les six pouvoirs allumés (`game/powers.ts`) ; sinon, sans aucun
+//   Le bilan dit, pour chaque niveau qui cache un objet à pouvoir, combien de parties l'ont ramassé (détours).
 //
 // Un niveau fait main allongé (`level.segments`) se joue passage par passage : le robot part juste avant chacun et doit
 // en sortir (le reste du niveau n'a pas de parcours écrit). Un niveau en tronçons se joue d'un bout à l'autre.
@@ -22,6 +24,7 @@ const delays = list('--delays', quick ? '0' : '0,3,11').map(Number);
 const waits = list('--waits', quick ? '0' : '0,24,51,87,126').map(Number);
 const pages = Number(opt('--pages', '6'));
 const why = flag('--why');
+const powers = flag('--pouvoirs');
 const named = argv.filter((a, i) => !a.startsWith('--') && !['--styles', '--delays', '--waits', '--pages'].includes(argv[i - 1]));
 
 const vite = await createServer({
@@ -73,7 +76,7 @@ const jobs = [];
   }
   await page.close();
 }
-console.log(`${jobs.length} parties sur ${ids.length} niveau(x), ${pages} pages\n`);
+console.log(`${jobs.length} parties sur ${ids.length} niveau(x), ${pages} pages, ${powers ? 'tous les pouvoirs allumés' : 'sans aucun pouvoir'}\n`);
 
 const results = [];
 let next = 0, done = 0;
@@ -82,12 +85,12 @@ async function worker() {
   const page = await openPage();
   while (next < jobs.length) {
     const job = jobs[next++];
-    const r = await page.evaluate(async ({ id, seg, style, delay, wait, why }) => {
+    const r = await page.evaluate(async ({ id, seg, style, delay, wait, why, powers }) => {
       const robot = await import('/tools/robot/robot.js');
-      await robot.load(id);
+      await robot.load(id, powers);
       const res = await robot.run({ style, delay, wait, why, ...(seg ? { from: seg.x0, to: seg.x1 } : {}) });
       return { ...res, text: robot.line(res) };
-    }, { ...job, why });
+    }, { ...job, why, powers });
     results.push(r);
     done++;
     const good = r.ok && !r.hurts && !r.deaths;
@@ -110,15 +113,16 @@ try {
 const by = new Map();
 for (const r of results) {
   const k = r.level;
-  const b = by.get(k) ?? { n: 0, ok: 0, clean: 0, times: [], frags: 0 };
+  const b = by.get(k) ?? { n: 0, ok: 0, clean: 0, times: [], frags: 0, power: 0 };
   b.n++; if (r.ok) b.ok++; if (r.ok && !r.hurts && !r.deaths) b.clean++; b.times.push(r.time);
+  if (r.power) b.power++;
   by.set(k, b);
 }
 console.log('');
 let bad = 0;
 for (const [id, b] of by) {
   const lo = Math.min(...b.times), hi = Math.max(...b.times);
-  console.log(`${b.clean === b.n ? '✓' : '✗'} ${id} : ${b.ok}/${b.n} finies, ${b.clean}/${b.n} sans dégât, ${lo} à ${hi} s`);
+  console.log(`${b.clean === b.n ? '✓' : '✗'} ${id} : ${b.ok}/${b.n} finies, ${b.clean}/${b.n} sans dégât, ${lo} à ${hi} s${b.power ? `, objet à pouvoir ramassé ${b.power} fois` : ''}`);
   bad += b.n - b.clean;
 }
 console.log(`\n${results.length} parties, ${bad} avec un dégât, un retour à la balise ou pas finies (${Math.round((Date.now() - t0) / 1000)} s).`);

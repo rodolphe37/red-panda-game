@@ -68,6 +68,8 @@ export function buildW0104() {
   b.block(72, 72, 9, 10, SECRET);
   b.shade(72, 76, 9, 10);
   b.add('chest', 75.2 * TILE, G, { reward: 'fragment', index: 1 });
+  // Bocal à lucioles (0.59.0, `game/powers.ts`) : juste derrière le passage secret, à côté du coffre.
+  b.add('power', 73.6 * TILE, G - 34, { power: 'jar' });
   b.fireflies(73, 76, top(8) - 30);
   b.fireflies(74, 75, G - 30, 'gold');
   b.add('branchotin', 82 * TILE, G, { minX: 79.5 * TILE, maxX: 85 * TILE });

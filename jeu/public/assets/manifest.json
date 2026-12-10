@@ -1672,6 +1672,18 @@
       "frameHeight": 420,
       "frames": 1,
       "pack": "dom"
+    },
+    "power_jar": {
+      "file": "assets/shared/objects/power_jar.webp",
+      "frameWidth": 200,
+      "frameHeight": 160,
+      "frames": 1
+    },
+    "power_kit": {
+      "file": "assets/shared/objects/power_kit.webp",
+      "frameWidth": 200,
+      "frameHeight": 160,
+      "frames": 5
     }
   },
   "images": {

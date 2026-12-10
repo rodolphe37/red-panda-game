@@ -1,4 +1,5 @@
 // Contrat de niveau simplifié (guide § 10.6). Les collisions viennent des données, jamais du dessin.
+import type { PowerId } from '../save';
 
 export const TILE = 48;
 
@@ -20,7 +21,7 @@ export type EntityType =
   | 'firefly' | 'gold' | 'fragment' | 'checkpoint' | 'flower' | 'roncebulle' | 'exit'
   | 'branchotin' | 'chest' | 'mover' | 'fragile' | 'lumi' | 'lever' | 'door'
   | 'sign' | 'hint' | 'decor' | 'animal' | 'water' | 'relay'
-  | 'eclatillon' | 'crab' | 'shade' | 'top' | 'slug' | 'mole' | 'hog' | 'crow' | 'squirrel' | 'spider' | 'puppet' | 'beetle' | 'paperbird' | 'windbag' | 'tilt' | 'snail' | 'slab' | 'seal' | 'spikes' | 'vine' | 'wind' | 'crate' | 'prism' | 'bridge' | 'crusher' | 'cog' | 'warden';
+  | 'eclatillon' | 'crab' | 'shade' | 'top' | 'slug' | 'mole' | 'hog' | 'crow' | 'squirrel' | 'spider' | 'puppet' | 'beetle' | 'paperbird' | 'windbag' | 'tilt' | 'snail' | 'slab' | 'seal' | 'spikes' | 'vine' | 'wind' | 'crate' | 'prism' | 'bridge' | 'crusher' | 'cog' | 'warden' | 'power';
 
 /** Gardiens de passage (`scenes/Warden.ts`) : hulotte des averses, phalène des fougères (forêt), chauve-souris de quartz,
  *  grande luciole d'ombre (grottes), cerf-volant d'orage, araignée tisseuse (village). */
@@ -81,6 +82,9 @@ export type EntityDef = {
   /** Gardien de passage : son espèce. `x` sa place, `y` le sol de sa clairière, `minX` à `maxX` la clairière ; le voile
    * qui la ferme est dans la colonne qui suit `maxX`, sur les quatre lignes au-dessus du sol (cases `DOOR`). */
   species?: WardenSpecies;
+  /** Objet à pouvoir (`game/powers.ts`) : lequel. `x`, `y` : centre de l'objet, qui flotte. Caché dans un bloc secret ou
+   * fissuré, il n'apparaît (et ne se ramasse) qu'une fois le bloc ouvert. */
+  power?: PowerId;
 };
 
 export type LevelData = {

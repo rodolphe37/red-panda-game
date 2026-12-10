@@ -5,6 +5,7 @@ import { BREAKABLE } from './level/types';
 import type { Platform } from './level/types';
 import { moveBody, type Body, type World } from './physics';
 import { eff, tuning } from './tuning';
+import { FEATHER_FALL, FEATHER_TIME, GOGGLES_PUMP, GOGGLES_ROLL, SCARF_JUMP, type Perks } from './powers';
 
 export const STAND_W = 30;
 export const STAND_H = 46;
@@ -37,6 +38,8 @@ const ROLL_PUMP = 110, ROLL_PUMP_COOL = 0.12, ROLL_GRACE = 0.4;
 
 export type PlayerEvent =
   | { type: 'jump' }
+  | { type: 'airjump' }
+  | { type: 'shield' }
   | { type: 'spring' }
   | { type: 'land'; speed: number }
   | { type: 'pulse' }
@@ -98,6 +101,12 @@ export class Player implements Body {
   rollAngle = 0;
 
   events: PlayerEvent[] = [];
+  /** Pouvoirs allumés (objets trouvés, `powers.ts`), recopiés par la scène. */
+  perks: Perks = { feather: false, goggles: false, scarf: false };
+  /** Voile de la lanterne-lotus prêt : le prochain choc est absorbé (la scène le rallume aux balises). */
+  shield = false;
+  /** Second saut du foulard des nuées encore disponible pour ce saut (rendu au sol, sur une liane, sur une fleur). */
+  private airJump = false;
   /** Lianes du niveau, données par la scène. */
   vines: Vine[] = [];
   winds: Wind[] = [];
@@ -159,6 +168,14 @@ export class Player implements Body {
 
   hurt(fromX: number): boolean {
     if (this.invulnerable > 0 || this.state === 'respawn' || this.state === 'victory') return false;
+    if (this.shield) {
+      // Voile de la lanterne-lotus : il éclate à la place du pétale ; petit recul, même temps d'invulnérabilité.
+      this.shield = false;
+      this.invulnerable = eff.invulnerability();
+      if (this.state === 'normal' || this.state === 'roll') this.vx = (this.centerX >= fromX ? 1 : -1) * tuning.hurtKnockX * 0.6;
+      this.events.push({ type: 'shield' });
+      return true;
+    }
     this.setLow(false);
     this.vine = null;
     this.setState('hurt');
@@ -177,7 +194,8 @@ export class Player implements Body {
     this.jumping = false;
     this.gliding = false;
     this.coyote = 0;
-    this.glideLeft = eff.glideDuration();
+    this.glideLeft = this.glideTime();
+    this.airJump = true;
     if (this.state === 'crouch' || this.state === 'slide') { if (this.setLow(false)) this.setState('normal'); }
   }
 
@@ -293,7 +311,7 @@ export class Player implements Body {
       // Échelle : debout à son sommet, Bas fait redescendre.
       const ladderTop = !!v && v.exit !== undefined && this.onGround && down && Math.abs(this.bottom - v.exit) < 4;
       if (v && ((!this.onGround && !down) || up || ladderTop) && this.setLow(false)) {
-        this.vine = v; this.setState('climb');
+        this.vine = v; this.setState('climb'); this.airJump = true;
         this.vx = 0; this.vy = 0; this.gliding = false; this.jumping = false; this.onGround = false;
         this.x = v.x - this.w / 2;
         if (ladderTop) this.y += 28;
@@ -309,8 +327,9 @@ export class Player implements Body {
     // Transitions d'état.
     if (this.onGround) {
       this.coyote = eff.coyote();
-      this.glideLeft = eff.glideDuration();
+      this.glideLeft = this.glideTime();
       this.gliding = false;
+      this.airJump = true;
       if (this.state === 'normal') {
         if (down) {
           const fast = Math.abs(this.vx) > t.maxSpeed * 0.6;
@@ -375,7 +394,7 @@ export class Player implements Body {
         this.vx = approach(this.vx, 0, t.rollFlatFriction * dt);
         if (dir && s && dir !== s) this.vx = approach(this.vx, 0, t.rollBrake * dt);
       } else if (dir) this.vx = approach(this.vx, dir * Math.max(t.maxSpeed, Math.abs(this.vx)), t.airAccel * 0.4 * dt);
-      this.vx = clamp(this.vx, -t.rollMaxSpeed, t.rollMaxSpeed);
+      this.vx = clamp(this.vx, -this.rollMax(), this.rollMax());
       if (this.vx) this.facing = Math.sign(this.vx);
       this.rollAngle += (this.vx / (LOW_H * 1.1)) * dt;
     }
@@ -398,6 +417,16 @@ export class Player implements Body {
         this.setState('normal');
         this.doJump(t.jumpSpeed);
       }
+    } else if (this.perks.scarf && this.airJump && jumpPressed && !this.onGround && this.coyote <= 0 && this.state === 'normal'
+      && this.springLate <= 0 && this.dropTime <= 0 && this.vy > -SCARF_JUMP) {
+      // Foulard des nuées : un second saut en l'air, une fois par saut. Jamais pendant une montée plus rapide que lui (il
+      // raccourcirait le saut) : l'appui reste alors une demande de plané, et le second saut est gardé pour plus tard.
+      // L'appui arme aussi le plané : en le maintenant, le panda plane à la redescente, comme sans le foulard.
+      this.airJump = false;
+      this.gliding = false;
+      this.doJump(SCARF_JUMP);
+      this.glideArmed = true;
+      this.events[this.events.length - 1] = { type: 'airjump' };
     }
 
     // Plané : maintenir saut en descente. En nombre limité, il faut un nouvel appui en l'air, et la charge n'est
@@ -419,14 +448,15 @@ export class Player implements Body {
     }
 
     this.applyGravity(dt, jumpHeld);
-    if (this.gliding && this.vy > t.glideFallSpeed) this.vy = approach(this.vy, t.glideFallSpeed, 2600 * dt);
+    const glideFall = t.glideFallSpeed * (this.perks.feather ? FEATHER_FALL : 1);
+    if (this.gliding && this.vy > glideFall) this.vy = approach(this.vy, glideFall, 2600 * dt);
     if (this.wind) {
       const w = this.wind;
       if (this.gliding) {
         // Le courant emporte vers le haut, puis tient le panda en surplace en haut de la colonne ; le plané ne s'épuise pas.
         const rise = WIND_RISE * Math.min(1, Math.max(0, (this.y - w.top) / WIND_EASE));
         this.vy = approach(this.vy, -rise, WIND_PULL * dt);
-        this.glideLeft = Math.max(this.glideLeft, eff.glideDuration());
+        this.glideLeft = Math.max(this.glideLeft, this.glideTime());
         this.windRide += dt;
       } else if (this.vy > 0) this.vy = Math.max(0, this.vy - WIND_SOFT * dt);
     }
@@ -442,7 +472,7 @@ export class Player implements Body {
       // seuil de casse de la terre fissurée (220 + 0,35 × 540 ≈ 380 u/s).
       if (this.state === 'roll' && fallSpeed > 150) {
         const s = Math.sign(this.vx || dir || this.facing);
-        this.vx = s * Math.min(t.rollMaxSpeed, Math.abs(this.vx) + fallSpeed * ROLL_LAND_GAIN);
+        this.vx = s * Math.min(this.rollMax(), Math.abs(this.vx) + fallSpeed * ROLL_LAND_GAIN);
       }
       if (this.state === 'roll') { this.rollLoose = 0; if (Math.abs(this.vx) < t.rollMinSpeed) this.endLowState(down, 0); }
     }
@@ -464,7 +494,7 @@ export class Player implements Body {
       this.leaveVine(0.35);
       this.vineJumps++;
       this.vx = dir * tuning.maxSpeed;
-      this.glideLeft = eff.glideDuration();
+      this.glideLeft = this.glideTime();
       this.doJump(tuning.jumpSpeed * 0.82);
       this.move(dt);
       return;
@@ -505,7 +535,7 @@ export class Player implements Body {
   /** Pompe : relance la boule dans le sens où elle roule. */
   private pump() {
     const s = Math.sign(this.vx || this.facing);
-    this.vx = s * Math.min(tuning.rollMaxSpeed, Math.abs(this.vx) + ROLL_PUMP);
+    this.vx = s * Math.min(this.rollMax(), Math.abs(this.vx) + ROLL_PUMP + (this.perks.goggles ? GOGGLES_PUMP : 0));
     this.pumpCool = ROLL_PUMP_COOL; this.rollLoose = 0; this.pumps++;
     this.events.push({ type: 'pump' });
   }
@@ -528,6 +558,12 @@ export class Player implements Body {
     this.glideArmed = false; // l'appui qui lance le saut n'est pas une demande de plané
     this.events.push({ type: 'jump' });
   }
+
+  /** Durée d'un plané : mode assisté et plume des brises. */
+  private glideTime() { return eff.glideDuration() * (this.perks.feather ? FEATHER_TIME : 1); }
+
+  /** Vitesse max de la boule : plus haute avec les lunettes ailées. */
+  private rollMax() { return tuning.rollMaxSpeed + (this.perks.goggles ? GOGGLES_ROLL : 0); }
 
   private applyGravity(dt: number, jumpHeld: boolean) {
     let g = tuning.gravity;

@@ -2,7 +2,9 @@
 // - le panda ne part pas dans le sol ;
 // - un niveau qui n'est pas une arène de gardien a un portail ;
 // - aucune luciole, luciole dorée ni aucun fragment ne touche le sol plein (14 u autour de son centre) : un objet à moitié
-//   enterré se voit et trompe le joueur. Ceux cachés dans la terre fissurée ou un passage secret sont voulus.
+//   enterré se voit et trompe le joueur. Ceux cachés dans la terre fissurée ou un passage secret sont voulus ;
+// - chaque objet à pouvoir (`game/powers.ts`) est caché une fois, dans le niveau que le catalogue lui donne, sans
+//   toucher le sol plein, et sa phrase d'explication tient sur la bande des messages (60 signes au plus) (0.59.0).
 // Les fichiers TypeScript des niveaux sont chargés par Vite, comme dans le jeu.
 import { createServer } from 'vite';
 
@@ -18,6 +20,9 @@ let failures = 0;
 try {
   const { LEVELS, TRAINING } = await vite.ssrLoadModule('/src/game/level/index.ts');
   const { TILE } = await vite.ssrLoadModule('/src/game/level/types.ts');
+  const { POWERS } = await vite.ssrLoadModule('/src/game/powers.ts');
+  /** Objets à pouvoir trouvés dans les niveaux : identifiant → niveaux qui le cachent. */
+  const placed = new Map(POWERS.map(p => [p.id, []]));
   for (const info of [...LEVELS, TRAINING]) {
     const problems = [];
     let lv;
@@ -34,7 +39,11 @@ try {
       if (code(lv.spawn.x, lv.spawn.y - 10) === SOLID) problems.push('le panda part dans le sol');
       if (lv.theme !== 'arena' && !lv.entities.some(e => e.type === 'exit')) problems.push('pas de portail');
       for (const e of lv.entities) {
-        if (e.type !== 'firefly' && e.type !== 'gold' && e.type !== 'fragment') continue;
+        if (e.type === 'power') {
+          if (!placed.has(e.power)) problems.push(`objet à pouvoir inconnu : ${e.power}`);
+          else placed.get(e.power).push(info.id);
+        }
+        if (e.type !== 'firefly' && e.type !== 'gold' && e.type !== 'fragment' && e.type !== 'power') continue;
         const touches = [[0, 0], [R, 0], [-R, 0], [0, R], [0, -R]].some(([dx, dy]) => code(e.x + dx, e.y + dy) === SOLID);
         if (touches) problems.push(`${e.type} ${e.id} touche le sol (colonne ${(e.x / TILE).toFixed(1)}, ligne ${(e.y / TILE).toFixed(2)})`);
       }
@@ -46,6 +55,13 @@ try {
     } else {
       console.log(`✓ ${info.id} ${info.name}`);
     }
+  }
+  for (const p of POWERS) {
+    if (!p.hint || p.hint.length > 60) { failures++; console.error(`✗ objet à pouvoir ${p.id} : explication absente ou trop longue (${p.hint?.length ?? 0} signes, 60 au plus)`); }
+    const where = placed.get(p.id);
+    if (where.length === 1 && where[0] === p.level) { console.log(`✓ objet à pouvoir ${p.id} dans ${p.level}`); continue; }
+    failures++;
+    console.error(`✗ objet à pouvoir ${p.id} : attendu une fois dans ${p.level}, trouvé dans ${where.length ? where.join(', ') : 'aucun niveau'}`);
   }
 } finally {
   await vite.close();

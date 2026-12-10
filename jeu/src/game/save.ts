@@ -24,7 +24,18 @@ export type SaveData = {
   played?: string;
   /** Ennemis déjà croisés (leur `kind`), pour le carnet des rencontres (`game/bestiary.ts`). */
   seen?: string[];
+  /**
+   * Objets à pouvoir trouvés (`game/powers.ts`) : présent = trouvé ; la valeur dit si le joueur garde le pouvoir allumé
+   * (interrupteur de l'inventaire).
+   */
+  powers?: Partial<Record<PowerId, boolean>>;
+  /** Pouvoirs dont la phrase d'explication a déjà été montrée en jeu, la première fois qu'ils ont agi. */
+  powerHints?: PowerId[];
 } & Partial<Record<Flag, boolean>>;
+
+/** Objets à pouvoir, dans l'ordre où on les trouve (catalogue : `game/powers.ts`). */
+export const POWER_IDS = ['jar', 'feather', 'compass', 'lotus', 'goggles', 'scarf'] as const;
+export type PowerId = typeof POWER_IDS[number];
 type Save = SaveData;
 
 const KEY = 'panda-aventurier.save.v1';
@@ -40,6 +51,16 @@ export function parseSave(raw: unknown): SaveData | null {
   for (const f of FLAGS) if (s[f] === true) out[f] = true;
   if (typeof s.played === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(s.played)) out.played = s.played;
   if (Array.isArray(s.seen)) out.seen = [...new Set(s.seen.filter((k): k is string => typeof k === 'string' && /^[a-z]{1,24}$/.test(k)))];
+  if (s.powers && typeof s.powers === 'object' && !Array.isArray(s.powers)) {
+    const raw = s.powers as Record<string, unknown>;
+    const powers: Partial<Record<PowerId, boolean>> = {};
+    for (const id of POWER_IDS) if (typeof raw[id] === 'boolean') powers[id] = raw[id] as boolean;
+    if (Object.keys(powers).length) out.powers = powers;
+  }
+  if (Array.isArray(s.powerHints)) {
+    const hints = POWER_IDS.filter(id => (s.powerHints as unknown[]).includes(id));
+    if (hints.length) out.powerHints = hints;
+  }
   return out;
 }
 
@@ -223,6 +244,42 @@ export function markFoeKnown(kind: CaveFoe) {
 export function markFoeSeen(kind: string) {
   if (save.seen?.includes(kind)) return;
   save.seen = [...(save.seen ?? []), kind];
+  write();
+}
+
+/** Objet à pouvoir trouvé (allumé ou non). */
+export function powerFound(id: PowerId): boolean { return save.powers?.[id] !== undefined; }
+/** Pouvoir trouvé et allumé dans l'inventaire. */
+export function powerOn(id: PowerId): boolean { return save.powers?.[id] === true; }
+/** Objet ramassé dans un niveau : gardé aussitôt, pouvoir allumé. Rend faux s'il l'était déjà. */
+export function markPowerFound(id: PowerId): boolean {
+  if (powerFound(id)) return false;
+  save.powers = { ...save.powers, [id]: true };
+  write();
+  return true;
+}
+/** Interrupteur de l'inventaire (seulement pour un objet déjà trouvé). */
+export function setPowerOn(id: PowerId, on: boolean) {
+  if (!powerFound(id) || powerOn(id) === on) return;
+  save.powers = { ...save.powers, [id]: on };
+  write();
+}
+
+/** La phrase d'explication de ce pouvoir a déjà été montrée en jeu. */
+export function powerHintSeen(id: PowerId): boolean { return !!save.powerHints?.includes(id); }
+export function markPowerHintSeen(id: PowerId) {
+  if (powerHintSeen(id)) return;
+  save.powerHints = [...(save.powerHints ?? []), id];
+  write();
+}
+
+/**
+ * Robot de contrôle (`tools/robot/robot.js`) : chaque partie commence sans aucun objet (`false`, un objet ramassé
+ * pendant un détour ne sert pas aux parties suivantes) ou avec tous les pouvoirs allumés (`true`, option `--pouvoirs`).
+ */
+export function setAllPowersForRobot(all: boolean) {
+  if (all) save.powers = Object.fromEntries(POWER_IDS.map(id => [id, true]));
+  else delete save.powers;
   write();
 }
 

@@ -1120,15 +1120,20 @@ export async function run(opts = {}) {
     level: L.level.id, style: robot.style, delay: opts.delay ?? 0, wait: opts.wait ?? 0, ok: opts.to != null ? reached : !!L.finished,
     ...(opts.from != null ? { from: opts.from, to: opts.to } : {}),
     time: Math.round(L.elapsed * 10) / 10, hurts: L.hurts, deaths: robot.deaths,
+    power: (L.powerItems ?? []).filter(it => it.taken).map(it => it.def.power).join(','),
     fragments: L.fragments ? L.fragments.filter(f => f.taken).length + (L.chests ?? []).filter(c => c.def.reward === 'fragment' && c.state !== 'closed').length : 0,
     stuck, hits, ...(opts.trace ? { trace } : {}), ...(opts.why ? { why } : {}),
   };
 }
 
-/** Relance le niveau `id` et attend qu'il soit prêt. */
-export async function load(id) {
+/**
+ * Relance le niveau `id` et attend qu'il soit prêt. Sans aucun objet à pouvoir (`game/powers.ts`), ou avec tous les
+ * pouvoirs allumés si `powers` : la progression de la page est remise ainsi avant chaque partie.
+ */
+export async function load(id, powers = false) {
   // Au premier chargement de la page, le niveau de l'adresse (`?niveau=`) met quelques secondes à s'afficher.
   for (let n = 0; n < 600 && !scene(); n++) await sleep(50);
+  (await import('/src/game/save.ts')).setAllPowersForRobot(powers);
   const game = scene().game;
   game.scene.start('level', { id });
   for (let n = 0; n < 400; n++) {
@@ -1141,7 +1146,7 @@ export async function load(id) {
 
 /** Une ligne par partie, pour lire une campagne d'un coup d'œil. */
 export const line = r => `${r.level}${r.from != null ? ` [${Math.round(r.from / TILE)}→${Math.round(r.to / TILE)}]` : ''} ${r.style} retard ${r.delay}${r.wait ? `, départ après ${r.wait} pas` : ''} : ${r.ok ? 'fini' : 'ÉCHEC'} en ${r.time} s, ${r.hurts} dégât(s), ${r.deaths} retour(s) à la balise, ${r.fragments} fragment(s)`
-  + (r.stuck ? ` — ${r.stuck}` : '') + (r.hits.length ? ` — touché : ${r.hits.slice(0, 4).join(' ; ')}${r.hits.length > 4 ? ' …' : ''}` : '');
+  + (r.power ? `, objet trouvé : ${r.power}` : '') + (r.stuck ? ` — ${r.stuck}` : '') + (r.hits.length ? ` — touché : ${r.hits.slice(0, 4).join(' ; ')}${r.hits.length > 4 ? ' …' : ''}` : '');
 
 /**
  * Tous les styles sur chaque niveau, avec et sans retard, et à plusieurs moments de départ (`waits`, en pas d'attente
