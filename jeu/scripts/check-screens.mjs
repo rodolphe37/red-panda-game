@@ -1,5 +1,5 @@
 // Contrôle des écrans, lancé par `npm test` et la CI. Le jeu est ouvert dans Chromium sans tête (Playwright), servi par
-// Vite en développement (les raccourcis `?niveau`, `?tout`, `?accueil`, `?installer` n'existent qu'en développement), à
+// Vite en développement (les raccourcis `?niveau`, `?tout`, `?accueil`, `?installer`, `?rappel` n'existent qu'en développement), à
 // quatre tailles : iPhone 12 et Android couchés, un petit téléphone couché, un ordinateur. Sur chaque écran et chaque
 // fenêtre on vérifie :
 // 1. ni la page, ni #root, ni .app, ni .stage n'ont défilé (0.52.0 à 0.55.1 : le carnet faisait remonter la scène de
@@ -10,6 +10,8 @@
 // 4. chaque croix de fermeture est posée sur le coin haut droit de son cadre, son centre dedans (0.55.1 : la croix de la
 //    fenêtre d'installation était sortie du cadre) ;
 // 5. dans un niveau, les boutons tactiles sont visibles et rien ne les recouvre, y compris quand l'un d'eux bat.
+// Et l'accueil des nouveaux joueurs se déroule étape par étape, rappel du jour compris (`?rappel` fait comme si les
+// notifications étaient possibles : pas de service worker en développement).
 // Le serveur de sauvegarde est simulé dans le navigateur : ses fenêtres s'ouvrent sans lui.
 import { chromium } from 'playwright';
 import { createServer } from 'vite';
@@ -28,6 +30,7 @@ const CORNER = 30;
 const SAVE_KEY = 'panda-aventurier.save.v1';
 const WELCOME_KEY = 'panda-aventurier.welcome';
 const INSTALL_KEY = 'panda-aventurier.install-dismissed';
+const REMINDER_KEY = 'panda-aventurier.reminder';
 
 // Cache à part : le script ne dérange pas un serveur de développement en marche.
 const vite = await createServer({
@@ -222,8 +225,9 @@ async function runSize(size) {
 async function runScreens(size, context) {
   // Accueil, histoire, carte, réglages, carnet, fenêtres de sauvegarde.
   {
-    // `?quitter` : le bouton « Quitter le jeu », réservé au jeu installé, est montré dans l'onglet de contrôle.
-    const { page, errors } = await open(context, { path: '/?quitter' });
+    // `?quitter` : le bouton « Quitter le jeu », réservé au jeu installé, est montré dans l'onglet de contrôle. `?rappel` :
+    // la rubrique « Rappel du jour » de l'onglet Jeu montre ses commandes.
+    const { page, errors } = await open(context, { path: '/?quitter&rappel' });
     await check(page, size, 'écran d\'accueil');
     // Fermeture refusée (iPhone) : l'explication s'affiche sous le menu, sans le faire sortir de l'écran.
     await page.evaluate(() => { window.close = () => {}; });
@@ -266,20 +270,76 @@ async function runScreens(size, context) {
     await page.close();
   }
 
-  // Accueil des nouveaux joueurs, étape par étape.
+  // Accueil des nouveaux joueurs, étape par étape, installation et rappel du jour compris. « Pas maintenant » est essayé à
+  // chaque étape qui le propose, puis « Suivant ».
+  const welcomeTitle = page => page.evaluate(() => document.querySelector('.welcome .card-title')?.textContent.trim());
   {
-    const { page } = await open(context, { path: '/?accueil', welcome: null });
+    const { page, errors } = await open(context, { path: '/?accueil&rappel&installer=android', welcome: null });
     await page.waitForSelector('.welcome .card');
-    for (let i = 0; i < 8; i++) {
+    const seen = [];
+    for (let i = 0; i < 12; i++) {
       await settle(page);
-      await check(page, size, `accueil des nouveaux joueurs, étape ${i + 1}`);
+      const title = await welcomeTitle(page);
+      if (seen.at(-1) !== title) seen.push(title);
+      await check(page, size, `accueil des nouveaux joueurs, étape ${seen.length} (${title})`);
       if (await button(page, 'M’entraîner').count()) break;
       const next = ['Pas maintenant', 'C’est parti', 'Suivant', 'Code à l’abri'];
       let moved = false;
       for (const n of next) if (await button(page, n).count()) { await button(page, n).first().click(); moved = true; break; }
       if (!moved) break;
     }
+    const expected = ['Bienvenue !', 'Ta langue', 'Sons et musique', 'Installer le jeu', 'Rappel du jour', 'Ta sauvegarde', 'Prêt à jouer ?'];
+    if (seen.join(' → ') !== expected.join(' → ')) {
+      failures.push({ where: `${size.name} · accueil des nouveaux joueurs`, problems: [`étapes : ${seen.join(' → ')} ; attendu : ${expected.join(' → ')}`] });
+    }
+    if (errors.length) failures.push({ where: `${size.name} · accueil des nouveaux joueurs`, problems: errors.map(e => `erreur JavaScript : ${e}`) });
     await page.close();
+  }
+
+  // Rappel du jour activé depuis l'accueil, repris à cette étape (l'étape est retenue par son nom).
+  {
+    const { page, errors } = await open(context, { path: '/?accueil&rappel', welcome: 'reminder' });
+    await page.waitForSelector('.welcome .card');
+    await settle(page);
+    const problems = [];
+    if (await welcomeTitle(page) !== 'Rappel du jour') problems.push(`reprise sur « ${await welcomeTitle(page)} » au lieu du rappel`);
+    else {
+      await click(page, 'Activer');
+      await check(page, size, 'accueil, rappel du jour activé');
+      if (!await page.getByText('Rappel activé', { exact: false }).count()) problems.push('pas de « Rappel activé » après « Activer »');
+      if (await page.evaluate(key => localStorage.getItem(key), REMINDER_KEY) !== '18:00') problems.push('heure du rappel non retenue');
+      await click(page, 'Suivant');
+      if (await welcomeTitle(page) !== 'Ta sauvegarde') problems.push(`après le rappel : « ${await welcomeTitle(page)} »`);
+    }
+    problems.push(...errors.map(e => `erreur JavaScript : ${e}`));
+    if (problems.length) failures.push({ where: `${size.name} · accueil, rappel activé`, problems });
+    await page.close();
+  }
+
+  // Sans notifications possibles (ici : pas de service worker en développement ; sur iPhone, le jeu pas encore installé),
+  // pas d'étape de rappel. Et le jeu installé pendant l'accueil (Android, ordinateur) : l'étape d'installation disparaît,
+  // le joueur passe à la suivante sans en sauter une.
+  if (size === SIZES[0]) {
+    const problems = [];
+    {
+      const { page } = await open(context, { path: '/?accueil', welcome: 'install' });
+      await page.waitForSelector('.welcome .card');
+      await settle(page);
+      if (await welcomeTitle(page) !== 'Ta sauvegarde') problems.push(`sans notifications, après l'installation : « ${await welcomeTitle(page)} » au lieu de la sauvegarde`);
+      if (await page.locator('.welcome-dot').count() !== 5) problems.push(`sans notifications : ${await page.locator('.welcome-dot').count()} étapes au lieu de 5`);
+      await page.close();
+    }
+    {
+      const { page } = await open(context, { path: '/?accueil&rappel&installer=android', welcome: 'install' });
+      await page.waitForSelector('.welcome .card');
+      await settle(page);
+      if (await welcomeTitle(page) !== 'Installer le jeu') problems.push(`reprise sur « ${await welcomeTitle(page)} » au lieu de l'installation`);
+      await page.evaluate(() => window.dispatchEvent(new Event('appinstalled')));
+      await settle(page);
+      if (await welcomeTitle(page) !== 'Rappel du jour') problems.push(`jeu installé pendant l'accueil : « ${await welcomeTitle(page)} » au lieu du rappel`);
+      await page.close();
+    }
+    if (problems.length) failures.push({ where: 'accueil, étapes selon l\'appareil', problems });
   }
 
   // Fenêtre d'installation, iPhone puis Android.

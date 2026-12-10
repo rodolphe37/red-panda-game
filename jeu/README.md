@@ -2,7 +2,7 @@
 
 Nom de travail : Panda aventurier (c'est encore le nom des dossiers et du paquet).
 
-Version 0.59.0 · React + Vite (TypeScript) + Phaser 4 · écran d'accueil, introduction, monde 1 « Forêt des lucioles » (carte, ses neuf niveaux et le gardien, puis le chapitre 2 « Crépuscule » : neuf niveaux et le mini-gardien, la Roncemère), monde 2 « Grottes de cristal » (ses neuf niveaux et le gardien Prismal, puis le chapitre 2 « Crépuscule » : neuf niveaux et le mini-gardien, le crabe-géode royal), monde 3 « Village perché » (ses neuf niveaux avec leurs ennemis et pièges à eux, et le gardien Brindacier, puis le chapitre 2 « Crépuscule » : neuf niveaux et le mini-gardien, le Grand Poupon-poulie), niveaux deux fois plus longs depuis la 0.58.0, six gardiens de passage dans les chapitres 2 (une clairière fermée par un voile, qu'on ouvre en apaisant son gardien), cartes des mondes 4 à 10 (leurs niveaux arrivent), météo dans quelques niveaux (feuilles, pluie, coup de vent, gouttes, pétales, copeaux), sons et musiques (chaque crépuscule a la sienne), fenêtres et boutons habillés, plein écran, fenêtre d'installation, jeu hors ligne, réglages en onglets, carnet des rencontres (ennemis croisés et gardiens apaisés, Réglages → Aventure ou bouton de la carte), six objets à pouvoir cachés et leur inventaire avec un interrupteur par pouvoir (Réglages → Aventure ; détail au § 4.4 du guide), accueil des nouveaux joueurs et niveau d'entraînement sur le modèle de Gemmora Blast, petit serveur (sauvegarde automatique en ligne chiffrée, rappel du jour par notification push), mise à jour automatique (phases 0 à 2 du guide, en partie).
+Version 0.60.0 · React + Vite (TypeScript) + Phaser 4 · écran d'accueil, introduction, monde 1 « Forêt des lucioles » (carte, ses neuf niveaux et le gardien, puis le chapitre 2 « Crépuscule » : neuf niveaux et le mini-gardien, la Roncemère), monde 2 « Grottes de cristal » (ses neuf niveaux et le gardien Prismal, puis le chapitre 2 « Crépuscule » : neuf niveaux et le mini-gardien, le crabe-géode royal), monde 3 « Village perché » (ses neuf niveaux avec leurs ennemis et pièges à eux, et le gardien Brindacier, puis le chapitre 2 « Crépuscule » : neuf niveaux et le mini-gardien, le Grand Poupon-poulie), niveaux deux fois plus longs depuis la 0.58.0, six gardiens de passage dans les chapitres 2 (une clairière fermée par un voile, qu'on ouvre en apaisant son gardien), cartes des mondes 4 à 10 (leurs niveaux arrivent), météo dans quelques niveaux (feuilles, pluie, coup de vent, gouttes, pétales, copeaux), sons et musiques (chaque crépuscule a la sienne), fenêtres et boutons habillés, plein écran, fenêtre d'installation, jeu hors ligne, réglages en onglets, carnet des rencontres (ennemis croisés et gardiens apaisés, Réglages → Aventure ou bouton de la carte), six objets à pouvoir cachés et leur inventaire avec un interrupteur par pouvoir (Réglages → Aventure ; détail au § 4.4 du guide), accueil des nouveaux joueurs et niveau d'entraînement sur le modèle de Gemmora Blast, petit serveur (sauvegarde automatique en ligne chiffrée, rappel du jour par notification push), mise à jour automatique (phases 0 à 2 du guide, en partie).
 
 ## Lancer
 
@@ -402,9 +402,11 @@ npm run test:server
   (en image, dans les photos, ou en PDF au code sélectionnable) ; imprimée, elle est toujours entière, en noir sur blanc.
   La fenêtre « Ton code » qui suit « Activer » se ferme par « J'ai noté mon code » ou par sa croix : dans les deux cas la
   sauvegarde reste activée, et le code se revoit dans Réglages → Sauvegarde, « Voir mon code ». Export et import d'un fichier en plus, sans serveur.
-- **Rappel du jour** (`src/game/reminder.ts`, Réglages → Jeu, juste après l'installation) : une notification push par
+- **Rappel du jour** (`src/game/reminder.ts`, Réglages → Jeu, juste après l'installation, et une étape de l'accueil des
+  nouveaux joueurs ; logique commune dans `ui/useReminder.ts`) : une notification push par
   jour, à l'heure choisie, seulement si le joueur n'a pas encore joué ce jour-là. Le serveur ne connaît que l'abonnement, l'heure, le fuseau, le prochain niveau
-  et le dernier jour joué. Ne marche que dans la version construite (service worker).
+  et le dernier jour joué. Ne marche que dans la version construite (service worker) ; en développement, `?rappel` fait
+  comme si les notifications étaient possibles (activation simulée, rien n'est envoyé).
 - **Version** : `GET /api/health` donne la version du serveur, construite avec le jeu ; Réglages → À propos s'en sert
   pour dire si le jeu est à jour, et propose de forcer la mise à jour sinon.
 - **Données** (`DATA_DIR`, `server/data/` en local, jamais versionné) : sauvegardes (5 dernières versions, effacées
@@ -437,8 +439,8 @@ mkdir -p data && scripts/deploy.sh
   règles CSS `scripts/check-css.mjs`, contrôle des niveaux `scripts/check-levels.mjs`, contrôle des écrans
   `scripts/check-screens.mjs` et tests du serveur) puis build. Le contrôle des écrans ouvre le jeu dans Chromium sans
   tête (Playwright, version figée) à 844 × 390 (iPhone 12 couché), 915 × 412 (Android), 760 × 342 et 1280 × 800 :
-  accueil, histoire, carte, réglages (5 onglets), carnet, fenêtres de sauvegarde, accueil des nouveaux joueurs,
-  fenêtre d'installation iPhone et Android, niveau W01-03 (consigne, pause, fin) et entraînement. Il échoue si la page
+  accueil, histoire, carte, réglages (5 onglets), carnet, fenêtres de sauvegarde, accueil des nouveaux joueurs (étapes
+  attendues, rappel du jour activé, reprise à la bonne étape quand le jeu est installé en route), fenêtre d'installation iPhone et Android, niveau W01-03 (consigne, pause, fin) et entraînement. Il échoue si la page
   ou la scène défile (même remise en place aussitôt), si la scène ne remplit pas la hauteur d'un téléphone couché, si
   une fenêtre ou un bouton sort de l'écran, si une croix quitte le coin de son cadre, ou si un bouton tactile est
   invisible ou recouvert. `TAILLE=844 npm run test:screens` : une seule taille. Si quelque chose échoue, rien
@@ -469,9 +471,13 @@ Redéployer à la main : `ssh -i ~/.ssh/id_ed25519_deploy deploy@164.132.79.143 
 - **Réglages** (`ui/SettingsPanel.tsx`) : la fenêtre parchemin, en cinq onglets (Son, Jeu, Aventure, Sauvegarde,
   À propos). Le jeu se joue couché : la rangée d'onglets reste en haut, seul le contenu de l'onglet défile.
 - **Accueil des nouveaux joueurs** (`ui/WelcomeScreen.tsx`, `game/welcome.ts`) : au tout premier lancement, l'histoire
-  passe d'abord, puis l'accueil s'ouvre sur la carte (bienvenue, langue, sons, installation, sauvegarde, commandes).
-  Une seule fois par appareil ; « Revoir l'accueil » dans Réglages → Jeu. En développement, `?accueil` le montre à
-  chaque chargement.
+  passe d'abord, puis l'accueil s'ouvre sur la carte (bienvenue, langue, sons, installation, rappel du jour, sauvegarde,
+  commandes). L'installation n'est proposée que si elle est possible et pas faite ; le rappel du jour seulement si les
+  notifications marchent là où le joueur se trouve (Android et ordinateur : toujours, sauf notifications bloquées ou
+  serveur injoignable ; iPhone : dans le jeu installé seulement, dont l'accueil repart du début puisque sa mémoire est à
+  part de Safari). L'étape en cours est retenue par son nom : un rechargement, ou le jeu installé pendant l'accueil sur
+  Android ou ordinateur, reprend là où le joueur en était. Une seule fois par appareil ; « Revoir l'accueil » dans
+  Réglages → Jeu. En développement, `?accueil` le montre à chaque chargement (avec `&rappel` pour voir l'étape du rappel).
 - **Mise à jour automatique** (`game/appUpdate.ts`, `ui/UpdateBanner.tsx`), comme Gemmora Blast : bandeau « Nouvelle
   version trouvée », puis « installée, redémarrage… » ; jamais en plein niveau (elle attend le retour sur la carte).
   En développement : `?maj=installing`, `?maj=ready`, `?derniere=9.9.9`.

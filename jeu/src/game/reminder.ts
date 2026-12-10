@@ -12,6 +12,13 @@ import type { SaveData } from './save';
 const KEY = 'panda-aventurier.reminder';
 export const DEFAULT_TIME = '18:00';
 
+/**
+ * Seulement en développement : `?rappel` fait comme si les notifications étaient possibles (il n'y a pas de service worker
+ * en développement), pour voir l'étape de l'accueil et la rubrique des réglages (contrôle des écrans). L'activation ne
+ * demande alors aucune autorisation et n'envoie rien : seule l'heure est retenue.
+ */
+const preview = import.meta.env.DEV && new URLSearchParams(location.search).has('rappel');
+
 export type ReminderStatus = 'unsupported' | 'needs-install' | 'no-worker' | 'denied' | 'off' | 'on';
 
 /** Ce que le serveur doit savoir pour ne pas rappeler ce qui est déjà fait. */
@@ -50,6 +57,7 @@ function setReminderTime(time: string | null) {
 }
 
 export async function getReminderStatus(): Promise<ReminderStatus> {
+  if (preview) return getReminderTime() ? 'on' : 'off';
   if (!supported()) return isIOS() && !launchedInstalled ? 'needs-install' : 'unsupported';
   if (!(await registration())) return 'no-worker';
   if (Notification.permission === 'denied') return 'denied';
@@ -90,6 +98,7 @@ async function subscribeNow(): Promise<PushSubscription> {
 
 /** Demande l'autorisation, abonne l'appareil et prévient le serveur. À appeler depuis un toucher. */
 export async function enableReminder(time: string, info: ReminderInfo): Promise<void> {
+  if (preview) { setReminderTime(time); return; }
   const permission = await Notification.requestPermission();
   if (permission !== 'granted') throw new Error('Les notifications ont été refusées. Tu peux les autoriser dans les réglages du navigateur.');
   await push(await subscribeNow(), time, info, true);
@@ -97,6 +106,7 @@ export async function enableReminder(time: string, info: ReminderInfo): Promise<
 }
 
 export async function changeReminderTime(time: string, info: ReminderInfo): Promise<void> {
+  if (preview) { setReminderTime(time); return; }
   const sub = await subscription();
   if (!sub) throw new Error('Le rappel n’est pas activé.');
   await push(sub, time, info, true);
@@ -104,6 +114,7 @@ export async function changeReminderTime(time: string, info: ReminderInfo): Prom
 }
 
 export async function disableReminder(): Promise<void> {
+  if (preview) { setReminderTime(null); return; }
   const sub = await subscription();
   setReminderTime(null);
   if (!sub) return;
@@ -112,6 +123,7 @@ export async function disableReminder(): Promise<void> {
 }
 
 export async function sendTestReminder(): Promise<void> {
+  if (preview) return;
   const sub = await subscription();
   if (!sub) throw new Error('Le rappel n’est pas activé.');
   await api('/reminder/test', json('POST', { endpoint: sub.endpoint }));
@@ -124,7 +136,7 @@ export async function sendTestReminder(): Promise<void> {
 export async function syncReminder(info: ReminderInfo): Promise<void> {
   try {
     const time = getReminderTime();
-    if (!time || !supported()) return;
+    if (preview || !time || !supported()) return;
     let sub = await subscription();
     if (!sub && Notification.permission === 'granted') sub = await subscribeNow().catch(() => null);
     if (sub) await push(sub, time, info);

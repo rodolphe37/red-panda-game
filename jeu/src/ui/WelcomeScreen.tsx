@@ -14,36 +14,65 @@ import { useToast } from './useToast';
 import { HowToPlay } from './HowToPlay';
 import { InstallIosHint } from './Install';
 import { RecoveryCard } from './RecoveryCard';
+import { REMINDER_ABOUT, ReminderTime } from './settings/ReminderSection';
+import { useReminder } from './useReminder';
 import { uiUrl } from './util';
 
-type Step = 'hello' | 'lang' | 'sound' | 'install' | 'backup' | 'play';
+/** Toutes les étapes, dans l'ordre ; certaines ne sont montrées que si elles servent (installation, rappel). */
+const ORDER = ['hello', 'lang', 'sound', 'install', 'reminder', 'backup', 'play'] as const;
+type Step = (typeof ORDER)[number];
+const isStep = (s: string | number): s is Step => (ORDER as readonly (string | number)[]).includes(s);
 
 /** Pose du panda à chaque étape (les deux illustrations de fin de niveau). */
 const ART: Record<Step, string> = {
-  hello: 'panda_success', lang: 'panda_retry', sound: 'panda_success', install: 'panda_retry', backup: 'panda_retry', play: 'panda_success',
+  hello: 'panda_success', lang: 'panda_retry', sound: 'panda_success', install: 'panda_retry', reminder: 'panda_success', backup: 'panda_retry',
+  play: 'panda_success',
 };
 
 /**
  * Accueil des nouveaux joueurs, sur le modèle de Gemmora Blast. Au tout premier lancement, il vient après l'histoire et
  * s'ouvre sur la carte du monde (App.tsx) : quelques pages qui se suivent dans la fenêtre parchemin, le
  * panda qui présente, et « Passer » toujours là. Bienvenue, langue, sons, installation du jeu (seulement si c'est possible et
- * pas déjà fait), sauvegarde automatique en ligne (une fois activée, la carte du code s'affiche, à copier, enregistrer ou
- * imprimer ; remise à plus tard, le chemin des réglages est rappelé), puis les commandes et « Jouer ». Pas de notifications
- * ici : le rappel du jour se propose dans les réglages, onglet « Jeu ».
+ * pas déjà fait), rappel du jour (seulement si les notifications marchent ici : sur iPhone, dans le jeu installé seulement),
+ * sauvegarde automatique en ligne (une fois activée, la carte du code s'affiche, à copier, enregistrer ou imprimer ; remise à
+ * plus tard, le chemin des réglages est rappelé), puis les commandes et « Jouer ».
+ *
+ * L'étape en cours est suivie par son nom : si la liste change en route (jeu installé pendant l'accueil, rappel proposé une
+ * fois l'état des notifications connu), le joueur reste où il en était, ou passe à l'étape suivante si la sienne a disparu.
  */
 export function WelcomeScreen() {
   const install = usePwaInstall();
   const canInstall = !install.installed && (install.nativeAvailable || install.iosManual);
-  const steps: Step[] = ['hello', 'lang', 'sound', ...(canInstall ? (['install'] as const) : []), 'backup', 'play'];
-  const [index, setIndex] = useState(() => Math.min(readWelcomeStep(), steps.length - 1));
-  const step = steps[Math.min(index, steps.length - 1)];
+  const [toastNode, toast] = useToast();
+  const reminder = useReminder(toast);
+  // Le rappel est proposé ou non une fois pour toutes, dès que l'état des notifications est connu : un refus en cours d'étape
+  // ne doit pas la faire disparaître sous le doigt.
+  const [offerReminder, setOfferReminder] = useState<boolean | null>(null);
+  if (offerReminder === null && reminder.status !== 'loading') {
+    setOfferReminder((reminder.status === 'off' || reminder.status === 'on') && reminder.server);
+  }
+
+  const [current, setCurrent] = useState<Step>(() => {
+    const saved = readWelcomeStep();
+    if (isStep(saved)) return saved;
+    // Numéro retenu avant la 0.60.0 : la liste d'alors (sans le rappel).
+    const old: Step[] = ['hello', 'lang', 'sound', ...(canInstall ? (['install'] as const) : []), 'backup', 'play'];
+    return typeof saved === 'number' ? old[Math.min(saved, old.length - 1)] : 'hello';
+  });
+  const steps = ORDER.filter(s =>
+    s === 'install' ? canInstall
+      // Tant que l'état des notifications n'est pas connu, l'étape n'est gardée que pour qui la reprend.
+      : s === 'reminder' ? offerReminder ?? current === 'reminder'
+        : true);
+  const step = steps.find(s => ORDER.indexOf(s) >= ORDER.indexOf(current)) ?? 'play';
+  const index = steps.indexOf(step);
   const a = useAudioSettings();
 
   const [cloud, setCloud] = useState<CloudConfig | null>(getCloud);
   const [server, setServer] = useState(true);
   const [busy, setBusy] = useState(false);
   const [later, setLater] = useState(false);
-  const [toastNode, toast] = useToast();
+  const [reminderLater, setReminderLater] = useState(false);
 
   useEffect(() => {
     let alive = true;
@@ -51,11 +80,14 @@ export function WelcomeScreen() {
     return () => { alive = false; };
   }, []);
 
-  const go = (to: number) => {
-    const next = Math.max(0, Math.min(to, steps.length - 1));
-    saveWelcomeStep(next);
-    setIndex(next);
+  /** Va à l'étape donnée (ou à la suivante montrée, si celle-ci ne l'est pas). */
+  const goTo = (to: Step) => {
+    saveWelcomeStep(to);
+    setCurrent(to);
   };
+  const go = (to: number) => goTo(steps[Math.max(0, Math.min(to, steps.length - 1))]);
+  /** L'étape qui suit celle-ci dans l'ordre, même si la liste a changé pendant une attente (installation). */
+  const after = (s: Step) => goTo(ORDER[Math.min(ORDER.indexOf(s) + 1, ORDER.length - 1)]);
   const finish = (play: boolean | 'training') => {
     finishWelcome();
     if (play === 'training') { startTraining(); return; }
@@ -118,8 +150,36 @@ export function WelcomeScreen() {
         <>
           <p>Sur ton écran d’accueil, le jeu s’ouvre en plein écran et se joue même sans réseau.</p>
           {install.nativeAvailable ? (
-            <button type="button" className="primary" onClick={() => void install.promptInstall().then(() => go(index + 1))}>Ajouter à l’écran d’accueil</button>
+            <button type="button" className="primary" onClick={() => void install.promptInstall().then(() => after('install'))}>Ajouter à l’écran d’accueil</button>
           ) : <InstallIosHint />}
+        </>
+      );
+      break;
+    case 'reminder':
+      title = 'Rappel du jour';
+      body = reminder.on ? (
+        <>
+          <p>Rappel activé : une notification chaque jour à {reminder.time}, seulement si tu n’as pas encore joué ce jour-là.</p>
+          <p className="welcome-note">Pour changer l’heure ou couper le rappel : Réglages, onglet « Jeu ».</p>
+        </>
+      ) : (
+        <>
+          <p>{REMINDER_ABOUT}</p>
+          {reminderLater ? (
+            <Notice>Pas de souci. Tu peux l’activer à tout moment dans Réglages, onglet « Jeu ».</Notice>
+          ) : reminder.status === 'denied' ? (
+            <Notice>Les notifications sont bloquées. Autorise-les dans les réglages du navigateur, puis active le rappel dans Réglages, onglet « Jeu ».</Notice>
+          ) : (
+            <>
+              <ReminderTime time={reminder.time} disabled={reminder.busy} onChange={reminder.changeTime} />
+              <div className="row">
+                <button type="button" disabled={reminder.busy} onClick={() => setReminderLater(true)}>Pas maintenant</button>
+                <button type="button" className="primary" disabled={reminder.busy || reminder.status === 'loading'} onClick={() => void reminder.setOn(true)}>
+                  {reminder.busy ? 'Activation…' : 'Activer'}
+                </button>
+              </div>
+            </>
+          )}
         </>
       );
       break;
@@ -158,8 +218,9 @@ export function WelcomeScreen() {
   }
 
   const last = step === 'play';
-  // Sauvegarde : « Suivant » seulement une fois le choix fait (activée, remise à plus tard, ou serveur injoignable).
-  const waiting = step === 'backup' && !cloud && !later && server;
+  // Rappel et sauvegarde : « Suivant » seulement une fois le choix fait (activé, remis à plus tard, ou impossible).
+  const waiting = (step === 'backup' && !cloud && !later && server)
+    || (step === 'reminder' && !reminder.on && !reminderLater && reminder.status !== 'denied');
   return (
     <div className="overlay welcome" role="dialog" aria-modal="true" aria-label="Accueil">
       <div className="card-wrap">
@@ -181,7 +242,7 @@ export function WelcomeScreen() {
               <>
                 <button type="button" onClick={() => finish(false)}>Passer</button>
                 {!waiting && (
-                  <button type="button" className="primary" autoFocus onClick={() => { if (index === 0) fullscreenForPlay(); /* « C'est parti » : plein écran dès ce toucher, comme « Jouer » */ go(index + 1); }}>
+                  <button type="button" className="primary" autoFocus onClick={() => { if (index === 0) fullscreenForPlay(); /* « C'est parti » : plein écran dès ce toucher, comme « Jouer » */ after(step); }}>
                     {index === 0 ? 'C’est parti' : step === 'backup' && cloud ? 'Code à l’abri' : 'Suivant'}
                   </button>
                 )}
