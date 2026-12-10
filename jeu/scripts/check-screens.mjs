@@ -225,15 +225,9 @@ async function runSize(size) {
 async function runScreens(size, context) {
   // Accueil, histoire, carte, réglages, carnet, fenêtres de sauvegarde.
   {
-    // `?quitter` : le bouton « Quitter le jeu », réservé au jeu installé, est montré dans l'onglet de contrôle. `?rappel` :
-    // la rubrique « Rappel du jour » de l'onglet Jeu montre ses commandes.
-    const { page, errors } = await open(context, { path: '/?quitter&rappel' });
+    // `?rappel` : la rubrique « Rappel du jour » de l'onglet Jeu montre ses commandes.
+    const { page, errors } = await open(context, { path: '/?rappel' });
     await check(page, size, 'écran d\'accueil');
-    // Fermeture refusée (iPhone) : l'explication s'affiche sous le menu, sans le faire sortir de l'écran.
-    await page.evaluate(() => { window.close = () => {}; });
-    await click(page, 'Quitter le jeu');
-    await page.waitForSelector('.quit-help', { timeout: 5_000 });
-    await check(page, size, 'écran d\'accueil, fermeture refusée');
     await click(page, 'Histoire');
     await check(page, size, 'histoire');
     for (let i = 0; i < 8 && await button(page, 'Suivant').count(); i++) { await click(page, 'Suivant'); await check(page, size, `histoire, image ${i + 2}`); }
@@ -353,7 +347,7 @@ async function runScreens(size, context) {
 
   // Un niveau : boutons tactiles, consigne qui fait battre un bouton, pause, résultats.
   {
-    const { page, errors } = await open(context, { path: '/?niveau=w01-03&tout=1&quitter' });
+    const { page, errors } = await open(context, { path: '/?niveau=w01-03&tout=1' });
     await page.waitForFunction(() => window.__level?.player, null, { timeout: 60_000 });
     await settle(page, 1200);
     await check(page, size, 'niveau W01-03');

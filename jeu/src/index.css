@@ -792,6 +792,3 @@ button:focus-visible { outline: 3px solid var(--ambre); outline-offset: 2px; }
 .bestiary li.unknown b { opacity: .6; }
 .bestiary-more { margin-top: 8px; opacity: .75; }
 
-/* « Quitter le jeu » refusé par le navigateur (iPhone) : comment fermer le jeu avec le téléphone (ui/Quit.tsx). */
-.quit-help { margin: 0; max-width: 100%; font-size: max(12px, 1.45cqw); line-height: 1.3; text-align: center; }
-.home-menu .quit-help { color: var(--creme); text-shadow: 0 1px 3px rgb(0 0 0 / .9); }

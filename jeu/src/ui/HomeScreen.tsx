@@ -3,11 +3,10 @@ import { introSeen } from '../game/save';
 import { hud } from '../game/store';
 import { useWelcomeOpen } from '../game/welcome';
 import { InstallBanner } from './Install';
-import { QuitButton } from './Quit';
 import { Sprite } from './Sprite';
 import { uiUrl } from './util';
 
-/** Écran d'accueil : jouer, revoir l'histoire, régler le son, installer le jeu, le quitter (jeu installé) (le bouton « plein écran » est posé par App.tsx). Fond : l'illustration A05 (clé `loading_16x9`, son premier usage). */
+/** Écran d'accueil : jouer, revoir l'histoire, régler le son, installer le jeu (le bouton « plein écran » est posé par App.tsx). Fond : l'illustration A05 (clé `loading_16x9`, son premier usage). */
 export function HomeScreen() {
   // L'accueil des nouveaux joueurs a sa propre étape « Installer le jeu » : la fenêtre d'installation attend qu'il soit fini.
   const welcome = useWelcomeOpen();
@@ -21,7 +20,6 @@ export function HomeScreen() {
           <button className="with-ico" onClick={() => hud.set({ settings: true })}>
             <Sprite sheet="ui_set" frames={2} frame={0} className="ico" />Réglages
           </button>
-          <QuitButton />
         </nav>
       </div>
       {!welcome && <InstallBanner />}

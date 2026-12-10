@@ -1,13 +1,13 @@
 import { isIOS } from './platform';
 
 /**
- * Bande grise en haut du jeu installé sur Android (0.60.4).
+ * Bande grise en haut du jeu installé sur Android (0.60.5).
  *
  * Mesuré sur un Galaxy A55 (Chrome 158, Android 17), jeu installé ouvert en plein écran : à beaucoup de lancements
  * (7 sur 9), Chrome garde au-dessus de la page la place de la barre d'état, 84 pixels peints dans son gris clair
  * (#F8F8FA), alors que la barre elle-même est cachée. La page mesure alors 354 au lieu de 384. La bande est là dès
- * l'écran de chargement, quelle que soit la façon dont le jeu a été fermé (bouton « Quitter le jeu » ou touche Retour),
- * et elle reste : ni le plein écran du navigateur, ni un verrou sur l'orientation en cours ne la font partir.
+ * l'écran de chargement, quelle que soit la façon dont le jeu a été fermé, et elle
+ * reste : ni le plein écran du navigateur, ni un verrou sur l'orientation en cours ne la font partir.
  *
  * Ce qui la fait partir à tous les coups : faire tourner l'affichage, ce qui oblige Chrome à recalculer la place des
  * barres. Le jeu passe donc un instant en paysage inversé, puis revient à l'orientation de départ et rend la main au
