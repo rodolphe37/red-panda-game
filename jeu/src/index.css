@@ -740,6 +740,14 @@ button:focus-visible { outline: 3px solid var(--ambre); outline-offset: 2px; }
 .map-world.prev { left: calc(var(--u) * 18 + var(--sl)); }
 .map-world.next { right: calc(var(--u) * 18 + var(--sr)); }
 .version { right: calc(1.4cqw + var(--sr)); }
+/* Téléphone couché : numéro de version plus lisible (plus grand, gras, cerné de sombre), et à l'écart du coin arrondi de l'écran (1,4 % de la scène n'y faisait
+   que 12 px). */
+@container (max-height: 470px) {
+  .version {
+    font-size: 14px; font-weight: 700; opacity: .95; right: calc(max(1.4cqw, 24px) + var(--sr)); bottom: calc(max(1cqw, 12px) + var(--sb, 0px));
+    text-shadow: 0 0 2px rgb(0 0 0 / .95), 0 1px 3px rgb(0 0 0 / .9), 0 0 8px rgb(0 0 0 / .6);
+  }
+}
 .fs-btn { left: calc(1.6cqw + var(--sl)); }
 .install { left: calc(2cqw + var(--sl)); }
 .intro button.intro-skip { right: calc(2cqw + var(--sr)); }
