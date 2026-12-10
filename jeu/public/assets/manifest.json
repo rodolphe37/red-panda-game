@@ -1893,6 +1893,38 @@
       "frameHeight": 500,
       "frames": 6,
       "pack": "w04"
+    },
+    "cl_secret": {
+      "file": "assets/worlds/w04/secret.webp",
+      "frameWidth": 208,
+      "frameHeight": 208,
+      "frames": 3,
+      "pack": "w04"
+    },
+    "cl_breakable": {
+      "file": "assets/worlds/w04/breakable.webp",
+      "frameWidth": 192,
+      "frameHeight": 192,
+      "frames": 10,
+      "pack": "w04"
+    },
+    "cl_lumi_on": {
+      "file": "assets/worlds/w04/lumi_on.webp",
+      "frameWidth": 300,
+      "frameHeight": 144,
+      "frames": 6,
+      "pack": "w04",
+      "fps": 12,
+      "loop": false
+    },
+    "cl_lumi_off": {
+      "file": "assets/worlds/w04/lumi_off.webp",
+      "frameWidth": 300,
+      "frameHeight": 144,
+      "frames": 4,
+      "pack": "w04",
+      "fps": 10,
+      "loop": false
     }
   },
   "images": {

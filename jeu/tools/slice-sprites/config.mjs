@@ -631,6 +631,8 @@ const EN13A = EN + 'EN13_meduse-nuage_A_face-profil-attente-abri_10_v2.png', EN1
 const EN14A = EN + 'EN14_plumette-orage_A_face-profil-attente-abri_10_v2_attente-de-face.png', EN14B = EN + 'EN14_plumette-orage_B_gonfle-souffle_4_v2.png';
 const EN15A = EN + 'EN15_poisson-volant_A_face-profil-attente-abri_10_v2.png', EN15B = EN + 'EN15_poisson-volant_B_nage_6_v2.png';
 const EN16A = EN + 'EN16_tourbillon-coton_A_face-profil-attente-abri_10_v2.png', EN16B = EN + 'EN16_tourbillon-coton_B_rotation_8_v2_halos-qui-se-touchent.png';
+const CLQ = OB + 'W04-07_plateformes-lumineuses-nuages_10_v2_fond-noir.png';
+const CLOUDQ = { grid: [6, 1], cellCut: true, feather: 10, blackKey: { gain: 4, floor: 8 }, anchor: 'grid', scale: 1.1, cell: [300, 144], minArea: 6, alphaMin: 12 };
 const w4 = 'worlds/w04/', W4 = { pack: 'w04' };
 const sky = (sheet) => ({ ...sheet, pack: 'w04' });
 SHEETS.push(
@@ -670,6 +672,14 @@ SHEETS.push(
   sky({ key: 'cl_cloud', src: W4X, out: w4 + 'cloud', cells: [[30, 415, 480, 200], [530, 415, 480, 200], [1035, 415, 480, 200]], anchor: 'grid', cell: [216, 90], alphaFloor: 40, minArea: 6, meta: {} }),
   sky({ key: 'cl_spring', src: W4X, out: w4 + 'spring', cells: [[20, 735, 370, 180], [396, 735, 370, 180], [770, 735, 370, 180], [1144, 735, 370, 180]], anchor: 'grid', cell: [370, 180], scale: 1, alphaFloor: 40, minArea: 6, meta: { fps: 14, loop: false } }),
   // Courant ascendant (O23) : quatre images sur fond noir, posées dans des cases égales centrées sur chaque colonne.
+  // Blocs propres aux îles-nuages (W04-18, guide § 12.25) : passage secret (0 normal, 1 joints ambre, 2 ouvert) et bloc
+  // cassable (0 intact, 1 fissuré, 2 éboulé ; 3–7 débris : trois pierres, un éclat, un nuage), voile du fond coupé.
+  sky({ key: 'cl_secret', src: OB + 'W04-18_bloc-secret-nuages_3_v2.png', out: w4 + 'secret', cell: [208, 208], anchor: 'center', minArea: 20000, meta: {} }),
+  sky({ key: 'cl_breakable', src: OB + 'W04-18_bloc-cassable-nuages_9_v2_voile-a-couper.png', out: w4 + 'breakable', alphaFloor: 60, cell: [192, 192], anchor: 'center', minArea: 400, meta: {} }),
+  // Plateformes lumineuses (W04-07, fond noir) : 6 images d'allumage (pas de 271 px), 4 d'extinction dessinées 10 % plus
+  // grandes (pas de 354 px), ramenées à la taille de la première ligne ; la dalle est au milieu de chaque case.
+  sky({ key: 'cl_lumi_on', src: CLQ, out: w4 + 'lumi_on', crop: { left: 25, top: 232, width: 1626, height: 130 }, ...CLOUDQ, meta: { fps: 12, loop: false } }),
+  sky({ key: 'cl_lumi_off', src: CLQ, out: w4 + 'lumi_off', crop: { left: 132, top: 565, width: 1416, height: 140 }, ...CLOUDQ, grid: [4, 1], scale: 1.1 * 228 / 252, meta: { fps: 10, loop: false } }),
   sky({ key: 'cl_updraft', src: OB + 'O23_courant-ascendant_colonne_4_v2_fond-noir.png', out: w4 + 'updraft', cells: [[110, 0, 350, 724], [650, 0, 350, 724], [1192, 0, 350, 724], [1734, 0, 350, 724]], anchor: 'grid', cell: [175, 362], blackKey: { gain: 4, floor: 10 }, minArea: 6, alphaMin: 12, meta: { fps: 8, loop: true } }),
   // Souffle des aurores (FX22) : rubans lilas et vert pâle qui montent, s'élargissent, s'effacent.
   sky({ key: 'fx_aurora', src: OB + 'FX22_souffle-des-aurores_6_v2_fond-noir.png', out: w4 + 'aurora', grid: [6, 1], cellCut: true, feather: 6, blackKey: { gain: 1.6, floor: 6 }, anchor: 'grid', cell: [181, 362], minArea: 6, alphaMin: 12, meta: { fps: 10, loop: true } }),

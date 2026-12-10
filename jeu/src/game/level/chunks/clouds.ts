@@ -6,7 +6,7 @@
 // poisson-volant (EN15, il nage à hauteur de tête), la plumette d'orage (EN14, elle souffle), le tourbillon de coton
 // (EN16, il fonce par impulsions) ; les rafales annoncées par leur panneau (P16), les nuages solides qui se dissipent
 // (P17), la liane élastique (P20) et, à partir de W04-04, les socles du souffle des aurores (O23).
-import type { EntityDef } from '../types';
+import { SECRET, type EntityDef } from '../types';
 import type { Chunk, Section } from './kit';
 
 const SKY = [4];
@@ -299,5 +299,58 @@ export const cachette: Chunk = {
   },
 };
 
+/**
+ * Grotte sous l'îlot : trois dalles du passage secret (W04-18) que la lanterne effrite ; dessous, un coffre et des
+ * lucioles, deux planches pour remonter (comme le grenier du village).
+ */
+export const grotte: Chunk = {
+  id: 'grotte',
+  fiche: { worlds: SKY, mechanics: ['secret', 'lanterne'], difficulty: 2, in: 10, out: 10, slots: ['secret', 'fireflies'] },
+  width: () => 14,
+  build(s, o) {
+    s.block(0, 13, 10, 13);
+    for (const c of [6, 7, 8]) s.set(c, 10, SECRET);
+    s.clear(2, 12, 11, 12);
+    s.shade(2, 12, 11, 12);
+    s.plank(5.6, 1.2, s.top(13) - 34);
+    s.plank(7.3, 1.2, s.top(11) + 2);
+    s.chest(3.5, s.top(13), o.plain);
+    s.fireflies(9, 11, s.top(13) - 30, 'gold');
+    s.opt(() => {
+      s.pulse(7.5);
+      s.open(3.5);
+      s.jump(5.2, 6.2);
+      s.jump(6.6, 7.9);
+      s.jump(7.9, 9.7);
+    });
+    s.go(13);
+  },
+};
+
+/**
+ * Dalles lumineuses (W04-07) au-dessus du vide : deux, que la lanterne fait tenir quelques secondes ; la seconde se
+ * rallume depuis la première. `frag` : un fragment au-dessus de la seconde.
+ */
+export const dalles: Chunk = {
+  id: 'dalles',
+  fiche: { worlds: SKY, mechanics: ['plateforme lumineuse', 'lanterne'], difficulty: 3, in: 10, out: 10, slots: ['fragment'] },
+  width: () => 14,
+  build(s, o) {
+    isle(s, 0, 2);
+    isle(s, 11, 13);
+    s.add('lumi', 5, s.G - 40);
+    s.add('lumi', 8, s.G - 40);
+    if (o.frag) s.fragment(8, s.G - 40 - 100);
+    fog(s, 6.5, 4);
+    s.pulse(2.2);
+    s.jump(2.4, 5);
+    s.pulse(5);
+    s.jump(5.3, 8);
+    if (o.frag) s.opt(() => s.jump(8, 8));
+    s.jump(8.6, 11.6);
+    s.go(13);
+  },
+};
+
 /** Tous les tronçons des îles-nuages. */
-export const CLOUD_CHUNKS: Chunk[] = [entree, balise, sortie, ilots, nuages, navette, courant, meduses, poissons, plumettes, tourbillons, rafale, liane, aurore, cachette];
+export const CLOUD_CHUNKS: Chunk[] = [entree, balise, sortie, ilots, nuages, navette, courant, meduses, poissons, plumettes, tourbillons, rafale, liane, aurore, cachette, grotte, dalles];

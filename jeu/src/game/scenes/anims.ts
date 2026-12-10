@@ -116,6 +116,8 @@ const ANIMS: [string, string, number[], number, boolean][] = [
   ['lumi_off', 'lumi_off', range(0, 3), 8, false],
   ['cv_lumi_on', 'cv_lumi_on', range(0, 5), 14, false],
   ['cv_lumi_off', 'cv_lumi_off', range(0, 3), 8, false],
+  ['cl_lumi_on', 'cl_lumi_on', range(0, 5), 14, false],
+  ['cl_lumi_off', 'cl_lumi_off', range(0, 3), 8, false],
   ['env_bird', 'env_bird', range(0, 3), 9, true],
   ['env_butterfly', 'env_butterfly', range(0, 3), 9, true],
   ['env_squirrel', 'env_squirrel', [0, 0, 0, 1, 0, 0, 2, 3, 2, 0], 4, true],

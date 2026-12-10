@@ -204,18 +204,18 @@ const THEMES: Record<ThemeKey, ThemeArt> = {
     dusk: { layers: [0xffb894, 0xb593b4, 0x93799f, 0x6f6188], farTint: 0x86729a, mist: 0xb79ac0, arena: 0xc8a8c4, motes: [0xffe39a, 0xffcf7a, 0xfff3c8] },
   },
   clouds: {
-    // Îles-nuages (W04) : herbe tendre sur roche crème, ciel pastel. Pas encore de bloc secret, de bloc cassable ni de
-    // plateforme lumineuse propres au monde : ses niveaux n'en ont pas (les images de la forêt restent en réserve).
+    // Îles-nuages (W04) : herbe tendre sur roche crème, ciel pastel. Blocs secret et cassable et plateformes lumineuses
+    // du monde (W04-18, W04-07) : pierre crème, joints et fissures ambre, dalle nacrée entre deux nuages.
     layers: [['cl_bg_sky', 0.04, 0xffffff], ['cl_bg_far', 0.12, 0xf4f2ff], ['cl_bg_midfar', 0.3, 0xe8e6f6], ['cl_bg_midnear', 0.6, 0xd4d2e8]],
     top: 'cl_ground_top', topH: 96, lift: 11, fill: 'cl_ground_fill',
     capL: ['cl_ground_cap_l', -15], capR: ['cl_ground_cap_r', -104], capDirt: 170, under: ['cl_ground_under', 41, 14],
     plank: { mid: 'cl_plank_mid', l: ['cl_plank_l', -32, 0], r: ['cl_plank_r', -1, 0] },
     edge: '70,62,110', shade: 0x7c7aa6, farTint: 0xdcdaf0, mist: 0xffffff,
-    breakable: { sheet: 'breakable', frame: 0, size: 150, debris: ['breakable', [6, 7, 8]] },
+    breakable: { sheet: 'cl_breakable', frame: 1, size: 178, debris: ['cl_breakable', [4, 5, 6, 9]] },
     water: { top: 'water_top', body: 'water_body', back: 0x0e5c68 },
     portal: { frame: 'cl_portal_frame', glow: 0xd8ccff, veil: { tint: 0xeae2ff, sx: 0.9, sy: 0.95, lift: 10 } },
-    secret: 'secret',
-    lumi: { on: 'lumi_on', off: 'lumi_off', oy: 29 / 91, ghostH: 27 },
+    secret: 'cl_secret',
+    lumi: { on: 'cl_lumi_on', off: 'cl_lumi_off', oy: 51 / 144, ghostH: 38 },
     windTint: 0xf2ecff, updraft: 'cl_updraft',
     movers: [
       { sheet: 'cl_isle', frame: 0, oy: 20 / 160, w: 56, scale: 1 },
