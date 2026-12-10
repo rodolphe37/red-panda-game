@@ -3,6 +3,8 @@
 // → plateforme suspendue → levier et porte → balise → plateformes lumineuses → balise → grotte secrète → ennemis → portail.
 // Sauts obligatoires : 2 tuiles d'écart au plus, 1,5 tuile de hauteur au plus.
 import { LevelBuilder } from './builder';
+import { balise, branchotins, buttes, lumis, planches, radeau, roncebulles, rondins, trouees } from './chunks/forest';
+import { lengthen } from './chunks/kit';
 import { SECRET, TILE } from './types';
 
 export function buildW0102() {
@@ -101,5 +103,10 @@ export function buildW0102() {
   b.add('exit', 143 * TILE, top(9));
 
   b.dress(202);
-  return b.build();
+  // Allongé (0.58.0) : deux passages en tronçons, chacun fini par une balise, posés juste après une balise du
+  // niveau d'origine (ou à son début), qui glisse intacte vers la droite. Le robot joue chaque passage.
+  return lengthen(b.build(), [
+    [53, [[buttes], [balise], [branchotins], [trouees], [balise], [roncebulles], [balise]]],
+    [94, [[radeau], [balise], [lumis], [planches], [balise], [branchotins], [rondins], [balise]]],
+  ], 1027);
 }

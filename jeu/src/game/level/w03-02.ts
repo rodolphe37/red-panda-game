@@ -6,6 +6,8 @@
 // planche haute (fragment 2) → levier, longue nacelle → balise, plancher sous l'atelier (coffre du fragment 3) et
 // échelle pour remonter → portail.
 import { LevelBuilder } from './builder';
+import { balise, nacelle as nacelleTroncon, planches, pontsCordes, poupons, scarabees, trouees } from './chunks/village';
+import { lengthen } from './chunks/kit';
 import { TILE } from './types';
 
 export function buildW0302() {
@@ -98,5 +100,10 @@ export function buildW0302() {
     b.add('decor', col * TILE, top(0) - 12, { sheet: 'vg_fg', frame, layer: 'front', scale });
   }
   b.dress(30302);
-  return b.build();
+  // Allongé (0.58.0) : deux passages en tronçons, chacun fini par une balise, posés juste après une balise du
+  // niveau d'origine (ou à son début), qui glisse intacte vers la droite. Le robot joue chaque passage.
+  return lengthen(b.build(), [
+    [13, [[poupons], [balise], [scarabees], [nacelleTroncon], [balise], [trouees], [balise]]],
+    [63, [[pontsCordes], [balise], [poupons, { n: 2 }], [planches], [balise], [scarabees], [balise]]],
+  ], 3027);
 }

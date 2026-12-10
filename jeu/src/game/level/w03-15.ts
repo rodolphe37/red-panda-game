@@ -2,7 +2,7 @@
 // de planches monte à la galerie du sonneur, où pend une araignée sous la charpente ; le fragment est au bout de la
 // galerie, d'où l'on redescend. Puis l'écureuil d'un plancher étroit, deux araignées, le grenier secret, deux ponts de
 // cordes et une nacelle.
-import { araignees, balise, ecureuilEtroit, entree, grenier, nacelle, pontsCordes, sortie } from './chunks/village';
+import { araignees, araigneeTrouee, balise, ballotins, ecureuilEtroit, ecureuils, entree, garde, grenier, lumis, nacelle, oiseaux, planches, pontsCordes, poupons, scarabees, sortie, trouees, gardien } from './chunks/village';
 import { assemble, type Chunk } from './chunks/kit';
 
 /**
@@ -38,12 +38,33 @@ export const buildW0315 = () => assemble('w03-15', 'La tour du sonneur', 30315, 
   [entree],
   [tour],
   [balise],
+  [scarabees],
+  [ecureuils],
+  [balise],
+  [araigneeTrouee],
+  [trouees],
+  [balise],
   [ecureuilEtroit],
+  [balise],
+  [oiseaux],
+  [lumis],
+  [gardien, { warden: 'mg08' }],
+  [ballotins],
+  [planches],
   [balise],
   [araignees, { n: 2 }],
   [grenier],
   [balise],
+  [poupons, { n: 2 }],
+  [nacelle],
+  [balise],
+  [ecureuils, { n: 2 }],
+  [araignees],
+  [balise],
   [pontsCordes, { n: 2, frag: true }],
   [nacelle],
+  [balise],
+  [garde],
+  [scarabees, { n: 2 }],
   [sortie],
 ], 'dusk', 'village');

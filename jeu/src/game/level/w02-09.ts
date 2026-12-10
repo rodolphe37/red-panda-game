@@ -7,6 +7,8 @@
 // relais, dont un en hauteur, pour le dernier pont au-dessus de l'eau → crabe-géode → portail.
 // Les quatre ennemis des grottes y sont, une fois chacun : Éclatillon (B), toupie (E), luciole d'ombre (F), crabe (H).
 import { LevelBuilder } from './builder';
+import { balise, courant, eclats, lac, ombres, pilons, pontPrisme, relais, stalactites, toupies } from './chunks/caves';
+import { lengthen } from './chunks/kit';
 import { BREAKABLE, TILE } from './types';
 
 export function buildW0209() {
@@ -101,5 +103,10 @@ export function buildW0209() {
   b.add('exit', 167 * TILE, G);
 
   b.dress(20209);
-  return b.build();
+  // Allongé (0.58.0) : deux passages en tronçons, chacun fini par une balise, posés juste après une balise du
+  // niveau d'origine (ou à son début), qui glisse intacte vers la droite. Le robot joue chaque passage.
+  return lengthen(b.build(), [
+    [56, [[pilons, { n: 3, foe: 'top', hard: true }], [balise], [relais], [ombres], [balise], [stalactites, { n: 3, foe: 'crab' }], [balise]]],
+    [109, [[pontPrisme, { hard: true }], [balise], [courant], [toupies, { n: 2 }], [balise], [lac], [eclats, { n: 2 }], [balise]]],
+  ], 2097);
 }

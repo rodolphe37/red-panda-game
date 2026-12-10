@@ -20,7 +20,11 @@ export type EntityType =
   | 'firefly' | 'gold' | 'fragment' | 'checkpoint' | 'flower' | 'roncebulle' | 'exit'
   | 'branchotin' | 'chest' | 'mover' | 'fragile' | 'lumi' | 'lever' | 'door'
   | 'sign' | 'hint' | 'decor' | 'animal' | 'water' | 'relay'
-  | 'eclatillon' | 'crab' | 'shade' | 'top' | 'slug' | 'mole' | 'hog' | 'crow' | 'squirrel' | 'spider' | 'puppet' | 'beetle' | 'paperbird' | 'windbag' | 'tilt' | 'snail' | 'slab' | 'seal' | 'spikes' | 'vine' | 'wind' | 'crate' | 'prism' | 'bridge' | 'crusher' | 'cog';
+  | 'eclatillon' | 'crab' | 'shade' | 'top' | 'slug' | 'mole' | 'hog' | 'crow' | 'squirrel' | 'spider' | 'puppet' | 'beetle' | 'paperbird' | 'windbag' | 'tilt' | 'snail' | 'slab' | 'seal' | 'spikes' | 'vine' | 'wind' | 'crate' | 'prism' | 'bridge' | 'crusher' | 'cog' | 'warden';
+
+/** Gardiens de passage (`scenes/Warden.ts`) : hulotte des averses, phalène des fougères (forêt), chauve-souris de quartz,
+ *  grande luciole d'ombre (grottes), cerf-volant d'orage, araignée tisseuse (village). */
+export type WardenSpecies = 'mg02' | 'mg03' | 'mg05' | 'mg06' | 'mg08' | 'mg09';
 
 export type EntityDef = {
   id: string;
@@ -74,6 +78,9 @@ export type EntityDef = {
   phase?: number;
   /** Coffre : récompense. */
   reward?: 'fireflies' | 'fragment';
+  /** Gardien de passage : son espèce. `x` sa place, `y` le sol de sa clairière, `minX` à `maxX` la clairière ; le voile
+   * qui la ferme est dans la colonne qui suit `maxX`, sur les quatre lignes au-dessus du sol (cases `DOOR`). */
+  species?: WardenSpecies;
 };
 
 export type LevelData = {
@@ -100,6 +107,11 @@ export type LevelData = {
   lessons?: Lesson[];
   /** Parcours du robot de contrôle (guide § 10.11), écrit par les tronçons ; le jeu ne le lit jamais. */
   plan?: PlanStep[];
+  /**
+   * Niveau fait main allongé par des passages en tronçons (`lengthen` dans `chunks/kit.ts`) : où sont ces passages (u).
+   * Le parcours du robot ne couvre qu'eux ; il les joue un par un, en partant juste avant chacun. Le jeu ne le lit jamais.
+   */
+  segments?: { x0: number; x1: number }[];
 };
 
 /**
@@ -113,6 +125,8 @@ export type LevelData = {
 export type PlanStep = {
   do: 'go' | 'stop' | 'jump' | 'pulse' | 'open' | 'bounce' | 'rise';
   x: number; to?: number; y?: number; t?: number; glide?: boolean; for?: 'crusher';
+  /** Saut sur une fleur élastique (ou une coquille) en `via` : le panda y rebondit, puis vise `to`. */
+  via?: number;
   /** Détour facultatif (fragment) : sauté par le style « fonceur ». */
   opt?: boolean;
 };

@@ -7,7 +7,7 @@
 // balise → le puits et ses deux galeries → balise → relais et pont (fragment 3 au-dessus de la corniche) → balise →
 // taupe → corniche de gelée → balise → trois stalactites et un crabe-géode → portail.
 import { SECRET } from './types';
-import { balise, entree, falaise, limaces, pilons, relais, sortie, stalactites, taupes } from './chunks/caves';
+import { balise, courant, crabes, dalles, eclats, entree, falaise, lac, limaces, ombres, pilons, pointes, pontPrisme, relais, sortie, stalactites, taupes, toupies, gardien } from './chunks/caves';
 import { assemble, type Chunk } from './chunks/kit';
 
 const puits: Chunk = {
@@ -49,14 +49,35 @@ export const buildW0215 = () => assemble('w02-15', 'Le puits des mille reflets',
   [entree],
   [limaces, { n: 2 }],
   [balise],
+  [pointes],
+  [toupies],
+  [balise],
+  [lac],
+  [taupes],
+  [balise],
   [pilons, { foe: 'slug', frag: true }],
+  [gardien, { warden: 'mg05' }],
+  [ombres],
+  [dalles],
+  [balise],
+  [eclats, { n: 2 }],
   [balise],
   [puits],
+  [balise],
+  [courant],
+  [limaces],
+  [balise],
+  [pontPrisme, { hard: true }],
   [balise],
   [relais, { frag: true }],
   [balise],
   [taupes],
   [falaise],
+  [balise],
+  [crabes],
+  [taupes, { n: 2 }],
+  [balise],
+  [pilons, { n: 3 }],
   [balise],
   [stalactites, { n: 3, foe: 'crab' }],
   [sortie],

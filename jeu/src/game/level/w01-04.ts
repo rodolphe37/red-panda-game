@@ -5,6 +5,8 @@
 // côté d'un vide franchi sur des plateformes lumineuses → herse → portail.
 // Sauts obligatoires : 2 tuiles d'écart au plus, 1,5 tuile de hauteur au plus.
 import { LevelBuilder } from './builder';
+import { balise, branchotins, buttes, escargots, lumis, planches, roncebulles, trouees } from './chunks/forest';
+import { lengthen } from './chunks/kit';
 import { SECRET, TILE } from './types';
 
 export function buildW0104() {
@@ -115,5 +117,10 @@ export function buildW0104() {
   b.add('exit', 143 * TILE, G);
 
   b.dress(404);
-  return b.build();
+  // Allongé (0.58.0) : deux passages en tronçons, chacun fini par une balise, posés juste après une balise du
+  // niveau d'origine (ou à son début), qui glisse intacte vers la droite. Le robot joue chaque passage.
+  return lengthen(b.build(), [
+    [54, [[lumis], [balise], [roncebulles], [planches], [balise], [escargots], [trouees], [balise]]],
+    [106, [[branchotins], [balise], [lumis], [buttes], [balise], [roncebulles, { n: 2 }], [balise]]],
+  ], 1047);
 }

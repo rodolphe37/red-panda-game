@@ -3,6 +3,8 @@
 // → îlots → passage secret → balise → dernier passage → portail.
 // Sauts obligatoires : 2 tuiles d'écart au plus, 1,5 tuile de hauteur au plus.
 import { LevelBuilder } from './builder';
+import { balise, buttes, fleur, planches, roncebulles, terrier, trouees } from './chunks/forest';
+import { lengthen } from './chunks/kit';
 import { SECRET, TILE } from './types';
 
 export function buildW0101() {
@@ -98,5 +100,10 @@ export function buildW0101() {
   b.add('animal', 143 * TILE, top(9) - 70, { sheet: 'env_butterfly' });
   b.dress(101);
 
-  return b.build();
+  // Allongé (0.58.0) : deux passages en tronçons, chacun fini par une balise, posés juste après une balise du
+  // niveau d'origine (ou à son début), qui glisse intacte vers la droite. Le robot joue chaque passage.
+  return lengthen(b.build(), [
+    [58, [[buttes], [balise], [roncebulles], [balise], [trouees], [planches], [balise]]],
+    [122, [[fleur], [balise], [roncebulles], [terrier, { plain: true }], [balise], [buttes], [balise]]],
+  ], 1017);
 }

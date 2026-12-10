@@ -20,6 +20,7 @@ import { PrismalFight } from './PrismalFight';
 import { BrindacierFight } from './BrindacierFight';
 import { RoncemereFight } from './RoncemereFight';
 import { PouponFight } from './PouponFight';
+import { Warden } from './Warden';
 import { RoyalCrabFight } from './RoyalCrabFight';
 
 const DT = 1 / 60;
@@ -482,6 +483,8 @@ export class LevelScene extends Phaser.Scene {
   private spikes: Spike[] = [];
   private art: ThemeArt = THEMES.forest;
   private fight: SylvandreFight | PrismalFight | BrindacierFight | RoyalCrabFight | RoncemereFight | PouponFight | null = null;
+  /** Gardiens de passage : chacun garde une clairière fermée par un voile (`Warden`). */
+  private wardens: Warden[] = [];
   /** Suites de gestes en attente, comptées par la simulation (`after`). */
   private timers: { t: number; run: () => void }[] = [];
   /** Teinte des décors lointains : celle du monde, ou celle de l'ambiance du chapitre. */
@@ -555,7 +558,7 @@ export class LevelScene extends Phaser.Scene {
     this.chests = []; this.movers = []; this.spinners = []; this.linkUses = 0; this.fragiles = []; this.lumis = []; this.prisms = []; this.crushers = []; this.relays = []; this.crushPassed.clear(); this.foesPassed.clear(); this.bridges = []; this.prismWakes = 0; this.slabs = []; this.tilts = []; this.weather = null; this.seenFoes = new Set(getSave().seen); this.vines = []; this.crates = []; this.winds = []; this.seals = []; this.levers = []; this.doors = [];
     this.hasJumped = false; this.glideTime = 0;
     this.tutoHand = this.level.lessons ? this.add.image(0, 0, 'tuto_hand').setOrigin(0.17, 0.08).setScale(64 * RS / 210).setDepth(Z.top).setVisible(false) : null;
-    this.hints = []; this.animals = []; this.waters = []; this.fight = null; this.target = null; this.mist = null;
+    this.hints = []; this.animals = []; this.waters = []; this.fight = null; this.wardens = []; this.target = null; this.mist = null;
     this.spikes = [];
     this.drops = 0;
     this.timers = [];
@@ -575,6 +578,7 @@ export class LevelScene extends Phaser.Scene {
     for (const m of this.movers) m.asleep = this.level.entities.some(e => (e.type === 'lever' || e.type === 'relay') && e.target === m.def.id);
 
     this.player = new Player(this.world);
+    for (const w of this.wardens) w.player = this.player;
     this.player.glideCharges = this.info.glides ?? Infinity;
     this.player.vines = this.vines;
     this.player.winds = this.winds;
@@ -1322,6 +1326,18 @@ export class LevelScene extends Phaser.Scene {
           this.levers.push({ def, sprite, halo, used: false, timer: 0 });
           break;
         }
+        case 'warden': {
+          const host = {
+            fx: (key: string, fx: number, fy: number, scale?: number) => { this.fx(key, fx, fy, scale); },
+            sparks: (sx: number, sy: number, n: number) => this.sparks.explode(n, sx * RS, sy * RS),
+            puff: (px: number, py: number, n: number) => this.puff(px, py, n),
+            release: (col: number, r0: number, r1: number) => {
+              this.after(0.3, () => { for (let r = r0; r <= r1; r++) if (this.world.code(col, r) === DOOR) this.world.setCode(col, r, EMPTY); });
+            },
+          };
+          this.wardens.push(new Warden(this, def, host, Z.enemy));
+          break;
+        }
         case 'door': {
           // Herse (O26) : derrière la terre du rempart, pour qu'elle disparaisse dans le plafond en montant ;
           // l'herbe (devant) cache le bas de ses pointes.
@@ -1451,7 +1467,7 @@ export class LevelScene extends Phaser.Scene {
       if (this.stepDist >= 44) { this.stepDist = 0; sfx(STEPS[this.stepCount++ % 3], { rate: 0.92 + Math.random() * 0.16 }); }
     } else this.stepDist = 30;
     this.chainTimer -= dt;
-    if (this.pendingRespawn > 0 || this.finished) { this.stepEnemies(dt); this.fight?.step(dt); return; }
+    if (this.pendingRespawn > 0 || this.finished) { this.stepEnemies(dt); this.fight?.step(dt); for (const w of this.wardens) w.step(dt); return; }
 
     // Eau : y tomber renvoie à la dernière balise, comme une chute.
     for (const w of this.waters) {
@@ -1512,6 +1528,7 @@ export class LevelScene extends Phaser.Scene {
 
     this.stepEnemies(dt);
     this.fight?.step(dt);
+    for (const w of this.wardens) w.step(dt);
 
     // Portail final.
     if (this.exit) {
@@ -1633,6 +1650,11 @@ export class LevelScene extends Phaser.Scene {
       this.seenFoes.add(e.kind);
       markFoeSeen(e.kind);
     }
+    for (const w of this.wardens) {
+      if (this.seenFoes.has(w.species) || !view.contains(w.sprite.x, w.sprite.y)) continue;
+      this.seenFoes.add(w.species);
+      markFoeSeen(w.species);
+    }
     // Ennemis des grottes et du crépuscule de la forêt : ce que fait chacun, écrit tant que le joueur n'en a pas passé deux.
     let foeHint: string | null = null;
     for (const e of this.enemies) {
@@ -1715,7 +1737,8 @@ export class LevelScene extends Phaser.Scene {
         this.tutoHand.setPosition((at.x + 6 + bob) * RS, (at.y + 6 + bob) * RS);
       }
     }
-    const other = lessonHint ?? this.fight?.hint ?? vineHint ?? windHint ?? springHint ?? pushHint ?? dropHint ?? crushHint ?? tiltHint ?? jellyHint ?? foeHint ?? linkHint ?? liftHint ?? relayHint ?? prismHint ?? lumiHint ?? crackHint ?? sealHint ?? shellHint ?? introHint;
+    const wardenHint = this.wardens.find(w => w.active && w.inside(p.centerX))?.hint ?? null;
+    const other = lessonHint ?? this.fight?.hint ?? wardenHint ?? vineHint ?? windHint ?? springHint ?? pushHint ?? dropHint ?? crushHint ?? tiltHint ?? jellyHint ?? foeHint ?? linkHint ?? liftHint ?? relayHint ?? prismHint ?? lumiHint ?? crackHint ?? sealHint ?? shellHint ?? introHint;
     // Touche affichée devant la consigne (sur écran tactile, l'image du bouton) : Espace pour un saut, E pour la lanterne,
     // Bas pour la roulade, rien pour le reste (texte d'introduction du niveau).
     const otherKey = !other ? null : other === lessonHint ? (lesson?.key ? LESSON_KEYS[lesson.key] : null)
@@ -2874,6 +2897,7 @@ export class LevelScene extends Phaser.Scene {
       h.sprite.setFrame((h.def.frame ?? 0) + 3);
     }
     this.fight?.onPulse(cx, cy, r);
+    for (const w of this.wardens) w.onPulse(cx, cy, r);
   }
 
   /** Un passage secret s'ouvre en entier : les blocs voisins s'effritent avec lui. */
@@ -2955,6 +2979,7 @@ export class LevelScene extends Phaser.Scene {
     this.resetCrates();
     this.resetDrops();
     this.fight?.onRespawn();
+    for (const w of this.wardens) w.onRespawn();
     this.player.respawnAt(this.respawnPoint.x, this.respawnPoint.y);
     this.player.glideCharges = this.info.glides ?? Infinity; // les planés sont rendus à chaque réapparition
     this.prev = { x: this.player.x, y: this.player.y };
@@ -3213,6 +3238,7 @@ export class LevelScene extends Phaser.Scene {
     this.handIcon.setVisible(!!this.target && !this.target.locked);
     if (this.target) this.handIcon.setPosition(this.target.x * RS, (this.target.y + Math.sin(t * 4) * 3) * RS);
     this.fight?.render(alpha, t);
+    for (const w of this.wardens) w.render(alpha, t);
 
     this.debug.clear();
     if (tuning.showHitboxes) this.drawDebug();
@@ -3374,6 +3400,7 @@ export class LevelScene extends Phaser.Scene {
       g.strokeRect((e.x - half) * RS, (e.def.y - e.hop - half * 2 - 2) * RS, half * 2 * RS, half * 2 * RS);
     }
     this.fight?.debug(g);
+    for (const w of this.wardens) w.debug(g);
     g.lineStyle(2, 0xffcc00, 1);
     for (const f of this.flowers) g.strokeRect((f.def.x - 20) * RS, (f.def.y - 24) * RS, 40 * RS, 24 * RS);
     g.lineStyle(2, 0x66aaff, 1);

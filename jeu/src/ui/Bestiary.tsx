@@ -14,7 +14,7 @@ function Entry({ b }: { b: BestiaryEntry }) {
     <li className={known ? '' : 'unknown'}>
       <span className="bestiary-pic">{pic}</span>
       {known
-        ? <span><b>{b.name}{b.guardian ? (b.chapter === 1 ? ' · gardien' : ' · mini-gardien') : ''}.</b> {b.tip[0].toUpperCase() + b.tip.slice(1)}.</span>
+        ? <span><b>{b.name}{b.guardian ? (b.chapter === 1 ? ' · gardien' : ' · mini-gardien') : b.warden ? ' · gardien de passage' : ''}.</b> {b.tip[0].toUpperCase() + b.tip.slice(1)}.</span>
         : <span><b>???</b> {b.guardian ? `${b.chapter === 1 ? 'Le gardien' : 'Le mini-gardien'} du chapitre ${b.chapter} : à apaiser pour le découvrir.` : `À croiser au chapitre ${b.chapter}.`}</span>}
     </li>
   );

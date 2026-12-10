@@ -9,6 +9,8 @@
 // Dans un courant, il monte en planant et reste en surplace en haut, le haut de son corps au haut de la colonne.
 // Au pied d'un mur, le courant remplit tout le puits : en poussant vers le mur, on reste dedans jusqu'en haut.
 import { LevelBuilder } from './builder';
+import { balise, branchotins, courant, escargots, roncebulles, rondins, trouees } from './chunks/forest';
+import { lengthen } from './chunks/kit';
 import { SECRET, TILE } from './types';
 
 export function buildW0106() {
@@ -97,5 +99,10 @@ export function buildW0106() {
   b.add('exit', 143 * TILE, S5);
 
   b.dress(606);
-  return b.build();
+  // Allongé (0.58.0) : deux passages en tronçons, chacun fini par une balise, posés juste après une balise du
+  // niveau d'origine (ou à son début), qui glisse intacte vers la droite. Le robot joue chaque passage.
+  return lengthen(b.build(), [
+    [75, [[courant], [balise], [escargots], [rondins], [balise], [courant], [balise]]],
+    [122, [[roncebulles], [balise], [courant], [branchotins], [balise], [trouees], [balise]]],
+  ], 1067);
 }

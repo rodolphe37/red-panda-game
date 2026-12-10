@@ -6,7 +6,7 @@
 // fragment (1, par rebond) → corniche de gelée, qu'on ne monte que par le dos d'une limace → balise → passerelle
 // au-dessus d'une taupe → une taupe sur le sentier → balise → dalles sur l'eau → deux taupes → salle secrète
 // (fragment 2) → balise → corniche de gelée et son fragment (3) → portail.
-import { balise, dalles, entree, falaise, limaces, salleSecrete, sortie, taupes } from './chunks/caves';
+import { balise, crabes, dalles, eclats, entree, falaise, lac, limaces, pointes, salleSecrete, sortie, stalactites, taupes, toupies } from './chunks/caves';
 import { assemble, type Chunk } from './chunks/kit';
 
 /**
@@ -33,15 +33,37 @@ export const buildW0211 = () => assemble('w02-11', 'Le sentier des limaces', 202
   [passerelle('slug')],
   [limaces],
   [balise],
+  [pointes],
+  [dalles],
+  [balise],
+  [eclats],
+  [limaces],
+  [balise],
   [limaces, { frag: true }],
   [falaise],
+  [balise],
+  [toupies],
+  [lac],
+  [balise],
+  [stalactites],
   [balise],
   [passerelle('mole')],
   [taupes],
   [balise],
+  [pointes],
+  [taupes],
+  [balise],
+  [limaces, { n: 2 }],
+  [dalles],
+  [balise],
   [dalles],
   [taupes, { n: 2 }],
   [salleSecrete],
+  [balise],
+  [crabes],
+  [falaise],
+  [balise],
+  [eclats, { n: 2 }],
   [balise],
   [falaise, { frag: true }],
   [sortie],

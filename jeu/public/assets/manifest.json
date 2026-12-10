@@ -1445,6 +1445,233 @@
       "frameWidth": 192,
       "frameHeight": 192,
       "frames": 8
+    },
+    "mg02_idle": {
+      "file": "assets/characters/guardians/mg02_idle.webp",
+      "frameWidth": 300,
+      "frameHeight": 300,
+      "frames": 4,
+      "pack": "pass1",
+      "fps": 5,
+      "loop": true
+    },
+    "mg02_warn": {
+      "file": "assets/characters/guardians/mg02_warn.webp",
+      "frameWidth": 300,
+      "frameHeight": 300,
+      "frames": 4,
+      "pack": "pass1",
+      "fps": 6,
+      "loop": false
+    },
+    "mg02_act": {
+      "file": "assets/characters/guardians/mg02_act.webp",
+      "frameWidth": 300,
+      "frameHeight": 300,
+      "frames": 6,
+      "pack": "pass1",
+      "fps": 10,
+      "loop": false
+    },
+    "mg02_appease": {
+      "file": "assets/characters/guardians/mg02_appease.webp",
+      "frameWidth": 300,
+      "frameHeight": 300,
+      "frames": 4,
+      "pack": "pass1",
+      "fps": 4,
+      "loop": false
+    },
+    "mg03_idle": {
+      "file": "assets/characters/guardians/mg03_idle.webp",
+      "frameWidth": 300,
+      "frameHeight": 280,
+      "frames": 4,
+      "pack": "pass1",
+      "fps": 5,
+      "loop": true
+    },
+    "mg03_warn": {
+      "file": "assets/characters/guardians/mg03_warn.webp",
+      "frameWidth": 300,
+      "frameHeight": 280,
+      "frames": 4,
+      "pack": "pass1",
+      "fps": 6,
+      "loop": false
+    },
+    "mg03_act": {
+      "file": "assets/characters/guardians/mg03_act.webp",
+      "frameWidth": 300,
+      "frameHeight": 280,
+      "frames": 6,
+      "pack": "pass1",
+      "fps": 10,
+      "loop": false
+    },
+    "mg03_appease": {
+      "file": "assets/characters/guardians/mg03_appease.webp",
+      "frameWidth": 300,
+      "frameHeight": 280,
+      "frames": 4,
+      "pack": "pass1",
+      "fps": 4,
+      "loop": false
+    },
+    "mg05_idle": {
+      "file": "assets/characters/guardians/mg05_idle.webp",
+      "frameWidth": 300,
+      "frameHeight": 256,
+      "frames": 4,
+      "pack": "pass2",
+      "fps": 6,
+      "loop": true
+    },
+    "mg05_warn": {
+      "file": "assets/characters/guardians/mg05_warn.webp",
+      "frameWidth": 300,
+      "frameHeight": 256,
+      "frames": 4,
+      "pack": "pass2",
+      "fps": 6,
+      "loop": false
+    },
+    "mg05_act": {
+      "file": "assets/characters/guardians/mg05_act.webp",
+      "frameWidth": 300,
+      "frameHeight": 256,
+      "frames": 6,
+      "pack": "pass2",
+      "fps": 10,
+      "loop": false
+    },
+    "mg05_appease": {
+      "file": "assets/characters/guardians/mg05_appease.webp",
+      "frameWidth": 300,
+      "frameHeight": 256,
+      "frames": 4,
+      "pack": "pass2",
+      "fps": 4,
+      "loop": false
+    },
+    "mg06_idle": {
+      "file": "assets/characters/guardians/mg06_idle.webp",
+      "frameWidth": 300,
+      "frameHeight": 270,
+      "frames": 4,
+      "pack": "pass2",
+      "fps": 8,
+      "loop": true
+    },
+    "mg06_warn": {
+      "file": "assets/characters/guardians/mg06_warn.webp",
+      "frameWidth": 300,
+      "frameHeight": 270,
+      "frames": 4,
+      "pack": "pass2",
+      "fps": 6,
+      "loop": false
+    },
+    "mg06_act": {
+      "file": "assets/characters/guardians/mg06_act.webp",
+      "frameWidth": 300,
+      "frameHeight": 270,
+      "frames": 6,
+      "pack": "pass2",
+      "fps": 10,
+      "loop": false
+    },
+    "mg06_appease": {
+      "file": "assets/characters/guardians/mg06_appease.webp",
+      "frameWidth": 300,
+      "frameHeight": 270,
+      "frames": 4,
+      "pack": "pass2",
+      "fps": 4,
+      "loop": false
+    },
+    "mg08_idle": {
+      "file": "assets/characters/guardians/mg08_idle.webp",
+      "frameWidth": 400,
+      "frameHeight": 300,
+      "frames": 4,
+      "pack": "pass3",
+      "fps": 5,
+      "loop": true,
+      "ox": 0.575
+    },
+    "mg08_warn": {
+      "file": "assets/characters/guardians/mg08_warn.webp",
+      "frameWidth": 400,
+      "frameHeight": 300,
+      "frames": 4,
+      "pack": "pass3",
+      "fps": 6,
+      "loop": false,
+      "ox": 0.575
+    },
+    "mg08_act": {
+      "file": "assets/characters/guardians/mg08_act.webp",
+      "frameWidth": 400,
+      "frameHeight": 300,
+      "frames": 4,
+      "pack": "pass3",
+      "fps": 8,
+      "loop": false,
+      "ox": 0.575
+    },
+    "mg08_appease": {
+      "file": "assets/characters/guardians/mg08_appease.webp",
+      "frameWidth": 400,
+      "frameHeight": 300,
+      "frames": 4,
+      "pack": "pass3",
+      "fps": 4,
+      "loop": false,
+      "ox": 0.575
+    },
+    "mg09_idle": {
+      "file": "assets/characters/guardians/mg09_idle.webp",
+      "frameWidth": 300,
+      "frameHeight": 280,
+      "frames": 6,
+      "pack": "pass3",
+      "fps": 6,
+      "loop": true
+    },
+    "mg09_warn": {
+      "file": "assets/characters/guardians/mg09_warn.webp",
+      "frameWidth": 300,
+      "frameHeight": 280,
+      "frames": 4,
+      "pack": "pass3",
+      "fps": 6,
+      "loop": false
+    },
+    "mg09_act": {
+      "file": "assets/characters/guardians/mg09_act.webp",
+      "frameWidth": 300,
+      "frameHeight": 280,
+      "frames": 6,
+      "pack": "pass3",
+      "fps": 10,
+      "loop": false
+    },
+    "mg09_appease": {
+      "file": "assets/characters/guardians/mg09_appease.webp",
+      "frameWidth": 300,
+      "frameHeight": 280,
+      "frames": 4,
+      "pack": "pass3",
+      "fps": 4,
+      "loop": false
+    },
+    "mg08_portrait": {
+      "file": "assets/shared/ui/mg08_portrait.webp",
+      "frameWidth": 384,
+      "frameHeight": 420,
+      "frames": 1,
+      "pack": "dom"
     }
   },
   "images": {
@@ -1880,6 +2107,36 @@
       "file": "assets/worlds/w03/bigwheel.webp",
       "width": 154,
       "height": 152
+    },
+    "mg02_portrait": {
+      "file": "assets/shared/ui/mg02_portrait.webp",
+      "width": 420,
+      "height": 420,
+      "pack": "dom"
+    },
+    "mg03_portrait": {
+      "file": "assets/shared/ui/mg03_portrait.webp",
+      "width": 420,
+      "height": 420,
+      "pack": "dom"
+    },
+    "mg05_portrait": {
+      "file": "assets/shared/ui/mg05_portrait.webp",
+      "width": 630,
+      "height": 420,
+      "pack": "dom"
+    },
+    "mg06_portrait": {
+      "file": "assets/shared/ui/mg06_portrait.webp",
+      "width": 420,
+      "height": 420,
+      "pack": "dom"
+    },
+    "mg09_portrait": {
+      "file": "assets/shared/ui/mg09_portrait.webp",
+      "width": 747,
+      "height": 420,
+      "pack": "dom"
     }
   }
 }

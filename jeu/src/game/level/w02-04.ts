@@ -5,6 +5,8 @@
 // stalactite → balise, première toupie de quartz → montée au fragment 2 en plateformes lumineuses → gouffre d'un pont de cinq secondes (trop
 // long pour le plané) → balise → cabane : dalles de prisme pour passer dessus, mur secret pour entrer (fragment 3) → portail.
 import { LevelBuilder } from './builder';
+import { balise, crabes, eclats, lumis, pontPrisme, stalactites, toupies } from './chunks/caves';
+import { lengthen } from './chunks/kit';
 import { SECRET, TILE } from './types';
 
 export function buildW0204() {
@@ -84,5 +86,10 @@ export function buildW0204() {
   b.add('exit', 145 * TILE, top(10));
 
   b.dress(20204);
-  return b.build();
+  // Allongé (0.58.0) : deux passages en tronçons, chacun fini par une balise, posés juste après une balise du
+  // niveau d'origine (ou à son début), qui glisse intacte vers la droite. Le robot joue chaque passage.
+  return lengthen(b.build(), [
+    [61, [[toupies], [balise], [lumis], [pontPrisme], [balise], [eclats], [balise]]],
+    [121, [[toupies, { n: 2 }], [balise], [lumis], [crabes], [balise], [stalactites], [balise]]],
+  ], 2047);
 }

@@ -23,7 +23,9 @@ const DT = 1 / 60;
 const TILE = 48;
 const SPEED = 220;
 const KEYS = { left: 'ArrowLeft', right: 'ArrowRight', down: 'ArrowDown', jump: 'Space', lantern: 'KeyE', interact: 'KeyF' };
-const FOE_HALF = { roncebulle: 17, snail: 16, branchotin: 15, eclatillon: 15, crab: 17, shade: 14, top: 15, slug: 14, mole: 17, hog: 16, crow: 14, squirrel: 15, spider: 17 };
+const FOE_HALF = { roncebulle: 17, snail: 16, branchotin: 15, eclatillon: 15, crab: 17, shade: 14, top: 15, slug: 14, mole: 17, hog: 16, crow: 14, squirrel: 15, spider: 17, puppet: 16, beetle: 16, paperbird: 14, windbag: 16 };
+/** Ennemis qui vont et viennent sans s'arrêter devant le panda (vitesse en u/s) : on les saute quand ils viennent vers soi. */
+const PATROL = { roncebulle: 62, snail: 22, beetle: 80 };
 
 const scene = () => window.__level;
 const sleep = ms => new Promise(r => setTimeout(r, ms));
@@ -114,12 +116,27 @@ class Eyes {
     }
     for (const pl of this.w.platforms) {
       // Une plateforme mobile ne compte que si elle est sous ce point maintenant ET quand on y sera : elle peut partir,
-      // pas arriver plus tôt qu'elle n'arrive (une nacelle ralentit au bout de sa course).
-      const px = pl.x + (tau ? (this.pv.get(pl) ?? 0) * tau : 0);
+      // pas arriver plus tôt qu'elle n'arrive (une nacelle ralentit au bout de sa course). Un radeau ou une nacelle qui
+      // va et vient est lu sur son propre rythme, comme un joueur sait qu'il repart après sa pause au bord : arrêté au
+      // bout de sa course, sa vitesse du moment ne dit pas qu'il s'en va.
+      const m = tau ? this.mover(pl) : null;
+      const px = m ? this.moverX(m, tau) - m.w / 2 : pl.x + (tau ? (this.pv.get(pl) ?? 0) * tau : 0);
       if (pl.off || x < Math.max(pl.x, px) || x > Math.min(pl.x, px) + pl.w || pl.y < fromY - 6) continue;
       if (best === null || pl.y < best) best = pl.y;
     }
     return best;
+  }
+
+  /** Plateforme mobile (radeau, nacelle) dont `pl` est le plancher ; `null` pour les autres. */
+  mover(pl) {
+    if (!this.movers) this.movers = new Map((this.L.movers ?? []).map(m => [m.plat, m]));
+    const m = this.movers.get(pl);
+    return m && !m.asleep && m.def.dx ? m : null;
+  }
+  /** Milieu du plancher d'une plateforme mobile dans `tau` secondes (même mouvement que le jeu). */
+  moverX(m, tau) {
+    const k = 0.5 - 0.5 * Math.cos(((m.t + tau) / (m.def.period ?? 5)) * Math.PI * 2);
+    return m.def.x + (m.def.dx ?? 0) * k;
   }
 
   /** Mur devant le panda à hauteur de corps. */
@@ -141,6 +158,23 @@ class Eyes {
   crusherSafe(c, t0, t1, headY) {
     const limit = headY - 14 - (c.def.y + 126);
     for (let t = Math.max(0, t0); t <= t1; t += 0.03) if (this.crusherDrop(c, t) > limit) return false;
+    return true;
+  }
+  /**
+   * Un saut de `x0` à `x1` (au sol à `feet`), parti dans `t0` s, passe-t-il sous le cristal sans le toucher ? On suit le
+   * panda en l'air (saut complet, 0,72 s, à vitesse constante de `x0` à `x1`) et la pointe du cristal au même instant,
+   * avec la boîte qui blesse dans le jeu (40 u de large, la moitié basse du cristal) et une marge.
+   */
+  crusherJumpSafe(c, x0, x1, t0, feet) {
+    const v = 540, g = 1500, air = 2 * v / g, half = 15 + 20 + 8;
+    for (let k = -0.1; k <= air + 0.1; k += 0.02) {
+      const tau = Math.min(Math.max(k, 0), air);
+      const x = x0 + (x1 - x0) * tau / air;
+      if (Math.abs(x - c.def.x) >= half) continue;
+      const bottom = feet - (v * tau - g / 2 * tau * tau), top = bottom - 46;
+      const tip = c.def.y + this.crusherDrop(c, t0 + k) + 126;
+      if (top < tip + 10 && bottom > tip - 63 - 10) return false;
+    }
     return true;
   }
   /** Stalactites encore accrochées (ou qui tremblent). */
@@ -255,6 +289,10 @@ class Robot {
       return 'go';
     }
 
+    // Gardien de passage : tant qu'il n'est pas apaisé, c'est lui qu'on regarde.
+    const ward = this.faceWarden(dir);
+    if (ward) return ward;
+
     // Taupe qui va surgir sous les pattes, ou déjà sortie juste devant : on s'écarte, on ne reste jamais dessus.
     for (const f of e.foes()) {
       if (f.kind !== 'mole' || !e.sameFloor(f)) continue;
@@ -305,6 +343,65 @@ class Robot {
     if (hole !== null && gap > 24) { this.note = 'vide'; this.keys({}); return 'hold'; }
     this.keys({ left: dir < 0, right: dir > 0 });
     return 'go';
+  }
+
+  /**
+   * Gardien de passage (`scenes/Warden.ts`), dans sa clairière fermée par un voile : on s'écarte de la marque de son
+   * piqué ou de son bond, on se baisse quand il va charger à hauteur de tête ; posé, fatigué, on va le calmer à la
+   * lanterne. Le voile ne s'ouvre qu'une fois apaisé. Rend `null` hors d'une clairière dont le gardien est éveillé.
+   */
+  faceWarden(dir) {
+    const p = this.p, cx = p.centerX;
+    const w = (this.L.wardens ?? []).find(v => v.state !== 'calm' && cx > v.minX - 60 && cx < v.maxX + 20 && Math.abs(p.bottom - v.g) < 100);
+    if (!w || w.state === 'sleep') return null;
+    const lag = this.delayed ? 0.07 : 0;
+    const lo = w.minX + 24, hi = w.maxX - 34;
+    // Où l'attendre : au milieu de la clairière plutôt que contre un bord, pour avoir de quoi s'écarter des deux côtés.
+    const stand = Math.min(Math.max(cx, lo + 110), hi - 110);
+    if (w.state === 'hit' || w.state === 'appease') { this.note = 'gardien apaisé'; this.keys({}); return 'hold'; }
+    if (w.state === 'tired') {
+      // Posé, il reprend son souffle : on va le calmer.
+      this.note = 'gardien fatigué';
+      const side = cx < w.x ? -1 : 1;
+      if (Math.abs(cx - w.x) < 105 && this.lanternReady()) { this.keys({}); this.press('lantern'); this.note = 'lanterne'; return 'hold'; }
+      this.holdAt(Math.min(Math.max(w.x + side * 70, lo), hi));
+      return 'hold';
+    }
+    if (w.attack === 'charge') {
+      // Charge à hauteur de tête : accroupi dès qu'elle l'annonce, jusqu'à ce qu'elle soit passée.
+      if (w.state === 'warn' || w.state === 'act') { this.note = 'charge : baissé'; this.keys({ down: true }); return 'hold'; }
+      this.note = 'gardien';
+      this.holdAt(stand);
+      return 'hold';
+    }
+    // Piqué ou bond : la marque est l'endroit visé. On s'en écarte, du côté où il y a la place.
+    const marked = w.state === 'warn' || w.state === 'act' || (w.state === 'land' && w.timer < 0.2);
+    if (marked) {
+      // Zones à fuir : la marque ; pour un bond, aussi le point d'envol (l'araignée blesse en décollant, l'arc ne passe
+      // au-dessus du panda qu'au milieu du saut).
+      const clear = w.spec.half + 15 + 34 + Math.abs(p.vx) * lag;
+      const zones = [w.mark];
+      if (w.attack === 'leap' && w.state !== 'land') zones.push(w.state === 'act' ? w.from : w.x);
+      const inZone = x => zones.some(z => Math.abs(x - z) < clear);
+      if (inZone(cx)) {
+        // Le point sûr le plus proche dans la clairière, hors de toutes les zones.
+        // Distance fixe (sans la vitesse), sinon le point visé bouge avec le panda et il hésite d'un côté à l'autre.
+        const base = w.spec.half + 15 + 34 + 28;
+        const spots = zones.flatMap(z => [z - base, z + base]).filter(x => x >= lo && x <= hi && !zones.some(z => Math.abs(x - z) < base - 1));
+        spots.sort((a, b) => Math.abs(a - cx) - Math.abs(b - cx));
+        const side = spots.length ? Math.sign(spots[0] - cx) || 1 : (cx === w.mark ? -dir : Math.sign(cx - w.mark));
+        this.note = 'marque : on s\'écarte';
+        this.keys({ left: side < 0, right: side > 0 });
+        return 'hold';
+      }
+      this.note = 'hors de la marque';
+      this.keys({});
+      return 'hold';
+    }
+    this.note = 'gardien';
+    // Le gardien suit le panda pour viser : on l'attend sur place, au milieu de la clairière.
+    this.holdAt(stand);
+    return 'hold';
   }
 
   /** L'ennemi au sol le plus proche devant, sur le chemin jusqu'à `x`. */
@@ -381,6 +478,40 @@ class Robot {
       if (d < 120) { this.note = 'attend que l\'écureuil bondisse'; this.holdAt(this.safeHold(f.x - dir * 66, dir)); return 'hold'; }
       return null;
     }
+    // Poupon-poulie : pendu sous sa poutre, il descend se balancer au ras du plancher puis remonte. On attend à deux pas
+    // qu'il soit remonté et qu'il ait le temps d'y rester pendant qu'on passe dessous, sans s'arrêter.
+    if (f.kind === 'puppet') {
+      const lag = this.delayed ? 0.07 : 0;
+      if (this.style === 'lanterne' && d <= 95 && d > -20 && this.lanternReady() && f.mode === 'move') { this.press('lantern'); this.note = 'lanterne'; }
+      if (d < 40) return null; // déjà dessous ou passé : on file
+      const cross = (d + 50) / SPEED + lag + 0.12;
+      if (f.mode === 'move' && f.timer + 0.5 > cross && d < 160) return null;
+      if (d < 170) { this.note = 'attend que le poupon remonte'; this.holdAt(this.safeHold(f.x - dir * 120, dir)); return 'hold'; }
+      return null;
+    }
+    // Oiseau de papier : il fait la navette à hauteur de tête. Accroupi et immobile tant qu'il passe à portée, puis on file.
+    if (f.kind === 'paperbird') {
+      if (this.style === 'lanterne' && Math.abs(d) < 90 && this.lanternReady()) { this.press('lantern'); this.note = 'lanterne'; }
+      const dx = f.x - cx;
+      const coming = (f.mode === 'move' || (f.mode === 'rest' && f.timer < 0.5)) && Math.sign(f.dir) !== Math.sign(dx);
+      const near = Math.abs(dx) < 50 || (Math.abs(dx) < 150 && coming) || (d > 0 && d < 90 && f.mode === 'rest');
+      if (near && f.mode !== 'shelter') { this.note = 'accroupi, l\'oiseau passe'; this.keys({ down: true }); return 'hold'; }
+      return null;
+    }
+    // Ballotin de vent : seul son souffle repousse, et seulement un panda debout, à portée (210 u devant lui). Pendant
+    // qu'il souffle, on s'accroupit ; sinon on le saute s'il a le temps de se reposer, se regonfler (0,8 s) avant qu'on
+    // soit passé ; sinon on se montre à lui hors de portée, pour qu'il souffle dans le vide et se repose ensuite.
+    if (f.kind === 'windbag') {
+      const lag = this.delayed ? 0.07 : 0;
+      if (this.style === 'lanterne' && d <= 100 && d > -20 && this.lanternReady() && f.mode !== 'dash') { this.press('lantern'); this.note = 'lanterne'; }
+      if (f.mode === 'shelter') return null;
+      if (d < -10) return null;
+      if (f.mode === 'dash' && d < 250) { this.note = 'accroupi contre le souffle'; this.keys({ down: true }); return 'hold'; }
+      const calm = f.mode === 'warn' ? f.timer : f.mode === 'rest' ? f.timer + 0.3 + 0.8 : f.cool + 0.8;
+      if (calm > Math.max(0, d - 70) / SPEED + 0.8 + lag) return this.jumpOver(f, dir);
+      if (d < 300) { this.note = 'attend le souffle'; this.holdAt(this.safeHold(f.x - dir * 240, dir), d < 250); return 'hold'; }
+      return null;
+    }
     // Chacun son style, mais personne ne s'entête : là où il n'y a pas la place d'attendre ni de prendre son élan
     // (un ennemi juste derrière un cristal-pilon), tout joueur sort la lanterne si elle est prête.
     const lantern = this.style === 'lanterne' || (this.style === 'fonceur' && this.lanternReady() && f.kind !== 'top' && f.kind !== 'slug')
@@ -423,6 +554,10 @@ class Robot {
       return null;
     }
 
+    // Roncebulle, escargot, scarabée : ils vont et viennent. On les saute quand ils viennent vers soi ; qui s'éloigne se
+    // suit de loin (jumpOver), il reviendra.
+    if (PATROL[f.kind]) return this.jumpOver(f, dir);
+
     if (f.kind === 'top' || f.kind === 'slug') {
       // Ramassée, elle va s'étirer : on ne saute pas par-dessus, elle arriverait sous la retombée.
       if (f.kind === 'slug' && (f.mode === 'dash' || f.mode === 'warn' || (f.mode === 'move' && f.timer < 0.15))) {
@@ -463,6 +598,19 @@ class Robot {
       if (f.mode === 'move') return Math.min(zb, Math.max(za, f.x + f.dir * 72 * t));
       return t > f.timer ? f.x + f.dir * 72 * (t - f.timer) : f.x;
     }
+    if (PATROL[f.kind]) {
+      // Au bout de son chemin il fait demi-tour (le scarabée après une pause) ; il s'arrête un instant en voyant le panda.
+      const v = PATROL[f.kind];
+      let x = f.x, dirf = f.dir, tt = t;
+      if (f.mode === 'warn' || f.mode === 'rest') tt = Math.max(0, t - f.timer);
+      if (f.mode === 'shelter') return f.x;
+      for (let k = 0; k < 4 && tt > 0; k++) {
+        const end = dirf > 0 ? zb : za, run = Math.abs(end - x) / v;
+        if (tt <= run) { x += dirf * v * tt; break; }
+        x = end; tt -= run + (f.kind === 'beetle' ? 0.9 : 0); dirf = -dirf;
+      }
+      return x;
+    }
     // La limace rampe, se ramasse, s'étire, se repose : entre deux coups, elle n'avance que de quelques unités.
     // Au bout de sa zone elle fait demi-tour et revient.
     if (f.kind === 'slug' && (f.mode === 'move' || f.mode === 'rest')) {
@@ -498,7 +646,7 @@ class Robot {
     if (d0 < -20) return null;
     if (d1 > far) {
       // Trop loin encore. Une toupie qui s'éloigne ne se rattrape pas d'un saut : on la suit de loin, elle reviendra.
-      const away = f.kind === 'top' && f.mode === 'move' && f.dir === dir;
+      const away = (f.kind === 'top' || PATROL[f.kind]) && f.mode === 'move' && f.dir === dir;
       if (away && at(0) < 150) return wait(this.waitSpot(f, dir), 'suit la toupie');
       return null;
     }
@@ -537,7 +685,9 @@ class Robot {
     const a = this.air, p = this.p;
     a.t += DT;
     if (a.t > 0.12 && p.onGround) { this.air = null; this.keys({}); return true; }
-    const k = this.steer(a.to);
+    // Saut sur une fleur (`via`) : on vise la fleur jusqu'à ce qu'elle nous renvoie en l'air, puis l'arrivée.
+    if (a.via != null && !a.bounced && a.t > 0.2 && p.vy < -420) a.bounced = true;
+    const k = this.steer(a.via != null && !a.bounced ? a.via : a.to);
     // Espace tenu tant qu'on monte (saut entier) ; en planant, tenu jusqu'au-dessus de l'arrivée.
     k.jump = a.t < 0.08 || p.vy < 0 || (a.glide && (a.to - p.centerX) * a.dir > 14);
     this.keys(k);
@@ -637,9 +787,9 @@ class Robot {
       if (!go || !p.onGround) return;
       if (st.for === 'crusher') {
         const c = e.crushers().reduce((b, k) => (!b || Math.abs(k.def.x - (st.x + st.to) / 2) < Math.abs(b.def.x - (st.x + st.to) / 2) ? k : b), null);
-        if (c && !e.crusherSafe(c, 0, 1.05, e.feet - 46 - 100)) { this.note = 'attend le pilon'; m.hold = true; this.holdAt(st.x); return; }
+        if (c && !e.crusherJumpSafe(c, p.centerX, st.to, this.delayed ? 0.07 : 0, e.feet)) { this.note = 'attend le pilon'; m.hold = true; this.holdAt(st.x); return; }
       }
-      this.air = { to: st.to, dir: dir || 1, glide: !!st.glide, t: 0 };
+      this.air = { to: st.to, dir: dir || 1, glide: !!st.glide, t: 0, via: st.via };
       this.kb.set('jump', true);
       this.sub = 1;
       return;
@@ -921,22 +1071,36 @@ export async function run(opts = {}) {
   const max = (opts.max ?? 420) / DT;
   // Le jeu en pause : seul le robot fait avancer la simulation, pas à pas, comme le ferait la boucle du jeu.
   L.paused = true;
+  // `from`, `to` (u) : un passage seul d'un niveau fait main allongé (`level.segments`). Le panda part posé juste avant
+  // lui, comme s'il venait de toucher une balise à cet endroit (une chute l'y ramène), et la partie est gagnée quand il
+  // en est sorti, posé au sol. Le parcours reprend à la première étape du passage.
+  if (opts.from != null) {
+    const p = L.player, x = opts.from - 1.5 * TILE;
+    const y = robot.eyes.support(x, 9 * TILE);
+    if (y === null) throw new Error(`pas de sol à ${x} pour partir`);
+    p.x = x - p.w / 2; p.y = y - p.h - 1; p.vx = 0; p.vy = 0;
+    L.respawnPoint = { x, y };
+    robot.i = Math.max(0, robot.plan.findIndex(s => s.x >= opts.from));
+  }
   // `wait` : le joueur regarde `wait` pas avant de partir. Les ennemis sont alors ailleurs dans leur cycle : un niveau
   // doit se finir quel que soit le moment où l'on part.
   for (let n = 0; n < (opts.wait ?? 0); n++) L.stepSim(DT);
   let lastI = -1, lastX = 0, since = 0, stuck = null, hurts = 0;
   const restarts = L.lotusRestarts ?? 0;
   const trace = [], hits = [], ring = [], why = [];
+  let reached = false;
   for (let n = 0; n < max && !L.finished; n++) {
     // `until` : s'arrêter sur une situation précise (pour une capture d'écran de contrôle).
     if (opts.until?.(L)) break;
+    if (opts.to != null && L.player.centerX >= opts.to && L.player.onGround) { reached = true; break; }
     robot.step();
     if (opts.why && n % 4 === 0) {
       // Les dernières secondes avant un dégât : le panda, ses touches, et ce qui l'entoure.
       const p = L.player, cx = p.centerX;
       const foes = (L.enemies ?? []).filter(e => Math.abs(e.x - cx) < 260).map(e => `${e.kind}/${e.mode}@${Math.round(e.x)}${e.hop ? '^' + Math.round(e.hop) : ''}`);
       const cr = (L.crushers ?? []).filter(c => Math.abs(c.def.x - cx) < 200).map(c => `pilon/${c.mode}@${Math.round(c.def.x)}`);
-      ring.push(`${(n * DT).toFixed(2)} x${Math.round(cx)} y${Math.round(p.bottom)} vx${Math.round(p.vx)} [${robot.kb.held()}] i${robot.i} « ${robot.note} » ${[...foes, ...cr].join(' ')}`);
+      const wd = (L.wardens ?? []).filter(w => Math.abs(w.x - cx) < 400 && w.state !== 'calm').map(w => `gardien/${w.state}${w.timer.toFixed(2)}@${Math.round(w.x)},${Math.round(w.y)}→${Math.round(w.mark)}`);
+      ring.push(`${(n * DT).toFixed(2)} x${Math.round(cx)} y${Math.round(p.bottom)} vx${Math.round(p.vx)} [${robot.kb.held()}] i${robot.i} « ${robot.note} » ${[...foes, ...cr, ...wd].join(' ')}`);
       if (ring.length > 14) ring.shift();
     }
     if (opts.watch && n % opts.watch === 0) { L.paused = false; await sleep(0); L.paused = true; }
@@ -953,7 +1117,8 @@ export async function run(opts = {}) {
   robot.kb.releaseAll();
   L.paused = false;
   return {
-    level: L.level.id, style: robot.style, delay: opts.delay ?? 0, wait: opts.wait ?? 0, ok: !!L.finished,
+    level: L.level.id, style: robot.style, delay: opts.delay ?? 0, wait: opts.wait ?? 0, ok: opts.to != null ? reached : !!L.finished,
+    ...(opts.from != null ? { from: opts.from, to: opts.to } : {}),
     time: Math.round(L.elapsed * 10) / 10, hurts: L.hurts, deaths: robot.deaths,
     fragments: L.fragments ? L.fragments.filter(f => f.taken).length + (L.chests ?? []).filter(c => c.def.reward === 'fragment' && c.state !== 'closed').length : 0,
     stuck, hits, ...(opts.trace ? { trace } : {}), ...(opts.why ? { why } : {}),
@@ -975,7 +1140,7 @@ export async function load(id) {
 }
 
 /** Une ligne par partie, pour lire une campagne d'un coup d'œil. */
-export const line = r => `${r.level} ${r.style} retard ${r.delay}${r.wait ? `, départ après ${r.wait} pas` : ''} : ${r.ok ? 'fini' : 'ÉCHEC'} en ${r.time} s, ${r.hurts} dégât(s), ${r.deaths} retour(s) à la balise, ${r.fragments} fragment(s)`
+export const line = r => `${r.level}${r.from != null ? ` [${Math.round(r.from / TILE)}→${Math.round(r.to / TILE)}]` : ''} ${r.style} retard ${r.delay}${r.wait ? `, départ après ${r.wait} pas` : ''} : ${r.ok ? 'fini' : 'ÉCHEC'} en ${r.time} s, ${r.hurts} dégât(s), ${r.deaths} retour(s) à la balise, ${r.fragments} fragment(s)`
   + (r.stuck ? ` — ${r.stuck}` : '') + (r.hits.length ? ` — touché : ${r.hits.slice(0, 4).join(' ; ')}${r.hits.length > 4 ? ' …' : ''}` : '');
 
 /**

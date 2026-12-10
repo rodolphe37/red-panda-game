@@ -2,7 +2,7 @@
 
 Nom de travail : Panda aventurier (c'est encore le nom des dossiers et du paquet).
 
-Version 0.57.0 · React + Vite (TypeScript) + Phaser 4 · écran d'accueil, introduction, monde 1 « Forêt des lucioles » (carte, ses neuf niveaux et le gardien, puis le chapitre 2 « Crépuscule » : neuf niveaux et le mini-gardien, la Roncemère), monde 2 « Grottes de cristal » (ses neuf niveaux et le gardien Prismal, puis le chapitre 2 « Crépuscule » : neuf niveaux et le mini-gardien, le crabe-géode royal), monde 3 « Village perché » (ses neuf niveaux avec leurs ennemis et pièges à eux, et le gardien Brindacier, puis le chapitre 2 « Crépuscule » : neuf niveaux et le mini-gardien, le Grand Poupon-poulie), cartes des mondes 4 à 10 (leurs niveaux arrivent), météo dans quelques niveaux (feuilles, pluie, coup de vent, gouttes, pétales, copeaux), sons et musiques (chaque crépuscule a la sienne), fenêtres et boutons habillés, plein écran, fenêtre d'installation, jeu hors ligne, réglages en onglets, carnet des rencontres (ennemis croisés et gardiens apaisés, Réglages → Aventure ou bouton de la carte), accueil des nouveaux joueurs et niveau d'entraînement sur le modèle de Gemmora Blast, petit serveur (sauvegarde automatique en ligne chiffrée, rappel du jour par notification push), mise à jour automatique (phases 0 à 2 du guide, en partie).
+Version 0.58.0 · React + Vite (TypeScript) + Phaser 4 · écran d'accueil, introduction, monde 1 « Forêt des lucioles » (carte, ses neuf niveaux et le gardien, puis le chapitre 2 « Crépuscule » : neuf niveaux et le mini-gardien, la Roncemère), monde 2 « Grottes de cristal » (ses neuf niveaux et le gardien Prismal, puis le chapitre 2 « Crépuscule » : neuf niveaux et le mini-gardien, le crabe-géode royal), monde 3 « Village perché » (ses neuf niveaux avec leurs ennemis et pièges à eux, et le gardien Brindacier, puis le chapitre 2 « Crépuscule » : neuf niveaux et le mini-gardien, le Grand Poupon-poulie), niveaux deux fois plus longs depuis la 0.58.0, six gardiens de passage dans les chapitres 2 (une clairière fermée par un voile, qu'on ouvre en apaisant son gardien), cartes des mondes 4 à 10 (leurs niveaux arrivent), météo dans quelques niveaux (feuilles, pluie, coup de vent, gouttes, pétales, copeaux), sons et musiques (chaque crépuscule a la sienne), fenêtres et boutons habillés, plein écran, fenêtre d'installation, jeu hors ligne, réglages en onglets, carnet des rencontres (ennemis croisés et gardiens apaisés, Réglages → Aventure ou bouton de la carte), accueil des nouveaux joueurs et niveau d'entraînement sur le modèle de Gemmora Blast, petit serveur (sauvegarde automatique en ligne chiffrée, rappel du jour par notification push), mise à jour automatique (phases 0 à 2 du guide, en partie).
 
 ## Lancer
 
@@ -182,6 +182,33 @@ Les chapitres 2 des grottes (0.43.0), de la forêt (0.45.0) et du village (0.46.
   aucun dégât, aucun retour à la balise. Le robot lit une plateforme mobile là où elle sera quand il y arrivera (une
   nacelle qui s'éloigne ouvre le trou pendant qu'il marche) et, lancé, retombe à 50 u derrière l'ennemi qu'il saute
   (un branchotin au repos qui se remet à marcher dans son sens le rattrapait) : les deux dégâts de W01-18 ont disparu.
+
+**Niveaux allongés et gardiens de passage (0.58.0).** Les 54 niveaux qui ne sont pas des arènes sont environ deux fois
+plus longs :
+
+- Les 27 niveaux du chapitre 1, faits main, gardent leur parcours d'origine intact. `lengthen` (`chunks/kit.ts`) y
+  pose deux passages en tronçons, chacun fini par une balise, sur un sol plat où rien ne déborde d'une colonne à
+  l'autre (plateforme, eau, patrouille, trajet d'une plateforme mobile, zone sombre, salle secrète). La suite du niveau
+  glisse vers la droite, et les identifiants, cibles et parcours sont renumérotés. Le niveau note ses passages
+  (`segments`) : le robot les joue un par un.
+- Les niveaux faits main du chapitre 2 et les niveaux tirés ont deux fois plus de tronçons (le générateur peut tirer
+  chaque tronçon du lot deux fois ; 260 à 420 colonnes).
+- Nouveaux tronçons : roncebulles, escargots, buttes et fleur à ressort (forêt) ; pointes (grottes) ; scarabées,
+  Poupons-poulies, oiseaux de papier et ballotins (village).
+- `gardien` est la clairière d'un **gardien de passage** (`scenes/Warden.ts`) : six mini-gardiens dessinés pour les
+  chapitres mis en réserve (hulotte des averses, phalène des fougères, chauve-souris de quartz, grande luciole
+  d'ombre, cerf-volant d'orage, araignée tisseuse ; lots `pass1` à `pass3`). Le gardien annonce chaque attaque
+  (piqué ou bond sur une marque au sol, charge à hauteur de tête), puis se pose, fatigué, au bout de trois. Calmé
+  à la lanterne, il dissipe le voile (FX30 étiré, quatre cases plus haut que le saut). On le croise aux places 5,
+  7 et 9 de chaque chapitre 2, et il entre au carnet des rencontres.
+
+Le robot se lance aussi sans fenêtre, dans Chromium (Playwright) avec Vite, plusieurs parties à la fois :
+
+```bash
+node tools/robot/headless.mjs --tout
+```
+
+Options : `--vite` (rapide), `--styles`, `--delays`, `--waits`, `--pages`, `--why`. Résultat de la 0.58.0 : 3 645 parties sur les 54 niveaux (3 styles × 3 retards de clavier × 5 moments de départ, sur chaque passage d'un niveau du chapitre 1 et sur tout un niveau du chapitre 2), toutes finies sans un dégât ni un retour à la balise (13 min, 8 pages).
 
 Ce que le robot a fait corriger dans le jeu : l'îlot du lac n'atteignait aucune des deux rives ; au bord du relais, un
 saut en courant tombait à l'eau ; au pied de la corniche de gelée, un panda tombé contre le mur restait à portée de

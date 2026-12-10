@@ -6,6 +6,8 @@
 // balise → îlot du fragment 2 (prisme à durée) et crabe-géode que la résonance calme → lac aux prismes en chaîne → balise → chambre secrète
 // en hauteur (fragment 3) → portail.
 import { LevelBuilder } from './builder';
+import { balise, crabes, dalles, eclats, pontPrisme, salleSecrete, stalactites } from './chunks/caves';
+import { lengthen } from './chunks/kit';
 import { SECRET, TILE } from './types';
 
 export function buildW0203() {
@@ -105,5 +107,10 @@ export function buildW0203() {
   b.add('exit', 148 * TILE, top(10));
 
   b.dress(20203);
-  return b.build();
+  // Allongé (0.58.0) : deux passages en tronçons, chacun fini par une balise, posés juste après une balise du
+  // niveau d'origine (ou à son début), qui glisse intacte vers la droite. Le robot joue chaque passage.
+  return lengthen(b.build(), [
+    [61, [[pontPrisme], [balise], [crabes], [stalactites], [balise], [dalles], [balise]]],
+    [129, [[pontPrisme, { hard: true }], [balise], [eclats, { n: 2 }], [salleSecrete, { plain: true }], [balise], [stalactites, { foe: 'crab' }], [balise]]],
+  ], 2037);
 }

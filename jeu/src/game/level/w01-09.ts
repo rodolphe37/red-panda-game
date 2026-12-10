@@ -7,6 +7,8 @@
 // Repères : saut 97 u ; fleur 203 u (rebond appuyé 307 u) ; caisse + saut 145 u ; plané 100 u/s de chute, 220 u/s
 // d'avance ; retombé en boule, 380 u/s, la terre fissurée cède au-dessus de 260 u/s (freinage 120 u/s²).
 import { LevelBuilder } from './builder';
+import { balise, branchotins, courant, escargots, fleur, lumis, radeau, roncebulles, rondins, trouees } from './chunks/forest';
+import { lengthen } from './chunks/kit';
 import { BREAKABLE, SECRET, TILE } from './types';
 
 export function buildW0109() {
@@ -132,5 +134,10 @@ export function buildW0109() {
   b.add('exit', 160 * TILE, S5);
 
   b.dress(909);
-  return b.build();
+  // Allongé (0.58.0) : deux passages en tronçons, chacun fini par une balise, posés juste après une balise du
+  // niveau d'origine (ou à son début), qui glisse intacte vers la droite. Le robot joue chaque passage.
+  return lengthen(b.build(), [
+    [28, [[lumis], [balise], [fleur], [roncebulles, { n: 2 }], [balise], [courant], [balise]]],
+    [88, [[branchotins, { n: 2 }], [balise], [rondins], [escargots, { n: 2 }], [balise], [radeau], [trouees], [balise]]],
+  ], 1097);
 }

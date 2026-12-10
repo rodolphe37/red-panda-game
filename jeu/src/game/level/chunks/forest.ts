@@ -4,7 +4,7 @@
 // devant) et le corbeau-brindilles (quand le panda passe sous sa souche, il pique là où il le voit) ; le reste reprend les mécaniques
 // du chapitre 1 dans d'autres agencements (guide § 8.4).
 import { SECRET } from '../types';
-import type { Chunk } from './kit';
+import { CLEARING_W, clearing, type Chunk } from './kit';
 
 const FOREST = [1];
 
@@ -266,14 +266,14 @@ export const terrier: Chunk = {
   id: 'terrier',
   fiche: { worlds: FOREST, mechanics: ['secret', 'lanterne'], difficulty: 2, in: 10, out: 10, slots: ['secret', 'fireflies'] },
   width: () => 14,
-  build(s) {
+  build(s, o) {
     s.ground(0, 13);
     for (const c of [6, 7, 8]) s.set(c, 10, SECRET);
     s.clear(2, 12, 11, 12);
     s.shade(2, 12, 11, 12);
     s.plank(5.6, 1.2, s.top(13) - 34);
     s.plank(7.3, 1.2, s.top(11) + 2);
-    s.chest(3.5, s.top(13));
+    s.chest(3.5, s.top(13), o.plain);
     s.fireflies(9, 11, s.top(13) - 30);
     s.opt(() => {
       s.pulse(7.5);
@@ -286,8 +286,93 @@ export const terrier: Chunk = {
   },
 };
 
+/**
+ * Roncebulles (chapitre 1) : une ou deux, qui roulent d'un bout à l'autre de leur sentier sans s'arrêter. On les saute
+ * quand elles viennent vers soi ; des lucioles en arc au-dessus du milieu de leur sentier.
+ */
+export const roncebulles: Chunk = {
+  id: 'roncebulles',
+  fiche: { worlds: FOREST, mechanics: ['roncebulle'], difficulty: 1, in: 10, out: 10, slots: ['fireflies'] },
+  width: o => 4 + 10 * (o.n ?? 1),
+  build(s, o) {
+    const n = o.n ?? 1, w = 4 + 10 * n;
+    s.ground(0, w - 1);
+    for (let i = 0; i < n; i++) {
+      const c = 2 + 10 * i;
+      s.foe('roncebulle', c + 5, c + 2, c + 8);
+      s.arc(c + 3, c + 7, s.G - 60, 40);
+    }
+    s.go(w - 0.5);
+  },
+};
+
+/** Escargots de mousse (chapitre 1) : un ou deux, qui rampent ; on les saute, ou on rebondit sur leur coquille. */
+export const escargots: Chunk = {
+  id: 'escargots',
+  fiche: { worlds: FOREST, mechanics: ['escargot'], difficulty: 1, in: 10, out: 10, slots: ['fireflies'] },
+  width: o => 4 + 8 * (o.n ?? 1),
+  build(s, o) {
+    const n = o.n ?? 1, w = 4 + 8 * n;
+    s.ground(0, w - 1);
+    for (let i = 0; i < n; i++) {
+      const c = 2 + 8 * i;
+      s.foe('snail', c + 4, c + 2, c + 6);
+      s.fireflies(c + 3, c + 5, s.G - 110);
+    }
+    s.go(w - 0.5);
+  },
+};
+
+/** Buttes : le sentier monte de deux marches d'une tuile, puis redescend. Des lucioles sur chaque marche. */
+export const buttes: Chunk = {
+  id: 'buttes',
+  fiche: { worlds: FOREST, mechanics: ['saut'], difficulty: 1, in: 10, out: 10, slots: ['fireflies'] },
+  width: () => 20,
+  build(s) {
+    s.ground(0, 3);
+    s.ground(4, 7, 9);
+    s.ground(8, 11, 8);
+    s.ground(12, 15, 9);
+    s.ground(16, 19);
+    s.fireflies(5, 6, s.top(9) - 30);
+    s.fireflies(9, 10, s.top(8) - 30, 'gold');
+    s.fireflies(13, 14, s.top(9) - 30);
+    s.jump(3.2, 5);
+    s.jump(7.2, 9);
+    s.go(19.5);
+  },
+};
+
+/**
+ * Fleur élastique au pied d'une falaise de trois tuiles, trop haute pour un saut : on retombe sur la fleur, qui renvoie
+ * le panda au sommet. Une colonne de lucioles au-dessus de la fleur ; on redescend de l'autre côté.
+ */
+export const fleur: Chunk = {
+  id: 'fleur',
+  fiche: { worlds: FOREST, mechanics: ['fleur'], difficulty: 2, in: 10, out: 10, slots: ['fireflies'] },
+  width: () => 17,
+  build(s) {
+    s.ground(0, 5);
+    s.add('flower', 4, s.G);
+    for (let i = 1; i <= 3; i++) s.add('firefly', 4, s.G - 40 - i * 44);
+    s.ground(6, 11, 7);
+    s.fireflies(8, 10, s.top(7) - 30, 'gold');
+    s.ground(12, 16);
+    s.jump(2.4, 7.5, { via: 4 });
+    s.go(16.5);
+  },
+};
+
 /** Tous les tronçons de la forêt, pour le générateur (`npm run niveaux`). */
+/** Clairière d'un gardien de passage (`clearing`) : `warden` donne l'espèce, mg02 par défaut. */
+export const gardien: Chunk = {
+  id: 'gardien',
+  fiche: { worlds: FOREST, mechanics: ['gardien de passage', 'lanterne'], difficulty: 3, in: 10, out: 10, slots: ['fireflies'] },
+  width: () => CLEARING_W,
+  build(s, o) { clearing(s, o.warden ?? 'mg02', (a, b) => s.ground(a, b)); },
+};
+
 export const FOREST_CHUNKS: Chunk[] = [
   entree, balise, sortie, herissons, corbeaux, corbeauVide, garde, branchotins, lumis, courant, rondins, trouees,
-  planches, radeau, terrier,
+  planches, radeau, terrier, roncebulles, escargots, buttes, fleur, gardien,
 ];

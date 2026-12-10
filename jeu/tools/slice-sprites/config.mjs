@@ -528,3 +528,84 @@ SHEETS.push(
 // Mur cassable de la forêt (P14, ligne 1) : intact, fissuré, six débris. Le jeu le met là où un bloc cassable barre un
 // passage ; l'ancien bloc de terre TL06 reste pour les blocs pris dans la terre.
 SHEETS.push({ key: 'wall_break', src: OB + 'P14-P15_mur-cassable-trappe_9_v2_terre-sous-trappe-images-2-3.png', out: 'worlds/w01/wall_break', crop: { left: 0, top: 0, width: 1774, height: 440 }, cell: [192, 192], anchor: 'center', minArea: 3000, alphaFloor: 40, meta: {} });
+
+// ───────────────────────── Gardiens de passage (mini-gardiens des chapitres 3 à 5 mis en réserve) ─────────────────────────
+// Six mini-gardiens validés (guide § 12.14, § 12.15, § 12.18, § 12.19) repris comme gardiens de passage dans les niveaux.
+// Lots : `pass1` forêt (MG02, MG03), `pass2` grottes (MG05, MG06), `pass3` village (MG08, MG09) ; portraits dans `dom`.
+// Clés : `_idle` attente, `_warn` avertissement, `_act` l'attaque (piqué, charge, bond), `_appease` apaisement.
+// Même ordre de grandeur que MG01 / MG04 / MG07 (240 à 280 px de haut dans la texture). Les voiles presque transparents
+// (opacité < 40) sont effacés. Toutes regardent vers la droite, sauf le cerf-volant (de face).
+const guard = (pack, base, cell, groundY) => (key, file, scale, fps, loop = false, extra = {}) => ({
+  key, src: EN + file, out: 'characters/guardians/' + key, cell, anchor: 'feet', alignX: 'feet', groundY,
+  minArea: 20000, alphaFloor: 40, scale: base * scale, pack, meta: { fps, loop }, ...extra,
+});
+// Hulotte des averses (MG02) : posée sur ses pattes, calée sur elles. L'ébroue-envol-piqué (E) est dessiné plus petit et
+// plus trapu : agrandi 1,6 fois (sa tête 1,4 fois plus petite, sa silhouette 1,85 fois), pour garder sa taille sans grosse tête.
+const owl = guard('pass1', 0.42, [300, 300], 294);
+// Phalène des fougères (MG03) : posée sur ses pattes. Battement-piqué (E) dessiné 1,4 fois plus petit.
+const moth = guard('pass1', 0.42, [300, 280], 274);
+// Chauve-souris de quartz (MG05) : une seule planche, lignes de 4, 4, 6 et 4 images, toutes à la même taille.
+const MG05 = EN + 'MG05-B-D-E-I_chauve-souris-quartz_attente-avertissement-pique-apaisement_18_v2.png';
+const bat = (key, pick, fps, loop = false) => ({
+  key, src: MG05, out: 'characters/guardians/' + key, pick, cell: [300, 256], anchor: 'feet', alignX: 'feet', dx: 10, groundY: 250,
+  minArea: 20000, alphaFloor: 40, scale: 1, pack: 'pass2', meta: { fps, loop },
+});
+// Grande luciole d'ombre (MG06) : le fin halo clair autour des ailes et des antennes (planches D et E) est coupé
+// (opacité < 128 ; les ailes sont opaques), sur les quatre planches pour que leurs bords se ressemblent. Charge (E)
+// dessinée plus petite. Calée sur le bas de sa jupe de plumes.
+const lucy = guard('pass2', 0.5, [300, 270], 264);
+// Cerf-volant d'orage (MG08) : vu de face, calé sur le bouton du haut, où le fil s'attache (`alignX: 'top'`). Avertissement
+// et apaisement (D, I) dessinés 1,45 fois plus petits, dérive-piqué (E) 1,13 fois plus grand. Bouton du haut à
+// x = 230 sur 400 (`ox` 0,575), à 4 px du haut : dans le piqué, la queue part loin vers la gauche. Son feutre violet (couleur des dangers) passe au bleu d'orage :
+// teintes 305–358°, et 358–10° moins saturées et plus sombres (le rouge de la bouche, plus saturé, et les joues, plus
+// claires, restent). Le revers du losange, rose pâle, n'est pas touché (il aurait pris les joues avec lui).
+const KITE_BLUE = [
+  { hue: [305, 358], sat: [0.15, 1], val: [0, 0.85], to: 214 },
+  { hue: [358, 10], sat: [0.15, 0.62], val: [0, 0.75], to: 214 },
+];
+const kite = (key, file, scale, fps, loop = false) => ({
+  key, src: EN + file, out: 'characters/guardians/' + key, cell: [400, 300], anchor: 'top', topY: 4, alignX: 'top', dx: 30,
+  minArea: 20000, alphaFloor: 40, scale: 0.4 * scale, recolor: KITE_BLUE, pack: 'pass3', meta: { fps, loop, ox: 0.575 },
+});
+// Araignée tisseuse (MG09) : posée sur ses pattes. Avertissement (D) dessiné 1,31 fois plus grand, apaisement (I) 1,34 fois
+// plus petit, tisse-bondit (E) 2,15 fois plus petit ; le bond est posé sur ses pattes, sa hauteur vient du jeu. Calée sur
+// le dos de son abdomen (`left0`, bord gauche à 57 px dans toutes les planches) : ses pattes avant se lèvent sans la déplacer.
+const weaver0 = guard('pass3', 0.52, [300, 280], 274);
+const weaver = (key, file, scale, fps, loop = false, extra = {}) => weaver0(key, file, scale, fps, loop, { alignX: 'left0', ...extra });
+SHEETS.push(
+  owl('mg02_idle', 'MG02-B_hulotte-averses_attente_4_v2.png', 1, 5, true),
+  owl('mg02_warn', 'MG02-D_hulotte-averses_avertissement_4_v2.png', 1, 6),
+  owl('mg02_act', 'MG02-E_hulotte-averses_ebroue-envol-pique_6_v2_plus-petite.png', 1.6, 10),
+  owl('mg02_appease', 'MG02-I_hulotte-averses_apaisement_4_v2.png', 1, 4),
+  moth('mg03_idle', 'MG03-B_phalene-fougeres_attente_4_v2.png', 1, 5, true),
+  moth('mg03_warn', 'MG03-D_phalene-fougeres_avertissement_4_v2.png', 1, 6),
+  moth('mg03_act', 'MG03-E_phalene-fougeres_battement-pique_6_v2_plus-petite.png', 1.4, 10),
+  moth('mg03_appease', 'MG03-I_phalene-fougeres_apaisement_4_v2.png', 1, 4),
+  bat('mg05_idle', [0, 1, 2, 3], 6, true),
+  bat('mg05_warn', [4, 5, 6, 7], 6),
+  bat('mg05_act', [8, 9, 10, 11, 12, 13], 10),
+  bat('mg05_appease', [14, 15, 16, 17], 4),
+  lucy('mg06_idle', 'MG06-B_grande-luciole-ombre_attente_4_v2.png', 1, 8, true, { alphaFloor: 128 }),
+  lucy('mg06_warn', 'MG06-D_grande-luciole-ombre_avertissement_4_v2_halo-a-couper.png', 1, 6, false, { alphaFloor: 128 }),
+  lucy('mg06_act', 'MG06-E_grande-luciole-ombre_charge_6_v2_halo-a-couper_plus-petite.png', 1.55, 10, false, { alphaFloor: 128 }),
+  lucy('mg06_appease', 'MG06-I_grande-luciole-ombre_apaisement_4_v2.png', 1, 4, false, { alphaFloor: 128 }),
+  kite('mg08_idle', 'MG08-B_cerf-volant-orage_attente-de-face_4_v2_violet-a-reteinter.png', 1, 5, true),
+  kite('mg08_warn', 'MG08-D_cerf-volant-orage_avertissement-de-face_4_v2_plus-petite_violet-a-reteinter.png', 1.45, 6),
+  kite('mg08_act', 'MG08-E_cerf-volant-orage_derive-pique-de-face_4_v2_queues-qui-se-chevauchent_violet-a-reteinter.png', 1 / 1.13, 8),
+  kite('mg08_appease', 'MG08-I_cerf-volant-orage_apaisement-de-face_4_v2_plus-petite_violet-a-reteinter.png', 1.45, 4),
+  weaver('mg09_idle', 'MG09-B_araignee-tisseuse_attente_6_v2.png', 1, 6, true),
+  weaver('mg09_warn', 'MG09-D_araignee-tisseuse_avertissement_4_v2.png', 1 / 1.31, 6, false, { dx: 6 }),
+  weaver('mg09_act', 'MG09-E_araignee-tisseuse_tisse-bondit_6_v2_plus-petite.png', 2.15, 10, false, { grid: [6, 1], dx: 3 }),
+  weaver('mg09_appease', 'MG09-I_araignee-tisseuse_apaisement_4_v2.png', 1.34, 4, false, { dx: 5 }),
+  // Portrait du cerf-volant : reteint comme ses planches, d'où une planche d'une seule case prise en entier (les images
+  // simples ne se reteignent pas). Même fichier et même lot que les autres portraits (`shared/ui/`, `dom`).
+  { key: 'mg08_portrait', src: EN + 'MG08-J_cerf-volant-orage_portrait_v2_violet-a-reteinter.png', out: 'shared/ui/mg08_portrait',
+    grid: [1, 1], cellCut: true, anchor: 'grid', cell: [384, 420], recolor: KITE_BLUE, pack: 'dom', meta: {} },
+);
+IMAGES.push(
+  { key: 'mg02_portrait', src: EN + 'MG02-J_hulotte-averses_portrait_v2.png', height: 420, pack: 'dom', out: 'shared/ui/mg02_portrait' },
+  { key: 'mg03_portrait', src: EN + 'MG03-J_phalene-fougeres_portrait_v2.png', height: 420, pack: 'dom', out: 'shared/ui/mg03_portrait' },
+  { key: 'mg05_portrait', src: EN + 'MG05-J_chauve-souris-quartz_portrait_v2.png', height: 420, pack: 'dom', out: 'shared/ui/mg05_portrait' },
+  { key: 'mg06_portrait', src: EN + 'MG06-J_grande-luciole-ombre_portrait_v2.png', height: 420, pack: 'dom', out: 'shared/ui/mg06_portrait' },
+  { key: 'mg09_portrait', src: EN + 'MG09-J_araignee-tisseuse_portrait_v2.png', height: 420, pack: 'dom', out: 'shared/ui/mg09_portrait' },
+);

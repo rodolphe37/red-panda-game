@@ -3,7 +3,7 @@
 // difficulté, raccords, emplacements) et le parcours du robot de contrôle (`tools/robot/robot.js`), écrit en même
 // temps que lui : ce qu'un joueur fait à cet endroit, avec les seules touches du jeu.
 import { LevelBuilder } from '../builder';
-import { TILE, type EntityDef, type EntityType, type LevelData, type PlanStep } from '../types';
+import { DOOR, EMPTY, SOLID, TILE, type EntityDef, type EntityType, type LevelData, type PlanStep, type WardenSpecies } from '../types';
 
 export type Fiche = {
   /** Mondes où le tronçon peut servir. */
@@ -20,8 +20,9 @@ export type Fiche = {
   calm?: boolean;
 };
 
-/** Réglages d'un tronçon, figés par le tirage : `frag` pose son fragment, `n` répète son motif, `hard` le durcit. */
-export type Opts = { frag?: boolean; n?: number; hard?: boolean; foe?: EntityType };
+/** Réglages d'un tronçon, figés par le tirage : `frag` pose son fragment, `n` répète son motif, `hard` le durcit ;
+ * `plain` : la salle secrète garde son coffre, mais il donne des lucioles (passage d'un niveau du chapitre 1, `lengthen`). */
+export type Opts = { frag?: boolean; n?: number; hard?: boolean; foe?: EntityType; plain?: boolean; warden?: WardenSpecies };
 
 export type Chunk = {
   id: string;
@@ -32,7 +33,7 @@ export type Chunk = {
 };
 
 type Shared = { frags: number };
-type JumpOpts = { glide?: boolean; for?: PlanStep['for'] };
+type JumpOpts = { glide?: boolean; for?: PlanStep['for']; via?: number };
 
 /** Un tronçon en cours de pose : mêmes gestes que `LevelBuilder`, en colonnes comptées depuis le début du tronçon. */
 export class Section {
@@ -77,7 +78,9 @@ export class Section {
   checkpoint(col: number, y = this.G) { return this.add('checkpoint', col, y); }
   /** Fragment : son numéro (0 à 2) suit l'ordre de pose dans le niveau. */
   fragment(col: number, y: number) { return this.add('fragment', col, y, { index: this.shared.frags++ }); }
-  chest(col: number, y: number) { return this.add('chest', col, y, { reward: 'fragment', index: this.shared.frags++ }); }
+  chest(col: number, y: number, plain = false) {
+    return plain ? this.add('chest', col, y, { reward: 'fireflies' }) : this.add('chest', col, y, { reward: 'fragment', index: this.shared.frags++ });
+  }
 
   // ── Parcours du robot : ce que fait un joueur, dans l'ordre ──
   private step(st: PlanStep) { this.b.plan.push(this.optional ? { ...st, opt: true } : st); }
@@ -88,7 +91,7 @@ export class Section {
   /** Marcher jusqu'à la colonne et s'y arrêter. */
   stop(col: number) { this.step({ do: 'stop', x: this.x(col) }); }
   /** Sauter de la colonne `col` et retomber à la colonne `to` ; `glide` : en planant ; `for` : attendre d'abord. */
-  jump(col: number, to: number, o: JumpOpts = {}) { this.step({ do: 'jump', x: this.x(col), to: this.x(to), ...o }); }
+  jump(col: number, to: number, o: JumpOpts = {}) { this.step({ do: 'jump', x: this.x(col), to: this.x(to), ...o, ...(o.via != null ? { via: this.x(o.via) } : {}) }); }
   /** Lanterne à la colonne (le robot attend qu'elle soit rechargée). */
   pulse(col: number) { this.step({ do: 'pulse', x: this.x(col) }); }
   /** Coffre à la colonne : s'arrêter devant et l'ouvrir. */
@@ -97,6 +100,23 @@ export class Section {
   bounce(col: number, to: number) { this.step({ do: 'bounce', x: this.x(col), to: this.x(to) }); }
   /** Courant ascendant : sauter dedans à la colonne `col`, monter en planant jusqu'à la hauteur `y`, sortir vers `to`. */
   rise(col: number, wind: number, y: number, to: number) { this.step({ do: 'rise', x: this.x(col), y, to: this.x(to), t: this.x(wind) }); }
+}
+
+/** Largeur de la clairière d'un gardien de passage. */
+export const CLEARING_W = 24;
+
+/**
+ * Clairière d'un gardien de passage (`scenes/Warden.ts`) : une balise à l'entrée, quinze cases où il attaque, le voile qui
+ * la ferme (quatre cases `DOOR` au-dessus du sol, plus haut que le saut du panda), des lucioles dorées derrière.
+ * `floor` pose le sol du monde (terre, ou planchers du village). Le robot traverse : il esquive, puis calme le gardien.
+ */
+export function clearing(s: Section, species: WardenSpecies, floor: (c0: number, c1: number) => void) {
+  floor(0, CLEARING_W - 1);
+  s.checkpoint(2.5);
+  s.add('warden', species === 'mg09' ? 15 : 14, s.G, { species, minX: s.x(5), maxX: s.x(20) });
+  s.block(20, 20, 6, 9, DOOR);
+  s.fireflies(21, 23, s.G - 30, 'gold');
+  s.go(CLEARING_W - 1);
 }
 
 /** Largeur totale et pose bout à bout : un niveau de 14 lignes, sol à la ligne 10, dans le décor `theme` (grottes par défaut). */
@@ -116,4 +136,116 @@ export function assemble(
   if (shared.frags !== 3) throw new Error(`${id} : ${shared.frags} fragments posés, il en faut 3`);
   b.dress(seed);
   return b.build();
+}
+
+/**
+ * Allonge un niveau fait main (chapitre 1) : chaque passage `[colonne, tronçons]` est posé à cette colonne du niveau
+ * d'origine, dont la suite glisse d'autant vers la droite, intacte. Un passage se pose sur un sol plat de la ligne 10,
+ * entre deux colonnes où rien ne déborde de l'une à l'autre (plateforme, eau, patrouille, trajet d'une plateforme mobile,
+ * zone sombre) ; il n'a ni entrée, ni portail, ni fragment : ceux du niveau restent les siens. Son décor est tiré à part
+ * (`seed`), ses objets reçoivent des identifiants neufs. Le parcours du robot ne couvre que les passages (`segments`).
+ */
+export function lengthen(lv: LevelData, inserts: [number, [Chunk, Opts?][]][], seed: number): LevelData {
+  // De droite à gauche : les colonnes d'origine des passages suivants restent justes.
+  const sorted = [...inserts].sort((a, b) => b[0] - a[0]);
+  let out = lv;
+  sorted.forEach(([col, parts], k) => { out = splice(out, col, parts, seed + 7 * k); });
+  return out;
+}
+
+function splice(lv: LevelData, col: number, parts: [Chunk, Opts?][], seed: number): LevelData {
+  const W = parts.reduce((n, [ch, o]) => n + ch.width(o ?? {}), 0);
+  const X = col * TILE, DX = W * TILE;
+  const fail = (why: string) => { throw new Error(`${lv.id} : passage à la colonne ${col} impossible, ${why}`); };
+  // 1. Le raccord : un sol plat (ligne 8 à 11), rien au-dessus sur six lignes, des deux côtés de la coupure. Le passage,
+  // dessiné au sol de la ligne 10, est posé à cette hauteur.
+  const at = (c: number, r: number) => lv.grid[r * lv.cols + c];
+  let row = -1;
+  for (let r = 8; r <= 11; r++) if (at(col, r) === SOLID && at(col, r - 1) === EMPTY) { row = r; break; }
+  if (row < 0) fail('pas de sol entre les lignes 8 et 11');
+  for (const c of [col - 2, col - 1, col, col + 1]) {
+    if (at(c, row) !== SOLID) fail(`pas de sol à la ligne ${row} en colonne ${c}`);
+    for (let r = row - 6; r < row; r++) if (at(c, r) !== EMPTY) fail(`colonne ${c} encombrée à la ligne ${r}`);
+  }
+  for (const p of lv.platforms) if (p.x < X && p.x + p.w > X) fail('une plateforme passe par-dessus');
+  for (const s of lv.shades) if (s.x < X && s.x + s.w > X) fail('une zone sombre passe par-dessus');
+  for (const e of lv.entities) {
+    if (e.type === 'decor' || e.type === 'animal') continue;
+    const lo = Math.min(e.x, e.minX ?? e.x, e.type === 'mover' ? e.x + Math.min(0, e.dx ?? 0) : e.x);
+    let hi = Math.max(e.x, e.maxX ?? e.x, e.type === 'mover' ? e.x + Math.max(0, e.dx ?? 0) : e.x);
+    if (e.type === 'water') hi = e.x + (e.w ?? 0);
+    if (lo < X && hi >= X) fail(`${e.id} passe d'un côté à l'autre`);
+  }
+
+  // 2. Le passage, construit à part avec le décor du niveau, au sol de la ligne 10.
+  const b = new LevelBuilder(lv.id, lv.name, W, lv.rows);
+  b.theme = lv.theme;
+  b.mood = lv.mood;
+  const shared: Shared = { frags: 0 };
+  let c = 0;
+  for (const [ch, o] of parts) {
+    ch.build(new Section(b, c, shared), o ?? {});
+    c += ch.width(o ?? {});
+  }
+  if (shared.frags) fail('un tronçon y pose un fragment');
+  if (b.entities.some(e => e.type === 'exit')) fail('un tronçon y pose un portail');
+  b.dress(seed);
+  // Puis glissé à la hauteur du sol du raccord : `dr` lignes plus bas (plus haut si négatif). Le bas du niveau se
+  // remplit comme la dernière ligne du passage (sol plein, vide ou eau jusqu'en bas), le haut comme la première.
+  const dr = row - 10, DY = dr * TILE;
+  // Plus bas, les dernières lignes du passage sortent du niveau : une salle creusée sous le sol n'y aurait plus de fond.
+  if (dr > 0 && b.shades.some(s => s.y + s.h > (lv.rows - dr) * TILE)) fail(`le sol y est ${dr} ligne(s) plus bas : une salle sous le sol sortirait du niveau`);
+  const src = (r: number) => Math.min(lv.rows - 1, Math.max(0, r - dr));
+
+  // 3. La grille : la gauche, le passage, la droite.
+  const cols = lv.cols + W;
+  const grid = new Uint8Array(cols * lv.rows);
+  for (let r = 0; r < lv.rows; r++) {
+    grid.set(lv.grid.subarray(r * lv.cols, r * lv.cols + col), r * cols);
+    grid.set(b.grid.subarray(src(r) * W, (src(r) + 1) * W), r * cols + col);
+    grid.set(lv.grid.subarray(r * lv.cols + col, (r + 1) * lv.cols), r * cols + col + W);
+  }
+
+  // 4. Ce qui suit la coupure glisse ; les objets du passage prennent des numéros après ceux du niveau.
+  const right = (x: number) => x >= X;
+  const sx = (x: number) => (right(x) ? x + DX : x);
+  const moved = lv.entities.map(e => (right(e.x) ? { ...e, x: e.x + DX, ...(e.minX != null ? { minX: e.minX + DX } : {}), ...(e.maxX != null ? { maxX: e.maxX + DX } : {}) } : e));
+  const last: Record<string, number> = {};
+  for (const e of lv.entities) {
+    const m = /-(\d+)$/.exec(e.id);
+    if (m) last[e.type] = Math.max(last[e.type] ?? 0, Number(m[1]));
+  }
+  const ids = new Map<string, string>();
+  for (const e of b.entities) {
+    const n = (last[e.type] = (last[e.type] ?? 0) + 1);
+    ids.set(e.id, `${e.type}-${String(n).padStart(3, '0')}`);
+  }
+  const added = b.entities.map(e => ({
+    ...e, id: ids.get(e.id)!, x: e.x + X, y: e.y + DY,
+    ...(e.minX != null ? { minX: e.minX + X } : {}), ...(e.maxX != null ? { maxX: e.maxX + X } : {}),
+    ...(e.target != null ? { target: ids.get(e.target) ?? e.target } : {}),
+    // L'eau et les courants vont jusqu'au bas du niveau.
+    ...((e.type === 'water' || e.type === 'wind') && e.h != null ? { h: e.h - (e.type === 'water' ? DY : 0) } : {}),
+  }));
+  const shift = (st: PlanStep): PlanStep => ({ ...st, x: sx(st.x), ...(st.to != null ? { to: sx(st.to) } : {}), ...(st.t != null ? { t: sx(st.t) } : {}), ...(st.via != null ? { via: sx(st.via) } : {}) });
+  const offset = (st: PlanStep): PlanStep => ({
+    ...st, x: st.x + X, ...(st.to != null ? { to: st.to + X } : {}), ...(st.t != null ? { t: st.t + X } : {}),
+    ...(st.via != null ? { via: st.via + X } : {}), ...(st.y != null ? { y: st.y + DY } : {}),
+  });
+  const plan = (lv.plan ?? []).map(shift);
+  const k = plan.findIndex(st => st.x >= X + DX);
+  plan.splice(k < 0 ? plan.length : k, 0, ...b.plan.map(offset));
+  const segments = (lv.segments ?? []).map(s => ({ x0: sx(s.x0), x1: sx(s.x1) }));
+  segments.push({ x0: X, x1: X + DX });
+  segments.sort((a, b2) => a.x0 - b2.x0);
+
+  return {
+    ...lv, cols, grid,
+    platforms: [...lv.platforms.map(p => ({ ...p, x: sx(p.x) })), ...b.platforms.map(p => ({ ...p, x: p.x + X, y: p.y + DY }))],
+    entities: [...moved, ...added],
+    spawn: { ...lv.spawn, x: sx(lv.spawn.x) },
+    shades: [...lv.shades.map(s => ({ ...s, x: sx(s.x) })), ...b.shades.map(s => ({ ...s, x: s.x + X, y: s.y + DY }))],
+    ...(lv.lessons ? { lessons: lv.lessons.map(l => ({ ...l, x0: sx(l.x0), x1: sx(l.x1) })) } : {}),
+    plan, segments,
+  };
 }

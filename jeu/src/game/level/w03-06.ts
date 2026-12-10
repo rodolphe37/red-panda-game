@@ -6,6 +6,8 @@
 // grenier 2 : caisse sous l'étagère du fragment 2, poussée vers la sortie haute → balise, échelle → grenier 3 : échelle vers la soupente
 // (coffre du fragment 3), placard du levier, herse → portail.
 import { LevelBuilder } from './builder';
+import { balise, ballotins, grenier, oiseaux, planches, pontsCordes, poupons, scarabees, trouees } from './chunks/village';
+import { lengthen } from './chunks/kit';
 import { TILE } from './types';
 
 export function buildW0306() {
@@ -89,5 +91,10 @@ export function buildW0306() {
     b.add('decor', col * TILE, top(0) - 12, { sheet: 'vg_fg', frame, layer: 'front', scale });
   }
   b.dress(30306);
-  return b.build();
+  // Allongé (0.58.0) : deux passages en tronçons, chacun fini par une balise, posés juste après une balise du
+  // niveau d'origine (ou à son début), qui glisse intacte vers la droite. Le robot joue chaque passage.
+  return lengthen(b.build(), [
+    [38, [[grenier, { plain: true }], [balise], [ballotins], [oiseaux], [balise], [planches], [balise]]],
+    [118, [[scarabees, { n: 2 }], [balise], [poupons, { n: 2 }], [pontsCordes], [balise], [trouees], [balise]]],
+  ], 3067);
 }

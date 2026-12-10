@@ -7,6 +7,8 @@
 // fragment 2 entre deux stalactites → balise → salle secrète ouverte par une stalactite → premier crabe-géode → portail.
 // Plafonds : assez hauts pour sauter partout sauf dans la voûte aux pointes (une marge d'au moins 40 u au-dessus du saut).
 import { LevelBuilder } from './builder';
+import { balise, dalles, eclats, lumis, pointes, salleSecrete, stalactites } from './chunks/caves';
+import { lengthen } from './chunks/kit';
 import { BREAKABLE, TILE } from './types';
 
 export function buildW0202() {
@@ -111,5 +113,10 @@ export function buildW0202() {
   b.add('exit', 147 * TILE, top(9));
 
   b.dress(20202);
-  return b.build();
+  // Allongé (0.58.0) : deux passages en tronçons, chacun fini par une balise, posés juste après une balise du
+  // niveau d'origine (ou à son début), qui glisse intacte vers la droite. Le robot joue chaque passage.
+  return lengthen(b.build(), [
+    [42, [[stalactites], [balise], [dalles], [eclats], [balise], [pointes], [balise]]],
+    [90, [[stalactites, { foe: 'crab' }], [balise], [salleSecrete, { plain: true }], [lumis], [balise], [eclats], [balise]]],
+  ], 2027);
 }

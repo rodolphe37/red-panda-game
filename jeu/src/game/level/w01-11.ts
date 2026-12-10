@@ -6,7 +6,7 @@
 // planches en escalier → balise → planches au-dessus d'un corbeau → un corbeau dans son pré → balise → rondins sur la
 // mare → corbeau au bord d'une trouée → terrier secret (fragment 2) → balise → plateformes lumineuses (fragment 3) →
 // portail.
-import { balise, corbeaux, corbeauVide, entree, herissons, lumis, planches, rondins, sortie, terrier, trouees } from './chunks/forest';
+import { balise, branchotins, buttes, corbeauVide, corbeaux, entree, escargots, fleur, herissons, lumis, planches, radeau, roncebulles, rondins, sortie, terrier, trouees } from './chunks/forest';
 import { assemble, type Chunk } from './chunks/kit';
 
 /** Planche au-dessus d'un hérisson : il fonce dessous sans pouvoir atteindre le panda, qui le regarde faire. */
@@ -52,12 +52,29 @@ export const buildW0111 = () => assemble('w01-11', 'Le sentier des bogues', 2011
   [trouees, { frag: true }],
   [planches],
   [balise],
+  [roncebulles],
+  [buttes],
+  [balise],
+  [herissons],
+  [escargots],
+  [balise],
   [pontCorbeau],
   [corbeaux],
   [balise],
   [rondins],
+  [fleur],
+  [balise],
+  [corbeaux],
+  [radeau],
+  [balise],
   [corbeauVide],
   [terrier],
+  [balise],
+  [branchotins],
+  [herissons, { n: 2 }],
+  [balise],
+  [buttes],
+  [corbeaux],
   [balise],
   [lumis, { frag: true }],
   [sortie],

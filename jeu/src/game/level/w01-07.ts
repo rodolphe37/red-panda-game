@@ -7,6 +7,8 @@
 // Repères : un saut monte de 97 u ; une fleur renvoie à 203 u (un peu plus de 4 tuiles) ; Saut tenu ou appuyé en la touchant
 // (ou dans les 0,2 s qui suivent), à 307 u (6 tuiles). En plané, le panda tombe de 100 u/s et avance de 220 u/s, 1,5 s au plus.
 import { LevelBuilder } from './builder';
+import { balise, branchotins, courant, escargots, fleur, roncebulles, rondins } from './chunks/forest';
+import { lengthen } from './chunks/kit';
 import { TILE } from './types';
 
 export function buildW0107() {
@@ -113,5 +115,10 @@ export function buildW0107() {
   b.add('exit', 145 * TILE, S6);
 
   b.dress(707);
-  return b.build();
+  // Allongé (0.58.0) : deux passages en tronçons, chacun fini par une balise, posés juste après une balise du
+  // niveau d'origine (ou à son début), qui glisse intacte vers la droite. Le robot joue chaque passage.
+  return lengthen(b.build(), [
+    [75, [[fleur], [balise], [escargots, { n: 2 }], [fleur], [balise], [rondins], [balise]]],
+    [128, [[courant], [balise], [fleur], [roncebulles], [balise], [branchotins], [balise]]],
+  ], 1077);
 }

@@ -3,7 +3,7 @@
 // terrier secret quitte le début du niveau pour le milieu, les plateformes lumineuses rendent leur fragment, et la
 // dernière épreuve est « la lisière », la combinaison la plus dure du chapitre, juste après une balise : une trouée
 // et le fragment 3 au-dessus du vide, le pré d'un corbeau à la retombée, puis un hérisson qui attend plus loin.
-import { balise, corbeaux, corbeauVide, courant, entree, garde, herissons, lumis, sortie, terrier, trouees } from './chunks/forest';
+import { balise, branchotins, buttes, corbeauVide, corbeaux, courant, entree, escargots, fleur, garde, herissons, lumis, radeau, roncebulles, rondins, sortie, terrier, trouees, gardien } from './chunks/forest';
 import { assemble, type Chunk } from './chunks/kit';
 
 const lisiere: Chunk = {
@@ -26,17 +26,40 @@ export const buildW0119 = () => assemble('w01-19', 'La dernière clairière', 20
   [entree],
   [trouees, { frag: true }],
   [balise],
+  [roncebulles, { n: 2 }],
+  [balise],
+  [fleur],
+  [herissons],
+  [balise],
   [corbeauVide],
   [balise],
   [herissons, { n: 2 }],
+  [balise],
+  [radeau],
+  [corbeaux],
+  [gardien, { warden: 'mg02' }],
+  [escargots, { n: 2 }],
+  [buttes],
   [balise],
   [terrier],
   [balise],
   [lumis],
   [balise],
-  [courant],
+  [garde],
+  [rondins],
   [balise],
+  [corbeauVide],
+  [branchotins, { n: 2 }],
+  [balise],
+  [courant],
+  [gardien, { warden: 'mg03' }],
   [corbeaux, { n: 2 }],
+  [balise],
+  [fleur],
+  [herissons, { n: 2 }],
+  [balise],
+  [lumis],
+  [corbeaux],
   [balise],
   [garde],
   [balise],

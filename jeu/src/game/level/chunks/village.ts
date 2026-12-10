@@ -5,7 +5,7 @@
 // qu'il est en l'air) et l'araignée de laiton (pendue à son fil sous une poutre, elle descend sur qui s'arrête sous elle) ;
 // le reste reprend le chapitre 1 (ponts de cordes, nacelles, planches, greniers secrets) dans d'autres agencements.
 import { SECRET } from '../types';
-import type { Chunk, Section } from './kit';
+import { CLEARING_W, clearing, type Chunk, type Section } from './kit';
 
 const VILLAGE = [3];
 
@@ -273,14 +273,14 @@ export const grenier: Chunk = {
   id: 'grenier',
   fiche: { worlds: VILLAGE, mechanics: ['secret', 'lanterne'], difficulty: 2, in: 10, out: 10, slots: ['secret', 'fireflies'] },
   width: () => 14,
-  build(s) {
+  build(s, o) {
     s.block(0, 13, 10, 13);
     for (const c of [6, 7, 8]) s.set(c, 10, SECRET);
     s.clear(2, 12, 11, 12);
     s.shade(2, 12, 11, 12);
     s.plank(5.6, 1.2, s.top(13) - 34);
     s.plank(7.3, 1.2, s.top(11) + 2);
-    s.chest(3.5, s.top(13));
+    s.chest(3.5, s.top(13), o.plain);
     s.fireflies(9, 11, s.top(13) - 30);
     s.opt(() => {
       s.pulse(7.5);
@@ -293,8 +293,94 @@ export const grenier: Chunk = {
   },
 };
 
+/**
+ * Scarabées de cuivre (chapitre 1) : un ou deux, qui filent d'un bout à l'autre de leur plancher et marquent une pause à
+ * chaque bout. On les saute quand ils viennent vers soi. Des lucioles au-dessus de leur chemin.
+ */
+export const scarabees: Chunk = {
+  id: 'scarabees',
+  fiche: { worlds: VILLAGE, mechanics: ['scarabée'], difficulty: 1, in: 10, out: 10, slots: ['fireflies'] },
+  width: o => 4 + 9 * (o.n ?? 1),
+  build(s, o) {
+    const n = o.n ?? 1, w = 4 + 9 * n;
+    deck(s, 0, w - 1);
+    for (let i = 0; i < n; i++) {
+      const c = 2 + 9 * i;
+      s.foe('beetle', c + 5, c + 2, c + 7.5);
+      s.arc(c + 3, c + 7, s.G - 60, 40);
+    }
+    s.go(w - 0.5);
+  },
+};
+
+/**
+ * Poupons-poulies (chapitre 1) : un ou deux, pendus à leur corde sous une poutre au-dessus du plancher. Ils descendent
+ * se balancer au ras des planches puis remontent : on passe dessous quand ils sont en haut, sans s'arrêter.
+ */
+export const poupons: Chunk = {
+  id: 'poupons',
+  fiche: { worlds: VILLAGE, mechanics: ['poupon-poulie'], difficulty: 2, in: 10, out: 10, slots: ['fireflies'] },
+  width: o => 5 + 8 * (o.n ?? 1),
+  build(s, o) {
+    const n = o.n ?? 1, w = 5 + 8 * n;
+    deck(s, 0, w - 1);
+    for (let i = 0; i < n; i++) {
+      const c = 6 + 8 * i;
+      s.block(c - 1, c + 1, 4, 4);
+      s.add('puppet', c + 0.5, s.G, { minX: s.x(c + 0.5), maxX: s.x(c + 0.5), h: s.G - s.top(5), phase: (i * 0.45) % 1 });
+      s.fireflies(c - 3, c - 2, s.G - 30);
+    }
+    s.go(w - 0.5);
+  },
+};
+
+/** Oiseaux de papier (chapitre 1) : un ou deux, en navette à hauteur de tête ; on se baisse quand ils passent. */
+export const oiseaux: Chunk = {
+  id: 'oiseaux',
+  fiche: { worlds: VILLAGE, mechanics: ['oiseau de papier', 'accroupi'], difficulty: 2, in: 10, out: 10, slots: ['fireflies'] },
+  width: o => 4 + 10 * (o.n ?? 1),
+  build(s, o) {
+    const n = o.n ?? 1, w = 4 + 10 * n;
+    deck(s, 0, w - 1);
+    for (let i = 0; i < n; i++) {
+      const c = 2 + 10 * i;
+      s.foe('paperbird', c + 4, c + 1.5, c + 8);
+      s.fireflies(c + 3, c + 6, s.G - 16);
+    }
+    s.go(w - 0.5);
+  },
+};
+
+/**
+ * Ballotins de vent (chapitre 1) : un ou deux, chacun au bout d'un plancher, tourné vers le panda qui arrive. Il se gonfle
+ * et souffle : accroupi, on tient ; quand il se repose, on le saute.
+ */
+export const ballotins: Chunk = {
+  id: 'ballotins',
+  fiche: { worlds: VILLAGE, mechanics: ['ballotin de vent', 'accroupi'], difficulty: 2, in: 10, out: 10, slots: ['fireflies'] },
+  width: o => 4 + 10 * (o.n ?? 1),
+  build(s, o) {
+    const n = o.n ?? 1, w = 4 + 10 * n;
+    deck(s, 0, w - 1);
+    for (let i = 0; i < n; i++) {
+      const c = 2 + 10 * i;
+      s.add('windbag', c + 7, s.G);
+      s.fireflies(c + 2, c + 4, s.G - 30);
+    }
+    s.go(w - 0.5);
+  },
+};
+
 /** Tous les tronçons du village, pour le générateur (`npm run niveaux`). */
+/** Clairière d'un gardien de passage (`clearing`) : `warden` donne l'espèce, mg08 par défaut. */
+export const gardien: Chunk = {
+  id: 'gardien',
+  fiche: { worlds: VILLAGE, mechanics: ['gardien de passage', 'lanterne'], difficulty: 3, in: 10, out: 10, slots: ['fireflies'] },
+  width: () => CLEARING_W,
+  build(s, o) { clearing(s, o.warden ?? 'mg08', (a, b) => deck(s, a, b)); },
+};
+
 export const VILLAGE_CHUNKS: Chunk[] = [
   entree, balise, sortie, ecureuils, araignees, ecureuilEtroit, araigneeTrouee, garde, branchotins, pontsCordes, trouees,
-  planches, lumis, nacelle, grenier,
+  planches, lumis, nacelle, grenier, scarabees, poupons, oiseaux, ballotins, gardien,
 ];

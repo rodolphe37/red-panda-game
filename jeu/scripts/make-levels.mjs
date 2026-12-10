@@ -34,6 +34,9 @@ const CAVES = {
   crabes: [{ o: {}, d: 0 }],
   eclats: [{ o: {}, d: 0 }, { o: { n: 2 }, d: 1 }],
   dalles: [{ o: {}, d: 0 }],
+  pointes: [{ o: {}, d: 0 }],
+  // Gardien de passage (0.58.0) : la grande luciole d'ombre, imposée en W02-17 (la chauve-souris est dans les niveaux faits main).
+  gardien: [{ o: { warden: 'mg06' }, d: 0 }],
 };
 const SETS = {
   caves: {
@@ -57,6 +60,12 @@ const SETS = {
       planches: [{ o: {}, d: 0 }],
       radeau: [{ o: {}, d: 0 }],
       terrier: [{ o: {}, d: 0 }],
+      roncebulles: [{ o: {}, d: 0 }, { o: { n: 2 }, d: 1 }],
+      escargots: [{ o: {}, d: 0 }, { o: { n: 2 }, d: 1 }],
+      buttes: [{ o: {}, d: 0 }],
+      fleur: [{ o: {}, d: 0 }],
+      // Gardien de passage (0.58.0) : la phalène des fougères, imposée en W01-17.
+      gardien: [{ o: { warden: 'mg03' }, d: 0 }],
     },
   },
   village: {
@@ -75,6 +84,12 @@ const SETS = {
       lumis: [{ o: {}, d: 0 }],
       nacelle: [{ o: {}, d: 0 }],
       grenier: [{ o: {}, d: 0 }],
+      scarabees: [{ o: {}, d: 0 }, { o: { n: 2 }, d: 1 }],
+      poupons: [{ o: {}, d: 0 }, { o: { n: 2 }, d: 1 }],
+      oiseaux: [{ o: {}, d: 0 }, { o: { n: 2 }, d: 1 }],
+      ballotins: [{ o: {}, d: 0 }, { o: { n: 2 }, d: 1 }],
+      // Gardien de passage (0.58.0) : l'araignée tisseuse, imposée en W03-17.
+      gardien: [{ o: { warden: 'mg09' }, d: 0 }],
     },
   },
 };
@@ -88,56 +103,56 @@ const CHAPITRES = [
   {
     file: 'w01', world: 1, chapter: 2, mood: 'dusk', set: 'forest',
     levels: [
-      { id: 'w01-12', rank: 12, name: 'Les châtaigniers du soir', trials: 6, cap: 3, essai: 0,
-        must: ['herissons', 'corbeaux'], pool: ['rondins', 'trouees', 'lumis', 'planches', 'branchotins', 'radeau'] },
-      { id: 'w01-13', rank: 13, name: 'La mare aux corbeaux', trials: 7, cap: 3, essai: 0,
-        must: ['corbeaux', 'radeau', 'herissons'], pool: ['rondins', 'lumis', 'trouees', 'corbeauVide', 'planches', 'branchotins'] },
-      { id: 'w01-14', rank: 14, name: 'Les buttes hérissées', trials: 7, cap: 4, essai: 0,
-        must: ['herissons', 'herissons', 'corbeauVide'], pool: ['trouees', 'courant', 'planches', 'lumis', 'branchotins', 'rondins'] },
-      { id: 'w01-16', rank: 16, name: 'Le vent des souches', trials: 7, cap: 4, essai: 0,
-        must: ['courant', 'corbeaux', 'herissons'], pool: ['trouees', 'lumis', 'rondins', 'radeau', 'corbeauVide', 'branchotins', 'planches'] },
-      { id: 'w01-17', rank: 17, name: 'Le gué des lucioles', trials: 8, cap: 5, essai: 0,
-        must: ['lumis', 'garde', 'corbeauVide'], pool: ['rondins', 'radeau', 'herissons', 'courant', 'trouees', 'branchotins', 'corbeaux'] },
-      { id: 'w01-18', rank: 18, name: 'Le bois des sentinelles', trials: 8, cap: 5, essai: 0,
-        must: ['garde', 'herissons', 'corbeaux', 'branchotins'], pool: ['courant', 'lumis', 'trouees', 'rondins', 'corbeauVide', 'planches'] },
-      { id: 'w01-19', rank: 19, name: 'La dernière clairière', trials: 8, cap: 5, essai: 0, draft: true,
-        must: ['garde', 'corbeauVide', 'herissons', 'courant', 'lumis', 'corbeaux'], pool: ['branchotins', 'trouees', 'rondins', 'radeau'] },
+      { id: 'w01-12', rank: 12, name: 'Les châtaigniers du soir', trials: 12, cap: 3, essai: 0,
+        must: ['herissons', 'corbeaux'], pool: ['rondins', 'trouees', 'lumis', 'planches', 'branchotins', 'radeau', 'roncebulles', 'buttes'] },
+      { id: 'w01-13', rank: 13, name: 'La mare aux corbeaux', trials: 14, cap: 3, essai: 0,
+        must: ['corbeaux', 'radeau', 'herissons'], pool: ['rondins', 'lumis', 'trouees', 'corbeauVide', 'planches', 'branchotins', 'escargots', 'fleur'] },
+      { id: 'w01-14', rank: 14, name: 'Les buttes hérissées', trials: 14, cap: 4, essai: 0,
+        must: ['herissons', 'herissons', 'corbeauVide'], pool: ['trouees', 'courant', 'planches', 'lumis', 'branchotins', 'rondins', 'roncebulles', 'fleur'] },
+      { id: 'w01-16', rank: 16, name: 'Le vent des souches', trials: 14, cap: 4, essai: 0,
+        must: ['courant', 'corbeaux', 'herissons'], pool: ['trouees', 'lumis', 'rondins', 'radeau', 'corbeauVide', 'branchotins', 'planches', 'escargots', 'buttes'] },
+      { id: 'w01-17', rank: 17, name: 'Le gué des lucioles', trials: 16, cap: 5, essai: 0,
+        must: ['lumis', 'garde', 'corbeauVide', 'gardien'], pool: ['rondins', 'radeau', 'herissons', 'courant', 'trouees', 'branchotins', 'corbeaux', 'fleur', 'roncebulles'] },
+      { id: 'w01-18', rank: 18, name: 'Le bois des sentinelles', trials: 16, cap: 5, essai: 0,
+        must: ['garde', 'herissons', 'corbeaux', 'branchotins'], pool: ['courant', 'lumis', 'trouees', 'rondins', 'corbeauVide', 'planches', 'escargots', 'fleur'] },
+      { id: 'w01-19', rank: 19, name: 'La dernière clairière', trials: 16, cap: 5, essai: 0, draft: true,
+        must: ['garde', 'corbeauVide', 'herissons', 'courant', 'lumis', 'corbeaux'], pool: ['branchotins', 'trouees', 'rondins', 'radeau', 'roncebulles', 'fleur'] },
     ],
   },
   {
     file: 'w02', world: 2, chapter: 2, mood: 'dusk', set: 'caves',
     levels: [
-      { id: 'w02-12', rank: 62, name: 'Les galeries creusées', trials: 6, cap: 3, essai: 0,
-        must: ['limaces', 'taupes'], pool: ['falaise', 'stalactites', 'toupies', 'dalles', 'lac', 'pontPrisme', 'eclats'] },
-      { id: 'w02-13', rank: 63, name: 'Le lac au crépuscule', trials: 7, cap: 3, essai: 0,
-        must: ['lac', 'limaces', 'taupes'], pool: ['dalles', 'lumis', 'pontPrisme', 'ombres', 'falaise', 'crabes', 'toupies'] },
-      { id: 'w02-14', rank: 64, name: 'Les corniches de gelée', trials: 7, cap: 4, essai: 0,
-        must: ['falaise', 'falaise', 'taupes'], pool: ['limaces', 'courant', 'toupies', 'pilons', 'stalactites', 'ombres', 'lumis', 'eclats'] },
-      { id: 'w02-16', rank: 66, name: 'La veine endormie', trials: 7, cap: 4, essai: 0,
-        must: ['relais', 'limaces', 'taupes', 'pontPrisme'], pool: ['crabes', 'falaise', 'pilons', 'lumis', 'ombres', 'stalactites', 'toupies'] },
-      { id: 'w02-17', rank: 67, name: 'Les pilons du soir', trials: 8, cap: 5, essai: 0,
-        must: ['pilons', 'pilons', 'falaise', 'taupes'], pool: ['dalles', 'ombres', 'stalactites', 'limaces', 'eclats', 'crabes', 'pontPrisme'] },
-      { id: 'w02-18', rank: 68, name: 'La faille aux taupes', trials: 8, cap: 5, essai: 0,
-        must: ['courant', 'taupes', 'taupes', 'limaces'], pool: ['lac', 'eclats', 'lumis', 'falaise', 'toupies', 'pilons', 'relais', 'crabes', 'stalactites'] },
-      { id: 'w02-19', rank: 69, name: 'Le dernier écho', trials: 8, cap: 5, essai: 0, draft: true,
-        must: ['pilons', 'falaise', 'taupes', 'relais', 'ombres', 'crabes', 'eclats'], pool: ['toupies', 'pontPrisme', 'courant', 'stalactites', 'limaces'] },
+      { id: 'w02-12', rank: 62, name: 'Les galeries creusées', trials: 12, cap: 3, essai: 0,
+        must: ['limaces', 'taupes'], pool: ['falaise', 'stalactites', 'toupies', 'dalles', 'lac', 'pontPrisme', 'eclats', 'pointes'] },
+      { id: 'w02-13', rank: 63, name: 'Le lac au crépuscule', trials: 14, cap: 3, essai: 0,
+        must: ['lac', 'limaces', 'taupes'], pool: ['dalles', 'lumis', 'pontPrisme', 'ombres', 'falaise', 'crabes', 'toupies', 'pointes'] },
+      { id: 'w02-14', rank: 64, name: 'Les corniches de gelée', trials: 14, cap: 4, essai: 0,
+        must: ['falaise', 'falaise', 'taupes'], pool: ['limaces', 'courant', 'toupies', 'pilons', 'stalactites', 'ombres', 'lumis', 'eclats', 'pointes'] },
+      { id: 'w02-16', rank: 66, name: 'La veine endormie', trials: 14, cap: 4, essai: 0,
+        must: ['relais', 'limaces', 'taupes', 'pontPrisme'], pool: ['crabes', 'falaise', 'pilons', 'lumis', 'ombres', 'stalactites', 'toupies', 'pointes'] },
+      { id: 'w02-17', rank: 67, name: 'Les pilons du soir', trials: 16, cap: 5, essai: 0,
+        must: ['pilons', 'pilons', 'falaise', 'taupes', 'gardien'], pool: ['dalles', 'ombres', 'stalactites', 'limaces', 'eclats', 'crabes', 'pontPrisme', 'pointes'] },
+      { id: 'w02-18', rank: 68, name: 'La faille aux taupes', trials: 16, cap: 5, essai: 0,
+        must: ['courant', 'taupes', 'taupes', 'limaces'], pool: ['lac', 'eclats', 'lumis', 'falaise', 'toupies', 'pilons', 'relais', 'crabes', 'stalactites', 'pointes'] },
+      { id: 'w02-19', rank: 69, name: 'Le dernier écho', trials: 16, cap: 5, essai: 0, draft: true,
+        must: ['pilons', 'falaise', 'taupes', 'relais', 'ombres', 'crabes', 'eclats'], pool: ['toupies', 'pontPrisme', 'courant', 'stalactites', 'limaces', 'pointes'] },
     ],
   },
   {
     file: 'w03', world: 3, chapter: 2, mood: 'dusk', set: 'village',
     levels: [
-      { id: 'w03-12', rank: 112, name: 'Les ressorts du soir', trials: 6, cap: 3, essai: 0,
-        must: ['ecureuils', 'araignees'], pool: ['trouees', 'pontsCordes', 'planches', 'nacelle', 'lumis', 'branchotins'] },
-      { id: 'w03-13', rank: 113, name: 'Les nacelles du couchant', trials: 7, cap: 3, essai: 0,
-        must: ['nacelle', 'araignees', 'ecureuils'], pool: ['pontsCordes', 'trouees', 'lumis', 'araigneeTrouee', 'planches', 'branchotins'] },
-      { id: 'w03-14', rank: 114, name: 'Les ponts aux araignées', trials: 7, cap: 4, essai: 0,
-        must: ['pontsCordes', 'araigneeTrouee', 'araignees'], pool: ['ecureuils', 'trouees', 'nacelle', 'planches', 'lumis', 'branchotins'] },
-      { id: 'w03-16', rank: 116, name: 'Les greniers à ressorts', trials: 7, cap: 4, essai: 0,
-        must: ['ecureuilEtroit', 'ecureuils', 'lumis'], pool: ['pontsCordes', 'araignees', 'trouees', 'nacelle', 'araigneeTrouee', 'planches'] },
-      { id: 'w03-17', rank: 117, name: 'Les poutres de l\'horloger', trials: 8, cap: 5, essai: 0,
-        must: ['garde', 'araigneeTrouee', 'pontsCordes'], pool: ['ecureuilEtroit', 'nacelle', 'lumis', 'trouees', 'ecureuils', 'branchotins'] },
-      { id: 'w03-18', rank: 118, name: 'Le guet des toits', trials: 8, cap: 5, essai: 0,
-        must: ['garde', 'ecureuilEtroit', 'araignees', 'branchotins'], pool: ['pontsCordes', 'lumis', 'trouees', 'nacelle', 'araigneeTrouee', 'planches'] },
+      { id: 'w03-12', rank: 112, name: 'Les ressorts du soir', trials: 12, cap: 3, essai: 0,
+        must: ['ecureuils', 'araignees'], pool: ['trouees', 'pontsCordes', 'planches', 'nacelle', 'lumis', 'branchotins', 'scarabees', 'oiseaux'] },
+      { id: 'w03-13', rank: 113, name: 'Les nacelles du couchant', trials: 14, cap: 3, essai: 0,
+        must: ['nacelle', 'araignees', 'ecureuils'], pool: ['pontsCordes', 'trouees', 'lumis', 'araigneeTrouee', 'planches', 'branchotins', 'poupons', 'ballotins'] },
+      { id: 'w03-14', rank: 114, name: 'Les ponts aux araignées', trials: 14, cap: 4, essai: 0,
+        must: ['pontsCordes', 'araigneeTrouee', 'araignees'], pool: ['ecureuils', 'trouees', 'nacelle', 'planches', 'lumis', 'branchotins', 'scarabees', 'ballotins'] },
+      { id: 'w03-16', rank: 116, name: 'Les greniers à ressorts', trials: 14, cap: 4, essai: 0,
+        must: ['ecureuilEtroit', 'ecureuils', 'lumis'], pool: ['pontsCordes', 'araignees', 'trouees', 'nacelle', 'araigneeTrouee', 'planches', 'oiseaux', 'poupons'] },
+      { id: 'w03-17', rank: 117, name: 'Les poutres de l\'horloger', trials: 16, cap: 5, essai: 0,
+        must: ['garde', 'araigneeTrouee', 'pontsCordes', 'gardien'], pool: ['ecureuilEtroit', 'nacelle', 'lumis', 'trouees', 'ecureuils', 'branchotins', 'ballotins', 'scarabees'] },
+      { id: 'w03-18', rank: 118, name: 'Le guet des toits', trials: 16, cap: 5, essai: 0,
+        must: ['garde', 'ecureuilEtroit', 'araignees', 'branchotins'], pool: ['pontsCordes', 'lumis', 'trouees', 'nacelle', 'araigneeTrouee', 'planches', 'poupons', 'oiseaux'] },
     ],
   },
 ];
@@ -160,8 +175,9 @@ function draw(level, chunks, set) {
   const diff = (id, v) => Math.min(5, chunks[id].fiche.difficulty + v.d);
 
   // 1. Les épreuves : les tronçons imposés, un secret, puis le reste tiré dans le lot (deux fois le même au plus).
+  // Depuis la 0.58.0 (niveaux deux fois plus longs), chaque tronçon du lot peut être tiré deux fois.
   const ids = [...level.must, set.secret];
-  const pool = [...level.pool];
+  const pool = [...level.pool, ...level.pool];
   while (ids.length < level.trials && pool.length) {
     const id = pool.splice(Math.floor(rnd() * pool.length), 1)[0];
     ids.push(id);
@@ -203,7 +219,7 @@ function draw(level, chunks, set) {
   trials.forEach((t, i) => { if (i) parts.push(['balise', {}]); parts.push([t.id, t.o]); });
   parts.push(['sortie', {}]);
   const cols = parts.reduce((n, [id, o]) => n + chunks[id].width(o), 0);
-  if (cols < 130 || cols > 204) return null;
+  if (cols < 260 || cols > 420) return null;
   return { parts, cols, difficulty: trials.reduce((n, t) => n + t.d, 0) };
 }
 

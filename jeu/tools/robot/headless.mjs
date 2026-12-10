@@ -1,0 +1,125 @@
+// Le robot clavier (robot.js) sans fenêtre : le jeu est servi par Vite en développement et ouvert dans Chromium sans tête
+// (Playwright), comme pour `scripts/check-screens.mjs`. Plusieurs pages jouent en même temps.
+//
+//   node tools/robot/headless.mjs w01-01 w02-12          # tous les styles, 3 retards × 5 départs (comme `campaign`)
+//   node tools/robot/headless.mjs --tout                 # les 54 niveaux qui ne sont pas des arènes
+//   node tools/robot/headless.mjs w01-03 --vite          # 3 styles, sans retard, un seul départ
+//   options : --styles lanterne,sauteur  --delays 0,3  --waits 0,51  --pages 6  --why (détail des dégâts)
+//
+// Un niveau fait main allongé (`level.segments`) se joue passage par passage : le robot part juste avant chacun et doit
+// en sortir (le reste du niveau n'a pas de parcours écrit). Un niveau en tronçons se joue d'un bout à l'autre.
+// Une partie réussie : finie, sans dégât ni retour à la balise. Code de sortie 1 s'il y en a une qui ne l'est pas.
+import { chromium } from 'playwright';
+import { createServer } from 'vite';
+
+const argv = process.argv.slice(2);
+const flag = name => argv.includes(name);
+const opt = (name, def) => { const i = argv.indexOf(name); return i >= 0 ? argv[i + 1] : def; };
+const list = (name, def) => opt(name, def).split(',').filter(Boolean);
+const quick = flag('--vite');
+const styles = list('--styles', 'lanterne,sauteur,fonceur');
+const delays = list('--delays', quick ? '0' : '0,3,11').map(Number);
+const waits = list('--waits', quick ? '0' : '0,24,51,87,126').map(Number);
+const pages = Number(opt('--pages', '6'));
+const why = flag('--why');
+const named = argv.filter((a, i) => !a.startsWith('--') && !['--styles', '--delays', '--waits', '--pages'].includes(argv[i - 1]));
+
+const vite = await createServer({
+  server: { port: 5191, strictPort: false, host: '127.0.0.1', hmr: false, watch: null },
+  cacheDir: 'node_modules/.vite-robot', logLevel: 'error', clearScreen: false,
+  optimizeDeps: { entries: ['index.html', 'src/**/*.{ts,tsx}'] },
+});
+vite.restart = async () => {};
+await vite.listen();
+const origin = vite.resolvedUrls.local[0].replace(/\/$/, '');
+
+let ids = named;
+if (flag('--tout') || !ids.length) {
+  const { LEVELS } = await vite.ssrLoadModule('/src/game/level/index.ts');
+  ids = LEVELS.filter(l => !l.guardian).map(l => l.id);
+}
+
+const browser = await chromium.launch({ args: ['--autoplay-policy=no-user-gesture-required', '--mute-audio'] });
+const context = await browser.newContext({ viewport: { width: 960, height: 540 }, deviceScaleFactor: 1 });
+await context.route('**/api/**', route => route.fulfill({ status: 404, body: '' }));
+
+async function openPage() {
+  const page = await context.newPage();
+  await page.addInitScript(() => {
+    localStorage.setItem('panda-aventurier.save.v1', JSON.stringify({ levels: {}, intro: true, trained: true }));
+    localStorage.setItem('panda-aventurier.welcome', 'done');
+    localStorage.setItem('panda-aventurier.install-dismissed', '1');
+  });
+  page.on('pageerror', e => console.error(`  erreur JavaScript : ${e.message}`));
+  await page.goto(`${origin}/?niveau=${ids[0]}&tout=1`);
+  await page.waitForFunction(() => window.__level?.player, null, { timeout: 120_000 });
+  await page.evaluate(() => window.dispatchEvent(new Event('focus')));
+  return page;
+}
+
+// Les parties : chaque niveau (ou chaque passage d'un niveau allongé), chaque style, chaque retard, chaque départ.
+const jobs = [];
+{
+  const page = await openPage();
+  for (const id of ids) {
+    const segs = await page.evaluate(async id => {
+      const robot = await import('/tools/robot/robot.js');
+      await robot.load(id);
+      const L = window.__level;
+      return L.level.plan ? (L.level.segments ?? [null]) : [];
+    }, id);
+    if (!segs.length) { console.log(`${id} : pas de parcours écrit, rien à jouer`); continue; }
+    for (const seg of segs) for (const style of styles) for (const delay of delays) for (const wait of waits) jobs.push({ id, seg, style, delay, wait });
+  }
+  await page.close();
+}
+console.log(`${jobs.length} parties sur ${ids.length} niveau(x), ${pages} pages\n`);
+
+const results = [];
+let next = 0, done = 0;
+const t0 = Date.now();
+async function worker() {
+  const page = await openPage();
+  while (next < jobs.length) {
+    const job = jobs[next++];
+    const r = await page.evaluate(async ({ id, seg, style, delay, wait, why }) => {
+      const robot = await import('/tools/robot/robot.js');
+      await robot.load(id);
+      const res = await robot.run({ style, delay, wait, why, ...(seg ? { from: seg.x0, to: seg.x1 } : {}) });
+      return { ...res, text: robot.line(res) };
+    }, { ...job, why });
+    results.push(r);
+    done++;
+    const good = r.ok && !r.hurts && !r.deaths;
+    if (!good) {
+      console.log(`✗ ${r.text}`);
+      if (why && r.why) for (const w of r.why) console.log(w.split('\n').map(l => `      ${l}`).join('\n'));
+    }
+    if (done % 25 === 0) console.log(`  … ${done}/${jobs.length} (${Math.round((Date.now() - t0) / 1000)} s)`);
+  }
+  await page.close();
+}
+try {
+  await Promise.all(Array.from({ length: Math.min(pages, jobs.length) }, worker));
+} finally {
+  await browser.close();
+  await vite.close();
+}
+
+// Bilan par niveau.
+const by = new Map();
+for (const r of results) {
+  const k = r.level;
+  const b = by.get(k) ?? { n: 0, ok: 0, clean: 0, times: [], frags: 0 };
+  b.n++; if (r.ok) b.ok++; if (r.ok && !r.hurts && !r.deaths) b.clean++; b.times.push(r.time);
+  by.set(k, b);
+}
+console.log('');
+let bad = 0;
+for (const [id, b] of by) {
+  const lo = Math.min(...b.times), hi = Math.max(...b.times);
+  console.log(`${b.clean === b.n ? '✓' : '✗'} ${id} : ${b.ok}/${b.n} finies, ${b.clean}/${b.n} sans dégât, ${lo} à ${hi} s`);
+  bad += b.n - b.clean;
+}
+console.log(`\n${results.length} parties, ${bad} avec un dégât, un retour à la balise ou pas finies (${Math.round((Date.now() - t0) / 1000)} s).`);
+process.exit(bad ? 1 : 0);

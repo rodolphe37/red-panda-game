@@ -2,7 +2,7 @@
 // tronçon de liaison. Les distances suivent le panda : un saut franchit 3 tuiles et monte de 2, un saut plané 6 tuiles ;
 // le dos d'une limace endormie renvoie à 3 tuiles de haut.
 import { SECRET } from '../types';
-import type { Chunk } from './kit';
+import { CLEARING_W, clearing, type Chunk } from './kit';
 
 const CAVES = [2];
 
@@ -300,14 +300,14 @@ export const salleSecrete: Chunk = {
   id: 'salleSecrete',
   fiche: { worlds: CAVES, mechanics: ['secret', 'lanterne'], difficulty: 2, in: 10, out: 10, slots: ['secret', 'fireflies'] },
   width: () => 14,
-  build(s) {
+  build(s, o) {
     s.ground(0, 13);
     for (const c of [6, 7, 8]) s.set(c, 10, SECRET);
     s.clear(2, 12, 11, 12);
     s.shade(2, 12, 11, 12);
     s.plank(5.6, 1.2, s.top(13) - 34);
     s.plank(7.3, 1.2, s.top(11) + 2);
-    s.chest(3.5, s.top(13));
+    s.chest(3.5, s.top(13), o.plain);
     s.fireflies(9, 11, s.top(13) - 30);
     s.opt(() => {
       s.pulse(7.5);
@@ -397,8 +397,33 @@ export const dalles: Chunk = {
   },
 };
 
+/** Pointes de cristal (chapitre 1) : deux bouquets posés au sol, qu'on saute ; des lucioles en arc au-dessus de chacun. */
+export const pointes: Chunk = {
+  id: 'pointes',
+  fiche: { worlds: CAVES, mechanics: ['saut'], difficulty: 1, in: 10, out: 10, slots: ['fireflies'] },
+  width: () => 16,
+  build(s) {
+    s.ground(0, 15);
+    s.add('spikes', 5.5, s.G, { frame: 0 });
+    s.add('spikes', 11, s.G, { frame: 1 });
+    s.arc(4, 7, s.G - 50, 40);
+    s.arc(9, 12, s.G - 50, 40);
+    s.jump(4.1, 7.2);
+    s.jump(9.6, 12.7);
+    s.go(15.5);
+  },
+};
+
 /** Tous les tronçons des grottes, pour le générateur (`npm run niveaux`). */
+/** Clairière d'un gardien de passage (`clearing`) : `warden` donne l'espèce, mg05 par défaut. */
+export const gardien: Chunk = {
+  id: 'gardien',
+  fiche: { worlds: CAVES, mechanics: ['gardien de passage', 'lanterne'], difficulty: 3, in: 10, out: 10, slots: ['fireflies'] },
+  width: () => CLEARING_W,
+  build(s, o) { clearing(s, o.warden ?? 'mg05', (a, b) => s.ground(a, b)); },
+};
+
 export const CAVE_CHUNKS: Chunk[] = [
   entree, balise, sortie, limaces, falaise, taupes, taupeLumi, pilons, pontPrisme, relais, lumis, lac, courant,
-  stalactites, salleSecrete, toupies, ombres, crabes, eclats, dalles,
+  stalactites, salleSecrete, toupies, ombres, crabes, eclats, dalles, pointes, gardien,
 ];

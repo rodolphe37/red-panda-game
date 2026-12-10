@@ -6,6 +6,8 @@
 // Une liane accrochée à une branche commence 118 u au-dessus du sol où l'on saute en la quittant ; celles qui tombent
 // de la canopée commencent hors de l'écran.
 import { LevelBuilder } from './builder';
+import { balise, branchotins, escargots, fleur, planches, rondins, trouees } from './chunks/forest';
+import { lengthen } from './chunks/kit';
 import { TILE } from './types';
 
 export function buildW0105() {
@@ -110,5 +112,10 @@ export function buildW0105() {
   b.add('exit', 143 * TILE, S3);
 
   b.dress(505);
-  return b.build();
+  // Allongé (0.58.0) : deux passages en tronçons, chacun fini par une balise, posés juste après une balise du
+  // niveau d'origine (ou à son début), qui glisse intacte vers la droite. Le robot joue chaque passage.
+  return lengthen(b.build(), [
+    [41, [[escargots], [balise], [rondins], [branchotins], [balise], [fleur], [balise]]],
+    [92, [[trouees], [balise], [branchotins, { n: 2 }], [planches], [balise], [escargots], [balise]]],
+  ], 1057);
 }

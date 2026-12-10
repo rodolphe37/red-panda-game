@@ -6,6 +6,8 @@
 // montée de la faille par deux courants (fragment 2 au sommet) → balise → traversée sous les stalactites →
 // rocher secret (fragment 3) → portail.
 import { LevelBuilder } from './builder';
+import { balise, courant, eclats, lac, ombres, pontPrisme, toupies } from './chunks/caves';
+import { lengthen } from './chunks/kit';
 import { SECRET, TILE } from './types';
 
 export function buildW0206() {
@@ -79,5 +81,10 @@ export function buildW0206() {
   b.add('exit', 155.5 * TILE, top(10));
 
   b.dress(20206);
-  return b.build();
+  // Allongé (0.58.0) : deux passages en tronçons, chacun fini par une balise, posés juste après une balise du
+  // niveau d'origine (ou à son début), qui glisse intacte vers la droite. Le robot joue chaque passage.
+  return lengthen(b.build(), [
+    [63, [[courant], [balise], [ombres], [lac], [balise], [toupies], [balise]]],
+    [120, [[courant], [balise], [ombres], [pontPrisme, { hard: true }], [balise], [eclats, { n: 2 }], [balise]]],
+  ], 2067);
 }

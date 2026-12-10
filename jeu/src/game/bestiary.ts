@@ -14,6 +14,8 @@ export type BestiaryEntry = {
   world: number;
   chapter: 1 | 2;
   guardian?: boolean;
+  /** Gardien de passage (`scenes/Warden.ts`) : il entre au carnet comme un ennemi, dès qu'il est passé à l'écran. */
+  warden?: boolean;
   /** Ennemi : premier niveau où il apparaît. Gardien : son niveau. */
   level: string;
   pic: BestiaryPic;
@@ -38,6 +40,10 @@ export const BESTIARY: readonly BestiaryEntry[] = [
     tip: 'en boule, il fonce droit devant ; saute par-dessus, ou calme-le avec la lanterne' },
   { id: 'crow', name: 'Corbeau-brindilles', world: 1, chapter: 2, level: 'w01-11', pic: foe('crow_idle', 4, 220, 190),
     tip: 'passé sous sa souche, il pique là où tu es ; ne t\'arrête pas, ou calme-le avec la lanterne' },
+  { id: 'mg02', name: 'Hulotte des averses', world: 1, chapter: 2, warden: true, level: 'w01-15', pic: portrait('mg02_portrait'),
+    tip: 'elle garde une clairière fermée par un voile ; écarte-toi de la marque de son piqué, et quand elle se pose, fatiguée, calme-la avec la lanterne' },
+  { id: 'mg03', name: 'Phalène des fougères', world: 1, chapter: 2, warden: true, level: 'w01-17', pic: portrait('mg03_portrait'),
+    tip: 'elle garde une clairière fermée par un voile ; écarte-toi de la marque de son piqué, et quand elle se pose, fatiguée, calme-la avec la lanterne' },
   { id: 'roncemere', name: 'La Roncemère', world: 1, chapter: 2, guardian: true, level: 'w01-20', pic: portrait('mg01_portrait'),
     tip: 'elle roule d\'un mur à l\'autre : esquive-la sur les branches hautes ; étourdie contre le mur, calme-la avec la lanterne. Deux fois, et elle s\'apaise' },
   // Monde 2, grottes de cristal.
@@ -55,6 +61,10 @@ export const BESTIARY: readonly BestiaryEntry[] = [
     tip: 'elle se ramasse puis s\'étire d\'un coup ; saute par-dessus, ou endors-la avec la lanterne' },
   { id: 'mole', name: 'Taupe de géode', world: 2, chapter: 2, level: 'w02-11', pic: foe('mole_idle', 4, 264, 190),
     tip: 'ses cristaux te suivent sous le sol ; ne reste pas sur place, elle surgit sous toi' },
+  { id: 'mg05', name: 'Chauve-souris de quartz', world: 2, chapter: 2, warden: true, level: 'w02-15', pic: portrait('mg05_portrait', 630, 420),
+    tip: 'elle garde une salle fermée par un voile ; écarte-toi de la marque de son piqué, et quand elle se pose, fatiguée, calme-la avec la lanterne' },
+  { id: 'mg06', name: 'Grande luciole d\'ombre', world: 2, chapter: 2, warden: true, level: 'w02-17', pic: portrait('mg06_portrait'),
+    tip: 'elle garde une salle fermée par un voile et la traverse d\'un trait à hauteur de tête ; baisse-toi, et quand elle se pose, fatiguée, calme-la avec la lanterne' },
   { id: 'royalcrab', name: 'Le crabe-géode royal', world: 2, chapter: 2, guardian: true, level: 'w02-20', pic: portrait('mg04_portrait'),
     tip: 'saute ses vagues de cristaux, écarte-toi de la marque de son bond ; essoufflé, fais résonner un prisme. Deux prismes, et il s\'apaise' },
   // Monde 3, village perché.
@@ -72,6 +82,10 @@ export const BESTIARY: readonly BestiaryEntry[] = [
     tip: 'il bondit sur place ; passe dessous quand il est en l\'air, ou calme-le avec la lanterne' },
   { id: 'spider', name: 'Araignée de laiton', world: 3, chapter: 2, level: 'w03-11', pic: foe('spider_idle', 4, 220, 190),
     tip: 'elle descend sur qui s\'arrête sous elle ; passe sans t\'arrêter, ou calme-la avec la lanterne' },
+  { id: 'mg08', name: 'Cerf-volant d\'orage', world: 3, chapter: 2, warden: true, level: 'w03-15', pic: portrait('mg08_portrait', 384, 420),
+    tip: 'il garde un palier fermé par un voile ; écarte-toi de la marque de son piqué, et quand il se pose, fatigué, calme-le avec la lanterne' },
+  { id: 'mg09', name: 'Araignée tisseuse', world: 3, chapter: 2, warden: true, level: 'w03-17', pic: portrait('mg09_portrait', 747, 420),
+    tip: 'elle garde un palier fermé par un voile et bondit là où tu es ; écarte-toi de sa marque, et quand elle se pose, fatiguée, calme-la avec la lanterne' },
   { id: 'grandpoupon', name: 'Le Grand Poupon-poulie', world: 3, chapter: 2, guardian: true, level: 'w03-20', pic: portrait('mg07_portrait', 425, 420),
     tip: 'écarte-toi de sa marque, baisse-toi sous ses bras ; ses cordes emmêlées, calme-le avec la lanterne. Deux fois, et il s\'apaise' },
 ];

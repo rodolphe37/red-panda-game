@@ -7,7 +7,7 @@
 // balise → courant et tertre (fragment 3) → balise → corbeau au bord d'une trouée → la garde de la clairière → balise →
 // deux branchotins → portail.
 import { SECRET } from './types';
-import { balise, branchotins, corbeauVide, courant, entree, garde, herissons, lumis, sortie } from './chunks/forest';
+import { balise, branchotins, buttes, corbeauVide, corbeaux, courant, entree, escargots, fleur, garde, herissons, lumis, radeau, roncebulles, rondins, sortie, trouees, gardien } from './chunks/forest';
 import { assemble, type Chunk } from './chunks/kit';
 
 const chataignier: Chunk = {
@@ -51,12 +51,33 @@ export const buildW0115 = () => assemble('w01-15', 'Le grand châtaignier', 2011
   [balise],
   [lumis, { frag: true }],
   [balise],
+  [roncebulles],
+  [fleur],
+  [balise],
+  [corbeaux, { n: 2 }],
+  [rondins],
+  [gardien, { warden: 'mg02' }],
   [chataignier],
+  [balise],
+  [escargots, { n: 2 }],
+  [radeau],
+  [balise],
+  [herissons],
+  [buttes],
   [balise],
   [courant, { frag: true }],
   [balise],
+  [branchotins],
+  [trouees],
+  [balise],
+  [lumis],
+  [corbeaux],
+  [balise],
   [corbeauVide],
   [garde],
+  [balise],
+  [courant],
+  [herissons, { n: 2 }],
   [balise],
   [branchotins, { n: 2 }],
   [sortie],
