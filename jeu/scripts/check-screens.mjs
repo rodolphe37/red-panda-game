@@ -317,6 +317,43 @@ async function runScreens(size, context) {
     await page.close();
   }
 
+  // Après la pause, le panda marche encore (0.56.1). La pause fige les animations de tout le jeu ; « Recommencer » et
+  // « Carte » depuis la pause ne passaient pas par la reprise, et le niveau suivant démarrait figé : le panda glissait sans
+  // faire un pas. Une seule taille suffit, ce n'est pas une affaire de mise en page.
+  if (size === SIZES[0]) {
+    const { page, errors } = await open(context, { path: '/?niveau=w01-01&tout=1' });
+    const level = () => page.waitForFunction(() => window.__level?.player && !document.querySelector('.overlay'), null, { timeout: 60_000 });
+    /** Fait marcher le panda et vérifie que son image change. */
+    const walks = async label => {
+      await page.keyboard.down('ArrowRight');
+      await page.waitForTimeout(500);
+      const a = await page.evaluate(() => ({ key: window.__level.pandaSprite.anims.currentAnim?.key, frame: window.__level.pandaSprite.frame.name, paused: window.__level.anims.paused }));
+      await page.waitForTimeout(400);
+      const b = await page.evaluate(() => window.__level.pandaSprite.frame.name);
+      await page.keyboard.up('ArrowRight');
+      const problems = [];
+      if (a.paused) problems.push('animations du jeu restées en pause');
+      if (!/panda_(walk|run)/.test(a.key ?? '')) problems.push(`le panda n'a pas l'animation de marche (${a.key})`);
+      else if (a.frame === b) problems.push(`le panda glisse sans faire un pas (image ${a.frame} figée)`);
+      if (problems.length) failures.push({ where: `animations · ${label}`, problems });
+    };
+    await level();
+    await walks('début du niveau');
+    await page.keyboard.press('Escape');
+    await click(page, 'Recommencer');
+    await page.waitForTimeout(300);
+    await level();
+    await walks('pause puis « Recommencer »');
+    await page.keyboard.press('Escape');
+    await click(page, 'Carte');
+    await page.waitForSelector('.map');
+    await click(page, 'Jouer');
+    await level();
+    await walks('pause, « Carte » puis « Jouer »');
+    if (errors.length) failures.push({ where: 'animations après la pause', problems: errors.map(e => `erreur JavaScript : ${e}`) });
+    await page.close();
+  }
+
   // L'entraînement : la main qui montre le bouton.
   {
     const { page } = await open(context, { path: '/?niveau=entrainement' });

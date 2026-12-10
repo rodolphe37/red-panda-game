@@ -563,6 +563,10 @@ export class LevelScene extends Phaser.Scene {
     this.farTint = (this.level.mood === 'dusk' ? this.art.dusk?.farTint : undefined) ?? this.art.farTint;
     this.acc = 0; this.vigour = 3; this.lotus = tuning.lives; this.collected = 0; this.bonusTotal = 0; this.hurts = 0; this.elapsed = 0;
     this.paused = false; this.finished = false; this.perfect = false; this.pendingRespawn = 0; this.lookAhead = 0;
+    // La pause fige TOUTES les animations du jeu (gestionnaire commun à toutes les scènes). « Recommencer » ou « Carte »
+    // depuis la pause, ou un niveau perdu pendant l'offre du mode assisté, ne passaient pas par la reprise : le niveau
+    // suivant démarrait figé, le panda glissait sans faire un pas (0.56.1).
+    this.anims.resumeAll();
 
     this.buildBackground();
     this.buildTerrain();
