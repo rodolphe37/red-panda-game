@@ -233,6 +233,10 @@ async function runScreens(size, context) {
     for (let i = 0; i < 8 && await button(page, 'Suivant').count(); i++) { await click(page, 'Suivant'); await check(page, size, `histoire, image ${i + 2}`); }
     await click(page, 'En route !');
     await page.waitForSelector('.map');
+    // Première ouverture de la carte du monde : l'écran de chargement animé (le panda court), puis la carte.
+    await page.waitForSelector('.map-loading');
+    await check(page, size, 'chargement de la carte');
+    await page.waitForFunction(() => !document.querySelector('.map-loading'), null, { timeout: 20_000 });
     await check(page, size, 'carte');
 
     await click(page, 'Réglages');
@@ -348,7 +352,10 @@ async function runScreens(size, context) {
   // Un niveau : boutons tactiles, consigne qui fait battre un bouton, pause, résultats.
   {
     const { page, errors } = await open(context, { path: '/?niveau=w01-03&tout=1' });
-    await page.waitForFunction(() => window.__level?.player, null, { timeout: 60_000 });
+    // Première ouverture du niveau : son écran de chargement (titre du monde, étapes), puis le niveau.
+    await page.waitForSelector('.overlay .pack-bar', { timeout: 60_000 });
+    await check(page, size, 'chargement du niveau');
+    await page.waitForFunction(() => window.__level?.player && !document.querySelector('.overlay'), null, { timeout: 60_000 });
     await settle(page, 1200);
     await check(page, size, 'niveau W01-03');
     // Près de l'escargot : la consigne demande de sauter, le bouton de saut bat.
@@ -414,6 +421,7 @@ async function runScreens(size, context) {
     await page.keyboard.press('Escape');
     await click(page, 'Carte');
     await page.waitForSelector('.map');
+    await page.waitForFunction(() => !document.querySelector('.map-loading'), null, { timeout: 20_000 });
     await click(page, 'Jouer');
     await level();
     await walks('pause, « Carte » puis « Jouer »');

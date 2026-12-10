@@ -23,10 +23,18 @@ export type HudState = {
   settings: boolean;
   levelId: string;
   levelName: string;
-  /** Vrai pendant le chargement des images propres à un niveau (gardien). */
+  /** Carte d'entrée d'un niveau : affichée à chaque entrée depuis la carte ou « Niveau suivant », le temps que ses images
+   *  arrivent et que le niveau se construise (et toujours au premier passage dans un monde ou chez un gardien). */
   packLoading: boolean;
-  /** Part déjà chargée des images propres au niveau (0 à 1), pendant `packLoading`. */
+  /** Part déjà prête (0 à 1), pendant `packLoading` : images du lieu, puis construction du niveau. */
   packProgress: number;
+  /** Des images du lieu se téléchargent (premier passage) : la carte d'entrée le dit. */
+  packFetch: boolean;
+  /** Étapes du chargement du niveau, dans l'ordre (le texte sous la barre) ; chacune a sa part égale de la barre. */
+  entrySteps: string[];
+  /** Heure d'ouverture de l'écran de chargement d'un niveau (première ouverture), ou 0 : la barre ne va pas plus vite
+   *  qu'elle ne remplirait en ENTRY_MIN. */
+  entryAt: number;
   /** Niveau en cours affiché sur toute la largeur de l'écran (tout sauf l'arène du gardien). */
   wide: boolean;
   vigour: number;
@@ -60,7 +68,7 @@ export type HudState = {
 };
 
 let state: HudState = {
-  loading: 0, ready: false, screen: 'home', settings: false, levelId: 'w01-01', levelName: '', packLoading: false, packProgress: 0, wide: false,
+  loading: 0, ready: false, screen: 'home', settings: false, levelId: 'w01-01', levelName: '', packLoading: false, packProgress: 0, packFetch: false, entrySteps: [], entryAt: 0, wide: false,
   vigour: 3, lotus: 5, lotusMax: 0, notice: null, assistOffer: false, fireflies: 0, firefliesTotal: 0, fragments: [false, false, false],
   lanternReady: 1, glides: 0, glidesMax: 0, prompt: null, promptKey: 'F', tutoKey: null, boss: null, paused: false, results: null, saveTick: 0, debug: '',
 };
@@ -96,3 +104,6 @@ export const commands = {
 // En développement : si ce module est rechargé à chaud, son état repart de zéro alors que le jeu Phaser continue
 // d'écrire dans l'ancien (écran de chargement figé). On recharge donc la page entière.
 if (import.meta.hot) import.meta.hot.accept(() => location.reload());
+
+/** Durée minimale de l'écran de chargement d'un niveau à sa première ouverture, le temps de lire chaque étape. */
+export const ENTRY_MIN = 2400;

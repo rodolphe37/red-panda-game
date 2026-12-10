@@ -6,6 +6,9 @@ import { commands, hud, useHud } from '../game/store';
 import { openCarnet } from './settings/openCarnet';
 import { Distinctions, Sprite } from './Sprite';
 import { formatTime, uiUrl } from './util';
+import { mapFirstOpen, markMapOpened } from '../game/save';
+import { loadManifest } from '../game/assets';
+import { worldMusicUrls } from '../game/audio';
 
 const base = import.meta.env.BASE_URL;
 
@@ -121,6 +124,7 @@ export function MapScreen() {
   );
   return (
     <div className={`map w${world.n} ch${chapter}`} style={{ backgroundImage: `url(${uiUrl(world.map)})` }}>
+      <MapLoader key={world.n} n={world.n} name={world.name} src={uiUrl(world.map)} />
       <div className="map-tools">
         <button className="hud-icon" onClick={openCarnet} title="Carnet des rencontres" aria-label="Carnet des rencontres">
           <Sprite sheet="ui_carnet" frames={3} frame={0} />
@@ -204,6 +208,116 @@ export function MapScreen() {
         </section>
       )}
       <span className="version">v{__APP_VERSION__}</span>
+    </div>
+  );
+}
+
+/** Durée minimale de l'écran de chargement d'une carte : la barre ne va jamais plus vite qu'elle ne remplirait en ce temps. */
+const MAP_MIN = 2600;
+
+type Step = { text: string; urls: string[] };
+
+/** Ce que la première ouverture d'un monde fait venir, dans l'ordre : la carte, les décors et les habitants propres au
+ *  monde, ses gardiens, sa musique. Les étapes vides (monde sans images à part) sont sautées. */
+async function worldSteps(n: number, map: string): Promise<Step[]> {
+  const base = import.meta.env.BASE_URL;
+  const levels = LEVELS.filter(l => l.world === n);
+  const packs = new Set(levels.flatMap(l => l.packs ?? []));
+  const extra = new Set(levels.flatMap(l => l.extra ?? []));
+  const decor: string[] = [], guardians: string[] = [];
+  try {
+    const manifest = await loadManifest();
+    for (const [key, a] of [...Object.entries(manifest.sprites), ...Object.entries(manifest.images)]) {
+      const pack = a.pack as string | undefined;
+      if (!(pack && packs.has(pack as never)) && !extra.has(key)) continue;
+      (pack && /^w\d/.test(pack) ? decor : guardians).push(base + a.file);
+    }
+  } catch { /* manifeste absent (hors ligne) : la carte seule */ }
+  return [
+    { text: 'Nima déplie la carte du monde…', urls: [map] },
+    { text: 'Les décors et les habitants du monde arrivent…', urls: decor },
+    { text: 'Les gardiens du monde se réveillent…', urls: guardians },
+    { text: 'La musique du monde s’accorde…', urls: worldMusicUrls(n) },
+  ].filter(s => s.urls.length);
+}
+
+/**
+ * Écran de chargement d'une carte de monde, à sa première ouverture : le panda court sur le sentier, sa lanterne
+ * allumée, pendant que le monde arrive pour de bon (carte, images de ses niveaux, gardiens, musique, gardés ensuite sur
+ * l'appareil). La barre suit les fichiers reçus, sans dépasser le rythme de MAP_MIN ; le texte dit l'étape en cours.
+ */
+function MapLoader({ n, name, src }: { n: number; name: string; src: string }) {
+  // Décidé une fois pour ce monde (la carte est remontée à chaque changement de monde, `key`).
+  const [show, setShow] = useState(() => mapFirstOpen(n));
+  const [view, setView] = useState({ pct: 0, text: 'Nima déplie la carte du monde…' });
+  const [leaving, setLeaving] = useState(false);
+  useEffect(() => {
+    if (!show) return;
+    markMapOpened(n);
+    let alive = true, real = 0, text = 'Nima déplie la carte du monde…', marks: { at: number; text: string }[] = [];
+    const t0 = performance.now();
+    // Affichage : ce qui est vraiment reçu, au plus au rythme de MAP_MIN, et le texte de l'étape atteinte par la barre.
+    const tick = window.setInterval(() => {
+      const shown = Math.min(real, (performance.now() - t0) / MAP_MIN);
+      for (const m of marks) if (shown >= m.at) text = m.text;
+      setView({ pct: Math.round(shown * 100), text: shown >= 1 ? 'Tout est prêt : bonne route !' : text });
+      if (shown >= 1) {
+        window.clearInterval(tick);
+        window.setTimeout(() => { if (alive) setLeaving(true); }, 500);
+        window.setTimeout(() => { if (alive) setShow(false); }, 900);
+      }
+    }, 50);
+    (async () => {
+      // Chaque étape a sa part égale de la barre ; dans une étape, ses fichiers se partagent cette part.
+      const steps = await worldSteps(n, src);
+      const share = 1 / Math.max(1, steps.length);
+      marks = steps.map((s, i) => ({ at: i * share, text: s.text }));
+      for (const [i, step] of steps.entries()) {
+        const total = step.urls.length;
+        let done = 0;
+        for (const url of step.urls) {
+          if (!alive) return;
+          try {
+            const res = await fetch(url);
+            const size = Number(res.headers.get('content-length')) || 0;
+            if (res.body && size) {
+              const reader = res.body.getReader();
+              let got = 0;
+              for (;;) {
+                const { done: end, value } = await reader.read();
+                if (end) break;
+                got += value.length;
+                real = (i + (done + Math.min(1, got / size)) / total) * share;
+              }
+            } else await res.blob();
+          } catch { /* hors ligne : le fichier viendra plus tard, à l'entrée du niveau */ }
+          done++;
+          real = (i + done / total) * share;
+        }
+      }
+      // L'image de la carte décodée avant de la montrer : pas d'apparition par morceaux.
+      try { const img = new Image(); img.src = src; await img.decode(); } catch { /* la carte s'affichera quand même */ }
+      real = 1;
+    })();
+    return () => { alive = false; window.clearInterval(tick); };
+  }, [show, n, src]);
+  if (!show) return null;
+  const run = `${import.meta.env.BASE_URL}assets/characters/panda/panda_run.webp`;
+  return (
+    <div className={`map-loading${leaving ? ' leaving' : ''}`} role="status" aria-live="polite">
+      <small>Monde {n}</small>
+      <b>{name}</b>
+      <div className="ml-stage" aria-hidden>
+        <span className="ml-glow" />
+        {[0, 1, 2, 3, 4].map(i => <span key={i} className={`ml-firefly f${i}`} />)}
+        <span className="ml-path" />
+        <span className="ml-panda" style={{ backgroundImage: `url(${run})` }} />
+      </div>
+      <div className="bar ml-bar" role="progressbar" aria-label="Chargement du monde" aria-valuemin={0} aria-valuemax={100} aria-valuenow={view.pct}>
+        <span style={{ width: `${view.pct}%` }} />
+      </div>
+      <p className="ml-pct">{view.pct} %</p>
+      <p>{view.text}</p>
     </div>
   );
 }

@@ -303,3 +303,31 @@ export function resetSave() {
   hud.set({ levelId: LEVELS[0].id });
   write();
 }
+
+/**
+ * Niveaux et cartes de monde déjà ouverts sur cet appareil : leur écran de chargement ne s'affiche qu'à la première
+ * ouverture. Rangés à part de la progression (rien à synchroniser) ; un niveau déjà joué compte comme ouvert.
+ */
+const OPENED_KEY = 'panda-aventurier.opened.v1';
+function readOpened(): Set<string> {
+  try {
+    const raw = JSON.parse(localStorage.getItem(OPENED_KEY) ?? '[]');
+    return new Set(Array.isArray(raw) ? raw.filter((v): v is string => typeof v === 'string') : []);
+  } catch { return new Set(); }
+}
+function markOpened(key: string, already: boolean): boolean {
+  const opened = readOpened();
+  if (opened.has(key)) return false;
+  opened.add(key);
+  try { localStorage.setItem(OPENED_KEY, JSON.stringify([...opened])); } catch { /* stockage refusé : l'écran reviendra */ }
+  return !already;
+}
+/** Marque le niveau comme ouvert ; vrai si c'est sa première ouverture. */
+export function markLevelOpened(id: string): boolean { return markOpened(id, !!getSave().levels[id]); }
+/** Vrai si la carte du monde n'a jamais été ouverte sur cet appareil (un monde déjà joué compte comme ouvert). */
+export function mapFirstOpen(world: number): boolean {
+  const prefix = `w${String(world).padStart(2, '0')}-`;
+  return !readOpened().has(`carte-${world}`) && !Object.keys(getSave().levels).some(id => id.startsWith(prefix));
+}
+/** Retient que la carte du monde a été ouverte. */
+export function markMapOpened(world: number) { markOpened(`carte-${world}`, true); }

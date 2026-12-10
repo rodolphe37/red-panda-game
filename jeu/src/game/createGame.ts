@@ -3,8 +3,9 @@ import { loadManifest, RS, VIEW_H, VIEW_W } from './assets';
 import { BootScene } from './scenes/BootScene';
 import { LevelScene } from './scenes/LevelScene';
 import { commands, hud } from './store';
-import { isTraining } from './level';
-import { furthestLevelId } from './save';
+import { entryTexts } from './loadingText';
+import { isTraining, levelInfo } from './level';
+import { furthestLevelId, markLevelOpened } from './save';
 
 export async function createGame(parent: HTMLElement): Promise<Phaser.Game> {
   const manifest = await loadManifest();
@@ -33,13 +34,21 @@ export async function createGame(parent: HTMLElement): Promise<Phaser.Game> {
       hud.set({ levelId: next });
     }
     if (c === 'start' || c === 'next') {
-      hud.set({ screen: 'game', results: null, paused: false, prompt: null, tutoKey: null, boss: null });
-      game.scene.start('level', { id: hud.get().levelId });
+      // Première ouverture d'un niveau : sa carte d'entrée tout de suite, avant que la scène ne charge et ne construise
+      // le niveau (voir LevelScene.init). Les fois suivantes, le niveau part directement (la carte de chargement des
+      // images d'un lieu reste, elle, pour un premier passage sur cet appareil).
+      const info = levelInfo(hud.get().levelId);
+      const first = !isTraining(info.id) && markLevelOpened(info.id);
+      const entryAt = first ? performance.now() : 0;
+      hud.set({ screen: 'game', results: null, paused: false, prompt: null, tutoKey: null, boss: null,
+        levelName: info.name, packLoading: first, packProgress: 0, packFetch: false, entryAt,
+        entrySteps: [entryTexts(info.id).build, entryTexts(info.id).music] });
+      game.scene.start('level', first ? { id: info.id, entry: entryAt } : { id: info.id });
     } else if (c === 'map') {
       game.scene.stop('level');
       // Retour de l'entraînement : la carte s'ouvre sur le niveau le plus avancé, comme au lancement.
       const levelId = isTraining(hud.get().levelId) ? furthestLevelId() : hud.get().levelId;
-      hud.set({ screen: 'map', levelId, results: null, paused: false, prompt: null, tutoKey: null, boss: null, packLoading: false, wide: false });
+      hud.set({ screen: 'map', levelId, results: null, paused: false, prompt: null, tutoKey: null, boss: null, packLoading: false, packFetch: false, entryAt: 0, wide: false });
     }
   });
   game.events.once(Phaser.Core.Events.DESTROY, off);

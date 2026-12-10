@@ -1,4 +1,6 @@
-import { commands, hud, useHud } from '../game/store';
+import { useEffect, useState } from 'react';
+import { commands, ENTRY_MIN, hud, useHud } from '../game/store';
+import { entryTexts } from '../game/loadingText';
 import { Card } from './Card';
 import { Distinctions, Sprite } from './Sprite';
 import { formatTime, uiUrl } from './util';
@@ -23,24 +25,9 @@ export function Overlays() {
   const paused = useHud(s => s.paused);
   const results = useHud(s => s.results);
   const packLoading = useHud(s => s.packLoading);
-  const packProgress = useHud(s => s.packProgress);
   const assistOffer = useHud(s => s.assistOffer);
 
-  if (packLoading) {
-    // Premier passage dans un monde ou chez un gardien : ses images arrivent (une fois, puis elles restent sur l'appareil).
-    const pct = Math.round(packProgress * 100);
-    return (
-      <div className="overlay">
-        <Card title="Le sanctuaire s’éveille…">
-          <p className="sub">Les images de ce lieu arrivent : un instant, la première fois seulement.</p>
-          <div className="bar pack-bar" role="progressbar" aria-label="Chargement du lieu" aria-valuemin={0} aria-valuemax={100} aria-valuenow={pct}>
-            <span style={{ width: `${pct}%` }} />
-          </div>
-          <p className="pack-pct">{pct} %</p>
-        </Card>
-      </div>
-    );
-  }
+  if (packLoading) return <EntryCard />;
 
   // Fin de l'entraînement : rien n'est enregistré, pas de distinctions ; on part vers l'aventure ou on recommence.
   if (results?.training) {
@@ -164,4 +151,39 @@ export function Overlays() {
     );
   }
   return null;
+}
+
+/**
+ * Écran de chargement d'un niveau, à sa première ouverture (et au premier passage dans un monde ou chez un gardien, le
+ * temps que les images du lieu arrivent) : titre et étapes propres au monde, au crépuscule ou au gardien
+ * (`game/loadingText.ts`), nom du niveau dessous. La barre suit ce qui est vraiment prêt, étape
+ * par étape (chacune sa part égale), sans aller plus vite qu'elle ne remplirait en ENTRY_MIN ; le texte dit l'étape.
+ */
+function EntryCard() {
+  const levelId = useHud(s => s.levelId);
+  const tx = entryTexts(levelId);
+  const real = useHud(s => s.packProgress);
+  const steps = useHud(s => s.entrySteps);
+  const entryAt = useHud(s => s.entryAt);
+  const [now, setNow] = useState(() => performance.now());
+  useEffect(() => {
+    if (!entryAt) return;
+    const t = window.setInterval(() => setNow(performance.now()), 50);
+    return () => window.clearInterval(t);
+  }, [entryAt]);
+  const shown = entryAt ? Math.min(real, Math.max(0, (now - entryAt) / ENTRY_MIN)) : real;
+  const pct = Math.round(shown * 100);
+  const text = shown >= 1 || !steps.length ? tx.ready : steps[Math.min(steps.length - 1, Math.floor(shown * steps.length))];
+  return (
+    <div className="overlay">
+      <Card title={tx.title}>
+        <p className="entry-level">{tx.level}</p>
+        <p className="sub">{text}</p>
+        <div className="bar pack-bar" role="progressbar" aria-label="Chargement du lieu" aria-valuemin={0} aria-valuemax={100} aria-valuenow={pct}>
+          <span style={{ width: `${pct}%` }} />
+        </div>
+        <p className="pack-pct">{pct} %</p>
+      </Card>
+    </div>
+  );
 }

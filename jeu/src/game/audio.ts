@@ -2,7 +2,7 @@
 // par une balise <audio> branchée sur le même graphe, pour que le volume se règle aussi sur iOS.
 // Les fichiers viennent de `npm run audio` (tools/audio/build.mjs). Rien ne joue avant le premier geste du joueur.
 import { useSyncExternalStore } from 'react';
-import { levelInfo } from './level';
+import { LEVELS, levelInfo } from './level';
 import { commands, hud } from './store';
 
 const base = `${import.meta.env.BASE_URL}assets/audio/`;
@@ -192,6 +192,15 @@ function levelTrack(id: string): Track {
   if (world === 3) return dusk ? 'w03_dusk' : 'w03';
   if (world === 4) return 'w04';
   return dusk && world === 1 ? 'w01_dusk' : 'w01';
+}
+
+/** Adresse de la musique d'un niveau : son écran de chargement la fait venir. */
+export function levelMusicUrl(id: string): string { return `${base}music/${levelTrack(id)}.m4a`; }
+
+/** Adresses des musiques d'un monde (jour, crépuscule, gardiens) : l'écran de chargement de sa carte les fait venir. */
+export function worldMusicUrls(world: number): string[] {
+  const tracks = new Set(LEVELS.filter(l => l.world === world).map(l => levelTrack(l.id)));
+  return [...tracks].map(t => `${base}music/${t}.m4a`);
 }
 
 // ── Chef d'orchestre : la musique suit l'écran, et baisse en pause ou sur les résultats ──

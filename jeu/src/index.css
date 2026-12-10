@@ -186,6 +186,7 @@ button:focus-visible { outline: 3px solid var(--ambre); outline-offset: 2px; }
 /* Chargement des images d'un lieu, sur la carte de parchemin. */
 .pack-bar { margin: 10px 4px 0; background: rgb(90 60 30 / .18); border: 2px solid var(--bois); }
 .pack-pct { margin: 6px 0 0; text-align: center; font-weight: 700; }
+.entry-level { margin: 0 0 4px; text-align: center; font-weight: 700; opacity: .8; }
 .results, .distinctions { list-style: none; margin: 0; padding: 0; text-align: left; }
 .results li { display: flex; justify-content: space-between; padding: 5px 0; border-bottom: 1px solid rgb(90 50 10 / .22); font-size: 18px; }
 .results b { color: var(--brun-vif); }
@@ -808,3 +809,56 @@ button:focus-visible { outline: 3px solid var(--ambre); outline-offset: 2px; }
 .bestiary li.unknown b { opacity: .6; }
 .bestiary-more { margin-top: 8px; opacity: .75; }
 
+
+/* Écran de chargement d'une carte de monde (première ouverture) : le panda court sur le sentier, lanterne allumée.
+   Rien que des transformations et des opacités animées : jamais de filtre (voir scripts/check-css.mjs). */
+.map-loading {
+  position: absolute; inset: 0; z-index: 40; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 6px; padding: 16px; text-align: center; color: #fff6e4;
+  background: radial-gradient(ellipse at 50% 46%, #35523f 0%, #1d2a24 62%, #141d18 100%);
+  transition: opacity .38s ease;
+}
+.map-loading.leaving { opacity: 0; pointer-events: none; }
+.map-loading small { font-size: 14px; letter-spacing: .08em; text-transform: uppercase; opacity: .75; }
+.map-loading b { font-size: 26px; line-height: 1.1; }
+.map-loading p { margin: 4px 0 0; font-weight: 700; font-size: 15px; }
+.map-loading .ml-pct { margin: 2px 0 0; font-size: 14px; opacity: .8; }
+.ml-stage { position: relative; width: 280px; height: 150px; overflow: hidden; }
+.ml-path {
+  position: absolute; left: 14px; right: 14px; bottom: 16px; height: 6px; border-radius: 3px; opacity: .85;
+  background: repeating-linear-gradient(90deg, #e8c27a 0 18px, transparent 18px 34px);
+  animation: ml-path .42s linear infinite;
+}
+@keyframes ml-path { from { background-position: 0 0; } to { background-position: -34px 0; } }
+.ml-panda {
+  position: absolute; left: 50%; bottom: 10px; width: 128px; height: 128px; margin-left: -64px;
+  background-repeat: no-repeat; background-size: 1024px 128px; background-position: 0 0;
+  animation: ml-run .62s steps(8) infinite, ml-bob .31s ease-in-out infinite alternate;
+}
+@keyframes ml-run { from { background-position: 0 0; } to { background-position: -1024px 0; } }
+@keyframes ml-bob { from { transform: translateY(0); } to { transform: translateY(-3px); } }
+.ml-glow {
+  position: absolute; left: 50%; top: 30px; width: 150px; height: 150px; margin-left: -60px; border-radius: 50%;
+  background: radial-gradient(circle, rgb(255 205 110 / .45) 0%, rgb(255 205 110 / .12) 45%, rgb(255 205 110 / 0) 70%);
+  animation: ml-glow 1.4s ease-in-out infinite alternate;
+}
+@keyframes ml-glow { from { transform: scale(.9); opacity: .7; } to { transform: scale(1.08); opacity: 1; } }
+.ml-firefly {
+  position: absolute; bottom: 30px; width: 6px; height: 6px; border-radius: 50%; background: #ffe08a;
+  box-shadow: 0 0 6px 2px rgb(255 224 138 / .7); opacity: 0; animation: ml-fly 2.2s ease-in-out infinite;
+}
+.ml-firefly.f0 { left: 30px; animation-delay: 0s; }
+.ml-firefly.f1 { left: 78px; animation-delay: .5s; }
+.ml-firefly.f2 { left: 196px; animation-delay: .9s; }
+.ml-firefly.f3 { left: 236px; animation-delay: 1.3s; }
+.ml-firefly.f4 { left: 120px; animation-delay: 1.7s; }
+@keyframes ml-fly {
+  0% { transform: translate(0, 0); opacity: 0; }
+  25% { opacity: 1; }
+  100% { transform: translate(10px, -96px); opacity: 0; }
+}
+.ml-bar { width: min(320px, 70%); margin-top: 6px; }
+@media (prefers-reduced-motion: reduce) {
+  .ml-path, .ml-panda, .ml-glow, .ml-firefly { animation: none; }
+  .ml-firefly { opacity: .8; }
+}

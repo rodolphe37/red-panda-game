@@ -2,7 +2,7 @@ import * as Phaser from 'phaser';
 import { RS, VIEW_H, VIEW_W, type Manifest } from '../assets';
 import { input } from '../input';
 import { isTraining, levelInfo, nextLevel, type LevelInfo } from '../level';
-import { sfx } from '../audio';
+import { levelMusicUrl, sfx } from '../audio';
 import { BREAKABLE, DOOR, EMPTY, SECRET, SOLID, TILE, type EntityDef, type LevelData, type Platform } from '../level/types';
 import { overlaps, World } from '../physics';
 import { LOW_H, Player, type Vine, type Wind } from '../player';
@@ -10,7 +10,8 @@ import type { CaveFoe } from '../save';
 import { foeTip } from '../bestiary';
 import { Weather, WEATHER } from '../weather';
 import { auroraKnown, gustKnown, markAuroraKnown, markGustKnown, getSave, glideKnown, markGlideKnown, markShellKnown, markVineKnown, markPushKnown, markSpringKnown, markDropKnown, dropKnown, markPrismKnown, prismKnown, markCrusherKnown, crusherKnown, markTiltKnown, tiltKnown, foeKnown, markFoeKnown, markFoeSeen, jellyKnown, markJellyKnown, linkKnown, markLinkKnown, markTrained, markWindKnown, pushKnown, recordResult, shellKnown, springKnown, vineKnown, windKnown } from '../save';
-import { commands, hud } from '../store';
+import { commands, ENTRY_MIN, hud } from '../store';
+import { entryTexts } from '../loadingText';
 import { JAR_RADIUS, JAR_SPEED, POWER, syncPerks } from '../powers';
 import { markPowerFound, markPowerHintSeen, powerFound, powerHintSeen, powerOn } from '../save';
 import type { PowerId } from '../save';
@@ -470,6 +471,13 @@ type Target = { x: number; y: number; label: string; chest?: Chest; lever?: Leve
 export class LevelScene extends Phaser.Scene {
   private levelId = 'w01-01';
   private info!: LevelInfo;
+  /** Heure d'entrée depuis la carte (carte d'entrée affichée), ou null. */
+  private entryAt: number | null = null;
+  /** Vrai tant que la carte d'entrée est affichée : le niveau attend. */
+  private holding = false;
+  private entryToken: object | null = null;
+  /** Part de la barre de chargement de chaque étape. */
+  private entryShare = 1;
   private level!: LevelData;
   private world!: World;
   private player!: Player;
@@ -597,9 +605,16 @@ export class LevelScene extends Phaser.Scene {
 
   constructor() { super('level'); }
 
-  init(data?: { id?: string }) {
+  init(data?: { id?: string; entry?: number }) {
     if (data?.id) this.levelId = data.id;
     this.info = levelInfo(this.levelId);
+    // Première ouverture du niveau (depuis la carte ou « Niveau suivant ») : la carte d'entrée reste au moins ENTRY_MIN, le niveau en
+    // attente derrière elle. « Recommencer » et le dernier lotus perdu relancent la scène avec les mêmes données :
+    // on efface l'heure d'entrée pour qu'ils repartent tout de suite.
+    this.entryAt = data?.entry ?? null;
+    if (data) data.entry = undefined;
+    this.holding = this.entryAt !== null;
+    this.entryToken = null;
   }
 
   /** Images propres au niveau (gardien) : chargées à la première entrée seulement. */
@@ -620,10 +635,13 @@ export class LevelScene extends Phaser.Scene {
       this.load.image(key, base + im.file);
       queued++;
     }
-    if (queued) {
-      hud.set({ packLoading: true, packProgress: 0 });
-      this.load.on('progress', (v: number) => hud.set({ packProgress: v }));
-    }
+    // Étapes de l'écran de chargement, chacune sa part égale de la barre : images du lieu (premier passage sur cet
+    // appareil), construction du niveau, puis sa musique (première ouverture du niveau seulement).
+    const tx = entryTexts(this.levelId);
+    const steps: string[] = [...(queued ? [tx.images] : []), tx.build, ...(this.holding ? [tx.music] : [])];
+    this.entryShare = 1 / steps.length;
+    if (queued || this.holding) hud.set({ packLoading: true, packProgress: 0, packFetch: queued > 0, entrySteps: steps });
+    if (queued) this.load.on('progress', (v: number) => hud.set({ packProgress: v * this.entryShare }));
     // Entraînement : la main qui montre où agir (découpée de l'icône I08 « tactile »). Petite : pas d'écran d'attente.
     if (isTraining(this.levelId) && !this.textures.exists('tuto_hand')) this.load.image('tuto_hand', base + 'assets/shared/ui/tuto_hand.webp');
   }
@@ -737,10 +755,27 @@ export class LevelScene extends Phaser.Scene {
       notice = 'Le mode assisté est repassé en normal (Réglages → Jeu → Difficulté pour le garder)';
     }
     hud.set({
-      screen: 'game', levelId: this.levelId, levelName: this.level.name, packLoading: false, wide: this.level.theme !== 'arena',
+      screen: 'game', levelId: this.levelId, levelName: this.level.name, packLoading: this.holding, packProgress: this.holding ? 1 - this.entryShare : 1, packFetch: false, wide: this.level.theme !== 'arena',
       vigour: 3, ...this.lotusHud(), notice, fireflies: 0, firefliesTotal: this.fireflies.reduce((n, f) => n + f.value, 0) + this.bonusTotal,
       fragments: [false, false, false], lanternReady: 1, prompt: null, paused: false, results: null,
     });
+    if (this.holding) {
+      // Dernière étape : la musique du niveau arrive (gardée ensuite sur l'appareil). L'écran reste jusqu'à ce que sa
+      // barre, qui ne va pas plus vite que ENTRY_MIN, ait affiché « Tout est prêt » ; puis le niveau part. Une scène
+      // arrêtée ou relancée entre-temps l'ignore.
+      const token = {};
+      this.entryToken = token;
+      const live = () => this.entryToken === token && this.sys.isActive();
+      void (async () => {
+        try { await (await fetch(levelMusicUrl(this.levelId))).blob(); } catch { /* hors ligne : la musique viendra plus tard */ }
+        if (!live()) return;
+        hud.set({ packProgress: 1 });
+        await new Promise(r => window.setTimeout(r, Math.max(0, ENTRY_MIN + 600 - (performance.now() - (this.entryAt ?? 0)))));
+        if (!live()) return;
+        this.holding = false;
+        hud.set({ packLoading: false, entryAt: 0 });
+      })();
+    }
 
     this.offCommands?.();
     this.offCommands = commands.on(c => {
@@ -1534,6 +1569,8 @@ export class LevelScene extends Phaser.Scene {
   // ───────────────────────── Boucle ─────────────────────────
 
   update(_time: number, smoothedMs: number) {
+    // Carte d'entrée : le niveau est construit et dessiné derrière elle, mais rien ne bouge encore.
+    if (this.holding) { input.clearPresses(); this.render(0, 0); return; }
     if (input.consume('pause') && !this.finished) this.setPaused(!this.paused);
     if (this.paused) { input.clearPresses(); return; }
 
