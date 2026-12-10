@@ -115,7 +115,11 @@ body { -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; }
 /* Consigne longue (entraînement) : elle passe sur deux lignes plutôt que de sortir de l'écran. */
 .prompt kbd { flex: none; font: inherit; min-width: 1.5em; text-align: center; padding: 0 .35em; border-radius: .35em; background: var(--creme); color: var(--sapin); }
 .prompt-pad { display: none; flex: none; width: max(26px, calc(var(--u) * 34)); aspect-ratio: 1; }
-@media (pointer: coarse) { .prompt kbd { display: none; } .prompt-pad { display: inline-block; } .prompt { bottom: auto; top: calc(var(--u) * 86); } }
+/* Boutons tactiles affichés (écran tactile, même s'il n'est pas le pointeur principal) : la consigne passe en haut, sous
+   le bandeau du jeu, pour ne jamais passer derrière eux, et montre le pictogramme du bouton plutôt que la touche. */
+.stage:has(.touch) .prompt kbd { display: none; }
+.stage:has(.touch) .prompt-pad { display: inline-block; }
+.stage:has(.touch) .prompt { bottom: auto; top: calc(var(--u) * 86); }
 .hud-btn, .tuning button {
   font: inherit; font-weight: 700; color: var(--creme); cursor: pointer;
   background: linear-gradient(#d99a48, #a9692a); border: 2px solid var(--bois-fonce); border-radius: 12px;
@@ -179,6 +183,9 @@ button:focus-visible { outline: 3px solid var(--ambre); outline-offset: 2px; }
 .card button.primary, .home-menu button.primary, .intro button.primary, .map-card button, .install-cta { --bh: 54px; --img: url(/assets/shared/ui/btn_primary.webp); color: var(--brun); text-shadow: 0 1px 0 rgb(255 236 180 / .7); font-size: 20px; }
 .bar { height: 14px; border-radius: 8px; background: rgb(255 255 255 / .15); overflow: hidden; }
 .bar span { display: block; height: 100%; background: var(--ambre); transition: width .15s; }
+/* Chargement des images d'un lieu, sur la carte de parchemin. */
+.pack-bar { margin: 10px 4px 0; background: rgb(90 60 30 / .18); border: 2px solid var(--bois); }
+.pack-pct { margin: 6px 0 0; text-align: center; font-weight: 700; }
 .results, .distinctions { list-style: none; margin: 0; padding: 0; text-align: left; }
 .results li { display: flex; justify-content: space-between; padding: 5px 0; border-bottom: 1px solid rgb(90 50 10 / .22); font-size: 18px; }
 .results b { color: var(--brun-vif); }
@@ -650,9 +657,18 @@ button:focus-visible { outline: 3px solid var(--ambre); outline-offset: 2px; }
 }
 
 
-/* Scène étroite : plus de place à côté de la carte pour le panda (sur un téléphone couché, il reste). */
+/* Scène étroite (téléphone couché) : la fenêtre se resserre pour laisser au panda, ou au portrait du gardien, la place
+   d'être vu à côté d'elle, comme sur ordinateur. Plus étroite encore (téléphone debout), l'image n'a plus sa place.
+   Seulement pour les fenêtres de fin de partie et de coup de pouce : l'accueil et les fenêtres de dialogue gardent toute
+   leur largeur pour leur texte. */
 @container (max-width: 700px) {
   .card-art { display: none; }
+}
+@container (min-width: 560px) and (max-width: 700px) {
+  .overlay:not(.welcome):not(.dialog) > .card-wrap > .card { width: 64cqw; }
+  .overlay:not(.welcome):not(.dialog) > .card-wrap > .card-art { display: block; --side: calc((100cqw - 64cqw) / 2); height: 58%; max-width: calc(var(--side) + 34px); }
+  .overlay:not(.welcome):not(.dialog) > .card-wrap > .card-art.left { margin-right: -34px; }
+  .overlay:not(.welcome):not(.dialog) > .card-wrap > .card-art:not(.left) { margin-left: -34px; }
 }
 
 /* ── Portrait : la scène en haut, les commandes dessous, sous les pouces ── */

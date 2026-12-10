@@ -23,10 +23,23 @@ export function Overlays() {
   const paused = useHud(s => s.paused);
   const results = useHud(s => s.results);
   const packLoading = useHud(s => s.packLoading);
+  const packProgress = useHud(s => s.packProgress);
   const assistOffer = useHud(s => s.assistOffer);
 
   if (packLoading) {
-    return <div className="overlay"><Card title="Le sanctuaire s’éveille…" /></div>;
+    // Premier passage dans un monde ou chez un gardien : ses images arrivent (une fois, puis elles restent sur l'appareil).
+    const pct = Math.round(packProgress * 100);
+    return (
+      <div className="overlay">
+        <Card title="Le sanctuaire s’éveille…">
+          <p className="sub">Les images de ce lieu arrivent : un instant, la première fois seulement.</p>
+          <div className="bar pack-bar" role="progressbar" aria-label="Chargement du lieu" aria-valuemin={0} aria-valuemax={100} aria-valuenow={pct}>
+            <span style={{ width: `${pct}%` }} />
+          </div>
+          <p className="pack-pct">{pct} %</p>
+        </Card>
+      </div>
+    );
   }
 
   // Fin de l'entraînement : rien n'est enregistré, pas de distinctions ; on part vers l'aventure ou on recommence.

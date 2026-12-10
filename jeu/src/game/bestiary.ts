@@ -88,6 +88,15 @@ export const BESTIARY: readonly BestiaryEntry[] = [
     tip: 'elle garde un palier fermé par un voile et bondit là où tu es ; écarte-toi de sa marque, et quand elle se pose, fatiguée, calme-la avec la lanterne' },
   { id: 'grandpoupon', name: 'Le Grand Poupon-poulie', world: 3, chapter: 2, guardian: true, level: 'w03-20', pic: portrait('mg07_portrait', 425, 420),
     tip: 'écarte-toi de sa marque, baisse-toi sous ses bras ; ses cordes emmêlées, calme-le avec la lanterne. Deux fois, et il s\'apaise' },
+  // Monde 4, îles-nuages.
+  { id: 'medusa', name: 'Méduse de nuage', world: 4, chapter: 1, level: 'w04-01', pic: foe('medusa_idle', 4, 220, 190),
+    tip: 'elle flotte, puis descend doucement sur qui s\'arrête sous elle ; passe sans t\'arrêter, ou calme-la avec la lanterne' },
+  { id: 'skyfish', name: 'Poisson-volant céleste', world: 4, chapter: 1, level: 'w04-02', pic: foe('skyfish_idle', 4, 200, 170),
+    tip: 'il nage d\'un bout à l\'autre de son courant, à hauteur de tête ; baisse-toi quand il passe, ou calme-le avec la lanterne' },
+  { id: 'plume', name: 'Plumette d\'orage', world: 4, chapter: 1, level: 'w04-03', pic: foe('plume_idle', 4, 200, 190),
+    tip: 'elle se gonfle, puis souffle ; accroupis-toi contre son souffle, saute par-dessus quand elle se repose, ou calme-la avec la lanterne' },
+  { id: 'whirl', name: 'Tourbillon de coton', world: 4, chapter: 1, level: 'w04-05', pic: foe('whirl_idle', 4, 240, 200),
+    tip: 'il tourne plus vite, puis fonce d\'une impulsion ; laisse-le foncer dans le vide et saute par-dessus pendant qu\'il s\'essouffle, ou calme-le avec la lanterne' },
 ];
 
 const BY_ID = new Map(BESTIARY.map(b => [b.id, b]));

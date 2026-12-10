@@ -283,6 +283,12 @@
    "seconds": 76.8,
    "bytes": 1153024,
    "source": "musique/au02_w03_alt_afternoon.wav"
+  },
+  "w04": {
+   "file": "assets/audio/music/w04.m4a",
+   "seconds": 112,
+   "bytes": 1597667,
+   "source": "musique/au02_w04_unbound-space.wav"
   }
  }
 }

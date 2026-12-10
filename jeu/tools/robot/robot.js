@@ -143,6 +143,22 @@ class Eyes {
   wall(x) { return this.w.solid(Math.floor(x / TILE), Math.floor((this.feet - 20) / TILE)); }
 
   crushers() { return this.L.crushers; }
+  /** Rafales des îles-nuages : où en est chaque panneau (calme, frémit, souffle), comme un joueur le voit. */
+  gusts() { return this.L.gusts ?? []; }
+  /** Zone d'une rafale. */
+  gustZone(g) { return [g.def.minX ?? g.def.x - 200, g.def.maxX ?? g.def.x + 200]; }
+  /**
+   * Le vent laisse-t-il passer de `a` à `b` pendant les `t` secondes à venir ? Faux si une rafale dont la zone touche
+   * le trajet, à hauteur des pieds, souffle, frémit, ou va frémir d'ici là.
+   */
+  gustSafe(a, b, t) {
+    const lo = Math.min(a, b), hi = Math.max(a, b);
+    return this.gusts().every(g => {
+      const [x0, x1] = this.gustZone(g);
+      if (x1 < lo || x0 > hi || Math.abs(g.def.y - this.feet) > 60) return true;
+      return g.mode === 'calm' && g.timer > t;
+    });
+  }
   /** Course du cristal dans `tau` secondes : la même horloge que le jeu, lue comme un joueur lit son rythme. */
   crusherDrop(c, tau) {
     const period = c.def.period ?? 3, travel = c.def.h ?? 150;
@@ -304,6 +320,21 @@ class Robot {
         if (d < 40 && (pass < f.timer || d < 0)) continue;
         this.note = 'la taupe gratte'; this.holdAt(this.safeHold(f.x - dir * 84, dir)); return 'hold';
       }
+    }
+
+    // Rafales (îles-nuages) : debout dans le vent, on s'accroupit et on attend le calme ; on n'entre dans la zone que si
+    // le calme dure le temps de la traverser (ou d'arriver où l'on va).
+    for (const g of e.gusts()) {
+      if (Math.abs(g.def.y - e.feet) > 8) continue;
+      const [x0, x1] = e.gustZone(g);
+      if (cx > x0 && cx < x1) {
+        if (g.mode !== 'calm' || g.timer < 0.2 + lag) { this.note = 'accroupi contre le vent'; this.keys({ down: true }); return 'hold'; }
+        continue;
+      }
+      const ent = dir > 0 ? x0 : x1, ext = dir > 0 ? x1 : x0, d = (ent - cx) * dir;
+      if (d < -4 || d > 70 || (x - ent) * dir <= 0) continue;
+      const cross = (d + Math.min(Math.abs(x - ent), Math.abs(ext - ent)) + 20) / SPEED + 0.35 + lag;
+      if (g.mode !== 'calm' || g.timer < cross) { this.note = 'attend le calme du vent'; this.keys({}); return 'hold'; }
     }
 
     // Ennemis au sol devant, selon le style.
@@ -785,6 +816,8 @@ class Robot {
         go = true;
       }
       if (!go || !p.onGround) return;
+      // Saut vers une zone de rafale, ou depuis elle : seulement si le vent reste calme tout le vol.
+      if (!e.gustSafe(p.centerX, st.to, 1.1 + lag)) { this.note = 'attend le calme du vent'; m.hold = true; this.holdAt(st.x, e.gusts().some(g => { const [x0, x1] = e.gustZone(g); return p.centerX > x0 && p.centerX < x1; })); return; }
       if (st.for === 'crusher') {
         const c = e.crushers().reduce((b, k) => (!b || Math.abs(k.def.x - (st.x + st.to) / 2) < Math.abs(b.def.x - (st.x + st.to) / 2) ? k : b), null);
         if (c && !e.crusherJumpSafe(c, p.centerX, st.to, this.delayed ? 0.07 : 0, e.feet)) { this.note = 'attend le pilon'; m.hold = true; this.holdAt(st.x); return; }

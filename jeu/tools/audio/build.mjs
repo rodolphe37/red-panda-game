@@ -71,6 +71,8 @@ export const MUSIC = {
   music_w03_dusk: 'musique/au02_w03_alt_afternoon.wav',
   music_boss2: 'musique/au03_w02_prismal.wav',
   music_boss3: 'musique/au03_w03_brindacier.wav',
+  // Îles-nuages : « Unbound space ».
+  music_w04: 'musique/au02_w04_unbound-space.wav',
 };
 
 const ff = (args) => spawnSync('ffmpeg', ['-hide_banner', '-nostdin', ...args], { encoding: 'utf8' });

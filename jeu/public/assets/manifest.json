@@ -1684,6 +1684,215 @@
       "frameWidth": 200,
       "frameHeight": 160,
       "frames": 5
+    },
+    "medusa_idle": {
+      "file": "assets/characters/enemies/medusa_idle.webp",
+      "frameWidth": 220,
+      "frameHeight": 190,
+      "frames": 4,
+      "pack": "w04",
+      "fps": 6,
+      "loop": true
+    },
+    "cl_item": {
+      "file": "assets/worlds/w04/item.webp",
+      "frameWidth": 300,
+      "frameHeight": 240,
+      "frames": 10,
+      "pack": "w04"
+    },
+    "cl_arch": {
+      "file": "assets/worlds/w04/arch.webp",
+      "frameWidth": 380,
+      "frameHeight": 360,
+      "frames": 6,
+      "pack": "w04"
+    },
+    "cl_isle": {
+      "file": "assets/worlds/w04/isle.webp",
+      "frameWidth": 350,
+      "frameHeight": 160,
+      "frames": 3,
+      "pack": "w04"
+    },
+    "cl_fg": {
+      "file": "assets/worlds/w04/fg.webp",
+      "frameWidth": 480,
+      "frameHeight": 300,
+      "frames": 5,
+      "pack": "w04"
+    },
+    "cl_mast": {
+      "file": "assets/worlds/w04/mast.webp",
+      "frameWidth": 400,
+      "frameHeight": 320,
+      "frames": 3,
+      "pack": "w04"
+    },
+    "cl_fan": {
+      "file": "assets/worlds/w04/fan.webp",
+      "frameWidth": 240,
+      "frameHeight": 260,
+      "frames": 4,
+      "pack": "w04",
+      "fps": 8,
+      "loop": true
+    },
+    "cl_sign": {
+      "file": "assets/worlds/w04/sign.webp",
+      "frameWidth": 240,
+      "frameHeight": 170,
+      "frames": 4,
+      "pack": "w04",
+      "fps": 10,
+      "loop": true
+    },
+    "cl_cloud": {
+      "file": "assets/worlds/w04/cloud.webp",
+      "frameWidth": 216,
+      "frameHeight": 90,
+      "frames": 3,
+      "pack": "w04"
+    },
+    "cl_spring": {
+      "file": "assets/worlds/w04/spring.webp",
+      "frameWidth": 370,
+      "frameHeight": 180,
+      "frames": 4,
+      "pack": "w04",
+      "fps": 14,
+      "loop": false
+    },
+    "cl_updraft": {
+      "file": "assets/worlds/w04/updraft.webp",
+      "frameWidth": 175,
+      "frameHeight": 362,
+      "frames": 4,
+      "pack": "w04",
+      "fps": 8,
+      "loop": true
+    },
+    "fx_aurora": {
+      "file": "assets/worlds/w04/aurora.webp",
+      "frameWidth": 181,
+      "frameHeight": 362,
+      "frames": 6,
+      "pack": "w04",
+      "fps": 10,
+      "loop": true
+    },
+    "panda_carried": {
+      "file": "assets/characters/panda/panda_carried.webp",
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "frames": 6,
+      "pack": "w04",
+      "fps": 10,
+      "loop": true
+    },
+    "medusa_shelter": {
+      "file": "assets/characters/enemies/medusa_shelter.webp",
+      "frameWidth": 220,
+      "frameHeight": 190,
+      "frames": 4,
+      "pack": "w04",
+      "fps": 8,
+      "loop": false
+    },
+    "medusa_hang": {
+      "file": "assets/characters/enemies/medusa_hang.webp",
+      "frameWidth": 230,
+      "frameHeight": 200,
+      "frames": 6,
+      "pack": "w04"
+    },
+    "plume_idle": {
+      "file": "assets/characters/enemies/plume_idle.webp",
+      "frameWidth": 200,
+      "frameHeight": 190,
+      "frames": 4,
+      "pack": "w04",
+      "fps": 6,
+      "loop": true
+    },
+    "plume_shelter": {
+      "file": "assets/characters/enemies/plume_shelter.webp",
+      "frameWidth": 200,
+      "frameHeight": 190,
+      "frames": 4,
+      "pack": "w04",
+      "fps": 8,
+      "loop": false
+    },
+    "plume_move": {
+      "file": "assets/characters/enemies/plume_move.webp",
+      "frameWidth": 200,
+      "frameHeight": 190,
+      "frames": 4,
+      "pack": "w04",
+      "fps": 8,
+      "loop": false
+    },
+    "skyfish_idle": {
+      "file": "assets/characters/enemies/skyfish_idle.webp",
+      "frameWidth": 200,
+      "frameHeight": 170,
+      "frames": 4,
+      "pack": "w04",
+      "fps": 6,
+      "loop": true
+    },
+    "skyfish_shelter": {
+      "file": "assets/characters/enemies/skyfish_shelter.webp",
+      "frameWidth": 200,
+      "frameHeight": 170,
+      "frames": 4,
+      "pack": "w04",
+      "fps": 8,
+      "loop": false
+    },
+    "skyfish_move": {
+      "file": "assets/characters/enemies/skyfish_move.webp",
+      "frameWidth": 200,
+      "frameHeight": 170,
+      "frames": 6,
+      "pack": "w04",
+      "fps": 12,
+      "loop": true
+    },
+    "whirl_idle": {
+      "file": "assets/characters/enemies/whirl_idle.webp",
+      "frameWidth": 240,
+      "frameHeight": 200,
+      "frames": 4,
+      "pack": "w04",
+      "fps": 6,
+      "loop": true
+    },
+    "whirl_shelter": {
+      "file": "assets/characters/enemies/whirl_shelter.webp",
+      "frameWidth": 240,
+      "frameHeight": 200,
+      "frames": 4,
+      "pack": "w04",
+      "fps": 8,
+      "loop": false
+    },
+    "whirl_move": {
+      "file": "assets/characters/enemies/whirl_move.webp",
+      "frameWidth": 240,
+      "frameHeight": 200,
+      "frames": 8,
+      "pack": "w04",
+      "fps": 14,
+      "loop": true
+    },
+    "cl_big": {
+      "file": "assets/worlds/w04/big.webp",
+      "frameWidth": 400,
+      "frameHeight": 500,
+      "frames": 6,
+      "pack": "w04"
     }
   },
   "images": {
@@ -2161,6 +2370,90 @@
       "width": 120,
       "height": 120,
       "pack": "dom"
+    },
+    "cl_socle": {
+      "file": "assets/worlds/w04/socle.webp",
+      "width": 203,
+      "height": 66,
+      "pack": "w04"
+    },
+    "cl_ground_top": {
+      "file": "assets/worlds/w04/ground_top.webp",
+      "width": 101,
+      "height": 96,
+      "pack": "w04"
+    },
+    "cl_ground_fill": {
+      "file": "assets/worlds/w04/ground_fill.webp",
+      "width": 192,
+      "height": 192,
+      "pack": "w04"
+    },
+    "cl_ground_cap_l": {
+      "file": "assets/worlds/w04/ground_cap_l.webp",
+      "width": 120,
+      "height": 180,
+      "pack": "w04"
+    },
+    "cl_ground_cap_r": {
+      "file": "assets/worlds/w04/ground_cap_r.webp",
+      "width": 120,
+      "height": 180,
+      "pack": "w04"
+    },
+    "cl_ground_under": {
+      "file": "assets/worlds/w04/ground_under.webp",
+      "width": 267,
+      "height": 41,
+      "pack": "w04"
+    },
+    "cl_plank_mid": {
+      "file": "assets/worlds/w04/plank_mid.webp",
+      "width": 45,
+      "height": 54,
+      "pack": "w04"
+    },
+    "cl_plank_l": {
+      "file": "assets/worlds/w04/plank_l.webp",
+      "width": 34,
+      "height": 54,
+      "pack": "w04"
+    },
+    "cl_plank_r": {
+      "file": "assets/worlds/w04/plank_r.webp",
+      "width": 32,
+      "height": 54,
+      "pack": "w04"
+    },
+    "cl_portal_frame": {
+      "file": "assets/worlds/w04/portal_frame.webp",
+      "width": 394,
+      "height": 360,
+      "pack": "w04"
+    },
+    "cl_bg_sky": {
+      "file": "assets/worlds/w04/bg_sky.webp",
+      "width": 1631,
+      "height": 1080,
+      "pack": "w04"
+    },
+    "cl_bg_far": {
+      "file": "assets/worlds/w04/bg_far.webp",
+      "width": 1901,
+      "height": 1080,
+      "pack": "w04"
+    },
+    "cl_bg_midfar": {
+      "file": "assets/worlds/w04/bg_midfar.webp",
+      "width": 1901,
+      "height": 1080,
+      "pack": "w04"
+    },
+    "cl_bg_midnear": {
+      "file": "assets/worlds/w04/bg_midnear.webp",
+      "width": 3176,
+      "height": 1080,
+      "pack": "w04"
     }
   }
 }

@@ -58,6 +58,24 @@ function gridPoses(img, comps, [cols, rows], cellCut = false) {
   return out;
 }
 
+/**
+ * Cases données à la main (`cells : [[x, y, l, h], …]`, pixels de l'image recadrée) : pour les planches dont les poses ne
+ * tombent pas sur une grille régulière et dont les halos se touchent. Toute la case est prise, comme `cellCut` ; hors du
+ * mode grille, la pose est resserrée sur ce qui dépasse `trim` d'opacité, pour que les pieds et le centre soient justes.
+ */
+function rectPoses(img, cells, trim) {
+  return cells.map(([x, y, w, h]) => {
+    const cell = { cellX: x, cellY: y, cellW: w, cellH: h, area: 1, members: [], all: true };
+    let x0 = x + w, y0 = y + h, x1 = x - 1, y1 = y - 1;
+    if (!trim) return { ...cell, x0: x, y0: y, x1: x + w - 1, y1: y + h - 1 };
+    for (let yy = y; yy < y + h; yy++) for (let xx = x; xx < x + w; xx++) {
+      if (img.data[(yy * img.width + xx) * 4 + 3] < trim) continue;
+      if (xx < x0) x0 = xx; if (xx > x1) x1 = xx; if (yy < y0) y0 = yy; if (yy > y1) y1 = yy;
+    }
+    return x1 < x0 ? { ...cell, empty: true, area: 0 } : { ...cell, x0, y0, x1, y1 };
+  });
+}
+
 /** Largeur maximale d'une texture sur mobile : au-delà, les images passent sur plusieurs lignes. */
 const MAX_TEX = 4096;
 
@@ -143,7 +161,8 @@ async function sliceSheet(sheet) {
     for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) img.data[(y * img.width + x) * 4 + 3] = 0;
   }
   const { labels, comps } = components(img, { alphaMin: sheet.alphaMin ?? 40, minArea: sheet.minArea ?? 4000 });
-  let poses = sheet.grid ? gridPoses(img, comps, sheet.grid, sheet.cellCut) : readingOrder(comps);
+  let poses = sheet.cells ? rectPoses(img, sheet.cells, sheet.anchor !== 'grid' ? sheet.alphaMin ?? 40 : 0)
+    : sheet.grid ? gridPoses(img, comps, sheet.grid, sheet.cellCut) : readingOrder(comps);
   if (sheet.grid && sheet.anchor !== 'grid') poses = poses.filter(p => !p.empty);
   if (sheet.pick) poses = sheet.pick.map(i => poses[i]);
   const [cw, ch] = sheet.cell;

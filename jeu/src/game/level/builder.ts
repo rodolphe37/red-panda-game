@@ -104,6 +104,12 @@ export class LevelBuilder {
         if (this.theme === 'caves') {
           this.decor('cv_pillar', [0, 1, 2, 2][Math.floor(rnd() * 4)], c + rnd(), y, { layer: 'far', scale: 0.8 + rnd() * 0.4, flip: rnd() < 0.5 });
           nextTree = c + 8 + rnd() * 7;
+        } else if (this.theme === 'clouds') {
+          // Îles-nuages : arbre de coton, saule, moulin, girouette, colonne au lierre ; ou l'architecture du ciel (arche,
+          // colonne torsadée, pilier de moulin, pilier brisé, tour de guet). Jamais le rocher fleuri, qui flotte.
+          if (rnd() < 0.6) this.decor('cl_big', [0, 1, 2, 3, 5, 0, 1][Math.floor(rnd() * 7)], c + rnd(), y, { layer: 'far', scale: 0.85 + rnd() * 0.3, flip: rnd() < 0.5 });
+          else this.decor('cl_arch', [0, 1, 2, 4, 5][Math.floor(rnd() * 5)], c + rnd(), y, { layer: 'far', scale: 0.85 + rnd() * 0.25, flip: rnd() < 0.5 });
+          nextTree = c + 7 + rnd() * 6;
         } else if (this.theme === 'village') {
           this.decor('vg_house', Math.floor(rnd() * 5), c + rnd(), y, { layer: 'far', scale: 0.9 + rnd() * 0.25, flip: rnd() < 0.5 });
           nextTree = c + 9 + rnd() * 6;
@@ -124,6 +130,11 @@ export class LevelBuilder {
             else if (k < 0.76) this.add('decor', x, y, { sheet: 'cv_rock', frame: 1 + Math.floor(rnd() * 6), layer: 'back', scale: 0.9 + rnd() * 0.5, flip });
             else if (k < 0.9 && wide) this.add('decor', x, y, { sheet: 'cv_geode', frame: Math.floor(rnd() * 4), layer: 'back', scale: 0.85 + rnd() * 0.3, flip });
             else if (wide) this.add('decor', x, y, { sheet: 'cv_fg', frame: Math.floor(rnd() * 3), layer: 'front', scale: 0.42 + rnd() * 0.16, flip });
+          } else if (this.theme === 'clouds') {
+            // Touffes de nuage, buissons fleuris, herbes folles, cairn, manche à air, nichoir, plume ; un peu d'herbe devant.
+            const frame = [0, 1, 2, 3, 4, 5, 4, 5, 6, 7, 8, 9][Math.floor(rnd() * 12)];
+            const ahead = front && (frame === 4 || frame === 5);
+            if (frame < 2 || frame > 5 ? wide : true) this.add('decor', x, y, { sheet: 'cl_item', frame, layer: ahead ? 'front' : 'back', scale: (ahead ? 0.85 : 0.9) + rnd() * 0.3, flip: rnd() < 0.5 });
           } else if (this.theme === 'village') {
             // Enseigne, établi, tonneau : peu d'objets, le plancher reste dégagé.
             if (k < 0.5) this.add('decor', x, y, { sheet: 'vg_item', frame: [3, 5, 6, 6][Math.floor(rnd() * 4)], layer: 'back', scale: 0.9 + rnd() * 0.25, flip: rnd() < 0.5 });

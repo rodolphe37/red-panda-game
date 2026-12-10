@@ -17,7 +17,11 @@ export type PlayerState = 'normal' | 'crouch' | 'slide' | 'roll' | 'hurt' | 'res
 /** Liane, corde ou échelle. `exit` (échelle) : dessus du plancher où elle mène ; arrivé en haut, le panda y pose les pieds. */
 export type Vine = { x: number; top: number; bottom: number; exit?: number };
 /** Courant ascendant : une colonne d'air (u). */
-export type Wind = { x0: number; x1: number; top: number; bottom: number };
+/**
+ * Courant ascendant : boîte (u). `carry` : courant éveillé par le souffle des aurores (monde 4), qui porte le panda sans
+ * qu'il plane ; `off` : courant endormi, qui ne porte rien.
+ */
+export type Wind = { x0: number; x1: number; top: number; bottom: number; carry?: boolean; off?: boolean };
 /**
  * Courant ascendant : vitesse de montée en plané (u/s), et sa force ; poussée qui freine la chute sans plané (u/s²) ;
  * hauteur sous le haut de la colonne où la montée s'amortit jusqu'au surplace.
@@ -112,10 +116,12 @@ export class Player implements Body {
   winds: Wind[] = [];
   /** Fleurs élastiques (milieu de la base). Debout sur l'une d'elles, Saut ne fait pas sauter : il garde l'appui pour
    * le rebond appuyé, que la scène donne juste après. */
-  pads: { x: number; y: number }[] = [];
+  pads: { x: number; y: number; w?: number }[] = [];
   /** Courant où se trouve le panda en l'air ; `windRide` : temps passé à y monter en plané (s). */
   wind: Wind | null = null;
   windRide = 0;
+  /** Porté par un courant éveillé (souffle des aurores) : il monte sans planer. */
+  carried = false;
   /** Liane tenue, et la dernière lâchée (on ne la rattrape pas aussitôt). */
   vine: Vine | null = null;
   private lastVine: Vine | null = null;
@@ -400,7 +406,7 @@ export class Player implements Body {
     }
 
     // Saut : au sol, pendant le coyote time, ou appui mémorisé juste avant l'atterrissage.
-    const onPad = this.pads.some(f => this.x < f.x + 20 && this.x + this.w > f.x - 20 && this.bottom > f.y - 36 && this.bottom <= f.y + 1);
+    const onPad = this.pads.some(f => this.x < f.x + (f.w ?? 40) / 2 && this.x + this.w > f.x - (f.w ?? 40) / 2 && this.bottom > f.y - 36 && this.bottom <= f.y + 1);
     if (this.jumpBuffer > 0 && (this.onGround || this.coyote > 0) && !onPad) {
       // Seulement sur une vraie planche : sur une plateforme fragile, lumineuse ou mobile, « bas » ne doit jamais
       // transformer le saut en chute (un pouce qui déborde sur le bouton Bas faisait tomber le panda).
@@ -437,7 +443,8 @@ export class Player implements Body {
     const allowed = !limited || (this.glideArmed && (this.glidePaid || this.glideCharges > 0));
     // Dans un courant ascendant, on plane aussi en montant : c'est lui qui porte.
     this.wind = this.state === 'normal' && !this.onGround
-      ? this.winds.find(w => this.centerX > w.x0 && this.centerX < w.x1 && this.bottom > w.top && this.y < w.bottom) ?? null : null;
+      ? this.winds.find(w => !w.off && this.centerX > w.x0 && this.centerX < w.x1 && this.bottom > w.top && this.y < w.bottom) ?? null : null;
+    this.carried = !!this.wind?.carry;
     if (allowed && this.state === 'normal' && !this.onGround && (this.vy > 0 || this.wind) && jumpHeld && t.glideUnlocked && this.glideLeft > 0 && this.dropTime <= 0) {
       this.gliding = true;
       this.glideLeft -= dt;
@@ -452,7 +459,7 @@ export class Player implements Body {
     if (this.gliding && this.vy > glideFall) this.vy = approach(this.vy, glideFall, 2600 * dt);
     if (this.wind) {
       const w = this.wind;
-      if (this.gliding) {
+      if (this.gliding || w.carry) {
         // Le courant emporte vers le haut, puis tient le panda en surplace en haut de la colonne ; le plané ne s'épuise pas.
         const rise = WIND_RISE * Math.min(1, Math.max(0, (this.y - w.top) / WIND_EASE));
         this.vy = approach(this.vy, -rise, WIND_PULL * dt);

@@ -45,6 +45,7 @@ import { buildW0311 } from './w03-11';
 import { buildW0315 } from './w03-15';
 import { buildW0319 } from './w03-19';
 import { buildW0320 } from './w03-20';
+import { buildW0401, buildW0402, buildW0403, buildW0404, buildW0405, buildW0406, buildW0407, buildW0408, buildW0409 } from './w04';
 import { buildW0312, buildW0313, buildW0314, buildW0316, buildW0317, buildW0318 } from './generated/w03';
 import { buildTraining, TRAINING_ID } from './training';
 
@@ -55,7 +56,7 @@ import type { WeatherId } from '../weather';
 export type LevelInfo = {
   id: string;
   name: string;
-  /** Monde : 1 forêt, 2 grottes de cristal, 3 village perché. */
+  /** Monde : 1 forêt, 2 grottes de cristal, 3 village perché, 4 îles-nuages. */
   world: number;
   /** Emplacement sur la carte de son chapitre : 1 à 10. */
   slot: number;
@@ -71,6 +72,8 @@ export type LevelInfo = {
   glides?: number;
   /** Lien des sentiers (débloqué en W03-04) : l'onde de la lanterne actionne aussi les leviers à portée. */
   link?: boolean;
+  /** Souffle des aurores (débloqué en W04-04) : l'onde de la lanterne éveille les socles, dont le courant porte le panda. */
+  aurora?: boolean;
   /** Consigne écrite au départ, tant que le panda n'a pas fait dix tuiles (ce que le niveau apporte de nouveau). */
   intro?: string;
   /** Météo de décor (FX36 à FX38, `game/weather.ts`). */
@@ -175,6 +178,22 @@ export const LEVELS: LevelInfo[] = [
     intro: 'Tout le crépuscule à la suite : une balise avant chaque épreuve, la plus dure pour finir' },
   { id: 'w03-20', name: 'L\'atelier du Grand Poupon-poulie', world: 3, chapter: 2, slot: 10, build: buildW0320, packs: ['mini3'], extra: ['bg_arena_w03'], guardian: true,
     intro: 'Écarte-toi de sa marque, baisse-toi sous ses bras ; ses cordes emmêlées, calme-le avec la lanterne' },
+  // Monde 4, les îles-nuages (chapitre 1) : W04-10, le vol de Nimbélis, attend les planches de son gardien.
+  { id: 'w04-01', name: 'Les îlots de coton', world: 4, slot: 1, build: buildW0401, packs: ['w04'], link: true,
+    intro: 'Les méduses de nuage descendent sur qui s\'arrête sous elles : passe sans ralentir' },
+  { id: 'w04-02', name: 'Les arches du ciel', world: 4, slot: 2, build: buildW0402, packs: ['w04'], link: true,
+    intro: 'Les nuages solides se dissipent sous tes pas : traverse-les sans t\'arrêter' },
+  { id: 'w04-03', name: 'Le moulin des nuages', world: 4, slot: 3, build: buildW0403, packs: ['w04'], link: true,
+    intro: 'Quand le panneau frémit, le vent va souffler : accroupis-toi pour lui résister' },
+  { id: 'w04-04', name: 'Le voile des aurores', world: 4, slot: 4, build: buildW0404, packs: ['w04'], link: true, aurora: true,
+    intro: 'Souffle des aurores : la lanterne éveille les socles, leur courant te porte vers le haut' },
+  { id: 'w04-05', name: 'Les jardins suspendus', world: 4, slot: 5, build: buildW0405, packs: ['w04'], link: true, aurora: true,
+    intro: 'La liane élastique te renvoie très haut : saute en la touchant' },
+  { id: 'w04-06', name: 'Les nuées capricieuses', world: 4, slot: 6, build: buildW0406, packs: ['w04'], link: true, aurora: true },
+  { id: 'w04-07', name: 'Le pont de pluie', world: 4, slot: 7, build: buildW0407, packs: ['w04'], link: true, aurora: true },
+  { id: 'w04-08', name: 'Les anneaux célestes', world: 4, slot: 8, build: buildW0408, packs: ['w04'], link: true, aurora: true },
+  { id: 'w04-09', name: 'Le sommet des vents', world: 4, slot: 9, build: buildW0409, packs: ['w04'], link: true, aurora: true,
+    intro: 'Tout ce que les îles-nuages t\'ont appris : une balise avant chaque épreuve' },
 ];
 
 /** Les mondes, dans l'ordre. `map` : image de la carte (C06 à C11, puis C13 à C16). */
@@ -182,8 +201,8 @@ export const WORLDS = [
   { n: 1, name: 'Forêt des lucioles', map: 'map_w01' },
   { n: 2, name: 'Grottes de cristal', map: 'map_w02' },
   { n: 3, name: 'Village perché', map: 'map_w03' },
-  // Mondes 4 à 10 : leurs cartes (C09 à C11, C13 à C16) sont prêtes, leurs niveaux pas encore.
   { n: 4, name: 'Îles-nuages', map: 'map_w04' },
+  // Mondes 5 à 10 : leurs cartes (C10, C11, C13 à C16) sont prêtes, leurs niveaux pas encore.
   { n: 5, name: 'Marais lunaire', map: 'map_w05' },
   { n: 6, name: 'Dunes chantantes', map: 'map_w06' },
   { n: 7, name: 'Cimes de givre', map: 'map_w07' },

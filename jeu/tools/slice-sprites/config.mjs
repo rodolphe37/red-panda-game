@@ -620,3 +620,76 @@ IMAGES.push(
   { key: 'mg06_portrait', src: EN + 'MG06-J_grande-luciole-ombre_portrait_v2.png', height: 420, pack: 'dom', out: 'shared/ui/mg06_portrait' },
   { key: 'mg09_portrait', src: EN + 'MG09-J_araignee-tisseuse_portrait_v2.png', height: 420, pack: 'dom', out: 'shared/ui/mg09_portrait' },
 );
+
+// ── Monde 4 : îles-nuages (W04-01 à W04-09, guide § 12.21 à § 12.23). Tout est dans le lot `w04`, chargé à l'entrée des
+// niveaux du monde : le démarrage du jeu n'en paie pas le poids.
+const W4T = OB + 'W04-01_terrain-iles-nuages_6_v2_voile-a-couper.png';
+const W4P = OB + 'W04-02-11_plateformes-architecture_12_v2.png';
+const W4M = OB + 'W04-06_mecanismes_13_v2.png';
+const W4X = OB + 'P16-P17-P20_panneau-vent-nuage-solide-liane-elastique_11_v2_voile-a-couper.png';
+const EN13A = EN + 'EN13_meduse-nuage_A_face-profil-attente-abri_10_v2.png', EN13B = EN + 'EN13_meduse-nuage_B_flottement_6_v2_voile-a-couper.png';
+const EN14A = EN + 'EN14_plumette-orage_A_face-profil-attente-abri_10_v2_attente-de-face.png', EN14B = EN + 'EN14_plumette-orage_B_gonfle-souffle_4_v2.png';
+const EN15A = EN + 'EN15_poisson-volant_A_face-profil-attente-abri_10_v2.png', EN15B = EN + 'EN15_poisson-volant_B_nage_6_v2.png';
+const EN16A = EN + 'EN16_tourbillon-coton_A_face-profil-attente-abri_10_v2.png', EN16B = EN + 'EN16_tourbillon-coton_B_rotation_8_v2_halos-qui-se-touchent.png';
+const w4 = 'worlds/w04/', W4 = { pack: 'w04' };
+const sky = (sheet) => ({ ...sheet, pack: 'w04' });
+SHEETS.push(
+  // Le panda porté par un courant éveillé (PL21) : 6 images en boucle.
+  panda('panda_carried', PL + 'PL21_porte-par-le-vent_6_v2_src.png', 10, true, W4),
+  // Ennemis : chacun a le comportement d'un ennemi du village, découpé dans les mêmes cases pour que le jeu les pose
+  // pareil. Méduse de nuage (EN13) = araignée sans fil ; plumette d'orage (EN14) = ballotin de vent ; poisson-volant
+  // (EN15) = oiseau de papier ; tourbillon de coton (EN16) = crabe qui fonce par impulsions. Planche A : 0 face,
+  // 1 profil, 2–5 attente, 6–9 abri.
+  ...[
+    { key: 'medusa_idle', src: EN13A, out: 'characters/enemies/medusa_idle', pick: [2, 3, 4, 5], cell: [220, 190], anchor: 'feet', groundY: 184, minArea: 8000, scale: 0.5, meta: { fps: 6, loop: true } },
+    { key: 'medusa_shelter', src: EN13A, out: 'characters/enemies/medusa_shelter', pick: [6, 7, 8, 9], cell: [220, 190], anchor: 'feet', groundY: 184, minArea: 8000, scale: 0.5, meta: { fps: 8, loop: false } },
+    // Flottement (B) : six images calées sur le haut de l'ombrelle, comme l'araignée sur son fil ; voile coupé.
+    { key: 'medusa_hang', src: EN13B, out: 'characters/enemies/medusa_hang', cell: [230, 200], anchor: 'top', topY: 4, minArea: 8000, alphaFloor: 40, scale: 0.37, meta: {} },
+    ...enemy('plume', EN14A, EN14B, [200, 190], 0.54, 0.32, 8, VEIL, { ...VEIL, meta: { fps: 8, loop: false } }),
+    ...enemy('skyfish', EN15A, EN15B, [200, 170], 0.46, 0.4, 12, VEIL, VEIL),
+    ...enemy('whirl', EN16A, EN16B, [240, 200], 0.55, 0.6, 14, VEIL, {
+      // Les halos des huit images se touchent : cases tracées dans les colonnes vides (opacité > 120), pose resserrée.
+      alphaFloor: 60, alphaMin: 100, minArea: 6,
+      cells: [[22, 0, 253, 724], [295, 0, 253, 724], [566, 0, 257, 724], [837, 0, 252, 724], [1109, 0, 241, 724], [1366, 0, 250, 724], [1634, 0, 248, 724], [1907, 0, 248, 724]],
+    }),
+  ].map(sky),
+  // Décor : grands éléments (arbre de coton, saule, moulin, girouette, rocher fleuri, colonne), petits (deux nuages, deux
+  // buissons, deux herbes, cairn, manche à air, nichoir, plume), architecture (arche, colonne torsadée, pilier de moulin,
+  // pont de corde, pilier brisé, tour de guet), avant-plan (branche, voile, rocher, deux nuages).
+  sky({ key: 'cl_big', src: OB + 'W04-03_grands-decors_6_v2.png', out: w4 + 'big', cell: [400, 500], anchor: 'feet', groundY: 494, minArea: 8000, alphaFloor: 40, scale: 1, meta: {} }),
+  sky({ key: 'cl_item', src: OB + 'W04-04_petits-decors_10_v2_a.png', out: w4 + 'item', cell: [300, 240], anchor: 'feet', groundY: 236, minArea: 8000, alphaFloor: 40, scale: 0.66, meta: {} }),
+  sky({ key: 'cl_arch', src: W4P, out: w4 + 'arch', pick: [6, 7, 8, 9, 10, 11], cell: [380, 360], anchor: 'feet', groundY: 354, minArea: 8000, scale: 0.95, meta: {} }),
+  sky({ key: 'cl_isle', src: W4P, out: w4 + 'isle', pick: [0, 1, 2], cell: [350, 160], anchor: 'top', topY: 4, minArea: 8000, scale: 0.8, meta: {} }),
+  sky({ key: 'cl_fg', src: OB + 'W04-14_avant-plan-silhouettes_5_v2.png', out: w4 + 'fg', cell: [480, 300], anchor: 'center', minArea: 8000, scale: 0.6, meta: {} }),
+  // Mécanismes (W04-06) : mât à voile (0 repliée, 1 à demi, 2 gonflée), roue à vent (4 images de rotation).
+  sky({ key: 'cl_mast', src: W4M, out: w4 + 'mast', pick: [0, 1, 2], cell: [400, 320], anchor: 'feet', alignX: 'feet', groundY: 314, minArea: 8000, scale: 1, meta: {} }),
+  sky({ key: 'cl_fan', src: W4M, out: w4 + 'fan', pick: [6, 7, 8, 9], cell: [240, 260], anchor: 'feet', groundY: 254, minArea: 8000, scale: 1, meta: { fps: 8, loop: true } }),
+  // Pièges : panneau de vent (P16, 4 images : il frémit puis se couche dans le vent), nuage solide (P17 : 0 dense,
+  // 1 troué, 2 presque parti), liane élastique entre deux poteaux (P20 : 0 tendue, 1–2 elle se creuse, 3 elle remonte).
+  sky({ key: 'cl_sign', src: W4X, out: w4 + 'sign', pick: [0, 1, 2, 3], cell: [240, 170], anchor: 'feet', alignX: 'feet', dx: -60, groundY: 164, minArea: 8000, alphaFloor: 110, scale: 0.5, meta: { fps: 10, loop: true } }),
+  sky({ key: 'cl_cloud', src: W4X, out: w4 + 'cloud', cells: [[30, 415, 480, 200], [530, 415, 480, 200], [1035, 415, 480, 200]], anchor: 'grid', cell: [216, 90], alphaFloor: 40, minArea: 6, meta: {} }),
+  sky({ key: 'cl_spring', src: W4X, out: w4 + 'spring', cells: [[20, 735, 370, 180], [396, 735, 370, 180], [770, 735, 370, 180], [1144, 735, 370, 180]], anchor: 'grid', cell: [370, 180], scale: 1, alphaFloor: 40, minArea: 6, meta: { fps: 14, loop: false } }),
+  // Courant ascendant (O23) : quatre images sur fond noir, posées dans des cases égales centrées sur chaque colonne.
+  sky({ key: 'cl_updraft', src: OB + 'O23_courant-ascendant_colonne_4_v2_fond-noir.png', out: w4 + 'updraft', cells: [[110, 0, 350, 724], [650, 0, 350, 724], [1192, 0, 350, 724], [1734, 0, 350, 724]], anchor: 'grid', cell: [175, 362], blackKey: { gain: 4, floor: 10 }, minArea: 6, alphaMin: 12, meta: { fps: 8, loop: true } }),
+  // Souffle des aurores (FX22) : rubans lilas et vert pâle qui montent, s'élargissent, s'effacent.
+  sky({ key: 'fx_aurora', src: OB + 'FX22_souffle-des-aurores_6_v2_fond-noir.png', out: w4 + 'aurora', grid: [6, 1], cellCut: true, feather: 6, blackKey: { gain: 1.6, floor: 6 }, anchor: 'grid', cell: [181, 362], minArea: 6, alphaMin: 12, meta: { fps: 10, loop: true } }),
+);
+IMAGES.push(
+  // Sol des îles : herbe tendre sur roche crème. Bande et bloc pris dans la bande répétable et le bloc de remplissage, à
+  // l'échelle 0,6 ; les embouts sont les extrémités arrondies de la ligne 1, au bord intérieur fondu.
+  { key: 'cl_ground_top', src: W4T, crop: { left: 832, top: 95, width: 198, height: 160 }, alphaFloor: 40, tileX: 0.15, height: 96, out: w4 + 'ground_top', pack: 'w04' },
+  { key: 'cl_ground_fill', src: W4T, crop: { left: 110, top: 560, width: 320, height: 320 }, tileX: 0.2, tileY: 0.2, height: 192, out: w4 + 'ground_fill', pack: 'w04' },
+  { key: 'cl_ground_cap_l', src: W4T, crop: { left: 40, top: 95, width: 200, height: 300 }, alphaFloor: 40, fadeInner: { side: 'right', width: 0.3 }, height: 180, out: w4 + 'ground_cap_l', pack: 'w04' },
+  { key: 'cl_ground_cap_r', src: W4T, crop: { left: 1296, top: 95, width: 200, height: 300 }, alphaFloor: 40, fadeInner: { side: 'left', width: 0.3 }, height: 180, out: w4 + 'ground_cap_r', pack: 'w04' },
+  { key: 'cl_ground_under', src: W4T, crop: { left: 500, top: 320, width: 520, height: 68 }, alphaFloor: 40, tileX: 0.15, height: 41, out: w4 + 'ground_under', pack: 'w04' },
+  // Plateforme fine : le nuage solide de W04-02, coupé en trois (bouts arrondis, milieu répété).
+  { key: 'cl_plank_mid', src: W4P, crop: { left: 1010, top: 205, width: 150, height: 145 }, alphaFloor: 40, tileX: 0.2, height: 54, out: w4 + 'plank_mid', pack: 'w04' },
+  { key: 'cl_plank_l', src: W4P, crop: { left: 925, top: 205, width: 90, height: 145 }, alphaFloor: 40, height: 54, out: w4 + 'plank_l', pack: 'w04' },
+  { key: 'cl_plank_r', src: W4P, crop: { left: 1155, top: 205, width: 86, height: 145 }, alphaFloor: 40, height: 54, out: w4 + 'plank_r', pack: 'w04' },
+  { key: 'cl_socle', src: OB + 'O23_courant-ascendant_socle_v2.png', crop: { left: 270, top: 588, width: 711, height: 231 }, height: 66, out: w4 + 'socle', pack: 'w04' },
+  { key: 'cl_portal_frame', src: OB + 'W04-12_portail-nuages_cadre_v2.png', height: 360, out: w4 + 'portal_frame', pack: 'w04' },
+  { key: 'cl_bg_sky', src: OB + 'W04-13_couche1-sky_v2.png', tileX: 0.15, height: 1080, jpg: true, out: w4 + 'bg_sky', pack: 'w04' },
+  { key: 'cl_bg_far', src: OB + 'W04-13_couche2-far_v2.png', tileX: 0.12, height: 1080, out: w4 + 'bg_far', pack: 'w04' },
+  { key: 'cl_bg_midfar', src: OB + 'W04-13_couche3-mid-far_v2_raccord-a-lisser.png', tileX: 0.12, height: 1080, out: w4 + 'bg_midfar', pack: 'w04' },
+  { key: 'cl_bg_midnear', src: OB + 'W04-13_couche4-mid-near_piliers-de-roche_v2.png', tileX: 0.02, height: 1080, out: w4 + 'bg_midnear', pack: 'w04' },
+);

@@ -25,6 +25,8 @@ export type HudState = {
   levelName: string;
   /** Vrai pendant le chargement des images propres à un niveau (gardien). */
   packLoading: boolean;
+  /** Part déjà chargée des images propres au niveau (0 à 1), pendant `packLoading`. */
+  packProgress: number;
   /** Niveau en cours affiché sur toute la largeur de l'écran (tout sauf l'arène du gardien). */
   wide: boolean;
   vigour: number;
@@ -58,7 +60,7 @@ export type HudState = {
 };
 
 let state: HudState = {
-  loading: 0, ready: false, screen: 'home', settings: false, levelId: 'w01-01', levelName: '', packLoading: false, wide: false,
+  loading: 0, ready: false, screen: 'home', settings: false, levelId: 'w01-01', levelName: '', packLoading: false, packProgress: 0, wide: false,
   vigour: 3, lotus: 5, lotusMax: 0, notice: null, assistOffer: false, fireflies: 0, firefliesTotal: 0, fragments: [false, false, false],
   lanternReady: 1, glides: 0, glidesMax: 0, prompt: null, promptKey: 'F', tutoKey: null, boss: null, paused: false, results: null, saveTick: 0, debug: '',
 };

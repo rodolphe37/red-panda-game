@@ -21,7 +21,7 @@ export type EntityType =
   | 'firefly' | 'gold' | 'fragment' | 'checkpoint' | 'flower' | 'roncebulle' | 'exit'
   | 'branchotin' | 'chest' | 'mover' | 'fragile' | 'lumi' | 'lever' | 'door'
   | 'sign' | 'hint' | 'decor' | 'animal' | 'water' | 'relay'
-  | 'eclatillon' | 'crab' | 'shade' | 'top' | 'slug' | 'mole' | 'hog' | 'crow' | 'squirrel' | 'spider' | 'puppet' | 'beetle' | 'paperbird' | 'windbag' | 'tilt' | 'snail' | 'slab' | 'seal' | 'spikes' | 'vine' | 'wind' | 'crate' | 'prism' | 'bridge' | 'crusher' | 'cog' | 'warden' | 'power';
+  | 'eclatillon' | 'crab' | 'shade' | 'top' | 'slug' | 'mole' | 'hog' | 'crow' | 'squirrel' | 'spider' | 'puppet' | 'beetle' | 'paperbird' | 'windbag' | 'medusa' | 'plume' | 'skyfish' | 'whirl' | 'gust' | 'socle' | 'tilt' | 'snail' | 'slab' | 'seal' | 'spikes' | 'vine' | 'wind' | 'crate' | 'prism' | 'bridge' | 'crusher' | 'cog' | 'warden' | 'power';
 
 /** Gardiens de passage (`scenes/Warden.ts`) : hulotte des averses, phalène des fougères (forêt), chauve-souris de quartz,
  *  grande luciole d'ombre (grottes), cerf-volant d'orage, araignée tisseuse (village). */
@@ -43,13 +43,17 @@ export type EntityDef = {
    * (facultatif) la hauteur de la poutre où sa corde s'attache, `phase` (0 à 1) où il en est de sa descente au départ.
    * Scarabée de cuivre (`beetle`) : sa patrouille. Oiseau de papier (`paperbird`) : les deux bouts de son vol ; il part
    * de `maxX` (de `minX` avec `flip`). Ballotin de vent (`windbag`) : `x` son poste ; il souffle vers la gauche (vers la
-   * droite avec `flip`). */
+   * droite avec `flip`). Îles-nuages : méduse de nuage (`medusa`) comme l'araignée, sans fil ; plumette d'orage (`plume`)
+   * comme le ballotin ; poisson-volant (`skyfish`) comme l'oiseau de papier ; tourbillon de coton (`whirl`) comme le
+   * crabe. Rafale (`gust`) : `x` son panneau, `minX`–`maxX` la zone où le vent souffle, vers la gauche (vers la droite
+   * avec `flip`), `phase` (0 à 1) où il en est de son cycle au départ. */
   minX?: number;
   maxX?: number;
   /** Fragment : numéro 0 à 2. */
   index?: number;
   /** Eau, plateformes : taille en unités. Liane : `y` est le haut de la branche, `h` sa longueur.
-   * Courant ascendant : `x` milieu, `y` bas de la colonne, `w` largeur, `h` hauteur. */
+   * Courant ascendant : `x` milieu, `y` bas de la colonne, `w` largeur, `h` hauteur. Socle des aurores (`socle`) : de
+   * même ; son courant dort jusqu'à ce que l'onde de la lanterne l'éveille (souffle des aurores, monde 4). */
   w?: number;
   h?: number;
   /** Plateforme mobile : déplacement total et durée d'un aller-retour (s). */
@@ -97,7 +101,7 @@ export type LevelData = {
   entities: EntityDef[];
   spawn: { x: number; y: number };
   /** Monde : forêt, grottes de cristal ou village perché en parallaxe, ou arène du gardien. */
-  theme: 'forest' | 'caves' | 'village' | 'arena';
+  theme: 'forest' | 'caves' | 'village' | 'clouds' | 'arena';
   /** Zones sombres derrière le décor : tunnels et grottes. */
   shades: { x: number; y: number; w: number; h: number }[];
   /** Ambiance du chapitre (guide § 8.4), obtenue dans le moteur à partir du décor de jour : `dusk` = crépuscule. */

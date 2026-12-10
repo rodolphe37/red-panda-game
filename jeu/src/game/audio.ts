@@ -24,7 +24,7 @@ const SFX = {
 } as const;
 export type SfxId = keyof typeof SFX;
 
-const MUSIC = { menu: 0.5, w01: 0.5, w01_dusk: 0.5, w02: 0.5, w02_dusk: 0.5, w03: 0.5, w03_dusk: 0.5, boss: 0.55, boss2: 0.55, boss3: 0.55 } as const;
+const MUSIC = { menu: 0.5, w01: 0.5, w01_dusk: 0.5, w02: 0.5, w02_dusk: 0.5, w03: 0.5, w03_dusk: 0.5, w04: 0.5, boss: 0.55, boss2: 0.55, boss3: 0.55 } as const;
 export type Track = keyof typeof MUSIC;
 
 // ── Réglages du joueur ──
@@ -190,6 +190,7 @@ function levelTrack(id: string): Track {
   const dusk = (info?.chapter ?? 1) >= 2;
   if (world === 2) return dusk ? 'w02_dusk' : 'w02';
   if (world === 3) return dusk ? 'w03_dusk' : 'w03';
+  if (world === 4) return 'w04';
   return dusk && world === 1 ? 'w01_dusk' : 'w01';
 }
 
