@@ -13,7 +13,7 @@ exec 9>/tmp/panda-dev-deploy.lock
 flock 9
 
 if [ -z "${PANDA_DEPLOY_PULLED:-}" ]; then
-  echo "Déploiement de Red Panda ($(date -u '+%F %T') UTC)"
+  echo "Déploiement de Nima ($(date -u '+%F %T') UTC)"
   git pull --ff-only -q
   echo "Code : $(git log --oneline -1)"
   # Relance la version du script qui vient d'être récupérée (le verrou est libéré par exec puis repris).

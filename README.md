@@ -1,10 +1,10 @@
-# Red Panda & the Lost Lanterns
+# Nima & the Lost Lanterns
 
 Jeu de plateforme en 2D à défilement horizontal, en application web installable (PWA) qui fonctionne sur ordinateur, téléphone et tablette, même hors ligne. Un petit panda roux en peluche traverse des contrées dont les lanternes se sont éteintes : il rallume les balises, trouve les chemins cachés et **apaise** les gardiens au lieu de les combattre.
 
 - **Nom de travail :** « Panda aventurier ». C'est encore le nom des dossiers, du paquet npm et des clés de sauvegarde.
 - **Modèle :** gratuit, sans publicité ni achat réel.
-- **État :** en développement, version **0.56.1** du jeu (`jeu/package.json`).
+- **État :** en développement, version **0.57.0** du jeu (`jeu/package.json`).
 
 ---
 

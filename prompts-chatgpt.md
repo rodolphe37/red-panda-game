@@ -4069,7 +4069,7 @@ L'image jointe est un fond déjà validé de ce monde : reprends son style peint
 | UI31 | Luciole d'attente (animation) | chargements courts | ☐ à faire |
 | I13 | Icônes de fenêtre | fermer, valider, précédent, suivant, plus, moins, tourner l'écran | ☐ à faire |
 | I14 | Icône du carnet des rencontres | bouton du carnet sur la carte (depuis la 0.52.0) | ✅ fait et validé |
-| A02 | Logo-titre « Red Panda & the Lost Lanterns » | accueil, chargement | ☐ à faire |
+| A02 | Logo-titre « Nima & the Lost Lanterns » | accueil, chargement | ☐ à faire |
 
 #### UI21 — Fenêtres sombres étirables · ☐ À FAIRE
 ```text
@@ -4149,7 +4149,7 @@ The attached image shows the round buttons of my 2D mobile platformer: a honey-c
 #### A02 — Logo-titre · ☐ À FAIRE
 **Joindre :** R-UI puis R-ILLU. **Seule exception à la règle « pas de texte » :** le titre doit être écrit, lettre pour lettre. Vérifier l'orthographe à la réception ; régénérer à la moindre lettre fausse.
 ```text
-La première image jointe montre les matières de l'interface de mon jeu de plateforme 2D (bois miel, bronze, or) ; la seconde est une illustration du jeu. Reprends ces matières et cette lumière. Crée le logo-titre du jeu, sur deux lignes centrées. Ligne 1, en très grandes lettres : « Red Panda ». Ligne 2, en lettres deux fois plus petites : « & the Lost Lanterns ». Écris ces mots exactement, lettre pour lettre, sans rien ajouter. Lettres rondes et épaisses, très lisibles, en or ambré bombé avec un contour de bois brun foncé ; une petite lanterne dorée allumée suspendue au bout de la dernière lettre de « Panda », et deux petites feuilles dorées de part et d'autre de la seconde ligne. Aucun personnage, aucun décor, aucun cadre. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre portée.
+La première image jointe montre les matières de l'interface de mon jeu de plateforme 2D (bois miel, bronze, or) ; la seconde est une illustration du jeu. Reprends ces matières et cette lumière. Crée le logo-titre du jeu, sur deux lignes centrées. Ligne 1, en très grandes lettres : « Nima ». Ligne 2, en lettres deux fois plus petites : « & the Lost Lanterns ». Écris ces mots exactement, lettre pour lettre, sans rien ajouter. Lettres rondes et épaisses, très lisibles, en or ambré bombé avec un contour de bois brun foncé ; une petite lanterne dorée allumée suspendue au bout de la dernière lettre de « Panda », et deux petites feuilles dorées de part et d'autre de la seconde ligne. Aucun personnage, aucun décor, aucun cadre. Vrai fond transparent (canal alpha), pas de damier dessiné, pas d'ombre portée.
 ```
 
 **Dans la partie « Publication » (C.2), deux prompts touchent aussi l'interface :** A01 (emblème sans texte) et A03 (icône d'application).

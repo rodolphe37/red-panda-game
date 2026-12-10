@@ -1,8 +1,8 @@
-# Red Panda & the Lost Lanterns — le jeu
+# Nima & the Lost Lanterns — le jeu
 
 Nom de travail : Panda aventurier (c'est encore le nom des dossiers et du paquet).
 
-Version 0.56.1 · React + Vite (TypeScript) + Phaser 4 · écran d'accueil, introduction, monde 1 « Forêt des lucioles » (carte, ses neuf niveaux et le gardien, puis le chapitre 2 « Crépuscule » : neuf niveaux et le mini-gardien, la Roncemère), monde 2 « Grottes de cristal » (ses neuf niveaux et le gardien Prismal, puis le chapitre 2 « Crépuscule » : neuf niveaux et le mini-gardien, le crabe-géode royal), monde 3 « Village perché » (ses neuf niveaux avec leurs ennemis et pièges à eux, et le gardien Brindacier, puis le chapitre 2 « Crépuscule » : neuf niveaux et le mini-gardien, le Grand Poupon-poulie), cartes des mondes 4 à 10 (leurs niveaux arrivent), météo dans quelques niveaux (feuilles, pluie, coup de vent, gouttes, pétales, copeaux), sons et musiques (chaque crépuscule a la sienne), fenêtres et boutons habillés, plein écran, fenêtre d'installation, jeu hors ligne, réglages en onglets, carnet des rencontres (ennemis croisés et gardiens apaisés, Réglages → Aventure ou bouton de la carte), accueil des nouveaux joueurs et niveau d'entraînement sur le modèle de Gemmora Blast, petit serveur (sauvegarde automatique en ligne chiffrée, rappel du jour par notification push), mise à jour automatique (phases 0 à 2 du guide, en partie).
+Version 0.57.0 · React + Vite (TypeScript) + Phaser 4 · écran d'accueil, introduction, monde 1 « Forêt des lucioles » (carte, ses neuf niveaux et le gardien, puis le chapitre 2 « Crépuscule » : neuf niveaux et le mini-gardien, la Roncemère), monde 2 « Grottes de cristal » (ses neuf niveaux et le gardien Prismal, puis le chapitre 2 « Crépuscule » : neuf niveaux et le mini-gardien, le crabe-géode royal), monde 3 « Village perché » (ses neuf niveaux avec leurs ennemis et pièges à eux, et le gardien Brindacier, puis le chapitre 2 « Crépuscule » : neuf niveaux et le mini-gardien, le Grand Poupon-poulie), cartes des mondes 4 à 10 (leurs niveaux arrivent), météo dans quelques niveaux (feuilles, pluie, coup de vent, gouttes, pétales, copeaux), sons et musiques (chaque crépuscule a la sienne), fenêtres et boutons habillés, plein écran, fenêtre d'installation, jeu hors ligne, réglages en onglets, carnet des rencontres (ennemis croisés et gardiens apaisés, Réglages → Aventure ou bouton de la carte), accueil des nouveaux joueurs et niveau d'entraînement sur le modèle de Gemmora Blast, petit serveur (sauvegarde automatique en ligne chiffrée, rappel du jour par notification push), mise à jour automatique (phases 0 à 2 du guide, en partie).
 
 ## Lancer
 
@@ -426,7 +426,7 @@ mkdir -p data && scripts/deploy.sh
 Publier une version (un numéro neuf à chaque fois, jamais un tag réutilisé) : même numéro dans `package.json` et `server/package.json`, commit et push sur `main`, puis
 
 ```bash
-git tag -a v0.46.0 -m "Red Panda v0.46.0" && git push origin v0.46.0
+git tag -a v0.46.0 -m "Nima v0.46.0" && git push origin v0.46.0
 ```
 
 Redéployer à la main : `ssh -i ~/.ssh/id_ed25519_deploy deploy@164.132.79.143 /opt/panda-dev/jeu/scripts/deploy.sh`.

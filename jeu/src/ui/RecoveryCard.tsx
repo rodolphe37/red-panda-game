@@ -45,7 +45,7 @@ export function RecoveryCard({ code, since, compact, toast }: { code: string; si
   const formatted = formatCode(code);
   // Mêmes textes à l'écran, sur le papier, dans l'image et dans le PDF.
   const text: CardText = {
-    title: 'Red Panda & the Lost Lanterns · code de récupération',
+    title: 'Nima & the Lost Lanterns · code de récupération',
     steps: [
       `Ouvre le jeu (${location.host}) sur le nouvel appareil.`,
       'Va dans Réglages, onglet « Sauvegarde », puis « Retrouver avec mon code ».',

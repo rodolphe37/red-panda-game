@@ -209,7 +209,7 @@ export function buildPdf(jpeg: Uint8Array, imageW: number, imageH: number, line:
   const safe = line.text.replace(/[^A-Za-z0-9-]/g, '');
   const content = `q ${PAGE_W} 0 0 ${PAGE_H} 0 0 cm /Card Do Q\nBT /Code ${num(size)} Tf ${color} rg ${num(x)} ${num(y)} Td (${safe}) Tj ET\n`;
   // Titre du document : seulement des caractères sûrs (la langue du joueur peut en avoir d'autres, qui n'y servent à rien).
-  const pdfTitle = title.replace(/[^\x20-\x7e]/g, '').replace(/[()\\]/g, '').trim() || 'Red Panda & the Lost Lanterns';
+  const pdfTitle = title.replace(/[^\x20-\x7e]/g, '').replace(/[()\\]/g, '').trim() || 'Nima & the Lost Lanterns';
 
   const objects: (string | Uint8Array)[][] = [
     ['<< /Type /Catalog /Pages 2 0 R >>'],
@@ -220,7 +220,7 @@ export function buildPdf(jpeg: Uint8Array, imageW: number, imageH: number, line:
     [`<< /Length ${ascii(content).length} >>\nstream\n`, content, 'endstream'],
     [`<< /Type /XObject /Subtype /Image /Width ${imageW} /Height ${imageH} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${jpeg.length} >>\nstream\n`, jpeg, '\nendstream'],
     ['<< /Type /Font /Subtype /Type1 /BaseFont /Courier-Bold /Encoding /WinAnsiEncoding >>'],
-    [`<< /Title (${pdfTitle}) /Producer (Red Panda and the Lost Lanterns) >>`],
+    [`<< /Title (${pdfTitle}) /Producer (Nima and the Lost Lanterns) >>`],
   ];
 
   // En-tête, puis quatre octets hors ASCII : le fichier se lit comme binaire.

@@ -1,4 +1,4 @@
-// Rappel doux de Red Panda & the Lost Lanterns : une seule notification par jour, à l'heure choisie, et seulement si le
+// Rappel doux de Nima & the Lost Lanterns : une seule notification par jour, à l'heure choisie, et seulement si le
 // joueur n'a pas encore joué ce jour-là. Le serveur ne connaît que l'abonnement push, l'heure, le fuseau horaire, le numéro
 // du prochain niveau et le dernier jour joué : aucun nom, aucune progression.
 // (Même modèle que Gemmora Blast, sans le coffre ni le défi du jour, que le panda n'a pas.)
@@ -74,7 +74,7 @@ export const PUSH = {
 
 export function reminderPayload(entry, kind = 'daily') {
   return {
-    title: 'Red Panda & the Lost Lanterns',
+    title: 'Nima & the Lost Lanterns',
     body: PUSH[kind].replace('{n}', String(entry.level)),
     tag: kind === 'test' ? 'panda-test' : 'panda-daily',
     url: '/',

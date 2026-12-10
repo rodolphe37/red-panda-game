@@ -119,7 +119,7 @@ export const buildPayload = (save: SaveData): BackupPayload => ({
 export function readPayload(payload: unknown, _current?: SaveData): SaveData {
   const candidate = payload as Partial<BackupPayload> | null;
   const save = candidate?.app === 'red-panda' ? parseSave(candidate.data) : null;
-  if (!save) throw new Error(t('Ce n’est pas une sauvegarde de Red Panda & the Lost Lanterns.'));
+  if (!save) throw new Error(t('Ce n’est pas une sauvegarde de Nima & the Lost Lanterns.'));
   return save;
 }
 
@@ -141,7 +141,7 @@ export async function exportFile(save: SaveData): Promise<boolean> {
   const file = new File([JSON.stringify(payload)], name, { type: ios ? 'application/json' : 'text/plain' });
   try {
     if (navigator.canShare?.({ files: [file] })) {
-      await navigator.share({ files: [file], title: t('Sauvegarde Red Panda & the Lost Lanterns') });
+      await navigator.share({ files: [file], title: t('Sauvegarde Nima & the Lost Lanterns') });
       return true;
     }
   } catch (error) {

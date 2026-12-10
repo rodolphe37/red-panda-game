@@ -1,4 +1,4 @@
-// Petit serveur de Red Panda & the Lost Lanterns : rappel push du jour et sauvegarde en ligne chiffrée de bout en bout, sur le
+// Petit serveur de Nima & the Lost Lanterns : rappel push du jour et sauvegarde en ligne chiffrée de bout en bout, sur le
 // modèle de celui de Gemmora Blast. Il est facultatif (le jeu fonctionne sans lui) et ne dépend que de `web-push`.
 //
 //   PORT          port d'écoute (8788)

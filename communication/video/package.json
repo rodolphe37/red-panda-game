@@ -2,7 +2,7 @@
   "name": "panda-bande-annonce",
   "private": true,
   "version": "1.0.0",
-  "description": "Bande-annonce de Red Panda & the Lost Lanterns, montée avec Remotion",
+  "description": "Bande-annonce de Nima & the Lost Lanterns, montée avec Remotion",
   "type": "module",
   "scripts": {
     "studio": "remotion studio",

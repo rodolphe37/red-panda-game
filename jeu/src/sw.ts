@@ -56,7 +56,7 @@ self.addEventListener('push', event => {
     badge: '/push-badge.png',
     data: { url: data.url || '/' },
   };
-  event.waitUntil(self.registration.showNotification(data.title || 'Red Panda & the Lost Lanterns', options));
+  event.waitUntil(self.registration.showNotification(data.title || 'Nima & the Lost Lanterns', options));
 });
 
 // Toucher la notification rouvre le jeu (ou ramène sa fenêtre au premier plan).

@@ -222,8 +222,14 @@ async function runSize(size) {
 async function runScreens(size, context) {
   // Accueil, histoire, carte, réglages, carnet, fenêtres de sauvegarde.
   {
-    const { page, errors } = await open(context);
+    // `?quitter` : le bouton « Quitter le jeu », réservé au jeu installé, est montré dans l'onglet de contrôle.
+    const { page, errors } = await open(context, { path: '/?quitter' });
     await check(page, size, 'écran d\'accueil');
+    // Fermeture refusée (iPhone) : l'explication s'affiche sous le menu, sans le faire sortir de l'écran.
+    await page.evaluate(() => { window.close = () => {}; });
+    await click(page, 'Quitter le jeu');
+    await page.waitForSelector('.quit-help', { timeout: 5_000 });
+    await check(page, size, 'écran d\'accueil, fermeture refusée');
     await click(page, 'Histoire');
     await check(page, size, 'histoire');
     for (let i = 0; i < 8 && await button(page, 'Suivant').count(); i++) { await click(page, 'Suivant'); await check(page, size, `histoire, image ${i + 2}`); }
@@ -287,7 +293,7 @@ async function runScreens(size, context) {
 
   // Un niveau : boutons tactiles, consigne qui fait battre un bouton, pause, résultats.
   {
-    const { page, errors } = await open(context, { path: '/?niveau=w01-03&tout=1' });
+    const { page, errors } = await open(context, { path: '/?niveau=w01-03&tout=1&quitter' });
     await page.waitForFunction(() => window.__level?.player, null, { timeout: 60_000 });
     await settle(page, 1200);
     await check(page, size, 'niveau W01-03');
@@ -323,13 +329,20 @@ async function runScreens(size, context) {
   if (size === SIZES[0]) {
     const { page, errors } = await open(context, { path: '/?niveau=w01-01&tout=1' });
     const level = () => page.waitForFunction(() => window.__level?.player && !document.querySelector('.overlay'), null, { timeout: 60_000 });
-    /** Fait marcher le panda et vérifie que son image change. */
+    /**
+     * Fait marcher le panda et vérifie que son image change. L'animation est avancée de 0,4 s de temps de jeu, d'un coup :
+     * sur la machine de la CI, le rendu logiciel tombe à quelques images par seconde et 0,4 s réelle ne suffit pas toujours
+     * à changer de pas. Une animation figée par la pause, elle, refuse d'avancer.
+     */
     const walks = async label => {
       await page.keyboard.down('ArrowRight');
       await page.waitForTimeout(500);
-      const a = await page.evaluate(() => ({ key: window.__level.pandaSprite.anims.currentAnim?.key, frame: window.__level.pandaSprite.frame.name, paused: window.__level.anims.paused }));
-      await page.waitForTimeout(400);
-      const b = await page.evaluate(() => window.__level.pandaSprite.frame.name);
+      const { a, b } = await page.evaluate(() => {
+        const s = window.__level.pandaSprite;
+        const a = { key: s.anims.currentAnim?.key, frame: s.frame.name, paused: window.__level.anims.paused };
+        s.anims.update(0, 400);
+        return { a, b: s.frame.name };
+      });
       await page.keyboard.up('ArrowRight');
       const problems = [];
       if (a.paused) problems.push('animations du jeu restées en pause');

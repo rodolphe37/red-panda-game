@@ -93,11 +93,11 @@ jobs:
             # Pendant le redémarrage du conteneur (et au premier déploiement, le temps du certificat), Traefik répond 404 :
             # c'est normal, on réessaie sans afficher d'erreur.
             if curl -fsS -m 10 https://panda-dev.rodolphe-augusto.fr/api/health 2>/dev/null | grep -qF "\"version\":\"$version\""; then
-              echo "Red Panda v$version en ligne sur https://panda-dev.rodolphe-augusto.fr"
+              echo "Nima v$version en ligne sur https://panda-dev.rodolphe-augusto.fr"
               exit 0
             fi
             echo "Pas encore en ligne, nouvel essai dans 10 s ($i/30)"
             sleep 10
           done
-          echo "::error::Red Panda v$version n'est pas en ligne après 5 minutes"
+          echo "::error::Nima v$version n'est pas en ligne après 5 minutes"
           exit 1

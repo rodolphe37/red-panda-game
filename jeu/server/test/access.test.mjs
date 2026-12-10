@@ -19,7 +19,7 @@ before(async () => {
   const game = join(dir, 'game');
   mkdirSync(game);
   writeFileSync(join(game, 'index.html'), '<!doctype html><title>jeu</title>LE-JEU');
-  writeFileSync(join(game, 'manifest.webmanifest'), '{"name":"Red Panda"}');
+  writeFileSync(join(game, 'manifest.webmanifest'), '{"name":"Nima"}');
   child = spawn(process.execPath, [fileURLToPath(new URL('../src/index.mjs', import.meta.url))], {
     env: { ...process.env, PORT: String(PORT), DATA_DIR: join(dir, 'data'), STATIC_DIR: game, ACCESS_PASSWORD: PASSWORD, COOKIE_SECURE: '0' },
     stdio: ['ignore', 'pipe', 'inherit'],

@@ -1,6 +1,7 @@
 import { commands, hud, useHud } from '../game/store';
 import { Card } from './Card';
 import { Distinctions, Sprite } from './Sprite';
+import { QuitButton } from './Quit';
 import { formatTime, uiUrl } from './util';
 import { levelInfo } from '../game/level';
 
@@ -133,6 +134,7 @@ export function Overlays() {
             <button className="with-ico" onClick={() => commands.send('restart')}><Sprite sheet="ui_modes" frames={5} frame={0} className="ico" />Recommencer</button>
             <button className="with-ico" onClick={() => commands.send('map')}><Sprite sheet="ui_prog" frames={2} frame={1} className="ico" />Carte</button>
           </div>
+          <QuitButton />
           <table className="keys">
             <tbody>
               <tr><td>Flèches ou Q / D</td><td>Marcher, courir</td></tr>

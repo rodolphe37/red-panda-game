@@ -1,4 +1,4 @@
-# Bande-annonce — Red Panda & the Lost Lanterns
+# Bande-annonce — Nima & the Lost Lanterns
 
 Vidéo d'annonce « Prochainement disponible » (Remotion, 1920 × 1080, 30 i/s, 58 s : moins d'une minute, pour les formats courts), en **français** et en **anglais** :
 `../red-panda-annonce-fr.mp4` et `../red-panda-annonce-en.mp4`. Les textes à publier avec elle sont dans

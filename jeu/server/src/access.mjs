@@ -58,7 +58,7 @@ export function loginPage({ next = '/', error = false } = {}) {
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#13231a">
-<title>Red Panda &amp; the Lost Lanterns</title>
+<title>Nima &amp; the Lost Lanterns</title>
 <link rel="icon" href="/favicon.svg">
 <style>
   * { box-sizing: border-box; }
@@ -80,7 +80,7 @@ export function loginPage({ next = '/', error = false } = {}) {
 <body>
 <form method="post" action="/login">
   <img src="/pwa-192.png" alt="">
-  <h1>Red Panda &amp; the Lost Lanterns</h1>
+  <h1>Nima &amp; the Lost Lanterns</h1>
   <p>Version de développement privée</p>
   <input type="hidden" name="next" value="${escape(safeNext(next))}">
   <input type="password" name="password" aria-label="Mot de passe" placeholder="Mot de passe" autocomplete="current-password" required autofocus>

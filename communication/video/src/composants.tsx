@@ -55,7 +55,7 @@ export function Contour({ children, taille, couleur = '#fff', degrade, trait = C
 export function TitreJeu({ taille = 150 }: { taille?: number }) {
   return (
     <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
-      <Contour taille={taille} degrade={`linear-gradient(180deg, #fff2c0 8%, ${C.ambre} 45%, ${C.ambreVif} 92%)`}>Red Panda</Contour>
+      <Contour taille={taille} degrade={`linear-gradient(180deg, #fff2c0 8%, ${C.ambre} 45%, ${C.ambreVif} 92%)`}>Nima</Contour>
       <Contour taille={taille * 0.5} couleur={C.creme} style={{ marginTop: -taille * 0.04 }}>&amp; the Lost Lanterns</Contour>
     </div>
   );

@@ -290,7 +290,7 @@ function AboutTab() {
         <div className="about">
           <img src="/pwa-192.png" alt="" width={56} height={56} draggable={false} />
           <div>
-            <b>Red Panda &amp; the Lost Lanterns</b>
+            <b>Nima &amp; the Lost Lanterns</b>
             <span>version {__APP_VERSION__}</span>
             <span className={`about-status ${check.kind}`} role="status">
               {check.kind === 'checking' && 'Recherche d’une mise à jour…'}
