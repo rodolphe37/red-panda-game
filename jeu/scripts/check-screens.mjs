@@ -161,8 +161,11 @@ async function device(size) {
 }
 
 /** Une page neuve, avec une progression donnée (posée avant le premier script de la page, une seule fois). */
-async function open(context, { path = '/', save = { levels: {}, intro: true, trained: true }, welcome = 'done', install = true } = {}) {
+async function open(context, { path = '/', save = { levels: {}, intro: true, trained: true }, welcome = 'done', install = true, holdEntry = false } = {}) {
   const page = await context.newPage();
+  // `holdEntry` : la carte d'entrée du niveau reste affichée jusqu'à `window.__holdEntry = false` (jeu en développement).
+  // Sans cela, sur la machine de la CI, la page peut être si lente que la carte (3 s) est passée avant qu'on la cherche.
+  if (holdEntry) await page.addInitScript(() => { window.__holdEntry = true; });
   await page.addInitScript(([saveKey, save, welcomeKey, welcome, installKey, install]) => {
     if (sessionStorage.getItem('__screens')) return;
     sessionStorage.setItem('__screens', '1');
@@ -351,10 +354,13 @@ async function runScreens(size, context) {
 
   // Un niveau : boutons tactiles, consigne qui fait battre un bouton, pause, résultats.
   {
-    const { page, errors } = await open(context, { path: '/?niveau=w01-03&tout=1' });
-    // Première ouverture du niveau : son écran de chargement (titre du monde, étapes), puis le niveau.
+    const { page, errors } = await open(context, { path: '/?niveau=w01-03&tout=1', holdEntry: true });
+    // Première ouverture du niveau : son écran de chargement (titre du monde, étapes), gardé le temps de la vérification,
+    // puis le niveau. La barre doit avoir atteint 100 % (« Tout est prêt ») : le niveau n'attend plus que nous.
     await page.waitForSelector('.overlay .pack-bar', { timeout: 60_000 });
+    await page.waitForFunction(() => document.querySelector('.overlay .pack-bar')?.getAttribute('aria-valuenow') === '100', null, { timeout: 60_000 });
     await check(page, size, 'chargement du niveau');
+    await page.evaluate(() => { window.__holdEntry = false; });
     await page.waitForFunction(() => window.__level?.player && !document.querySelector('.overlay'), null, { timeout: 60_000 });
     await settle(page, 1200);
     await check(page, size, 'niveau W01-03');

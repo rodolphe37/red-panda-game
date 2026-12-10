@@ -781,6 +781,9 @@ export class LevelScene extends Phaser.Scene {
         if (!live()) return;
         hud.set({ packProgress: 1 });
         await new Promise(r => window.setTimeout(r, Math.max(0, ENTRY_MIN + 600 - (performance.now() - (this.entryAt ?? 0)))));
+        // En développement seulement : le contrôle des écrans (scripts/check-screens.mjs) garde la carte d'entrée affichée
+        // le temps de la vérifier (`window.__holdEntry`), quelle que soit la lenteur de la machine.
+        while (import.meta.env.DEV && (window as { __holdEntry?: boolean }).__holdEntry && live()) await new Promise(r => window.setTimeout(r, 50));
         if (!live()) return;
         this.holding = false;
         hud.set({ packLoading: false, entryAt: 0 });

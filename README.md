@@ -4,7 +4,7 @@ Jeu de plateforme en 2D à défilement horizontal, en application web installabl
 
 - **Nom de travail :** « Panda aventurier ». C'est encore le nom des dossiers, du paquet npm et des clés de sauvegarde.
 - **Modèle :** gratuit, sans publicité ni achat réel.
-- **État :** en développement, version **0.66.0** du jeu (`jeu/package.json`).
+- **État :** en développement, version **0.66.1** du jeu (`jeu/package.json`).
 
 ---
 
