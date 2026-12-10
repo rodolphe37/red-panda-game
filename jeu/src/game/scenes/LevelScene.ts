@@ -22,6 +22,7 @@ import { ensureAnims } from './anims';
 import { SylvandreFight } from './SylvandreFight';
 import { PrismalFight } from './PrismalFight';
 import { BrindacierFight } from './BrindacierFight';
+import { NimbelisFight } from './NimbelisFight';
 import { RoncemereFight } from './RoncemereFight';
 import { PouponFight } from './PouponFight';
 import { Warden } from './Warden';
@@ -566,7 +567,7 @@ export class LevelScene extends Phaser.Scene {
   private exit: { def: EntityDef; sprite: Phaser.GameObjects.Sprite; open: boolean; glow?: Phaser.GameObjects.Image; veil?: Phaser.GameObjects.Sprite } | null = null;
   private spikes: Spike[] = [];
   private art: ThemeArt = THEMES.forest;
-  private fight: SylvandreFight | PrismalFight | BrindacierFight | RoyalCrabFight | RoncemereFight | PouponFight | null = null;
+  private fight: SylvandreFight | PrismalFight | BrindacierFight | NimbelisFight | RoyalCrabFight | RoncemereFight | PouponFight | null = null;
   /** Gardiens de passage : chacun garde une clairière fermée par un voile (`Warden`). */
   private wardens: Warden[] = [];
   /** Suites de gestes en attente, comptées par la simulation (`after`). */
@@ -720,7 +721,7 @@ export class LevelScene extends Phaser.Scene {
 
     if (this.level.boss) {
       const kind = this.level.boss.kind ?? 'sylvandre';
-      const name = kind === 'prismal' ? 'Prismal' : kind === 'brindacier' ? 'Brindacier' : kind === 'royalcrab' ? 'Crabe-géode royal' : kind === 'roncemere' ? 'Roncemère' : kind === 'poupon' ? 'Grand Poupon-poulie' : 'Sylvandre';
+      const name = kind === 'prismal' ? 'Prismal' : kind === 'brindacier' ? 'Brindacier' : kind === 'nimbelis' ? 'Nimbélis' : kind === 'royalcrab' ? 'Crabe-géode royal' : kind === 'roncemere' ? 'Roncemère' : kind === 'poupon' ? 'Grand Poupon-poulie' : 'Sylvandre';
       const host = {
         fx: (key: string, x: number, y: number, scale?: number) => { this.fx(key, x, y, scale); },
         sparks: (x: number, y: number, n: number) => this.sparks.explode(n, x * RS, y * RS),
@@ -733,6 +734,7 @@ export class LevelScene extends Phaser.Scene {
         : kind === 'poupon' ? new PouponFight(this, this.level, this.player, host)
         : kind === 'prismal' ? new PrismalFight(this, this.level, this.player, host)
         : kind === 'brindacier' ? new BrindacierFight(this, this.level, this.player, host)
+        : kind === 'nimbelis' ? new NimbelisFight(this, this.level, this.player, host)
         : new SylvandreFight(this, this.level, this.player, host);
     } else hud.set({ boss: null });
 

@@ -7,15 +7,17 @@ import { formatTime, uiUrl } from './util';
 import { levelInfo } from '../game/level';
 
 /** Gardien de chaque monde : nom et portrait de l'écran de fin. */
-const GUARDIANS: Record<number, { name: string; portrait: string }> = {
+/** `fem` : gardienne (« Nimbélis est apaisée »). */
+const GUARDIANS: Record<number, { name: string; portrait: string; fem?: boolean }> = {
   1: { name: 'Sylvandre', portrait: 'sylv_portrait' },
   2: { name: 'Prismal', portrait: 'prism_portrait' },
   3: { name: 'Brindacier', portrait: 'brind_portrait' },
+  4: { name: 'Nimbélis', portrait: 'nimb_portrait', fem: true },
 };
 
 /** Mini-gardiens des chapitres 2 à 4 (guide § 9.2), par niveau. */
-const MINI_GUARDIANS: Record<string, { name: string; portrait: string }> = {
-  'w01-20': { name: 'la Roncemère', portrait: 'mg01_portrait' },
+const MINI_GUARDIANS: Record<string, { name: string; portrait: string; fem?: boolean }> = {
+  'w01-20': { name: 'la Roncemère', portrait: 'mg01_portrait', fem: true },
   'w02-20': { name: 'le crabe-géode royal', portrait: 'mg04_portrait' },
   'w03-20': { name: 'le Grand Poupon-poulie', portrait: 'mg07_portrait' },
 };
@@ -63,7 +65,7 @@ export function Overlays() {
       <div className="overlay">
         <div className="card-wrap">
         <img className="card-art left" src={uiUrl(g ? guardian.portrait : 'panda_success')} alt="" />
-        <Card title={g ? `${capital(guardian.name)} est apaisé` : 'Niveau terminé'}>
+        <Card title={g ? `${capital(guardian.name)} est apaisé${guardian.fem ? 'e' : ''}` : 'Niveau terminé'}>
           <p className="sub">{results.levelName}</p>
           <Distinctions got={got} className="big" />
           <ul className="results">

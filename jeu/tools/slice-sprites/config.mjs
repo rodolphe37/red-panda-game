@@ -78,7 +78,7 @@ SHEETS.push(
   panda('panda_party', PL + 'PL23_celebration_8_v2_src.png', 9, true),
   panda('panda_interact', PL + 'PL13_interaction_4_v2_src.png', 10, false),
 
-  { key: 'branchotin', src: EN + 'EN04_branchotin_avertissement-marche_10_v2.png', out: 'characters/enemies/branchotin', cell: [160, 160], anchor: 'feet', groundY: 156, minArea: 20000, meta: { fps: 12, loop: true } },
+  { key: 'branchotin', src: EN + 'EN04_branchotin_avertissement-marche_10_v2.png', out: 'characters/enemies/branchotin', cell: [160, 160], padX: 10, anchor: 'feet', groundY: 156, minArea: 20000, meta: { fps: 12, loop: true } },
   // Escargot de mousse (EN02) : 0–3 reptation, 4 surprise, 5 rentrée, 6 caché, 7 antenne qui ressort.
   // Les deux signes jaunes de surprise peints à droite de l'image 5 sont effacés avant le découpage.
   { key: 'snail', src: EN + 'EN02_escargot-mousse_8_v2_signes-a-retirer.png', out: 'characters/enemies/snail', cell: [216, 184], anchor: 'feet', groundY: 180, minArea: 8000, erase: [[188, 752, 220, 796]], meta: { fps: 6, loop: true } },
@@ -128,8 +128,8 @@ SHEETS.push(
   { key: 'fx_slide', src: OB + 'FX05-FX08_plane-glissade_8_v2_transparent.png', out: 'shared/fx/slide', crop: { left: 0, top: 560, width: 1774, height: 200 }, grid: [4, 1], anchor: 'grid', cell: [256, 116], minArea: 6, alphaMin: 12, meta: { fps: 12, loop: false } },
   { key: 'fx_portal', src: OB + 'FX11-FX12_portail-secret_14_v2_transparent.png', out: 'shared/fx/portal', crop: { left: 0, top: 0, width: 2508, height: 310 }, grid: [8, 1], anchor: 'grid', cell: [256, 254], minArea: 6, alphaMin: 12, meta: { fps: 12, loop: false } },
   { key: 'fx_secret', src: OB + 'FX11-FX12_portail-secret_14_v2_transparent.png', out: 'shared/fx/secret', crop: { left: 0, top: 350, width: 1881, height: 215 }, grid: [6, 1], anchor: 'grid', cell: [224, 154], minArea: 6, alphaMin: 12, meta: { fps: 12, loop: false } },
-  { key: 'fx_boom', src: OB + 'FX13_explosion-debris_8_v2_transparent.png', out: 'shared/fx/boom', grid: [4, 2], anchor: 'grid', cell: [256, 256], minArea: 6, alphaMin: 12, meta: { fps: 14, loop: false } },
-  { key: 'fx_calm', src: OB + 'FX14-FX15_apaisement-restauration_14_v2_transparent.png', out: 'shared/fx/calm', crop: { left: 0, top: 125, width: 1774, height: 270 }, grid: [7, 1], anchor: 'grid', cell: [192, 205], minArea: 6, alphaMin: 12, meta: { fps: 10, loop: false } },
+  { key: 'fx_boom', src: OB + 'FX13_explosion-debris_8_v2_transparent.png', out: 'shared/fx/boom', grid: [4, 2], anchor: 'grid', cell: [256, 256], padX: 4, minArea: 6, alphaMin: 12, meta: { fps: 14, loop: false } },
+  { key: 'fx_calm', src: OB + 'FX14-FX15_apaisement-restauration_14_v2_transparent.png', out: 'shared/fx/calm', crop: { left: 0, top: 125, width: 1774, height: 270 }, grid: [7, 1], anchor: 'grid', cell: [192, 205], padX: 8, minArea: 6, alphaMin: 12, meta: { fps: 10, loop: false } },
   { key: 'fx_restore', src: OB + 'FX14-FX15_apaisement-restauration_14_v2_transparent.png', out: 'shared/fx/restore', crop: { left: 0, top: 470, width: 1774, height: 280 }, grid: [7, 1], anchor: 'grid', cell: [192, 212], minArea: 6, alphaMin: 12, meta: { fps: 10, loop: false } },
   { key: 'fx_confetti', src: OB + 'FX16-FX17-FX29_victoire-coffre-abri_16_v2_transparent.png', out: 'shared/fx/confetti', crop: { left: 0, top: 20, width: 1774, height: 230 }, grid: [6, 1], anchor: 'grid', cell: [96, 75], minArea: 6, alphaMin: 12, meta: {} },
   { key: 'fx_chest', src: OB + 'FX16-FX17-FX29_victoire-coffre-abri_16_v2_transparent.png', out: 'shared/fx/chest', crop: { left: 0, top: 300, width: 1774, height: 270 }, grid: [6, 1], anchor: 'grid', cell: [192, 175], minArea: 6, alphaMin: 12, meta: { fps: 12, loop: false } },
@@ -338,7 +338,7 @@ IMAGES.push(
 
 SHEETS.push(
   // Grottes : décors, dangers (pointes framboise), éboulis, bloc fissuré, avant-plan, colonnes du fond.
-  { key: 'cv_geode', src: W2D, out: w2 + 'geode', cell: [300, 208], pick: [0, 1, 2, 3], anchor: 'feet', groundY: 204, minArea: 8000, meta: {} },
+  { key: 'cv_geode', src: W2D, out: w2 + 'geode', cell: [300, 208], padX: 10, pick: [0, 1, 2, 3], anchor: 'feet', groundY: 204, minArea: 8000, meta: {} },
   { key: 'cv_crystal', src: W2D, out: w2 + 'crystal', cell: [128, 112], pick: [4, 5, 6, 7, 8, 9, 10, 11], anchor: 'feet', groundY: 108, minArea: 8000, meta: {} },
   { key: 'cv_spike_down', src: W2D, out: w2 + 'spike_down', cell: [184, 184], pick: [12, 13, 14], anchor: 'top', topY: 4, minArea: 8000, meta: {} },
   { key: 'cv_spike_up', src: W2D, out: w2 + 'spike_up', cell: [176, 184], pick: [15, 16, 17], anchor: 'feet', groundY: 180, minArea: 8000, meta: {} },
@@ -349,8 +349,8 @@ SHEETS.push(
   { key: 'prism', src: OB + 'O10_prisme-resonant_6_v2.png', out: w2 + 'prism', cell: [160, 260], anchor: 'feet', groundY: 256, minArea: 20000, meta: {} },
   // Plateformes mobiles des grottes : petite, moyenne et grande plateformes de roche (W02-02), le dessus en haut de la cellule.
   { key: 'cv_isle', src: W2P, out: w2 + 'isle', cell: [400, 130], pick: [0, 1, 2], anchor: 'top', topY: 4, minArea: 8000, scale: 0.9, meta: {} },
-  { key: 'cv_bridge', src: W2P, out: w2 + 'bridge', cell: [300, 120], pick: [3, 5], anchor: 'top', topY: 4, minArea: 8000, scale: 1, meta: {} },
-  { key: 'cv_pillar', src: OB + 'W02-13_couche4-mid-near_piliers_3_v2.png', out: w2 + 'pillar', cell: [280, 460], anchor: 'feet', groundY: 456, minArea: 8000, meta: {} },
+  { key: 'cv_bridge', src: W2P, out: w2 + 'bridge', cell: [300, 120], padX: 4, pick: [3, 5], anchor: 'top', topY: 4, minArea: 8000, scale: 1, meta: {} },
+  { key: 'cv_pillar', src: OB + 'W02-13_couche4-mid-near_piliers_3_v2.png', out: w2 + 'pillar', cell: [280, 460], padX: 16, anchor: 'feet', groundY: 456, minArea: 8000, meta: {} },
   // Éclatillon (EN05) : les deux planches n'ont pas la même taille, d'où les échelles imposées.
   { key: 'eclat_idle', src: EN05A, out: 'characters/enemies/eclat_idle', cell: [200, 176], pick: [2, 3, 4, 5], anchor: 'feet', groundY: 170, minArea: 8000, scale: 0.62, meta: { fps: 6, loop: true } },
   { key: 'eclat_shelter', src: EN05A, out: 'characters/enemies/eclat_shelter', cell: [200, 176], pick: [6, 7, 8, 9], anchor: 'feet', groundY: 170, minArea: 8000, scale: 0.62, meta: { fps: 8, loop: false } },
@@ -381,7 +381,7 @@ SHEETS.push(
   { key: 'stal', src: P0910, out: w2 + 'stal', crop: { left: 0, top: 40, width: 760, height: 400 }, cell: [168, 200], anchor: 'top', topY: 4, minArea: 8000, scale: 0.6, meta: {} },
   { key: 'stal_stub', src: P0910, out: w2 + 'stal_stub', crop: { left: 0, top: 40, width: 285, height: 400 }, eraseHue: [278, 350], cell: [168, 200], anchor: 'top', topY: 4, minArea: 4000, scale: 0.6, meta: {} },
   // Éclats de la stalactite au sol : 4 images.
-  { key: 'stal_impact', src: P0910, out: w2 + 'stal_impact', crop: { left: 730, top: 230, width: 1024, height: 220 }, grid: [4, 1], cell: [168, 96], anchor: 'feet', groundY: 92, minArea: 60, scale: 0.6, meta: { fps: 12, loop: false } },
+  { key: 'stal_impact', src: P0910, out: w2 + 'stal_impact', crop: { left: 730, top: 230, width: 1024, height: 220 }, grid: [4, 1], owner: [[769, 173, 2]], cell: [168, 96], anchor: 'feet', groundY: 92, minArea: 60, scale: 0.6, meta: { fps: 12, loop: false } },
   // Cristal-pilon (P10) : le cristal élancé du milieu, 0 au repos, 1 illuminé avant de tomber. Son turquoise passe au
   // framboise : dans le jeu le turquoise est un décor, et tout ce qui blesse est rouge-violet (guide, couleurs réservées).
   { key: 'cv_crusher', src: P0910, out: w2 + 'crusher', crop: { left: 600, top: 480, width: 580, height: 407 }, recolor: [{ hue: [150, 205], to: 322 }], cell: [200, 272], anchor: 'feet', groundY: 268, minArea: 8000, scale: 1, meta: {} },
@@ -392,7 +392,7 @@ SHEETS.push(
   { key: 'vg_house', src: W3H, out: w3 + 'house', cell: [300, 388], pick: [0, 1, 2, 3, 4], anchor: 'feet', groundY: 384, minArea: 3000, meta: {} },
   { key: 'vg_item', src: W3H, out: w3 + 'item', cell: [240, 184], pick: [5, 6, 9, 10, 11, 12, 13], anchor: 'feet', groundY: 180, minArea: 3000, meta: {} },
   { key: 'vg_ornament', src: W3H, out: w3 + 'ornament', cell: [244, 236], pick: [14, 15, 16, 17, 18, 19, 20, 21], anchor: 'top', topY: 4, minArea: 3000, meta: {} },
-  { key: 'vg_bridge', src: W3T, out: w3 + 'bridge', cell: [345, 256], pick: [6, 7, 8, 10], anchor: 'feet', groundY: 252, minArea: 3000, meta: {} },
+  { key: 'vg_bridge', src: W3T, out: w3 + 'bridge', cell: [345, 256], padX: 20, pick: [6, 7, 8, 10], anchor: 'feet', groundY: 252, minArea: 3000, meta: {} },
   { key: 'vg_fg', src: OB + 'W03-14_avant-plan_5_v2.png', out: w3 + 'fg', cell: [480, 264], anchor: 'top', topY: 4, minArea: 8000, meta: {} },
   // Mécanismes du village (W03-06 à 11) : poulies et roues dentées (4 images de rotation), pont en trois états,
   // corde (haut, milieu répétable, bout), échelle (haut, deux milieux), plateforme suspendue, contrepoids, nacelle, moufle.
@@ -703,3 +703,32 @@ IMAGES.push(
   { key: 'cl_bg_midfar', src: OB + 'W04-13_couche3-mid-far_v2_raccord-a-lisser.png', tileX: 0.12, height: 1080, out: w4 + 'bg_midfar', pack: 'w04' },
   { key: 'cl_bg_midnear', src: OB + 'W04-13_couche4-mid-near_piliers-de-roche_v2.png', tileX: 0.02, height: 1080, out: w4 + 'bg_midnear', pack: 'w04' },
 );
+
+// Nimbélis (G04), gardienne des îles-nuages, lot `boss4`. Toujours en vol : chaque planche garde sa case d'origine
+// (« grid »), pour que le corps ne saute pas d'une image à l'autre ; l'échelle ramène chaque planche à la taille de
+// l'attente (B : 345 px de long, queue comprise). Vol (C) et récupération (H) ont un voile presque transparent à couper.
+// Chaque dessin est pris par ses propres pixels, jamais par sa case : plusieurs dépassent de leur case (queue du piqué,
+// récupération, apaisement), et une case coupée laissait un bout du dessin voisin. Chaque dessin est calé sur son centre
+// de masse (le corps) : le générateur les a posés un peu partout dans leurs cases, et caler sur la case faisait sauter
+// le corps de 20 à 40 px d'une image à l'autre. Case de sortie commune à toutes les planches, assez grande pour tout.
+const nimb = (key, src, n, scale, extra = {}) => ({
+  key, src: EN + src, out: 'characters/guardians/' + key, grid: [n, 1], anchor: 'mass',
+  cell: [560, 480], minArea: 8000, alphaFloor: 40, scale, pack: 'boss4',
+  meta: { fps: 8, loop: false }, ...extra,
+});
+SHEETS.push(
+  nimb('nimb_idle', 'G04-B_nimbelis_attente_6_v2.png', 6, 1),
+  nimb('nimb_fly', 'G04-C_nimbelis_vol_8_v2_voile-a-couper.png', 8, 1.36, { alphaFloor: 110 }),
+  nimb('nimb_warn', 'G04-D_nimbelis_avertissement_4_v2.png', 4, 0.7),
+  nimb('nimb_dive', 'G04-E_nimbelis_attaque-phase1-pique_6_v2.png', 6, 1.08, { alphaFloor: 90 }),
+  nimb('nimb_flap', 'G04-F_nimbelis_attaque-phase2-battements_6_v2.png', 6, 1),
+  nimb('nimb_spin', 'G04-G_nimbelis_attaque-phase3-tonneau_6_v2.png', 6, 1.04, { alphaFloor: 70 }),
+  nimb('nimb_recover', 'G04-H_nimbelis_recuperation_4_v2_images-2-3-collees.png', 4, 0.72, { alphaFloor: 90 }),
+  nimb('nimb_appease', 'G04-I_nimbelis_apaisement_6_v2_images-3-4-collees.png', 6, 0.98),
+  nimb('nimb_calm', 'G04-I2_nimbelis_retrouve-son-calme_6_v2_hors-fiche.png', 6, 0.98),
+);
+IMAGES.push(
+  { key: 'nimb_portrait', src: EN + 'G04-J_nimbelis_portrait_v2.png', height: 420, pack: 'dom', out: 'shared/ui/nimb_portrait' },
+  { key: 'bg_arena_w04', src: OB + 'W04-15_arene-nimbelis_fond_16x9_v2.png', height: 1080, jpg: true, pack: 'boss4', out: 'worlds/w04/bg_arena' },
+);
+

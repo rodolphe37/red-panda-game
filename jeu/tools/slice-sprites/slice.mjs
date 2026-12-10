@@ -11,33 +11,51 @@ const manifest = { sprites: {}, images: {} };
 // Export du jeu en WebP (guide § 11.3) : environ cinq fois plus léger que le PNG, transparence gardée.
 const WEBP = { quality: 88, alphaQuality: 100, effort: 5 };
 
+/** Un pixel de la pose à deux pixels au plus de (x, y). */
+function nearMember(img, labels, members, x, y) {
+  for (let dy = -2; dy <= 2; dy++) for (let dx = -2; dx <= 2; dx++) {
+    const nx = x + dx, ny = y + dy;
+    if (nx < 0 || ny < 0 || nx >= img.width || ny >= img.height) continue;
+    if (members.has(labels[ny * img.width + nx])) return true;
+  }
+  return false;
+}
+
 /** Extrait une pose : seuls les pixels de ses composantes, nettoyés (alpha < 8 → 0). */
 function extract(img, labels, comp) {
   const w = comp.x1 - comp.x0 + 1, h = comp.y1 - comp.y0 + 1;
   const out = Buffer.alloc(w * h * 4);
   const members = new Set(comp.members);
-  let sx = 0, sw = 0, fx = 0, fw = 0, tx = 0, tw = 0;
+  let sx = 0, sy = 0, sw = 0, fx = 0, fw = 0, tx = 0, tw = 0;
   const footY = h * 0.88, headY = h * 0.1;
   for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
     const p = (comp.y0 + y) * img.width + comp.x0 + x;
-    // Les pixels faiblement opaques n'ont pas de label : on les garde s'ils touchent la pose (anti-crénelage).
+    // Les pixels faiblement opaques n'ont pas de label : on les garde s'ils touchent la pose (anti-crénelage), à deux
+    // pixels au plus d'un pixel de la pose ; plus loin, c'est le bord d'un dessin voisin, jamais gardé.
     const lab = labels[p];
     if (!comp.all && lab !== -1 && !members.has(lab)) continue;
+    if (!comp.all && lab === -1 && !nearMember(img, labels, members, comp.x0 + x, comp.y0 + y)) continue;
     const a = img.data[p * 4 + 3];
     if (a < 8) continue;
     out.set(img.data.subarray(p * 4, p * 4 + 4), (y * w + x) * 4);
-    sx += x * a; sw += a;
+    sx += x * a; sy += y * a; sw += a;
     if (y >= footY) { fx += x * a; fw += a; }
     if (y < headY) { tx += x * a; tw += a; }
   }
   const cx = sw ? sx / sw : w / 2;
-  return { buf: out, w, h, cx, feetX: fw ? fx / fw : cx, topX: tw ? tx / tw : cx };
+  return { buf: out, w, h, cx, cy: sw ? sy / sw : h / 2, feetX: fw ? fx / fw : cx, topX: tw ? tx / tw : cx };
 }
 
 /** Mode grille : chaque case régulière devient une pose, avec toutes les composantes dont le centre y tombe.
  *  Les cases vides sont gardées (pose vide) pour que les numéros d'image suivent la grille. */
-function gridPoses(img, comps, [cols, rows], cellCut = false) {
+function gridPoses(img, comps, [cols, rows], cellCut = false, owner = []) {
   const cw = img.width / cols, ch = img.height / rows, out = [];
+  // Case d'une composante : celle de son centre, sauf si `owner` ([x, y, case]) la donne à une autre (éclat posé pile
+  // sur la limite des cases, qui appartient au dessin d'à côté).
+  const cellOf = k => {
+    const o = owner.find(([x, y]) => x >= k.x0 && x <= k.x1 && y >= k.y0 && y <= k.y1);
+    return o ? [o[2] % cols, Math.floor(o[2] / cols)] : [Math.floor((k.x0 + k.x1) / 2 / cw), Math.floor((k.y0 + k.y1) / 2 / ch)];
+  };
   for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
     if (cellCut) {
       // Case prise en entier (effets sur fond noir dont les lueurs se touchent d'une case à l'autre) : pas de composantes.
@@ -45,7 +63,7 @@ function gridPoses(img, comps, [cols, rows], cellCut = false) {
       out.push({ cellX: c * cw, cellY: r * ch, cellW: cw, cellH: ch, x0, y0, x1, y1, area: 1, members: [], all: true });
       continue;
     }
-    const inside = comps.filter(k => Math.floor((k.x0 + k.x1) / 2 / cw) === c && Math.floor((k.y0 + k.y1) / 2 / ch) === r);
+    const inside = comps.filter(k => { const [kc, kr] = cellOf(k); return kc === c && kr === r; });
     const cell = { cellX: c * cw, cellY: r * ch, cellW: cw, cellH: ch };
     if (!inside.length) { out.push({ ...cell, empty: true, area: 0 }); continue; }
     out.push({
@@ -162,10 +180,14 @@ async function sliceSheet(sheet) {
   }
   const { labels, comps } = components(img, { alphaMin: sheet.alphaMin ?? 40, minArea: sheet.minArea ?? 4000 });
   let poses = sheet.cells ? rectPoses(img, sheet.cells, sheet.anchor !== 'grid' ? sheet.alphaMin ?? 40 : 0)
-    : sheet.grid ? gridPoses(img, comps, sheet.grid, sheet.cellCut) : readingOrder(comps);
+    : sheet.grid ? gridPoses(img, comps, sheet.grid, sheet.cellCut, sheet.owner) : readingOrder(comps);
   if (sheet.grid && sheet.anchor !== 'grid') poses = poses.filter(p => !p.empty);
   if (sheet.pick) poses = sheet.pick.map(i => poses[i]);
   const [cw, ch] = sheet.cell;
+  // Marges (`padX` de chaque côté, `padBottom` en bas) : la case de sortie s'agrandit sans toucher à l'échelle ni à la
+  // place du dessin, pour qu'un dessin plus large que sa case ne soit jamais rogné.
+  const padX = sheet.padX ?? 0, padB = sheet.padBottom ?? 0;
+  const CW = cw + 2 * padX, CH = ch + padB;
   const full = poses.filter(p => !p.empty);
   const areas = full.map(p => p.area).sort((a, b) => a - b);
   const medArea = areas[areas.length >> 1];
@@ -184,6 +206,7 @@ async function sliceSheet(sheet) {
   }
   const frames = [];
   let clipped = 0;
+  const clippedList = [];
   // Alignement « left0 » : le dos de la première pose est centré, les bras tendus dépassent vers l'avant.
   const w0 = full.length ? (full[0].x1 - full[0].x0 + 1) * scale : 0;
   for (const pose of poses) {
@@ -217,30 +240,40 @@ async function sliceSheet(sheet) {
       const cx = sheet.alignX === 'feet' ? e.feetX : e.cx;
       left = sheet.alignX === 'left0' ? Math.round(cw / 2 - w0 / 2 + (sheet.dx ?? 0)) : Math.round(cw / 2 - cx * scale + (sheet.dx ?? 0));
       top = Math.round((sheet.groundY ?? ch - 20) - sh);
+    } else if (sheet.anchor === 'mass') {
+      // « mass » : le centre de masse du dessin au milieu de la case. Pour une créature qui vole, le corps pèse bien plus
+      // que la queue et les nageoires : il reste immobile d'une image à l'autre et d'une planche à l'autre, même quand le
+      // générateur a placé ses dessins un peu partout dans leurs cases.
+      left = Math.round(cw / 2 - e.cx * scale + (sheet.dx ?? 0)); top = Math.round(ch / 2 - e.cy * scale + (sheet.dy ?? 0));
     } else {
       left = Math.round((cw - sw) / 2); top = Math.round((ch - sh) / 2);
     }
-    // Recadrage si la pose dépasse la cellule.
+    left += padX;
+    // Recadrage si la pose dépasse la cellule : signalé (une image rognée est un défaut), sauf bords voulus (`edges`).
     const cl = Math.max(0, -left), ct = Math.max(0, -top);
-    const cr = Math.max(0, left + sw - cw), cb = Math.max(0, top + sh - ch);
-    if (cl || ct || cr || cb) clipped++;
+    const cr = Math.max(0, left + sw - CW), cb = Math.max(0, top + sh - CH);
+    const allowed = sheet.edges ?? '';
+    if ((cl && !allowed.includes('G')) || (cr && !allowed.includes('D')) || (ct && !allowed.includes('H')) || (cb && !allowed.includes('B'))) {
+      clipped++;
+      clippedList.push(`${index}:${cl ? 'G' + cl : ''}${cr ? 'D' + cr : ''}${ct ? 'H' + ct : ''}${cb ? 'B' + cb : ''}`);
+    }
     if (sw - cl - cr < 1 || sh - ct - cb < 1) { frames.push(null); continue; }
     const piece = await sharp(resized, { raw: { width: sw, height: sh, channels: 4 } })
       .extract({ left: cl, top: ct, width: sw - cl - cr, height: sh - ct - cb }).png().toBuffer();
     frames.push({ input: piece, left: left + cl, top: top + ct });
   }
-  const cols = Math.min(frames.length, Math.max(1, Math.floor(MAX_TEX / cw)));
+  const cols = Math.min(frames.length, Math.max(1, Math.floor(MAX_TEX / CW)));
   const rows = Math.ceil(frames.length / cols);
-  const strip = frames.map((f, i) => f && ({ ...f, left: f.left + (i % cols) * cw, top: f.top + Math.floor(i / cols) * ch })).filter(Boolean);
+  const strip = frames.map((f, i) => f && ({ ...f, left: f.left + (i % cols) * CW, top: f.top + Math.floor(i / cols) * CH })).filter(Boolean);
   const outFile = path.join(OUT_DIR, sheet.out + '.webp');
   await fs.mkdir(path.dirname(outFile), { recursive: true });
-  await sharp({ create: { width: cw * cols, height: ch * rows, channels: 4, background: { r: 0, g: 0, b: 0, alpha: 0 } } })
+  await sharp({ create: { width: CW * cols, height: CH * rows, channels: 4, background: { r: 0, g: 0, b: 0, alpha: 0 } } })
     .composite(strip).webp(WEBP).toFile(outFile);
   manifest.sprites[sheet.key] = {
-    file: 'assets/' + sheet.out + '.webp', frameWidth: cw, frameHeight: ch, frames: frames.length,
+    file: 'assets/' + sheet.out + '.webp', frameWidth: CW, frameHeight: CH, frames: frames.length,
     ...(sheet.pack ? { pack: sheet.pack } : {}), ...(sheet.meta ?? {}),
   };
-  console.log(`${sheet.key.padEnd(22)} ${frames.length} images, échelle ${scale.toFixed(3)}${clipped ? `, ${clipped} recadrée(s)` : ''}`);
+  console.log(`${sheet.key.padEnd(22)} ${frames.length} images, échelle ${scale.toFixed(3)}${clipped ? `, ⚠ ${clipped} ROGNÉE(S) : ${clippedList.join(' ')}` : ''}`);
 }
 
 /** Rend une image raccordable horizontalement (et verticalement) par fondu des bords. */

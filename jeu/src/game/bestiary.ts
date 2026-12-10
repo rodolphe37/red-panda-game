@@ -30,7 +30,7 @@ export const BESTIARY: readonly BestiaryEntry[] = [
   // Monde 1, forêt des lucioles.
   { id: 'roncebulle', name: 'Roncebulle', world: 1, chapter: 1, level: 'w01-01', pic: foe('roncebulle_roll', 8, 192, 192),
     tip: 'elle roule sur son chemin et se ramasse avant de te heurter ; saute par-dessus, ou calme-la avec la lanterne' },
-  { id: 'branchotin', name: 'Branchotin', world: 1, chapter: 1, level: 'w01-02', pic: foe('branchotin', 10, 160, 160, 4),
+  { id: 'branchotin', name: 'Branchotin', world: 1, chapter: 1, level: 'w01-02', pic: foe('branchotin', 10, 180, 160, 4),
     tip: 'ses feuilles frémissent, puis il fonce droit devant ; saute par-dessus, ou calme-le avec la lanterne' },
   { id: 'snail', name: 'Escargot de mousse', world: 1, chapter: 1, level: 'w01-03', pic: foe('snail', 8, 216, 184),
     tip: 'il rampe lentement ; saute sur son dos (ou Lanterne) : il rentre dans sa coquille, qui te fait rebondir très haut' },
@@ -97,6 +97,8 @@ export const BESTIARY: readonly BestiaryEntry[] = [
     tip: 'elle se gonfle, puis souffle ; accroupis-toi contre son souffle, saute par-dessus quand elle se repose, ou calme-la avec la lanterne' },
   { id: 'whirl', name: 'Tourbillon de coton', world: 4, chapter: 1, level: 'w04-05', pic: foe('whirl_idle', 4, 240, 200),
     tip: 'il tourne plus vite, puis fonce d\'une impulsion ; laisse-le foncer dans le vide et saute par-dessus pendant qu\'il s\'essouffle, ou calme-le avec la lanterne' },
+  { id: 'nimbelis', name: 'Nimbélis', world: 4, chapter: 1, guardian: true, level: 'w04-10', pic: portrait('nimb_portrait', 630, 420),
+    tip: 'écarte-toi de la marque de son piqué, saute ses boules de nuage, accroupis-toi contre son tourbillon ; quand elle se repose, calme un courant sauvage avec la lanterne. Trois courants, et ses aurores se rallument' },
 ];
 
 const BY_ID = new Map(BESTIARY.map(b => [b.id, b]));

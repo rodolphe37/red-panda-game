@@ -1,6 +1,6 @@
 // Monde 4, chapitre 1 : les îles-nuages (W04-01 à W04-09), au jour. Chaque niveau est assemblé à la main à partir des
 // tronçons des îles-nuages (`chunks/clouds.ts`) : une balise entre deux épreuves, chaque nouveauté d'abord seule, puis
-// mêlée aux autres. W04-10 (le vol de Nimbélis) attend les planches de son gardien.
+// mêlée aux autres. W04-10 (le vol de Nimbélis, `w04-10.ts`) est l'arène de la gardienne.
 //
 //   W04-01 méduse de nuage · W04-02 poisson-volant, nuages solides · W04-03 rafales, plumette d'orage
 //   W04-04 souffle des aurores · W04-05 liane élastique, tourbillon de coton · W04-06 à W04-09 : tout, de plus en plus serré

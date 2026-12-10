@@ -45,6 +45,7 @@ import { buildW0311 } from './w03-11';
 import { buildW0315 } from './w03-15';
 import { buildW0319 } from './w03-19';
 import { buildW0320 } from './w03-20';
+import { buildW0410 } from './w04-10';
 import { buildW0401, buildW0402, buildW0403, buildW0404, buildW0405, buildW0406, buildW0407, buildW0408, buildW0409 } from './w04';
 import { buildW0312, buildW0313, buildW0314, buildW0316, buildW0317, buildW0318 } from './generated/w03';
 import { buildTraining, TRAINING_ID } from './training';
@@ -178,7 +179,7 @@ export const LEVELS: LevelInfo[] = [
     intro: 'Tout le crépuscule à la suite : une balise avant chaque épreuve, la plus dure pour finir' },
   { id: 'w03-20', name: 'L\'atelier du Grand Poupon-poulie', world: 3, chapter: 2, slot: 10, build: buildW0320, packs: ['mini3'], extra: ['bg_arena_w03'], guardian: true,
     intro: 'Écarte-toi de sa marque, baisse-toi sous ses bras ; ses cordes emmêlées, calme-le avec la lanterne' },
-  // Monde 4, les îles-nuages (chapitre 1) : W04-10, le vol de Nimbélis, attend les planches de son gardien.
+  // Monde 4, les îles-nuages (chapitre 1).
   { id: 'w04-01', name: 'Les îlots de coton', world: 4, slot: 1, build: buildW0401, packs: ['w04'], link: true,
     intro: 'Les méduses de nuage descendent sur qui s\'arrête sous elles : passe sans ralentir' },
   { id: 'w04-02', name: 'Les arches du ciel', world: 4, slot: 2, build: buildW0402, packs: ['w04'], link: true,
@@ -194,6 +195,8 @@ export const LEVELS: LevelInfo[] = [
   { id: 'w04-08', name: 'Les anneaux célestes', world: 4, slot: 8, build: buildW0408, packs: ['w04'], link: true, aurora: true },
   { id: 'w04-09', name: 'Le sommet des vents', world: 4, slot: 9, build: buildW0409, packs: ['w04'], link: true, aurora: true,
     intro: 'Tout ce que les îles-nuages t\'ont appris : une balise avant chaque épreuve' },
+  { id: 'w04-10', name: 'Le vol de Nimbélis', world: 4, slot: 10, build: buildW0410, packs: ['w04', 'boss4'], guardian: true,
+    intro: 'Esquive ses gestes ; quand Nimbélis se repose, calme un courant sauvage avec la lanterne' },
 ];
 
 /** Les mondes, dans l'ordre. `map` : image de la carte (C06 à C11, puis C13 à C16). */

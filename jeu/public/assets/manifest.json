@@ -206,7 +206,7 @@
     },
     "branchotin": {
       "file": "assets/characters/enemies/branchotin.webp",
-      "frameWidth": 160,
+      "frameWidth": 180,
       "frameHeight": 160,
       "frames": 10,
       "fps": 12,
@@ -368,7 +368,7 @@
     },
     "fx_boom": {
       "file": "assets/shared/fx/boom.webp",
-      "frameWidth": 256,
+      "frameWidth": 264,
       "frameHeight": 256,
       "frames": 8,
       "fps": 14,
@@ -376,7 +376,7 @@
     },
     "fx_calm": {
       "file": "assets/shared/fx/calm.webp",
-      "frameWidth": 192,
+      "frameWidth": 208,
       "frameHeight": 205,
       "frames": 7,
       "fps": 10,
@@ -534,7 +534,7 @@
     },
     "cv_geode": {
       "file": "assets/worlds/w02/geode.webp",
-      "frameWidth": 300,
+      "frameWidth": 320,
       "frameHeight": 208,
       "frames": 4
     },
@@ -576,7 +576,7 @@
     },
     "cv_pillar": {
       "file": "assets/worlds/w02/pillar.webp",
-      "frameWidth": 280,
+      "frameWidth": 312,
       "frameHeight": 460,
       "frames": 3
     },
@@ -624,7 +624,7 @@
     },
     "vg_bridge": {
       "file": "assets/worlds/w03/bridge.webp",
-      "frameWidth": 345,
+      "frameWidth": 385,
       "frameHeight": 256,
       "frames": 4
     },
@@ -709,7 +709,7 @@
     },
     "cv_bridge": {
       "file": "assets/worlds/w02/bridge.webp",
-      "frameWidth": 300,
+      "frameWidth": 308,
       "frameHeight": 120,
       "frames": 2
     },
@@ -1925,6 +1925,87 @@
       "pack": "w04",
       "fps": 10,
       "loop": false
+    },
+    "nimb_idle": {
+      "file": "assets/characters/guardians/nimb_idle.webp",
+      "frameWidth": 560,
+      "frameHeight": 480,
+      "frames": 6,
+      "pack": "boss4",
+      "fps": 8,
+      "loop": false
+    },
+    "nimb_fly": {
+      "file": "assets/characters/guardians/nimb_fly.webp",
+      "frameWidth": 560,
+      "frameHeight": 480,
+      "frames": 8,
+      "pack": "boss4",
+      "fps": 8,
+      "loop": false
+    },
+    "nimb_warn": {
+      "file": "assets/characters/guardians/nimb_warn.webp",
+      "frameWidth": 560,
+      "frameHeight": 480,
+      "frames": 4,
+      "pack": "boss4",
+      "fps": 8,
+      "loop": false
+    },
+    "nimb_dive": {
+      "file": "assets/characters/guardians/nimb_dive.webp",
+      "frameWidth": 560,
+      "frameHeight": 480,
+      "frames": 6,
+      "pack": "boss4",
+      "fps": 8,
+      "loop": false
+    },
+    "nimb_flap": {
+      "file": "assets/characters/guardians/nimb_flap.webp",
+      "frameWidth": 560,
+      "frameHeight": 480,
+      "frames": 6,
+      "pack": "boss4",
+      "fps": 8,
+      "loop": false
+    },
+    "nimb_spin": {
+      "file": "assets/characters/guardians/nimb_spin.webp",
+      "frameWidth": 560,
+      "frameHeight": 480,
+      "frames": 6,
+      "pack": "boss4",
+      "fps": 8,
+      "loop": false
+    },
+    "nimb_recover": {
+      "file": "assets/characters/guardians/nimb_recover.webp",
+      "frameWidth": 560,
+      "frameHeight": 480,
+      "frames": 4,
+      "pack": "boss4",
+      "fps": 8,
+      "loop": false
+    },
+    "nimb_appease": {
+      "file": "assets/characters/guardians/nimb_appease.webp",
+      "frameWidth": 560,
+      "frameHeight": 480,
+      "frames": 6,
+      "pack": "boss4",
+      "fps": 8,
+      "loop": false
+    },
+    "nimb_calm": {
+      "file": "assets/characters/guardians/nimb_calm.webp",
+      "frameWidth": 560,
+      "frameHeight": 480,
+      "frames": 6,
+      "pack": "boss4",
+      "fps": 8,
+      "loop": false
     }
   },
   "images": {
@@ -2486,6 +2567,18 @@
       "width": 3176,
       "height": 1080,
       "pack": "w04"
+    },
+    "nimb_portrait": {
+      "file": "assets/shared/ui/nimb_portrait.webp",
+      "width": 630,
+      "height": 420,
+      "pack": "dom"
+    },
+    "bg_arena_w04": {
+      "file": "assets/worlds/w04/bg_arena.webp",
+      "width": 1919,
+      "height": 1080,
+      "pack": "boss4"
     }
   }
 }
