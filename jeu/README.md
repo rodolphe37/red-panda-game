@@ -2,7 +2,7 @@
 
 Nom de travail : Panda aventurier (c'est encore le nom des dossiers et du paquet).
 
-Version 0.58.0 · React + Vite (TypeScript) + Phaser 4 · écran d'accueil, introduction, monde 1 « Forêt des lucioles » (carte, ses neuf niveaux et le gardien, puis le chapitre 2 « Crépuscule » : neuf niveaux et le mini-gardien, la Roncemère), monde 2 « Grottes de cristal » (ses neuf niveaux et le gardien Prismal, puis le chapitre 2 « Crépuscule » : neuf niveaux et le mini-gardien, le crabe-géode royal), monde 3 « Village perché » (ses neuf niveaux avec leurs ennemis et pièges à eux, et le gardien Brindacier, puis le chapitre 2 « Crépuscule » : neuf niveaux et le mini-gardien, le Grand Poupon-poulie), niveaux deux fois plus longs depuis la 0.58.0, six gardiens de passage dans les chapitres 2 (une clairière fermée par un voile, qu'on ouvre en apaisant son gardien), cartes des mondes 4 à 10 (leurs niveaux arrivent), météo dans quelques niveaux (feuilles, pluie, coup de vent, gouttes, pétales, copeaux), sons et musiques (chaque crépuscule a la sienne), fenêtres et boutons habillés, plein écran, fenêtre d'installation, jeu hors ligne, réglages en onglets, carnet des rencontres (ennemis croisés et gardiens apaisés, Réglages → Aventure ou bouton de la carte), accueil des nouveaux joueurs et niveau d'entraînement sur le modèle de Gemmora Blast, petit serveur (sauvegarde automatique en ligne chiffrée, rappel du jour par notification push), mise à jour automatique (phases 0 à 2 du guide, en partie).
+Version 0.58.1 · React + Vite (TypeScript) + Phaser 4 · écran d'accueil, introduction, monde 1 « Forêt des lucioles » (carte, ses neuf niveaux et le gardien, puis le chapitre 2 « Crépuscule » : neuf niveaux et le mini-gardien, la Roncemère), monde 2 « Grottes de cristal » (ses neuf niveaux et le gardien Prismal, puis le chapitre 2 « Crépuscule » : neuf niveaux et le mini-gardien, le crabe-géode royal), monde 3 « Village perché » (ses neuf niveaux avec leurs ennemis et pièges à eux, et le gardien Brindacier, puis le chapitre 2 « Crépuscule » : neuf niveaux et le mini-gardien, le Grand Poupon-poulie), niveaux deux fois plus longs depuis la 0.58.0, six gardiens de passage dans les chapitres 2 (une clairière fermée par un voile, qu'on ouvre en apaisant son gardien), cartes des mondes 4 à 10 (leurs niveaux arrivent), météo dans quelques niveaux (feuilles, pluie, coup de vent, gouttes, pétales, copeaux), sons et musiques (chaque crépuscule a la sienne), fenêtres et boutons habillés, plein écran, fenêtre d'installation, jeu hors ligne, réglages en onglets, carnet des rencontres (ennemis croisés et gardiens apaisés, Réglages → Aventure ou bouton de la carte), accueil des nouveaux joueurs et niveau d'entraînement sur le modèle de Gemmora Blast, petit serveur (sauvegarde automatique en ligne chiffrée, rappel du jour par notification push), mise à jour automatique (phases 0 à 2 du guide, en partie).
 
 ## Lancer
 
@@ -449,6 +449,12 @@ mkdir -p data && scripts/deploy.sh
 - **Mot de passe** : `ACCESS_PASSWORD` dans `/opt/panda-dev/jeu/.env` (et sur le Mac, hors du dépôt, dans
   `runner-game/panda-dev-mot-de-passe.txt`). Le changer : modifier `.env`, puis `docker compose up -d panda`.
 - **Données** : `/opt/panda-dev/jeu/data` (clés VAPID à conserver, abonnements, sauvegardes chiffrées).
+- **Sauvegarde** : `scripts/backup.sh` archive tout `data/`, chiffré avec age (même clé publique que les autres projets
+  du VPS ; seule la clé privée du Mac, `~/.config/age/backup-vps.key`, peut le relire), 14 jours dans
+  `/opt/backups/panda-dev/`, que le NAS recopie chaque matin et garde 180 jours. Lancé chaque nuit par la crontab de
+  `deploy` : `23 3 * * * /opt/panda-dev/jeu/scripts/backup.sh >> /opt/backups/logs/panda-dev.log 2>&1`. Déchiffrer :
+  `age -d -i ~/.config/age/backup-vps.key data_AAAA-MM-JJ_HHMMSS.tar.gz.age | tar xzf -`.
+- **Surveillance** : `/opt/healthcheck/check-sites.sh` (dépôt `vps-infra`) teste `/api/health` toutes les 5 minutes.
 
 Publier une version (un numéro neuf à chaque fois, jamais un tag réutilisé) : même numéro dans `package.json` et `server/package.json`, commit et push sur `main`, puis
 
