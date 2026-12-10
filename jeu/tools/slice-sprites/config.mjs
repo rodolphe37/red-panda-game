@@ -235,6 +235,9 @@ IMAGES.push(
   { key: 'btn_primary', src: OB + 'UI01-UI02_boutons-menu_12_v2.png', crop: { left: 14, top: 264, width: 204, height: 135 }, alphaFloor: 120, height: 135, pack: 'dom', out: 'shared/ui/btn_primary' },
   { key: 'btn_secondary', src: OB + 'UI01-UI02_boutons-menu_12_v2.png', crop: { left: 225, top: 264, width: 204, height: 135 }, alphaFloor: 120, height: 135, pack: 'dom', out: 'shared/ui/btn_secondary' },
   { key: 'btn_off', src: OB + 'UI01-UI02_boutons-menu_12_v2.png', crop: { left: 645, top: 264, width: 204, height: 135 }, alphaFloor: 120, height: 135, pack: 'dom', out: 'shared/ui/btn_off' },
+  // Croix « Fermer » des fenêtres (I13, bois sombre et bois clair, comme les boutons UI01), coin haut droit des cadres.
+  { key: 'btn_close', src: OB + 'I13_bouton-fermer_2_v2.png', crop: { left: 15, top: 368, width: 406, height: 406 }, alphaFloor: 120, height: 120, pack: 'dom', out: 'shared/ui/btn_close' },
+  { key: 'btn_close_light', src: OB + 'I13_bouton-fermer_2_v2.png', crop: { left: 445, top: 368, width: 406, height: 406 }, alphaFloor: 120, height: 120, pack: 'dom', out: 'shared/ui/btn_close_light' },
   { key: 'panel', src: OB + 'UI03-UI04_cadres-9-slice-bandeaux_v2.png', crop: { left: 462, top: 359, width: 386, height: 166 }, height: 166, pack: 'dom', out: 'shared/ui/panel' },
   { key: 'ribbon', src: OB + 'UI03-UI04_cadres-9-slice-bandeaux_v2.png', crop: { left: 466, top: 671, width: 382, height: 102 }, height: 102, pack: 'dom', out: 'shared/ui/ribbon' },
   // Écran d'accueil (A04) et introduction en quatre images (A19).

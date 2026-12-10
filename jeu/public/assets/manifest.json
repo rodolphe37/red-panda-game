@@ -2149,6 +2149,18 @@
       "width": 747,
       "height": 420,
       "pack": "dom"
+    },
+    "btn_close": {
+      "file": "assets/shared/ui/btn_close.webp",
+      "width": 120,
+      "height": 120,
+      "pack": "dom"
+    },
+    "btn_close_light": {
+      "file": "assets/shared/ui/btn_close_light.webp",
+      "width": 120,
+      "height": 120,
+      "pack": "dom"
     }
   }
 }

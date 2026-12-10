@@ -275,13 +275,19 @@ button:focus-visible { outline: 3px solid var(--ambre); outline-offset: 2px; }
 .assist-ended { margin: 8px 0 4px; padding: 6px 10px; border-radius: 10px; background: rgb(255 220 150 / .35); }
 .card .set-section .row, .welcome .row { flex-wrap: wrap; }
 
-/* Croix « Fermer » posée dans le coin haut droit du cadre (la hauteur va au contenu). */
-.card button.card-close {
-  --bh: 40px; position: absolute; top: -18px; right: -16px; z-index: 2; width: 40px; padding: 0; border-radius: 50%;
-  font-size: 26px; line-height: 1; color: var(--creme); background: radial-gradient(circle at 35% 30%, #c3772a, #7a4a1e); border: 2px solid #f3cf8a;
-  box-shadow: 0 3px 6px rgb(0 0 0 / .4);
+/* Croix « Fermer » posée dans le coin haut droit du cadre (la hauteur va au contenu). Image I13 (bois sombre et anneau doré,
+   comme les boutons UI01), partagée avec la croix de la fenêtre d'installation ; le « × » du bouton reste pour les lecteurs
+   d'écran, caché à l'œil. */
+.card button.card-close, .install-close {
+  --close-shadow: drop-shadow(0 2px 3px rgb(0 0 0 / .35));
+  padding: 0; border: 0; border-radius: 50%; font-size: 0; color: transparent; text-shadow: none; cursor: pointer;
+  background: url(/assets/shared/ui/btn_close.webp) center / contain no-repeat; box-shadow: none; filter: var(--close-shadow);
 }
+.card button.card-close { --bh: 40px; position: absolute; top: -18px; right: -16px; z-index: 2; width: 40px; }
 .card button.card-close::before { content: none; }
+.card button.card-close:hover, .install-close:hover { filter: var(--close-shadow) brightness(1.08); }
+.card button.card-close:active, .install-close:active { filter: var(--close-shadow) brightness(.92); }
+.card button.card-close:focus-visible, .install-close:focus-visible { outline: none; filter: drop-shadow(0 0 3px var(--ambre)) drop-shadow(0 0 7px var(--ambre)); }
 
 /* Boutons secondaires des réglages : plus petits ; « lien » pour les actions discrètes ; « danger » pour effacer. */
 .card button.small { --bh: 40px; font-size: 15px; }
@@ -637,7 +643,7 @@ button:focus-visible { outline: 3px solid var(--ambre); outline-offset: 2px; }
   .settings .results li { display: flex; }
   .card .tabs button { --bh: clamp(32px, 10cqh, 38px); font-size: clamp(13px, 3.8cqh, 15px); padding: 0 4px; }
   .card button.small { --bh: clamp(34px, 10.5cqh, 40px); font-size: clamp(13px, 3.9cqh, 15px); }
-  .card button.card-close { --bh: 36px; width: 36px; top: -12px; right: -8px; font-size: 22px; }
+  .card button.card-close { --bh: 36px; width: 36px; top: -12px; right: -8px; }
   .welcome .card-body, .overlay.dialog .card-body { gap: clamp(6px, 2.4cqh, 10px); }
   .welcome .card button:not(.link):not(.small), .overlay.dialog .card button:not(.link):not(.small) { --bh: clamp(38px, 11.5cqh, 46px); font-size: clamp(14px, 4.2cqh, 17px); }
   .welcome-body, .overlay.dialog .card-body { font-size: clamp(13px, 3.9cqh, 15px); }
@@ -699,9 +705,7 @@ button:focus-visible { outline: 3px solid var(--ambre); outline-offset: 2px; }
 .nowrap { white-space: nowrap; }
 .install .install-cta { flex: none; --bh: 44px; font-size: 16px; display: inline-flex; align-items: center; gap: 6px; }
 /* Croix dans le coin du cadre : décalée de l'épaisseur du cadre, l'enveloppe qui la porte n'ayant pas de bordure. */
-.install-close { position: absolute; top: calc(var(--frame) - 26px); right: calc(var(--frame) - 24px); width: 30px; height: 30px; padding: 0; border: 2px solid #5a3410; border-radius: 50%; background: #c9862f; color: var(--creme);
-  font: 800 20px/1 inherit; cursor: pointer; box-shadow: 0 2px 4px rgb(0 0 0 / .4); }
-.install-close:hover { filter: brightness(1.1); }
+.install-close { position: absolute; top: calc(var(--frame) - 26px); right: calc(var(--frame) - 24px); width: 30px; height: 30px; }
 .install-ios { margin: 0; font-size: 14px; line-height: 1.35; text-align: left; }
 .card .with-ico svg { flex: none; margin-right: 6px; }
 .fs-btn { position: absolute; left: 1.6cqw; top: 1.6cqw; z-index: 3; width: max(38px, 4.4cqw); height: max(38px, 4.4cqw); display: grid; place-items: center; padding: 0;
@@ -716,7 +720,7 @@ button:focus-visible { outline: 3px solid var(--ambre); outline-offset: 2px; }
   .install-title { font-size: 14px; }
   .install-text { font-size: 11.5px; }
   .install .install-cta { --bh: 34px; font-size: 13px; }
-  .install-close { top: calc(var(--frame) - 20px); right: calc(var(--frame) - 18px); width: 26px; height: 26px; font-size: 17px; }
+  .install-close { top: calc(var(--frame) - 20px); right: calc(var(--frame) - 18px); width: 26px; height: 26px; }
 }
 
 /* Cadres parchemin : sur téléphone, le bord et le centre de l'image de cadre ne tombent pas sur des pixels entiers
