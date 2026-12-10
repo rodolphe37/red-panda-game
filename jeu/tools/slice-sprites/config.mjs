@@ -221,11 +221,11 @@ IMAGES.push(
   { key: 'mist', src: OB + 'TL08_brume_3-calques_v2.png', crop: { left: 5, top: 247, width: 2163, height: 166 }, tileX: 0.1, height: 150, out: 'worlds/w01/mist' },
   { key: 'bg_arena', src: OB + 'W01-15_arene-sylvandre_fond_16x9_v2.png', height: 1080, jpg: true, pack: 'boss', out: 'worlds/w01/bg_arena' },
   { key: 'map_w01', src: OB + 'C06_carte-foret_16x9_v2.png', height: 900, jpg: true, pack: 'dom', out: 'shared/ui/map_w01' },
-  { key: 'sylv_portrait', src: EN + 'G01-J_sylvandre_portrait_v2.png', height: 420, pack: 'dom', out: 'shared/ui/sylv_portrait' },
-  { key: 'prism_portrait', src: EN + 'G02-J_prismal_portrait_v2.png', height: 420, pack: 'dom', out: 'shared/ui/prism_portrait' },
+  { key: 'sylv_portrait', src: EN + 'G01-J_sylvandre_portrait_v2.png', trim: 40, height: 420, pack: 'dom', out: 'shared/ui/sylv_portrait' },
+  { key: 'prism_portrait', src: EN + 'G02-J_prismal_portrait_v2.png', trim: 40, height: 420, pack: 'dom', out: 'shared/ui/prism_portrait' },
   { key: 'bg_arena_w02', src: OB + 'W02-15_arene-prismal_fond_16x9_v2.png', height: 1080, jpg: true, pack: 'boss2', out: 'worlds/w02/bg_arena' },
-  { key: 'mg04_portrait', src: EN + 'MG04-J_crabe-geode-royal_portrait_v2.png', height: 420, pack: 'dom', out: 'shared/ui/mg04_portrait' },
-  { key: 'brind_portrait', src: EN + 'G03-J_brindacier_portrait_v2.png', height: 420, pack: 'dom', out: 'shared/ui/brind_portrait' },
+  { key: 'mg04_portrait', src: EN + 'MG04-J_crabe-geode-royal_portrait_v2.png', trim: 40, height: 420, pack: 'dom', out: 'shared/ui/mg04_portrait' },
+  { key: 'brind_portrait', src: EN + 'G03-J_brindacier_portrait_v2.png', trim: 40, height: 420, pack: 'dom', out: 'shared/ui/brind_portrait' },
   { key: 'bg_arena_w03', src: OB + 'W03-15_nid-brindacier_fond_16x9_v2.png', height: 1080, jpg: true, pack: 'boss3', out: 'worlds/w03/bg_arena' },
   // Illustrations : écran de chargement (paysage et portrait), panda des écrans de réussite et de pause.
   { key: 'loading_16x9', src: IL + 'A05_chargement_16x9_v2.png', height: 900, jpg: true, pack: 'dom', out: 'shared/ui/loading_16x9' },
@@ -455,7 +455,7 @@ SHEETS.push(
   ronce('mg01_appease', 'MG01-I_roncemere_apaisement_4_v2.png', 0.5, 4),
 );
 IMAGES.push(
-  { key: 'mg01_portrait', src: EN + 'MG01-J_roncemere_portrait_v2.png', height: 420, pack: 'dom', out: 'shared/ui/mg01_portrait' },
+  { key: 'mg01_portrait', src: EN + 'MG01-J_roncemere_portrait_v2.png', trim: 40, height: 420, pack: 'dom', out: 'shared/ui/mg01_portrait' },
 );
 
 // Chapitre 2 du village perché (W03-11 à W03-20, guide § 12.19). Planche A : 0 face, 1 profil, 2–5 attente, 6–9 abri.
@@ -486,7 +486,7 @@ SHEETS.push(
   poupon('mg07_appease', 'MG07-I_grand-poupon-poulie_apaisement_4_v2.png', 0.493, 4),
 );
 IMAGES.push(
-  { key: 'mg07_portrait', src: EN + 'MG07-J_grand-poupon-poulie_portrait_v2.png', height: 420, pack: 'dom', out: 'shared/ui/mg07_portrait' },
+  { key: 'mg07_portrait', src: EN + 'MG07-J_grand-poupon-poulie_portrait_v2.png', trim: 40, height: 420, pack: 'dom', out: 'shared/ui/mg07_portrait' },
 );
 
 // Chapitre 1 du village perché (W03-01 à W03-09, guide § 12.16 et § 12.19). Planche A : 0 face, 1 profil, 2–5 attente,
@@ -728,7 +728,42 @@ SHEETS.push(
   nimb('nimb_calm', 'G04-I2_nimbelis_retrouve-son-calme_6_v2_hors-fiche.png', 6, 0.98),
 );
 IMAGES.push(
-  { key: 'nimb_portrait', src: EN + 'G04-J_nimbelis_portrait_v2.png', height: 420, pack: 'dom', out: 'shared/ui/nimb_portrait' },
+  { key: 'nimb_portrait', src: EN + 'G04-J_nimbelis_portrait_v2.png', trim: 40, height: 420, pack: 'dom', out: 'shared/ui/nimb_portrait' },
   { key: 'bg_arena_w04', src: OB + 'W04-15_arene-nimbelis_fond_16x9_v2.png', height: 1080, jpg: true, pack: 'boss4', out: 'worlds/w04/bg_arena' },
 );
 
+// Monde 4, chapitre 2 (îles-nuages au crépuscule). Mouton-nuage (EN47) = hérisson-bogues : il broute, s'alarme, baisse
+// la tête et fonce droit devant. Cerf-volant vivant (EN48) = corbeau-brindilles : il plane à hauteur de perchoir, pique
+// là où il a vu le panda et remonte. Planche A : 0 face, 1 profil, 2–5 attente, 6–9 abri (apaisé). Planche B du mouton :
+// 0 attente, 1 broute, 2 s'alarme, 3 tête baissée, 4–5 fonce ; du cerf-volant : 0 droit, 1 penche, 2 pique, 3 se
+// redresse, 4 remonte, 5 droit. Chaque dessin est pris par ses propres pixels (lecture en ordre, pas de grille).
+const EN47A = EN + 'EN47_mouton-nuage_A_face-profil-attente-abri_10_v2.png', EN47B = EN + 'EN47_mouton-nuage_B_broute-fonce_6_v2.png';
+const EN48A = EN + 'EN48_cerf-volant-vivant_A_face-attente-apaisement_10_v2_voile-a-couper.png';
+const EN48B = EN + 'EN48_cerf-volant-vivant_B_pique-remonte_6_v2_voile-a-couper.png';
+SHEETS.push(...[
+  { key: 'sheep_idle', src: EN47A, out: 'characters/enemies/sheep_idle', pick: [2, 3, 4, 5], cell: [220, 180], anchor: 'feet', groundY: 174, minArea: 8000, scale: 0.6, meta: { fps: 6, loop: true } },
+  { key: 'sheep_shelter', src: EN47A, out: 'characters/enemies/sheep_shelter', pick: [6, 7, 8, 9], cell: [220, 180], anchor: 'feet', groundY: 174, minArea: 8000, scale: 0.6, meta: { fps: 8, loop: false } },
+  { key: 'sheep_move', src: EN47B, out: 'characters/enemies/sheep_move', cell: [220, 180], anchor: 'feet', groundY: 174, minArea: 8000, scale: 0.6, meta: { fps: 10, loop: false } },
+  // Le cerf-volant n'a pas de pattes : sa queue pend sous lui. Case plus haute que celle du corbeau pour la garder entière.
+  { key: 'kite_idle', src: EN48A, out: 'characters/enemies/kite_idle', pick: [2, 3, 4, 5], cell: [220, 230], anchor: 'feet', groundY: 224, minArea: 8000, alphaFloor: 40, scale: 0.6, meta: { fps: 6, loop: true } },
+  { key: 'kite_shelter', src: EN48A, out: 'characters/enemies/kite_shelter', pick: [6, 7, 8, 9], cell: [220, 230], anchor: 'feet', groundY: 224, minArea: 8000, alphaFloor: 40, scale: 0.6, meta: { fps: 6, loop: false } },
+  // En vol, la planche B est dessinée 1,4 fois plus grande que la A : échelle réduite d'autant ; calée sur le corps.
+  { key: 'kite_fly', src: EN48B, out: 'characters/enemies/kite_fly', cell: [260, 260], anchor: 'mass', minArea: 8000, alphaFloor: 40, scale: 0.42, meta: { fps: 10, loop: true } },
+].map(sky));
+
+// La grande méduse de nuage (MG10), mini-gardienne du chapitre 2 : B attente, D avertissement, E presse son chapeau (la
+// pluie est ajoutée par le jeu), I apaisement ; J portrait. Calée sur son centre de masse : les dessins ne sautent pas.
+// Échelles accordées sur la largeur du chapeau au repos (440 px en B, 445 en D, 343 en E, 464 en I) : même taille partout.
+const mg10 = (key, file, scale, fps, loop = false, extra = {}) => ({
+  key, src: EN + file, out: 'characters/guardians/' + key, cell: [400, 400], padBottom: 30, anchor: 'mass', minArea: 20000, alphaFloor: 40,
+  scale, pack: 'mini4', meta: { fps, loop }, ...extra,
+});
+SHEETS.push(
+  mg10('mg10_idle', 'MG10_grande-meduse-nuage_B_attente_4_v2.png', 0.62, 5, true),
+  mg10('mg10_warn', 'MG10_grande-meduse-nuage_D_avertissement_4_v2.png', 0.613, 6),
+  mg10('mg10_rain', 'MG10_grande-meduse-nuage_E_action-pluie_6_v2.png', 0.795, 8),
+  mg10('mg10_appease', 'MG10_grande-meduse-nuage_I_apaisement_4_v2_voile-a-couper.png', 0.588, 3),
+);
+IMAGES.push(
+  { key: 'mg10_portrait', src: EN + 'MG10_grande-meduse-nuage_J_portrait_v2.png', trim: 40, height: 420, pack: 'dom', out: 'shared/ui/mg10_portrait' },
+);

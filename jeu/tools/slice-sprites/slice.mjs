@@ -322,6 +322,20 @@ async function processImage(im) {
     if (data[i] < im.alphaFloor) data[i] = 0;
   }
   let w = info.width, h = info.height;
+  // `trim` (opacité) : l'image est resserrée sur son dessin, à `trimPad` px près (4 par défaut) : un portrait posé contre
+  // une fenêtre la touche, sans bande vide entre les deux.
+  if (im.trim) {
+    let x0 = w, x1 = -1, y0 = h, y1 = -1;
+    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+      if (data[(y * w + x) * 4 + 3] < im.trim) continue;
+      if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y;
+    }
+    const pad = im.trimPad ?? 4;
+    x0 = Math.max(0, x0 - pad); y0 = Math.max(0, y0 - pad); x1 = Math.min(w - 1, x1 + pad); y1 = Math.min(h - 1, y1 + pad);
+    const nw = x1 - x0 + 1, nh = y1 - y0 + 1, out = Buffer.alloc(nw * nh * 4);
+    for (let y = 0; y < nh; y++) data.copy(out, y * nw * 4, ((y + y0) * w + x0) * 4, ((y + y0) * w + x0 + nw) * 4);
+    data = out; w = nw; h = nh;
+  }
   // Extrémité de sol : ni sa terre ni son herbe ne viennent du même endroit de la planche que le remplissage et la bande
   // d'herbe, posés dessous. Du côté qui recouvre le bloc, elle s'efface en dégradé (`width` : part de la largeur) pour
   // s'y fondre ; elle reste entière sur sa part qui dépasse du bloc, où rien n'est dessous.

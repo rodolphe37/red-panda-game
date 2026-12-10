@@ -57,6 +57,18 @@ const ANIMS: [string, string, number[], number, boolean][] = [
   ['hog_curl', 'hog_ball', [0, 1, 2], 4.3, false],
   ['hog_uncurl', 'hog_ball', [2, 1, 5], 4, false],
   // Corbeau-brindilles : posé sur sa souche, il bat des ailes pendant l'avertissement, puis pique.
+  // Mouton-nuage (comme le hérisson) : il broute, s'alarme et baisse la tête (0,7 s), fonce, puis s'arrête (0,75 s).
+  ['sheep_idle', 'sheep_idle', range(0, 3), 6, true],
+  ['sheep_shelter', 'sheep_shelter', range(0, 3), 7, false],
+  ['sheep_warn', 'sheep_move', [1, 2, 3], 4.3, false],
+  ['sheep_charge', 'sheep_move', [4, 5], 10, true],
+  ['sheep_stop', 'sheep_move', [3, 2, 0], 4, false],
+  // Cerf-volant vivant (comme le corbeau) : il se balance, pique, puis remonte.
+  ['kite_idle', 'kite_idle', range(0, 3), 6, true],
+  ['kite_shelter', 'kite_shelter', range(0, 3), 6, false],
+  ['kite_fly', 'kite_fly', [0, 1, 0, 4], 8, true],
+  ['kite_dive', 'kite_fly', [2], 1, false],
+  ['kite_rise', 'kite_fly', [3, 4, 5, 0], 8, true],
   ['crow_idle', 'crow_idle', range(0, 3), 6, true],
   ['crow_shelter', 'crow_shelter', range(0, 3), 8, false],
   ['crow_fly', 'crow_fly', [0, 1, 2, 1], 12, true],
@@ -209,6 +221,11 @@ const ANIMS: [string, string, number[], number, boolean][] = [
   ['mg09_tired', 'mg09_appease', [0, 1, 2, 2, 1], 3, true],
   ['mg09_appease', 'mg09_appease', range(0, 3), 3, false],
 
+  ['mg10_idle', 'mg10_idle', range(0, 3), 5, true],
+  ['mg10_warn', 'mg10_warn', range(0, 3), 5, false],
+  ['mg10_rain', 'mg10_rain', range(0, 5), 6, false],
+  ['mg10_tired', 'mg10_appease', [0, 1, 0, 1], 1.5, true],
+  ['mg10_appease', 'mg10_appease', range(0, 3), 2.5, false],
   ['nimb_idle', 'nimb_idle', range(0, 5), 6, true],
   ['nimb_fly', 'nimb_fly', range(0, 7), 10, true],
   ['nimb_warn', 'nimb_warn', range(0, 3), 6, false],

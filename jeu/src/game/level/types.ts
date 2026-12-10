@@ -21,7 +21,7 @@ export type EntityType =
   | 'firefly' | 'gold' | 'fragment' | 'checkpoint' | 'flower' | 'roncebulle' | 'exit'
   | 'branchotin' | 'chest' | 'mover' | 'fragile' | 'lumi' | 'lever' | 'door'
   | 'sign' | 'hint' | 'decor' | 'animal' | 'water' | 'relay'
-  | 'eclatillon' | 'crab' | 'shade' | 'top' | 'slug' | 'mole' | 'hog' | 'crow' | 'squirrel' | 'spider' | 'puppet' | 'beetle' | 'paperbird' | 'windbag' | 'medusa' | 'plume' | 'skyfish' | 'whirl' | 'gust' | 'socle' | 'tilt' | 'snail' | 'slab' | 'seal' | 'spikes' | 'vine' | 'wind' | 'crate' | 'prism' | 'bridge' | 'crusher' | 'cog' | 'current' | 'warden' | 'power';
+  | 'eclatillon' | 'crab' | 'shade' | 'top' | 'slug' | 'mole' | 'hog' | 'crow' | 'squirrel' | 'spider' | 'puppet' | 'beetle' | 'paperbird' | 'windbag' | 'medusa' | 'plume' | 'skyfish' | 'whirl' | 'sheep' | 'kite' | 'gust' | 'socle' | 'tilt' | 'snail' | 'slab' | 'seal' | 'spikes' | 'vine' | 'wind' | 'crate' | 'prism' | 'bridge' | 'crusher' | 'cog' | 'current' | 'warden' | 'power';
 
 /** Gardiens de passage (`scenes/Warden.ts`) : hulotte des averses, phalène des fougères (forêt), chauve-souris de quartz,
  *  grande luciole d'ombre (grottes), cerf-volant d'orage, araignée tisseuse (village). */
@@ -45,7 +45,8 @@ export type EntityDef = {
    * de `maxX` (de `minX` avec `flip`). Ballotin de vent (`windbag`) : `x` son poste ; il souffle vers la gauche (vers la
    * droite avec `flip`). Îles-nuages : méduse de nuage (`medusa`) comme l'araignée, sans fil ; plumette d'orage (`plume`)
    * comme le ballotin ; poisson-volant (`skyfish`) comme l'oiseau de papier ; tourbillon de coton (`whirl`) comme le
-   * crabe. Rafale (`gust`) : `x` son panneau, `minX`–`maxX` la zone où le vent souffle, vers la gauche (vers la droite
+   * crabe ; au chapitre 2, mouton-nuage (`sheep`) comme le hérisson-bogues et cerf-volant vivant (`kite`) comme le
+   * corbeau-brindilles, sans souche (il plane à hauteur de perchoir). Rafale (`gust`) : `x` son panneau, `minX`–`maxX` la zone où le vent souffle, vers la gauche (vers la droite
    * avec `flip`), `phase` (0 à 1) où il en est de son cycle au départ. */
   minX?: number;
   maxX?: number;
@@ -107,7 +108,7 @@ export type LevelData = {
   /** Ambiance du chapitre (guide § 8.4), obtenue dans le moteur à partir du décor de jour : `dusk` = crépuscule. */
   mood?: 'dusk';
   /** Arène : le gardien à apaiser (Sylvandre si `kind` est absent). `royalcrab`, `roncemere`, `poupon` : les mini-gardiens du chapitre 2. */
-  boss?: { x: number; minX: number; maxX: number; groundY: number; kind?: 'sylvandre' | 'prismal' | 'brindacier' | 'royalcrab' | 'roncemere' | 'poupon' | 'nimbelis' };
+  boss?: { x: number; minX: number; maxX: number; groundY: number; kind?: 'sylvandre' | 'prismal' | 'brindacier' | 'royalcrab' | 'roncemere' | 'poupon' | 'nimbelis' | 'medusaqueen' };
   /** Arène d'un autre monde que la forêt : son illustration, le décor de son monde, et un sol dessiné si
    *  l'illustration n'en montre pas. */
   arena?: { bg: string; art: 'forest' | 'caves' | 'village' | 'clouds'; ground?: boolean };

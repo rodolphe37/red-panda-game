@@ -71,8 +71,9 @@ export const MUSIC = {
   music_w03_dusk: 'musique/au02_w03_alt_afternoon.wav',
   music_boss2: 'musique/au03_w02_prismal.wav',
   music_boss3: 'musique/au03_w03_brindacier.wav',
-  // Îles-nuages : « Unbound space ».
+  // Îles-nuages : « Unbound space » au chapitre 1, « The sun awoke » au crépuscule (chapitre 2).
   music_w04: 'musique/au02_w04_unbound-space.wav',
+  music_w04_dusk: 'musique/au02_w04_alt_the-sun-awoke.wav',
 };
 
 const ff = (args) => spawnSync('ffmpeg', ['-hide_banner', '-nostdin', ...args], { encoding: 'utf8' });

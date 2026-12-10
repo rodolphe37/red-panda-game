@@ -1095,12 +1095,43 @@ class PouponRobot extends Robot {
   }
 }
 
+/**
+ * Arène de la grande méduse de nuage : pendant qu'elle suit le panda, on reste loin des murs ; sa marque allumée, on
+ * s'en écarte du côté où il y a la place, et l'on y reste tant que l'averse tombe. Épuisée, on s'approche et on la calme.
+ */
+class MedusaQueenRobot extends Robot {
+  decide() {
+    const L = this.L, p = this.p, f = L.fight;
+    if (L.finished || !f) return;
+    if (L.pendingRespawn > 0 || p.state === 'respawn') { if (!this.respawning) { this.respawning = true; this.deaths++; } this.keys({}); return; }
+    this.respawning = false;
+    if (p.state === 'hurt') { this.keys({}); return; }
+    const cx = p.centerX, k = {};
+    const lo = f.boss.minX - 40, hi = f.boss.maxX + 40;
+    if (f.state === 'tired') {
+      const d = Math.abs(f.x - cx);
+      if (d < 110 && this.lanternReady()) this.press('lantern');
+      if (d > 70) { k.left = f.x < cx; k.right = f.x > cx; }
+    } else if (f.state === 'warn' || f.state === 'rain') {
+      const m = f.mark;
+      const side = Math.abs(cx - m) > 6 ? Math.sign(cx - m) : (m - lo > hi - m ? -1 : 1);
+      let goal = m + side * 165;
+      if (goal < lo || goal > hi) goal = m - side * 165;
+      if (Math.abs(goal - cx) > 10) { k.left = goal < cx; k.right = goal > cx; }
+    } else if (f.state === 'track' || f.state === 'intro') {
+      const goal = Math.min(hi - 200, Math.max(lo + 200, cx));
+      if (Math.abs(goal - cx) > 10) { k.left = goal < cx; k.right = goal > cx; }
+    }
+    this.keys(k);
+  }
+}
+
 /** Une partie du niveau affiché. `style` : lanterne, sauteur ou fonceur ; `delay` : graine des réactions retardées. */
 export async function run(opts = {}) {
   const L = scene();
   if (!L) throw new Error('Aucun niveau affiché');
   const kind = L.level.boss?.kind;
-  const robot = kind === 'roncemere' ? new RoncemereRobot(opts) : kind === 'poupon' ? new PouponRobot(opts) : L.level.boss ? new ArenaRobot(opts) : new Robot(opts);
+  const robot = kind === 'roncemere' ? new RoncemereRobot(opts) : kind === 'poupon' ? new PouponRobot(opts) : kind === 'medusaqueen' ? new MedusaQueenRobot(opts) : L.level.boss ? new ArenaRobot(opts) : new Robot(opts);
   const max = (opts.max ?? 420) / DT;
   // Le jeu en pause : seul le robot fait avancer la simulation, pas à pas, comme le ferait la boucle du jeu.
   L.paused = true;

@@ -289,6 +289,12 @@
    "seconds": 112,
    "bytes": 1597667,
    "source": "musique/au02_w04_unbound-space.wav"
+  },
+  "w04_dusk": {
+   "file": "assets/audio/music/w04_dusk.m4a",
+   "seconds": 130.1,
+   "bytes": 1848064,
+   "source": "musique/au02_w04_alt_the-sun-awoke.wav"
   }
  }
 }

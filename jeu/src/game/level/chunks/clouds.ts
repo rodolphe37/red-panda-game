@@ -1,4 +1,4 @@
-// Tronçons des îles-nuages (monde 4), pour les niveaux du chapitre 1 (W04-01 à W04-09) et les suivants. Le monde est
+// Tronçons des îles-nuages (monde 4), pour les niveaux du chapitre 1 (W04-01 à W04-09) et du chapitre 2 (W04-11 à W04-19). Le monde est
 // fait d'îlots flottants (trois lignes de roche sous l'herbe, le vide dessous) : tomber, c'est revenir à la balise. Tous
 // les tronçons entrent et sortent sur l'îlot de la ligne 10 : ils se raccordent sans tronçon de liaison. Repères du
 // panda : un saut franchit 3 tuiles et monte de 2.
@@ -352,5 +352,78 @@ export const dalles: Chunk = {
   },
 };
 
+// ── Chapitre 2 (W04-11 à W04-20), au crépuscule ──
+
+/**
+ * Moutons-nuages (EN47) : un ou deux, chacun au bout d'un îlot, tourné vers le panda qui arrive. Comme le hérisson-bogues,
+ * il broute, s'alarme, baisse la tête et fonce droit devant jusqu'au bout de son chemin ; on l'appâte, puis on saute
+ * par-dessus. Lucioles en arc au-dessus de l'endroit où il s'arrête.
+ */
+export const moutons: Chunk = {
+  id: 'moutons',
+  fiche: { worlds: SKY, mechanics: ['mouton-nuage'], difficulty: 2, in: 10, out: 10, slots: ['fireflies'] },
+  width: o => 4 + 8 * (o.n ?? 1),
+  build(s, o) {
+    const n = o.n ?? 1;
+    isle(s, 0, 3 + 8 * n);
+    for (let i = 0; i < n; i++) {
+      const c = 2 + 8 * i;
+      s.foe('sheep', c + 5, c + 2.5, c + 6);
+      s.arc(c + 2, c + 5, s.G - 56, 30);
+    }
+    s.go(3.5 + 8 * n);
+  },
+};
+
+/**
+ * Cerfs-volants vivants (EN48) : un ou deux, chacun au début d'un îlot de dix tuiles, planant à hauteur de perchoir. Le
+ * panda passé sous lui, il pique là où il le voit : qui ne s'arrête pas passe. Les lucioles se prennent d'un saut.
+ */
+export const cerfsVolants: Chunk = {
+  id: 'cerfsVolants',
+  fiche: { worlds: SKY, mechanics: ['cerf-volant'], difficulty: 2, in: 10, out: 10, slots: ['fireflies'] },
+  width: o => 2 + 10 * (o.n ?? 1),
+  build(s, o) {
+    const n = o.n ?? 1, w = 2 + 10 * n;
+    isle(s, 0, w - 1);
+    for (let i = 0; i < n; i++) {
+      const c = 1 + 10 * i;
+      s.foe('kite', c + 2, c + 0.5, c + 9.5);
+      s.arc(c + 5, c + 7, s.G - 70, 24);
+    }
+    s.go(w - 0.5);
+  },
+};
+
+/** Cerf-volant après une trouée : on saute le vide de deux tuiles, puis on passe sous lui sans s'arrêter. */
+export const cerfVolantVide: Chunk = {
+  id: 'cerfVolantVide',
+  fiche: { worlds: SKY, mechanics: ['cerf-volant', 'saut'], difficulty: 3, in: 10, out: 10, slots: ['fireflies'] },
+  width: () => 16,
+  build(s) {
+    isle(s, 0, 2);
+    isle(s, 5, 15);
+    s.arc(3, 5, s.G - 60, 40);
+    s.jump(2.4, 5.6);
+    s.foe('kite', 8, 6, 15);
+    s.go(15.5);
+  },
+};
+
+/** Le troupeau du soir : un mouton-nuage, puis un cerf-volant un peu plus loin. */
+export const troupeau: Chunk = {
+  id: 'troupeau',
+  fiche: { worlds: SKY, mechanics: ['mouton-nuage', 'cerf-volant'], difficulty: 3, in: 10, out: 10, slots: ['fireflies'] },
+  width: () => 22,
+  build(s) {
+    isle(s, 0, 21);
+    s.foe('sheep', 7, 4.5, 8);
+    s.foe('kite', 13, 12, 20.5);
+    s.fireflies(12, 14, s.G - 30);
+    s.go(21.5);
+  },
+};
+
 /** Tous les tronçons des îles-nuages. */
-export const CLOUD_CHUNKS: Chunk[] = [entree, balise, sortie, ilots, nuages, navette, courant, meduses, poissons, plumettes, tourbillons, rafale, liane, aurore, cachette, grotte, dalles];
+export const CLOUD_CHUNKS: Chunk[] = [entree, balise, sortie, ilots, nuages, navette, courant, meduses, poissons, plumettes, tourbillons, rafale, liane, aurore, cachette, grotte, dalles,
+  moutons, cerfsVolants, cerfVolantVide, troupeau];

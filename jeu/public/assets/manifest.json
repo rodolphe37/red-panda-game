@@ -2006,6 +2006,96 @@
       "pack": "boss4",
       "fps": 8,
       "loop": false
+    },
+    "sheep_idle": {
+      "file": "assets/characters/enemies/sheep_idle.webp",
+      "frameWidth": 220,
+      "frameHeight": 180,
+      "frames": 4,
+      "pack": "w04",
+      "fps": 6,
+      "loop": true
+    },
+    "sheep_shelter": {
+      "file": "assets/characters/enemies/sheep_shelter.webp",
+      "frameWidth": 220,
+      "frameHeight": 180,
+      "frames": 4,
+      "pack": "w04",
+      "fps": 8,
+      "loop": false
+    },
+    "sheep_move": {
+      "file": "assets/characters/enemies/sheep_move.webp",
+      "frameWidth": 220,
+      "frameHeight": 180,
+      "frames": 6,
+      "pack": "w04",
+      "fps": 10,
+      "loop": false
+    },
+    "kite_idle": {
+      "file": "assets/characters/enemies/kite_idle.webp",
+      "frameWidth": 220,
+      "frameHeight": 230,
+      "frames": 4,
+      "pack": "w04",
+      "fps": 6,
+      "loop": true
+    },
+    "kite_shelter": {
+      "file": "assets/characters/enemies/kite_shelter.webp",
+      "frameWidth": 220,
+      "frameHeight": 230,
+      "frames": 4,
+      "pack": "w04",
+      "fps": 6,
+      "loop": false
+    },
+    "kite_fly": {
+      "file": "assets/characters/enemies/kite_fly.webp",
+      "frameWidth": 260,
+      "frameHeight": 260,
+      "frames": 6,
+      "pack": "w04",
+      "fps": 10,
+      "loop": true
+    },
+    "mg10_idle": {
+      "file": "assets/characters/guardians/mg10_idle.webp",
+      "frameWidth": 400,
+      "frameHeight": 430,
+      "frames": 4,
+      "pack": "mini4",
+      "fps": 5,
+      "loop": true
+    },
+    "mg10_warn": {
+      "file": "assets/characters/guardians/mg10_warn.webp",
+      "frameWidth": 400,
+      "frameHeight": 430,
+      "frames": 4,
+      "pack": "mini4",
+      "fps": 6,
+      "loop": false
+    },
+    "mg10_rain": {
+      "file": "assets/characters/guardians/mg10_rain.webp",
+      "frameWidth": 400,
+      "frameHeight": 430,
+      "frames": 6,
+      "pack": "mini4",
+      "fps": 8,
+      "loop": false
+    },
+    "mg10_appease": {
+      "file": "assets/characters/guardians/mg10_appease.webp",
+      "frameWidth": 400,
+      "frameHeight": 430,
+      "frames": 4,
+      "pack": "mini4",
+      "fps": 3,
+      "loop": false
     }
   },
   "images": {
@@ -2108,7 +2198,7 @@
     },
     "sylv_portrait": {
       "file": "assets/shared/ui/sylv_portrait.webp",
-      "width": 460,
+      "width": 454,
       "height": 420,
       "pack": "dom"
     },
@@ -2335,7 +2425,7 @@
     },
     "prism_portrait": {
       "file": "assets/shared/ui/prism_portrait.webp",
-      "width": 420,
+      "width": 381,
       "height": 420,
       "pack": "dom"
     },
@@ -2347,7 +2437,7 @@
     },
     "brind_portrait": {
       "file": "assets/shared/ui/brind_portrait.webp",
-      "width": 420,
+      "width": 429,
       "height": 420,
       "pack": "dom"
     },
@@ -2377,19 +2467,19 @@
     },
     "mg04_portrait": {
       "file": "assets/shared/ui/mg04_portrait.webp",
-      "width": 420,
+      "width": 414,
       "height": 420,
       "pack": "dom"
     },
     "mg01_portrait": {
       "file": "assets/shared/ui/mg01_portrait.webp",
-      "width": 420,
+      "width": 425,
       "height": 420,
       "pack": "dom"
     },
     "mg07_portrait": {
       "file": "assets/shared/ui/mg07_portrait.webp",
-      "width": 425,
+      "width": 310,
       "height": 420,
       "pack": "dom"
     },
@@ -2570,7 +2660,7 @@
     },
     "nimb_portrait": {
       "file": "assets/shared/ui/nimb_portrait.webp",
-      "width": 630,
+      "width": 559,
       "height": 420,
       "pack": "dom"
     },
@@ -2579,6 +2669,12 @@
       "width": 1919,
       "height": 1080,
       "pack": "boss4"
+    },
+    "mg10_portrait": {
+      "file": "assets/shared/ui/mg10_portrait.webp",
+      "width": 387,
+      "height": 420,
+      "pack": "dom"
     }
   }
 }

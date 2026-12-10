@@ -46,6 +46,8 @@ import { buildW0315 } from './w03-15';
 import { buildW0319 } from './w03-19';
 import { buildW0320 } from './w03-20';
 import { buildW0410 } from './w04-10';
+import { buildW0420 } from './w04-20';
+import { buildW0411, buildW0412, buildW0413, buildW0414, buildW0415, buildW0416, buildW0417, buildW0418, buildW0419 } from './w04c2';
 import { buildW0401, buildW0402, buildW0403, buildW0404, buildW0405, buildW0406, buildW0407, buildW0408, buildW0409 } from './w04';
 import { buildW0312, buildW0313, buildW0314, buildW0316, buildW0317, buildW0318 } from './generated/w03';
 import { buildTraining, TRAINING_ID } from './training';
@@ -197,6 +199,21 @@ export const LEVELS: LevelInfo[] = [
     intro: 'Tout ce que les îles-nuages t\'ont appris : une balise avant chaque épreuve' },
   { id: 'w04-10', name: 'Le vol de Nimbélis', world: 4, slot: 10, build: buildW0410, packs: ['w04', 'boss4'], guardian: true,
     intro: 'Esquive ses gestes ; quand Nimbélis se repose, calme un courant sauvage avec la lanterne' },
+  // Monde 4, chapitre 2 : les îles-nuages au crépuscule.
+  { id: 'w04-11', name: 'Les bergeries du couchant', world: 4, chapter: 2, slot: 1, build: buildW0411, packs: ['w04'], link: true, aurora: true,
+    intro: 'Le mouton-nuage baisse la tête puis fonce droit devant : laisse-le passer, puis saute par-dessus' },
+  { id: 'w04-12', name: 'Les cerfs-volants du soir', world: 4, chapter: 2, slot: 2, build: buildW0412, packs: ['w04'], link: true, aurora: true,
+    intro: 'Le cerf-volant vivant pique là où il te voit : ne t\'arrête pas sous lui' },
+  { id: 'w04-13', name: 'Les prés venteux', world: 4, chapter: 2, slot: 3, build: buildW0413, packs: ['w04'], link: true, aurora: true },
+  { id: 'w04-14', name: 'Le vent des ficelles', world: 4, chapter: 2, slot: 4, build: buildW0414, packs: ['w04'], link: true, aurora: true },
+  { id: 'w04-15', name: 'Le troupeau des brumes', world: 4, chapter: 2, slot: 5, build: buildW0415, packs: ['w04'], link: true, aurora: true },
+  { id: 'w04-16', name: 'Les ponts du crépuscule', world: 4, chapter: 2, slot: 6, build: buildW0416, packs: ['w04'], link: true, aurora: true },
+  { id: 'w04-17', name: 'Les aurores du soir', world: 4, chapter: 2, slot: 7, build: buildW0417, packs: ['w04'], link: true, aurora: true },
+  { id: 'w04-18', name: 'Les nuées pourpres', world: 4, chapter: 2, slot: 8, build: buildW0418, packs: ['w04'], link: true, aurora: true },
+  { id: 'w04-19', name: 'La dernière bergerie', world: 4, chapter: 2, slot: 9, build: buildW0419, packs: ['w04'], link: true, aurora: true,
+    intro: 'Tout ce que les îles-nuages t\'ont appris, au crépuscule : une balise avant chaque épreuve' },
+  { id: 'w04-20', name: 'Le nid de la grande méduse', world: 4, chapter: 2, slot: 10, build: buildW0420, packs: ['w04', 'mini4'], extra: ['bg_arena_w04'], guardian: true,
+    intro: 'Écarte-toi de la marque où sa pluie va tomber ; épuisée, elle descend : calme-la avec la lanterne' },
 ];
 
 /** Les mondes, dans l'ordre. `map` : image de la carte (C06 à C11, puis C13 à C16). */

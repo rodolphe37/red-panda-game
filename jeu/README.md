@@ -2,7 +2,7 @@
 
 Nom de travail : Panda aventurier (c'est encore le nom des dossiers et du paquet).
 
-Version 0.65.1 · React + Vite (TypeScript) + Phaser 4 · écran d'accueil, introduction, monde 1 « Forêt des lucioles » (carte, ses neuf niveaux et le gardien, puis le chapitre 2 « Crépuscule » : neuf niveaux et le mini-gardien, la Roncemère), monde 2 « Grottes de cristal » (ses neuf niveaux et le gardien Prismal, puis le chapitre 2 « Crépuscule » : neuf niveaux et le mini-gardien, le crabe-géode royal), monde 3 « Village perché » (ses neuf niveaux avec leurs ennemis et pièges à eux, et le gardien Brindacier, puis le chapitre 2 « Crépuscule » : neuf niveaux et le mini-gardien, le Grand Poupon-poulie), niveaux deux fois plus longs depuis la 0.58.0, six gardiens de passage dans les chapitres 2 (une clairière fermée par un voile, qu'on ouvre en apaisant son gardien), monde 4 « Îles-nuages » (ses neuf premiers niveaux : méduse de nuage, poisson-volant, plumette d'orage, tourbillon de coton, rafales annoncées par leur panneau, nuages solides qui se dissipent, liane élastique, et le souffle des aurores débloqué en W04-04 ; puis la gardienne Nimbélis en W04-10 ; le chapitre 2 arrive), cartes des mondes 5 à 10 (leurs niveaux arrivent), météo dans quelques niveaux (feuilles, pluie, coup de vent, gouttes, pétales, copeaux), sons et musiques (chaque crépuscule a la sienne), fenêtres et boutons habillés, plein écran, fenêtre d'installation, jeu hors ligne, réglages en onglets, carnet des rencontres (ennemis croisés et gardiens apaisés, Réglages → Aventure ou bouton de la carte), six objets à pouvoir cachés et leur inventaire avec un interrupteur par pouvoir (Réglages → Aventure ; détail au § 4.4 du guide), accueil des nouveaux joueurs et niveau d'entraînement sur le modèle de Gemmora Blast, petit serveur (sauvegarde automatique en ligne chiffrée, rappel du jour par notification push), mise à jour automatique (phases 0 à 2 du guide, en partie).
+Version 0.66.0 · React + Vite (TypeScript) + Phaser 4 · écran d'accueil, introduction, monde 1 « Forêt des lucioles » (carte, ses neuf niveaux et le gardien, puis le chapitre 2 « Crépuscule » : neuf niveaux et le mini-gardien, la Roncemère), monde 2 « Grottes de cristal » (ses neuf niveaux et le gardien Prismal, puis le chapitre 2 « Crépuscule » : neuf niveaux et le mini-gardien, le crabe-géode royal), monde 3 « Village perché » (ses neuf niveaux avec leurs ennemis et pièges à eux, et le gardien Brindacier, puis le chapitre 2 « Crépuscule » : neuf niveaux et le mini-gardien, le Grand Poupon-poulie), niveaux deux fois plus longs depuis la 0.58.0, six gardiens de passage dans les chapitres 2 (une clairière fermée par un voile, qu'on ouvre en apaisant son gardien), monde 4 « Îles-nuages » (ses neuf premiers niveaux : méduse de nuage, poisson-volant, plumette d'orage, tourbillon de coton, rafales annoncées par leur panneau, nuages solides qui se dissipent, liane élastique, et le souffle des aurores débloqué en W04-04 ; puis la gardienne Nimbélis en W04-10 ; au crépuscule, le chapitre 2 W04-11 à W04-19 avec le mouton-nuage et le cerf-volant vivant, et la grande méduse de nuage, mini-gardienne de W04-20), cartes des mondes 5 à 10 (leurs niveaux arrivent), météo dans quelques niveaux (feuilles, pluie, coup de vent, gouttes, pétales, copeaux), sons et musiques (chaque crépuscule a la sienne), fenêtres et boutons habillés, plein écran, fenêtre d'installation, jeu hors ligne, réglages en onglets, carnet des rencontres (ennemis croisés et gardiens apaisés, Réglages → Aventure ou bouton de la carte), six objets à pouvoir cachés et leur inventaire avec un interrupteur par pouvoir (Réglages → Aventure ; détail au § 4.4 du guide), accueil des nouveaux joueurs et niveau d'entraînement sur le modèle de Gemmora Blast, petit serveur (sauvegarde automatique en ligne chiffrée, rappel du jour par notification push), mise à jour automatique (phases 0 à 2 du guide, en partie).
 
 ## Lancer
 
@@ -102,6 +102,8 @@ En développement, `?niveau=w01-02` dans l'adresse ouvre directement un niveau (
 | W03-09 | Le grand atelier | Séquence mixte avant le gardien : levier haut perché et poulie, deux ponts de cordes, deux relais pour la poulie du sommet, échelle dans un trou du plancher vers l'atelier du bas (coffre du fragment), vague de trois plateformes qui descendent, herse levée par un levier haut perché, deux ponts, fleur vers la soupente (fragment), plané vers la planche d'un fragment |
 | W03-10 | Le nid de Brindacier | Gardien à apaiser : s'écarter de l'endroit marqué de son piqué (les corniches n'abritent pas), s'accroupir au sol sous sa rafale, sauter les engrenages qu'il fait rouler, puis relancer trois rouages avec la lanterne quand il s'effondre |
 | W04-10 | Le vol de Nimbélis | Gardienne à apaiser (0.65.0, `NimbelisFight.ts`) : s'écarter de la marque de son piqué (les corniches n'abritent pas), sauter les trois boules de nuage qu'elle lâche, s'accroupir au sol contre son tourbillon qui aspire, puis, quand elle se repose au ras du sol, calmer avec la lanterne l'un des trois courants sauvages qui tournent autour des mâts ; trois courants, et ses aurores se rallument |
+| W04-11 à W04-19 | Les îles-nuages au crépuscule | Chapitre 2 (0.66.0, `level/w04c2.ts`), assemblé à la main à partir des tronçons des îles-nuages : le mouton-nuage (EN47, comme le hérisson-bogues : il broute, baisse la tête et fonce droit devant jusqu'au bout de son îlot) en W04-11, le cerf-volant vivant (EN48, comme le corbeau-brindilles, sans souche : il plane à hauteur de perchoir et pique là où il voit le panda) en W04-12, puis tout le monde 4 mêlé ; 317 à 384 colonnes, grotte, dalles et trois fragments par niveau ; musique « The sun awoke » |
+| W04-20 | Le nid de la grande méduse | Mini-gardienne à apaiser (0.66.0, `MedusaQueenFight.ts`) : elle flotte au-dessus de l'arène et suit le panda, s'arrête au-dessus de lui et presse son chapeau : la pluie tombe sur sa marque, on s'en écarte ; épuisée au bout de sa série, elle descend au ras du sol : on la calme à la lanterne, deux fois |
 
 Météo (depuis la 0.53.0, `src/game/weather.ts`, pur décor) : feuilles en W01-12, pluie en W01-13, coup de vent en
 W01-16, gouttes en W02-13 et W02-16, pétales en W03-05 et W03-12, copeaux en W03-16, pluie du village en W03-18. Dans
@@ -178,6 +180,10 @@ Les chapitres 2 des grottes (0.43.0), de la forêt (0.45.0) et du village (0.46.
   se baisser sous les bras, lanterne quand ses cordes sont emmêlées) ; il passe dessous l'écureuil quand celui-ci est en
   l'air, et sous l'araignée sans s'arrêter.
 
+  Chapitre 2 des îles-nuages (0.66.0), W04-11 à W04-19 : 3 styles, 27 parties, 27 terminées sans dégât (74 à 111 s) ;
+  l'arène de la grande méduse se joue dans le navigateur (`robot.load('w04-20')` puis `robot.run`), avec sa conduite à
+  elle (rester loin des murs, s'écarter de la marque de la pluie, lanterne quand elle est épuisée) : 29 s, aucun dégât.
+
   Après la 0.47.0 (roulade relancée par des appuis sur Bas), les trois chapitres 2 rejoués ensemble, W01-11 à W01-20,
   W02-11 à W02-20 et W03-11 à W03-20 : 3 styles × 2 réglages de retard × 3 moments de départ, 540 parties, 540 terminées,
   aucun dégât, aucun retour à la balise. Le robot lit une plateforme mobile là où elle sera quand il y arrivera (une
@@ -238,7 +244,8 @@ dessin est pris par ses propres pixels : les pixels pâles à plus de deux pixel
 Options utiles du découpeur : `blackKey` (planche sur fond noir : l'opacité suit la luminosité, couleurs rendues),
 `cellCut` + `feather` (grille découpée case par case, bords fondus, pour les lueurs qui se touchent), `scale` imposé en
 mode grille (deux lignes dessinées à des tailles différentes), `desaturate` (effet passé en blanc que le jeu teinte),
-`alphaFloor` (voile presque transparent à retirer).
+`alphaFloor` (voile presque transparent à retirer), `trim` (image seule recadrée sur son dessin : les portraits de fin
+de combat touchent ainsi la fenêtre).
 
 La météo vient des planches `wx_forest`, `wx_caves` et `wx_village` (`public/assets/shared/fx/`, découpées de FX36 à
 FX38) ; le mur cassable de la forêt, de `wall_break` (P14). L'icône du carnet est `ui_carnet` (I14, image 1 ; les
@@ -520,7 +527,7 @@ son : modifier la table du script, relancer, puis ajuster son volume de mixage d
 
 Les effets sont décodés au premier geste du joueur ; les musiques sont lues en flux, baissent en pause et sur les
 résultats. Chaque monde a la sienne, et chaque crépuscule (chapitre 2) aussi : forêt « Forested » (« Bright Days » au
-crépuscule), grottes « Sparkly » (« Lac water »), village « Doo doo doo » (« Afternoon ») ; chaque arène, mini-gardiens compris, joue le thème du gardien de son monde (Sylvandre, Prismal,
+crépuscule), grottes « Sparkly » (« Lac water »), village « Doo doo doo » (« Afternoon »), îles-nuages « Unbound space » (« The sun awoke ») ; chaque arène, mini-gardiens compris, joue le thème du gardien de son monde (Sylvandre, Prismal,
 Brindacier). Le menu et la carte gardent leur musique. Sons, musique, leurs volumes et les vibrations (Android) se règlent dans Réglages et sont gardés dans le navigateur.
 
 **Licences :** les crédits obligatoires (`../audio/CREDITS.md`) sont affichés dans Réglages → À propos. Ne pas publier

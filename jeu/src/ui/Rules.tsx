@@ -65,7 +65,7 @@ export function Rules() {
       <Rule pic={<Pic file="shared/ui/ui_power" frames={6} frame={1} />} title="Les planés.">
         Saut tenu en descendant : le panda plane. Dans les premiers niveaux, les planés sont comptés (les plumes du haut).
       </Rule>
-      <Rule pic={<Pic file="shared/ui/sylv_portrait" style={{ aspectRatio: '460 / 420' }} />} title="Les ennemis et les gardiens.">
+      <Rule pic={<Pic file="shared/ui/sylv_portrait" style={{ aspectRatio: '454 / 420' }} />} title="Les ennemis et les gardiens.">
         On ne détruit jamais personne : on évite les ennemis, on les calme à la lanterne ou en roulade rapide. Une consigne
         s’affiche la première fois qu’on en croise un. Se baisser aide souvent : on passe sous ceux qui volent, et le
         souffle d’un ballotin de vent ne pousse pas un panda accroupi. Les gardiens et mini-gardiens s’apaisent : esquiver leurs gestes,
