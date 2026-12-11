@@ -2430,6 +2430,87 @@
       "pack": "boss5",
       "fps": 5,
       "loop": false
+    },
+    "dragonfly_idle": {
+      "file": "assets/characters/enemies/dragonfly_idle.webp",
+      "frameWidth": 220,
+      "frameHeight": 230,
+      "frames": 4,
+      "pack": "w05",
+      "fps": 10,
+      "loop": true
+    },
+    "dragonfly_shelter": {
+      "file": "assets/characters/enemies/dragonfly_shelter.webp",
+      "frameWidth": 220,
+      "frameHeight": 230,
+      "frames": 4,
+      "pack": "w05",
+      "fps": 6,
+      "loop": false
+    },
+    "dragonfly_fly": {
+      "file": "assets/characters/enemies/dragonfly_fly.webp",
+      "frameWidth": 260,
+      "frameHeight": 260,
+      "frames": 6,
+      "pack": "w05",
+      "fps": 12,
+      "loop": true
+    },
+    "turtle": {
+      "file": "assets/characters/enemies/turtle.webp",
+      "frameWidth": 270,
+      "frameHeight": 216,
+      "frames": 6,
+      "pack": "w05",
+      "fps": 8,
+      "loop": false
+    },
+    "turtle_walk": {
+      "file": "assets/characters/enemies/turtle_walk.webp",
+      "frameWidth": 270,
+      "frameHeight": 216,
+      "frames": 3,
+      "pack": "w05",
+      "fps": 6,
+      "loop": true
+    },
+    "mg13_idle": {
+      "file": "assets/characters/guardians/mg13_idle.webp",
+      "frameWidth": 560,
+      "frameHeight": 460,
+      "frames": 4,
+      "pack": "mini5",
+      "fps": 5,
+      "loop": true
+    },
+    "mg13_warn": {
+      "file": "assets/characters/guardians/mg13_warn.webp",
+      "frameWidth": 560,
+      "frameHeight": 460,
+      "frames": 4,
+      "pack": "mini5",
+      "fps": 7,
+      "loop": false
+    },
+    "mg13_jump": {
+      "file": "assets/characters/guardians/mg13_jump.webp",
+      "frameWidth": 560,
+      "frameHeight": 460,
+      "frames": 6,
+      "pack": "mini5",
+      "fps": 10,
+      "loop": false
+    },
+    "mg13_appease": {
+      "file": "assets/characters/guardians/mg13_appease.webp",
+      "frameWidth": 560,
+      "frameHeight": 460,
+      "frames": 4,
+      "pack": "mini5",
+      "fps": 4,
+      "loop": false
     }
   },
   "images": {
@@ -3104,6 +3185,24 @@
       "file": "assets/worlds/w05/moon_disc.webp",
       "width": 575,
       "height": 575,
+      "pack": "w05"
+    },
+    "mg13_portrait": {
+      "file": "assets/shared/ui/mg13_portrait.webp",
+      "width": 440,
+      "height": 420,
+      "pack": "dom"
+    },
+    "mr_ground_side_l": {
+      "file": "assets/worlds/w05/ground_side_l.webp",
+      "width": 41,
+      "height": 137,
+      "pack": "w05"
+    },
+    "mr_ground_side_r": {
+      "file": "assets/worlds/w05/ground_side_r.webp",
+      "width": 41,
+      "height": 137,
       "pack": "w05"
     }
   }

@@ -22,6 +22,7 @@ const MINI_GUARDIANS: Record<string, { name: string; portrait: string; fem?: boo
   'w02-20': { name: 'le crabe-géode royal', portrait: 'mg04_portrait' },
   'w03-20': { name: 'le Grand Poupon-poulie', portrait: 'mg07_portrait' },
   'w04-20': { name: 'la grande méduse de nuage', portrait: 'mg10_portrait', fem: true },
+  'w05-20': { name: 'la grenouille de nacre géante', portrait: 'mg13_portrait', fem: true },
 };
 const capital = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 

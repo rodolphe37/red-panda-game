@@ -25,6 +25,7 @@ import { BrindacierFight } from './BrindacierFight';
 import { MedusaQueenFight } from './MedusaQueenFight';
 import { NimbelisFight } from './NimbelisFight';
 import { SelunacreFight } from './SelunacreFight';
+import { GiantFrogFight } from './GiantFrogFight';
 import { RoncemereFight } from './RoncemereFight';
 import { PouponFight } from './PouponFight';
 import { Warden } from './Warden';
@@ -62,8 +63,10 @@ const SNAIL_SCALE = 0.5, SNAIL_SPEED = 22, SNAIL_HIDE = 4.5, SNAIL_SHELL = 30;
 const SHELL_LOOK = {
   snail: { crawl: 'snail_crawl', hide: 'snail_hide', sheet: 'snail', warn: 4, closed: 6, peek: 7, ground: 180 / 184 },
   louse: { crawl: 'louse_walk', hide: 'louse_hide', sheet: 'louse', warn: 1, closed: 5, peek: 4, ground: 146 / 150 },
+  // Tortue de vase (planche `turtle` : 0 profil, 1 tête levée, 2–4 elle rentre dans sa carapace, 5 cachée).
+  turtle: { crawl: 'turtle_walk', hide: 'turtle_hide', sheet: 'turtle', warn: 1, closed: 5, peek: 4, ground: 212 / 216 },
 } as const;
-const shellLook = (e: Enemy) => SHELL_LOOK[e.species === 'louse' ? 'louse' : 'snail'];
+const shellLook = (e: Enemy) => SHELL_LOOK[e.species === 'louse' || e.species === 'turtle' ? e.species : 'snail'];
 /** Dalle lumineuse : échelle, largeur et hauteur de la ligne de marche (u), durée allumée et part d'extinction (s). */
 const SLAB_SCALE = 0.6, SLAB_W = 60, SLAB_H = 35, SLAB_TIME = 6, SLAB_FADE = 1.6;
 /**
@@ -105,9 +108,21 @@ type ThemeArt = {
   capDirt?: number;
   /** Largeur (u) du bout de planche qui dépasse du bloc et sur lequel on peut marcher : ce qu'on voit porte. */
   capStand?: number;
+  /**
+   * Retrait (px du canevas) de la bande du dessus sous chaque embout : elle s'arrête sous la part opaque de l'embout, dont
+   * le contour arrondi dessine seul le bout du sol (sinon l'angle carré de la bande dépasse au-dessus de l'embout).
+   */
+  capInset?: number;
+  /** Hauteur (px du canevas) du haut de la tuile de coin retiré avec `capInset` ; 40 par défaut. */
+  capInsetH?: number;
   /** Plateforme fine : milieu répété ; bords facultatifs [image, décalage x, décalage y] (px). */
   /** Finition du dessous des blocs à l'air libre : image répétée, hauteur, part posée dans le bloc (px du canevas). */
   under?: [string, number, number];
+  /**
+   * Flancs des blocs à l'air libre : rebord de pierres répété sur la hauteur de la paroi (gauche, droite), posé sur le bord
+   * du remplissage, qui ne finit plus en pierres tranchées. Absent : le contour sombre en dégradé (`edge`).
+   */
+  side?: [string, string];
   plank: { mid: string; l?: [string, number, number]; r?: [string, number, number] };
   /** Contour sombre des parois, teinte des creux, teinte des décors lointains, teinte de la brume. */
   edge: string; shade: number; farTint: number; mist: number;
@@ -162,7 +177,8 @@ type ThemeArt = {
    * Crépuscule (chapitre 2, guide § 8.4) : le décor de jour, assombri et refroidi dans le moteur. Teinte de chaque plan
    * du fond, des décors lointains, de la brume et de l'illustration d'arène ; couleurs des poussières qui flottent.
    */
-  dusk?: { layers: number[]; farTint: number; mist: number; arena: number; motes: number[] };
+  /** `glow` : lueur ajoutée (mode ADD) à l'horizon du ciel, pour les décors déjà nocturnes qu'une teinte ne peut qu'assombrir. */
+  dusk?: { layers: number[]; farTint: number; mist: number; arena: number; motes: number[]; glow?: number };
 };
 type ThemeKey = Exclude<LevelData['theme'], 'arena'>;
 const THEMES: Record<ThemeKey, ThemeArt> = {
@@ -258,6 +274,7 @@ const THEMES: Record<ThemeKey, ThemeArt> = {
     moon: { key: 'mr_moon', x: 567, y: 266 },
     top: 'mr_ground_top', topH: 96, lift: 9, fill: 'mr_ground_fill',
     capL: ['mr_ground_cap_l', -10], capR: ['mr_ground_cap_r', -97], capDirt: 160, under: ['mr_ground_under', 42, 14],
+    side: ['mr_ground_side_l', 'mr_ground_side_r'], capInset: 40,
     plank: { mid: 'mr_plank_mid', l: ['mr_plank_l', -36, 0], r: ['mr_plank_r', -2, 0] },
     edge: '14,30,40', shade: 0x3a5064, farTint: 0xb4c6d6, mist: 0xd4e4ff,
     breakable: { sheet: 'mr_breakable', frame: 1, size: 150, debris: ['mr_breakable', [3, 4, 5]] },
@@ -269,6 +286,9 @@ const THEMES: Record<ThemeKey, ThemeArt> = {
     prism: { sheet: 'mr_mirror', anim: 'mr_mirror_wake', oy: 344 / 350, scale: 0.5, glow: 0xcfe8ff, fx: 'fx_moon', fxScale: 1.6 },
     bridge: { sheet: 'mr_bridge', srcW: [270, 352], ghost: 0xcfe8ff },
     windTint: 0xdcecff,
+    // Crépuscule (chapitre 2) : la lune se lève dans un ciel encore ambré, saules gris-mauve, brume dorée, lucioles. Le
+    // décor est déjà nocturne : la teinte seule l'assombrirait, une lueur orangée monte donc de l'horizon (`glow`).
+    dusk: { layers: [0xffe0c8, 0xd8c0c4, 0xc0b0bc, 0xa89cb0], farTint: 0xb0a0b4, mist: 0xf0d0b0, arena: 0xe8c8b8, motes: [0xffe39a, 0xffcf7a, 0xfff3c8], glow: 0xff5a1e },
     movers: [
       { sheet: 'mr_lily', frame: 0, oy: 26 / 90, w: 58, scale: 0.62 },
       { sheet: 'mr_lily', frame: 2, oy: 26 / 90, w: 86, scale: 0.92 },
@@ -347,8 +367,9 @@ type Crate = { def: EntityDef; x: number; y: number; vy: number; sprite: Phaser.
 /** Ennemis des îles-nuages : chacun a le comportement (`kind`) d'un ennemi du village, ses images et sa consigne à lui.
  *  Le cloporte-tonnelet du village (`louse`) a celui de l'escargot de mousse. Marais lunaire : la grenouille de nacre
  *  (`frog`) a celui de l'éclatillon, la mite lunaire (`moth`) celui de la luciole d'ombre, le roseau marcheur (`reed`)
- *  celui du scarabée de cuivre, la lueur des profondeurs (`angler`) celui de la taupe de géode. */
-type Species = 'medusa' | 'plume' | 'skyfish' | 'whirl' | 'sheep' | 'kite' | 'louse' | 'frog' | 'moth' | 'reed' | 'angler';
+ *  celui du scarabée de cuivre, la lueur des profondeurs (`angler`) celui de la taupe de géode ; au chapitre 2, la
+ *  libellule d'argent (`dragonfly`) celui du cerf-volant vivant, la tortue de vase (`turtle`) celui de l'escargot. */
+type Species = 'medusa' | 'plume' | 'skyfish' | 'whirl' | 'sheep' | 'kite' | 'louse' | 'frog' | 'moth' | 'reed' | 'angler' | 'dragonfly' | 'turtle';
 type Enemy = {
   species?: Species;
   kind: 'roncebulle' | 'branchotin' | 'eclatillon' | 'snail' | 'crab' | 'shade' | 'top' | 'slug' | 'mole' | 'hog' | 'crow' | 'squirrel' | 'spider' | 'puppet' | 'beetle' | 'paperbird' | 'windbag'; def: EntityDef; sprite: Phaser.GameObjects.Sprite;
@@ -368,7 +389,7 @@ type Enemy = {
 /** Demi-largeur de la boîte de contact de chaque ennemi (u) : un carré posé sur sa ligne de sol, ou de vol. */
 const FOE_HALF: Record<Enemy['kind'], number> = { roncebulle: 17, snail: 16, branchotin: 15, eclatillon: 15, crab: 17, shade: 14, top: 15, slug: 14, mole: 17, hog: 16, crow: 14, squirrel: 15, spider: 17, puppet: 16, beetle: 16, paperbird: 14, windbag: 16 };
 /** Ennemis dont la consigne est écrite tant que le joueur n'en a pas passé deux (tous sauf l'escargot, qui a la sienne). */
-const HINTED_FOES = ['roncebulle', 'branchotin', 'eclatillon', 'crab', 'shade', 'top', 'slug', 'mole', 'hog', 'crow', 'squirrel', 'spider', 'puppet', 'beetle', 'paperbird', 'windbag', 'medusa', 'plume', 'skyfish', 'whirl', 'sheep', 'kite', 'frog', 'moth', 'reed', 'angler'] as const;
+const HINTED_FOES = ['roncebulle', 'branchotin', 'eclatillon', 'crab', 'shade', 'top', 'slug', 'mole', 'hog', 'crow', 'squirrel', 'spider', 'puppet', 'beetle', 'paperbird', 'windbag', 'medusa', 'plume', 'skyfish', 'whirl', 'sheep', 'kite', 'frog', 'moth', 'reed', 'angler', 'dragonfly'] as const;
 /** Planches des ennemis dont le nom de planche n'est pas celui de l'espèce. */
 const FOE_SHEET: Partial<Record<Enemy['kind'], string>> = { puppet: 'poupon', eclatillon: 'eclat' };
 const isHintedFoe = (k: string): k is CaveFoe => (HINTED_FOES as readonly string[]).includes(k);
@@ -635,7 +656,7 @@ export class LevelScene extends Phaser.Scene {
   private exit: { def: EntityDef; sprite: Phaser.GameObjects.Sprite; open: boolean; glow?: Phaser.GameObjects.Image; veil?: Phaser.GameObjects.Sprite } | null = null;
   private spikes: Spike[] = [];
   private art: ThemeArt = THEMES.forest;
-  private fight: SylvandreFight | PrismalFight | BrindacierFight | NimbelisFight | RoyalCrabFight | RoncemereFight | PouponFight | MedusaQueenFight | SelunacreFight | null = null;
+  private fight: SylvandreFight | PrismalFight | BrindacierFight | NimbelisFight | RoyalCrabFight | RoncemereFight | PouponFight | MedusaQueenFight | SelunacreFight | GiantFrogFight | null = null;
   /** Gardiens de passage : chacun garde une clairière fermée par un voile (`Warden`). */
   private wardens: Warden[] = [];
   /** Suites de gestes en attente, comptées par la simulation (`after`). */
@@ -789,7 +810,7 @@ export class LevelScene extends Phaser.Scene {
 
     if (this.level.boss) {
       const kind = this.level.boss.kind ?? 'sylvandre';
-      const name = kind === 'prismal' ? 'Prismal' : kind === 'brindacier' ? 'Brindacier' : kind === 'nimbelis' ? 'Nimbélis' : kind === 'royalcrab' ? 'Crabe-géode royal' : kind === 'roncemere' ? 'Roncemère' : kind === 'poupon' ? 'Grand Poupon-poulie' : kind === 'medusaqueen' ? 'Grande méduse de nuage' : kind === 'selunacre' ? 'Sélunacre' : 'Sylvandre';
+      const name = kind === 'prismal' ? 'Prismal' : kind === 'brindacier' ? 'Brindacier' : kind === 'nimbelis' ? 'Nimbélis' : kind === 'royalcrab' ? 'Crabe-géode royal' : kind === 'roncemere' ? 'Roncemère' : kind === 'poupon' ? 'Grand Poupon-poulie' : kind === 'medusaqueen' ? 'Grande méduse de nuage' : kind === 'selunacre' ? 'Sélunacre' : kind === 'giantfrog' ? 'Grenouille de nacre géante' : 'Sylvandre';
       const host = {
         fx: (key: string, x: number, y: number, scale?: number) => { this.fx(key, x, y, scale); },
         sparks: (x: number, y: number, n: number) => this.sparks.explode(n, x * RS, y * RS),
@@ -805,6 +826,7 @@ export class LevelScene extends Phaser.Scene {
         : kind === 'brindacier' ? new BrindacierFight(this, this.level, this.player, host)
         : kind === 'nimbelis' ? new NimbelisFight(this, this.level, this.player, host)
         : kind === 'selunacre' ? new SelunacreFight(this, this.level, this.player, host)
+        : kind === 'giantfrog' ? new GiantFrogFight(this, this.level, this.player, host)
         : new SylvandreFight(this, this.level, this.player, host);
     } else hud.set({ boss: null });
 
@@ -904,6 +926,22 @@ export class LevelScene extends Phaser.Scene {
       const sprite = this.add.tileSprite(0, 0, VIEW_W * RS, VIEW_H * RS, key).setOrigin(0).setScrollFactor(0).setDepth(-100 + i).setTint(dusk?.layers[i] ?? tint);
       this.parallax.push({ sprite, factor });
     });
+    if (dusk?.glow !== undefined) {
+      // Lueur du couchant : nulle en haut du ciel, la plus forte vers l'horizon (aux deux tiers de l'écran), derrière les
+      // plans du décor (entre le ciel et le premier plan).
+      if (!this.textures.exists('dusk_glow')) {
+        const t = this.textures.createCanvas('dusk_glow', 4, 128)!;
+        const g = t.context.createLinearGradient(0, 0, 0, 128);
+        g.addColorStop(0, 'rgba(255,255,255,0)');
+        g.addColorStop(0.62, 'rgba(255,255,255,0.55)');
+        g.addColorStop(1, 'rgba(255,255,255,0.2)');
+        t.context.fillStyle = g;
+        t.context.fillRect(0, 0, 4, 128);
+        t.refresh();
+      }
+      this.add.image(0, 0, 'dusk_glow').setOrigin(0).setScrollFactor(0).setDisplaySize(VIEW_W * RS, VIEW_H * RS)
+        .setDepth(-99.7).setBlendMode(Phaser.BlendModes.ADD).setTint(dusk.glow);
+    }
     if (art.moon) {
       this.add.image(art.moon.x, art.moon.y, art.moon.key).setScrollFactor(0).setDepth(-99.5).setBlendMode(Phaser.BlendModes.ADD);
     }
@@ -959,6 +997,21 @@ export class LevelScene extends Phaser.Scene {
 
     // Terre : rectangles les plus grands possibles, texture alignée sur le monde pour ne pas voir de coupure.
     const done = new Uint8Array(cols * rows);
+    // Coins du dessus sous un embout (`capInset`) : le haut de la tuile est retiré sur la largeur du retrait, l'embout
+    // arrondi dessine seul le coin du sol (sinon le coin carré de la terre dépasse de son contour).
+    if (art.capInset) {
+      const inset = art.capInset, cut = art.capInsetH ?? 40, T = TILE * RS;
+      const open = (c: number, r: number) => r >= 0 && (this.world.code(c, r) === EMPTY || this.world.code(c, r) === DOOR);
+      for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
+        if (!isGround(c, r) || !open(c, r - 1)) continue;
+        const inL = art.capL && !this.world.solid(c - 1, r) ? inset : 0, inR = art.capR && !this.world.solid(c + 1, r) ? inset : 0;
+        if (!inL && !inR) continue;
+        done[r * cols + c] = 1;
+        const x = c * T, y = r * T;
+        if (T - inL - inR > 0) this.add.tileSprite(x + inL, y, T - inL - inR, cut, art.fill).setOrigin(0).setTilePosition(x + inL, y).setDepth(0);
+        this.add.tileSprite(x, y + cut, T, T - cut, art.fill).setOrigin(0).setTilePosition(x, y + cut).setDepth(0);
+      }
+    }
     for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
       if (!isGround(c, r) || done[r * cols + c]) continue;
       let w = 1;
@@ -1009,8 +1062,17 @@ export class LevelScene extends Phaser.Scene {
         const r0 = r;
         while (r < rows && isGround(c, r) && open(c + side, r)) r++;
         const x = (side < 0 ? c : c + 1) * TILE * RS;
-        this.add.image(x, r0 * TILE * RS, edgeKey).setOrigin(side < 0 ? 0 : 1, 0).setFlipX(side > 0)
-          .setDisplaySize(28, (r - r0) * TILE * RS).setDepth(0.6);
+        if (art.side) {
+          // Rebord de pierres, raccordé d'un bloc à l'autre (le motif suit la hauteur dans le niveau, pas la paroi).
+          // Sous un embout (`capInset`), il commence sous le coin retiré de la terre.
+          const key = art.side[side < 0 ? 0 : 1], w = this.textures.get(key).getSourceImage().width;
+          const top = r0 * TILE * RS + (art.capInset && open(c, r0 - 1) ? art.capInsetH ?? 40 : 0);
+          this.add.tileSprite(x, top, w, r * TILE * RS - top, key).setOrigin(side < 0 ? 0 : 1, 0)
+            .setTilePosition(0, top).setDepth(0.6);
+        } else {
+          this.add.image(x, r0 * TILE * RS, edgeKey).setOrigin(side < 0 ? 0 : 1, 0).setFlipX(side > 0)
+            .setDisplaySize(28, (r - r0) * TILE * RS).setDepth(0.6);
+        }
       }
     }
 
@@ -1027,7 +1089,9 @@ export class LevelScene extends Phaser.Scene {
         const c0 = c;
         while (c < cols && isGround(c, r) && free(c, r - 1)) c++;
         const x0 = c0 * TILE * RS, x1 = c * TILE * RS, y = (r * TILE - GRASS_LIFT) * RS;
-        this.add.tileSprite(x0, y, x1 - x0, art.topH, art.top).setOrigin(0).setTilePosition(x0, 0).setDepth(1);
+        const inL = art.capL && art.capInset && !this.world.solid(c0 - 1, r) ? art.capInset : 0;
+        const inR = art.capR && art.capInset && !this.world.solid(c, r) ? art.capInset : 0;
+        if (x1 - x0 - inL - inR > 0) this.add.tileSprite(x0 + inL, y, x1 - x0 - inL - inR, art.topH, art.top).setOrigin(0).setTilePosition(x0 + inL, 0).setDepth(1);
         // Bloc d'une tuile d'épaisseur sous ce bord : l'extrémité est tassée à sa hauteur.
         const squash = (col: number) => art.capDirt && !isGround(col, r + 1) ? ((TILE + GRASS_LIFT) * RS - 2) / art.capDirt : 1;
         if (art.capL && !this.world.solid(c0 - 1, r)) {
@@ -1262,10 +1326,11 @@ export class LevelScene extends Phaser.Scene {
           break;
         }
         case 'kite':
+        case 'dragonfly':
         case 'crow': {
           // Corbeau-brindilles : sa souche est un décor (on passe devant), il se pose sur son dessus. Le cerf-volant vivant
           // plane à la même hauteur, sans souche, la queue pendante.
-          const species = def.type === 'kite' ? 'kite' as const : undefined, key = (species ?? 'crow') + '_idle';
+          const species = def.type === 'kite' || def.type === 'dragonfly' ? def.type : undefined, key = (species ?? 'crow') + '_idle';
           if (!species) this.add.image(x, y, 'isle', 4).setOrigin(222 / 448, STUMP_FOOT / 136).setScale(STUMP_SCALE).setFlipX(!!def.flip).setDepth(Z.decor);
           const sprite = this.add.sprite(x, y - CROW_PERCH * RS, key, 0).setOrigin(0.5, species ? KITE_FOOT : 184 / 190).setScale(species ? KITE_SCALE : CROW_SCALE).setDepth(Z.enemy);
           sprite.play({ key, startFrame: Math.floor(def.x / 13) % 4 });
@@ -1344,9 +1409,10 @@ export class LevelScene extends Phaser.Scene {
           break;
         }
         case 'louse':
+        case 'turtle':
         case 'snail': {
           // Dessiné tourné vers la droite ; il rampe lentement entre minX et maxX. Le cloporte-tonnelet du village fait de même.
-          const species = def.type === 'louse' ? 'louse' as const : undefined, look = SHELL_LOOK[species ?? 'snail'];
+          const species = def.type === 'louse' || def.type === 'turtle' ? def.type : undefined, look = SHELL_LOOK[species ?? 'snail'];
           const sprite = this.add.sprite(x, y, look.sheet, 0).setOrigin(0.5, look.ground).setScale(SNAIL_SCALE).setDepth(Z.enemy);
           sprite.play({ key: look.crawl, startFrame: Math.floor(Math.random() * 4) });
           this.enemies.push({ kind: 'snail', species, def, sprite, x: def.x, prevX: def.x, dir: def.flip ? 1 : -1, mode: 'move', timer: 0, warned: false, cool: 0, hop: 0, prevHop: 0 });
@@ -1656,12 +1722,16 @@ export class LevelScene extends Phaser.Scene {
           break;
         }
         case 'water': {
-          const w = (def.w ?? TILE) * RS, h = (def.h ?? TILE) * RS;
-          // L'eau passe derrière la terre et l'herbe des berges ; un fond opaque cache le décor lointain.
+          // L'eau passe derrière la terre et l'herbe des berges ; un fond opaque cache le décor lointain. Contre une berge,
+          // elle se prolonge d'une demi-tuile derrière elle : les creux de la mousse et les embouts arrondis laissent voir
+          // de l'eau, pas le bout carré de la bande d'eau.
+          const row = Math.floor(def.y / TILE), c0 = Math.floor(def.x / TILE), c1 = c0 + Math.round((def.w ?? TILE) / TILE) - 1;
+          const extL = this.world.solid(c0 - 1, row) ? TILE / 2 : 0, extR = this.world.solid(c1 + 1, row) ? TILE / 2 : 0;
+          const xw = x - extL * RS, w = ((def.w ?? TILE) + extL + extR) * RS, h = (def.h ?? TILE) * RS;
           const wa = this.art.water;
-          this.add.rectangle(x, y + 14, w, h - 14, wa.back).setOrigin(0).setDepth(Z.water - 0.1);
-          const body = this.add.tileSprite(x, y + 20, w, h - 20, wa.body).setOrigin(0).setDepth(Z.water).setAlpha(0.92);
-          const top = this.add.tileSprite(x, y - 12, w, 44, wa.top).setOrigin(0).setDepth(Z.water);
+          this.add.rectangle(xw, y + 14, w, h - 14, wa.back).setOrigin(0).setDepth(Z.water - 0.1);
+          const body = this.add.tileSprite(xw, y + 20, w, h - 20, wa.body).setOrigin(0).setDepth(Z.water).setAlpha(0.92);
+          const top = this.add.tileSprite(xw, y - 12, w, 44, wa.top).setOrigin(0).setDepth(Z.water);
           if (wa.tint) { body.setTint(wa.tint); top.setTint(wa.tint); }
           this.waters.push({ def, body, top });
           break;
@@ -1916,9 +1986,11 @@ export class LevelScene extends Phaser.Scene {
     // Escargot : tant que le joueur n'a jamais rebondi sur une coquille, on explique comment faire.
     // Cloporte-tonnelet : la même chose, tant que le joueur n'a jamais rebondi sur un tonneau.
     let shellHint: string | null = null;
-    const nearShell = this.enemies.find(e => e.kind === 'snail' && (e.species === 'louse' ? !foeKnown('louse') : !shellKnown())
+    const nearShell = this.enemies.find(e => e.kind === 'snail' && (e.species ? !foeKnown(e.species === 'turtle' ? 'turtle' : 'louse') : !shellKnown())
       && Math.abs(e.x - p.centerX) < 260 && Math.abs(e.def.y - p.bottom) < 140);
-    if (nearShell?.species === 'louse') shellHint = nearShell.mode === 'shelter' ? 'Saute sur le tonneau : il te fait rebondir bien plus haut qu\'un saut'
+    if (nearShell?.species === 'turtle') shellHint = nearShell.mode === 'shelter' ? 'Saute sur la carapace : elle te fait rebondir bien plus haut qu\'un saut'
+      : 'Saute sur la tortue de vase : elle rentre dans sa carapace et te fait rebondir très haut';
+    else if (nearShell?.species === 'louse') shellHint = nearShell.mode === 'shelter' ? 'Saute sur le tonneau : il te fait rebondir bien plus haut qu\'un saut'
       : 'Saute sur le cloporte : il se roule en tonneau et te fait rebondir très haut';
     else if (nearShell) shellHint = nearShell.mode === 'shelter' ? 'Saute sur la coquille : elle te fait rebondir bien plus haut qu\'un saut'
       : 'Saute sur l\'escargot : il rentre dans sa coquille et te fait rebondir très haut';
@@ -1997,7 +2069,7 @@ export class LevelScene extends Phaser.Scene {
       if (p.centerX < lo - 260 || p.centerX > hi + 40) continue;
       // Forêt et entrée des grottes : les premiers ennemis du jeu, expliqués comme les autres.
       // Cloporte-tonnelet : sa consigne est celle du rebond (`shellHint`, plus haut), comme pour l'escargot.
-      if (e.species === 'louse') continue;
+      if (e.species === 'louse' || e.species === 'turtle') continue;
       if (e.species) {
         // Îles-nuages et marais : la consigne de l'espèce, pas celle de l'ennemi dont elle a le comportement.
         if (!foeKnown(e.species)) foeHint = this.skyFoeHint(e);
@@ -2733,7 +2805,7 @@ export class LevelScene extends Phaser.Scene {
             p.y = shellTop - p.h;
             p.bounce(tuning.flowerBounce * 0.86);
             sfx('bounce');
-            if (e.species === 'louse') markFoeKnown('louse'); else markShellKnown();
+            if (e.species === 'louse' || e.species === 'turtle') markFoeKnown(e.species); else markShellKnown();
             this.tweens.add({ targets: e.sprite, scaleY: SNAIL_SCALE * 0.78, duration: 70, yoyo: true });
             e.timer = Math.max(e.timer, 1.2);
           }
@@ -3137,7 +3209,7 @@ export class LevelScene extends Phaser.Scene {
         p.y = e.def.y - SNAIL_SHELL - p.h;
         p.bounce(tuning.flowerBounce * 0.86);
         sfx('bounce');
-        if (e.species === 'louse') markFoeKnown('louse'); else markShellKnown();
+        if (e.species === 'louse' || e.species === 'turtle') markFoeKnown(e.species); else markShellKnown();
         continue;
       }
       if (e.mode !== 'shelter' && overlaps(p.x, p.y, p.w, p.h, e.x - half, e.def.y - e.hop - half * 2 - 2, half * 2, half * 2)) {
@@ -3252,6 +3324,7 @@ export class LevelScene extends Phaser.Scene {
       case 'sheep': return e.mode === 'warn' ? 'Le mouton-nuage baisse la tête : il va foncer droit devant, saute par-dessus !'
         : e.mode === 'rest' ? 'Le mouton s\'arrête au bout de sa course : saute par-dessus maintenant' : foeTip('sheep');
       case 'kite': return e.mode === 'warn' ? 'Le cerf-volant se balance : il va piquer là où tu es, ne t\'arrête pas !' : foeTip('kite');
+      case 'dragonfly': return e.mode === 'warn' ? 'La libellule recule en battant des ailes : elle va filer là où tu es, ne t\'arrête pas !' : foeTip('dragonfly');
       default: return e.mode === 'warn' ? 'Le tourbillon tourne plus vite : recule, il va foncer !'
         : e.mode === 'rest' ? 'Le tourbillon s\'essouffle : saute par-dessus maintenant' : foeTip('whirl');
     }

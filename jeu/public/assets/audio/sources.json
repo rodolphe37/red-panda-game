@@ -301,6 +301,12 @@
    "seconds": 94.5,
    "bytes": 1350604,
    "source": "musique/au02_w05_alt_moody.wav"
+  },
+  "w05_dusk": {
+   "file": "assets/audio/music/w05_dusk.m4a",
+   "seconds": 104.1,
+   "bytes": 1479343,
+   "source": "musique/au15_zen_alt_zen.wav"
   }
  }
 }

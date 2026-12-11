@@ -1182,12 +1182,58 @@ class SelunacreRobot extends Robot {
   }
 }
 
+/**
+ * Arène de la grenouille de nacre géante (W05-20) : s'écarter de la marque de son bond, sauter les ondes de sa retombée ;
+ * quand elle s'assied, essoufflée, s'approcher et la calmer avec la lanterne.
+ */
+class GiantFrogRobot extends Robot {
+  decide() {
+    const L = this.L, p = this.p, f = L.fight;
+    if (L.finished || !f) return;
+    if (L.pendingRespawn > 0 || p.state === 'respawn') { if (!this.respawning) { this.respawning = true; this.deaths++; } this.keys({}); return; }
+    this.respawning = false;
+    if (p.state === 'hurt') { this.keys({}); return; }
+    const cx = p.centerX, W = L.world.width;
+    const lag = this.delayed ? 0.07 : 0;
+    const clamp = x => Math.min(W - 40, Math.max(40, x));
+    const k = {};
+    let jump = false;
+    for (const w of f.waves) {
+      const dist = (cx - w.x) * w.dir;
+      if (dist < -20) continue;
+      const eta = w.delay + (dist - 30) / w.speed;
+      if (eta < 0.2 + lag && eta > -0.05) jump = true;
+    }
+    const mine = cx < f.x ? -1 : 1;
+    let goal = cx;
+    if (f.state === 'tired') {
+      goal = f.x + mine * 110;
+      if (Math.abs(f.x - cx) < 140 && this.lanternReady()) this.press('lantern');
+    } else if (f.state === 'warn' || f.state === 'jump') {
+      // Loin de la marque, de notre côté : son corps retombe sur 64 u de chaque côté, le panda en fait 15 ; contre le bord,
+      // la place qui reste (90 u du milieu de la marque) suffit. Passer de l'autre côté, ce serait traverser son corps.
+      goal = clamp(f.leapTo + mine * 220);
+      if (Math.abs(goal - f.leapTo) < 90) goal = clamp(f.leapTo - mine * 220);
+    } else {
+      goal = clamp(f.x + mine * (this.style === 'fonceur' ? 200 : 260));
+    }
+    // Une onde qui file dans le même sens que nous : on l'attend sur place et on la saute.
+    for (const w of f.waves) {
+      const dist = (cx - w.x) * w.dir;
+      if (dist > -30 && dist < 420 && (goal - cx) * w.dir > 0) goal = cx;
+    }
+    if (Math.abs(goal - cx) > 8) { k.left = goal < cx; k.right = goal > cx; }
+    if (p.onGround) k.jump = jump; else k.jump = p.vy < 0;
+    this.keys(k);
+  }
+}
+
 /** Une partie du niveau affiché. `style` : lanterne, sauteur ou fonceur ; `delay` : graine des réactions retardées. */
 export async function run(opts = {}) {
   const L = scene();
   if (!L) throw new Error('Aucun niveau affiché');
   const kind = L.level.boss?.kind;
-  const robot = kind === 'roncemere' ? new RoncemereRobot(opts) : kind === 'poupon' ? new PouponRobot(opts) : kind === 'medusaqueen' ? new MedusaQueenRobot(opts) : kind === 'selunacre' ? new SelunacreRobot(opts) : L.level.boss ? new ArenaRobot(opts) : new Robot(opts);
+  const robot = kind === 'roncemere' ? new RoncemereRobot(opts) : kind === 'poupon' ? new PouponRobot(opts) : kind === 'medusaqueen' ? new MedusaQueenRobot(opts) : kind === 'selunacre' ? new SelunacreRobot(opts) : kind === 'giantfrog' ? new GiantFrogRobot(opts) : L.level.boss ? new ArenaRobot(opts) : new Robot(opts);
   const max = (opts.max ?? 420) / DT;
   // Le jeu en pause : seul le robot fait avancer la simulation, pas à pas, comme le ferait la boucle du jeu.
   L.paused = true;

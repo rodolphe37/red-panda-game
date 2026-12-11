@@ -21,7 +21,7 @@ export type EntityType =
   | 'firefly' | 'gold' | 'fragment' | 'checkpoint' | 'flower' | 'roncebulle' | 'exit'
   | 'branchotin' | 'chest' | 'mover' | 'fragile' | 'lumi' | 'lever' | 'door'
   | 'sign' | 'hint' | 'decor' | 'animal' | 'water' | 'relay'
-  | 'eclatillon' | 'crab' | 'shade' | 'top' | 'slug' | 'mole' | 'hog' | 'crow' | 'squirrel' | 'spider' | 'puppet' | 'beetle' | 'paperbird' | 'windbag' | 'medusa' | 'plume' | 'skyfish' | 'whirl' | 'sheep' | 'kite' | 'gust' | 'socle' | 'tilt' | 'frog' | 'moth' | 'reed' | 'angler' | 'gloom' | 'snail' | 'louse' | 'slab' | 'seal' | 'spikes' | 'vine' | 'wind' | 'crate' | 'prism' | 'bridge' | 'crusher' | 'cog' | 'current' | 'warden' | 'power';
+  | 'eclatillon' | 'crab' | 'shade' | 'top' | 'slug' | 'mole' | 'hog' | 'crow' | 'squirrel' | 'spider' | 'puppet' | 'beetle' | 'paperbird' | 'windbag' | 'medusa' | 'plume' | 'skyfish' | 'whirl' | 'sheep' | 'kite' | 'gust' | 'socle' | 'tilt' | 'frog' | 'moth' | 'reed' | 'angler' | 'dragonfly' | 'turtle' | 'gloom' | 'snail' | 'louse' | 'slab' | 'seal' | 'spikes' | 'vine' | 'wind' | 'crate' | 'prism' | 'bridge' | 'crusher' | 'cog' | 'current' | 'warden' | 'power';
 
 /** Gardiens de passage (`scenes/Warden.ts`) : hulotte des averses, phalène des fougères (forêt), chauve-souris de quartz,
  *  grande luciole d'ombre (grottes), cerf-volant d'orage, araignée tisseuse (village). */
@@ -48,7 +48,8 @@ export type EntityDef = {
    * crabe ; au chapitre 2, mouton-nuage (`sheep`) comme le hérisson-bogues et cerf-volant vivant (`kite`) comme le
    * corbeau-brindilles, sans souche (il plane à hauteur de perchoir). Marais lunaire : grenouille de nacre (`frog`) comme
    * l'éclatillon, mite lunaire (`moth`) comme la luciole d'ombre, roseau marcheur (`reed`) comme le scarabée de cuivre,
-   * lueur des profondeurs (`angler`) comme la taupe de géode. Ombre bloquante (`gloom`, P19) : `x` milieu de sa colonne,
+   * lueur des profondeurs (`angler`) comme la taupe de géode ; au chapitre 2, libellule d'argent (`dragonfly`) comme le
+   * cerf-volant vivant, tortue de vase (`turtle`) comme l'escargot de mousse. Ombre bloquante (`gloom`, P19) : `x` milieu de sa colonne,
    * `y` le sol ; elle barre les quatre cases au-dessus du sol (cases `DOOR`) jusqu'à ce que la lumière lunaire la dissipe. Rafale (`gust`) : `x` son panneau, `minX`–`maxX` la zone où le vent souffle, vers la gauche (vers la droite
    * avec `flip`), `phase` (0 à 1) où il en est de son cycle au départ. */
   minX?: number;
@@ -114,7 +115,7 @@ export type LevelData = {
   /** Ambiance du chapitre (guide § 8.4), obtenue dans le moteur à partir du décor de jour : `dusk` = crépuscule. */
   mood?: 'dusk';
   /** Arène : le gardien à apaiser (Sylvandre si `kind` est absent). `royalcrab`, `roncemere`, `poupon` : les mini-gardiens du chapitre 2. */
-  boss?: { x: number; minX: number; maxX: number; groundY: number; kind?: 'sylvandre' | 'prismal' | 'brindacier' | 'royalcrab' | 'roncemere' | 'poupon' | 'nimbelis' | 'medusaqueen' | 'selunacre' };
+  boss?: { x: number; minX: number; maxX: number; groundY: number; kind?: 'sylvandre' | 'prismal' | 'brindacier' | 'royalcrab' | 'roncemere' | 'poupon' | 'nimbelis' | 'medusaqueen' | 'selunacre' | 'giantfrog' };
   /** Arène d'un autre monde que la forêt : son illustration, le décor de son monde, et un sol dessiné si
    *  l'illustration n'en montre pas. */
   arena?: { bg: string; art: 'forest' | 'caves' | 'village' | 'clouds' | 'marsh'; ground?: boolean };

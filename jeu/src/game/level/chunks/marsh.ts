@@ -1,4 +1,4 @@
-// Tronçons du marais lunaire (monde 5), pour les niveaux du chapitre 1 (W05-01 à W05-09). Le monde est fait de berges de
+// Tronçons du marais lunaire (monde 5), pour les niveaux du chapitre 1 (W05-01 à W05-09) et du chapitre 2 (W05-11 à W05-19). Le monde est fait de berges de
 // vase moussue entre des bassins d'eau sombre : tomber à l'eau, c'est revenir à la balise. Tous les tronçons entrent et
 // sortent sur la berge de la ligne 10 : ils se raccordent sans tronçon de liaison. Repères du panda : un saut franchit
 // 3 tuiles et monte de 2.
@@ -653,6 +653,171 @@ export const grenouilleIlot: Chunk = frame({
   },
 });
 
+// ── Chapitre 2 (W05-11 à W05-19, au crépuscule) : la libellule d'argent (EN49, elle vole sur place au-dessus du chemin,
+// recule pour prendre son élan et file là où elle a vu le panda : comme le cerf-volant vivant) et la tortue de vase (EN50,
+// elle marche sur la berge et rentre dans sa carapace quand on lui saute dessus ; la carapace fait rebondir : comme
+// l'escargot de mousse). Les lucioles dorées au-dessus d'une tortue ne s'attrapent qu'en rebondissant sur sa carapace.
+
+/** Libellules d'argent : une ou deux au-dessus de la berge ; on passe dessous sans s'arrêter. */
+export const libellules: Chunk = frame({
+  id: 'libellules',
+  fiche: { worlds: MARSH, mechanics: ['libellule d\'argent'], difficulty: 2, in: 10, out: 10, slots: ['fireflies'] },
+  // Variante 1 : un bassin à sauter d'abord, la libellule guette la berge d'arrivée.
+  variants: 2,
+  width: o => (o.v === 1 ? 18 : 2 + 10 * (o.n ?? 1)),
+  build(s, o) {
+    if (o.v === 1) {
+      bank(s, 0, 3);
+      s.water(4, 5);
+      bank(s, 6, 17);
+      s.arc(3, 6, s.G - 60, 40);
+      s.foe('dragonfly', 11, 7, 16.5);
+      s.fireflies(8, 9, s.G - 30);
+      s.jump(3.5, 6.6);
+      s.go(17.5);
+      return;
+    }
+    const n = o.n ?? 1, w = 2 + 10 * n;
+    bank(s, 0, w - 1);
+    for (let i = 0; i < n; i++) {
+      const c = 1 + 10 * i;
+      s.foe('dragonfly', c + 2, c + 0.5, c + 9.5);
+      s.arc(c + 5, c + 7, s.G - 70, 24);
+    }
+    fore(s, w - 2, 3, 0.7);
+    s.go(w - 0.5);
+  },
+});
+
+/** Tortues de vase : une ou deux qui marchent sur la berge ; on les saute, ou on rebondit sur leur carapace. */
+export const tortues: Chunk = frame({
+  id: 'tortues',
+  fiche: { worlds: MARSH, mechanics: ['tortue de vase'], difficulty: 1, in: 10, out: 10, slots: ['fireflies'] },
+  // Variante 1 : la tortue devant un rocher de deux lignes, une marche pour y monter ; des lucioles dorées sur le rocher.
+  variants: 2,
+  width: o => (o.v === 1 ? 20 : 4 + 9 * (o.n ?? 1)),
+  build(s, o) {
+    if (o.v === 1) {
+      bank(s, 0, 19);
+      s.foe('turtle', 6, 2.5, 9);
+      s.block(11, 11, 9, 9);
+      s.block(12, 15, 8, 9);
+      s.fireflies(12, 15, s.top(8) - 30, 'gold');
+      s.fireflies(5, 7, s.G - 120, 'gold');
+      s.jump(10.4, 11.5);
+      s.jump(11.6, 13);
+      s.go(19.5);
+      return;
+    }
+    const n = o.n ?? 1, w = 4 + 9 * n;
+    bank(s, 0, w - 1);
+    for (let i = 0; i < n; i++) {
+      const c = 2 + 9 * i;
+      s.foe('turtle', c + 4, c + 2, c + 6.5);
+      s.fireflies(c + 3, c + 5, s.G - 120, 'gold');
+    }
+    s.go(w - 0.5);
+  },
+});
+
+/** Un grand nénuphar, puis une libellule qui guette la berge d'arrivée. */
+export const libelluleNenuphar: Chunk = frame({
+  id: 'libelluleNenuphar',
+  fiche: { worlds: MARSH, mechanics: ['plateforme mobile', 'libellule d\'argent'], difficulty: 3, in: 10, out: 10, slots: ['fireflies'] },
+  width: () => 24,
+  build(s) {
+    bank(s, 0, 1);
+    s.water(2, 9);
+    lily(s, 3.8, 2, 210, 5);
+    bank(s, 10, 23);
+    s.arc(4, 8, s.G - 50, 30);
+    s.foe('dragonfly', 17, 12, 22.5);
+    s.go(23.5);
+  },
+});
+
+/** Pontons qui s'enfoncent, puis une tortue de vase sur la berge d'arrivée. */
+export const tortuePontons: Chunk = frame({
+  id: 'tortuePontons',
+  fiche: { worlds: MARSH, mechanics: ['ponton', 'tortue de vase'], difficulty: 2, in: 10, out: 10, slots: ['fireflies'] },
+  width: () => 21,
+  build(s) {
+    bank(s, 0, 3);
+    s.water(4, 9);
+    for (let i = 0; i < 3; i++) ponton(s, 4 + 2 * i);
+    bank(s, 10, 20);
+    s.fireflies(4, 9, s.G - 34);
+    s.foe('turtle', 16, 13, 19);
+    s.fireflies(15, 17, s.G - 120, 'gold');
+    s.go(20.5);
+  },
+});
+
+/** Une ombre bloquante à dissiper, puis une libellule au-dessus du chemin. */
+export const libelluleOmbre: Chunk = frame({
+  id: 'libelluleOmbre',
+  fiche: { worlds: MARSH, mechanics: ['ombre bloquante', 'lumière lunaire', 'libellule d\'argent'], difficulty: 3, in: 10, out: 10, slots: ['fireflies'] },
+  width: () => 22,
+  build(s) {
+    bank(s, 0, 21);
+    gloom(s, 5);
+    s.foe('dragonfly', 14, 9, 20.5);
+    s.fireflies(7, 9, s.G - 30, 'gold');
+    s.pulse(3.5);
+    s.go(21.5);
+  },
+});
+
+/** Une tortue de vase, puis le lumignon d'une lueur des profondeurs plus loin sur la berge. */
+export const tortueLueur: Chunk = frame({
+  id: 'tortueLueur',
+  fiche: { worlds: MARSH, mechanics: ['tortue de vase', 'lueur des profondeurs'], difficulty: 3, in: 10, out: 10, slots: ['fireflies'] },
+  width: () => 24,
+  build(s) {
+    bank(s, 0, 23);
+    s.foe('turtle', 6, 2.5, 8.5);
+    s.fireflies(5, 7, s.G - 120, 'gold');
+    s.foe('angler', 17, 12, 20.5);
+    s.go(23.5);
+  },
+});
+
+/** Le soir du marais : une tortue sur la berge, une libellule au-dessus, un peu plus loin. */
+export const libelluleTortue: Chunk = frame({
+  id: 'libelluleTortue',
+  fiche: { worlds: MARSH, mechanics: ['tortue de vase', 'libellule d\'argent'], difficulty: 3, in: 10, out: 10, slots: ['fireflies'] },
+  width: () => 25,
+  build(s) {
+    bank(s, 0, 24);
+    s.foe('turtle', 6, 2.5, 8.5);
+    s.foe('dragonfly', 17, 12.5, 23.5);
+    s.arc(10, 12, s.G - 60, 24);
+    s.go(24.5);
+  },
+});
+
+/** Une tortue sur un îlot de vase entre deux bassins : on saute sur l'îlot, puis par-dessus elle, puis de l'autre côté. */
+export const tortueIlot: Chunk = frame({
+  id: 'tortueIlot',
+  fiche: { worlds: MARSH, mechanics: ['tortue de vase', 'saut'], difficulty: 2, in: 10, out: 10, slots: ['fireflies'] },
+  width: () => 20,
+  build(s) {
+    bank(s, 0, 3);
+    s.water(4, 5);
+    bank(s, 6, 13);
+    s.water(14, 15);
+    bank(s, 16, 19);
+    s.foe('turtle', 10.5, 8.5, 12.5);
+    s.fireflies(9.5, 11.5, s.G - 120, 'gold');
+    s.arc(3, 6, s.G - 60, 40);
+    s.arc(13, 16, s.G - 60, 40);
+    s.jump(3.5, 6.6);
+    s.jump(13.4, 16.6);
+    s.go(19.5);
+  },
+});
+
 /** Tous les tronçons du marais lunaire. */
 export const MARSH_CHUNKS: Chunk[] = [entree, balise, sortie, berges, nenuphars, pontons, grenouilles, roseaux, mites, lueurs, lueurDalle,
-  miroir, reflets, dallesLune, chemin, ombre, grotte, cachette, grenouilleNenuphar, roseauPontons, mitePonton, ombreLueur, grenouilleIlot];
+  miroir, reflets, dallesLune, chemin, ombre, grotte, cachette, grenouilleNenuphar, roseauPontons, mitePonton, ombreLueur, grenouilleIlot,
+  libellules, tortues, libelluleNenuphar, tortuePontons, libelluleOmbre, tortueLueur, libelluleTortue, tortueIlot];

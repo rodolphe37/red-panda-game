@@ -118,6 +118,13 @@ export const BESTIARY: readonly BestiaryEntry[] = [
     tip: 'seul son lumignon dépasse de la vase et te suit ; ne reste pas sur place, elle émerge sous toi' },
   { id: 'selunacre', name: 'Sélunacre', world: 5, chapter: 1, guardian: true, level: 'w05-10', pic: portrait('selu_portrait', 454, 420),
     tip: 'saute la vague de son plongeon et l\'ombre qui rampe vers toi ; quand elle reprend son souffle, allume une lanterne de pierre avec la lumière lunaire. Cinq lanternes, et sa source revit' },
+  // Marais lunaire, chapitre 2 (crépuscule).
+  { id: 'dragonfly', name: 'Libellule d\'argent', world: 5, chapter: 2, level: 'w05-11', pic: foe('dragonfly_idle', 4, 220, 230),
+    tip: 'elle vole sur place au-dessus du chemin, recule pour prendre son élan et file là où elle t\'a vu ; ne t\'arrête pas sous elle, ou calme-la avec la lanterne' },
+  { id: 'turtle', name: 'Tortue de vase', world: 5, chapter: 2, level: 'w05-12', pic: foe('turtle_walk', 3, 270, 216),
+    tip: 'elle marche lentement sur la berge ; saute-lui dessus : elle rentre dans sa carapace, qui te fait rebondir très haut' },
+  { id: 'giantfrog', name: 'La grenouille de nacre géante', world: 5, chapter: 2, guardian: true, level: 'w05-20', pic: portrait('mg13_portrait', 440, 420),
+    tip: 'elle gonfle ses joues et bondit sur la marque : écarte-toi, puis saute les ondes de sa retombée ; essoufflée, elle s\'assied : calme-la avec la lanterne, deux fois' },
 ];
 
 const BY_ID = new Map(BESTIARY.map(b => [b.id, b]));

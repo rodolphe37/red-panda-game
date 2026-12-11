@@ -53,6 +53,8 @@ import { buildW0411, buildW0412, buildW0413, buildW0414, buildW0415, buildW0416,
 import { buildW0401, buildW0402, buildW0403, buildW0404, buildW0405, buildW0406, buildW0407, buildW0408, buildW0409 } from './w04';
 import { buildW0510 } from './w05-10';
 import { buildW0501, buildW0502, buildW0503, buildW0504, buildW0505, buildW0506, buildW0507, buildW0508, buildW0509 } from './w05';
+import { buildW0511, buildW0512, buildW0513, buildW0514, buildW0515, buildW0516, buildW0517, buildW0518, buildW0519 } from './w05c2';
+import { buildW0520 } from './w05-20';
 import { buildW0312, buildW0313, buildW0314, buildW0316, buildW0317, buildW0318 } from './generated/w03';
 import { buildTraining, TRAINING_ID } from './training';
 import { placeLice } from './lice';
@@ -254,6 +256,22 @@ const CHAIN: LevelInfo[] = [
     intro: 'Tout ce que le marais t\'a appris : une balise avant chaque épreuve' },
   { id: 'w05-10', name: 'Le repos de Sélunacre', world: 5, slot: 10, build: buildW0510, packs: ['w05', 'boss5'], guardian: true, moon: true,
     intro: 'Esquive ses gestes ; quand Sélunacre se repose, allume une lanterne de pierre avec la lanterne' },
+  // Monde 5, chapitre 2 : le marais au crépuscule.
+  { id: 'w05-11', name: 'Les libellules du soir', world: 5, chapter: 2, slot: 1, build: buildW0511, packs: ['w05'], link: true, aurora: true, moon: true,
+    intro: 'La libellule d\'argent recule, puis file là où elle t\'a vu : ne t\'arrête pas sous elle' },
+  { id: 'w05-12', name: 'Les tortues de vase', world: 5, chapter: 2, slot: 2, build: buildW0512, packs: ['w05'], link: true, aurora: true, moon: true,
+    intro: 'Saute sur la tortue de vase : sa carapace te fait rebondir très haut' },
+  { id: 'w05-13', name: 'Les nénuphars du couchant', world: 5, chapter: 2, slot: 3, build: buildW0513, packs: ['w05'], link: true, aurora: true, moon: true },
+  { id: 'w05-14', name: 'Les carapaces', world: 5, chapter: 2, slot: 4, build: buildW0514, packs: ['w05'], link: true, aurora: true, moon: true },
+  { id: 'w05-15', name: 'Le soir des murmures', world: 5, chapter: 2, slot: 5, build: buildW0515, packs: ['w05'], link: true, aurora: true, moon: true },
+  { id: 'w05-16', name: 'Le chemin des lucioles', world: 5, chapter: 2, slot: 6, build: buildW0516, packs: ['w05'], link: true, aurora: true, moon: true },
+  { id: 'w05-17', name: 'Les reflets du couchant', world: 5, chapter: 2, slot: 7, build: buildW0517, packs: ['w05'], link: true, aurora: true, moon: true },
+  { id: 'w05-18', name: 'Les eaux mêlées', world: 5, chapter: 2, slot: 8, build: buildW0518, packs: ['w05'], link: true, aurora: true, moon: true },
+  { id: 'w05-19', name: 'Le dernier soir', world: 5, chapter: 2, slot: 9, build: buildW0519, packs: ['w05'], link: true, aurora: true, moon: true,
+    everyChallenge: true,
+    intro: 'Tout ce que le marais t\'a appris, au crépuscule : une balise avant chaque épreuve' },
+  { id: 'w05-20', name: 'L\'étang de la grenouille géante', world: 5, chapter: 2, slot: 10, build: buildW0520, packs: ['w05', 'mini5'], extra: ['bg_arena_w05'], guardian: true, moon: true,
+    intro: 'Écarte-toi de la marque de son bond, saute les ondes de sa retombée ; essoufflée, elle s\'assied : calme-la avec la lanterne' },
 ];
 
 /** La chaîne des niveaux, balises espacées par une seule règle (`checkpoints.ts`). */

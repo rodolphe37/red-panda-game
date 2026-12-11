@@ -861,6 +861,11 @@ IMAGES.push(
   { key: 'mr_ground_fill', src: W5T, crop: { left: 92, top: 597, width: 356, height: 324 }, recolor: MOSS, tileX: 0.2, tileY: 0.2, height: 192, out: w5 + 'ground_fill', pack: 'w05' },
   { key: 'mr_ground_cap_l', src: W5T, crop: { left: 27, top: 150, width: 190, height: 280 }, alphaFloor: 40, recolor: MOSS, fadeInner: { side: 'right', width: 0.3 }, height: 168, out: w5 + 'ground_cap_l', pack: 'w05' },
   { key: 'mr_ground_cap_r', src: W5T, crop: { left: 1318, top: 150, width: 190, height: 280 }, alphaFloor: 40, recolor: MOSS, fadeInner: { side: 'left', width: 0.3 }, height: 168, out: w5 + 'ground_cap_r', pack: 'w05' },
+  // Flancs de berge (bloc carré de la planche, dessin 4) : son rebord de pierres arrondies cernées de sombre, pris de chaque
+  // côté pour garder sa lumière, répété sur la hauteur de chaque paroi à l'air libre. Le remplissage, coupé au bord du
+  // bloc, y finissait en pierres tranchées net. Même échelle que le remplissage (192 / 324) ; le côté intérieur s'efface.
+  { key: 'mr_ground_side_l', src: W5T, crop: { left: 76, top: 600, width: 70, height: 310 }, alphaFloor: 40, recolor: MOSS, fadeInner: { side: 'right', width: 0.45 }, tileY: 0.25, height: 137, out: w5 + 'ground_side_l', pack: 'w05' },
+  { key: 'mr_ground_side_r', src: W5T, crop: { left: 394, top: 600, width: 70, height: 310 }, alphaFloor: 40, recolor: MOSS, fadeInner: { side: 'left', width: 0.45 }, tileY: 0.25, height: 137, out: w5 + 'ground_side_r', pack: 'w05' },
   { key: 'mr_ground_under', src: W5T, crop: { left: 525, top: 362, width: 175, height: 70 }, alphaFloor: 40, recolor: MOSS, tileX: 0.15, height: 42, out: w5 + 'ground_under', pack: 'w05' },
   // Plateforme fine : le ponton de planches de la ligne 1, coupé à ses joints : bouts arrondis, planche du milieu répétée.
   { key: 'mr_plank_mid', src: W5P, crop: { left: 1434, top: 257, width: 101, height: 71 }, alphaFloor: 40, recolor: MOSS, height: 54, out: w5 + 'plank_mid', pack: 'w05' },
@@ -893,7 +898,36 @@ SHEETS.push(
   selu('selu_recover', 'G05-H_selunacre_recuperation_4_v3.png', 0.7, 5),
   selu('selu_appease', 'G05-I_selunacre_apaisement_6_v3.png', 0.98, 5),
 );
+// ── Monde 5, chapitre 2 : le marais au crépuscule (W05-11 à W05-20, guide § 12.41), lot `w05` ; la grenouille de nacre
+// géante (MG13) dans le lot `mini5`. Libellule d'argent (EN49) = cerf-volant vivant (elle plane, se recule pour
+// avertir, puis file là où elle a vu le panda) : mêmes cases que lui. Planche A : 0 face, 1 profil, 2–5 vol sur place,
+// 6–9 apaisement ; planche B : 0–2 battements, 3 recul d'avertissement, 4 élan à plat, 5 vol. Tortue de vase (EN50) =
+// escargot (elle marche, se cache dans sa carapace quand on lui saute dessus, et la carapace fait rebondir) : planche
+// A 0 face, 1 profil, 2–5 attente, 6–9 elle se cache (sa mousse vert vif refroidie comme le décor, `MOSS`) ; on garde 1, 5, 6, 7, 8, 9 comme le cloporte ; planche B : 0
+// carapace, 1 elle sort, 2–4 marche, 5 cachée ; la marche en garde 2, 3, 4. Voiles des planches A coupés.
+const EN49A = EN + 'EN49-A_libellule-argent_face-profil-attente-apaisement_10_v3.png', EN49B = EN + 'EN49-B_libellule-argent_vol-elan_6_v3.png';
+const EN50A = EN + 'EN50-A_tortue-vase_face-profil-attente-cachette_10_v3.png', EN50B = EN + 'EN50-B_tortue-vase_sortie-marche-cachette_6_v3.png';
+SHEETS.push(...[
+  { key: 'dragonfly_idle', src: EN49A, out: 'characters/enemies/dragonfly_idle', pick: [2, 3, 4, 5], cell: [220, 230], anchor: 'feet', groundY: 224, minArea: 8000, alphaFloor: 40, scale: 0.6, meta: { fps: 10, loop: true } },
+  { key: 'dragonfly_shelter', src: EN49A, out: 'characters/enemies/dragonfly_shelter', pick: [6, 7, 8, 9], cell: [220, 230], anchor: 'feet', groundY: 224, minArea: 8000, alphaFloor: 40, scale: 0.6, meta: { fps: 6, loop: false } },
+  { key: 'dragonfly_fly', src: EN49B, out: 'characters/enemies/dragonfly_fly', cell: [260, 260], anchor: 'mass', minArea: 8000, alphaFloor: 40, scale: 0.6, meta: { fps: 12, loop: true } },
+  { key: 'turtle', src: EN50A, out: 'characters/enemies/turtle', pick: [1, 5, 6, 7, 8, 9], cell: [270, 216], anchor: 'feet', groundY: 212, minArea: 8000, alphaFloor: 40, scale: 0.6, recolor: MOSS, meta: { fps: 8, loop: false } },
+  { key: 'turtle_walk', src: EN50B, out: 'characters/enemies/turtle_walk', pick: [2, 3, 4], cell: [270, 216], anchor: 'feet', groundY: 212, minArea: 8000, alphaFloor: 24, scale: 0.6, recolor: MOSS, meta: { fps: 6, loop: true } },
+].map(marsh));
+// Grenouille de nacre géante (MG13), mini-gardienne du marais : au sol, chaque planche calée sur ses pieds, à l'échelle
+// de l'attente (B). Saut (E) découpé par forme : les dessins 3-4 et 4-5 se chevauchent en largeur sans se toucher.
+const mg13 = (key, file, scale, fps, loop = false, extra = {}) => ({
+  key, src: EN + file, out: 'characters/guardians/' + key, cell: [560, 460], anchor: 'feet', groundY: 452,
+  minArea: 20000, alphaFloor: 40, scale, pack: 'mini5', meta: { fps, loop }, ...extra,
+});
+SHEETS.push(
+  mg13('mg13_idle', 'MG13-B_grenouille-geante_attente_4_v3.png', 0.78, 5, true),
+  mg13('mg13_warn', 'MG13-D_grenouille-geante_avertissement_4_v3.png', 0.78, 7),
+  mg13('mg13_jump', 'MG13-E_grenouille-geante_saut_6_v3_decouper-par-forme.png', 1.24, 10),
+  mg13('mg13_appease', 'MG13-I_grenouille-geante_apaisement_4_v3.png', 0.78, 4),
+);
 IMAGES.push(
   { key: 'selu_portrait', src: EN + 'G05-J_selunacre_portrait_v3.png', trim: 40, height: 420, pack: 'dom', out: 'shared/ui/selu_portrait' },
+  { key: 'mg13_portrait', src: EN + 'MG13-J_grenouille-geante_portrait_v3_voile-a-couper.png', trim: 40, alphaFloor: 40, height: 420, pack: 'dom', out: 'shared/ui/mg13_portrait' },
   { key: 'bg_arena_w05', src: OB + 'W05-15_arene-selunacre_v3.png', height: 1080, jpg: true, pack: 'boss5', out: 'worlds/w05/bg_arena' },
 );

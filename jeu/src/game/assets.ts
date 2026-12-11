@@ -6,7 +6,7 @@
  *  MG05, grande luciole MG06) et du village (cerf-volant MG08, araignée MG09). `w04` : tout le décor et les ennemis des
  *  îles-nuages, `w05` ceux du marais lunaire (Sélunacre : `boss5`), chargés à l'entrée de leurs niveaux. `dom` : utilisé par l'interface React,
  *  jamais chargé par Phaser. */
-export type Pack = 'boss' | 'boss2' | 'boss3' | 'boss4' | 'boss5' | 'mini1' | 'mini2' | 'mini3' | 'mini4' | 'pass1' | 'pass2' | 'pass3' | 'w04' | 'w05' | 'dom';
+export type Pack = 'boss' | 'boss2' | 'boss3' | 'boss4' | 'boss5' | 'mini1' | 'mini2' | 'mini3' | 'mini4' | 'mini5' | 'pass1' | 'pass2' | 'pass3' | 'w04' | 'w05' | 'dom';
 export type SpriteEntry = {
   file: string; frameWidth: number; frameHeight: number; frames: number; fps?: number; loop?: boolean; pack?: Pack;
   /** Position horizontale du corps dans la cellule (0 à 1) quand il n'est pas au centre. */

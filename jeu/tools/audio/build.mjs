@@ -77,6 +77,8 @@ export const MUSIC = {
   // Marais lunaire : « Moody » (Sara Garrard, crédit obligatoire) au chapitre 1. « Midnight drift », l'autre morceau
   // prévu, n'est qu'une nappe continue (volume qui ne varie que de 0,65 dB) : écarté.
   music_w05: 'musique/au02_w05_alt_moody.wav',
+  // Son crépuscule (chapitre 2) : « Zen » (Sara Garrard, crédit obligatoire), un morceau calme et mélodique.
+  music_w05_dusk: 'musique/au15_zen_alt_zen.wav',
 };
 
 const ff = (args) => spawnSync('ffmpeg', ['-hide_banner', '-nostdin', ...args], { encoding: 'utf8' });
