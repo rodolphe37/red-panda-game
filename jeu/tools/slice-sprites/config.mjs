@@ -1084,3 +1084,162 @@ IMAGES.push(
   { key: 'mg16_portrait', src: EN + 'MG16-J_scarabee-portrait_v3.png', trim: 40, alphaFloor: 40, height: 420, pack: 'dom', out: 'shared/ui/mg16_portrait' },
   { key: 'bg_arena_w06', src: OB + 'W06-15_arene-dunaroc_fond_v3.png', height: 1080, jpg: true, pack: 'boss6', out: 'worlds/w06/bg_arena' },
 );
+
+// ── Monde 7 : cimes de givre (W07-01 à W07-20, guide § 12.44). Tout est dans le lot `w07`, chargé à l'entrée des niveaux
+// du monde ; Givrelune (G07) dans le lot `boss7`, le bouquetin de glace (MG19) dans `mini7`. Neige blanche sur roche
+// ardoise veinée de glace, ciel bleu glacier qui passe à la pêche ; le pourpre ne marque que les dangers (glace
+// glissante, pics, avalanche), l'ambre que la lumière de la lanterne.
+const W7T = OB + 'W07-01_terrain-cimes-givre_6_v3.png';
+const W7P = OB + 'W07-02_plateformes-architecture-cimes_12_v3.png';
+const W7M = OB + 'W07-06_mecanismes-cimes_12_v3.png';
+const W7Q = OB + 'W07-07_plateforme-lumineuse-cimes_10_v3_fond-noir.png';
+const W7D = OB + 'P24-P26_glace-glissante-pics-glace_6_v3.png';
+const W7A = OB + 'P25_avalanche_7_v3.png';
+const W7H = OB + 'FX32_chaleur-lanterne_12_v3_fond-noir.png';
+const EN25A = EN + 'EN25-A_pingouin-luge_concept_10_v3.png', EN25B = EN + 'EN25-B_pingouin-luge_elan-glissade_6_v3.png';
+const EN26A = EN + 'EN26-A_boule-neige_concept_10_v3.png', EN26B = EN + 'EN26-B_boule-neige_roulade_8_v3.png';
+const EN27A = EN + 'EN27-A_hermine-congeres_concept_10_v3.png', EN27B = EN + 'EN27-B_hermine-congeres_plongeon-bond_6_v3.png';
+const EN28A = EN + 'EN28-A_glacon-aile_concept_10_v3.png', EN28B = EN + 'EN28-B_glacon-aile_alerte-pique_6_v3.png';
+const EN53A = EN + 'EN53-A_phoque-givre_concept_10_v3.png', EN53B = EN + 'EN53-B_phoque-givre_reptation_6_v3.png';
+const EN54A = EN + 'EN54-A_flocon-tournoyant_concept_10_v3.png', EN54B = EN + 'EN54-B_flocon-tournoyant_rotation_8_v3.png';
+const w7 = 'worlds/w07/';
+/** Soleil crème du ciel des cimes (W07-13, couche 1, 1672 × 941) : disque de 64 px de rayon ; effacé, halo compris, sur
+ *  105 px, en fondu jusqu'à 140. Posé une seule fois par le jeu, comme celui des dunes. */
+const SUN7 = { cx: 577, cy: 585, r: 105, feather: 35 };
+const peaks = (sheet) => ({ ...sheet, pack: 'w07' });
+/** Ennemi des cimes : planches A (attente 2–5, apaisement 6–9) et B, dans la case de l'ennemi des dunes (ou du ciel) qui
+ *  a le même comportement, au même repère des pieds. */
+const frost = (name, a, b, cell, groundY, scaleA, scaleB, extraB = {}) => {
+  const base = { cell, anchor: 'feet', groundY, minArea: 8000, alphaFloor: 40 };
+  const out = k => 'characters/enemies/' + name + '_' + k;
+  return [
+    { key: name + '_idle', src: a, out: out('idle'), pick: [2, 3, 4, 5], scale: scaleA, meta: { fps: 6, loop: true }, ...base },
+    { key: name + '_shelter', src: a, out: out('shelter'), pick: [6, 7, 8, 9], scale: scaleA, meta: { fps: 8, loop: false }, ...base },
+    { key: name + '_move', src: b, out: out('move'), scale: scaleB, meta: { fps: 10, loop: true }, ...base, ...extraB },
+  ].map(peaks);
+};
+SHEETS.push(
+  // Ennemis du chapitre 1. Pingouin-luge (EN25) = scorpion (il prend son élan et file à plat ventre droit devant) :
+  // B 0 penché, 1 dandinement, 2 plongeon, 3–5 glissade. Boule de neige (EN26) = cactus-grelot (elle roule, tourne plus
+  // vite, puis fonce) : B, huit huitièmes de tour, calés sur le milieu de la boule (`mass`). Hermine des congères (EN27)
+  // = serpent des sables (sous la neige, seules ses oreilles dépassent ; elle surgit sous le panda) : B 0 ramassée,
+  // 1 bond, 2 plongeon tête en bas, 3 sortie tête en haut, 4 au sommet, 5 posée. Glaçon ailé (EN28) = méduse de nuage
+  // (il plane, tremble, pique droit vers le bas, remonte) : B calée par le haut comme l'ombrelle de la méduse.
+  ...frost('penguin', EN25A, EN25B, [330, 270], 261, 0.55, 0.45),
+  ...frost('snowball', EN26A, EN26B, [360, 320], 291, 0.52, 0.43, { anchor: 'mass', dy: 66 }),
+  ...frost('stoat', EN27A, EN27B, [396, 285], 276, 0.55, 0.62),
+  ...[
+    { key: 'icicle_idle', src: EN28A, out: 'characters/enemies/icicle_idle', pick: [2, 3, 4, 5], cell: [220, 190], anchor: 'feet', groundY: 184, minArea: 8000, alphaFloor: 40, scale: 0.5, meta: { fps: 6, loop: true } },
+    { key: 'icicle_shelter', src: EN28A, out: 'characters/enemies/icicle_shelter', pick: [6, 7, 8, 9], cell: [220, 190], anchor: 'feet', groundY: 184, minArea: 8000, alphaFloor: 40, scale: 0.5, meta: { fps: 8, loop: false } },
+    { key: 'icicle_hang', src: EN28B, out: 'characters/enemies/icicle_hang', cell: [230, 200], anchor: 'top', topY: 4, minArea: 8000, alphaFloor: 40, scale: 0.41, meta: {} },
+  ].map(peaks),
+  // Chapitre 2. Phoque de givre (EN53) = lézard-mirage (il rampe d'un bout à l'autre) : B six temps de reptation.
+  // Flocon tournoyant (EN54) = mite lunaire (il traverse son couloir d'un trait, en tournant) : B huit huitièmes de tour
+  // calés sur son milieu.
+  ...frost('pup', EN53A, EN53B, [300, 225], 216, 0.5, 0.5),
+  ...frost('flake', EN54A, EN54B, [240, 210], 204, 0.55, 0.46, { anchor: 'mass', dy: 8 }),
+  // Décor : grands éléments (épicéa, sapin élancé, bouleau givré, rocher enneigé, cascade gelée, colonne de glace),
+  // petits (deux sapins, rocher, rocher long, herbes de glace, petite touffe, cairn, luge, skis, branche), architecture
+  // (arche de glace, pilier de roche, chalet, tour de guet, mur de briques de glace, grotte de glace), avant-plan.
+  peaks({ key: 'pk_big', src: OB + 'W07-03_grands-elements-decor-cimes_6_v3.png', out: w7 + 'big', cell: [600, 560], anchor: 'feet', groundY: 552, minArea: 8000, alphaFloor: 40, scale: 1, meta: {} }),
+  peaks({ key: 'pk_item', src: OB + 'W07-04_petits-elements-decor-cimes_10_v3.png', out: w7 + 'item', cell: [320, 320], anchor: 'feet', groundY: 316, minArea: 8000, alphaFloor: 40, scale: 0.66, meta: {} }),
+  peaks({ key: 'pk_arch', src: W7P, out: w7 + 'arch', pick: [6, 7, 8, 9, 10, 11], cell: [360, 330], anchor: 'feet', groundY: 324, minArea: 8000, alphaFloor: 40, scale: 0.95, meta: {} }),
+  // Plateformes qui font la navette (W07-02, ligne 1 : dalle de glace, dalle de roche, longue corniche), calées sur leur
+  // dessus.
+  peaks({ key: 'pk_plat', src: W7P, out: w7 + 'plat', pick: [0, 1, 2], cell: [240, 84], padX: 4, anchor: 'top', topY: 4, minArea: 8000, alphaFloor: 40, scale: 0.655, meta: {} }),
+  peaks({ key: 'pk_fg', src: OB + 'W07-14_avant-plan-cimes_5_v3.png', out: w7 + 'fg', cell: [500, 450], anchor: 'center', minArea: 8000, alphaFloor: 40, scale: 0.6, meta: {} }),
+  // Mécanismes (W07-06), chaque ligne découpée par cases (le même objet au même endroit) : glace mince (0 intacte,
+  // 1 elle fond, 2 une flaque) ; pont de neige (0 intact, 1 il se fend, 2 effondré : ses deux bouts), la planche fragile
+  // du monde ; mécanisme de bronze pris dans la glace (0 gelé, 1 à demi dégelé, 2 libre) ; brasero (0 froid, 1 braises,
+  // 2 flamme).
+  peaks({ key: 'pk_thin', src: W7M, out: w7 + 'thin', cells: [[40, 108, 360, 160], [455, 108, 360, 160], [860, 108, 360, 160]], anchor: 'grid', cell: [180, 80], scale: 0.5, alphaFloor: 40, minArea: 6, meta: {} }),
+  peaks({ key: 'pk_bridge', src: W7M, out: w7 + 'bridge', cells: [[20, 368, 400, 245], [430, 368, 400, 245], [840, 368, 400, 245]], anchor: 'grid', cell: [312, 192], scale: 0.78, alphaFloor: 40, minArea: 6, meta: {} }),
+  peaks({ key: 'pk_gear', src: W7M, out: w7 + 'gear', cells: [[60, 620, 340, 300], [462, 620, 340, 300], [872, 620, 340, 300]], anchor: 'grid', cell: [204, 180], scale: 0.6, alphaFloor: 40, minArea: 6, meta: {} }),
+  peaks({ key: 'pk_brazier', src: W7M, out: w7 + 'brazier', crop: { left: 0, top: 920, width: 1254, height: 310 }, cell: [248, 240], anchor: 'feet', groundY: 236, minArea: 20000, alphaFloor: 40, scale: 0.75, meta: {} }),
+  // Nid gelé (O28) : 0 pris dans la glace, 1 à demi dégelé, 2 libre, ses œufs bleus ; les trois nids de l'arène de Givrelune.
+  peaks({ key: 'pk_nest', src: OB + 'O28_nid-gele_3_v3.png', out: w7 + 'nest', cell: [260, 260], anchor: 'feet', groundY: 254, minArea: 20000, alphaFloor: 40, scale: 0.4, meta: {} }),
+  // Pics de glace (P26, ligne 2, pièce d'une tuile : trois cônes à bout pourpre), les pointes du monde.
+  peaks({ key: 'pk_spike', src: W7D, out: w7 + 'spike', pick: [3], cell: [200, 150], anchor: 'feet', groundY: 146, minArea: 20000, alphaFloor: 40, scale: 0.6, meta: {} }),
+  // Blocs propres aux cimes (W07-18) : passage secret (0 normal, 1 fissures ambre, 2 ouvert) et bloc cassable (0 intact,
+  // 1 fissuré, 2 éboulé ; 3–8 débris).
+  peaks({ key: 'pk_secret', src: OB + 'W07-18-2_bloc-secret-cimes_3_v3.png', out: w7 + 'secret', cell: [208, 208], anchor: 'center', minArea: 20000, alphaFloor: 40, scale: 192 / 524, meta: {} }),
+  peaks({ key: 'pk_breakable', src: OB + 'W07-18-1_bloc-cassable-cimes_9_v3.png', out: w7 + 'breakable', cell: [208, 208], anchor: 'center', minArea: 3000, alphaFloor: 40, scale: 0.47, meta: {} }),
+  // Plateformes lumineuses (W07-07, fond noir) : 6 images d'allumage (pas de 272 px), 4 d'extinction dessinées environ
+  // 30 % plus grandes (pas de 400 px), ramenées à la taille de la première ligne ; la dalle au même endroit dans les deux.
+  peaks({ key: 'pk_lumi_on', src: W7Q, out: w7 + 'lumi_on', crop: { left: 25, top: 250, width: 1632, height: 116 }, grid: [6, 1], cellCut: true, feather: 8, blackKey: { gain: 4, floor: 8 }, anchor: 'grid', cell: [320, 128], scale: 1.1, minArea: 6, alphaMin: 12, meta: { fps: 12, loop: false } }),
+  peaks({ key: 'pk_lumi_off', src: W7Q, out: w7 + 'lumi_off', crop: { left: 40, top: 578, width: 1600, height: 154 }, grid: [4, 1], cellCut: true, feather: 8, blackKey: { gain: 4, floor: 8 }, anchor: 'grid', cell: [336, 128], scale: 0.83, minArea: 6, alphaMin: 12, meta: { fps: 10, loop: false } }),
+  // Chaleur de lanterne (FX32, fond noir) : ligne 1, l'anneau ambré qui s'élargit ; ligne 2, le bloc de glace qui fond en
+  // flaque et en vapeur (les murs de glace que la chaleur fait fondre).
+  peaks({ key: 'fx_heat', src: W7H, out: w7 + 'heat', crop: { left: 0, top: 60, width: 1393, height: 390 }, grid: [5, 1], cellCut: true, feather: 6, blackKey: { gain: 1.6, floor: 6 }, anchor: 'grid', cell: [140, 196], scale: 0.5, minArea: 6, alphaMin: 12, meta: { fps: 14, loop: false } }),
+  peaks({ key: 'pk_melt', src: W7H, out: w7 + 'melt', crop: { left: 0, top: 540, width: 1672, height: 240 }, grid: [6, 1], cellCut: true, feather: 6, blackKey: { gain: 3, floor: 8 }, anchor: 'grid', cell: [280, 240], scale: 1, minArea: 6, alphaMin: 12, meta: { fps: 8, loop: false } }),
+);
+IMAGES.push(
+  // Sol des cimes : neige tassée en festons sur roche ardoise veinée de glace. Bande prise dans le milieu de la ligne 1
+  // (sans galet ni veine), à l'échelle 0,6 ; embouts arrondis des pièces gauche et droite, bord intérieur fondu ;
+  // remplissage dans le bloc carré (dessin 4), flancs pris sur ses bords, galets coupés effacés.
+  { key: 'pk_ground_top', src: W7T, crop: { left: 680, top: 176, width: 180, height: 160 }, alphaFloor: 40, fadeBottom: 0.2, tileX: 0.15, height: 96, out: w7 + 'ground_top', pack: 'w07' },
+  { key: 'pk_ground_fill', src: W7T, crop: { left: 72, top: 570, width: 340, height: 340 }, tileX: 0.2, tileY: 0.2, height: 192, out: w7 + 'ground_fill', pack: 'w07' },
+  { key: 'pk_ground_cap_l', src: W7T, crop: { left: 15, top: 168, width: 150, height: 228 }, alphaFloor: 40, fadeInner: { side: 'right', width: 0.3 }, height: 137, out: w7 + 'ground_cap_l', pack: 'w07' },
+  { key: 'pk_ground_cap_r', src: W7T, crop: { left: 1372, top: 168, width: 150, height: 228 }, alphaFloor: 40, fadeInner: { side: 'left', width: 0.3 }, height: 137, out: w7 + 'ground_cap_r', pack: 'w07' },
+  { key: 'pk_ground_side_l', src: W7T, crop: { left: 58, top: 570, width: 110, height: 320 }, heal: [{ cx: 57, cy: 132, r: 26, feather: 6 }], narrow: { from: 'left', width: 70 }, alphaFloor: 40, fadeInner: { side: 'right', width: 0.45 }, tileY: 0.25, height: 144, out: w7 + 'ground_side_l', pack: 'w07' },
+  { key: 'pk_ground_side_r', src: W7T, crop: { left: 322, top: 570, width: 112, height: 320 }, heal: [{ cx: 54, cy: 262, r: 24, feather: 6 }], narrow: { from: 'right', width: 70 }, alphaFloor: 40, fadeInner: { side: 'left', width: 0.45 }, tileY: 0.25, height: 144, out: w7 + 'ground_side_r', pack: 'w07' },
+  { key: 'pk_ground_under', src: W7T, crop: { left: 190, top: 872, width: 130, height: 54 }, alphaFloor: 40, tileX: 0.15, height: 32, out: w7 + 'ground_under', pack: 'w07' },
+  // Plateforme fine : la longue corniche de roche enneigée (W07-02, pièce 3), coupée entre ses galets et sa veine.
+  { key: 'pk_plank_mid', src: W7P, crop: { left: 632, top: 240, width: 58, height: 110 }, alphaFloor: 40, height: 54, out: w7 + 'plank_mid', pack: 'w07' },
+  { key: 'pk_plank_l', src: W7P, crop: { left: 508, top: 240, width: 62, height: 110 }, alphaFloor: 40, height: 54, out: w7 + 'plank_l', pack: 'w07' },
+  { key: 'pk_plank_r', src: W7P, crop: { left: 822, top: 240, width: 48, height: 110 }, alphaFloor: 40, height: 54, out: w7 + 'plank_r', pack: 'w07' },
+  // Glace glissante (P24, ligne 1) : bout gauche, milieu répété, bout droit ; posée au ras du sol, d'une tuile de haut.
+  { key: 'pk_ice_l', src: W7D, crop: { left: 44, top: 208, width: 120, height: 168 }, alphaFloor: 40, height: 48, out: w7 + 'ice_l', pack: 'w07' },
+  { key: 'pk_ice_mid', src: W7D, crop: { left: 640, top: 208, width: 380, height: 168 }, alphaFloor: 40, tileX: 0.12, height: 48, out: w7 + 'ice_mid', pack: 'w07' },
+  { key: 'pk_ice_r', src: W7D, crop: { left: 1512, top: 208, width: 120, height: 168 }, alphaFloor: 40, height: 48, out: w7 + 'ice_r', pack: 'w07' },
+  // Avalanche (P25) : le tas (0 au repos, 1 il tremble, 2 il se rompt), calé sur son bord gauche ; puis la coulée qui
+  // dévale vers la droite (4 petite, 5 plus grosse, 6 au plus gros, 7 elle s'étale), calée sur son front.
+  { key: 'pk_heap_0', src: W7A, crop: { left: 96, top: 178, width: 418, height: 212 }, alphaFloor: 40, height: 106, out: w7 + 'heap_0', pack: 'w07' },
+  { key: 'pk_heap_1', src: W7A, crop: { left: 589, top: 178, width: 430, height: 212 }, alphaFloor: 40, height: 106, out: w7 + 'heap_1', pack: 'w07' },
+  { key: 'pk_heap_2', src: W7A, crop: { left: 1085, top: 178, width: 540, height: 212 }, alphaFloor: 40, height: 106, out: w7 + 'heap_2', pack: 'w07' },
+  { key: 'pk_slide_0', src: W7A, crop: { left: 15, top: 600, width: 280, height: 190 }, alphaFloor: 40, height: 158, out: w7 + 'slide_0', pack: 'w07' },
+  { key: 'pk_slide_1', src: W7A, crop: { left: 312, top: 600, width: 400, height: 190 }, alphaFloor: 40, height: 158, out: w7 + 'slide_1', pack: 'w07' },
+  { key: 'pk_slide_2', src: W7A, crop: { left: 714, top: 520, width: 520, height: 270 }, alphaFloor: 40, height: 224, out: w7 + 'slide_2', pack: 'w07' },
+  { key: 'pk_slide_3', src: W7A, crop: { left: 1240, top: 680, width: 420, height: 110 }, alphaFloor: 40, height: 91, out: w7 + 'slide_3', pack: 'w07' },
+  { key: 'pk_portal_frame', src: OB + 'W07-12_portail-cimes_1_v3.png', height: 360, out: w7 + 'portal_frame', pack: 'w07' },
+  { key: 'pk_bg_sky', src: OB + 'W07-13-1_ciel-cimes_v3.png', heal: SUN7, tileX: 0.15, height: 1080, jpg: true, out: w7 + 'bg_sky', pack: 'w07' },
+  { key: 'pk_sun', src: OB + 'W07-13-1_ciel-cimes_v3.png', heal: SUN7, healDiff: true, height: Math.round((2 * (SUN7.r + SUN7.feather) + 1) * 1080 / 941), jpg: true, out: w7 + 'sun_disc', pack: 'w07' },
+  { key: 'pk_bg_far', src: OB + 'W07-13-2_lointain-cimes_v3.png', tileX: 0.12, height: 1080, out: w7 + 'bg_far', pack: 'w07' },
+  { key: 'pk_bg_midfar', src: OB + 'W07-13-3_intermediaire-cimes_v3.png', alphaFloor: 40, tileX: 0.12, height: 1080, out: w7 + 'bg_midfar', pack: 'w07' },
+  { key: 'pk_bg_midnear', src: OB + 'W07-13-4_proche-cimes_v3.png', tileX: 0.12, height: 1080, out: w7 + 'bg_midnear', pack: 'w07' },
+);
+
+// Givrelune (G07), gardienne des cimes, lot `boss7` : au sol, chaque planche calée sur ses pieds, à l'échelle de l'attente
+// (B, ≈ 400 px de haut) : vol (C) dessiné à 60 %, avertissement (D) et apaisement (I) plus grands, bond (G) plus petit.
+// Portrait (J) pour la fin et le carnet.
+const givre = (key, src, scale, fps, loop = false) => ({
+  key, src: EN + src, out: 'characters/guardians/' + key, cell: [600, 460], anchor: 'feet', groundY: 452,
+  minArea: 20000, alphaFloor: 40, scale, pack: 'boss7', meta: { fps, loop },
+});
+SHEETS.push(
+  givre('givre_idle', 'G07-B_givrelune_attente_6_v3.png', 0.75, 6, true),
+  givre('givre_fly', 'G07-C_givrelune_vol_8_v3.png', 0.75 / 0.6, 10, true),
+  givre('givre_warn', 'G07-D_givrelune_avertissement_4_v3.png', 0.75 / 1.17, 6),
+  givre('givre_gust', 'G07-E_givrelune_attaque1-rafale_6_v3.png', 0.75, 10),
+  givre('givre_hover', 'G07-F_givrelune_attaque2-blocs_6_v3.png', 0.75, 8, true),
+  givre('givre_bound', 'G07-G_givrelune_attaque3-bond_6_v3.png', 0.75 / 0.81, 9),
+  givre('givre_recover', 'G07-H_givrelune_recuperation_4_v3.png', 0.75 / 1.3, 5),
+  givre('givre_appease', 'G07-I_givrelune_apaisement_6_v3.png', 0.75 / 1.11, 5),
+);
+// Bouquetin de glace (MG19), mini-gardien des cimes, lot `mini7` : au sol, à l'échelle de l'attente (B) ; avertissement
+// (D) dessiné à 90 %, charge (E) à 57 %.
+const mg19 = (key, file, scale, fps, loop = false) => ({
+  key, src: EN + file, out: 'characters/guardians/' + key, cell: [600, 520], anchor: 'feet', groundY: 512,
+  minArea: 20000, alphaFloor: 40, scale, pack: 'mini7', meta: { fps, loop },
+});
+SHEETS.push(
+  mg19('mg19_idle', 'MG19-B_bouquetin-glace_attente_4_v3.png', 0.8, 5, true),
+  mg19('mg19_warn', 'MG19-D_bouquetin-glace_avertissement_4_v3.png', 0.8 / 0.9, 7),
+  mg19('mg19_charge', 'MG19-E_bouquetin-glace_charge_6_v3.png', 0.8 / 0.57, 12, true),
+  mg19('mg19_appease', 'MG19-I_bouquetin-glace_apaisement_4_v3.png', 0.8, 4),
+);
+IMAGES.push(
+  { key: 'givre_portrait', src: EN + 'G07-J_givrelune_portrait_1_v3.png', trim: 40, alphaFloor: 40, height: 420, pack: 'dom', out: 'shared/ui/givre_portrait' },
+  { key: 'mg19_portrait', src: EN + 'MG19-J_bouquetin-glace_portrait_1_v3.png', trim: 40, alphaFloor: 40, height: 420, pack: 'dom', out: 'shared/ui/mg19_portrait' },
+  { key: 'bg_arena_w07', src: OB + 'W07-15_arene-givrelune_v3.png', height: 1080, jpg: true, pack: 'boss7', out: 'worlds/w07/bg_arena' },
+);

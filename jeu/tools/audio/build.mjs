@@ -84,6 +84,10 @@ export const MUSIC = {
   // (volume qui ne varie que de 0,7 dB) : écarté.
   music_w06: 'musique/au02_w01_alt_gently-jolly.wav',
   music_w06_dusk: 'musique/au15_zen_verdant-zen.wav',
+  // Cimes de givre : les deux morceaux cristallins des grottes, « Sparkly » au chapitre 1 et « Lac water » au crépuscule.
+  // Le dossier n'a plus de morceau neuf : la boîte à musique, le seul libre, est sous licence non commerciale (§ 14.20.1).
+  music_w07: 'musique/au02_w02_sparkly.wav',
+  music_w07_dusk: 'musique/au02_w02_lac_water.wav',
 };
 
 const ff = (args) => spawnSync('ffmpeg', ['-hide_banner', '-nostdin', ...args], { encoding: 'utf8' });

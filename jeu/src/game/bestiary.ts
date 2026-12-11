@@ -143,6 +143,24 @@ export const BESTIARY: readonly BestiaryEntry[] = [
     tip: 'elle s\'éveille, penche, puis roule droit devant jusqu\'au bout de son chemin ; saute par-dessus quand elle s\'arrête, ou calme-la avec la lanterne' },
   { id: 'scarab', name: 'Le scarabée roule-dune', world: 6, chapter: 2, guardian: true, level: 'w06-20', pic: portrait('mg16_portrait', 555, 420),
     tip: 'il gratte le sable, puis pousse sa boule d\'un mur à l\'autre : monte sur une corniche haute ; essoufflé, calme-le avec la lanterne, deux fois' },
+  // Monde 7, cimes de givre.
+  { id: 'penguin', name: 'Pingouin-luge', world: 7, chapter: 1, level: 'w07-01', pic: foe('penguin_idle', 4, 330, 270),
+    tip: 'il se penche, puis file à plat ventre droit devant jusqu\'au bout de son chemin ; saute par-dessus quand il s\'arrête, ou calme-le avec la lanterne' },
+  { id: 'stoat', name: 'Hermine des congères', world: 7, chapter: 1, level: 'w07-02', pic: foe('stoat_idle', 4, 396, 285),
+    tip: 'seules ses oreilles dépassent de la neige et te suivent ; ne reste pas sur place, elle bondit sous toi' },
+  { id: 'icicle', name: 'Glaçon ailé', world: 7, chapter: 1, level: 'w07-04', pic: foe('icicle_idle', 4, 220, 190),
+    tip: 'il plane au-dessus du chemin et pique droit vers le bas ; passe sous lui sans ralentir, ou calme-le avec la lanterne' },
+  { id: 'snowball', name: 'Boule de neige', world: 7, chapter: 1, level: 'w07-06', pic: foe('snowball_idle', 4, 360, 320),
+    tip: 'elle roule sur la neige, tourne plus vite, puis fonce d\'une impulsion ; saute par-dessus pendant qu\'elle reprend son souffle, ou calme-la avec la lanterne' },
+  { id: 'givrelune', name: 'Givrelune', world: 7, chapter: 1, guardian: true, level: 'w07-10', pic: portrait('givre_portrait', 344, 420),
+    tip: 'saute la vague de neige de sa rafale, écarte-toi de la marque du bloc de glace, place-toi entre ses tourbillons ; quand elle se tasse, dégèle un nid avec la chaleur de la lanterne. Trois nids, et elle s\'apaise' },
+  // Cimes de givre, chapitre 2 (crépuscule).
+  { id: 'pup', name: 'Phoque de givre', world: 7, chapter: 2, level: 'w07-11', pic: foe('pup_idle', 4, 300, 225),
+    tip: 'il rampe sur la neige d\'un bout à l\'autre ; saute par-dessus, ou calme-le avec la lanterne' },
+  { id: 'flake', name: 'Flocon tournoyant', world: 7, chapter: 2, level: 'w07-12', pic: foe('flake_idle', 4, 240, 210),
+    tip: 'il traverse son couloir d\'un trait, à hauteur de tête, en tournant ; accroupis-toi (Bas), ou calme-le avec la lanterne' },
+  { id: 'ibex', name: 'Le bouquetin de glace', world: 7, chapter: 2, guardian: true, level: 'w07-20', pic: portrait('mg19_portrait', 355, 420),
+    tip: 'il racle la neige, puis charge d\'un mur à l\'autre : monte sur une corniche haute ; essoufflé, calme-le avec la lanterne, deux fois' },
 ];
 
 const BY_ID = new Map(BESTIARY.map(b => [b.id, b]));

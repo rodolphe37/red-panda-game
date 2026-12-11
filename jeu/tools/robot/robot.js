@@ -1233,7 +1233,7 @@ export async function run(opts = {}) {
   const L = scene();
   if (!L) throw new Error('Aucun niveau affiché');
   const kind = L.level.boss?.kind;
-  const robot = kind === 'roncemere' || kind === 'scarab' ? new RoncemereRobot(opts) : kind === 'poupon' ? new PouponRobot(opts) : kind === 'medusaqueen' ? new MedusaQueenRobot(opts) : kind === 'selunacre' || kind === 'dunaroc' ? new SelunacreRobot(opts) : kind === 'giantfrog' ? new GiantFrogRobot(opts) : L.level.boss ? new ArenaRobot(opts) : new Robot(opts);
+  const robot = kind === 'roncemere' || kind === 'scarab' || kind === 'ibex' ? new RoncemereRobot(opts) : kind === 'poupon' ? new PouponRobot(opts) : kind === 'medusaqueen' ? new MedusaQueenRobot(opts) : kind === 'selunacre' || kind === 'dunaroc' || kind === 'givrelune' ? new SelunacreRobot(opts) : kind === 'giantfrog' ? new GiantFrogRobot(opts) : L.level.boss ? new ArenaRobot(opts) : new Robot(opts);
   const max = (opts.max ?? 420) / DT;
   // Le jeu en pause : seul le robot fait avancer la simulation, pas à pas, comme le ferait la boucle du jeu.
   L.paused = true;

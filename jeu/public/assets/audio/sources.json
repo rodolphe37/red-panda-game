@@ -319,6 +319,18 @@
    "seconds": 96,
    "bytes": 1364642,
    "source": "musique/au15_zen_verdant-zen.wav"
+  },
+  "w07": {
+   "file": "assets/audio/music/w07.m4a",
+   "seconds": 113.5,
+   "bytes": 1627674,
+   "source": "musique/au02_w02_sparkly.wav"
+  },
+  "w07_dusk": {
+   "file": "assets/audio/music/w07_dusk.m4a",
+   "seconds": 187.4,
+   "bytes": 2665846,
+   "source": "musique/au02_w02_lac_water.wav"
   }
  }
 }

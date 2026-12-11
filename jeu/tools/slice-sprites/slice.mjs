@@ -436,6 +436,15 @@ async function processImage(im) {
       data[k + 3] = Math.round(data[k + 3] * ease);
     }
   }
+  // Bande de sol posée sur le remplissage (`fadeBottom` : part de la hauteur) : son bas s'efface en dégradé, et la roche
+  // du remplissage, dessinée dessous, prend le relais sans ligne de coupe (veines de glace des cimes).
+  if (im.fadeBottom) {
+    const span = Math.round(h * im.fadeBottom);
+    for (let i = 0; i < span; i++) {
+      const t = i / span, ease = t * t * (3 - 2 * t), y = h - 1 - i;
+      for (let x = 0; x < w; x++) data[(y * w + x) * 4 + 3] = Math.round(data[(y * w + x) * 4 + 3] * ease);
+    }
+  }
   if (im.tileX || im.tileY) {
     const t = await makeTileable(data, w, h, im.tileX ? Math.round(w * im.tileX) : 0, im.tileY ? Math.round(h * im.tileY) : 0);
     data = t.buf; w = t.w; h = t.h;

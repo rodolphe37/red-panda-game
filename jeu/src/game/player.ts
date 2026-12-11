@@ -117,6 +117,10 @@ export class Player implements Body {
   /** Fleurs élastiques (milieu de la base). Debout sur l'une d'elles, Saut ne fait pas sauter : il garde l'appui pour
    * le rebond appuyé, que la scène donne juste après. */
   pads: { x: number; y: number; w?: number }[] = [];
+  /** Plaques de glace glissante des cimes (P24) : bords et ligne de marche. Le niveau les remplit. */
+  ices: { x0: number; x1: number; y: number }[] = [];
+  /** Le panda se tient sur une plaque de glace : il prend son élan et s'arrête plus lentement. */
+  slipping = false;
   /** Courant où se trouve le panda en l'air ; `windRide` : temps passé à y monter en plané (s). */
   wind: Wind | null = null;
   windRide = 0;
@@ -379,11 +383,15 @@ export class Player implements Body {
     if (this.state === 'normal') {
       if (dir) this.facing = dir;
       if (this.onGround) {
+        // Glace glissante : l'élan se prend moitié moins vite, et le panda glisse cinq fois plus loin avant de s'arrêter.
+        const cx = this.x + this.w / 2, foot = this.y + this.h;
+        this.slipping = this.ices.some(i => cx > i.x0 && cx < i.x1 && Math.abs(foot - i.y) < 2);
+        const grip = this.slipping ? 0.45 : 1, brake = this.slipping ? 0.2 : 1;
         if (dir) {
           const turning = this.vx !== 0 && Math.sign(this.vx) !== dir;
-          this.vx += dir * (turning ? t.groundDecel : t.groundAccel) * dt;
+          this.vx += dir * (turning ? t.groundDecel * grip : t.groundAccel * grip) * dt;
           this.vx = clamp(this.vx, -t.maxSpeed, t.maxSpeed);
-        } else this.vx = approach(this.vx, 0, t.groundDecel * dt);
+        } else this.vx = approach(this.vx, 0, t.groundDecel * brake * dt);
       } else if (dir) {
         this.vx = approach(this.vx, dir * Math.max(t.maxSpeed, Math.abs(this.vx)), t.airAccel * dt);
         if (Math.sign(this.vx) === dir && Math.abs(this.vx) > t.maxSpeed) this.vx = approach(this.vx, dir * t.maxSpeed, t.airAccel * 0.25 * dt);

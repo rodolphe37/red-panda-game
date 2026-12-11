@@ -2928,6 +2928,401 @@
       "frameHeight": 84,
       "frames": 3,
       "pack": "w06"
+    },
+    "icicle_idle": {
+      "file": "assets/characters/enemies/icicle_idle.webp",
+      "frameWidth": 220,
+      "frameHeight": 190,
+      "frames": 4,
+      "pack": "w07",
+      "fps": 6,
+      "loop": true
+    },
+    "icicle_shelter": {
+      "file": "assets/characters/enemies/icicle_shelter.webp",
+      "frameWidth": 220,
+      "frameHeight": 190,
+      "frames": 4,
+      "pack": "w07",
+      "fps": 8,
+      "loop": false
+    },
+    "icicle_hang": {
+      "file": "assets/characters/enemies/icicle_hang.webp",
+      "frameWidth": 230,
+      "frameHeight": 200,
+      "frames": 6,
+      "pack": "w07"
+    },
+    "pk_big": {
+      "file": "assets/worlds/w07/big.webp",
+      "frameWidth": 600,
+      "frameHeight": 560,
+      "frames": 6,
+      "pack": "w07"
+    },
+    "pk_item": {
+      "file": "assets/worlds/w07/item.webp",
+      "frameWidth": 320,
+      "frameHeight": 320,
+      "frames": 10,
+      "pack": "w07"
+    },
+    "pk_arch": {
+      "file": "assets/worlds/w07/arch.webp",
+      "frameWidth": 360,
+      "frameHeight": 330,
+      "frames": 6,
+      "pack": "w07"
+    },
+    "pk_plat": {
+      "file": "assets/worlds/w07/plat.webp",
+      "frameWidth": 248,
+      "frameHeight": 84,
+      "frames": 3,
+      "pack": "w07"
+    },
+    "pk_fg": {
+      "file": "assets/worlds/w07/fg.webp",
+      "frameWidth": 500,
+      "frameHeight": 450,
+      "frames": 5,
+      "pack": "w07"
+    },
+    "pk_thin": {
+      "file": "assets/worlds/w07/thin.webp",
+      "frameWidth": 180,
+      "frameHeight": 80,
+      "frames": 3,
+      "pack": "w07"
+    },
+    "pk_bridge": {
+      "file": "assets/worlds/w07/bridge.webp",
+      "frameWidth": 312,
+      "frameHeight": 192,
+      "frames": 3,
+      "pack": "w07"
+    },
+    "pk_gear": {
+      "file": "assets/worlds/w07/gear.webp",
+      "frameWidth": 204,
+      "frameHeight": 180,
+      "frames": 3,
+      "pack": "w07"
+    },
+    "pk_brazier": {
+      "file": "assets/worlds/w07/brazier.webp",
+      "frameWidth": 248,
+      "frameHeight": 240,
+      "frames": 3,
+      "pack": "w07"
+    },
+    "pk_nest": {
+      "file": "assets/worlds/w07/nest.webp",
+      "frameWidth": 260,
+      "frameHeight": 260,
+      "frames": 3,
+      "pack": "w07"
+    },
+    "pk_spike": {
+      "file": "assets/worlds/w07/spike.webp",
+      "frameWidth": 200,
+      "frameHeight": 150,
+      "frames": 1,
+      "pack": "w07"
+    },
+    "pk_secret": {
+      "file": "assets/worlds/w07/secret.webp",
+      "frameWidth": 208,
+      "frameHeight": 208,
+      "frames": 3,
+      "pack": "w07"
+    },
+    "pk_breakable": {
+      "file": "assets/worlds/w07/breakable.webp",
+      "frameWidth": 208,
+      "frameHeight": 208,
+      "frames": 9,
+      "pack": "w07"
+    },
+    "pk_lumi_on": {
+      "file": "assets/worlds/w07/lumi_on.webp",
+      "frameWidth": 320,
+      "frameHeight": 128,
+      "frames": 6,
+      "pack": "w07",
+      "fps": 12,
+      "loop": false
+    },
+    "pk_lumi_off": {
+      "file": "assets/worlds/w07/lumi_off.webp",
+      "frameWidth": 336,
+      "frameHeight": 128,
+      "frames": 4,
+      "pack": "w07",
+      "fps": 10,
+      "loop": false
+    },
+    "fx_heat": {
+      "file": "assets/worlds/w07/heat.webp",
+      "frameWidth": 140,
+      "frameHeight": 196,
+      "frames": 5,
+      "pack": "w07",
+      "fps": 14,
+      "loop": false
+    },
+    "pk_melt": {
+      "file": "assets/worlds/w07/melt.webp",
+      "frameWidth": 280,
+      "frameHeight": 240,
+      "frames": 6,
+      "pack": "w07",
+      "fps": 8,
+      "loop": false
+    },
+    "penguin_idle": {
+      "file": "assets/characters/enemies/penguin_idle.webp",
+      "frameWidth": 330,
+      "frameHeight": 270,
+      "frames": 4,
+      "pack": "w07",
+      "fps": 6,
+      "loop": true
+    },
+    "penguin_shelter": {
+      "file": "assets/characters/enemies/penguin_shelter.webp",
+      "frameWidth": 330,
+      "frameHeight": 270,
+      "frames": 4,
+      "pack": "w07",
+      "fps": 8,
+      "loop": false
+    },
+    "penguin_move": {
+      "file": "assets/characters/enemies/penguin_move.webp",
+      "frameWidth": 330,
+      "frameHeight": 270,
+      "frames": 6,
+      "pack": "w07",
+      "fps": 10,
+      "loop": true
+    },
+    "snowball_idle": {
+      "file": "assets/characters/enemies/snowball_idle.webp",
+      "frameWidth": 360,
+      "frameHeight": 320,
+      "frames": 4,
+      "pack": "w07",
+      "fps": 6,
+      "loop": true
+    },
+    "snowball_shelter": {
+      "file": "assets/characters/enemies/snowball_shelter.webp",
+      "frameWidth": 360,
+      "frameHeight": 320,
+      "frames": 4,
+      "pack": "w07",
+      "fps": 8,
+      "loop": false
+    },
+    "snowball_move": {
+      "file": "assets/characters/enemies/snowball_move.webp",
+      "frameWidth": 360,
+      "frameHeight": 320,
+      "frames": 8,
+      "pack": "w07",
+      "fps": 10,
+      "loop": true
+    },
+    "stoat_idle": {
+      "file": "assets/characters/enemies/stoat_idle.webp",
+      "frameWidth": 396,
+      "frameHeight": 285,
+      "frames": 4,
+      "pack": "w07",
+      "fps": 6,
+      "loop": true
+    },
+    "stoat_shelter": {
+      "file": "assets/characters/enemies/stoat_shelter.webp",
+      "frameWidth": 396,
+      "frameHeight": 285,
+      "frames": 4,
+      "pack": "w07",
+      "fps": 8,
+      "loop": false
+    },
+    "stoat_move": {
+      "file": "assets/characters/enemies/stoat_move.webp",
+      "frameWidth": 396,
+      "frameHeight": 285,
+      "frames": 6,
+      "pack": "w07",
+      "fps": 10,
+      "loop": true
+    },
+    "pup_idle": {
+      "file": "assets/characters/enemies/pup_idle.webp",
+      "frameWidth": 300,
+      "frameHeight": 225,
+      "frames": 4,
+      "pack": "w07",
+      "fps": 6,
+      "loop": true
+    },
+    "pup_shelter": {
+      "file": "assets/characters/enemies/pup_shelter.webp",
+      "frameWidth": 300,
+      "frameHeight": 225,
+      "frames": 4,
+      "pack": "w07",
+      "fps": 8,
+      "loop": false
+    },
+    "pup_move": {
+      "file": "assets/characters/enemies/pup_move.webp",
+      "frameWidth": 300,
+      "frameHeight": 225,
+      "frames": 6,
+      "pack": "w07",
+      "fps": 10,
+      "loop": true
+    },
+    "flake_idle": {
+      "file": "assets/characters/enemies/flake_idle.webp",
+      "frameWidth": 240,
+      "frameHeight": 210,
+      "frames": 4,
+      "pack": "w07",
+      "fps": 6,
+      "loop": true
+    },
+    "flake_shelter": {
+      "file": "assets/characters/enemies/flake_shelter.webp",
+      "frameWidth": 240,
+      "frameHeight": 210,
+      "frames": 4,
+      "pack": "w07",
+      "fps": 8,
+      "loop": false
+    },
+    "flake_move": {
+      "file": "assets/characters/enemies/flake_move.webp",
+      "frameWidth": 240,
+      "frameHeight": 210,
+      "frames": 8,
+      "pack": "w07",
+      "fps": 10,
+      "loop": true
+    },
+    "givre_idle": {
+      "file": "assets/characters/guardians/givre_idle.webp",
+      "frameWidth": 600,
+      "frameHeight": 460,
+      "frames": 6,
+      "pack": "boss7",
+      "fps": 6,
+      "loop": true
+    },
+    "givre_fly": {
+      "file": "assets/characters/guardians/givre_fly.webp",
+      "frameWidth": 600,
+      "frameHeight": 460,
+      "frames": 8,
+      "pack": "boss7",
+      "fps": 10,
+      "loop": true
+    },
+    "givre_warn": {
+      "file": "assets/characters/guardians/givre_warn.webp",
+      "frameWidth": 600,
+      "frameHeight": 460,
+      "frames": 4,
+      "pack": "boss7",
+      "fps": 6,
+      "loop": false
+    },
+    "givre_gust": {
+      "file": "assets/characters/guardians/givre_gust.webp",
+      "frameWidth": 600,
+      "frameHeight": 460,
+      "frames": 6,
+      "pack": "boss7",
+      "fps": 10,
+      "loop": false
+    },
+    "givre_hover": {
+      "file": "assets/characters/guardians/givre_hover.webp",
+      "frameWidth": 600,
+      "frameHeight": 460,
+      "frames": 6,
+      "pack": "boss7",
+      "fps": 8,
+      "loop": true
+    },
+    "givre_bound": {
+      "file": "assets/characters/guardians/givre_bound.webp",
+      "frameWidth": 600,
+      "frameHeight": 460,
+      "frames": 6,
+      "pack": "boss7",
+      "fps": 9,
+      "loop": false
+    },
+    "givre_recover": {
+      "file": "assets/characters/guardians/givre_recover.webp",
+      "frameWidth": 600,
+      "frameHeight": 460,
+      "frames": 4,
+      "pack": "boss7",
+      "fps": 5,
+      "loop": false
+    },
+    "givre_appease": {
+      "file": "assets/characters/guardians/givre_appease.webp",
+      "frameWidth": 600,
+      "frameHeight": 460,
+      "frames": 6,
+      "pack": "boss7",
+      "fps": 5,
+      "loop": false
+    },
+    "mg19_idle": {
+      "file": "assets/characters/guardians/mg19_idle.webp",
+      "frameWidth": 600,
+      "frameHeight": 520,
+      "frames": 4,
+      "pack": "mini7",
+      "fps": 5,
+      "loop": true
+    },
+    "mg19_warn": {
+      "file": "assets/characters/guardians/mg19_warn.webp",
+      "frameWidth": 600,
+      "frameHeight": 520,
+      "frames": 4,
+      "pack": "mini7",
+      "fps": 7,
+      "loop": false
+    },
+    "mg19_charge": {
+      "file": "assets/characters/guardians/mg19_charge.webp",
+      "frameWidth": 600,
+      "frameHeight": 520,
+      "frames": 6,
+      "pack": "mini7",
+      "fps": 12,
+      "loop": true
+    },
+    "mg19_appease": {
+      "file": "assets/characters/guardians/mg19_appease.webp",
+      "frameWidth": 600,
+      "frameHeight": 520,
+      "frames": 4,
+      "pack": "mini7",
+      "fps": 4,
+      "loop": false
     }
   },
   "images": {
@@ -3747,6 +4142,180 @@
       "width": 242,
       "height": 128,
       "pack": "w06"
+    },
+    "pk_ground_top": {
+      "file": "assets/worlds/w07/ground_top.webp",
+      "width": 92,
+      "height": 96,
+      "pack": "w07"
+    },
+    "pk_ground_fill": {
+      "file": "assets/worlds/w07/ground_fill.webp",
+      "width": 192,
+      "height": 192,
+      "pack": "w07"
+    },
+    "pk_ground_cap_l": {
+      "file": "assets/worlds/w07/ground_cap_l.webp",
+      "width": 90,
+      "height": 137,
+      "pack": "w07"
+    },
+    "pk_ground_cap_r": {
+      "file": "assets/worlds/w07/ground_cap_r.webp",
+      "width": 90,
+      "height": 137,
+      "pack": "w07"
+    },
+    "pk_ground_side_l": {
+      "file": "assets/worlds/w07/ground_side_l.webp",
+      "width": 42,
+      "height": 144,
+      "pack": "w07"
+    },
+    "pk_ground_side_r": {
+      "file": "assets/worlds/w07/ground_side_r.webp",
+      "width": 42,
+      "height": 144,
+      "pack": "w07"
+    },
+    "pk_ground_under": {
+      "file": "assets/worlds/w07/ground_under.webp",
+      "width": 65,
+      "height": 32,
+      "pack": "w07"
+    },
+    "pk_plank_mid": {
+      "file": "assets/worlds/w07/plank_mid.webp",
+      "width": 28,
+      "height": 54,
+      "pack": "w07"
+    },
+    "pk_plank_l": {
+      "file": "assets/worlds/w07/plank_l.webp",
+      "width": 30,
+      "height": 54,
+      "pack": "w07"
+    },
+    "pk_plank_r": {
+      "file": "assets/worlds/w07/plank_r.webp",
+      "width": 24,
+      "height": 54,
+      "pack": "w07"
+    },
+    "pk_ice_l": {
+      "file": "assets/worlds/w07/ice_l.webp",
+      "width": 34,
+      "height": 48,
+      "pack": "w07"
+    },
+    "pk_ice_mid": {
+      "file": "assets/worlds/w07/ice_mid.webp",
+      "width": 95,
+      "height": 48,
+      "pack": "w07"
+    },
+    "pk_ice_r": {
+      "file": "assets/worlds/w07/ice_r.webp",
+      "width": 34,
+      "height": 48,
+      "pack": "w07"
+    },
+    "pk_heap_0": {
+      "file": "assets/worlds/w07/heap_0.webp",
+      "width": 209,
+      "height": 106,
+      "pack": "w07"
+    },
+    "pk_heap_1": {
+      "file": "assets/worlds/w07/heap_1.webp",
+      "width": 215,
+      "height": 106,
+      "pack": "w07"
+    },
+    "pk_heap_2": {
+      "file": "assets/worlds/w07/heap_2.webp",
+      "width": 270,
+      "height": 106,
+      "pack": "w07"
+    },
+    "pk_slide_0": {
+      "file": "assets/worlds/w07/slide_0.webp",
+      "width": 233,
+      "height": 158,
+      "pack": "w07"
+    },
+    "pk_slide_1": {
+      "file": "assets/worlds/w07/slide_1.webp",
+      "width": 333,
+      "height": 158,
+      "pack": "w07"
+    },
+    "pk_slide_2": {
+      "file": "assets/worlds/w07/slide_2.webp",
+      "width": 431,
+      "height": 224,
+      "pack": "w07"
+    },
+    "pk_slide_3": {
+      "file": "assets/worlds/w07/slide_3.webp",
+      "width": 347,
+      "height": 91,
+      "pack": "w07"
+    },
+    "pk_portal_frame": {
+      "file": "assets/worlds/w07/portal_frame.webp",
+      "width": 360,
+      "height": 360,
+      "pack": "w07"
+    },
+    "pk_bg_sky": {
+      "file": "assets/worlds/w07/bg_sky.webp",
+      "width": 1631,
+      "height": 1080,
+      "pack": "w07"
+    },
+    "pk_sun": {
+      "file": "assets/worlds/w07/sun_disc.webp",
+      "width": 323,
+      "height": 323,
+      "pack": "w07"
+    },
+    "pk_bg_far": {
+      "file": "assets/worlds/w07/bg_far.webp",
+      "width": 1688,
+      "height": 1080,
+      "pack": "w07"
+    },
+    "pk_bg_midfar": {
+      "file": "assets/worlds/w07/bg_midfar.webp",
+      "width": 1688,
+      "height": 1080,
+      "pack": "w07"
+    },
+    "pk_bg_midnear": {
+      "file": "assets/worlds/w07/bg_midnear.webp",
+      "width": 1688,
+      "height": 1080,
+      "pack": "w07"
+    },
+    "givre_portrait": {
+      "file": "assets/shared/ui/givre_portrait.webp",
+      "width": 344,
+      "height": 420,
+      "pack": "dom"
+    },
+    "mg19_portrait": {
+      "file": "assets/shared/ui/mg19_portrait.webp",
+      "width": 355,
+      "height": 420,
+      "pack": "dom"
+    },
+    "bg_arena_w07": {
+      "file": "assets/worlds/w07/bg_arena.webp",
+      "width": 1919,
+      "height": 1080,
+      "pack": "boss7"
     }
   }
 }

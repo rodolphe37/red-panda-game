@@ -12,7 +12,7 @@ export type LevelSave = {
   bestFireflies: number;
 };
 /** Drapeaux « le joueur sait déjà faire ceci » : on ne lui explique plus. */
-const FLAGS = ['intro', 'glide', 'shell', 'vine', 'wind', 'spring', 'push', 'drop', 'prism', 'crusher', 'link', 'trained', 'crab', 'shade', 'top', 'slug', 'mole', 'jelly', 'hog', 'crow', 'squirrel', 'spider', 'puppet', 'beetle', 'paperbird', 'windbag', 'tilt', 'roncebulle', 'branchotin', 'eclatillon', 'medusa', 'plume', 'skyfish', 'whirl', 'gust', 'aurora', 'sheep', 'kite', 'louse', 'frog', 'moth', 'reed', 'angler', 'moon', 'mirror', 'dragonfly', 'turtle', 'scorpion', 'snake', 'cactus', 'jerboa', 'lizard', 'jar', 'echo'] as const;
+const FLAGS = ['intro', 'glide', 'shell', 'vine', 'wind', 'spring', 'push', 'drop', 'prism', 'crusher', 'link', 'trained', 'crab', 'shade', 'top', 'slug', 'mole', 'jelly', 'hog', 'crow', 'squirrel', 'spider', 'puppet', 'beetle', 'paperbird', 'windbag', 'tilt', 'roncebulle', 'branchotin', 'eclatillon', 'medusa', 'plume', 'skyfish', 'whirl', 'gust', 'aurora', 'sheep', 'kite', 'louse', 'frog', 'moth', 'reed', 'angler', 'moon', 'mirror', 'dragonfly', 'turtle', 'scorpion', 'snake', 'cactus', 'jerboa', 'lizard', 'jar', 'echo', 'penguin', 'snowball', 'stoat', 'icicle', 'pup', 'flake', 'heat', 'slip'] as const;
 type Flag = typeof FLAGS[number];
 /**
  * Toute la progression : niveaux, drapeaux des explications déjà données, dernier jour joué (pour le rappel du jour).
@@ -234,6 +234,12 @@ export function markMoonKnown() { if (save.moon) return; save.moon = true; write
 /** Écho des dunes (W06-04) : le joueur a déjà fait monter une dalle de sable chantant. */
 export function echoKnown(): boolean { return save.echo === true; }
 export function markEchoKnown() { if (save.echo) return; save.echo = true; write(); }
+/** Chaleur de la lanterne (W07-04) : le joueur a déjà fait fondre un mur de glace. */
+export function heatKnown(): boolean { return save.heat === true; }
+export function markHeatKnown() { if (save.heat) return; save.heat = true; write(); }
+/** Glace glissante des cimes (P24) : le joueur a déjà traversé une plaque de glace. */
+export function slipKnown(): boolean { return save.slip === true; }
+export function markSlipKnown() { if (save.slip) return; save.slip = true; write(); }
 /** Miroirs lunaires (O24, W05-03) : le joueur en a déjà fait briller deux (les prismes des grottes ont leur propre réglage). */
 export function mirrorKnown(): boolean { return save.mirror === true; }
 export function markMirrorKnown() { if (save.mirror) return; save.mirror = true; write(); }
@@ -248,7 +254,8 @@ export function markLinkKnown() {
  *  de laiton). */
 export type CaveFoe = 'roncebulle' | 'branchotin' | 'eclatillon' | 'crab' | 'shade' | 'top' | 'slug' | 'mole' | 'hog' | 'crow' | 'squirrel' | 'spider' | 'puppet' | 'beetle' | 'paperbird' | 'windbag'
   | 'medusa' | 'plume' | 'skyfish' | 'whirl' | 'sheep' | 'kite' | 'louse' | 'frog' | 'moth' | 'reed' | 'angler' | 'dragonfly' | 'turtle'
-  | 'scorpion' | 'snake' | 'cactus' | 'jerboa' | 'lizard' | 'jar';
+  | 'scorpion' | 'snake' | 'cactus' | 'jerboa' | 'lizard' | 'jar'
+  | 'penguin' | 'snowball' | 'stoat' | 'icicle' | 'pup' | 'flake';
 /** Le joueur en a déjà passé deux de cette espèce. */
 export function foeKnown(kind: CaveFoe): boolean { return save[kind] === true; }
 export function markFoeKnown(kind: CaveFoe) {

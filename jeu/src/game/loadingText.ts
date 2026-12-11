@@ -35,6 +35,11 @@ const WORLD: Record<number, WorldText> = {
     build: 'Les dunes se dessinent, le sable chante sous le vent de l’oasis…',
     music: 'Les dunes accordent leur chant…', guardian: 'Dunaroc', mini: 'le scarabée roule-dune',
   },
+  7: {
+    title: 'Le jour se lève sur les cimes…', dusk: 'Le couchant rosit les cimes de givre…',
+    build: 'Les pentes de neige se dessinent, les lacs gèlent sous le vent des sommets…',
+    music: 'Les cimes accordent leur chant de cristal…', guardian: 'Givrelune', mini: 'le bouquetin de glace',
+  },
 };
 
 export type EntryTexts = { title: string; level: string; images: string; build: string; music: string; ready: string };

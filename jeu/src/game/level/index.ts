@@ -59,6 +59,10 @@ import { buildW0610 } from './w06-10';
 import { buildW0601, buildW0602, buildW0603, buildW0604, buildW0605, buildW0606, buildW0607, buildW0608, buildW0609 } from './w06';
 import { buildW0611, buildW0612, buildW0613, buildW0614, buildW0615, buildW0616, buildW0617, buildW0618, buildW0619 } from './w06c2';
 import { buildW0620 } from './w06-20';
+import { buildW0710 } from './w07-10';
+import { buildW0701, buildW0702, buildW0703, buildW0704, buildW0705, buildW0706, buildW0707, buildW0708, buildW0709 } from './w07';
+import { buildW0711, buildW0712, buildW0713, buildW0714, buildW0715, buildW0716, buildW0717, buildW0718, buildW0719 } from './w07c2';
+import { buildW0720 } from './w07-20';
 import { buildW0312, buildW0313, buildW0314, buildW0316, buildW0317, buildW0318 } from './generated/w03';
 import { buildTraining, TRAINING_ID } from './training';
 import { placeLice } from './lice';
@@ -94,6 +98,9 @@ export type LevelInfo = {
   /** Écho des dunes (débloqué en W06-04) : l'onde de la lanterne devient un écho qui fait monter les dalles de sable
    *  chantant en plateformes, quelques secondes. */
   echo?: boolean;
+  /** Chaleur de la lanterne (débloquée en W07-04) : l'onde de la lanterne réchauffe, fait fondre les murs de glace et dégèle
+   *  les mécanismes de bronze. */
+  heat?: boolean;
   /** Consigne écrite au départ, tant que le panda n'a pas fait dix tuiles (ce que le niveau apporte de nouveau). */
   intro?: string;
   /**
@@ -316,6 +323,43 @@ const CHAIN: LevelInfo[] = [
     intro: 'Tout ce que les dunes t\'ont appris, au crépuscule : une balise avant chaque épreuve' },
   { id: 'w06-20', name: 'La dune du scarabée', world: 6, chapter: 2, slot: 10, build: buildW0620, packs: ['w06', 'mini6'], extra: ['bg_arena_w06'], guardian: true, echo: true,
     intro: 'Quand il gratte le sable, monte sur une corniche haute ; essoufflé, il ne fait plus mal : calme-le avec la lanterne' },
+  // Monde 7, les cimes de givre (chapitre 1), en plein jour. La chaleur de la lanterne est débloquée en W07-04.
+  { id: 'w07-01', name: 'Le col des pingouins', world: 7, slot: 1, build: buildW0701, packs: ['w07'], link: true, aurora: true,
+    intro: 'Le pingouin-luge se penche, puis file à plat ventre droit devant : saute par-dessus quand il s\'arrête' },
+  { id: 'w07-02', name: 'Les ponts de neige', world: 7, slot: 2, build: buildW0702, packs: ['w07'], link: true, aurora: true,
+    intro: 'Le pont de neige cède sous ton poids : traverse-le sans t\'arrêter' },
+  { id: 'w07-03', name: 'La glace qui glisse', world: 7, slot: 3, build: buildW0703, packs: ['w07'], link: true, aurora: true,
+    intro: 'Sur la glace, tu glisses longtemps avant de t\'arrêter : freine tôt' },
+  { id: 'w07-04', name: 'La chaleur de la lanterne', world: 7, slot: 4, build: buildW0704, packs: ['w07'], link: true, aurora: true, heat: true,
+    intro: 'Chaleur de la lanterne : son onde fait désormais fondre les murs de glace qui barrent le chemin' },
+  { id: 'w07-05', name: 'L\'avalanche annoncée', world: 7, slot: 5, build: buildW0705, packs: ['w07'], link: true, aurora: true, heat: true,
+    intro: 'Quand le tas de neige tremble, accroupis-toi (Bas) : l\'avalanche ne te pousse plus' },
+  { id: 'w07-06', name: 'Le mécanisme gelé', world: 7, slot: 6, build: buildW0706, packs: ['w07'], link: true, aurora: true, heat: true,
+    intro: 'Le mécanisme de bronze est gelé : réchauffe-le avec la lanterne, il met la corniche en marche' },
+  { id: 'w07-07', name: 'Le chemin de givre', world: 7, slot: 7, build: buildW0707, packs: ['w07'], link: true, aurora: true, heat: true,
+    intro: 'Le chemin ne paraît qu\'à la lumière : relance la lanterne de dalle en dalle' },
+  { id: 'w07-08', name: 'Les murs de glace', world: 7, slot: 8, build: buildW0708, packs: ['w07'], link: true, aurora: true, heat: true },
+  { id: 'w07-09', name: 'Le sommet des vents', world: 7, slot: 9, build: buildW0709, packs: ['w07'], link: true, aurora: true, heat: true,
+    everyChallenge: true,
+    intro: 'Tout ce que les cimes t\'ont appris : une balise avant chaque épreuve' },
+  { id: 'w07-10', name: 'Le repos de Givrelune', world: 7, slot: 10, build: buildW0710, packs: ['w07', 'boss7'], guardian: true, heat: true,
+    intro: 'Esquive ses gestes ; quand Givrelune se tasse, dégèle un nid avec la chaleur de la lanterne' },
+  // Monde 7, chapitre 2 : les cimes au crépuscule.
+  { id: 'w07-11', name: 'Les phoques du soir', world: 7, chapter: 2, slot: 1, build: buildW0711, packs: ['w07'], link: true, aurora: true, heat: true,
+    intro: 'Le phoque de givre rampe sur la neige : saute par-dessus' },
+  { id: 'w07-12', name: 'Les flocons du couchant', world: 7, chapter: 2, slot: 2, build: buildW0712, packs: ['w07'], link: true, aurora: true, heat: true,
+    intro: 'Le flocon tournoyant traverse à hauteur de tête : accroupis-toi (Bas), ou calme-le avec la lanterne' },
+  { id: 'w07-13', name: 'La cordée du soir', world: 7, chapter: 2, slot: 3, build: buildW0713, packs: ['w07'], link: true, aurora: true, heat: true },
+  { id: 'w07-14', name: 'Le vent du soir', world: 7, chapter: 2, slot: 4, build: buildW0714, packs: ['w07'], link: true, aurora: true, heat: true },
+  { id: 'w07-15', name: 'La chaleur du couchant', world: 7, chapter: 2, slot: 5, build: buildW0715, packs: ['w07'], link: true, aurora: true, heat: true },
+  { id: 'w07-16', name: 'Le chemin des braises', world: 7, chapter: 2, slot: 6, build: buildW0716, packs: ['w07'], link: true, aurora: true, heat: true },
+  { id: 'w07-17', name: 'Les cimes grondantes', world: 7, chapter: 2, slot: 7, build: buildW0717, packs: ['w07'], link: true, aurora: true, heat: true },
+  { id: 'w07-18', name: 'Les neiges mêlées', world: 7, chapter: 2, slot: 8, build: buildW0718, packs: ['w07'], link: true, aurora: true, heat: true },
+  { id: 'w07-19', name: 'Le dernier soir des cimes', world: 7, chapter: 2, slot: 9, build: buildW0719, packs: ['w07'], link: true, aurora: true, heat: true,
+    everyChallenge: true,
+    intro: 'Tout ce que les cimes t\'ont appris, au crépuscule : une balise avant chaque épreuve' },
+  { id: 'w07-20', name: 'Le col du bouquetin', world: 7, chapter: 2, slot: 10, build: buildW0720, packs: ['w07', 'mini7'], extra: ['bg_arena_w07'], guardian: true, heat: true,
+    intro: 'Quand il racle la neige, monte sur une corniche haute ; essoufflé, il ne fait plus mal : calme-le avec la lanterne' },
 ];
 
 /** La chaîne des niveaux, balises espacées par une seule règle (`checkpoints.ts`). */
@@ -334,8 +378,8 @@ export const WORLDS = [
   { n: 4, name: 'Îles-nuages', map: 'map_w04' },
   { n: 5, name: 'Marais lunaire', map: 'map_w05' },
   { n: 6, name: 'Dunes chantantes', map: 'map_w06' },
-  // Mondes 7 à 10 : leurs cartes (C13 à C16) sont prêtes, leurs niveaux pas encore.
   { n: 7, name: 'Cimes de givre', map: 'map_w07' },
+  // Mondes 8 à 10 : leurs cartes (C14 à C16) sont prêtes, leurs niveaux pas encore.
   { n: 8, name: 'Lagune des coraux', map: 'map_w08' },
   { n: 9, name: 'Forges endormies', map: 'map_w09' },
   { n: 10, name: 'Sanctuaire des lanternes perdues', map: 'map_w10' },
