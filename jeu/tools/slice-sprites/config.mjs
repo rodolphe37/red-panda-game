@@ -778,3 +778,122 @@ SHEETS.push(
   { key: 'louse', src: EN61A, out: 'characters/enemies/louse', pick: [1, 5, 6, 7, 8, 9], cell: [180, 150], anchor: 'feet', groundY: 146, minArea: 8000, alphaFloor: 24, scale: 0.667, meta: { fps: 8, loop: false } },
   { key: 'louse_walk', src: EN61B, out: 'characters/enemies/louse_walk', cell: [180, 150], anchor: 'feet', groundY: 146, minArea: 8000, alphaFloor: 24, scale: 0.445, meta: { fps: 8, loop: true } },
 );
+
+// ── Monde 5 : marais lunaire (W05-01 à W05-10, guide § 12.40). Tout est dans le lot `w05`, chargé à l'entrée des niveaux
+// du monde ; Sélunacre (G05) dans le lot `boss5`. Les verts vifs du générateur (mousse, feuilles, joncs) sont refroidis
+// vers le vert d'eau du marais (`MOSS` : chaque teinte se rapproche de 150°, saturation réduite), le même réglage pour
+// toutes les pièces, pour qu'elles s'accordent entre elles et avec le fond bleu nuit.
+/** Lune du ciel du marais (W05-13, couche 1, 1672 × 941) : disque de 130 px de rayon ; effacée, halo compris, sur 210 px, en fondu jusqu'à 250. */
+const MOON = { cx: 494, cy: 232, r: 210, feather: 40 };
+const MOSS = [{ hue: [52, 172], sat: [0.18, 1], pull: [160, 0.6], satMul: 0.62, valMul: 0.92 }];
+const W5T = OB + 'W05-01_terrain-marais-lunaire_6_v2_mousse-a-refroidir.png';
+const W5P = OB + 'W05-02-11_plateformes-architecture_12_v2.png';
+const W5M = OB + 'W05-06_mecanismes_12_v2_voile-a-couper.png';
+const W5Q = OB + 'W05-07_plateformes-lumineuses-marais_10_v2_fond-noir.png';
+const EN17A = EN + 'EN17-A_grenouille-nacre_face-profil-attente-apaisement_10_v3.png', EN17B = EN + 'EN17-B_grenouille-nacre_saut_6_v3.png';
+const EN18A = EN + 'EN18-A_mite-lunaire_face-profil-attente-apaisement_10_v3_voile-a-couper.png', EN18B = EN + 'EN18-B_mite-lunaire_vol_6_v3.png';
+const EN19A = EN + 'EN19-A_roseau-marcheur_face-profil-attente-apaisement_10_v3.png', EN19B = EN + 'EN19-B_roseau-marcheur_marche_6_v3_decouper-par-forme.png';
+const EN20A = EN + 'EN20-A_lueur-profondeurs_face-profil-attente-apaisement_10_v3_voile-a-couper.png', EN20B = EN + 'EN20-B_lueur-profondeurs_nage_6_v3.png';
+const MARSHQ = { blackKey: { gain: 4, floor: 8 }, anchor: 'grid', scale: 1.1, cell: [300, 112], minArea: 6, alphaMin: 12 };
+const w5 = 'worlds/w05/', W5 = { pack: 'w05' };
+const marsh = (sheet) => ({ ...sheet, pack: 'w05' });
+SHEETS.push(
+  // Le panda lève sa lanterne vers la lune (PL22) : joué à la place de l'onde ordinaire une fois la lumière lunaire acquise.
+  panda('panda_moon', PL + 'PL22_leve-lanterne_6_v3_src.png', 14, false, W5),
+  // Ennemis du marais : chacun a le comportement d'un ennemi des grottes ou du village, dans les mêmes cases que lui.
+  // Grenouille de nacre (EN17) = éclatillon (elle se ramasse, puis bondit en arc vers le panda) ; mite lunaire (EN18) =
+  // luciole d'ombre (elle traverse son couloir d'un trait) ; roseau marcheur (EN19) = scarabée de cuivre (il patrouille
+  // sur la berge) ; lueur des profondeurs (EN20) = taupe de géode (sous la vase, seul son lumignon dépasse ; elle émerge
+  // sous le panda). Planches A : 0 face, 1 profil, 2–5 attente, 6–9 apaisement (la lueur s'arrête au 9e dessin : le 10e,
+  // hors fiche, n'est pas pris). Planche B du saut de la grenouille : 0 assise, 1–2 elle se ramasse, 3 en l'air, 4 elle
+  // retombe, 5 assise ; `frog_hop` en garde 0, 2, 3, 4 (les images de `eclat_hop`).
+  ...[
+    { key: 'frog_idle', src: EN17A, out: 'characters/enemies/frog_idle', pick: [2, 3, 4, 5], cell: [200, 176], anchor: 'feet', groundY: 170, minArea: 8000, scale: 0.5, meta: { fps: 6, loop: true } },
+    { key: 'frog_shelter', src: EN17A, out: 'characters/enemies/frog_shelter', pick: [6, 7, 8, 9], cell: [200, 176], anchor: 'feet', groundY: 170, minArea: 8000, scale: 0.5, meta: { fps: 8, loop: false } },
+    { key: 'frog_hop', src: EN17B, out: 'characters/enemies/frog_hop', pick: [0, 2, 3, 4], cell: [200, 176], anchor: 'feet', groundY: 170, minArea: 8000, scale: 0.49, meta: { fps: 10, loop: false } },
+    ...enemy('moth', EN18A, EN18B, [240, 210], 0.62, 0.55, 12, { alignX: 'feet', ...VEIL }, VEIL),
+    ...enemy('reed', EN19A, EN19B, [200, 210], 0.62, 0.32, 12),
+    { key: 'angler_idle', src: EN20A, out: 'characters/enemies/angler_idle', pick: [2, 3, 4, 5], cell: [264, 190], anchor: 'feet', groundY: 184, minArea: 8000, alphaFloor: 40, scale: 0.6, meta: { fps: 6, loop: true } },
+    { key: 'angler_shelter', src: EN20A, out: 'characters/enemies/angler_shelter', pick: [6, 7, 8], cell: [264, 190], anchor: 'feet', groundY: 184, minArea: 8000, alphaFloor: 40, scale: 0.6, meta: { fps: 6, loop: false } },
+    { key: 'angler_move', src: EN20B, out: 'characters/enemies/angler_move', cell: [264, 190], anchor: 'feet', groundY: 184, minArea: 8000, scale: 0.6, meta: { fps: 10, loop: true } },
+  ].map(marsh),
+  // Décor : grands éléments (saule argenté, cyprès, roseaux, arbre mort, rocher de nacre, joncs ; l'eau peinte au pied du
+  // cyprès est coupée : le jeu pose ses propres eaux), petits (nénuphars, joncs, touffe, fleur, clochette, souche,
+  // champignon, pierre moussue, galet), architecture (arche, pilier de galets, passerelle, saule creux, muret, stèle),
+  // pièces de la ligne 1 (motte, rondin, souche creuse), avant-plan (branche, racine, souche, joncs, feuille).
+  marsh({ key: 'mr_big', src: OB + 'W05-03_grands-decors_6_v2_eau-du-cypres-a-couper.png', out: w5 + 'big', cell: [600, 520], anchor: 'feet', groundY: 514, minArea: 8000, alphaFloor: 40, scale: 1, recolor: MOSS,
+    erase: [[470, 548, 830, 600]], eraseHueIn: [[470, 495, 830, 548, 150, 230]], meta: {} }),
+  marsh({ key: 'mr_item', src: OB + 'W05-04_petits-decors_10_v2_voile-a-couper.png', out: w5 + 'item', cell: [320, 320], anchor: 'feet', groundY: 316, minArea: 8000, alphaFloor: 40, scale: 0.66, recolor: MOSS, meta: {} }),
+  marsh({ key: 'mr_arch', src: W5P, out: w5 + 'arch', pick: [6, 7, 8, 9, 10, 11], cell: [320, 300], anchor: 'feet', groundY: 294, minArea: 8000, scale: 0.95, recolor: MOSS, meta: {} }),
+  marsh({ key: 'mr_prop', src: W5P, out: w5 + 'prop', pick: [0, 1, 4], cell: [270, 190], anchor: 'feet', groundY: 186, minArea: 8000, scale: 1, recolor: MOSS, meta: {} }),
+  marsh({ key: 'mr_fg', src: OB + 'W05-14_avant-plan-silhouettes_5_v3_voile-a-couper.png', out: w5 + 'fg', cell: [500, 450], anchor: 'center', minArea: 8000, alphaFloor: 40, scale: 0.6, recolor: MOSS, meta: {} }),
+  // Pont de reflets (kind 0 dalle de nacre, 1 ponton) : il prend corps quand le miroir lunaire résonne.
+  marsh({ key: 'mr_bridge', src: W5P, out: w5 + 'bridge', cell: [360, 120], padX: 4, pick: [3, 5], anchor: 'top', topY: 4, minArea: 8000, scale: 1, recolor: MOSS, meta: {} }),
+  // Miroir lunaire (O24) : 0 terne, 1 reflet, 2 il brille ; c'est le prisme du marais (l'onde le fait résonner).
+  marsh({ key: 'mr_mirror', src: OB + 'O24_miroir-lunaire_3_v3.png', out: w5 + 'mirror', cell: [260, 350], anchor: 'feet', groundY: 346, minArea: 20000, scale: 0.5, recolor: MOSS, meta: {} }),
+  // Mécanismes (W05-06) : pierre-reflet (0 terne, 1 reflet, 2 brillante), relais du marais ; ponton qui s'enfonce
+  // (0 droit, 1 il penche, 2 il s'enfonce), planche fragile du marais ; socle de lanterne (0 vide, 1 lanterne éteinte,
+  // 2 allumée), ceux de l'arène de Sélunacre. Voile du fond coupé.
+  marsh({ key: 'mr_relay', src: W5M, out: w5 + 'relay', pick: [3, 4, 5], cell: [176, 240], anchor: 'feet', groundY: 236, minArea: 20000, alphaFloor: 40, scale: 0.55, recolor: MOSS, meta: {} }),
+  marsh({ key: 'mr_ponton', src: W5M, out: w5 + 'ponton', cells: [[15, 640, 410, 232], [425, 640, 410, 232], [833, 640, 410, 232]], anchor: 'grid', cell: [287, 163], scale: 0.7, alphaFloor: 40, minArea: 6, recolor: MOSS, meta: {} }),
+  marsh({ key: 'mr_socle', src: W5M, out: w5 + 'socle', pick: [9, 10, 11], cell: [160, 215], anchor: 'feet', groundY: 211, minArea: 20000, alphaFloor: 40, scale: 0.6, recolor: MOSS, meta: {} }),
+  // Nénuphar mobile (P18) : quatre feuilles qui tanguent ; plateformes mobiles du marais (le jeu en change l'échelle).
+  marsh({ key: 'mr_lily', src: OB + 'P18_nenuphar-mobile_4_v3_voile-a-couper.png', out: w5 + 'lily', cell: [200, 90], anchor: 'feet', groundY: 86, minArea: 20000, alphaFloor: 40, scale: 0.4, recolor: MOSS, meta: { fps: 4, loop: true } }),
+  // Ombre bloquante (P19) : 0 dense, 1 traversée de lumière, 2 dissipée (des volutes) ; la lumière lunaire la dissipe.
+  marsh({ key: 'mr_gloom', src: OB + 'P19_ombre-bloquante_3_v3_voile-a-couper.png', out: w5 + 'gloom', cells: [[176, 0, 500, 724], [830, 0, 500, 724], [1488, 0, 500, 724]], anchor: 'grid', cell: [250, 362], scale: 0.5, minArea: 6, alphaMin: 12, meta: { fps: 8, loop: false } }),
+  // Blocs propres au marais (W05-18) : passage secret (0 normal, 1 joints de nacre, 2 ouvert) et bloc cassable (0 intact,
+  // 1 fissuré, 2 éboulé ; 3–5 débris).
+  marsh({ key: 'mr_secret', src: OB + 'W05-18_bloc-passage-secret_3_v3.png', out: w5 + 'secret', cell: [208, 208], anchor: 'center', minArea: 20000, scale: 0.4, recolor: MOSS, meta: {} }),
+  marsh({ key: 'mr_breakable', src: OB + 'W05-18_bloc-cassable_9_v2.png', out: w5 + 'breakable', cell: [192, 192], anchor: 'center', minArea: 5000, scale: 0.46, recolor: MOSS, meta: {} }),
+  // Plateformes lumineuses (W05-07, fond noir) : 6 images d'allumage (pas de 271 px), 4 d'extinction dessinées un peu plus
+  // grandes (pas de 360 px), ramenées à la taille de la première ligne ; la dalle est au milieu de chaque case.
+  marsh({ key: 'mr_lumi_on', src: W5Q, out: w5 + 'lumi_on', crop: { left: 18, top: 270, width: 1628, height: 100 }, grid: [6, 1], cellCut: true, feather: 8, ...MARSHQ, meta: { fps: 12, loop: false } }),
+  marsh({ key: 'mr_lumi_off', src: W5Q, out: w5 + 'lumi_off', crop: { left: 117, top: 567, width: 1440, height: 100 }, grid: [4, 1], cellCut: true, feather: 8, ...MARSHQ, cell: [370, 112], scale: 1.1 * 236 / 255, meta: { fps: 10, loop: false } }),
+  // Lumière lunaire (FX23, fond noir) : un anneau qui s'élargit et s'efface. Le vert du générateur est passé au bleu
+  // argenté de la lune.
+  marsh({ key: 'fx_moon', src: OB + 'FX23_lumiere-lunaire_6_v3_fond-noir.png', out: w5 + 'moon', crop: { left: 0, top: 140, width: 2172, height: 444 }, grid: [6, 1], cellCut: true, feather: 6, blackKey: { gain: 1.6, floor: 6 }, anchor: 'grid', cell: [181, 222], scale: 0.5, minArea: 6, alphaMin: 12,
+    recolor: [{ hue: [0, 360], sat: [0.05, 1], to: 205, satMul: 0.5 }], meta: { fps: 14, loop: false } }),
+);
+IMAGES.push(
+  // Sol du marais : mousse refroidie sur vase sombre et galets. Bande prise dans la bande répétable (sans la touffe ni les
+  // perles du milieu), à l'échelle 0,6 ; les embouts sont les extrémités arrondies de la ligne 1, au bord intérieur fondu.
+  { key: 'mr_ground_top', src: W5T, crop: { left: 525, top: 150, width: 175, height: 160 }, alphaFloor: 40, recolor: MOSS, tileX: 0.15, height: 96, out: w5 + 'ground_top', pack: 'w05' },
+  { key: 'mr_ground_fill', src: W5T, crop: { left: 92, top: 597, width: 356, height: 324 }, recolor: MOSS, tileX: 0.2, tileY: 0.2, height: 192, out: w5 + 'ground_fill', pack: 'w05' },
+  { key: 'mr_ground_cap_l', src: W5T, crop: { left: 27, top: 150, width: 190, height: 280 }, alphaFloor: 40, recolor: MOSS, fadeInner: { side: 'right', width: 0.3 }, height: 168, out: w5 + 'ground_cap_l', pack: 'w05' },
+  { key: 'mr_ground_cap_r', src: W5T, crop: { left: 1318, top: 150, width: 190, height: 280 }, alphaFloor: 40, recolor: MOSS, fadeInner: { side: 'left', width: 0.3 }, height: 168, out: w5 + 'ground_cap_r', pack: 'w05' },
+  { key: 'mr_ground_under', src: W5T, crop: { left: 525, top: 362, width: 175, height: 70 }, alphaFloor: 40, recolor: MOSS, tileX: 0.15, height: 42, out: w5 + 'ground_under', pack: 'w05' },
+  // Plateforme fine : le ponton de planches de la ligne 1, coupé à ses joints : bouts arrondis, planche du milieu répétée.
+  { key: 'mr_plank_mid', src: W5P, crop: { left: 1434, top: 257, width: 101, height: 71 }, alphaFloor: 40, recolor: MOSS, height: 54, out: w5 + 'plank_mid', pack: 'w05' },
+  { key: 'mr_plank_l', src: W5P, crop: { left: 1306, top: 257, width: 50, height: 71 }, alphaFloor: 40, recolor: MOSS, height: 54, out: w5 + 'plank_l', pack: 'w05' },
+  { key: 'mr_plank_r', src: W5P, crop: { left: 1610, top: 257, width: 49, height: 71 }, alphaFloor: 40, recolor: MOSS, height: 54, out: w5 + 'plank_r', pack: 'w05' },
+  { key: 'mr_portal_frame', src: OB + 'W05-12_portail-marais_cadre_v2.png', recolor: MOSS, height: 360, out: w5 + 'portal_frame', pack: 'w05' },
+  // Ciel sans sa lune (elle se serait répétée avec le ciel : deux lunes sur un écran large), et la lune seule, posée une
+  // fois par le jeu, en addition, à sa place sur l'écran (`ThemeArt.moon`).
+  { key: 'mr_bg_sky', src: OB + 'W05-13_couche1-sky_v2.png', heal: MOON, tileX: 0.15, height: 1080, jpg: true, out: w5 + 'bg_sky', pack: 'w05' },
+  { key: 'mr_moon', src: OB + 'W05-13_couche1-sky_v2.png', heal: MOON, healDiff: true, height: Math.round((2 * (MOON.r + MOON.feather) + 1) * 1080 / 941), jpg: true, out: w5 + 'moon_disc', pack: 'w05' },
+  { key: 'mr_bg_far', src: OB + 'W05-13_couche2-far_v2.png', tileX: 0.12, height: 1080, out: w5 + 'bg_far', pack: 'w05' },
+  { key: 'mr_bg_midfar', src: OB + 'W05-13_couche3-mid-far_v2_voile-a-couper.png', alphaFloor: 40, tileX: 0.12, height: 1080, out: w5 + 'bg_midfar', pack: 'w05' },
+  { key: 'mr_bg_midnear', src: OB + 'W05-13_couche4-mid-near_deux-saules_v2.png', tileX: 0.12, height: 1080, out: w5 + 'bg_midnear', pack: 'w05' },
+);
+
+// Sélunacre (G05), gardienne du marais lunaire, lot `boss5`. Elle reste au sol : chaque planche est calée sur ses pieds,
+// l'échelle ramène chaque planche à la longueur de l'attente (B : 350 px). Plongeon (E) découpé par forme : la grenouille
+// en l'air déborde sur la case voisine. Avertissement (D) dessiné bien plus grand. Portrait (J) pour la fin et le carnet.
+const selu = (key, src, scale, fps, loop = false, extra = {}) => ({
+  key, src: EN + src, out: 'characters/guardians/' + key, cell: [440, 420], anchor: 'feet', groundY: 412,
+  minArea: 20000, scale, pack: 'boss5', meta: { fps, loop }, ...extra,
+});
+SHEETS.push(
+  selu('selu_idle', 'G05-B_selunacre_attente_6_v3.png', 1, 6, true),
+  selu('selu_walk', 'G05-C_selunacre_marche_8_v3.png', 350 / 260, 10, true),
+  selu('selu_warn', 'G05-D_selunacre_avertissement_4_v3.png', 0.69, 6),
+  selu('selu_dive', 'G05-E_selunacre_plongeon_6_v3_decouper-par-forme.png', 1, 10),
+  selu('selu_creep', 'G05-F_selunacre_ombre-qui-rampe_6_v3.png', 1, 8),
+  selu('selu_mist', 'G05-G_selunacre_brume_6_v3.png', 1, 7),
+  selu('selu_recover', 'G05-H_selunacre_recuperation_4_v3.png', 0.7, 5),
+  selu('selu_appease', 'G05-I_selunacre_apaisement_6_v3.png', 0.98, 5),
+);
+IMAGES.push(
+  { key: 'selu_portrait', src: EN + 'G05-J_selunacre_portrait_v3.png', trim: 40, height: 420, pack: 'dom', out: 'shared/ui/selu_portrait' },
+  { key: 'bg_arena_w05', src: OB + 'W05-15_arene-selunacre_v3.png', height: 1080, jpg: true, pack: 'boss5', out: 'worlds/w05/bg_arena' },
+);

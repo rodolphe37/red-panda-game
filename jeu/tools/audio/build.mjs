@@ -74,6 +74,9 @@ export const MUSIC = {
   // Îles-nuages : « Unbound space » au chapitre 1, « The sun awoke » au crépuscule (chapitre 2).
   music_w04: 'musique/au02_w04_unbound-space.wav',
   music_w04_dusk: 'musique/au02_w04_alt_the-sun-awoke.wav',
+  // Marais lunaire : « Moody » (Sara Garrard, crédit obligatoire) au chapitre 1. « Midnight drift », l'autre morceau
+  // prévu, n'est qu'une nappe continue (volume qui ne varie que de 0,65 dB) : écarté.
+  music_w05: 'musique/au02_w05_alt_moody.wav',
 };
 
 const ff = (args) => spawnSync('ffmpeg', ['-hide_banner', '-nostdin', ...args], { encoding: 'utf8' });

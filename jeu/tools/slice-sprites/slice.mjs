@@ -97,6 +97,30 @@ function rectPoses(img, cells, trim) {
 /** Largeur maximale d'une texture sur mobile : au-delà, les images passent sur plusieurs lignes. */
 const MAX_TEX = 4096;
 
+/** Retouches de teinte (HSV) faites avant le découpage, pour les planches comme pour les images simples. */
+function hsvRetouch(data, sheet) {
+  if (!sheet.eraseHue && !sheet.recolor) return;
+  const inHue = (h, [h0, h1]) => (h0 <= h1 ? h >= h0 && h <= h1 : h >= h0 || h <= h1);
+  for (let k = 0; k < data.length; k += 4) {
+    if (data[k + 3] === 0) continue;
+    const r = data[k], g = data[k + 1], b = data[k + 2];
+    const mx = Math.max(r, g, b), mn = Math.min(r, g, b), d = mx - mn;
+    if (!d) continue;
+    let h = mx === r ? ((g - b) / d) % 6 : mx === g ? (b - r) / d + 2 : (r - g) / d + 4;
+    h = (h * 60 + 360) % 360;
+    const sat = d / mx, val = mx / 255;
+    if (sheet.eraseHue && sat > 0.2 && inHue(h, sheet.eraseHue)) { data[k + 3] = 0; continue; }
+    for (const rc of sheet.recolor ?? []) {
+      if (!inHue(h, rc.hue) || sat < (rc.sat?.[0] ?? 0.2) || sat > (rc.sat?.[1] ?? 1) || val < (rc.val?.[0] ?? 0) || val > (rc.val?.[1] ?? 1)) continue;
+      const s2 = Math.min(1, sat * (rc.satMul ?? 1)), v2 = Math.min(1, val * (rc.valMul ?? 1));
+      const c = v2 * s2, hh = (rc.pull ? h + (rc.pull[0] - h) * rc.pull[1] : rc.shift !== undefined ? (h + rc.shift + 360) % 360 : rc.to) / 60, x = c * (1 - Math.abs(hh % 2 - 1)), m = v2 - c;
+      const [r1, g1, b1] = hh < 1 ? [c, x, 0] : hh < 2 ? [x, c, 0] : hh < 3 ? [0, c, x] : hh < 4 ? [0, x, c] : hh < 5 ? [x, 0, c] : [c, 0, x];
+      data[k] = Math.round((r1 + m) * 255); data[k + 1] = Math.round((g1 + m) * 255); data[k + 2] = Math.round((b1 + m) * 255);
+      break;
+    }
+  }
+}
+
 async function sliceSheet(sheet) {
   const file = path.join(REF_DIR, sheet.src);
   const img = await loadRGBA(file, sheet.crop);
@@ -146,33 +170,24 @@ async function sliceSheet(sheet) {
   // que son morceau de plafond). `recolor` : fait tourner la teinte d'une plage vers `to`, en gardant clair et ombre
   // (cristal turquoise passé au framboise des dangers), avec saturation et clarté multipliées au besoin. Avec `shift` au
   // lieu de `to`, la teinte tourne de tant de degrés et garde ses nuances (une planche plus jaune remise au vert des autres).
-  if (sheet.eraseHue || sheet.recolor) {
-    const inHue = (h, [h0, h1]) => (h0 <= h1 ? h >= h0 && h <= h1 : h >= h0 || h <= h1);
-    for (let k = 0; k < img.data.length; k += 4) {
-      if (img.data[k + 3] === 0) continue;
-      const r = img.data[k], g = img.data[k + 1], b = img.data[k + 2];
-      const mx = Math.max(r, g, b), mn = Math.min(r, g, b), d = mx - mn;
-      if (!d) continue;
-      let h = mx === r ? ((g - b) / d) % 6 : mx === g ? (b - r) / d + 2 : (r - g) / d + 4;
-      h = (h * 60 + 360) % 360;
-      const sat = d / mx, val = mx / 255;
-      if (sheet.eraseHue && sat > 0.2 && inHue(h, sheet.eraseHue)) { img.data[k + 3] = 0; continue; }
-      for (const rc of sheet.recolor ?? []) {
-        if (!inHue(h, rc.hue) || sat < (rc.sat?.[0] ?? 0.2) || sat > (rc.sat?.[1] ?? 1) || val < (rc.val?.[0] ?? 0) || val > (rc.val?.[1] ?? 1)) continue;
-        const s2 = Math.min(1, sat * (rc.satMul ?? 1)), v2 = Math.min(1, val * (rc.valMul ?? 1));
-        const c = v2 * s2, hh = (rc.shift !== undefined ? (h + rc.shift + 360) % 360 : rc.to) / 60, x = c * (1 - Math.abs(hh % 2 - 1)), m = v2 - c;
-        const [r1, g1, b1] = hh < 1 ? [c, x, 0] : hh < 2 ? [x, c, 0] : hh < 3 ? [0, c, x] : hh < 4 ? [0, x, c] : hh < 5 ? [x, 0, c] : [c, 0, x];
-        img.data[k] = Math.round((r1 + m) * 255); img.data[k + 1] = Math.round((g1 + m) * 255); img.data[k + 2] = Math.round((b1 + m) * 255);
-        break;
-      }
-    }
-  }
+  // Avec `pull` [teinte, part], chaque teinte se rapproche d'autant de celle-là : les nuances se resserrent sans saut.
+  hsvRetouch(img.data, sheet);
   // Zones à effacer avant le découpage (signes peints par le générateur, ex. surprise de l'escargot).
   // Effacement des seuls pixels chauds (écorce, bois) d'une zone : les lianes vertes qui passent devant restent.
   for (const [x0, y0, x1, y1] of sheet.eraseWarm ?? []) {
     for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) {
       const k = (y * img.width + x) * 4;
       if (img.data[k] > img.data[k + 1] + 6) img.data[k + 3] = 0;
+    }
+  }
+  // Effacement des seuls pixels d'une plage de teinte dans une zone (l'eau peinte au pied d'un arbre, pas l'arbre).
+  for (const [x0, y0, x1, y1, h0, h1] of sheet.eraseHueIn ?? []) {
+    for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) {
+      const k = (y * img.width + x) * 4, r = img.data[k], g = img.data[k + 1], b = img.data[k + 2];
+      const mx = Math.max(r, g, b), d = mx - Math.min(r, g, b);
+      if (!d) continue;
+      const h = ((mx === r ? ((g - b) / d) % 6 : mx === g ? (b - r) / d + 2 : (r - g) / d + 4) * 60 + 360) % 360;
+      if (h >= h0 && h <= h1) img.data[k + 3] = 0;
     }
   }
   for (const [x0, y0, x1, y1] of sheet.erase ?? []) {
@@ -321,7 +336,45 @@ async function processImage(im) {
     // Supprime le voile lumineux autour des pièces de terrain.
     if (data[i] < im.alphaFloor) data[i] = 0;
   }
+  hsvRetouch(data, im);
   let w = info.width, h = info.height;
+  // `heal` (0.72.0, ciel du marais) : un disque (la lune et son halo) est effacé du ciel, chaque ligne refaite d'un bord
+  // à l'autre du disque, en fondu sur `feather` px ; le ciel se répète alors sans deux lunes. Avec `healDiff`, l'image
+  // garde au contraire ce que la réparation a retiré (la lune seule, sur du noir), dans le carré du disque : le jeu la
+  // pose une fois, en addition, sur le ciel réparé.
+  if (im.heal) {
+    const { cx, cy, r, feather } = im.heal, R = r + feather, healed = Buffer.from(data);
+    const sample = (x, y) => {
+      const out = [0, 0, 0];
+      for (let d = -2; d <= 2; d++) {
+        const k = (y * w + Math.min(w - 1, Math.max(0, x + d))) * 4;
+        for (let c = 0; c < 3; c++) out[c] += data[k + c] / 5;
+      }
+      return out;
+    };
+    for (let y = Math.max(0, cy - R); y <= Math.min(h - 1, cy + R); y++) {
+      const half = Math.sqrt(Math.max(0, R * R - (y - cy) ** 2));
+      const xa = Math.round(cx - half - 3), xb = Math.round(cx + half + 3), A = sample(xa, y), B = sample(xb, y);
+      for (let x = Math.max(0, xa); x <= Math.min(w - 1, xb); x++) {
+        const d = Math.hypot(x - cx, y - cy);
+        if (d > R) continue;
+        const t = (x - xa) / (xb - xa), u = d <= r ? 1 : 1 - (d - r) / feather, k = (y * w + x) * 4;
+        const wgt = u * u * (3 - 2 * u);
+        for (let c = 0; c < 3; c++) healed[k + c] = Math.round(data[k + c] * (1 - wgt) + (A[c] * (1 - t) + B[c] * t) * wgt);
+      }
+    }
+    if (im.healDiff) {
+      const x0 = cx - R, y0 = cy - R, side = 2 * R + 1, out = Buffer.alloc(side * side * 4);
+      for (let y = 0; y < side; y++) for (let x = 0; x < side; x++) {
+        const sx = x0 + x, sy = y0 + y, o = (y * side + x) * 4;
+        out[o + 3] = 255;
+        if (sx < 0 || sy < 0 || sx >= w || sy >= h) continue;
+        const k = (sy * w + sx) * 4;
+        for (let c = 0; c < 3; c++) out[o + c] = Math.max(0, data[k + c] - healed[k + c]);
+      }
+      data = out; w = side; h = side;
+    } else data = healed;
+  }
   // `trim` (opacité) : l'image est resserrée sur son dessin, à `trimPad` px près (4 par défaut) : un portrait posé contre
   // une fenêtre la touche, sans bande vide entre les deux.
   if (im.trim) {

@@ -51,6 +51,8 @@ import { buildW0410 } from './w04-10';
 import { buildW0420 } from './w04-20';
 import { buildW0411, buildW0412, buildW0413, buildW0414, buildW0415, buildW0416, buildW0417, buildW0418, buildW0419 } from './w04c2';
 import { buildW0401, buildW0402, buildW0403, buildW0404, buildW0405, buildW0406, buildW0407, buildW0408, buildW0409 } from './w04';
+import { buildW0510 } from './w05-10';
+import { buildW0501, buildW0502, buildW0503, buildW0504, buildW0505, buildW0506, buildW0507, buildW0508, buildW0509 } from './w05';
 import { buildW0312, buildW0313, buildW0314, buildW0316, buildW0317, buildW0318 } from './generated/w03';
 import { buildTraining, TRAINING_ID } from './training';
 import { placeLice } from './lice';
@@ -62,7 +64,7 @@ import type { WeatherId } from '../weather';
 export type LevelInfo = {
   id: string;
   name: string;
-  /** Monde : 1 forêt, 2 grottes de cristal, 3 village perché, 4 îles-nuages. */
+  /** Monde : 1 forêt, 2 grottes de cristal, 3 village perché, 4 îles-nuages, 5 marais lunaire. */
   world: number;
   /** Emplacement sur la carte de son chapitre : 1 à 10. */
   slot: number;
@@ -80,6 +82,9 @@ export type LevelInfo = {
   link?: boolean;
   /** Souffle des aurores (débloqué en W04-04) : l'onde de la lanterne éveille les socles, dont le courant porte le panda. */
   aurora?: boolean;
+  /** Lumière lunaire (débloquée en W05-04) : l'onde de la lanterne devient la lumière de la lune, qui dissipe les ombres
+   *  bloquantes (P19). */
+  moon?: boolean;
   /** Consigne écrite au départ, tant que le panda n'a pas fait dix tuiles (ce que le niveau apporte de nouveau). */
   intro?: string;
   /**
@@ -228,6 +233,27 @@ const CHAIN: LevelInfo[] = [
     intro: 'Tout ce que les îles-nuages t\'ont appris, au crépuscule : une balise avant chaque épreuve' },
   { id: 'w04-20', name: 'Le nid de la grande méduse', world: 4, chapter: 2, slot: 10, build: buildW0420, packs: ['w04', 'mini4'], extra: ['bg_arena_w04'], guardian: true,
     intro: 'Écarte-toi de la marque où sa pluie va tomber ; épuisée, elle descend : calme-la avec la lanterne' },
+  // Monde 5, le marais lunaire (chapitre 1), la nuit. La lumière lunaire est débloquée en W05-04.
+  { id: 'w05-01', name: 'La berge argentée', world: 5, slot: 1, build: buildW0501, packs: ['w05'], link: true, aurora: true,
+    intro: 'La grenouille de nacre bondit vers toi : attends qu\'elle retombe, puis passe' },
+  { id: 'w05-02', name: 'Les saules de brume', world: 5, slot: 2, build: buildW0502, packs: ['w05'], link: true, aurora: true,
+    intro: 'Les pontons s\'enfoncent sous ton poids : traverse-les sans t\'arrêter' },
+  { id: 'w05-03', name: 'Le miroir des eaux', world: 5, slot: 3, build: buildW0503, packs: ['w05'], link: true, aurora: true,
+    intro: 'La lanterne fait briller le miroir : son reflet tend un pont de nacre sur l\'eau' },
+  { id: 'w05-04', name: 'La lampe de lune', world: 5, slot: 4, build: buildW0504, packs: ['w05'], link: true, aurora: true, moon: true,
+    intro: 'Lumière lunaire : l\'onde de la lanterne dissipe désormais les ombres qui barrent le chemin' },
+  { id: 'w05-05', name: 'Les îlots mouvants', world: 5, slot: 5, build: buildW0505, packs: ['w05'], link: true, aurora: true, moon: true,
+    intro: 'La lueur des profondeurs suit tes pas sous la vase : ne t\'arrête pas au-dessus d\'elle' },
+  { id: 'w05-06', name: 'Le bois des murmures', world: 5, slot: 6, build: buildW0506, packs: ['w05'], link: true, aurora: true, moon: true,
+    intro: 'Le miroir ne s\'éveille que si ses pierres-reflets brillent toutes' },
+  { id: 'w05-07', name: 'Les pierres de nacre', world: 5, slot: 7, build: buildW0507, packs: ['w05'], link: true, aurora: true, moon: true },
+  { id: 'w05-08', name: 'Le chemin invisible', world: 5, slot: 8, build: buildW0508, packs: ['w05'], link: true, aurora: true, moon: true,
+    intro: 'Le chemin ne paraît qu\'à la lumière : relance la lanterne de dalle en dalle' },
+  { id: 'w05-09', name: 'Les cinq lanternes', world: 5, slot: 9, build: buildW0509, packs: ['w05'], link: true, aurora: true, moon: true,
+    everyChallenge: true,
+    intro: 'Tout ce que le marais t\'a appris : une balise avant chaque épreuve' },
+  { id: 'w05-10', name: 'Le repos de Sélunacre', world: 5, slot: 10, build: buildW0510, packs: ['w05', 'boss5'], guardian: true, moon: true,
+    intro: 'Esquive ses gestes ; quand Sélunacre se repose, allume une lanterne de pierre avec la lanterne' },
 ];
 
 /** La chaîne des niveaux, balises espacées par une seule règle (`checkpoints.ts`). */
@@ -244,8 +270,8 @@ export const WORLDS = [
   { n: 2, name: 'Grottes de cristal', map: 'map_w02' },
   { n: 3, name: 'Village perché', map: 'map_w03' },
   { n: 4, name: 'Îles-nuages', map: 'map_w04' },
-  // Mondes 5 à 10 : leurs cartes (C10, C11, C13 à C16) sont prêtes, leurs niveaux pas encore.
   { n: 5, name: 'Marais lunaire', map: 'map_w05' },
+  // Mondes 6 à 10 : leurs cartes (C11, C13 à C16) sont prêtes, leurs niveaux pas encore.
   { n: 6, name: 'Dunes chantantes', map: 'map_w06' },
   { n: 7, name: 'Cimes de givre', map: 'map_w07' },
   { n: 8, name: 'Lagune des coraux', map: 'map_w08' },

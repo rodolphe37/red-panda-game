@@ -63,6 +63,12 @@ export class LevelBuilder {
     return this.add('door', (col + 0.5) * TILE, floorRow * TILE);
   }
 
+  /** Ombre bloquante du marais (P19) : quatre cases au-dessus du sol `floorRow`, barrées jusqu'à la lumière lunaire. */
+  gloom(col: number, floorRow: number) {
+    this.block(col, col, floorRow - 4, floorRow - 1, DOOR);
+    return this.add('gloom', (col + 0.5) * TILE, floorRow * TILE);
+  }
+
   /** Bassin : creusé jusqu'au bas du niveau, rempli jusqu'à 10 u sous la surface du sol. */
   water(c0: number, c1: number, row: number) {
     this.clear(c0, c1, row, this.rows - 1);
@@ -110,6 +116,12 @@ export class LevelBuilder {
           if (rnd() < 0.6) this.decor('cl_big', [0, 1, 2, 3, 5, 0, 1][Math.floor(rnd() * 7)], c + rnd(), y, { layer: 'far', scale: 0.85 + rnd() * 0.3, flip: rnd() < 0.5 });
           else this.decor('cl_arch', [0, 1, 2, 4, 5][Math.floor(rnd() * 5)], c + rnd(), y, { layer: 'far', scale: 0.85 + rnd() * 0.25, flip: rnd() < 0.5 });
           nextTree = c + 7 + rnd() * 6;
+        } else if (this.theme === 'marsh') {
+          // Marais lunaire : saule argenté, cyprès, arbre mort ; ou ses ruines (arche de racines, pilier de galets, saule
+          // creux, muret, stèle à la lune). Jamais le rocher de nacre ni les joncs, posés au premier plan.
+          if (rnd() < 0.6) this.decor('mr_big', [0, 1, 3, 0, 1][Math.floor(rnd() * 5)], c + rnd(), y, { layer: 'far', scale: 0.85 + rnd() * 0.3, flip: rnd() < 0.5 });
+          else this.decor('mr_arch', [0, 1, 3, 4, 5][Math.floor(rnd() * 5)], c + rnd(), y, { layer: 'far', scale: 0.85 + rnd() * 0.25, flip: rnd() < 0.5 });
+          nextTree = c + 7 + rnd() * 6;
         } else if (this.theme === 'village') {
           this.decor('vg_house', Math.floor(rnd() * 5), c + rnd(), y, { layer: 'far', scale: 0.9 + rnd() * 0.25, flip: rnd() < 0.5 });
           nextTree = c + 9 + rnd() * 6;
@@ -135,6 +147,13 @@ export class LevelBuilder {
             const frame = [0, 1, 2, 3, 4, 5, 4, 5, 6, 7, 8, 9][Math.floor(rnd() * 12)];
             const ahead = front && (frame === 4 || frame === 5);
             if (frame < 2 || frame > 5 ? wide : true) this.add('decor', x, y, { sheet: 'cl_item', frame, layer: ahead ? 'front' : 'back', scale: (ahead ? 0.85 : 0.9) + rnd() * 0.3, flip: rnd() < 0.5 });
+          } else if (this.theme === 'marsh') {
+            // Joncs, touffe, fleur de lune, clochette, souche, champignon, pierre moussue, galet ; parfois le rocher de nacre
+            // ou les grands joncs ; un peu de joncs devant.
+            const frame = [2, 3, 3, 4, 5, 6, 7, 8, 9, 2, 3][Math.floor(rnd() * 11)];
+            const ahead = front && (frame === 2 || frame === 3);
+            if (k < 0.1 && wide) this.add('decor', x, y, { sheet: 'mr_big', frame: rnd() < 0.5 ? 4 : 5, layer: 'back', scale: 0.55 + rnd() * 0.2, flip: rnd() < 0.5 });
+            else if (frame === 6 || frame === 8 ? wide : true) this.add('decor', x, y, { sheet: 'mr_item', frame, layer: ahead ? 'front' : 'back', scale: (ahead ? 0.85 : 0.9) + rnd() * 0.3, flip: rnd() < 0.5 });
           } else if (this.theme === 'village') {
             // Enseigne, établi, tonneau : peu d'objets, le plancher reste dégagé.
             if (k < 0.5) this.add('decor', x, y, { sheet: 'vg_item', frame: [3, 5, 6, 6][Math.floor(rnd() * 4)], layer: 'back', scale: 0.9 + rnd() * 0.25, flip: rnd() < 0.5 });

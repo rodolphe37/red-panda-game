@@ -13,6 +13,7 @@ const GUARDIANS: Record<number, { name: string; portrait: string; fem?: boolean 
   2: { name: 'Prismal', portrait: 'prism_portrait' },
   3: { name: 'Brindacier', portrait: 'brind_portrait' },
   4: { name: 'Nimbélis', portrait: 'nimb_portrait', fem: true },
+  5: { name: 'Sélunacre', portrait: 'selu_portrait' },
 };
 
 /** Mini-gardiens des chapitres 2 à 4 (guide § 9.2), par niveau. */

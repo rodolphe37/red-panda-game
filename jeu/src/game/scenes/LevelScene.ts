@@ -9,7 +9,7 @@ import { LOW_H, Player, type Vine, type Wind } from '../player';
 import type { CaveFoe } from '../save';
 import { foeTip } from '../bestiary';
 import { Weather, WEATHER } from '../weather';
-import { auroraKnown, gustKnown, markAuroraKnown, markGustKnown, getSave, glideKnown, markGlideKnown, markShellKnown, markVineKnown, markPushKnown, markSpringKnown, markDropKnown, dropKnown, markPrismKnown, prismKnown, markCrusherKnown, crusherKnown, markTiltKnown, tiltKnown, foeKnown, markFoeKnown, markFoeSeen, jellyKnown, markJellyKnown, linkKnown, markLinkKnown, markTrained, markWindKnown, pushKnown, recordResult, shellKnown, springKnown, vineKnown, windKnown } from '../save';
+import { auroraKnown, gustKnown, markAuroraKnown, markGustKnown, markMoonKnown, moonKnown, markMirrorKnown, mirrorKnown, getSave, glideKnown, markGlideKnown, markShellKnown, markVineKnown, markPushKnown, markSpringKnown, markDropKnown, dropKnown, markPrismKnown, prismKnown, markCrusherKnown, crusherKnown, markTiltKnown, tiltKnown, foeKnown, markFoeKnown, markFoeSeen, jellyKnown, markJellyKnown, linkKnown, markLinkKnown, markTrained, markWindKnown, pushKnown, recordResult, shellKnown, springKnown, vineKnown, windKnown } from '../save';
 import { commands, ENTRY_MIN, hud } from '../store';
 import { entryTexts } from '../loadingText';
 import { JAR_RADIUS, JAR_SPEED, POWER, syncPerks } from '../powers';
@@ -24,6 +24,7 @@ import { PrismalFight } from './PrismalFight';
 import { BrindacierFight } from './BrindacierFight';
 import { MedusaQueenFight } from './MedusaQueenFight';
 import { NimbelisFight } from './NimbelisFight';
+import { SelunacreFight } from './SelunacreFight';
 import { RoncemereFight } from './RoncemereFight';
 import { PouponFight } from './PouponFight';
 import { Warden } from './Warden';
@@ -88,6 +89,9 @@ const Z = { far: -20, shade: -1, water: -0.5, ground: 0, decor: 0.5, grass: 1, p
 type ThemeArt = {
   /** Plans du fond : image, vitesse de défilement, teinte. */
   layers: [string, number, number][];
+  /** Astre posé une fois, fixe à l'écran, entre le ciel et la couche suivante, en addition (la lune du marais : le ciel
+   *  se répète sur un écran large, elle ne doit pas). Position en pixels de l'écran, image à sa taille. */
+  moon?: { key: string; x: number; y: number };
   /** Bande du dessus du sol : image, hauteur, dépassement au-dessus de la ligne de marche (u). */
   top: string; topH: number; lift: number;
   fill: string;
@@ -114,7 +118,8 @@ type ThemeArt = {
    * terre dans la cellule (px, posé sur le bas de la tuile), images des débris. Absent : le bloc ordinaire partout.
    */
   wall?: { sheet: string; frame: number; scale: number; foot: number; debris: [string, number[]] };
-  water: { top: string; body: string; back: number };
+  /** Eau : bande de surface, corps, fond opaque ; `tint` : teinte posée sur les deux (l'eau sombre du marais). */
+  water: { top: string; body: string; back: number; tint?: number };
   /**
    * Portail de fin : null = portail animé de la forêt ; sinon le cadre du monde, sa lueur, et le voile animé FX30 posé
    * dans l'arche (teinte, échelles x et y, hauteur du bas de l'ouverture au-dessus du pied du cadre, px).
@@ -131,6 +136,12 @@ type ThemeArt = {
   windBits?: { sheet: string; frames: number; scale: number };
   /** Teinte des traits de vent des courants (l'effet du plané porte des feuilles vertes). */
   windTint?: number;
+  /** Prisme du monde, s'il en a un autre que le prisme de quartz (le miroir lunaire du marais) : planche, animation
+   *  d'éveil, repère des pieds, échelle, teinte de sa lueur et de son onde, éclat joué à son éveil. */
+  prism?: { sheet: string; anim: string; oy: number; scale: number; glow: number; fx: string; fxScale: number };
+  /** Pont tenu par un prisme, propre au monde : planche (image 0 la dalle, 1 le pont), largeur de chaque image (px),
+   *  teinte du contour en pointillé du pont absent. */
+  bridge?: { sheet: string; srcW: [number, number]; ghost: number };
   /** Relais allumés par la lanterne (O09 du monde) ; absent : pas de relais hors de l'arène. */
   relay?: string;
   /** Plateforme suspendue à des cordes (mobile de type 3) et nacelle (type 4), propres au monde. */
@@ -239,6 +250,33 @@ const THEMES: Record<ThemeKey, ThemeArt> = {
     // Crépuscule (chapitre 2) : ciel pêche et lilas, îlots lointains mauves, poussières dorées.
     dusk: { layers: [0xffc0a4, 0xd4a6c6, 0xb092bc, 0x8c7cac], farTint: 0xa08cba, mist: 0xd8b4d8, arena: 0xd6b8dc, motes: [0xffe39a, 0xffcf7a, 0xfff3c8] },
   },
+  marsh: {
+    // Marais lunaire (W05) : mousse vert d'eau sur vase sombre et galets nacrés, nuit bleue et lune. Blocs secret et
+    // cassable, plateformes lumineuses, ponton qui s'enfonce, nénuphars mobiles, pierres-reflets et miroirs du monde
+    // (W05-18, W05-07, W05-06, P18, O24). L'eau du jeu, assombrie : un bassin du marais, pas un ruisseau de forêt.
+    layers: [['mr_bg_sky', 0.04, 0xffffff], ['mr_bg_far', 0.12, 0xeef2f8], ['mr_bg_midfar', 0.3, 0xdce4ee], ['mr_bg_midnear', 0.6, 0xc4d0dc]],
+    moon: { key: 'mr_moon', x: 567, y: 266 },
+    top: 'mr_ground_top', topH: 96, lift: 9, fill: 'mr_ground_fill',
+    capL: ['mr_ground_cap_l', -10], capR: ['mr_ground_cap_r', -97], capDirt: 160, under: ['mr_ground_under', 42, 14],
+    plank: { mid: 'mr_plank_mid', l: ['mr_plank_l', -36, 0], r: ['mr_plank_r', -2, 0] },
+    edge: '14,30,40', shade: 0x3a5064, farTint: 0xb4c6d6, mist: 0xd4e4ff,
+    breakable: { sheet: 'mr_breakable', frame: 1, size: 150, debris: ['mr_breakable', [3, 4, 5]] },
+    water: { top: 'water_top', body: 'water_body', back: 0x0a2a36, tint: 0x8fb8c8 },
+    portal: { frame: 'mr_portal_frame', glow: 0xcfe6ff, veil: { tint: 0xdcecff, sx: 0.9, sy: 0.95, lift: 10 } },
+    secret: 'mr_secret',
+    lumi: { on: 'mr_lumi_on', off: 'mr_lumi_off', oy: 35 / 112, ghostH: 32 },
+    relay: 'mr_relay',
+    prism: { sheet: 'mr_mirror', anim: 'mr_mirror_wake', oy: 344 / 350, scale: 0.5, glow: 0xcfe8ff, fx: 'fx_moon', fxScale: 1.6 },
+    bridge: { sheet: 'mr_bridge', srcW: [270, 352], ghost: 0xcfe8ff },
+    windTint: 0xdcecff,
+    movers: [
+      { sheet: 'mr_lily', frame: 0, oy: 26 / 90, w: 58, scale: 0.62 },
+      { sheet: 'mr_lily', frame: 2, oy: 26 / 90, w: 86, scale: 0.92 },
+      { sheet: 'mr_lily', frame: 1, oy: 26 / 90, w: 150, scale: 1.6 },
+    ],
+    // Ponton qui s'enfonce (W05-06) : il penche sous le poids, puis s'enfonce et disparaît sous l'eau ; il revient.
+    fragile: { sheet: 'mr_ponton', w: 96, scale: 1, ox: 0.5, oy: 39 / 163, shake: 0.8, fade: true },
+  },
 };
 
 /** Planches posées au sol : position des pieds dans la cellule, et échelle d'affichage par défaut. */
@@ -260,6 +298,8 @@ const FOOT: Record<string, [number, number]> = {
   // Îles-nuages. L'avant-plan (branche, voile, rocher, nuages) est posé par son milieu.
   cl_big: [494 / 500, 0.62], cl_item: [236 / 240, 0.42], cl_arch: [354 / 360, 0.6], cl_fg: [0.5, 1],
   cl_mast: [314 / 320, 0.5], cl_fan: [254 / 260, 0.5],
+  // Marais lunaire. L'avant-plan (branche, racine, souche, joncs, feuille) est posé par son milieu.
+  mr_big: [514 / 520, 0.62], mr_item: [316 / 320, 0.42], mr_arch: [294 / 300, 0.6], mr_prop: [186 / 190, 0.5], mr_fg: [0.5, 1],
 };
 /** Pointes dangereuses : boîte de contact (u), plus petite que le dessin pour rester juste. */
 const SPIKE_W = 30, SPIKE_H = 34;
@@ -298,11 +338,17 @@ type Flower = { def: EntityDef; sprite: Phaser.GameObjects.Sprite; cooldown: num
 type Gust = { def: EntityDef; sign: Phaser.GameObjects.Sprite; mode: 'calm' | 'warn' | 'blow'; timer: number; dir: number; fx: number };
 /** Socle des aurores : son courant dort jusqu'à ce que l'onde de la lanterne l'éveille, puis porte le panda un moment. */
 type Socle = { def: EntityDef; wind: Wind; base: Phaser.GameObjects.Image; glow: Phaser.GameObjects.Image; art: Phaser.GameObjects.Sprite[]; timer: number };
+/** Ombre bloquante du marais (P19) : elle barre les lignes `r0` à `r1` de sa colonne jusqu'à ce que la lumière lunaire la dissipe. */
+type Gloom = { def: EntityDef; sprite: Phaser.GameObjects.Sprite; col: number; r0: number; r1: number; gone: boolean };
+/** Ombre bloquante : échelle de l'image (P19, 342 px de haut dans sa case) pour couvrir ses quatre cases et un peu plus. */
+const GLOOM_SCALE = 1.16;
 /** Caisse à pousser : milieu de la base (x, y), dessus marchable (plateforme qui la suit). */
 type Crate = { def: EntityDef; x: number; y: number; vy: number; sprite: Phaser.GameObjects.Image; plat: Platform; pushed: number };
 /** Ennemis des îles-nuages : chacun a le comportement (`kind`) d'un ennemi du village, ses images et sa consigne à lui.
- *  Le cloporte-tonnelet du village (`louse`) a celui de l'escargot de mousse. */
-type Species = 'medusa' | 'plume' | 'skyfish' | 'whirl' | 'sheep' | 'kite' | 'louse';
+ *  Le cloporte-tonnelet du village (`louse`) a celui de l'escargot de mousse. Marais lunaire : la grenouille de nacre
+ *  (`frog`) a celui de l'éclatillon, la mite lunaire (`moth`) celui de la luciole d'ombre, le roseau marcheur (`reed`)
+ *  celui du scarabée de cuivre, la lueur des profondeurs (`angler`) celui de la taupe de géode. */
+type Species = 'medusa' | 'plume' | 'skyfish' | 'whirl' | 'sheep' | 'kite' | 'louse' | 'frog' | 'moth' | 'reed' | 'angler';
 type Enemy = {
   species?: Species;
   kind: 'roncebulle' | 'branchotin' | 'eclatillon' | 'snail' | 'crab' | 'shade' | 'top' | 'slug' | 'mole' | 'hog' | 'crow' | 'squirrel' | 'spider' | 'puppet' | 'beetle' | 'paperbird' | 'windbag'; def: EntityDef; sprite: Phaser.GameObjects.Sprite;
@@ -316,13 +362,15 @@ type Enemy = {
   from?: number; to?: number; calm?: boolean;
   /** Écureuil à ressort : bonds qui restent dans la série en cours. Araignée de laiton : son fil. */
   bounds?: number; thread?: Phaser.GameObjects.Rectangle;
+  /** Lueur des profondeurs : part d'elle sortie de la vase (0,3 : seul son lumignon dépasse ; 1 : dehors). */
+  emerge?: number;
 };
 /** Demi-largeur de la boîte de contact de chaque ennemi (u) : un carré posé sur sa ligne de sol, ou de vol. */
 const FOE_HALF: Record<Enemy['kind'], number> = { roncebulle: 17, snail: 16, branchotin: 15, eclatillon: 15, crab: 17, shade: 14, top: 15, slug: 14, mole: 17, hog: 16, crow: 14, squirrel: 15, spider: 17, puppet: 16, beetle: 16, paperbird: 14, windbag: 16 };
 /** Ennemis dont la consigne est écrite tant que le joueur n'en a pas passé deux (tous sauf l'escargot, qui a la sienne). */
-const HINTED_FOES = ['roncebulle', 'branchotin', 'eclatillon', 'crab', 'shade', 'top', 'slug', 'mole', 'hog', 'crow', 'squirrel', 'spider', 'puppet', 'beetle', 'paperbird', 'windbag', 'medusa', 'plume', 'skyfish', 'whirl', 'sheep', 'kite'] as const;
+const HINTED_FOES = ['roncebulle', 'branchotin', 'eclatillon', 'crab', 'shade', 'top', 'slug', 'mole', 'hog', 'crow', 'squirrel', 'spider', 'puppet', 'beetle', 'paperbird', 'windbag', 'medusa', 'plume', 'skyfish', 'whirl', 'sheep', 'kite', 'frog', 'moth', 'reed', 'angler'] as const;
 /** Planches des ennemis dont le nom de planche n'est pas celui de l'espèce. */
-const FOE_SHEET: Partial<Record<Enemy['kind'], string>> = { puppet: 'poupon' };
+const FOE_SHEET: Partial<Record<Enemy['kind'], string>> = { puppet: 'poupon', eclatillon: 'eclat' };
 const isHintedFoe = (k: string): k is CaveFoe => (HINTED_FOES as readonly string[]).includes(k);
 /** L'espèce d'un ennemi : son nom dans le carnet, la sauvegarde et les consignes. */
 const foeId = (e: Enemy) => e.species ?? e.kind;
@@ -409,6 +457,9 @@ const SLUG_SPEED = 20, SLUG_CRAWL = 1.5, SLUG_WARN = 0.7, SLUG_LUNGE = 0.32, SLU
  * surgit et reste dressée MOLE_UP s : elle ne blesse que dehors. Elle replonge (MOLE_DIG s) et attend MOLE_COOL s.
  */
 const MOLE_SPEED = 120, MOLE_WARN = 0.75, MOLE_UP = 1.2, MOLE_DIG = 0.35, MOLE_COOL = 0.9;
+/** Lueur des profondeurs : part du dessin hors de la vase sous le sol (son lumignon), pendant l'avertissement (ses yeux) ;
+ *  vitesse à laquelle elle sort ou replonge (part par seconde) ; hauteur du dessin et ligne de ses pieds (px de la case). */
+const ANGLER_LOW = 0.3, ANGLER_WARN = 0.55, ANGLER_RISE = 5, ANGLER_BODY = 150, ANGLER_FOOT = 184;
 /**
  * Hérisson-bogues (EN41, chapitre 2 de la forêt) : assis, il regarde devant lui. Le panda à moins de HOG_SEE u devant, il
  * se met en boule (HOG_WARN s, avertissement), puis roule droit devant à HOG_SPEED jusqu'au bout de son chemin, où il se
@@ -541,6 +592,7 @@ export class LevelScene extends Phaser.Scene {
   private fragiles: Fragile[] = [];
   private gusts: Gust[] = [];
   private socles: Socle[] = [];
+  private glooms: Gloom[] = [];
   /** Temps passé accroupi contre une rafale, porté par un courant d'aurore (pour ne plus l'expliquer). */
   private gustBraced = 0;
   private auroraRide = 0;
@@ -583,7 +635,7 @@ export class LevelScene extends Phaser.Scene {
   private exit: { def: EntityDef; sprite: Phaser.GameObjects.Sprite; open: boolean; glow?: Phaser.GameObjects.Image; veil?: Phaser.GameObjects.Sprite } | null = null;
   private spikes: Spike[] = [];
   private art: ThemeArt = THEMES.forest;
-  private fight: SylvandreFight | PrismalFight | BrindacierFight | NimbelisFight | RoyalCrabFight | RoncemereFight | PouponFight | MedusaQueenFight | null = null;
+  private fight: SylvandreFight | PrismalFight | BrindacierFight | NimbelisFight | RoyalCrabFight | RoncemereFight | PouponFight | MedusaQueenFight | SelunacreFight | null = null;
   /** Gardiens de passage : chacun garde une clairière fermée par un voile (`Warden`). */
   private wardens: Warden[] = [];
   /** Suites de gestes en attente, comptées par la simulation (`after`). */
@@ -669,7 +721,7 @@ export class LevelScene extends Phaser.Scene {
     this.world = new World(this.level);
     this.parallax = []; this.fireflies = []; this.fragments = []; this.checkpoints = []; this.pulled.clear(); this.powerItems = []; this.hintQueue = [];
     this.flowers = []; this.enemies = []; this.blocks = []; this.grassUnder.clear(); this.exit = null;
-    this.gusts = []; this.socles = []; this.gustBraced = 0; this.auroraRide = 0; this.chests = []; this.movers = []; this.spinners = []; this.linkUses = 0; this.fragiles = []; this.lumis = []; this.prisms = []; this.crushers = []; this.relays = []; this.crushPassed.clear(); this.foesPassed.clear(); this.bridges = []; this.prismWakes = 0; this.slabs = []; this.tilts = []; this.weather = null; this.seenFoes = new Set(getSave().seen); this.vines = []; this.crates = []; this.winds = []; this.seals = []; this.levers = []; this.doors = [];
+    this.gusts = []; this.socles = []; this.glooms = []; this.gustBraced = 0; this.auroraRide = 0; this.chests = []; this.movers = []; this.spinners = []; this.linkUses = 0; this.fragiles = []; this.lumis = []; this.prisms = []; this.crushers = []; this.relays = []; this.crushPassed.clear(); this.foesPassed.clear(); this.bridges = []; this.prismWakes = 0; this.slabs = []; this.tilts = []; this.weather = null; this.seenFoes = new Set(getSave().seen); this.vines = []; this.crates = []; this.winds = []; this.seals = []; this.levers = []; this.doors = [];
     this.hasJumped = false; this.glideTime = 0;
     this.tutoHand = this.level.lessons ? this.add.image(0, 0, 'tuto_hand').setOrigin(0.17, 0.08).setScale(64 * RS / 210).setDepth(Z.top).setVisible(false) : null;
     this.hints = []; this.animals = []; this.waters = []; this.fight = null; this.wardens = []; this.target = null; this.mist = null;
@@ -737,7 +789,7 @@ export class LevelScene extends Phaser.Scene {
 
     if (this.level.boss) {
       const kind = this.level.boss.kind ?? 'sylvandre';
-      const name = kind === 'prismal' ? 'Prismal' : kind === 'brindacier' ? 'Brindacier' : kind === 'nimbelis' ? 'Nimbélis' : kind === 'royalcrab' ? 'Crabe-géode royal' : kind === 'roncemere' ? 'Roncemère' : kind === 'poupon' ? 'Grand Poupon-poulie' : kind === 'medusaqueen' ? 'Grande méduse de nuage' : 'Sylvandre';
+      const name = kind === 'prismal' ? 'Prismal' : kind === 'brindacier' ? 'Brindacier' : kind === 'nimbelis' ? 'Nimbélis' : kind === 'royalcrab' ? 'Crabe-géode royal' : kind === 'roncemere' ? 'Roncemère' : kind === 'poupon' ? 'Grand Poupon-poulie' : kind === 'medusaqueen' ? 'Grande méduse de nuage' : kind === 'selunacre' ? 'Sélunacre' : 'Sylvandre';
       const host = {
         fx: (key: string, x: number, y: number, scale?: number) => { this.fx(key, x, y, scale); },
         sparks: (x: number, y: number, n: number) => this.sparks.explode(n, x * RS, y * RS),
@@ -752,6 +804,7 @@ export class LevelScene extends Phaser.Scene {
         : kind === 'prismal' ? new PrismalFight(this, this.level, this.player, host)
         : kind === 'brindacier' ? new BrindacierFight(this, this.level, this.player, host)
         : kind === 'nimbelis' ? new NimbelisFight(this, this.level, this.player, host)
+        : kind === 'selunacre' ? new SelunacreFight(this, this.level, this.player, host)
         : new SylvandreFight(this, this.level, this.player, host);
     } else hud.set({ boss: null });
 
@@ -851,6 +904,9 @@ export class LevelScene extends Phaser.Scene {
       const sprite = this.add.tileSprite(0, 0, VIEW_W * RS, VIEW_H * RS, key).setOrigin(0).setScrollFactor(0).setDepth(-100 + i).setTint(dusk?.layers[i] ?? tint);
       this.parallax.push({ sprite, factor });
     });
+    if (art.moon) {
+      this.add.image(art.moon.x, art.moon.y, art.moon.key).setScrollFactor(0).setDepth(-99.5).setBlendMode(Phaser.BlendModes.ADD);
+    }
     // Brume au fond des vides : elle suit le bas du niveau, pas l'écran.
     this.mist = this.add.tileSprite(0, this.world.height * RS - 150, VIEW_W * RS, 150, 'mist')
       .setOrigin(0).setScrollFactor(0, 1).setDepth(Z.mist).setAlpha(0.55).setTint(dusk?.mist ?? art.mist);
@@ -1090,6 +1146,15 @@ export class LevelScene extends Phaser.Scene {
           this.socles.push({ def, wind, base, glow, art, timer: 0 });
           break;
         }
+        case 'gloom': {
+          // Ombre bloquante (P19) : elle barre sa colonne, sur les quatre cases au-dessus du sol (cases `DOOR` posées par
+          // le niveau) ; elle ondoie doucement. La lumière lunaire la dissipe (`dispelGloom`).
+          const col = Math.floor(def.x / TILE), r1 = Math.round(def.y / TILE) - 1;
+          const sprite = this.add.sprite(x, y + 6 * RS, 'mr_gloom', 0).setOrigin(0.5, 352 / 362).setScale(GLOOM_SCALE).setDepth(Z.object + 0.3);
+          this.tweens.add({ targets: sprite, scaleX: GLOOM_SCALE * 1.06, alpha: 0.9, duration: 1400, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' });
+          this.glooms.push({ def, sprite, col, r0: r1 - 3, r1, gone: false });
+          break;
+        }
         case 'roncebulle': {
           const sprite = this.add.sprite(x, y, 'roncebulle_roll', 0).setOrigin(0.5, 188 / 192).setDepth(Z.enemy);
           sprite.play('roncebulle_roll');
@@ -1122,10 +1187,13 @@ export class LevelScene extends Phaser.Scene {
           this.enemies.push({ kind: 'branchotin', def, sprite, x: def.x, prevX: def.x, dir: -1, mode: 'move', timer: 0, warned: false, cool: 0, hop: 0, prevHop: 0 });
           break;
         }
+        case 'frog':
         case 'eclatillon': {
-          const sprite = this.add.sprite(x, y, 'eclat_idle', 0).setOrigin(0.5, 170 / 176).setScale(ECLAT_SCALE).setDepth(Z.enemy);
-          sprite.play({ key: 'eclat_idle', startFrame: Math.floor(Math.random() * 4) });
-          this.enemies.push({ kind: 'eclatillon', def, sprite, x: def.x, prevX: def.x, dir: -1, mode: 'move', timer: 0, warned: false, cool: 0, hop: 0, prevHop: 0 });
+          // Grenouille de nacre : le comportement de l'éclatillon (elle se ramasse, puis bondit en arc vers le panda).
+          const species = def.type === 'frog' ? 'frog' as const : undefined, key = (species ?? 'eclat') + '_idle';
+          const sprite = this.add.sprite(x, y, key, 0).setOrigin(0.5, 170 / 176).setScale(ECLAT_SCALE).setDepth(Z.enemy);
+          sprite.play({ key, startFrame: Math.floor(Math.random() * 4) });
+          this.enemies.push({ kind: 'eclatillon', species, def, sprite, x: def.x, prevX: def.x, dir: -1, mode: 'move', timer: 0, warned: false, cool: 0, hop: 0, prevHop: 0 });
           break;
         }
         case 'whirl':
@@ -1137,13 +1205,15 @@ export class LevelScene extends Phaser.Scene {
           this.enemies.push({ kind: 'crab', species, def, sprite, x: def.x, prevX: def.x, dir: def.flip ? 1 : -1, mode: 'move', timer: 0, warned: false, cool: 0, hop: 0, prevHop: 0 });
           break;
         }
+        case 'moth':
         case 'shade': {
-          // Elle part du bout de couloir le plus proche de sa position de départ.
+          // Elle part du bout de couloir le plus proche de sa position de départ. La mite lunaire fait de même.
           const minX = def.minX ?? def.x - 120, maxX = def.maxX ?? def.x + 120;
-          const sprite = this.add.sprite(x, y, 'shade_idle', 0).setOrigin(0.5, 204 / 210).setScale(FOE_SCALE).setDepth(Z.enemy);
-          sprite.play({ key: 'shade_idle', startFrame: Math.floor(Math.random() * 4) });
+          const species = def.type === 'moth' ? 'moth' as const : undefined, key = (species ?? 'shade') + '_idle';
+          const sprite = this.add.sprite(x, y, key, 0).setOrigin(0.5, 204 / 210).setScale(FOE_SCALE).setDepth(Z.enemy);
+          sprite.play({ key, startFrame: Math.floor(Math.random() * 4) });
           const at = def.x - minX < maxX - def.x ? minX : maxX;
-          this.enemies.push({ kind: 'shade', def, sprite, x: at, prevX: at, dir: at === minX ? 1 : -1, mode: 'move', timer: 0, warned: false, cool: 0, hop: SHADE_FLY, prevHop: SHADE_FLY });
+          this.enemies.push({ kind: 'shade', species, def, sprite, x: at, prevX: at, dir: at === minX ? 1 : -1, mode: 'move', timer: 0, warned: false, cool: 0, hop: SHADE_FLY, prevHop: SHADE_FLY });
           break;
         }
         case 'top': {
@@ -1170,10 +1240,15 @@ export class LevelScene extends Phaser.Scene {
           this.enemies.push({ kind: 'slug', def, sprite, x: def.x, prevX: def.x, dir: def.flip ? 1 : -1, mode: 'move', timer: 0.5 + ((def.x * 0.37) % 1) * SLUG_CRAWL, warned: false, cool: 0, hop: 0, prevHop: 0 });
           break;
         }
+        case 'angler':
         case 'mole': {
-          // Taupe de géode : elle commence sous le sol, où seuls ses cristaux dépassent (image 2 de la planche).
-          const sprite = this.add.sprite(x, y, 'mole_move', 2).setOrigin(0.5, 184 / 190).setScale(FOE_SCALE).setDepth(Z.enemy);
-          this.enemies.push({ kind: 'mole', def, sprite, x: def.x, prevX: def.x, dir: def.flip ? -1 : 1, mode: 'move', timer: 0, warned: false, cool: 0, hop: 0, prevHop: 0, up: false, trail: 0 });
+          // Taupe de géode : elle commence sous le sol, où seuls ses cristaux dépassent (image 2 de la planche). Lueur des
+          // profondeurs : elle nage dans la vase, d'où seul son lumignon dépasse (le bas du dessin est coupé, `emerge`).
+          const species = def.type === 'angler' ? 'angler' as const : undefined;
+          const sprite = this.add.sprite(x, y, species ? 'angler_move' : 'mole_move', species ? 0 : 2).setOrigin(0.5, 184 / 190).setScale(FOE_SCALE).setDepth(Z.enemy);
+          const e: Enemy = { kind: 'mole', species, def, sprite, x: def.x, prevX: def.x, dir: def.flip ? -1 : 1, mode: 'move', timer: 0, warned: false, cool: 0, hop: 0, prevHop: 0, up: false, trail: 0, emerge: ANGLER_LOW };
+          this.enemies.push(e);
+          this.moleUnder(e);
           break;
         }
         case 'sheep':
@@ -1225,11 +1300,13 @@ export class LevelScene extends Phaser.Scene {
           this.enemies.push({ kind: 'puppet', def, sprite, x: def.x, prevX: def.x, dir: def.flip ? -1 : 1, mode: 'move', timer: PP_UP - ((def.phase ?? 0) * cycle) % PP_UP, warned: false, cool: 0, hop: PP_HIGH, prevHop: PP_HIGH, thread: rope });
           break;
         }
+        case 'reed':
         case 'beetle': {
-          // Scarabée de cuivre : dessiné tourné vers la droite.
-          const sprite = this.add.sprite(x, y, 'beetle_move', 0).setOrigin(0.5, 144 / 150).setScale(FOE_SCALE).setDepth(Z.enemy);
-          sprite.play({ key: 'beetle_walk', startFrame: Math.floor(def.x / 7) % 6 });
-          this.enemies.push({ kind: 'beetle', def, sprite, x: def.x, prevX: def.x, dir: def.flip ? 1 : -1, mode: 'move', timer: 0, warned: false, cool: 0, hop: 0, prevHop: 0 });
+          // Scarabée de cuivre : dessiné tourné vers la droite. Le roseau marcheur aussi, dans une case plus haute.
+          const species = def.type === 'reed' ? 'reed' as const : undefined, sp = species ?? 'beetle';
+          const sprite = this.add.sprite(x, y, sp + '_move', 0).setOrigin(0.5, species ? 204 / 210 : 144 / 150).setScale(FOE_SCALE).setDepth(Z.enemy);
+          sprite.play({ key: sp + '_walk', startFrame: Math.floor(def.x / 7) % 6 });
+          this.enemies.push({ kind: 'beetle', species, def, sprite, x: def.x, prevX: def.x, dir: def.flip ? 1 : -1, mode: 'move', timer: 0, warned: false, cool: 0, hop: 0, prevHop: 0 });
           break;
         }
         case 'skyfish':
@@ -1466,8 +1543,9 @@ export class LevelScene extends Phaser.Scene {
         case 'prism': {
           // Dans l'arène de Prismal, les prismes sont ceux du gardien (PrismalFight).
           if (this.level.theme === 'arena') break;
-          const glow = this.add.image(x, y - 44 * RS, 'glow').setBlendMode(Phaser.BlendModes.ADD).setDepth(Z.object - 0.1).setTint(0x7fe9ff).setAlpha(0).setScale(1.1);
-          const sprite = this.add.sprite(x, y + 2, 'prism', 0).setOrigin(0.5, 256 / 260).setScale(0.62).setDepth(Z.object);
+          const pa = this.art.prism;
+          const glow = this.add.image(x, y - 44 * RS, 'glow').setBlendMode(Phaser.BlendModes.ADD).setDepth(Z.object - 0.1).setTint(pa?.glow ?? 0x7fe9ff).setAlpha(0).setScale(1.1);
+          const sprite = this.add.sprite(x, y + 2, pa?.sheet ?? 'prism', 0).setOrigin(0.5, pa?.oy ?? 256 / 260).setScale(pa?.scale ?? 0.62).setDepth(Z.object);
           this.prisms.push({ def, sprite, glow, on: false, timer: 0, wake: 0 });
           break;
         }
@@ -1494,14 +1572,14 @@ export class LevelScene extends Phaser.Scene {
         }
         case 'bridge': {
           // Pont de cristal : absent (contour pointillé turquoise) tant que son prisme ne résonne pas.
-          const w = def.w ?? 3 * TILE, kind = def.kind ?? 1;
-          const srcW = kind === 0 ? 270 : 296;
-          const sprite = this.add.image(x, y - 3 * RS, 'cv_bridge', kind).setOrigin(0.5, 4 / 120)
+          const w = def.w ?? 3 * TILE, kind = def.kind ?? 1, ba = this.art.bridge;
+          const srcW = ba ? ba.srcW[kind === 0 ? 0 : 1] : kind === 0 ? 270 : 296;
+          const sprite = this.add.image(x, y - 3 * RS, ba?.sheet ?? 'cv_bridge', kind).setOrigin(0.5, 4 / 120)
             .setScale((w + 14) * RS / srcW, Math.min(1, (w + 14) * RS / srcW) * 0.8).setDepth(Z.plank).setVisible(false);
           const plat: Platform = { x: def.x - w / 2, y: def.y, w, style: 'none', off: true };
           this.world.platforms.push(plat);
           const ghost = this.add.graphics({ x, y }).setDepth(Z.plank - 0.1);
-          ghost.fillStyle(0x7fe9ff, 1);
+          ghost.fillStyle(ba?.ghost ?? 0x7fe9ff, 1);
           const hw = (w - 8) * RS / 2;
           for (let gx = -hw; gx < hw; gx += 22) { ghost.fillRect(gx, -3, 12, 5); ghost.fillRect(gx, 33, 12, 5); }
           ghost.fillRect(-hw - 10, 4, 5, 24).fillRect(hw + 2, 4, 5, 24);
@@ -1584,6 +1662,7 @@ export class LevelScene extends Phaser.Scene {
           this.add.rectangle(x, y + 14, w, h - 14, wa.back).setOrigin(0).setDepth(Z.water - 0.1);
           const body = this.add.tileSprite(x, y + 20, w, h - 20, wa.body).setOrigin(0).setDepth(Z.water).setAlpha(0.92);
           const top = this.add.tileSprite(x, y - 12, w, 44, wa.top).setOrigin(0).setDepth(Z.water);
+          if (wa.tint) { body.setTint(wa.tint); top.setTint(wa.tint); }
           this.waters.push({ def, body, top });
           break;
         }
@@ -1871,11 +1950,13 @@ export class LevelScene extends Phaser.Scene {
       ? 'Avance contre la caisse : le panda la pousse' : null;
     // Ce que le niveau apporte de nouveau, écrit au départ.
     // Prismes : à expliquer tant que le joueur n'en a pas réveillé trois.
-    const prismHint = !prismKnown() && this.prisms.some(pr => !pr.on && pr.wake <= 0 && !this.prismLocked(pr) && Math.abs(pr.def.x - lcx) < 260 && Math.abs(pr.def.y - p.bottom) < 200)
-      ? 'Lanterne : fais résonner le prisme, il fait apparaître les ponts de cristal' : null;
+    // Les miroirs lunaires du marais (O24) sont des prismes sous une autre forme : expliqués à part, avec leurs mots.
+    const mirror = !!this.art.prism;
+    const prismHint = !(mirror ? mirrorKnown() : prismKnown()) && this.prisms.some(pr => !pr.on && pr.wake <= 0 && !this.prismLocked(pr) && Math.abs(pr.def.x - lcx) < 260 && Math.abs(pr.def.y - p.bottom) < 200)
+      ? (mirror ? 'Lanterne : fais briller le miroir, son reflet tend un pont de nacre sur l\'eau' : 'Lanterne : fais résonner le prisme, il fait apparaître les ponts de cristal') : null;
     const nearRelay = this.relays.find(rl => !rl.lit && Math.abs(rl.def.x - lcx) < 220 && Math.abs(rl.def.y - p.bottom) < 160);
     const relayHint = !nearRelay ? null : this.prisms.some(pr => pr.def.id === nearRelay.def.target)
-      ? 'Lanterne : allume le relais ; quand tous ses relais brillent, le prisme s\'éveille'
+      ? (this.art.prism ? 'Lanterne : allume la pierre-reflet ; quand toutes brillent, le miroir s\'éveille' : 'Lanterne : allume le relais ; quand tous ses relais brillent, le prisme s\'éveille')
       : 'Lanterne : allume le relais ; quand tous ses relais brillent, le mécanisme se met en marche';
     const linkHint = this.info.link && !linkKnown() && this.levers.some(l => !l.used && Math.abs(l.def.x - lcx) < 300 && Math.abs(l.def.y - p.bottom) < 220)
       ? 'Lanterne : son onde actionne les leviers à distance' : null;
@@ -1918,7 +1999,7 @@ export class LevelScene extends Phaser.Scene {
       // Cloporte-tonnelet : sa consigne est celle du rebond (`shellHint`, plus haut), comme pour l'escargot.
       if (e.species === 'louse') continue;
       if (e.species) {
-        // Îles-nuages : la consigne de l'espèce, pas celle de l'ennemi du village dont elle a le comportement.
+        // Îles-nuages et marais : la consigne de l'espèce, pas celle de l'ennemi dont elle a le comportement.
         if (!foeKnown(e.species)) foeHint = this.skyFoeHint(e);
       } else if (e.kind === 'roncebulle' && !foeKnown('roncebulle')) {
         foeHint = e.mode === 'warn' ? 'La Roncebulle se ramasse : saute par-dessus maintenant !'
@@ -2007,7 +2088,9 @@ export class LevelScene extends Phaser.Scene {
     const auroraHint = !socle ? null : socle.timer > 0 ? 'Saute dans le courant d\'aurore : il te porte vers le haut, sans planer'
       : 'Lanterne : éveille le socle, son courant d\'aurore te portera';
     if (springHint && this.flowers.some(f => f.spring)) springHint = 'Saut en touchant la liane : le rebond monte bien plus haut';
-    const other = lessonHint ?? this.fight?.hint ?? wardenHint ?? auroraHint ?? gustHint ?? vineHint ?? windHint ?? springHint ?? pushHint ?? dropHint ?? crushHint ?? tiltHint ?? jellyHint ?? foeHint ?? linkHint ?? liftHint ?? relayHint ?? prismHint ?? lumiHint ?? crackHint ?? sealHint ?? shellHint ?? introHint;
+    const moonHint = this.info.moon && !moonKnown() && this.glooms.some(g => !g.gone && Math.abs(g.def.x - lcx) < 320 && Math.abs(g.def.y - p.bottom) < 200)
+      ? 'Lanterne : la lumière lunaire dissipe l\'ombre qui barre le chemin' : null;
+    const other = lessonHint ?? this.fight?.hint ?? wardenHint ?? moonHint ?? auroraHint ?? gustHint ?? vineHint ?? windHint ?? springHint ?? pushHint ?? dropHint ?? crushHint ?? tiltHint ?? jellyHint ?? foeHint ?? linkHint ?? liftHint ?? relayHint ?? prismHint ?? lumiHint ?? crackHint ?? sealHint ?? shellHint ?? introHint;
     // Touche affichée devant la consigne (sur écran tactile, l'image du bouton) : Espace pour un saut, E pour la lanterne,
     // Bas pour la roulade, rien pour le reste (texte d'introduction du niveau).
     const otherKey = !other ? null : other === lessonHint ? (lesson?.key ? LESSON_KEYS[lesson.key] : null)
@@ -2275,7 +2358,7 @@ export class LevelScene extends Phaser.Scene {
       pr.timer -= dt;
       if (pr.timer <= 0) {
         pr.on = false;
-        pr.sprite.playReverse('prism_wake');
+        pr.sprite.playReverse(this.art.prism?.anim ?? 'prism_wake');
         this.tweens.add({ targets: pr.glow, alpha: 0, duration: 300 });
         sfx('collapse', { vol: 0.5, rate: 1.4 });
       }
@@ -2410,15 +2493,16 @@ export class LevelScene extends Phaser.Scene {
     pr.timer = period ? (tuning.assisted ? period * 1.5 : period) : Infinity;
     if (pr.on) return;
     pr.on = true;
-    pr.sprite.play('prism_wake');
+    pr.sprite.play(this.art.prism?.anim ?? 'prism_wake');
     this.tweens.add({ targets: pr.glow, alpha: 0.55, duration: 400 });
     sfx('lumi', { rate: 0.8 + 0.1 * (this.prismWakes % 4) });
-    if (++this.prismWakes >= 3) markPrismKnown();
+    if (this.art.prism) { if (++this.prismWakes >= 2) markMirrorKnown(); } else if (++this.prismWakes >= 3) markPrismKnown();
     // L'onde de résonance, visible : un anneau turquoise jusqu'à la portée de la chaîne.
-    const ring = this.add.circle(pr.def.x * RS, (pr.def.y - 40) * RS, PRISM_CHAIN * RS, 0x7fe9ff, 0).setStrokeStyle(5, 0x7fe9ff, 0.8).setDepth(Z.fx).setScale(0.1);
+    const tint = this.art.prism?.glow ?? 0x7fe9ff;
+    const ring = this.add.circle(pr.def.x * RS, (pr.def.y - 40) * RS, PRISM_CHAIN * RS, tint, 0).setStrokeStyle(5, tint, 0.8).setDepth(Z.fx).setScale(0.1);
     this.tweens.add({ targets: ring, scale: 1, alpha: 0, duration: 520, ease: 'Cubic.easeOut', onComplete: () => ring.destroy() });
-    // Résonance cristalline (FX03) : l'éclat du prisme, avec ses éclats de cristal.
-    this.fx('fx_reson', pr.def.x, pr.def.y - 56, 1.5).setBlendMode(Phaser.BlendModes.ADD);
+    // Résonance cristalline (FX03) : l'éclat du prisme, avec ses éclats de cristal. Miroir lunaire : la lumière lunaire.
+    this.fx(this.art.prism?.fx ?? 'fx_reson', pr.def.x, pr.def.y - 56, this.art.prism?.fxScale ?? 1.5).setBlendMode(Phaser.BlendModes.ADD);
     // Les crabes-géodes sont sensibles à la résonance : ceux que l'onde atteint rentrent sous leur carapace.
     for (const e of this.enemies) {
       if (e.kind === 'crab' && Math.hypot(e.x - pr.def.x, e.def.y - pr.def.y) <= PRISM_CHAIN) this.shelter(e);
@@ -2662,7 +2746,7 @@ export class LevelScene extends Phaser.Scene {
             e.mode = 'warn'; e.timer = 0.65;
             e.dir = p.centerX < e.x ? -1 : 1;
             e.sprite.anims.stop();
-            e.sprite.setTexture('eclat_hop', 1);
+            e.sprite.setTexture(fk(e, 'hop'), 1);
             if (dist < 520) sfx('twigs');
           }
         } else if (e.mode === 'warn') {
@@ -2674,7 +2758,7 @@ export class LevelScene extends Phaser.Scene {
           if (e.timer <= 0) { e.hop = 0; e.mode = 'rest'; e.timer = 0.55; e.sprite.setFrame(3); }
         } else if (e.timer <= 0) {
           e.mode = 'move'; e.cool = 0.9; e.hop = 0;
-          e.sprite.clearTint().play('eclat_idle');
+          e.sprite.clearTint().play(fk(e, 'idle'));
         }
       } else if (e.kind === 'crab') {
         // Crabe-géode : il marche de côté ; en voyant le panda il se fige et tremble (avertissement), puis se jette de
@@ -2709,16 +2793,16 @@ export class LevelScene extends Phaser.Scene {
             if (dist < 520) sfx('twigs');
           }
         } else if (e.mode === 'warn') {
-          if (e.timer <= 0) { e.mode = 'dash'; e.sprite.play('shade_move'); }
+          if (e.timer <= 0) { e.mode = 'dash'; e.sprite.play(fk(e, 'move')); }
         } else if (e.mode === 'dash') {
           e.x += e.dir * SHADE_SPEED * dt;
           if (e.x <= minX || e.x >= maxX) {
             e.x = Phaser.Math.Clamp(e.x, minX, maxX);
-            e.mode = 'rest'; e.timer = 0.7; e.sprite.play('shade_idle');
+            e.mode = 'rest'; e.timer = 0.7; e.sprite.play(fk(e, 'idle'));
           }
         } else if (e.timer <= 0) {
           e.mode = 'move'; e.cool = 1.3;
-          e.sprite.clearTint().play('shade_idle');
+          e.sprite.clearTint().play(fk(e, 'idle'));
         }
       } else if (e.kind === 'top') {
         // Toupie de quartz : elle va et vient sans arrêt le long de ses balises, et marque une pause à chaque bout.
@@ -2780,7 +2864,7 @@ export class LevelScene extends Phaser.Scene {
               if (e.trail > 26) { e.trail = 0; this.puff(e.x - e.dir * 14, e.def.y, 2); }
             } else if (e.cool <= 0) {
               e.mode = 'warn'; e.timer = MOLE_WARN;
-              e.sprite.setTexture('mole_move', 3);
+              if (!e.species) e.sprite.setTexture('mole_move', 3);
               this.pebbles(e.x, e.def.y - 26, 2);
               if (dist < 520) sfx('crack', { vol: 0.5 });
             }
@@ -2789,16 +2873,22 @@ export class LevelScene extends Phaser.Scene {
           if (e.timer <= 0) {
             e.mode = 'dash'; e.timer = MOLE_UP; e.up = true;
             e.dir = p.centerX < e.x ? -1 : 1;
-            e.sprite.play('mole_rise').chain('mole_idle');
+            e.sprite.play(fk(e, 'rise')).chain(fk(e, 'idle'));
             this.puff(e.x, e.def.y, 8);
             if (dist < 520) sfx('thud', { vol: 0.6, rate: 1.3 });
           }
         } else if (e.mode === 'dash') {
-          if (e.timer <= 0) { e.mode = 'rest'; e.timer = MOLE_DIG; e.up = false; e.sprite.play('mole_dig'); }
+          if (e.timer <= 0) { e.mode = 'rest'; e.timer = MOLE_DIG; e.up = false; e.sprite.play(fk(e, 'dig')); }
         } else if (e.timer <= 0) {
           // Fin de la plongée, ou de l'apaisement : dehors, elle replonge d'abord ; sous le sol, elle repart.
-          if (e.mode === 'shelter' && e.up) { e.mode = 'rest'; e.timer = MOLE_DIG; e.up = false; e.sprite.play('mole_dig'); }
-          else { e.mode = 'move'; e.cool = MOLE_COOL; e.sprite.anims.stop(); e.sprite.clearTint().setTexture('mole_move', 2); }
+          if (e.mode === 'shelter' && e.up) { e.mode = 'rest'; e.timer = MOLE_DIG; e.up = false; e.sprite.play(fk(e, 'dig')); }
+          else { e.mode = 'move'; e.cool = MOLE_COOL; e.sprite.clearTint(); this.moleUnder(e); }
+        }
+        // Lueur des profondeurs : elle sort de la vase, ou y replonge, en un instant ; sous la vase, seul son lumignon
+        // dépasse, un peu plus (les yeux) pendant l'avertissement.
+        if (e.species === 'angler') {
+          const goal = e.up ? 1 : e.mode === 'warn' ? ANGLER_WARN : ANGLER_LOW, cur = e.emerge ?? ANGLER_LOW;
+          e.emerge = cur + Phaser.Math.Clamp(goal - cur, -ANGLER_RISE * dt, ANGLER_RISE * dt);
         }
       } else if (e.kind === 'hog') {
         // Hérisson-bogues : il ne regarde que devant lui ; il se met en boule, roule jusqu'au bout de son chemin et s'y
@@ -2966,9 +3056,9 @@ export class LevelScene extends Phaser.Scene {
           e.x += e.dir * BT_SPEED * dt;
           if (e.x <= minX || e.x >= maxX) {
             e.x = Phaser.Math.Clamp(e.x, minX, maxX); e.dir = -e.dir;
-            e.mode = 'rest'; e.timer = BT_PAUSE; e.sprite.play('beetle_idle');
+            e.mode = 'rest'; e.timer = BT_PAUSE; e.sprite.play(fk(e, 'idle'));
           }
-        } else if (e.timer <= 0) { e.mode = 'move'; e.sprite.clearTint().play('beetle_walk'); }
+        } else if (e.timer <= 0) { e.mode = 'move'; e.sprite.clearTint().play(fk(e, 'walk')); }
       } else if (e.kind === 'paperbird') {
         // Oiseau de papier : navette entre les deux bouts ; à chaque bout il bat des ailes sur place ('rest'), dont un
         // avertissement juste avant de repartir.
@@ -3146,9 +3236,15 @@ export class LevelScene extends Phaser.Scene {
     }
   }
 
-  /** Consigne des ennemis des îles-nuages, selon ce qu'ils font. */
+  /** Consigne des ennemis des îles-nuages et du marais lunaire, selon ce qu'ils font. */
   private skyFoeHint(e: Enemy): string {
     switch (e.species) {
+      case 'frog': return e.mode === 'warn' ? 'La grenouille de nacre se ramasse : elle va bondir vers toi, écarte-toi !'
+        : e.mode === 'rest' ? 'La grenouille reprend son souffle après son bond : passe maintenant' : foeTip('frog');
+      case 'moth': return e.mode === 'warn' ? 'La mite lunaire frémit : baisse-toi, elle va traverser !' : foeTip('moth');
+      case 'reed': return foeTip('reed');
+      case 'angler': return e.mode === 'warn' ? 'Le lumignon tremble : écarte-toi, la lueur des profondeurs va surgir !'
+        : e.mode === 'dash' ? 'La lueur des profondeurs est sortie : saute par-dessus, ou calme-la avec la lanterne' : foeTip('angler');
       case 'medusa': return e.mode === 'warn' ? 'La méduse de nuage frémit : elle va descendre, ne reste pas dessous !' : foeTip('medusa');
       case 'plume': return e.mode === 'warn' ? 'La plumette d\'orage se gonfle : accroupis-toi, son souffle va te repousser !'
         : e.mode === 'dash' ? 'Accroupi, tu résistes au souffle de la plumette' : foeTip('plume');
@@ -3165,6 +3261,12 @@ export class LevelScene extends Phaser.Scene {
     const y = (e.def.y - 8 - Math.random() * (WB_HIGH - 16)) * RS, len = 26 + Math.random() * 30;
     const line = this.add.rectangle((e.x + e.dir * 20) * RS, y, len * RS, 3, 0xffffff, 0.75).setOrigin(e.dir > 0 ? 0 : 1, 0.5).setDepth(Z.fx);
     this.tweens.add({ targets: line, x: line.x + e.dir * (WB_REACH - 30) * RS, alpha: 0, duration: 420, ease: 'Sine.easeOut', onComplete: () => line.destroy() });
+  }
+
+  /** Taupe de géode sous le sol (seuls ses cristaux dépassent) ; lueur des profondeurs qui nage dans la vase. */
+  private moleUnder(e: Enemy) {
+    if (!e.species) { e.sprite.anims.stop(); e.sprite.setTexture('mole_move', 2); return; }
+    if (e.sprite.anims.currentAnim?.key !== 'angler_swim' || !e.sprite.anims.isPlaying) e.sprite.play('angler_swim');
   }
 
   /** Lanterne ou roulade : l'ennemi se calme trois secondes et ne blesse plus. */
@@ -3186,7 +3288,7 @@ export class LevelScene extends Phaser.Scene {
     e.mode = 'shelter'; e.timer = hide;
     if (e.kind === 'snail') e.sprite.play(shellLook(e).hide);
     else if (e.kind === 'roncebulle') e.sprite.play('roncebulle_shelter');
-    else if (e.kind === 'eclatillon') { e.hop = 0; e.sprite.play('eclat_shelter'); }
+    else if (e.kind === 'eclatillon') { e.hop = 0; e.sprite.play(fk(e, 'shelter')); }
     else if (e.kind === 'crab' || e.kind === 'shade' || e.kind === 'top') { e.sprite.anims.timeScale = 1; e.sprite.clearTint().play(fk(e, 'shelter')); }
     else if (e.kind === 'slug') { e.sprite.anims.timeScale = 1; e.sprite.clearTint().setScale(FOE_SCALE).play('slug_shelter'); }
     else if (e.kind === 'hog' || e.kind === 'crow' || e.kind === 'squirrel' || e.kind === 'spider' || e.kind === 'puppet' || e.kind === 'beetle' || e.kind === 'paperbird' || e.kind === 'windbag') {
@@ -3195,7 +3297,7 @@ export class LevelScene extends Phaser.Scene {
     else if (e.kind === 'mole') {
       // Dehors, elle se couche et s'endort ; sous le sol, ses cristaux s'arrêtent.
       e.sprite.clearTint();
-      if (e.up) e.sprite.play('mole_shelter'); else { e.sprite.anims.stop(); e.sprite.setTexture('mole_move', 2); }
+      if (e.up) e.sprite.play(fk(e, 'shelter')); else this.moleUnder(e);
     }
     else {
       e.sprite.anims.timeScale = 1;
@@ -3217,7 +3319,10 @@ export class LevelScene extends Phaser.Scene {
     const cx = p.centerX, cy = p.y + p.h / 2;
     // Onde visible : un anneau qui s'élargit jusqu'au rayon réel.
     sfx('lantern');
-    const ring = this.add.circle(cx * RS, cy * RS, r * RS, 0xffd27a, 0).setStrokeStyle(6, 0xffd27a, 0.9).setDepth(Z.top).setScale(0.1);
+    // Lumière lunaire (W05-04) : l'onde est argentée, et l'anneau de lune (FX23) s'élargit avec elle.
+    const moon = !!this.info.moon, tone = moon ? 0xd4e8ff : 0xffd27a;
+    const ring = this.add.circle(cx * RS, cy * RS, r * RS, tone, 0).setStrokeStyle(6, tone, 0.9).setDepth(Z.top).setScale(0.1);
+    if (moon) this.fx('fx_moon', cx, cy, (r * RS * 2) / 170, { depth: Z.top }).setBlendMode(Phaser.BlendModes.ADD);
     this.tweens.add({ targets: ring, scale: 1, alpha: 0, duration: 420, ease: 'Cubic.easeOut', onComplete: () => ring.destroy() });
     this.lanternGlow.setAlpha(0.9).setScale((r * RS * 2) / 256 * 0.6);
     this.tweens.add({ targets: this.lanternGlow, alpha: 0, scale: (r * RS * 2) / 256 * 1.15, duration: 520 });
@@ -3269,6 +3374,13 @@ export class LevelScene extends Phaser.Scene {
       sl.timer = tuning.assisted ? SLAB_TIME * 1.5 : SLAB_TIME;
       sl.sprite.setFrame(1); sl.glow.setAlpha(0.55);
     }
+    // Lumière lunaire (W05-04) : l'onde dissipe les ombres bloquantes à portée.
+    if (moon) {
+      for (const g of this.glooms) {
+        if (g.gone || Math.abs(g.def.x - cx) > r + 50 || cy < g.r0 * TILE - 60 || cy > (g.r1 + 1) * TILE + 60) continue;
+        this.dispelGloom(g);
+      }
+    }
     // Souffle des aurores (W04-04) : l'onde éveille les socles à portée, leur courant porte le panda quelques secondes.
     if (this.info.aurora) {
       for (const sc of this.socles) {
@@ -3294,6 +3406,19 @@ export class LevelScene extends Phaser.Scene {
     }
     this.fight?.onPulse(cx, cy, r);
     for (const w of this.wardens) w.onPulse(cx, cy, r);
+  }
+
+  /** L'ombre bloquante se déchire (P19 : traversée de lumière, puis des volutes qui s'effacent) et libère sa colonne. */
+  private dispelGloom(g: Gloom) {
+    g.gone = true;
+    this.tweens.killTweensOf(g.sprite);
+    g.sprite.setFrame(1).setAlpha(1).setScale(GLOOM_SCALE);
+    this.after(0.22, () => g.sprite.setFrame(2));
+    this.tweens.add({ targets: g.sprite, alpha: 0, delay: 260, duration: 650, onComplete: () => g.sprite.setVisible(false) });
+    this.sparks.explode(14, g.def.x * RS, (g.def.y - 90) * RS);
+    sfx('secret');
+    markMoonKnown();
+    this.after(0.3, () => { for (let r = g.r0; r <= g.r1; r++) if (this.world.code(g.col, r) === DOOR) this.world.setCode(g.col, r, EMPTY); });
   }
 
   /** Un passage secret s'ouvre en entier : les blocs voisins s'effritent avec lui. */
@@ -3504,8 +3629,14 @@ export class LevelScene extends Phaser.Scene {
       } else if (e.kind === 'mole') {
         // Dessinée tournée vers la droite. Pendant l'avertissement, le monticule tremble et ses cristaux rosissent.
         e.sprite.setFlipX(e.dir < 0).setScale(FOE_SCALE);
-        if (e.mode === 'warn') { e.sprite.x += Math.sin(t * 60) * 3; e.sprite.setTint(Math.sin(t * 24) > 0 ? 0xffffff : 0xffb8f0); }
+        if (e.mode === 'warn') { e.sprite.x += Math.sin(t * 60) * 3; e.sprite.setTint(Math.sin(t * 24) > 0 ? 0xffffff : e.species ? 0xc8f0ff : 0xffb8f0); }
         else if (e.mode !== 'shelter') e.sprite.clearTint();
+        if (e.species === 'angler') {
+          // Le bas du dessin est sous la vase : l'image descend d'autant, et ce qui dépasserait sous le sol est coupé.
+          const k = e.emerge ?? 1, sunk = (1 - k) * ANGLER_BODY;
+          e.sprite.y += sunk * FOE_SCALE;
+          e.sprite.setCrop(0, 0, 264, ANGLER_FOOT - sunk);
+        }
       } else if (e.kind === 'hog') {
         // Dessiné tourné vers la droite. En roulade, la boule tourne sur elle-même autour de son centre.
         e.sprite.setScale(FOE_SCALE);
@@ -3736,7 +3867,7 @@ export class LevelScene extends Phaser.Scene {
           else if (p.gliding) loop('panda_glide');
           else pose('panda_jump', p.vy < -280 ? 2 : p.vy < -90 ? 3 : p.vy < 90 ? 4 : p.vy < 320 ? 5 : 6);
         } else if (p.pulseTime > 0 && Math.abs(p.vx) < 30) {
-          pose('panda_lantern', Math.min(5, Math.floor((0.45 - p.pulseTime) / 0.075)));
+          pose(this.info.moon ? 'panda_moon' : 'panda_lantern', Math.min(5, Math.floor((0.45 - p.pulseTime) / 0.075)));
         } else if (p.landTime > 0 && Math.abs(p.vx) < 60) {
           pose('panda_land', p.landTime > 0.07 ? 1 : 2);
         } else {

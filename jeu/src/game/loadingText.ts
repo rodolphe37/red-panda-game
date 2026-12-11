@@ -25,6 +25,11 @@ const WORLD: Record<number, WorldText> = {
     build: 'Les îlots de coton se posent, les courants d’air se lèvent…',
     music: 'Le vent des îles-nuages s’accorde…', guardian: 'Nimbélis', mini: 'la grande méduse de nuage',
   },
+  5: {
+    title: 'La lune se lève sur le marais…', dusk: 'La brume monte sur le marais lunaire…',
+    build: 'Les berges de mousse se dessinent, les nénuphars s’ouvrent sur l’eau sombre…',
+    music: 'Les grenouilles du marais accordent leur chant…', guardian: 'Sélunacre', mini: 'la grenouille de nacre géante',
+  },
 };
 
 export type EntryTexts = { title: string; level: string; images: string; build: string; music: string; ready: string };

@@ -107,6 +107,17 @@ export const BESTIARY: readonly BestiaryEntry[] = [
     tip: 'il plane au-dessus du chemin et pique là où il t\'a vu ; ne t\'arrête pas sous lui, ou calme-le avec la lanterne' },
   { id: 'medusaqueen', name: 'La grande méduse de nuage', world: 4, chapter: 2, guardian: true, level: 'w04-20', pic: portrait('mg10_portrait', 387, 420),
     tip: 'elle flotte au-dessus de toi et presse son chapeau : écarte-toi de la marque où sa pluie va tomber ; épuisée, elle descend : calme-la avec la lanterne, deux fois' },
+  // Monde 5, marais lunaire.
+  { id: 'frog', name: 'Grenouille de nacre', world: 5, chapter: 1, level: 'w05-01', pic: foe('frog_idle', 4, 200, 176),
+    tip: 'elle se ramasse quand tu approches, puis bondit en arc vers toi ; écarte-toi, passe après son bond, ou calme-la avec la lanterne' },
+  { id: 'reed', name: 'Roseau marcheur', world: 5, chapter: 1, level: 'w05-02', pic: foe('reed_idle', 4, 200, 210),
+    tip: 'il patrouille sur la berge d\'un bout à l\'autre ; saute par-dessus, ou calme-le avec la lanterne' },
+  { id: 'moth', name: 'Mite lunaire', world: 5, chapter: 1, level: 'w05-03', pic: foe('moth_idle', 4, 240, 210),
+    tip: 'posée au bout de son couloir, elle frémit puis le traverse d\'un trait ; baisse-toi ou roule dessous, ou calme-la avec la lanterne' },
+  { id: 'angler', name: 'Lueur des profondeurs', world: 5, chapter: 1, level: 'w05-05', pic: foe('angler_idle', 4, 264, 190),
+    tip: 'seul son lumignon dépasse de la vase et te suit ; ne reste pas sur place, elle émerge sous toi' },
+  { id: 'selunacre', name: 'Sélunacre', world: 5, chapter: 1, guardian: true, level: 'w05-10', pic: portrait('selu_portrait', 454, 420),
+    tip: 'saute la vague de son plongeon et l\'ombre qui rampe vers toi ; quand elle reprend son souffle, allume une lanterne de pierre avec la lumière lunaire. Cinq lanternes, et sa source revit' },
 ];
 
 const BY_ID = new Map(BESTIARY.map(b => [b.id, b]));

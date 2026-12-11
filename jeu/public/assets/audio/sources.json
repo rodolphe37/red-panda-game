@@ -295,6 +295,12 @@
    "seconds": 130.1,
    "bytes": 1848064,
    "source": "musique/au02_w04_alt_the-sun-awoke.wav"
+  },
+  "w05": {
+   "file": "assets/audio/music/w05.m4a",
+   "seconds": 94.5,
+   "bytes": 1350604,
+   "source": "musique/au02_w05_alt_moody.wav"
   }
  }
 }

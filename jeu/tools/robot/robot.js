@@ -1126,12 +1126,68 @@ class MedusaQueenRobot extends Robot {
   }
 }
 
+/**
+ * Arène de Sélunacre (W05-10) : sauter l'ombre qui rampe et les ondes du plongeon, s'écarter de la marque du plongeon, se
+ * placer entre les colonnes de brume ; pendant qu'il se repose, allumer la lanterne de pierre la plus proche.
+ */
+class SelunacreRobot extends Robot {
+  decide() {
+    const L = this.L, p = this.p, f = L.fight;
+    if (L.finished || !f) return;
+    if (L.pendingRespawn > 0 || p.state === 'respawn') { if (!this.respawning) { this.respawning = true; this.deaths++; } this.keys({}); return; }
+    this.respawning = false;
+    if (p.state === 'hurt') { this.keys({}); return; }
+    const cx = p.centerX, W = L.world.width;
+    const lag = this.delayed ? 0.07 : 0;
+    const k = {};
+    let jump = false;
+    for (const w of f.waves) {
+      const dist = (cx - w.x) * w.dir;
+      if (dist < -20) continue;
+      const eta = w.delay + (dist - 30) / w.speed;
+      if (eta < 0.2 + lag && eta > -0.05) jump = true;
+    }
+    const lantern = f.lanterns.filter(q => !q.lit).reduce((b, q) => (!b || Math.abs(q.def.x - cx) < Math.abs(b.def.x - cx) ? q : b), null);
+    const mine = cx < f.x ? -1 : 1;
+    const far = this.style === 'fonceur' ? 200 : 260;
+    const clamp = x => Math.min(W - 40, Math.max(40, x));
+    let goal = cx;
+    if (f.state === 'recover' && lantern) {
+      goal = lantern.def.x + (cx < lantern.def.x ? -40 : 40);
+      if (Math.abs(lantern.def.x - cx) < 105 && this.lanternReady()) this.press('lantern');
+      const through = (lantern.def.x - f.x) * mine < 0;
+      if (through && 5 - f.timer < (Math.abs(f.x - mine * -110 - cx)) / 220 + 0.4 + lag) goal = clamp(f.x + mine * far);
+    } else if (f.attack === 'leap' && (f.state === 'warn' || f.state === 'jump')) {
+      goal = clamp(f.leapTo + mine * 200);
+      // Contre le bord, la place qui reste suffit si son corps (66 u de demi-largeur) ne nous atteint pas en retombant.
+      if (Math.abs(goal - f.leapTo) < 106) goal = clamp(f.leapTo - mine * 200);
+    } else if (f.attack === 'mist' && f.mists.length && (f.state === 'warn' || f.state === 'attack')) {
+      // Entre deux colonnes, ou au-delà, loin de son corps : la place la plus proche.
+      const m = f.mists;
+      const spots = [m[0] - 130, (m[0] + m[1]) / 2, (m[1] + m[2]) / 2, m[2] + 130]
+        .filter(x => x > 40 && x < W - 40 && Math.abs(x - f.x) > 120);
+      if (spots.length) goal = spots.reduce((b, x) => (Math.abs(x - cx) < Math.abs(b - cx) ? x : b));
+    } else {
+      goal = clamp(f.x + mine * far);
+      // Coincé contre le bord : on reste là, les ombres se sautent.
+    }
+    // Une ombre ou une onde qui file dans le même sens que nous : on l'attend sur place et on la saute.
+    for (const w of f.waves) {
+      const dist = (cx - w.x) * w.dir;
+      if (dist > -30 && dist < 420 && (goal - cx) * w.dir > 0) goal = cx;
+    }
+    if (Math.abs(goal - cx) > 8) { k.left = goal < cx; k.right = goal > cx; }
+    if (p.onGround) k.jump = jump; else k.jump = p.vy < 0;
+    this.keys(k);
+  }
+}
+
 /** Une partie du niveau affiché. `style` : lanterne, sauteur ou fonceur ; `delay` : graine des réactions retardées. */
 export async function run(opts = {}) {
   const L = scene();
   if (!L) throw new Error('Aucun niveau affiché');
   const kind = L.level.boss?.kind;
-  const robot = kind === 'roncemere' ? new RoncemereRobot(opts) : kind === 'poupon' ? new PouponRobot(opts) : kind === 'medusaqueen' ? new MedusaQueenRobot(opts) : L.level.boss ? new ArenaRobot(opts) : new Robot(opts);
+  const robot = kind === 'roncemere' ? new RoncemereRobot(opts) : kind === 'poupon' ? new PouponRobot(opts) : kind === 'medusaqueen' ? new MedusaQueenRobot(opts) : kind === 'selunacre' ? new SelunacreRobot(opts) : L.level.boss ? new ArenaRobot(opts) : new Robot(opts);
   const max = (opts.max ?? 420) / DT;
   // Le jeu en pause : seul le robot fait avancer la simulation, pas à pas, comme le ferait la boucle du jeu.
   L.paused = true;
@@ -1164,7 +1220,9 @@ export async function run(opts = {}) {
       const foes = (L.enemies ?? []).filter(e => Math.abs(e.x - cx) < 260).map(e => `${e.kind}/${e.mode}@${Math.round(e.x)}${e.hop ? '^' + Math.round(e.hop) : ''}`);
       const cr = (L.crushers ?? []).filter(c => Math.abs(c.def.x - cx) < 200).map(c => `pilon/${c.mode}@${Math.round(c.def.x)}`);
       const wd = (L.wardens ?? []).filter(w => Math.abs(w.x - cx) < 400 && w.state !== 'calm').map(w => `gardien/${w.state}${w.timer.toFixed(2)}@${Math.round(w.x)},${Math.round(w.y)}→${Math.round(w.mark)}`);
-      ring.push(`${(n * DT).toFixed(2)} x${Math.round(cx)} y${Math.round(p.bottom)} vx${Math.round(p.vx)} [${robot.kb.held()}] i${robot.i} « ${robot.note} » ${[...foes, ...cr, ...wd].join(' ')}`);
+      // Arène : le geste du gardien, sa place, et ce qu'il lance (ondes, brume).
+      const f = L.fight, fg = f ? [`combat/${f.state}/${f.attack ?? ''}${f.timer != null ? f.timer.toFixed(2) : ''}@${Math.round(f.x)}`, ...(f.waves ?? []).map(w => `onde${w.dir > 0 ? '→' : '←'}${Math.round(w.x)}${w.delay > 0 ? '…' : ''}`), ...(f.mists ?? []).map(m => `brume@${Math.round(m)}`)] : [];
+      ring.push(`${(n * DT).toFixed(2)} x${Math.round(cx)} y${Math.round(p.bottom)} vx${Math.round(p.vx)} [${robot.kb.held()}] i${robot.i} « ${robot.note} » ${[...foes, ...cr, ...wd, ...fg].join(' ')}`);
       if (ring.length > 14) ring.shift();
     }
     if (opts.watch && n % opts.watch === 0) { L.paused = false; await sleep(0); L.paused = true; }

@@ -12,7 +12,7 @@ export type LevelSave = {
   bestFireflies: number;
 };
 /** Drapeaux « le joueur sait déjà faire ceci » : on ne lui explique plus. */
-const FLAGS = ['intro', 'glide', 'shell', 'vine', 'wind', 'spring', 'push', 'drop', 'prism', 'crusher', 'link', 'trained', 'crab', 'shade', 'top', 'slug', 'mole', 'jelly', 'hog', 'crow', 'squirrel', 'spider', 'puppet', 'beetle', 'paperbird', 'windbag', 'tilt', 'roncebulle', 'branchotin', 'eclatillon', 'medusa', 'plume', 'skyfish', 'whirl', 'gust', 'aurora', 'sheep', 'kite', 'louse'] as const;
+const FLAGS = ['intro', 'glide', 'shell', 'vine', 'wind', 'spring', 'push', 'drop', 'prism', 'crusher', 'link', 'trained', 'crab', 'shade', 'top', 'slug', 'mole', 'jelly', 'hog', 'crow', 'squirrel', 'spider', 'puppet', 'beetle', 'paperbird', 'windbag', 'tilt', 'roncebulle', 'branchotin', 'eclatillon', 'medusa', 'plume', 'skyfish', 'whirl', 'gust', 'aurora', 'sheep', 'kite', 'louse', 'frog', 'moth', 'reed', 'angler', 'moon', 'mirror'] as const;
 type Flag = typeof FLAGS[number];
 /**
  * Toute la progression : niveaux, drapeaux des explications déjà données, dernier jour joué (pour le rappel du jour).
@@ -228,6 +228,12 @@ export function markGustKnown() { if (save.gust) return; save.gust = true; write
 /** Souffle des aurores (W04-04) : le joueur s'est déjà laissé porter par un courant éveillé. */
 export function auroraKnown(): boolean { return save.aurora === true; }
 export function markAuroraKnown() { if (save.aurora) return; save.aurora = true; write(); }
+/** Lumière lunaire (W05-04) : le joueur a déjà dissipé une ombre bloquante. */
+export function moonKnown(): boolean { return save.moon === true; }
+export function markMoonKnown() { if (save.moon) return; save.moon = true; write(); }
+/** Miroirs lunaires (O24, W05-03) : le joueur en a déjà fait briller deux (les prismes des grottes ont leur propre réglage). */
+export function mirrorKnown(): boolean { return save.mirror === true; }
+export function markMirrorKnown() { if (save.mirror) return; save.mirror = true; write(); }
 export function markLinkKnown() {
   if (save.link) return;
   save.link = true;
@@ -238,7 +244,7 @@ export function markLinkKnown() {
  *  géode), ceux du chapitre 2 de la forêt (hérisson-bogues, corbeau-brindilles) et du village (écureuil à ressort, araignée
  *  de laiton). */
 export type CaveFoe = 'roncebulle' | 'branchotin' | 'eclatillon' | 'crab' | 'shade' | 'top' | 'slug' | 'mole' | 'hog' | 'crow' | 'squirrel' | 'spider' | 'puppet' | 'beetle' | 'paperbird' | 'windbag'
-  | 'medusa' | 'plume' | 'skyfish' | 'whirl' | 'sheep' | 'kite' | 'louse';
+  | 'medusa' | 'plume' | 'skyfish' | 'whirl' | 'sheep' | 'kite' | 'louse' | 'frog' | 'moth' | 'reed' | 'angler';
 /** Le joueur en a déjà passé deux de cette espèce. */
 export function foeKnown(kind: CaveFoe): boolean { return save[kind] === true; }
 export function markFoeKnown(kind: CaveFoe) {
