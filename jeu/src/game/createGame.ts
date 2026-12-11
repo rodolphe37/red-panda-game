@@ -46,8 +46,11 @@ export async function createGame(parent: HTMLElement): Promise<Phaser.Game> {
       game.scene.start('level', first ? { id: info.id, entry: entryAt } : { id: info.id });
     } else if (c === 'map') {
       game.scene.stop('level');
-      // Retour de l'entraînement : la carte s'ouvre sur le niveau le plus avancé, comme au lancement.
-      const levelId = isTraining(hud.get().levelId) ? furthestLevelId() : hud.get().levelId;
+      // Retour de l'entraînement : la carte s'ouvre sur le niveau le plus avancé, comme au lancement. Depuis la fenêtre
+      // « Niveau terminé », elle s'ouvre sur le niveau suivant (celui du bouton « Niveau suivant »), pas sur celui
+      // qu'on vient de finir ; depuis la pause, sur le niveau en cours.
+      const { levelId: current, results } = hud.get();
+      const levelId = isTraining(current) ? furthestLevelId() : results?.next ?? current;
       hud.set({ screen: 'map', levelId, results: null, paused: false, prompt: null, tutoKey: null, boss: null, packLoading: false, packFetch: false, entryAt: 0, wide: false });
     }
   });
