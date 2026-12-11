@@ -14,13 +14,20 @@
 //   même épreuve (même tronçon, même variante), jamais plus de FAMILY_MAX fois le même tronçon (sous des variantes
 //   différentes), jamais deux fois de suite le même tronçon, jamais deux fois la même suite de deux tronçons ; d'un niveau
 //   à l'autre, jamais le même parcours, ni la même suite de RUN épreuves. Tout niveau hors arène a son parcours relevé ;
-// - un cloporte-tonnelet au moins dans chaque niveau du village hors gardiens (0.70.0 : W03-19 allongé n'en avait plus).
+// - un cloporte-tonnelet au moins dans chaque niveau du village hors gardiens (0.70.0 : W03-19 allongé n'en avait plus) ;
+// - chaque caisse se pousse : d'un côté au moins, le panda tient sur le sol contre elle (0.71.1, W03-06) ;
+// - aucun coffre, balise, levier ni caisse du village devant une cabane du décor (0.71.1 : bois sur bois, le coffre de
+//   W03-05 et des balises disparaissaient).
 // Les fichiers TypeScript des niveaux sont chargés par Vite, comme dans le jeu.
 import { createServer } from 'vite';
 
 const SOLID = 1;
 const R = 14;
 const LINK_REACH = 20;
+/** Côté d'une caisse (LevelScene, CRATE). */
+const CRATE = 48;
+/** Panda debout (player.ts, STAND_W × STAND_H ; le module lit `window`, il ne se charge pas ici). */
+const STAND_W = 30, STAND_H = 46;
 /** Un même tronçon, sous des variantes différentes, au plus deux fois par niveau. */
 const FAMILY_MAX = 2;
 /** Aucune suite de trois épreuves identiques d'un niveau à l'autre. */
@@ -34,7 +41,8 @@ const vite = await createServer({
 let failures = 0;
 try {
   const { LEVELS, TRAINING } = await vite.ssrLoadModule('/src/game/level/index.ts');
-  const { TILE } = await vite.ssrLoadModule('/src/game/level/types.ts');
+  const { TILE, DOOR } = await vite.ssrLoadModule('/src/game/level/types.ts');
+  const { houseHides, HOUSE_FREE } = await vite.ssrLoadModule('/src/game/level/houses.ts');
   const { POWERS } = await vite.ssrLoadModule('/src/game/powers.ts');
   const { MIN_GAP, EACH_GAP, EXIT_GAP } = await vite.ssrLoadModule('/src/game/level/checkpoints.ts');
   /** Objets à pouvoir trouvés dans les niveaux : identifiant → niveaux qui le cachent. */
@@ -98,6 +106,33 @@ try {
             }
           }
           routes.set(info.id, runs.map(run => run.map(r => r.sig)));
+        }
+      }
+      // Caisses (0.71.1 : celle de W03-06 était au ras d'un seuil, le panda n'avait pas la place de se mettre à côté) :
+      // d'un côté au moins, le panda tient debout sur le sol contre la caisse et la caisse peut partir de l'autre côté.
+      const solidIn = (x0, y0, x1, y1) => {
+        for (let c = Math.floor(x0 / TILE); c <= Math.floor((x1 - 0.01) / TILE); c++) {
+          for (let r = Math.floor(y0 / TILE); r <= Math.floor((y1 - 0.01) / TILE); r++) {
+            const k = code(c * TILE + 1, r * TILE + 1);
+            if (k === SOLID || k === DOOR) return true;
+          }
+        }
+        return false;
+      };
+      for (const e of lv.entities.filter(e => e.type === 'crate')) {
+        const l = e.x - CRATE / 2, r = e.x + CRATE / 2, y = e.y;
+        const room = (x0, x1) => !solidIn(x0, y - STAND_H, x1, y) && solidIn(x0, y, x1, y + 1);
+        const fromLeft = room(l - STAND_W, l) && !solidIn(r, y - CRATE + 1, r + 1, y - 1);
+        const fromRight = room(r, r + STAND_W) && !solidIn(l - 1, y - CRATE + 1, l, y - 1);
+        if (!fromLeft && !fromRight) problems.push(`caisse ${e.id} (colonne ${(e.x / TILE).toFixed(1)}) impossible à pousser : pas de place pour le panda contre elle sur le sol`);
+      }
+      // Village (0.71.1) : jamais une cabane du décor derrière un coffre, une balise, un levier ou une caisse ; bois sur
+      // bois, ils ne se voyaient plus (coffre de W03-05, balises).
+      if (lv.theme === 'village') {
+        const houses = lv.entities.filter(e => e.type === 'decor' && e.sheet === 'vg_house');
+        for (const o of lv.entities.filter(e => HOUSE_FREE[e.type])) {
+          const h = houses.find(e => houseHides(e.x, e.y, e.frame ?? 0, e.scale ?? 1, o));
+          if (h) problems.push(`${o.type} ${o.id} (colonne ${(o.x / TILE).toFixed(1)}) devant une cabane du décor (à ${Math.round(h.x - o.x)} u)`);
         }
       }
       if (info.world === 3 && !info.guardian && !lv.entities.some(e => e.type === 'louse')) {

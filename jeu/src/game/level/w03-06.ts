@@ -45,15 +45,16 @@ export function buildW0306() {
   b.add('flower', 47 * TILE, top(10));
   b.arc(47, 51, top(6) - 40, 50);
 
-  // D. Grenier 2. La caisse est contre le seuil, sous l'étagère du fragment 2 ; poussée jusqu'à l'autre étagère, elle
-  // mène à la sortie haute (trop haute pour un saut depuis le plancher). On ne peut que la pousser vers la sortie.
+  // D. Grenier 2. La caisse est à l'entrée, sous l'étagère du fragment 2 ; poussée jusqu'à l'autre étagère, elle
+  // mène à la sortie haute (trop haute pour un saut depuis le plancher). Le panda arrive sur le plancher, à gauche de
+  // la caisse : il a la place de la pousser (0.71.1 : un seuil d'une tuile, au ras du dessus de la caisse, l'en empêchait).
+  // Poussée vers l'entrée, elle tombe au plancher d'en bas et revient à sa place (`home`).
   deck(50, 70, 6);
-  b.block(50, 50, 5, 5);
   b.block(50, 72, 0, 0);
   b.block(71, 72, 3, 7);
   b.shade(51, 70, 1, 5);
   b.add('checkpoint', 52.5 * TILE, top(6));
-  b.add('crate', mid(51), top(6));
+  b.add('crate', mid(51), top(6), { home: true });
   b.plank(51, 1.6, top(6) - 125);
   b.add('fragment', 51.8 * TILE, top(6) - 125 - 36, { index: 1 });
   b.plank(64, 5, top(6) - 125);

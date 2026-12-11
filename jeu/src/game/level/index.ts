@@ -2,6 +2,7 @@
 import type { Pack } from '../assets';
 import type { LevelData } from './types';
 import { EACH_GAP, MIN_GAP, spaceCheckpoints } from './checkpoints';
+import { clearHouses } from './houses';
 import { buildW0101 } from './w01-01';
 import { buildW0102 } from './w01-02';
 import { buildW0103 } from './w01-03';
@@ -230,10 +231,11 @@ const CHAIN: LevelInfo[] = [
 ];
 
 /** La chaîne des niveaux, balises espacées par une seule règle (`checkpoints.ts`). */
-/** Balises espacées (`checkpoints.ts`) ; au village, hors niveaux de gardien, cloportes-tonnelets (`lice.ts`). */
+/** Balises espacées (`checkpoints.ts`) ; au village, hors niveaux de gardien, cloportes-tonnelets (`lice.ts`) ; enfin,
+ * aucune cabane du décor derrière un objet en bois (`houses.ts`). */
 export const LEVELS: LevelInfo[] = CHAIN.map(l => ({ ...l, build: () => {
   const lv = spaceCheckpoints(l.build(), l.everyChallenge ? EACH_GAP : MIN_GAP);
-  return l.world === 3 && !l.guardian ? placeLice(lv) : lv;
+  return clearHouses(l.world === 3 && !l.guardian ? placeLice(lv) : lv);
 } }));
 
 /** Les mondes, dans l'ordre. `map` : image de la carte (C06 à C11, puis C13 à C16). */

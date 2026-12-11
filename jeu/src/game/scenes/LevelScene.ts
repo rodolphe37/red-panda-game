@@ -2049,6 +2049,16 @@ export class LevelScene extends Phaser.Scene {
         c.y = ny;
         if (c.y > w.height + 200) { c.y = w.height + 200; c.vy = 0; }
       }
+      // Tombée dans un vide, ou plus bas que son étage pour une caisse `home` : elle revient à sa place dès que la
+      // place est libre, sans attendre une réapparition du panda (0.71.1, W03-06 : poussée vers l'entrée, elle
+      // tombait au plancher d'en bas et le grenier n'avait plus de caisse).
+      const lost = c.y >= w.height + 200 || (c.def.home && c.vy === 0 && c.y > c.def.y + TILE / 2);
+      if (lost && !blocked(c, c.def.x, c.def.y)
+        && !(p.x + p.w > c.def.x - CRATE / 2 && p.x < c.def.x + CRATE / 2 && p.bottom > c.def.y - CRATE && p.y < c.def.y)) {
+        c.x = c.def.x; c.y = c.def.y; c.vy = 0;
+        c.sprite.setAlpha(0);
+        this.tweens.add({ targets: c.sprite, alpha: 1, duration: 350 });
+      }
       // Poussée : le panda, au sol, entre dans le flanc de la caisse.
       const l = c.x - CRATE / 2, r = c.x + CRATE / 2;
       if (p.bottom > c.y - CRATE + 6 && p.y < c.y && p.x + p.w > l && p.x < r) {

@@ -52,6 +52,9 @@ export type EntityDef = {
   maxX?: number;
   /** Fragment : numéro 0 à 2. */
   index?: number;
+  /** Caisse : tombée plus bas que son étage (dans un vide ou sur un plancher d'en bas), elle revient à sa place. Pour
+   * une caisse dont on a besoin là où elle est, qu'une poussée du mauvais côté ferait perdre (W03-06, 0.71.1). */
+  home?: boolean;
   /** Eau, plateformes : taille en unités. Liane : `y` est le haut de la branche, `h` sa longueur.
    * Courant ascendant : `x` milieu, `y` bas de la colonne, `w` largeur, `h` hauteur. Socle des aurores (`socle`) : de
    * même ; son courant dort jusqu'à ce que l'onde de la lanterne l'éveille (souffle des aurores, monde 4). */
