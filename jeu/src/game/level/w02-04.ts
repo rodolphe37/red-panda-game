@@ -88,8 +88,10 @@ export function buildW0204() {
   b.dress(20204);
   // Allongé (0.58.0) : deux passages en tronçons, chacun fini par une balise, posés juste après une balise du
   // niveau d'origine (ou à son début), qui glisse intacte vers la droite. Le robot joue chaque passage.
+  // 0.68.0 : passage déplacé (colonne 121 → 120) : il séparait le prisme et ses ponts de cristal, laissés à 80 cases l'un
+  // de l'autre depuis la 0.58.0 ; `splice` refuse désormais une telle coupure.
   return lengthen(b.build(), [
     [61, [[toupies], [balise], [lumis], [pontPrisme], [balise], [eclats], [balise]]],
-    [121, [[toupies, { n: 2 }], [balise], [lumis], [crabes], [balise], [stalactites], [balise]]],
+    [120, [[toupies, { n: 2 }], [balise], [lumis], [crabes], [balise], [stalactites], [balise]]],
   ], 2047);
 }

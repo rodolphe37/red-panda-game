@@ -121,8 +121,10 @@ export function buildW0104() {
   b.dress(404);
   // Allongé (0.58.0) : deux passages en tronçons, chacun fini par une balise, posés juste après une balise du
   // niveau d'origine (ou à son début), qui glisse intacte vers la droite. Le robot joue chaque passage.
+  // 0.68.0 : passage déplacé (colonne 54 → 41) : il séparait les dalles et le passage qu'elles ouvrent, laissés à 80 cases l'un
+  // de l'autre depuis la 0.58.0 ; `splice` refuse désormais une telle coupure.
   return lengthen(b.build(), [
-    [54, [[lumis], [balise], [roncebulles], [planches], [balise], [escargots], [trouees], [balise]]],
+    [41, [[lumis], [balise], [roncebulles], [planches], [balise], [escargots], [trouees], [balise]]],
     [106, [[branchotins], [balise], [lumis], [buttes], [balise], [roncebulles, { n: 2 }], [balise]]],
   ], 1047);
 }

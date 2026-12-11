@@ -52,6 +52,7 @@ import { buildW0411, buildW0412, buildW0413, buildW0414, buildW0415, buildW0416,
 import { buildW0401, buildW0402, buildW0403, buildW0404, buildW0405, buildW0406, buildW0407, buildW0408, buildW0409 } from './w04';
 import { buildW0312, buildW0313, buildW0314, buildW0316, buildW0317, buildW0318 } from './generated/w03';
 import { buildTraining, TRAINING_ID } from './training';
+import { placeLice } from './lice';
 
 export { TRAINING_ID };
 
@@ -229,7 +230,11 @@ const CHAIN: LevelInfo[] = [
 ];
 
 /** La chaîne des niveaux, balises espacées par une seule règle (`checkpoints.ts`). */
-export const LEVELS: LevelInfo[] = CHAIN.map(l => ({ ...l, build: () => spaceCheckpoints(l.build(), l.everyChallenge ? EACH_GAP : MIN_GAP) }));
+/** Balises espacées (`checkpoints.ts`) ; au village, hors niveaux de gardien, cloportes-tonnelets (`lice.ts`). */
+export const LEVELS: LevelInfo[] = CHAIN.map(l => ({ ...l, build: () => {
+  const lv = spaceCheckpoints(l.build(), l.everyChallenge ? EACH_GAP : MIN_GAP);
+  return l.world === 3 && !l.guardian ? placeLice(lv) : lv;
+} }));
 
 /** Les mondes, dans l'ordre. `map` : image de la carte (C06 à C11, puis C13 à C16). */
 export const WORLDS = [

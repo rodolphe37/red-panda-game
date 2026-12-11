@@ -12,7 +12,7 @@ export type LevelSave = {
   bestFireflies: number;
 };
 /** Drapeaux « le joueur sait déjà faire ceci » : on ne lui explique plus. */
-const FLAGS = ['intro', 'glide', 'shell', 'vine', 'wind', 'spring', 'push', 'drop', 'prism', 'crusher', 'link', 'trained', 'crab', 'shade', 'top', 'slug', 'mole', 'jelly', 'hog', 'crow', 'squirrel', 'spider', 'puppet', 'beetle', 'paperbird', 'windbag', 'tilt', 'roncebulle', 'branchotin', 'eclatillon', 'medusa', 'plume', 'skyfish', 'whirl', 'gust', 'aurora', 'sheep', 'kite'] as const;
+const FLAGS = ['intro', 'glide', 'shell', 'vine', 'wind', 'spring', 'push', 'drop', 'prism', 'crusher', 'link', 'trained', 'crab', 'shade', 'top', 'slug', 'mole', 'jelly', 'hog', 'crow', 'squirrel', 'spider', 'puppet', 'beetle', 'paperbird', 'windbag', 'tilt', 'roncebulle', 'branchotin', 'eclatillon', 'medusa', 'plume', 'skyfish', 'whirl', 'gust', 'aurora', 'sheep', 'kite', 'louse'] as const;
 type Flag = typeof FLAGS[number];
 /**
  * Toute la progression : niveaux, drapeaux des explications déjà données, dernier jour joué (pour le rappel du jour).
@@ -238,7 +238,7 @@ export function markLinkKnown() {
  *  géode), ceux du chapitre 2 de la forêt (hérisson-bogues, corbeau-brindilles) et du village (écureuil à ressort, araignée
  *  de laiton). */
 export type CaveFoe = 'roncebulle' | 'branchotin' | 'eclatillon' | 'crab' | 'shade' | 'top' | 'slug' | 'mole' | 'hog' | 'crow' | 'squirrel' | 'spider' | 'puppet' | 'beetle' | 'paperbird' | 'windbag'
-  | 'medusa' | 'plume' | 'skyfish' | 'whirl' | 'sheep' | 'kite';
+  | 'medusa' | 'plume' | 'skyfish' | 'whirl' | 'sheep' | 'kite' | 'louse';
 /** Le joueur en a déjà passé deux de cette espèce. */
 export function foeKnown(kind: CaveFoe): boolean { return save[kind] === true; }
 export function markFoeKnown(kind: CaveFoe) {

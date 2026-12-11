@@ -178,6 +178,12 @@ function splice(lv: LevelData, col: number, parts: [Chunk, Opts?][], seed: numbe
   }
   for (const p of lv.platforms) if (p.x < X && p.x + p.w > X) fail('une plateforme passe par-dessus');
   for (const s of lv.shades) if (s.x < X && s.x + s.w > X) fail('une zone sombre passe par-dessus');
+  // Un levier, un relais (ou la roue qui tourne avec) et ce qu'ils commandent restent du même côté : séparés, le levier
+  // restait au début du niveau et sa plateforme 75 cases plus loin (W03-02 et W03-09, de la 0.58.0 à la 0.67.0).
+  for (const e of lv.entities) {
+    const t = e.target ? lv.entities.find(o => o.id === e.target) : undefined;
+    if (t && (e.x < X) !== (t.x < X)) fail(`${e.id} et ${t.id}, qu'il commande, seraient séparés`);
+  }
   for (const e of lv.entities) {
     if (e.type === 'decor' || e.type === 'animal') continue;
     const lo = Math.min(e.x, e.minX ?? e.x, e.type === 'mover' ? e.x + Math.min(0, e.dx ?? 0) : e.x);

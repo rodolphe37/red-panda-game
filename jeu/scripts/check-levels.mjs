@@ -7,11 +7,15 @@
 //   toucher le sol plein, et sa phrase d'explication tient sur la bande des messages (60 signes au plus) (0.59.0) ;
 // - les balises sont espacées (0.67.0, `level/checkpoints.ts`) : au moins MIN_GAP cases entre deux (sauf celle de la
 //   clairière d'un gardien ; EACH_GAP dans un niveau-récapitulatif), aucune à moins de EXIT_GAP cases du portail.
+// - chaque lien existe et reste court (0.68.0) : un levier, une dalle, un relais, un prisme ou une roue et ce qu'ils
+//   commandent (`target`) sont à moins de LINK_REACH cases l'un de l'autre, à portée de vue. L'allongement de la 0.58.0
+//   avait laissé des leviers 75 à 90 cases avant leur plateforme (W01-04, W02-04, W03-02, W03-09).
 // Les fichiers TypeScript des niveaux sont chargés par Vite, comme dans le jeu.
 import { createServer } from 'vite';
 
 const SOLID = 1;
 const R = 14;
+const LINK_REACH = 20;
 
 // Cache à part et aucune préparation de dépendances : le script ne dérange pas un serveur de développement en marche.
 const vite = await createServer({
@@ -49,6 +53,13 @@ try {
         if (e.type !== 'firefly' && e.type !== 'gold' && e.type !== 'fragment' && e.type !== 'power') continue;
         const touches = [[0, 0], [R, 0], [-R, 0], [0, R], [0, -R]].some(([dx, dy]) => code(e.x + dx, e.y + dy) === SOLID);
         if (touches) problems.push(`${e.type} ${e.id} touche le sol (colonne ${(e.x / TILE).toFixed(1)}, ligne ${(e.y / TILE).toFixed(2)})`);
+      }
+      for (const e of lv.entities.filter(e => e.target)) {
+        const t = lv.entities.find(o => o.id === e.target);
+        if (!t) problems.push(`${e.type} ${e.id} commande ${e.target}, absent du niveau`);
+        else if (Math.abs(e.x - t.x) > LINK_REACH * TILE) {
+          problems.push(`${e.type} ${e.id} (colonne ${(e.x / TILE).toFixed(1)}) à ${(Math.abs(e.x - t.x) / TILE).toFixed(1)} cases de ${t.type} ${t.id} qu'il commande (${LINK_REACH} au plus)`);
+        }
       }
       if (info !== TRAINING) {
         const col = x => (x / TILE).toFixed(1);

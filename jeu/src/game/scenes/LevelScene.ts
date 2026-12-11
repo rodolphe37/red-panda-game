@@ -56,6 +56,13 @@ const GATE_LIFT = 84;
 const ECLAT_SCALE = 0.5, ECLAT_HOP_TIME = 0.72, ECLAT_HOP_SPEED = 165, ECLAT_HOP_HEIGHT = 62;
 /** Escargot de mousse : échelle, vitesse de reptation (u/s), durée à l'abri (s), hauteur de sa coquille fermée (u). */
 const SNAIL_SCALE = 0.5, SNAIL_SPEED = 22, SNAIL_HIDE = 4.5, SNAIL_SHELL = 30;
+/** Images de l'escargot de mousse ou du cloporte-tonnelet (planche `louse` : 0 profil, 1 surpris, 2–3 il se roule,
+ *  4 il regarde entre ses lattes, 5 tonneau fermé). Le tonneau fermé a la hauteur de la coquille (SNAIL_SHELL). */
+const SHELL_LOOK = {
+  snail: { crawl: 'snail_crawl', hide: 'snail_hide', sheet: 'snail', warn: 4, closed: 6, peek: 7, ground: 180 / 184 },
+  louse: { crawl: 'louse_walk', hide: 'louse_hide', sheet: 'louse', warn: 1, closed: 5, peek: 4, ground: 146 / 150 },
+} as const;
+const shellLook = (e: Enemy) => SHELL_LOOK[e.species === 'louse' ? 'louse' : 'snail'];
 /** Dalle lumineuse : échelle, largeur et hauteur de la ligne de marche (u), durée allumée et part d'extinction (s). */
 const SLAB_SCALE = 0.6, SLAB_W = 60, SLAB_H = 35, SLAB_TIME = 6, SLAB_FADE = 1.6;
 /**
@@ -293,8 +300,9 @@ type Gust = { def: EntityDef; sign: Phaser.GameObjects.Sprite; mode: 'calm' | 'w
 type Socle = { def: EntityDef; wind: Wind; base: Phaser.GameObjects.Image; glow: Phaser.GameObjects.Image; art: Phaser.GameObjects.Sprite[]; timer: number };
 /** Caisse à pousser : milieu de la base (x, y), dessus marchable (plateforme qui la suit). */
 type Crate = { def: EntityDef; x: number; y: number; vy: number; sprite: Phaser.GameObjects.Image; plat: Platform; pushed: number };
-/** Ennemis des îles-nuages : chacun a le comportement (`kind`) d'un ennemi du village, ses images et sa consigne à lui. */
-type Species = 'medusa' | 'plume' | 'skyfish' | 'whirl' | 'sheep' | 'kite';
+/** Ennemis des îles-nuages : chacun a le comportement (`kind`) d'un ennemi du village, ses images et sa consigne à lui.
+ *  Le cloporte-tonnelet du village (`louse`) a celui de l'escargot de mousse. */
+type Species = 'medusa' | 'plume' | 'skyfish' | 'whirl' | 'sheep' | 'kite' | 'louse';
 type Enemy = {
   species?: Species;
   kind: 'roncebulle' | 'branchotin' | 'eclatillon' | 'snail' | 'crab' | 'shade' | 'top' | 'slug' | 'mole' | 'hog' | 'crow' | 'squirrel' | 'spider' | 'puppet' | 'beetle' | 'paperbird' | 'windbag'; def: EntityDef; sprite: Phaser.GameObjects.Sprite;
@@ -1258,11 +1266,13 @@ export class LevelScene extends Phaser.Scene {
           this.tilts.push({ def, plat, sprite, pivot, state: 'idle', timer: 0, side: 1, angle: 0 });
           break;
         }
+        case 'louse':
         case 'snail': {
-          // Dessiné tourné vers la droite ; il rampe lentement entre minX et maxX.
-          const sprite = this.add.sprite(x, y, 'snail', 0).setOrigin(0.5, 180 / 184).setScale(SNAIL_SCALE).setDepth(Z.enemy);
-          sprite.play({ key: 'snail_crawl', startFrame: Math.floor(Math.random() * 4) });
-          this.enemies.push({ kind: 'snail', def, sprite, x: def.x, prevX: def.x, dir: def.flip ? 1 : -1, mode: 'move', timer: 0, warned: false, cool: 0, hop: 0, prevHop: 0 });
+          // Dessiné tourné vers la droite ; il rampe lentement entre minX et maxX. Le cloporte-tonnelet du village fait de même.
+          const species = def.type === 'louse' ? 'louse' as const : undefined, look = SHELL_LOOK[species ?? 'snail'];
+          const sprite = this.add.sprite(x, y, look.sheet, 0).setOrigin(0.5, look.ground).setScale(SNAIL_SCALE).setDepth(Z.enemy);
+          sprite.play({ key: look.crawl, startFrame: Math.floor(Math.random() * 4) });
+          this.enemies.push({ kind: 'snail', species, def, sprite, x: def.x, prevX: def.x, dir: def.flip ? 1 : -1, mode: 'move', timer: 0, warned: false, cool: 0, hop: 0, prevHop: 0 });
           break;
         }
         case 'spikes': {
@@ -1825,12 +1835,14 @@ export class LevelScene extends Phaser.Scene {
     const glideHint = tuning.glideUnlocked && this.hasJumped && !this.fight && !glideKnown()
       ? (this.info.glides ? 'En l\'air, rappuie sur Saut et garde appuyé : le panda plane' : 'En l\'air, garde Saut appuyé : le panda plane') : null;
     // Escargot : tant que le joueur n'a jamais rebondi sur une coquille, on explique comment faire.
+    // Cloporte-tonnelet : la même chose, tant que le joueur n'a jamais rebondi sur un tonneau.
     let shellHint: string | null = null;
-    if (!shellKnown()) {
-      const near = this.enemies.find(e => e.kind === 'snail' && Math.abs(e.x - p.centerX) < 260 && Math.abs(e.def.y - p.bottom) < 140);
-      if (near) shellHint = near.mode === 'shelter' ? 'Saute sur la coquille : elle te fait rebondir bien plus haut qu\'un saut'
-        : 'Saute sur l\'escargot : il rentre dans sa coquille et te fait rebondir très haut';
-    }
+    const nearShell = this.enemies.find(e => e.kind === 'snail' && (e.species === 'louse' ? !foeKnown('louse') : !shellKnown())
+      && Math.abs(e.x - p.centerX) < 260 && Math.abs(e.def.y - p.bottom) < 140);
+    if (nearShell?.species === 'louse') shellHint = nearShell.mode === 'shelter' ? 'Saute sur le tonneau : il te fait rebondir bien plus haut qu\'un saut'
+      : 'Saute sur le cloporte : il se roule en tonneau et te fait rebondir très haut';
+    else if (nearShell) shellHint = nearShell.mode === 'shelter' ? 'Saute sur la coquille : elle te fait rebondir bien plus haut qu\'un saut'
+      : 'Saute sur l\'escargot : il rentre dans sa coquille et te fait rebondir très haut';
     // Liane : comment grimper et comment en partir, tant que le joueur n'en a jamais sauté.
     if (p.vineJumps > 0) markVineKnown();
     let vineHint: string | null = null;
@@ -1903,6 +1915,8 @@ export class LevelScene extends Phaser.Scene {
       const lo = e.def.minX ?? e.def.x - 96, hi = e.def.maxX ?? e.def.x + 96;
       if (p.centerX < lo - 260 || p.centerX > hi + 40) continue;
       // Forêt et entrée des grottes : les premiers ennemis du jeu, expliqués comme les autres.
+      // Cloporte-tonnelet : sa consigne est celle du rebond (`shellHint`, plus haut), comme pour l'escargot.
+      if (e.species === 'louse') continue;
       if (e.species) {
         // Îles-nuages : la consigne de l'espèce, pas celle de l'ennemi du village dont elle a le comportement.
         if (!foeKnown(e.species)) foeHint = this.skyFoeHint(e);
@@ -2607,24 +2621,25 @@ export class LevelScene extends Phaser.Scene {
         if (e.mode === 'move') {
           if (!e.warned && dist < 200 && sameFloor) {
             e.warned = true; e.mode = 'warn'; e.timer = 0.75;
-            e.sprite.anims.stop(); e.sprite.setFrame(4);
+            e.sprite.anims.stop(); e.sprite.setTexture(shellLook(e).sheet, shellLook(e).warn);
             e.dir = p.centerX < e.x ? -1 : 1;
           } else {
             patrol(SNAIL_SPEED);
             if (dist > 420) e.warned = false;
           }
         } else if (e.mode === 'warn') {
-          if (e.timer <= 0) { e.mode = 'move'; e.sprite.play('snail_crawl'); }
+          if (e.timer <= 0) { e.mode = 'move'; e.sprite.play(shellLook(e).crawl); }
         } else if (e.mode === 'shelter') {
           // L'antenne ressort juste avant qu'il ne reparte : on voit venir la fin de l'abri.
-          if (e.timer < 0.7 && e.sprite.frame.name !== '7') { e.sprite.anims.stop(); e.sprite.setFrame(7); }
-          if (e.timer <= 0) { e.mode = 'move'; e.warned = true; e.sprite.play('snail_crawl'); }
+          const look = shellLook(e);
+          if (e.timer < 0.7 && e.sprite.frame.name !== String(look.peek)) { e.sprite.anims.stop(); e.sprite.setTexture(look.sheet, look.peek); }
+          if (e.timer <= 0) { e.mode = 'move'; e.warned = true; e.sprite.play(look.crawl); }
           const shellTop = e.def.y - SNAIL_SHELL;
           if (!this.finished && p.vy > 0 && p.bottom >= shellTop - 4 && p.bottom <= shellTop + 16 && Math.abs(p.centerX - e.x) < 24 + p.w / 2) {
             p.y = shellTop - p.h;
             p.bounce(tuning.flowerBounce * 0.86);
             sfx('bounce');
-            markShellKnown();
+            if (e.species === 'louse') markFoeKnown('louse'); else markShellKnown();
             this.tweens.add({ targets: e.sprite, scaleY: SNAIL_SCALE * 0.78, duration: 70, yoyo: true });
             e.timer = Math.max(e.timer, 1.2);
           }
@@ -3022,7 +3037,7 @@ export class LevelScene extends Phaser.Scene {
         p.y = e.def.y - SNAIL_SHELL - p.h;
         p.bounce(tuning.flowerBounce * 0.86);
         sfx('bounce');
-        markShellKnown();
+        if (e.species === 'louse') markFoeKnown('louse'); else markShellKnown();
         continue;
       }
       if (e.mode !== 'shelter' && overlaps(p.x, p.y, p.w, p.h, e.x - half, e.def.y - e.hop - half * 2 - 2, half * 2, half * 2)) {
@@ -3154,12 +3169,12 @@ export class LevelScene extends Phaser.Scene {
     }
     if (e.mode === 'shelter') {
       e.timer = hide;
-      if (e.kind === 'snail') e.sprite.setFrame(6);
+      if (e.kind === 'snail') e.sprite.setTexture(shellLook(e).sheet, shellLook(e).closed);
       else if (e.kind === 'slug') e.sprite.setFrame(3);
       return;
     }
     e.mode = 'shelter'; e.timer = hide;
-    if (e.kind === 'snail') e.sprite.play('snail_hide');
+    if (e.kind === 'snail') e.sprite.play(shellLook(e).hide);
     else if (e.kind === 'roncebulle') e.sprite.play('roncebulle_shelter');
     else if (e.kind === 'eclatillon') { e.hop = 0; e.sprite.play('eclat_shelter'); }
     else if (e.kind === 'crab' || e.kind === 'shade' || e.kind === 'top') { e.sprite.anims.timeScale = 1; e.sprite.clearTint().play(fk(e, 'shelter')); }

@@ -76,6 +76,8 @@ export const BESTIARY: readonly BestiaryEntry[] = [
     tip: 'il fait la navette ; baisse-toi ou saute quand il passe, ou calme-le avec la lanterne' },
   { id: 'windbag', name: 'Ballotin de vent', world: 3, chapter: 1, level: 'w03-03', pic: foe('windbag_idle', 4, 200, 190),
     tip: 'son souffle repousse ; saute par-dessus quand il se repose, ou calme-le avec la lanterne' },
+  { id: 'louse', name: 'Cloporte-tonnelet', world: 3, chapter: 1, level: 'w03-01', pic: foe('louse_walk', 6, 180, 150),
+    tip: 'il trottine sur les passerelles ; saute sur son dos (ou Lanterne) : il se roule en tonneau, qui te fait rebondir très haut' },
   { id: 'brindacier', name: 'Brindacier', world: 3, chapter: 1, guardian: true, level: 'w03-10', pic: portrait('brind_portrait', 429, 420),
     tip: 'écarte-toi de la marque de son piqué, accroupis-toi contre sa rafale ; à terre, relance un rouage avec la lanterne. Trois rouages, et son cœur se rallume' },
   { id: 'squirrel', name: 'Écureuil à ressort', world: 3, chapter: 2, level: 'w03-11', pic: foe('squirrel_idle', 4, 230, 190),

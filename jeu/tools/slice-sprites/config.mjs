@@ -86,10 +86,10 @@ SHEETS.push(
   // Objets et mécanismes.
   // Caisse runique O25 : fermée, penchée, gemme allumée.
   { key: 'crate', src: OB + 'O25_caisse-runique_3_v2.png', out: 'shared/objects/crate', cell: [200, 200], anchor: 'feet', groundY: 196, minArea: 20000, meta: {} },
-  { key: 'chest', src: OB + 'O07_coffre_9_v2.png', out: 'shared/objects/chest', cell: [192, 200], anchor: 'feet', groundY: 196, minArea: 20000, meta: { fps: 12, loop: false } },
+  { key: 'chest', src: OB + 'O07_coffre_9_v2.png', out: 'shared/objects/chest', cell: [192, 200], padX: 8, anchor: 'feet', alignX: 'feet', groundY: 196, minArea: 20000, meta: { fps: 12, loop: false } },
   // Herse du rempart (O26) : deux états, médaillon éteint puis allumé. Elle remplace la porte O14, qui se lisait comme une entrée.
   { key: 'gate', src: OB + 'O26_herse-rempart_2_v2.png', out: 'shared/objects/gate', cell: [152, 232], anchor: 'feet', groundY: 228, minArea: 20000, meta: {} },
-  { key: 'lever', src: OB + 'O11-O12_levier-plaque_5_v2.png', out: 'shared/objects/lever', cell: [208, 192], pick: [0, 1, 2], anchor: 'feet', groundY: 188, minArea: 20000, meta: {} },
+  { key: 'lever', src: OB + 'O11-O12_levier-plaque_5_v2.png', out: 'shared/objects/lever', cell: [208, 192], pick: [0, 1, 2], anchor: 'feet', alignX: 'feet', groundY: 188, minArea: 20000, meta: {} },
   { key: 'relay', src: OB + 'O09_relais-lanterne_3-mondes_9_v2.png', out: 'shared/objects/relay', cell: [176, 240], pick: [0, 1, 2], anchor: 'feet', groundY: 236, minArea: 20000, meta: {} },
   // Relais des grottes (deuxième ligne de O09) et du village (troisième) : éteint, s'allumant, allumé.
   { key: 'relay_w2', src: OB + 'O09_relais-lanterne_3-mondes_9_v2.png', out: 'worlds/w02/relay', cell: [176, 240], pick: [3, 4, 5], anchor: 'feet', groundY: 236, minArea: 20000, meta: {} },
@@ -766,4 +766,15 @@ SHEETS.push(
 );
 IMAGES.push(
   { key: 'mg10_portrait', src: EN + 'MG10_grande-meduse-nuage_J_portrait_v2.png', trim: 40, height: 420, pack: 'dom', out: 'shared/ui/mg10_portrait' },
+);
+
+// Cloporte-tonnelet (EN61, guide § 12.33), habitant du village : il se comporte comme l'escargot de mousse (il rampe,
+// s'arrête surpris, se roule en tonneau quand on lui saute dessus, et le tonneau fait rebondir le panda). Planche A :
+// 0 face, 1 profil, 2–4 attente, 5 surpris, 6–7 il se roule, 8 il regarde entre ses lattes, 9 tonneau fermé ; on garde
+// 1, 5, 6, 7, 8, 9 (images 0 à 5 de `louse`). Planche B : 6 images de marche. Le tonneau fermé mesure 120 px de haut
+// dans la planche, 60 px à l'écran (échelle des ennemis 0,5), la hauteur de la coquille de l'escargot.
+const EN61A = EN + 'EN61_cloporte-tonnelet_A_face-profil-attente-abri_10_v2.png', EN61B = EN + 'EN61_cloporte-tonnelet_B_marche_6_v2.png';
+SHEETS.push(
+  { key: 'louse', src: EN61A, out: 'characters/enemies/louse', pick: [1, 5, 6, 7, 8, 9], cell: [180, 150], anchor: 'feet', groundY: 146, minArea: 8000, alphaFloor: 24, scale: 0.667, meta: { fps: 8, loop: false } },
+  { key: 'louse_walk', src: EN61B, out: 'characters/enemies/louse_walk', cell: [180, 150], anchor: 'feet', groundY: 146, minArea: 8000, alphaFloor: 24, scale: 0.445, meta: { fps: 8, loop: true } },
 );

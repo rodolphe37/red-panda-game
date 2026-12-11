@@ -214,7 +214,7 @@
     },
     "chest": {
       "file": "assets/shared/objects/chest.webp",
-      "frameWidth": 192,
+      "frameWidth": 208,
       "frameHeight": 200,
       "frames": 9,
       "fps": 12,
@@ -2096,6 +2096,22 @@
       "pack": "mini4",
       "fps": 3,
       "loop": false
+    },
+    "louse": {
+      "file": "assets/characters/enemies/louse.webp",
+      "frameWidth": 180,
+      "frameHeight": 150,
+      "frames": 6,
+      "fps": 8,
+      "loop": false
+    },
+    "louse_walk": {
+      "file": "assets/characters/enemies/louse_walk.webp",
+      "frameWidth": 180,
+      "frameHeight": 150,
+      "frames": 6,
+      "fps": 8,
+      "loop": true
     }
   },
   "images": {

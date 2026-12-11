@@ -121,6 +121,8 @@ const ANIMS: [string, string, number[], number, boolean][] = [
   ['fx_aurora', 'fx_aurora', range(0, 5), 10, true],
   ['snail_crawl', 'snail', range(0, 3), 5, true],
   ['snail_hide', 'snail', [4, 5, 6], 9, false],
+  ['louse_walk', 'louse_walk', range(0, 5), 8, true],
+  ['louse_hide', 'louse', [2, 3, 5], 9, false],
 
   ['chest_open', 'chest', range(0, 7), 10, false],
   ['fragile_break', 'fragile', [2, 3, 4, 5], 11, false],

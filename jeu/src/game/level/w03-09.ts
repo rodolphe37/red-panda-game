@@ -102,8 +102,10 @@ export function buildW0309() {
   b.dress(30309);
   // Allongé (0.58.0) : deux passages en tronçons, chacun fini par une balise, posés juste après une balise du
   // niveau d'origine (ou à son début), qui glisse intacte vers la droite. Le robot joue chaque passage.
+  // 0.68.0 : passage déplacé (colonne 11 → 8) : il séparait le levier et la poulie qu'il met en marche, laissés à 80 cases l'un
+  // de l'autre depuis la 0.58.0 ; `splice` refuse désormais une telle coupure.
   return lengthen(b.build(), [
-    [11, [[poupons, { n: 2 }], [balise], [oiseaux], [nacelle], [balise], [scarabees, { n: 2 }], [balise]]],
+    [8, [[poupons, { n: 2 }], [balise], [oiseaux], [nacelle], [balise], [scarabees, { n: 2 }], [balise]]],
     [103, [[ballotins, { n: 2 }], [balise], [pontsCordes, { n: 2 }], [grenier, { plain: true }], [balise], [oiseaux, { n: 2 }], [balise]]],
   ], 3097);
 }
