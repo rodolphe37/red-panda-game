@@ -2,7 +2,7 @@
 
 **Version 3 des prompts — 11 décembre 2026** · Fichier de travail compagnon de `prompts-chatgpt.md` (v2.34) et du guide (§ 12.40). Il remplace, pour le monde 7, les prompts en français de `prompts-chatgpt.md` : chaque prompt ci-dessous est **en anglais, complet, préambule compris**, à coller tel quel. Même méthode que `prompts-W06.md`, avec ses leçons (guide § 12.40) appliquées d'avance.
 
-**Déjà fait et validé, ne pas redemander :** la carte du monde C13. Tout le reste est à générer. Le décor du chapitre 2 est une teinte de crépuscule faite par le jeu : rien à générer pour lui.
+**Tout le monde 7 est généré et validé** (11 déc. 2026, les 47 demandes, 59 images dont 12 écartées X97 à X108, guide § 12.44) : chaque titre ci-dessous porte l'image retenue et ses réserves de découpe. Les prompts envoyés ont reçu en plus les retouches du § 12.44 (écart entre dessins, vraie transparence, sourire fermé, cornes de glace…) : les reprendre si une planche est à refaire. La carte du monde C13 était déjà faite. Le décor du chapitre 2 est une teinte de crépuscule faite par le jeu : rien à générer pour lui.
 
 **Nouveau par rapport aux fiches :** W07-07 (plateformes lumineuses des cimes) et W07-18 (blocs cassable et secret des cimes), comme aux mondes 4 à 6, pour que le monde 7 n'emprunte rien à la forêt. Les pièges P24 à P26 sont répartis en deux demandes (glace glissante + pics de glace, puis avalanche).
 
@@ -44,7 +44,7 @@
 
 ## Chapitre 1 (W07-01 à W07-10)
 
-### 01 · W07-01 — Kit de terrain · ☐ À FAIRE
+### 01 · W07-01 — Kit de terrain · ✅ FAIT ET VALIDÉ (11 déc. 2026, W07-01_terrain-cimes-givre_6_v3.png ; 6 morceaux, dessus de la bande plat à 6 px près (les vagues de neige restent dans la matière), roche ardoise veinée de glace, glaçons à bout émoussé ; → R-GIVRE, R-BLOC-GIVRE (morceau 4))
 - **Joindre, dans cet ordre :**
   1. `R-SOL__TL01_terrain-W01_6_v2_voile-coupe.png` — principe du kit seulement (bandes de sol, échelle d’une tuile, rendu)
 - **Format à choisir avant d'envoyer :** paysage 3:2
@@ -62,9 +62,9 @@ DO NOT INCLUDE: forest leaves, grass, moss, flowers, mushrooms, brown forest ear
 FINAL CHECK: 3 + 3 = 6 pieces; the strip top perfectly flat; transparent background.
 ```
 
-### 02 · W07-02 + W07-11 — Plateformes et architecture · ☐ À FAIRE
+### 02 · W07-02 + W07-11 — Plateformes et architecture · ✅ FAIT ET VALIDÉ (11 déc. 2026, W07-02_plateformes-architecture-cimes_12_v3.png ; 12 pièces, dessus plats (le tronc couché garde un moignon de branche sur le dessus, à couper) ; chalet porte fermée fenêtres sombres, grotte de glace ; voile léger à couper)
 - **Joindre, dans cet ordre :**
-  1. `R-GIVRE__…png` — le kit W07-01 validé : couleurs, matières et échelle du monde (créé au tri de la demande 01) *(n'existe pas encore : créée au tri de la demande qui la produit)*
+  1. `R-GIVRE__W07-01_terrain-cimes-givre_6_v3.png` — le kit W07-01 validé : couleurs, matières et échelle du monde (créé au tri de la demande 01)
 - **Format à choisir avant d'envoyer :** paysage 16:9
 - **Au tri, vérifier :** douze pièces (6 + 6), dessus plats, rien de suspendu (ni corde ni échelle), aucune fenêtre éclairée ni fumée au chalet.
 
@@ -80,9 +80,9 @@ DO NOT INCLUDE: rope ladder, rope, pulley, chain, lit window, smoke, chimney fir
 FINAL CHECK: 6 + 6 = 12 pieces; every platform top flat; transparent background.
 ```
 
-### 03 · W07-03 — Grands éléments de décor · ☐ À FAIRE
+### 03 · W07-03 — Grands éléments de décor · ✅ FAIT ET VALIDÉ (11 déc. 2026, W07-03_grands-elements-decor-cimes_6_v3.png ; 6 éléments entiers sur une ligne, sommets arrondis ; épicéa et bouleau à 1 px l'un de l'autre (séparés) ; voile presque invisible)
 - **Joindre, dans cet ordre :**
-  1. `R-GIVRE__…png` — le kit W07-01 validé : couleurs, matières et échelle du monde (créé au tri de la demande 01) *(n'existe pas encore : créée au tri de la demande qui la produit)*
+  1. `R-GIVRE__W07-01_terrain-cimes-givre_6_v3.png` — le kit W07-01 validé : couleurs, matières et échelle du monde (créé au tri de la demande 01)
 - **Format à choisir avant d'envoyer :** paysage très large 3:1
 - **Au tri, vérifier :** six éléments entiers, inoffensifs : stalagmite et cascade aux formes arrondies, aucun visage.
 
@@ -97,9 +97,9 @@ DO NOT INCLUDE: sharp points, face, eyes, flowing water, rope, vine, lantern, gl
 FINAL CHECK: six elements on one ground line; transparent background.
 ```
 
-### 04 · W07-04 — Petits éléments de décor · ☐ À FAIRE
+### 04 · W07-04 — Petits éléments de décor · ✅ FAIT ET VALIDÉ (11 déc. 2026, W07-04_petits-elements-decor-cimes_10_v3.png ; 10 éléments (5 + 5) ; les congères sont de la neige sur des rochers ; voile presque invisible (alpha 1 à 7 surtout))
 - **Joindre, dans cet ordre :**
-  1. `R-GIVRE__…png` — le kit W07-01 validé : couleurs, matières et échelle du monde (créé au tri de la demande 01) *(n'existe pas encore : créée au tri de la demande qui la produit)*
+  1. `R-GIVRE__W07-01_terrain-cimes-givre_6_v3.png` — le kit W07-01 validé : couleurs, matières et échelle du monde (créé au tri de la demande 01)
 - **Format à choisir avant d'envoyer :** paysage 16:9
 - **Au tri, vérifier :** dix éléments (5 + 5), inoffensifs, aucune pointe.
 
@@ -114,9 +114,9 @@ DO NOT INCLUDE: sharp points, rope, lantern, glow, sparkles, glowing amber, pink
 FINAL CHECK: 5 + 5 = 10 elements; transparent background.
 ```
 
-### 05 · W07-06 — Mécanismes du monde · ☐ À FAIRE
+### 05 · W07-06 — Mécanismes du monde · ✅ FAIT ET VALIDÉ (11 déc. 2026, W07-06_mecanismes-cimes_12_v3.png ; 12 dessins (4 × 3) : glace qui fond, pont de neige qui cède (3 états), mécanisme de bronze qui dégèle, brasero froid/braises/flamme ; gouttes et mottes en petits morceaux séparés (à garder avec leur dessin) ; voile invisible (alpha 1 à 7))
 - **Joindre, dans cet ordre :**
-  1. `R-GIVRE__…png` — le kit W07-01 validé : couleurs, matières et échelle du monde (créé au tri de la demande 01) *(n'existe pas encore : créée au tri de la demande qui la produit)*
+  1. `R-GIVRE__W07-01_terrain-cimes-givre_6_v3.png` — le kit W07-01 validé : couleurs, matières et échelle du monde (créé au tri de la demande 01)
 - **Format à choisir avant d'envoyer :** carré 1:1
 - **Au tri, vérifier :** douze dessins (4 lignes de 3) ; dans chaque ligne le même objet au même endroit et à la même taille ; aucun personnage. Le pont de neige a 3 états au lieu des 4 de la fiche (grille régulière) ; seule la flamme du brasero est chaude.
 
@@ -132,9 +132,9 @@ DO NOT INCLUDE: character, rays, halo, sparkles, smoke, lantern, glowing amber a
 FINAL CHECK: 3 + 3 + 3 + 3 = 12 drawings; transparent background.
 ```
 
-### 06 · W07-07 — Plateformes lumineuses des cimes · ☐ À FAIRE
+### 06 · W07-07 — Plateformes lumineuses des cimes · ✅ FAIT ET VALIDÉ (11 déc. 2026, W07-07_plateforme-lumineuse-cimes_10_v3_fond-noir.png ; 6 + 4 sur noir, contour pointillé glacier, lumière ambre de l'intérieur, cristaux de glace aux bouts ; réserve : la 2e ligne est ~30 % plus grande que la 1re (à ramener à la taille de la 1re au découpage, comme au monde 6))
 - **Joindre, dans cet ordre :**
-  1. `R-GIVRE__…png` — le kit W07-01 validé : couleurs, matières et échelle du monde (créé au tri de la demande 01) *(n'existe pas encore : créée au tri de la demande qui la produit)*
+  1. `R-GIVRE__W07-01_terrain-cimes-givre_6_v3.png` — le kit W07-01 validé : couleurs, matières et échelle du monde (créé au tri de la demande 01)
   2. `R-FX__FX01-FX10_collecte-luciole-balise_12_v2_fond-noir.png` — douceur de la lumière seulement
 - **Format à choisir avant d'envoyer :** paysage 16:9
 - **Au tri, vérifier :** fond noir pur ; ligne 1 : contour pointillé puis la dalle qui s’emplit de lumière (6) ; ligne 2 : extinction jusqu’au contour (4) ; les deux lignes à la même taille. Même découpe que P04, W02-07, W04-07, W05-07 et W06-07.
@@ -150,9 +150,9 @@ DO NOT INCLUDE: rays, sparkles flying away, snowflakes, leaf, plant, purple, vio
 FINAL CHECK: 6 drawings in row 1, 4 in row 2, 10 in all, all the same size, on pure black.
 ```
 
-### 07 · W07-18 (1) — Bloc cassable des cimes · ☐ À FAIRE
+### 07 · W07-18 (1) — Bloc cassable des cimes · ✅ FAIT ET VALIDÉ (11 déc. 2026, W07-18-1_bloc-cassable-cimes_9_v3.png ; 3 blocs même taille (fissures ambre au 2e), 6 débris décroissants (3 rochers, 2 éclats de glace, 1 motte) ; voile invisible)
 - **Joindre, dans cet ordre :**
-  1. `R-GIVRE__…png` — le kit W07-01 validé : couleurs, matières et échelle du monde (créé au tri de la demande 01) *(n'existe pas encore : créée au tri de la demande qui la produit)*
+  1. `R-GIVRE__W07-01_terrain-cimes-givre_6_v3.png` — le kit W07-01 validé : couleurs, matières et échelle du monde (créé au tri de la demande 01)
 - **Format à choisir avant d'envoyer :** 4:3
 - **Au tri, vérifier :** trois blocs puis six débris ; le bloc reprend le bloc de remplissage du kit ; fissures ambre ; aucune glace lumineuse.
 
@@ -168,9 +168,9 @@ DO NOT INCLUDE: snow on top of the block, grass, leaf, crystal, sparkles, purple
 FINAL CHECK: 3 blocks, then 6 pieces of debris; transparent background.
 ```
 
-### 08 · W07-18 (2) — Bloc du passage secret des cimes · ☐ À FAIRE
+### 08 · W07-18 (2) — Bloc du passage secret des cimes · ✅ FAIT ET VALIDÉ (11 déc. 2026, W07-18-2_bloc-secret-cimes_3_v3.png ; 3 états même taille, n° 1 identique au bloc du kit, fissures ambre fines le long des veines, passage creusé peint en profondeur avec bord de pierre et glace)
 - **Joindre, dans cet ordre :**
-  1. `R-BLOC-GIVRE__…png` — le bloc de remplissage du kit seul, à reprendre tel quel (découpé au tri de la demande 01) *(n'existe pas encore : créée au tri de la demande qui la produit)*
+  1. `R-BLOC-GIVRE__W07-01_bloc-de-remplissage_seul.png` — le bloc de remplissage du kit seul, à reprendre tel quel (découpé au tri de la demande 01)
 - **Format à choisir avant d'envoyer :** paysage 16:9
 - **Au tri, vérifier :** trois dessins peints, pas collés par programme ; le 1 identique au bloc de remplissage du kit (pas au bloc cassable) ; fissures du 2 discrètes mais lisibles ; passage du 3 peint en profondeur. Si ChatGPT annonce une « méthode hybride » ou du code, refuser et redemander.
 
@@ -185,7 +185,7 @@ DO NOT INCLUDE: snowdrift on top, grass, plants, runes, stars, gold, violet, pur
 FINAL CHECK: three drawings in one row; drawing 1 matches Image 1; transparent background.
 ```
 
-### 09 · W07-12 — Portail de fin de niveau · ☐ À FAIRE
+### 09 · W07-12 — Portail de fin de niveau · ✅ FAIT ET VALIDÉ (11 déc. 2026, W07-12_portail-cimes_1_v3.png ; arche de roche ardoise et glace sous la neige, sapins au pied, rune-lanterne de glace éteinte, intérieur vide ; deux petits cristaux à pointes en haut (décor, sans danger))
 - **Joindre, dans cet ordre :**
   1. `R-PORTAIL__O06_portail-cadre_v2.png` — forme et construction du portail seulement
 - **Format à choisir avant d'envoyer :** carré 1:1
@@ -202,9 +202,9 @@ DO NOT INCLUDE: glow, lit lantern, sparkles, gold, glowing amber, pink, violet, 
 FINAL CHECK: one portal frame, its inside empty and transparent.
 ```
 
-### 10 · W07-13 (1) — Parallaxe, couche 1 : ciel · ☐ À FAIRE
+### 10 · W07-13 (1) — Parallaxe, couche 1 : ciel · ✅ FAIT ET VALIDÉ (11 déc. 2026, W07-13-1_ciel-cimes_v3.png ; ciel seul (prompt précisé : « SKY ONLY », aucune terre, bas de l'image = brume pêche), soleil crème entier à 35 %, 3 traînées ; bords G/D écart moyen 5 (max 20) ; passage bleu → pêche presque gris (222,215,224 puis 236,218,217), pas de rose saturé)
 - **Joindre, dans cet ordre :**
-  1. `R-GIVRE__…png` — le kit W07-01 validé : couleurs, matières et échelle du monde (créé au tri de la demande 01) *(n'existe pas encore : créée au tri de la demande qui la produit)*
+  1. `R-GIVRE__W07-01_terrain-cimes-givre_6_v3.png` — le kit W07-01 validé : couleurs, matières et échelle du monde (créé au tri de la demande 01)
 - **Format à choisir avant d'envoyer :** paysage 16:9
 - **Au tri, vérifier :** image opaque, soleil levant loin des bords, raccord gauche-droite (mêmes couleurs à la même hauteur), pêche pâle jamais rose.
 
@@ -219,9 +219,9 @@ DO NOT INCLUDE: full panorama, transparent holes inside the masses, playable gro
 FINAL CHECK: one single layer; its left and right edges match seamlessly.
 ```
 
-### 11 · W07-13 (2) — Parallaxe, couche 2 : lointain · ☐ À FAIRE
+### 11 · W07-13 (2) — Parallaxe, couche 2 : lointain · ✅ FAIT ET VALIDÉ (11 déc. 2026, W07-13-2_lointain-cimes_v3.png ; 3 sommets enneigés (25/55/80 %), aucun trou, transparence au-dessus ; réserve : crête aux bords à 631 px à gauche et 617 px à droite (14 px d'écart) : fondre le raccord sur quelques dizaines de px au découpage)
 - **Joindre, dans cet ordre :**
-  1. `R-GIVRE__…png` — le kit W07-01 validé : couleurs, matières et échelle du monde (créé au tri de la demande 01) *(n'existe pas encore : créée au tri de la demande qui la produit)*
+  1. `R-GIVRE__W07-01_terrain-cimes-givre_6_v3.png` — le kit W07-01 validé : couleurs, matières et échelle du monde (créé au tri de la demande 01)
 - **Format à choisir avant d'envoyer :** paysage 16:9
 - **Au tri, vérifier :** bande de sommets lointains, haut transparent, seuls les contreforts touchent les deux bords à 60 % de la hauteur, aucun sommet coupé par un bord.
 
@@ -236,9 +236,9 @@ DO NOT INCLUDE: full panorama, transparent holes inside the masses, playable gro
 FINAL CHECK: one single layer; its left and right edges match seamlessly.
 ```
 
-### 12 · W07-13 (3) — Parallaxe, couche 3 : intermédiaire · ☐ À FAIRE
+### 12 · W07-13 (3) — Parallaxe, couche 3 : intermédiaire · ✅ FAIT ET VALIDÉ (11 déc. 2026, W07-13-3_intermediaire-cimes_v3.png ; pentes enneigées, 3 groupes de sapins non coupés, langue de glacier au milieu ; crête aux deux bords à 655 px (70 %), aucun trou dans les pentes (les vides sont entre les branches) ; → R-GIVRE-FOND)
 - **Joindre, dans cet ordre :**
-  1. `R-GIVRE__…png` — le kit W07-01 validé : couleurs, matières et échelle du monde (créé au tri de la demande 01) *(n'existe pas encore : créée au tri de la demande qui la produit)*
+  1. `R-GIVRE__W07-01_terrain-cimes-givre_6_v3.png` — le kit W07-01 validé : couleurs, matières et échelle du monde (créé au tri de la demande 01)
 - **Format à choisir avant d'envoyer :** paysage 16:9
 - **Au tri, vérifier :** forêt de sapins blancs et glacier, sapins jamais coupés par les bords, haut transparent, la bande descend jusqu’en bas ; raccord à 65 %. Au tri : la couche validée (voile coupé) devient **R-GIVRE-FOND**.
 
@@ -253,10 +253,10 @@ DO NOT INCLUDE: full panorama, transparent holes inside the masses, playable gro
 FINAL CHECK: one single layer; its left and right edges match seamlessly.
 ```
 
-### 13 · W07-13 (4) — Parallaxe, couche 4 : proche · ☐ À FAIRE
+### 13 · W07-13 (4) — Parallaxe, couche 4 : proche · ✅ FAIT ET VALIDÉ (11 déc. 2026, W07-13-4_proche-cimes_v3.png ; deux troncs de sapin entiers (haut au bas), marges vides de 145 px à gauche et à droite, rocher enneigé + congère au pied ; écorce gris-bleu (95,94,110), pas de rose)
 - **Joindre, dans cet ordre :**
   1. `R-COUCHE-PROCHE__W03-16_couche4-mid-near_deux-troncs_v2.png` — composition d’une couche proche seulement
-  2. `R-GIVRE__…png` — le kit W07-01 validé : couleurs, matières et échelle du monde (créé au tri de la demande 01) *(n'existe pas encore : créée au tri de la demande qui la produit)*
+  2. `R-GIVRE__W07-01_terrain-cimes-givre_6_v3.png` — le kit W07-01 validé : couleurs, matières et échelle du monde (créé au tri de la demande 01)
 - **Format à choisir avant d'envoyer :** paysage 16:9
 - **Au tri, vérifier :** deux troncs de sapin entiers à un quart de chaque bord, bords gauche et droit vides, rien de suspendu.
 
@@ -271,10 +271,10 @@ DO NOT INCLUDE: full panorama, transparent holes inside the masses, playable gro
 FINAL CHECK: one single layer; its left and right edges match seamlessly.
 ```
 
-### 14 · W07-14 — Avant-plan · ☐ À FAIRE
+### 14 · W07-14 — Avant-plan · ✅ FAIT ET VALIDÉ (11 déc. 2026, W07-14_avant-plan-cimes_5_v3.png ; 5 éléments sombres séparés (branche de sapin depuis le haut, glaçons arrondis, rocher, 2 congères), 10 % du bas vide, luminance max 181 (3 % au-dessus du mi-gris : reflets des glaçons) ; 5 glaçons au lieu de 4)
 - **Joindre, dans cet ordre :**
   1. `R-AVANT-PLAN__W04-14_avant-plan-silhouettes_5_v2.png` — composition d’un avant-plan seulement
-  2. `R-GIVRE__…png` — le kit W07-01 validé : couleurs, matières et échelle du monde (créé au tri de la demande 01) *(n'existe pas encore : créée au tri de la demande qui la produit)*
+  2. `R-GIVRE__W07-01_terrain-cimes-givre_6_v3.png` — le kit W07-01 validé : couleurs, matières et échelle du monde (créé au tri de la demande 01)
 - **Format à choisir avant d'envoyer :** paysage 16:9
 - **Au tri, vérifier :** cinq éléments sombres (branche de sapin, grappe de glaçons, rocher, deux congères), séparés, seule la branche touche un bord, rien le long du bas, tous plus sombres que le kit.
 
@@ -290,10 +290,10 @@ DO NOT INCLUDE: ground strip, snow bank along the bottom, stones along the botto
 FINAL CHECK: five separate elements, none standing on the bottom edge; transparent background.
 ```
 
-### 15 · EN25-A — Pingouin-luge, planche A · ☐ À FAIRE
+### 15 · EN25-A — Pingouin-luge, planche A · ✅ FAIT ET VALIDÉ (11 déc. 2026, EN25-A_pingouin-luge_concept_10_v3.png ; 10 dessins (2, 4, 4) en feutre, ventre crème, bec et pattes pêche pâle, sans vêtement ; apaisement sourcils doux, couché sur le ventre au 4e ; → R-PINGOUIN (profil, ligne 1 dessin 2))
 - **Joindre, dans cet ordre :**
   1. `R-ENNEMI-2__EN03_papillon-crepusculaire_10_v2.png` — style seul (laine feutrée, grands yeux, lumière en haut à gauche)
-  2. `R-GIVRE__…png` — le kit W07-01 validé : couleurs, matières et échelle du monde (créé au tri de la demande 01) *(n'existe pas encore : créée au tri de la demande qui la produit)*
+  2. `R-GIVRE__W07-01_terrain-cimes-givre_6_v3.png` — le kit W07-01 validé : couleurs, matières et échelle du monde (créé au tri de la demande 01)
 - **Format à choisir avant d'envoyer :** paysage 3:2
 - **Au tri, vérifier :** dix dessins (2, 4, 4) ; ventre crème, bec et pattes pêche pâle (jamais orange vif), aucun vêtement. Au tri, découper la vue de profil seule : elle devient **R-PINGOUIN**.
 
@@ -308,9 +308,9 @@ DO NOT INCLUDE: falling snow, snow piles, ice shards, glow, motion lines, symbol
 FINAL CHECK: 2 + 4 + 4 = 10 drawings of the same character; rows 2 and 3 all facing right; transparent background.
 ```
 
-### 16 · EN25-B — Pingouin-luge, planche B · ☐ À FAIRE
+### 16 · EN25-B — Pingouin-luge, planche B · ✅ FAIT ET VALIDÉ (11 déc. 2026, EN25-B_pingouin-luge_elan-glissade_6_v3.png ; 6 profils vers la droite : élan, dandinement, plongeon, glissade à plat ventre aux 4 à 6, même personnage, yeux ouverts)
 - **Joindre, dans cet ordre :**
-  1. `R-PINGOUIN__…png` — vue de profil seule de EN25-A validée, créée au tri *(n'existe pas encore : créée au tri de la demande qui la produit)*
+  1. `R-PINGOUIN__EN25-A_pingouin-luge_profil-seul.png` — vue de profil seule de EN25-A validée, créée au tri
 - **Format à choisir avant d'envoyer :** paysage très large 3:1
 - **Au tri, vérifier :** 6 dessins de profil, même personnage que la planche A ; glissade à plat ventre aux 4 à 6.
 
@@ -325,10 +325,10 @@ DO NOT INCLUDE: falling snow, snow piles, ice shards, glow, motion lines, symbol
 FINAL CHECK: six drawings in one row, all facing right, the same character as Image 1; transparent background.
 ```
 
-### 17 · EN26-A — Boule de neige vivante, planche A · ☐ À FAIRE
+### 17 · EN26-A — Boule de neige vivante, planche A · ✅ FAIT ET VALIDÉ (11 déc. 2026, EN26-A_boule-neige_concept_10_v3.png ; 10 dessins, brin de sapin sur la tête, bras en brindilles à doigts ronds, ni nez ni chapeau ; apaisement : paupière mi-close au 2e (air endormi), visage tourné vers nous au 4e (sourire visible) ; → R-BOULE-NEIGE)
 - **Joindre, dans cet ordre :**
   1. `R-ENNEMI-2__EN03_papillon-crepusculaire_10_v2.png` — style seul (laine feutrée, grands yeux, lumière en haut à gauche)
-  2. `R-GIVRE__…png` — le kit W07-01 validé : couleurs, matières et échelle du monde (créé au tri de la demande 01) *(n'existe pas encore : créée au tri de la demande qui la produit)*
+  2. `R-GIVRE__W07-01_terrain-cimes-givre_6_v3.png` — le kit W07-01 validé : couleurs, matières et échelle du monde (créé au tri de la demande 01)
 - **Format à choisir avant d'envoyer :** paysage 3:2
 - **Au tri, vérifier :** dix dessins (2, 4, 4) ; petit brin de sapin sur la tête (repère de la roulade), bras en brindilles à doigts arrondis, ni nez ni chapeau. Au tri, découper la vue de profil seule : elle devient **R-BOULE-NEIGE**.
 
@@ -343,9 +343,9 @@ DO NOT INCLUDE: falling snow, snow piles, ice shards, glow, motion lines, symbol
 FINAL CHECK: 2 + 4 + 4 = 10 drawings of the same character; rows 2 and 3 all facing right; transparent background.
 ```
 
-### 18 · EN26-B — Boule de neige vivante, planche B · ☐ À FAIRE
+### 18 · EN26-B — Boule de neige vivante, planche B · ✅ FAIT ET VALIDÉ (11 déc. 2026, EN26-B_boule-neige_roulade_8_v3.png ; prompt précisé (« LIGHT AND SHADING NEVER TURN ») : ombre bleue en bas à droite sur les 8, brin, visage et bras tournent ensemble d'environ 45° par dessin (brin à 11 h au 1er, décalage régulier d'environ 30°, boucle continue), à l'envers au 5)
 - **Joindre, dans cet ordre :**
-  1. `R-BOULE-NEIGE__…png` — vue de profil seule de EN26-A validée, créée au tri *(n'existe pas encore : créée au tri de la demande qui la produit)*
+  1. `R-BOULE-NEIGE__EN26-A_boule-neige_profil-seul.png` — vue de profil seule de EN26-A validée, créée au tri
 - **Format à choisir avant d'envoyer :** paysage 16:9
 - **Au tri, vérifier :** 8 dessins de profil ; la boule entière tourne (visage et bras avec le brin), à l’envers au 5.
 
@@ -360,10 +360,10 @@ DO NOT INCLUDE: falling snow, snow piles, ice shards, glow, motion lines, symbol
 FINAL CHECK: eight drawings on two rows of four, all facing right, the same character as Image 1; transparent background.
 ```
 
-### 19 · EN27-A — Hermine des congères, planche A · ☐ À FAIRE
+### 19 · EN27-A — Hermine des congères, planche A · ✅ FAIT ET VALIDÉ (11 déc. 2026, EN27-A_hermine-congeres_concept_10_v3.png ; prompt précisé (vraie transparence exigée pour un personnage blanc, ombre bleu pâle dessous, oreilles crème jamais roses, apaisement content et visage tourné vers nous au 4e) : 10 dessins, sentinelle debout, endormie en boule souriante ; → R-HERMINE)
 - **Joindre, dans cet ordre :**
   1. `R-ENNEMI-2__EN03_papillon-crepusculaire_10_v2.png` — style seul (laine feutrée, grands yeux, lumière en haut à gauche)
-  2. `R-GIVRE__…png` — le kit W07-01 validé : couleurs, matières et échelle du monde (créé au tri de la demande 01) *(n'existe pas encore : créée au tri de la demande qui la produit)*
+  2. `R-GIVRE__W07-01_terrain-cimes-givre_6_v3.png` — le kit W07-01 validé : couleurs, matières et échelle du monde (créé au tri de la demande 01)
 - **Format à choisir avant d'envoyer :** paysage 3:2
 - **Au tri, vérifier :** dix dessins (2, 4, 4) ; blanche au bout de queue noir, sentinelle debout en attente. Au tri, découper la vue de profil seule : elle devient **R-HERMINE**.
 
@@ -378,9 +378,9 @@ DO NOT INCLUDE: falling snow, snow piles, ice shards, glow, motion lines, symbol
 FINAL CHECK: 2 + 4 + 4 = 10 drawings of the same character; rows 2 and 3 all facing right; transparent background.
 ```
 
-### 20 · EN27-B — Hermine des congères, planche B · ☐ À FAIRE
+### 20 · EN27-B — Hermine des congères, planche B · ✅ FAIT ET VALIDÉ (11 déc. 2026, EN27-B_hermine-congeres_plongeon-bond_6_v3.png ; marges de 5 % exigées : 6 profils entiers (47 px du bord gauche, 46 px du bord droit), plongeon tête en bas au 3, sortie tête en haut au 4)
 - **Joindre, dans cet ordre :**
-  1. `R-HERMINE__…png` — vue de profil seule de EN27-A validée, créée au tri *(n'existe pas encore : créée au tri de la demande qui la produit)*
+  1. `R-HERMINE__EN27-A_hermine-congeres_profil-seul.png` — vue de profil seule de EN27-A validée, créée au tri
 - **Format à choisir avant d'envoyer :** paysage très large 3:1
 - **Au tri, vérifier :** 6 dessins de profil, hermine entière, sans neige ; plongeon tête en bas au 3, sortie tête en haut au 4.
 
@@ -395,10 +395,10 @@ DO NOT INCLUDE: falling snow, snow piles, ice shards, glow, motion lines, symbol
 FINAL CHECK: six drawings in one row, all facing right, the same character as Image 1; transparent background.
 ```
 
-### 21 · EN28-A — Glaçon ailé, planche A · ☐ À FAIRE
+### 21 · EN28-A — Glaçon ailé, planche A · ✅ FAIT ET VALIDÉ (11 déc. 2026, EN28-A_glacon-aile_concept_10_v3.png ; œil somnolent décrit en trait courbe doux (jamais de paupière plate) : apaisement souriant, visage tourné vers nous au 4e ; voile alpha 8 à 39 sur ~15 % de l'image à couper au seuil 40 au découpage ; → R-GLACON (voile coupé))
 - **Joindre, dans cet ordre :**
   1. `R-ENNEMI-2__EN03_papillon-crepusculaire_10_v2.png` — style seul (laine feutrée, grands yeux, lumière en haut à gauche)
-  2. `R-GIVRE__…png` — le kit W07-01 validé : couleurs, matières et échelle du monde (créé au tri de la demande 01) *(n'existe pas encore : créée au tri de la demande qui la produit)*
+  2. `R-GIVRE__W07-01_terrain-cimes-givre_6_v3.png` — le kit W07-01 validé : couleurs, matières et échelle du monde (créé au tri de la demande 01)
 - **Format à choisir avant d'envoyer :** paysage 3:2
 - **Au tri, vérifier :** dix dessins (2, 4, 4) ; pointe du bas arrondie comme une perle, jamais pointue ; ailes de givre arrondies. Au tri, découper la vue de profil seule : elle devient **R-GLACON**.
 
@@ -413,9 +413,9 @@ DO NOT INCLUDE: falling snow, snow piles, ice shards, glow, motion lines, symbol
 FINAL CHECK: 2 + 4 + 4 = 10 drawings of the same character; rows 2 and 3 all facing right; transparent background.
 ```
 
-### 22 · EN28-B — Glaçon ailé, planche B · ☐ À FAIRE
+### 22 · EN28-B — Glaçon ailé, planche B · ✅ FAIT ET VALIDÉ (11 déc. 2026, EN28-B_glacon-aile_alerte-pique_6_v3.png ; « 100 % transparent, pas de bande ni de halo » exigé : 6 profils séparés, tremblement aux 2-3, ailes hautes yeux plissés au 4, piqué ailes repliées aux 5-6, pointe ronde ; voile négligeable)
 - **Joindre, dans cet ordre :**
-  1. `R-GLACON__…png` — vue de profil seule de EN28-A validée, créée au tri *(n'existe pas encore : créée au tri de la demande qui la produit)*
+  1. `R-GLACON__EN28-A_glacon-aile_profil-seul.png` — vue de profil seule de EN28-A validée, créée au tri
 - **Format à choisir avant d'envoyer :** paysage très large 3:1
 - **Au tri, vérifier :** 6 dessins de profil ; tremblement (2-3), piqué ailes repliées (5-6), pointe toujours arrondie.
 
@@ -430,7 +430,7 @@ DO NOT INCLUDE: falling snow, snow piles, ice shards, glow, motion lines, symbol
 FINAL CHECK: six drawings in one row, all facing right, the same character as Image 1; transparent background.
 ```
 
-### 23 · FX32 — Chaleur de lanterne · ☐ À FAIRE
+### 23 · FX32 — Chaleur de lanterne · ✅ FAIT ET VALIDÉ (11 déc. 2026, FX32_chaleur-lanterne_12_v3_fond-noir.png ; fond noir ; 6 anneaux ambrés qui s'élargissent puis s'éteignent, centre toujours sombre (2e anneau intérieur du 3 à peine visible) ; glaçon qui fond en gouttes, flaque et vapeur blanche)
 - **Joindre, dans cet ordre :**
   1. `R-FX__FX01-FX10_collecte-luciole-balise_12_v2_fond-noir.png` — douceur de la lumière seulement
 - **Format à choisir avant d'envoyer :** paysage 16:9
@@ -446,9 +446,9 @@ DO NOT INCLUDE: filled disc, flash, rays, stars, sparkles, fire, flames, charact
 FINAL CHECK: 6 rings in row 1, 6 melting drawings in row 2, on pure black.
 ```
 
-### 24 · O28 — Nid gelé · ☐ À FAIRE
+### 24 · O28 — Nid gelé · ✅ FAIT ET VALIDÉ (11 déc. 2026, O28_nid-gele_3_v3.png ; même rocher enneigé aux 3 états ; les œufs se voient déjà à travers la glace (cohérent : ils étaient dans le nid quand il a gelé) ; aucune lueur ; transparence propre)
 - **Joindre, dans cet ordre :**
-  1. `R-GIVRE__…png` — le kit W07-01 validé : couleurs, matières et échelle du monde (créé au tri de la demande 01) *(n'existe pas encore : créée au tri de la demande qui la produit)*
+  1. `R-GIVRE__W07-01_terrain-cimes-givre_6_v3.png` — le kit W07-01 validé : couleurs, matières et échelle du monde (créé au tri de la demande 01)
 - **Format à choisir avant d'envoyer :** paysage très large 3:1
 - **Au tri, vérifier :** trois états du même nid au même endroit ; œufs bleu pâle seulement dans le dernier ; aucune lueur.
 
@@ -463,9 +463,9 @@ DO NOT INCLUDE: bird, chick, broken eggs, glow, rays, sparkles, character, glowi
 FINAL CHECK: three drawings in one row of the same nest; transparent background.
 ```
 
-### 25 · P24 + P26 — Glace glissante et pics de glace · ☐ À FAIRE
+### 25 · P24 + P26 — Glace glissante et pics de glace · ✅ FAIT ET VALIDÉ (11 déc. 2026, P24-P26_glace-glissante-pics-glace_6_v3.png ; 3 morceaux de glace de même hauteur (211–373), trait pourpre aligné aux raccords ; réserve : biseau clair de quelques px sur les côtés coupés du milieu, à rogner au découpage ; pics à bouts ronds pourpres, debout et pendants)
 - **Joindre, dans cet ordre :**
-  1. `R-GIVRE__…png` — le kit W07-01 validé : couleurs, matières et échelle du monde (créé au tri de la demande 01) *(n'existe pas encore : créée au tri de la demande qui la produit)*
+  1. `R-GIVRE__W07-01_terrain-cimes-givre_6_v3.png` — le kit W07-01 validé : couleurs, matières et échelle du monde (créé au tri de la demande 01)
 - **Format à choisir avant d'envoyer :** paysage 16:9
 - **Au tri, vérifier :** ligne 1 : trois morceaux de glace glissante (bord gauche, milieu répétable, bord droit), dessus plat, liseré pourpre ; ligne 2 : trois bandes de pics de glace à bouts arrondis teintés pourpre (le violet-pourpre signale un danger dans tout le jeu, guide § 1).
 
@@ -481,9 +481,9 @@ DO NOT INCLUDE: ground, snow piles, character, face, eyes, glow, sparkles, pink,
 FINAL CHECK: 3 slippery-ice pieces in row 1, 3 spike strips in row 2; transparent background.
 ```
 
-### 26 · P25 — Avalanche · ☐ À FAIRE
+### 26 · P25 — Avalanche · ✅ FAIT ET VALIDÉ (11 déc. 2026, P25_avalanche_7_v3.png ; « neige seulement, aucune roche » exigé : tas identique au même endroit (bas 387-388), fissures pourpres, coulée vers la droite sur une même ligne de sol (787), pourpre au plus épais ; les petits blocs détachés du 3 sont à garder avec leur dessin)
 - **Joindre, dans cet ordre :**
-  1. `R-GIVRE__…png` — le kit W07-01 validé : couleurs, matières et échelle du monde (créé au tri de la demande 01) *(n'existe pas encore : créée au tri de la demande qui la produit)*
+  1. `R-GIVRE__W07-01_terrain-cimes-givre_6_v3.png` — le kit W07-01 validé : couleurs, matières et échelle du monde (créé au tri de la demande 01)
 - **Format à choisir avant d'envoyer :** paysage 16:9
 - **Au tri, vérifier :** ligne 1 : le même tas de neige au même endroit (repos, tremblement, premiers blocs) ; ligne 2 : quatre dessins de la coulée qui dévale vers la droite, pourpre au plus épais.
 
@@ -499,9 +499,9 @@ DO NOT INCLUDE: ground, rocks, trees, character, face, eyes, motion lines, glow,
 FINAL CHECK: 3 heap drawings in row 1, 4 avalanche drawings in row 2; transparent background.
 ```
 
-### 27 · W07-15 — Arène de Givrelune (fond) · ☐ À FAIRE
+### 27 · W07-15 — Arène de Givrelune (fond) · ✅ FAIT ET VALIDÉ (11 déc. 2026, W07-15_arene-givrelune_v3.png ; opaque ; trois nids pris dans la glace (centre plus haut), sapins givrés, sommets ; tiers bas uni et calme ; aucun personnage)
 - **Joindre, dans cet ordre :**
-  1. `R-GIVRE-FOND__…png` — la couche 3 de W07-13 validée : style peint et couleurs du fond (créée au tri de la demande 12) *(n'existe pas encore : créée au tri de la demande qui la produit)*
+  1. `R-GIVRE-FOND__W07-13-3_intermediaire-cimes_v3.png` — la couche 3 de W07-13 validée : style peint et couleurs du fond (créée au tri de la demande 12)
 - **Format à choisir avant d'envoyer :** paysage 16:9
 - **Au tri, vérifier :** image opaque, exactement trois nids pris dans la glace, tiers bas calme et uni, aucun personnage, aucun oiseau.
 
@@ -516,7 +516,7 @@ DO NOT INCLUDE: eggs, birds, owl, lantern, floating lights, sun rays, falling sn
 FINAL CHECK: three nests trapped in ice, not two, not four; the bottom third calm and even.
 ```
 
-### 28 · G07-A — Givrelune, concept · ☐ À FAIRE
+### 28 · G07-A — Givrelune, concept · ✅ FAIT ET VALIDÉ (11 déc. 2026, G07-A_givrelune_concept_3_v3.png ; harfang de feutre blanc à motifs de givre bleu pâle, collerette de glaçons à bouts en perle, cœur de glace en forme de cœur terne, pattes à doigts ronds ; visage triste, sourcils relevés vers le milieu ; → R-GIVRELUNE (entier) + R-GIVRELUNE-PROFIL (voile coupé au seuil 40))
 - **Joindre, dans cet ordre :**
   1. `R-PANDA__REF01_M09_profils_droite_gauche.png` — échelle et rendu peluche seulement
   2. `R-ENNEMI-2__EN03_papillon-crepusculaire_10_v2.png` — style seul (laine feutrée, grands yeux, lumière en haut à gauche)
@@ -534,9 +534,9 @@ DO NOT INCLUDE: glow or effect outside its body, snow around it, ground, resembl
 FINAL CHECK: three views of the same character; transparent background.
 ```
 
-### 29 · G07-B — Givrelune, attente · ☐ À FAIRE
+### 29 · G07-B — Givrelune, attente · ✅ FAIT ET VALIDÉ (11 déc. 2026, G07-B_givrelune_attente_6_v3.png ; « écart d'au moins 3 % entre deux dessins » exigé : 6 profils espacés (écarts 45 à 66 px), même sol (582-583), respiration, clignement au 4, tête penchée au 6 ; → R-GIVRELUNE-ATTENTE (voile coupé au seuil 40))
 - **Joindre, dans cet ordre :**
-  1. `R-GIVRELUNE-PROFIL__…png` — vue de profil seule du concept validé *(n'existe pas encore : créée au tri de la demande qui la produit)*
+  1. `R-GIVRELUNE-PROFIL__G07-A_givrelune_profil-seul.png` — vue de profil seule du concept validé
 - **Format à choisir avant d'envoyer :** paysage très large 3:1
 - **Au tri, vérifier :** 6 dessins de profil ; collerette de glaçons arrondis, cœur de glace, pattes sans serres, sourcils jamais froncés, rien dessiné hors du corps. Au tri : la planche validée devient **R-GIVRELUNE-ATTENTE**.
 
@@ -551,9 +551,9 @@ DO NOT INCLUDE: snow gust, falling ice, icicles flying, snowflakes, glow outside
 FINAL CHECK: 6 drawings in one row, all facing right, the same character as Image 1; transparent background.
 ```
 
-### 30 · G07-C — Givrelune, vol · ☐ À FAIRE
+### 30 · G07-C — Givrelune, vol · ✅ FAIT ET VALIDÉ (11 déc. 2026, G07-C_givrelune_vol_8_v3.png ; 8 profils espacés, ailes haut/niveau/bas/plané ×2, pattes repliées, cœur visible ; réserve : dessinés à ~60 % de l'échelle de l'attente (corps ~170 px contre ~300) → agrandir au découpage pour garder la même taille en jeu)
 - **Joindre, dans cet ordre :**
-  1. `R-GIVRELUNE-PROFIL__…png` — vue de profil seule du concept validé *(n'existe pas encore : créée au tri de la demande qui la produit)*
+  1. `R-GIVRELUNE-PROFIL__G07-A_givrelune_profil-seul.png` — vue de profil seule du concept validé
 - **Format à choisir avant d'envoyer :** paysage très large 3:1
 - **Au tri, vérifier :** 8 dessins de profil ; collerette de glaçons arrondis, cœur de glace, pattes sans serres, sourcils jamais froncés, rien dessiné hors du corps.
 
@@ -568,10 +568,10 @@ DO NOT INCLUDE: snow gust, falling ice, icicles flying, snowflakes, glow outside
 FINAL CHECK: 8 drawings in one row, all facing right, the same character as Image 1; transparent background.
 ```
 
-### 31 · G07-D — Givrelune, avertissement · ☐ À FAIRE
+### 31 · G07-D — Givrelune, avertissement · ✅ FAIT ET VALIDÉ (11 déc. 2026, G07-D_givrelune_avertissement_4_v3.png ; 4 profils : se fige, se gonfle, ailes à demi, ailes grandes ouvertes ; inquiet, sourcils relevés vers le milieu ; même sol 597 ; écarts ≥ 30 px)
 - **Joindre, dans cet ordre :**
-  1. `R-GIVRELUNE-PROFIL__…png` — vue de profil seule du concept validé *(n'existe pas encore : créée au tri de la demande qui la produit)*
-  2. `R-GIVRELUNE-ATTENTE__…png` — planche B validée : allure et taille seulement *(n'existe pas encore : créée au tri de la demande qui la produit)*
+  1. `R-GIVRELUNE-PROFIL__G07-A_givrelune_profil-seul.png` — vue de profil seule du concept validé
+  2. `R-GIVRELUNE-ATTENTE__G07-B_givrelune_attente_6_v3.png` — planche B validée : allure et taille seulement
 - **Format à choisir avant d'envoyer :** paysage très large 3:1
 - **Au tri, vérifier :** 4 dessins de profil ; collerette de glaçons arrondis, cœur de glace, pattes sans serres, sourcils jamais froncés, rien dessiné hors du corps.
 
@@ -586,10 +586,10 @@ DO NOT INCLUDE: snow gust, falling ice, icicles flying, snowflakes, glow outside
 FINAL CHECK: 4 drawings in one row, all facing right, the same character as Image 1; transparent background.
 ```
 
-### 32 · G07-E — Givrelune, attaque 1, rafale · ☐ À FAIRE
+### 32 · G07-E — Givrelune, attaque 1, rafale · ✅ FAIT ET VALIDÉ (11 déc. 2026, G07-E_givrelune_attaque1-rafale_6_v3.png ; battement : ailes hautes, balayées en avant ×2, yeux plissés au 5, bec fermé, inquiet ; même sol 550 ; dessins 3 et 4 très proches mais 6 composantes séparées au seuil 40 du découpeur)
 - **Joindre, dans cet ordre :**
-  1. `R-GIVRELUNE-PROFIL__…png` — vue de profil seule du concept validé *(n'existe pas encore : créée au tri de la demande qui la produit)*
-  2. `R-GIVRELUNE-ATTENTE__…png` — planche B validée : allure et taille seulement *(n'existe pas encore : créée au tri de la demande qui la produit)*
+  1. `R-GIVRELUNE-PROFIL__G07-A_givrelune_profil-seul.png` — vue de profil seule du concept validé
+  2. `R-GIVRELUNE-ATTENTE__G07-B_givrelune_attente_6_v3.png` — planche B validée : allure et taille seulement
 - **Format à choisir avant d'envoyer :** paysage très large 3:1
 - **Au tri, vérifier :** 6 dessins de profil ; collerette de glaçons arrondis, cœur de glace, pattes sans serres, sourcils jamais froncés, rien dessiné hors du corps.
 
@@ -604,10 +604,10 @@ DO NOT INCLUDE: snow gust, falling ice, icicles flying, snowflakes, glow outside
 FINAL CHECK: 6 drawings in one row, all facing right, the same character as Image 1; transparent background.
 ```
 
-### 33 · G07-F — Givrelune, attaque 2, blocs de glace · ☐ À FAIRE
+### 33 · G07-F — Givrelune, attaque 2, blocs de glace · ✅ FAIT ET VALIDÉ (11 déc. 2026, G07-F_givrelune_attaque2-blocs_6_v3.png ; vol sur place corps droit, ailes haut/bas, pattes ouvertes vers le bas aux 3 et 5, rien qui tombe ; 6 composantes au seuil 40)
 - **Joindre, dans cet ordre :**
-  1. `R-GIVRELUNE-PROFIL__…png` — vue de profil seule du concept validé *(n'existe pas encore : créée au tri de la demande qui la produit)*
-  2. `R-GIVRELUNE-ATTENTE__…png` — planche B validée : allure et taille seulement *(n'existe pas encore : créée au tri de la demande qui la produit)*
+  1. `R-GIVRELUNE-PROFIL__G07-A_givrelune_profil-seul.png` — vue de profil seule du concept validé
+  2. `R-GIVRELUNE-ATTENTE__G07-B_givrelune_attente_6_v3.png` — planche B validée : allure et taille seulement
 - **Format à choisir avant d'envoyer :** paysage très large 3:1
 - **Au tri, vérifier :** 6 dessins de profil ; collerette de glaçons arrondis, cœur de glace, pattes sans serres, sourcils jamais froncés, rien dessiné hors du corps.
 
@@ -622,10 +622,10 @@ DO NOT INCLUDE: snow gust, falling ice, icicles flying, snowflakes, glow outside
 FINAL CHECK: 6 drawings in one row, all facing right, the same character as Image 1; transparent background.
 ```
 
-### 34 · G07-G — Givrelune, attaque 3, pluie de glaçons · ☐ À FAIRE
+### 34 · G07-G — Givrelune, attaque 3, pluie de glaçons · ✅ FAIT ET VALIDÉ (11 déc. 2026, G07-G_givrelune_attaque3-bond_6_v3.png ; debout, accroupi, saut ailes levées, sommet yeux plissés, bascule, atterrissage ; sol 533-534 aux 1, 2 et 6 ; rien qui tombe ; 6 composantes au seuil 40)
 - **Joindre, dans cet ordre :**
-  1. `R-GIVRELUNE-PROFIL__…png` — vue de profil seule du concept validé *(n'existe pas encore : créée au tri de la demande qui la produit)*
-  2. `R-GIVRELUNE-ATTENTE__…png` — planche B validée : allure et taille seulement *(n'existe pas encore : créée au tri de la demande qui la produit)*
+  1. `R-GIVRELUNE-PROFIL__G07-A_givrelune_profil-seul.png` — vue de profil seule du concept validé
+  2. `R-GIVRELUNE-ATTENTE__G07-B_givrelune_attente_6_v3.png` — planche B validée : allure et taille seulement
 - **Format à choisir avant d'envoyer :** paysage très large 3:1
 - **Au tri, vérifier :** 6 dessins de profil ; collerette de glaçons arrondis, cœur de glace, pattes sans serres, sourcils jamais froncés, rien dessiné hors du corps.
 
@@ -640,10 +640,10 @@ DO NOT INCLUDE: snow gust, falling ice, icicles flying, snowflakes, glow outside
 FINAL CHECK: 6 drawings in one row, all facing right, the same character as Image 1; transparent background.
 ```
 
-### 35 · G07-H — Givrelune, récupération · ☐ À FAIRE
+### 35 · G07-H — Givrelune, récupération · ✅ FAIT ET VALIDÉ (11 déc. 2026, G07-H_givrelune_recuperation_4_v3.png ; « bec à peine entrouvert, intérieur ardoise, jamais rose » exigé : 0 pixel rose ; assis bas, ailes tombantes, souffle ; triste, sourcils relevés ; même sol 585)
 - **Joindre, dans cet ordre :**
-  1. `R-GIVRELUNE-PROFIL__…png` — vue de profil seule du concept validé *(n'existe pas encore : créée au tri de la demande qui la produit)*
-  2. `R-GIVRELUNE-ATTENTE__…png` — planche B validée : allure et taille seulement *(n'existe pas encore : créée au tri de la demande qui la produit)*
+  1. `R-GIVRELUNE-PROFIL__G07-A_givrelune_profil-seul.png` — vue de profil seule du concept validé
+  2. `R-GIVRELUNE-ATTENTE__G07-B_givrelune_attente_6_v3.png` — planche B validée : allure et taille seulement
 - **Format à choisir avant d'envoyer :** paysage très large 3:1
 - **Au tri, vérifier :** 4 dessins de profil ; collerette de glaçons arrondis, cœur de glace, pattes sans serres, sourcils jamais froncés, rien dessiné hors du corps.
 
@@ -658,10 +658,10 @@ DO NOT INCLUDE: snow gust, falling ice, icicles flying, snowflakes, glow outside
 FINAL CHECK: 4 drawings in one row, all facing right, the same character as Image 1; transparent background.
 ```
 
-### 36 · G07-I — Givrelune, apaisement · ☐ À FAIRE
+### 36 · G07-I — Givrelune, apaisement · ✅ FAIT ET VALIDÉ (11 déc. 2026, G07-I_givrelune_apaisement_6_v3.png ; « guéri, plus fatigué » + « sourire toujours fermé, trait courbe sous le bec fermé » exigés : yeux en arcs souriants 1-4, cœur qui s'allume 2-3, tête tournée vers nous aux 5-6 avec grands yeux et sourire net ; 0 pixel rose ; même sol 611)
 - **Joindre, dans cet ordre :**
-  1. `R-GIVRELUNE-PROFIL__…png` — vue de profil seule du concept validé *(n'existe pas encore : créée au tri de la demande qui la produit)*
-  2. `R-GIVRELUNE-ATTENTE__…png` — planche B validée : allure et taille seulement *(n'existe pas encore : créée au tri de la demande qui la produit)*
+  1. `R-GIVRELUNE-PROFIL__G07-A_givrelune_profil-seul.png` — vue de profil seule du concept validé
+  2. `R-GIVRELUNE-ATTENTE__G07-B_givrelune_attente_6_v3.png` — planche B validée : allure et taille seulement
 - **Format à choisir avant d'envoyer :** paysage très large 3:1
 - **Au tri, vérifier :** 6 dessins de profil ; collerette de glaçons arrondis, cœur de glace, pattes sans serres, sourcils jamais froncés, rien dessiné hors du corps.
 
@@ -676,9 +676,9 @@ DO NOT INCLUDE: snow gust, falling ice, icicles flying, snowflakes, glow outside
 FINAL CHECK: 6 drawings in one row, all facing right, the same character as Image 1; transparent background.
 ```
 
-### 37 · G07-J — Givrelune, portrait · ☐ À FAIRE
+### 37 · G07-J — Givrelune, portrait · ✅ FAIT ET VALIDÉ (11 déc. 2026, G07-J_givrelune_portrait_1_v3.png ; trois quarts, guéri : grands yeux, sourire fermé net, cœur allumé dedans, collerette posée ; 0 pixel rose ; marge de 6-8 px en haut et en bas seulement (ne touche pas))
 - **Joindre, dans cet ordre :**
-  1. `R-GIVRELUNE__…png` — concept entier validé *(n'existe pas encore : créée au tri de la demande qui la produit)*
+  1. `R-GIVRELUNE__G07-A_givrelune_concept_3_v3.png` — concept entier validé
 - **Format à choisir avant d'envoyer :** carré 1:1
 - **Au tri, vérifier :** portrait de trois quarts, souriant, yeux grands ouverts, cœur de glace allumé dedans seulement, plumes lisses.
 
@@ -697,10 +697,10 @@ FINAL CHECK: one three-quarter portrait, smiling, eyes open, lit heart; transpar
 
 Le décor du chapitre 2 est une teinte de crépuscule faite par le jeu : rien à générer pour lui.
 
-### 38 · EN53-A — Phoque de givre, planche A · ☐ À FAIRE
+### 38 · EN53-A — Phoque de givre, planche A · ✅ FAIT ET VALIDÉ (11 déc. 2026, EN53-A_phoque-givre_concept_10_v3.png ; bébé phoque de feutre blanc ombré bleu, truffe ardoise (0 pixel rose), moustaches ; apaisement souriant, yeux en arcs, dernier tourné vers nous ; → R-PHOQUE (profil, voile coupé au seuil 40))
 - **Joindre, dans cet ordre :**
   1. `R-ENNEMI-2__EN03_papillon-crepusculaire_10_v2.png` — style seul (laine feutrée, grands yeux, lumière en haut à gauche)
-  2. `R-GIVRE__…png` — le kit W07-01 validé : couleurs, matières et échelle du monde (créé au tri de la demande 01) *(n'existe pas encore : créée au tri de la demande qui la produit)*
+  2. `R-GIVRE__W07-01_terrain-cimes-givre_6_v3.png` — le kit W07-01 validé : couleurs, matières et échelle du monde (créé au tri de la demande 01)
 - **Format à choisir avant d'envoyer :** paysage 3:2
 - **Au tri, vérifier :** dix dessins (2, 4, 4) ; bébé phoque blanc, moustaches à bouts arrondis givrés, ni dents ni défenses. Au tri, découper la vue de profil seule : elle devient **R-PHOQUE**.
 
@@ -715,9 +715,9 @@ DO NOT INCLUDE: falling snow, snow piles, ice shards, glow, motion lines, symbol
 FINAL CHECK: 2 + 4 + 4 = 10 drawings of the same character; rows 2 and 3 all facing right; transparent background.
 ```
 
-### 39 · EN53-B — Phoque de givre, planche B · ☐ À FAIRE
+### 39 · EN53-B — Phoque de givre, planche B · ✅ FAIT ET VALIDÉ (11 déc. 2026, EN53-B_phoque-givre_reptation_6_v3.png ; reptation : à plat, avant levé, dos bombé, bosse au plus haut, s'étire, à plat ; même sol 450-453 ; yeux ouverts)
 - **Joindre, dans cet ordre :**
-  1. `R-PHOQUE__…png` — vue de profil seule de EN53-A validée, créée au tri *(n'existe pas encore : créée au tri de la demande qui la produit)*
+  1. `R-PHOQUE__EN53-A_phoque-givre_profil-seul.png` — vue de profil seule de EN53-A validée, créée au tri
 - **Format à choisir avant d'envoyer :** paysage très large 3:1
 - **Au tri, vérifier :** 6 dessins de profil, reptation (corps qui se bombe puis s’étire), même personnage.
 
@@ -732,10 +732,10 @@ DO NOT INCLUDE: falling snow, snow piles, ice shards, glow, motion lines, symbol
 FINAL CHECK: six drawings in one row, all facing right, the same character as Image 1; transparent background.
 ```
 
-### 40 · EN54-A — Flocon tournoyant, planche A · ☐ À FAIRE
+### 40 · EN54-A — Flocon tournoyant, planche A · ✅ FAIT ET VALIDÉ (11 déc. 2026, EN54-A_flocon-tournoyant_concept_10_v3.png ; toujours de face, 6 branches arrondies à bourgeons, perle bleue en haut (repère), visage doux ; apaisement souriant (2e : paupières en arc, pas plates) ; → R-FLOCON (face, yeux vers la droite, voile coupé au seuil 40))
 - **Joindre, dans cet ordre :**
   1. `R-ENNEMI-2__EN03_papillon-crepusculaire_10_v2.png` — style seul (laine feutrée, grands yeux, lumière en haut à gauche)
-  2. `R-GIVRE__…png` — le kit W07-01 validé : couleurs, matières et échelle du monde (créé au tri de la demande 01) *(n'existe pas encore : créée au tri de la demande qui la produit)*
+  2. `R-GIVRE__W07-01_terrain-cimes-givre_6_v3.png` — le kit W07-01 validé : couleurs, matières et échelle du monde (créé au tri de la demande 01)
 - **Format à choisir avant d'envoyer :** paysage 3:2
 - **Au tri, vérifier :** dix dessins (2, 4, 4) ; toujours vu de face (jamais par la tranche), yeux tournés vers la droite aux lignes 2 et 3, bouts arrondis, une perle bleue au bout d’une branche (repère de la rotation). Au tri, découper la vue de face aux yeux tournés vers la droite seule : elle devient **R-FLOCON**.
 
@@ -750,9 +750,9 @@ DO NOT INCLUDE: falling snow, snow piles, ice shards, glow, motion lines, symbol
 FINAL CHECK: 2 + 4 + 4 = 10 drawings of the same character; all face-on; transparent background.
 ```
 
-### 41 · EN54-B — Flocon tournoyant, planche B · ☐ À FAIRE
+### 41 · EN54-B — Flocon tournoyant, planche B · ✅ FAIT ET VALIDÉ (11 déc. 2026, EN54-B_flocon-tournoyant_rotation_8_v3.png ; rotation entière (visage compris) : perle 12 h, 1 h 30, 3 h, 4 h 30, 6 h, 7 h 30, 9 h, 10 h 30 ; visage à l'envers au 5 ; yeux fermés en arcs ; lumière haut-gauche gardée)
 - **Joindre, dans cet ordre :**
-  1. `R-FLOCON__…png` — vue de face (yeux vers la droite) seule de EN54-A validée, créée au tri *(n'existe pas encore : créée au tri de la demande qui la produit)*
+  1. `R-FLOCON__EN54-A_flocon-tournoyant_face-yeux-droite.png` — vue de face (yeux vers la droite) seule de EN54-A validée, créée au tri
 - **Format à choisir avant d'envoyer :** paysage 16:9
 - **Au tri, vérifier :** 8 dessins vus de face ; le flocon entier tourne (visage compris), perle à 12 h, 1 h 30… 10 h 30, visage à l’envers au 5.
 
@@ -767,7 +767,7 @@ DO NOT INCLUDE: falling snow, snow piles, ice shards, glow, motion lines, symbol
 FINAL CHECK: eight drawings on two rows of four, all face-on, the same character as Image 1; transparent background.
 ```
 
-### 42 · MG19-A — Bouquetin de glace, concept · ☐ À FAIRE
+### 42 · MG19-A — Bouquetin de glace, concept · ✅ FAIT ET VALIDÉ (11 déc. 2026, MG19-A_bouquetin-glace_concept_3_v3.png ; cornes en glace translucide (matière de la collerette de Givrelune jointe en Image 3), deux cornes de profil, visage triste sans froncer, motifs bleus sur les flancs ; → R-MG19 (entier) + R-MG19-PROFIL (seuil 40))
 - **Joindre, dans cet ordre :**
   1. `R-PANDA__REF01_M09_profils_droite_gauche.png` — échelle et rendu peluche seulement
   2. `R-ENNEMI-2__EN03_papillon-crepusculaire_10_v2.png` — style seul (laine feutrée, grands yeux, lumière en haut à gauche)
@@ -785,9 +785,9 @@ DO NOT INCLUDE: glow or effect outside its body, ground, snow around it, resembl
 FINAL CHECK: three views of the same character; transparent background.
 ```
 
-### 43 · MG19-B — Bouquetin de glace, attente · ☐ À FAIRE
+### 43 · MG19-B — Bouquetin de glace, attente · ✅ FAIT ET VALIDÉ (11 déc. 2026, MG19-B_bouquetin-glace_attente_4_v3.png ; 4 profils, cornes de glace, sol 651 commun, clignement en arc ; écart 1-2 de 29 px mais dessins séparés ; → R-MG19-ATTENTE (seuil 40))
 - **Joindre, dans cet ordre :**
-  1. `R-MG19-PROFIL__…png` — vue de profil seule du concept validé *(n'existe pas encore : créée au tri de la demande qui la produit)*
+  1. `R-MG19-PROFIL__MG19-A_bouquetin-glace_profil-seul.png` — vue de profil seule du concept validé
 - **Format à choisir avant d'envoyer :** paysage très large 3:1
 - **Au tri, vérifier :** 4 dessins de profil ; cornes de glace à bouts arrondis, quatre pattes, sourcils jamais froncés. Au tri : la planche validée devient **R-MG19-ATTENTE**.
 
@@ -802,10 +802,10 @@ DO NOT INCLUDE: snow spray, ice shards, dust, glow outside its body, motion line
 FINAL CHECK: 4 drawings in one row, all facing right, the same character as Image 1; transparent background.
 ```
 
-### 44 · MG19-D — Bouquetin de glace, avertissement · ☐ À FAIRE
+### 44 · MG19-D — Bouquetin de glace, avertissement · ✅ FAIT ET VALIDÉ (11 déc. 2026, MG19-D_bouquetin-glace_avertissement_4_v3.png ; se fige, tête basse, pattes écartées, accroupi prêt à bondir ; inquiet, jamais fâché ; réserve : dessiné à ~90 % de l'attente (hauteur 519 contre 576), agrandir au découpage)
 - **Joindre, dans cet ordre :**
-  1. `R-MG19-PROFIL__…png` — vue de profil seule du concept validé *(n'existe pas encore : créée au tri de la demande qui la produit)*
-  2. `R-MG19-ATTENTE__…png` — planche B validée : allure et taille seulement *(n'existe pas encore : créée au tri de la demande qui la produit)*
+  1. `R-MG19-PROFIL__MG19-A_bouquetin-glace_profil-seul.png` — vue de profil seule du concept validé
+  2. `R-MG19-ATTENTE__MG19-B_bouquetin-glace_attente_4_v3.png` — planche B validée : allure et taille seulement
 - **Format à choisir avant d'envoyer :** paysage très large 3:1
 - **Au tri, vérifier :** 4 dessins de profil ; cornes de glace à bouts arrondis, quatre pattes, sourcils jamais froncés.
 
@@ -820,10 +820,10 @@ DO NOT INCLUDE: snow spray, ice shards, dust, glow outside its body, motion line
 FINAL CHECK: 4 drawings in one row, all facing right, the same character as Image 1; transparent background.
 ```
 
-### 45 · MG19-E — Bouquetin de glace, action · ☐ À FAIRE
+### 45 · MG19-E — Bouquetin de glace, action · ✅ FAIT ET VALIDÉ (11 déc. 2026, MG19-E_bouquetin-glace_charge_6_v3.png ; tête basse, sabot levé, grattage, penché, charge pattes tendues, pattes groupées ; sol 528 commun ; réserves : ~57 % de l'attente (hauteur 330 contre 576, agrandir au découpage comme G07-C) ; voile très léger (alpha 8-39) et 13 poussières (172 px) loin des dessins, retirés par le découpeur)
 - **Joindre, dans cet ordre :**
-  1. `R-MG19-PROFIL__…png` — vue de profil seule du concept validé *(n'existe pas encore : créée au tri de la demande qui la produit)*
-  2. `R-MG19-ATTENTE__…png` — planche B validée : allure et taille seulement *(n'existe pas encore : créée au tri de la demande qui la produit)*
+  1. `R-MG19-PROFIL__MG19-A_bouquetin-glace_profil-seul.png` — vue de profil seule du concept validé
+  2. `R-MG19-ATTENTE__MG19-B_bouquetin-glace_attente_4_v3.png` — planche B validée : allure et taille seulement
 - **Format à choisir avant d'envoyer :** paysage très large 3:1
 - **Au tri, vérifier :** 6 dessins de profil ; grattage puis charge tête baissée ; cornes de glace à bouts arrondis, quatre pattes, sourcils jamais froncés.
 
@@ -838,10 +838,10 @@ DO NOT INCLUDE: snow spray, ice shards, dust, glow outside its body, motion line
 FINAL CHECK: 6 drawings in one row, all facing right, the same character as Image 1; transparent background.
 ```
 
-### 46 · MG19-I — Bouquetin de glace, apaisement · ☐ À FAIRE
+### 46 · MG19-I — Bouquetin de glace, apaisement · ✅ FAIT ET VALIDÉ (11 déc. 2026, MG19-I_bouquetin-glace_apaisement_4_v3.png ; corps de profil, tête tournée vers nous, sourire fermé net, yeux en arcs heureux (2, 3), 0 pixel rose ; réserve : sol du 1er (debout) à 654, couchés à 634, recaler au découpage)
 - **Joindre, dans cet ordre :**
-  1. `R-MG19-PROFIL__…png` — vue de profil seule du concept validé *(n'existe pas encore : créée au tri de la demande qui la produit)*
-  2. `R-MG19-ATTENTE__…png` — planche B validée : allure et taille seulement *(n'existe pas encore : créée au tri de la demande qui la produit)*
+  1. `R-MG19-PROFIL__MG19-A_bouquetin-glace_profil-seul.png` — vue de profil seule du concept validé
+  2. `R-MG19-ATTENTE__MG19-B_bouquetin-glace_attente_4_v3.png` — planche B validée : allure et taille seulement
 - **Format à choisir avant d'envoyer :** paysage très large 3:1
 - **Au tri, vérifier :** 4 dessins, corps de profil, tête un peu tournée vers nous ; sourires visibles ; cornes de glace à bouts arrondis, quatre pattes, sourcils jamais froncés.
 
@@ -856,9 +856,9 @@ DO NOT INCLUDE: snow spray, ice shards, dust, glow outside its body, motion line
 FINAL CHECK: 4 drawings in one row, all facing right, the same character as Image 1; transparent background.
 ```
 
-### 47 · MG19-J — Bouquetin de glace, portrait · ☐ À FAIRE
+### 47 · MG19-J — Bouquetin de glace, portrait · ✅ FAIT ET VALIDÉ (11 déc. 2026, MG19-J_bouquetin-glace_portrait_1_v3.png ; de face, sourire fermé net, grands yeux, deux cornes de glace entières, 0 pixel rose)
 - **Joindre, dans cet ordre :**
-  1. `R-MG19__…png` — concept entier validé *(n'existe pas encore : créée au tri de la demande qui la produit)*
+  1. `R-MG19__MG19-A_bouquetin-glace_concept_3_v3.png` — concept entier validé
 - **Format à choisir avant d'envoyer :** carré 1:1
 - **Au tri, vérifier :** portrait de face, souriant, cornes entières dans l’image.
 
