@@ -6,7 +6,7 @@
 // prisme et plateformes lumineuses → rive (balise) → ascenseur du fragment 2 → deux plateformes mobiles et un îlot →
 // rive, alcôve secrète en hauteur (fragment 3) → portail.
 import { LevelBuilder } from './builder';
-import { balise, crabes, dalles, lac, lumis, pontPrisme, stalactites, toupies } from './chunks/caves';
+import { balise, crabes, dalles, lac, lumis, pontPrisme, stalactites, toupieDalles, toupies } from './chunks/caves';
 import { lengthen } from './chunks/kit';
 import { SECRET, TILE } from './types';
 
@@ -98,7 +98,7 @@ export function buildW0205() {
   // Allongé (0.58.0) : deux passages en tronçons, chacun fini par une balise, posés juste après une balise du
   // niveau d'origine (ou à son début), qui glisse intacte vers la droite. Le robot joue chaque passage.
   return lengthen(b.build(), [
-    [45, [[lac], [balise], [toupies], [dalles], [balise], [pontPrisme], [balise]]],
-    [85, [[lac], [balise], [lumis], [stalactites, { foe: 'crab' }], [balise], [crabes], [balise]]],
+    [45, [[lac, { v: 12 }], [balise], [toupies, { v: 1 }], [balise], [toupieDalles, { v: 1 }], [dalles, { v: 1 }], [balise], [pontPrisme, { v: 4 }], [balise]]],
+    [85, [[lac, { v: 0 }], [balise], [lumis, { v: 2 }], [stalactites, { foe: 'crab', v: 0 }], [balise], [crabes, { v: 4 }], [balise], [toupieDalles, { v: 0 }], [balise]]],
   ], 2057);
 }

@@ -121,6 +121,12 @@ export type LevelData = {
    * Le parcours du robot ne couvre qu'eux ; il les joue un par un, en partant juste avant chacun. Le jeu ne le lit jamais.
    */
   segments?: { x0: number; x1: number }[];
+  /**
+   * Parcours du niveau en tronçons (0.69.0), pour le contrôle de diversité (`scripts/check-levels.mjs`) : la signature de
+   * chaque épreuve posée par `assemble` ou `lengthen` (tronçon et variante), dans l'ordre, à sa colonne de départ (u). Les
+   * parties faites main d'un niveau allongé y sont marquées `#` suivi de l'identifiant du niveau. Le jeu ne le lit jamais.
+   */
+  route?: { x: number; sig: string }[];
 };
 
 /**

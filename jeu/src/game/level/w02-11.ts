@@ -6,7 +6,12 @@
 // fragment (1, par rebond) → corniche de gelée, qu'on ne monte que par le dos d'une limace → balise → passerelle
 // au-dessus d'une taupe → une taupe sur le sentier → balise → dalles sur l'eau → deux taupes → salle secrète
 // (fragment 2) → balise → corniche de gelée et son fragment (3) → portail.
-import { balise, crabes, dalles, eclats, entree, falaise, lac, limaces, pointes, salleSecrete, sortie, stalactites, taupes, toupies } from './chunks/caves';
+// Allongé en 0.58.0 puis en 0.69.0 : d'autres épreuves s'intercalent (gradins, limace et taupe, éclat et pointes,
+// luciole d'ombre et stalactites), chacune sous une forme que le niveau ne repose pas (`v`, voir `chunks/kit.ts`).
+import {
+  balise, crabes, dalles, eclatPointes, eclats, entree, falaise, gradins, lac, limaces, limaceTaupe, ombreStalactite,
+  pointes, salleSecrete, sortie, stalactites, taupes, toupies,
+} from './chunks/caves';
 import { assemble, type Chunk } from './chunks/kit';
 
 /**
@@ -14,7 +19,7 @@ import { assemble, type Chunk } from './chunks/kit';
  * La taupe suit le panda même quand il marche sur la passerelle, et surgit sous lui sans pouvoir l'atteindre.
  */
 const passerelle = (foe: 'slug' | 'mole'): Chunk => ({
-  id: 'passerelle',
+  id: foe === 'slug' ? 'passerelleLimace' : 'passerelleTaupe',
   fiche: { worlds: [2], mechanics: [foe === 'slug' ? 'limace' : 'taupe'], difficulty: 1, in: 10, out: 10, slots: ['fireflies'] },
   width: () => 14,
   build(s) {
@@ -31,13 +36,12 @@ const passerelle = (foe: 'slug' | 'mole'): Chunk => ({
 export const buildW0211 = () => assemble('w02-11', 'Le sentier des limaces', 20211, [
   [entree],
   [passerelle('slug')],
-  [limaces],
+  [limaces, { v: 0 }],
   [balise],
   [pointes],
   [dalles],
   [balise],
   [eclats],
-  [limaces],
   [balise],
   [limaces, { frag: true }],
   [falaise],
@@ -48,23 +52,24 @@ export const buildW0211 = () => assemble('w02-11', 'Le sentier des limaces', 202
   [stalactites],
   [balise],
   [passerelle('mole')],
-  [taupes],
+  [taupes, { v: 0 }],
   [balise],
-  [pointes],
-  [taupes],
+  [gradins],
   [balise],
-  [limaces, { n: 2 }],
-  [dalles],
+  [limaceTaupe],
   [balise],
   [dalles],
+  [eclatPointes],
+  [balise],
   [taupes, { n: 2 }],
   [salleSecrete],
   [balise],
   [crabes],
-  [falaise],
+  [ombreStalactite],
   [balise],
   [eclats, { n: 2 }],
   [balise],
+  [pointes],
   [falaise, { frag: true }],
   [sortie],
 ], 'dusk');

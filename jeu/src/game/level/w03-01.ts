@@ -4,7 +4,7 @@
 // → ennemi → plateforme suspendue qui monte → balise → descente → ennemi → dernier saut → portail.
 // Ennemi : le scarabée de cuivre (EN10), qui file d'un bout à l'autre de sa patrouille.
 import { LevelBuilder } from './builder';
-import { balise, nacelle, planches, pontsCordes, scarabees, trouees } from './chunks/village';
+import { balise, garde, lumis, nacelle, planches, pontsCordes, scarabees, trouees } from './chunks/village';
 import { lengthen } from './chunks/kit';
 import { TILE } from './types';
 
@@ -78,7 +78,7 @@ export function buildW0301() {
   // Allongé (0.58.0) : deux passages en tronçons, chacun fini par une balise, posés juste après une balise du
   // niveau d'origine (ou à son début), qui glisse intacte vers la droite. Le robot joue chaque passage.
   return lengthen(b.build(), [
-    [40, [[scarabees], [balise], [pontsCordes], [trouees], [balise], [nacelle], [balise]]],
-    [101, [[planches], [balise], [scarabees, { n: 2 }], [pontsCordes, { n: 2 }], [balise], [trouees], [balise]]],
+    [40, [[scarabees, { v: 0 }], [balise], [pontsCordes, { v: 6 }], [trouees, { v: 19 }], [balise], [nacelle, { v: 8 }], [balise]]],
+    [101, [[planches, { v: 12 }], [balise], [scarabees, { n: 2, v: 0 }], [lumis, { v: 13 }], [balise], [trouees, { v: 13 }], [balise], [garde, { v: 0 }], [balise]]],
   ], 3017);
 }

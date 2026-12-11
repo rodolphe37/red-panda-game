@@ -4,7 +4,7 @@
 // → balise → champ de pointes → îlot du coffre → portail.
 // Sauts obligatoires : 2 tuiles d'écart au plus, 1,5 tuile de hauteur au plus.
 import { LevelBuilder } from './builder';
-import { balise, dalles, eclats, lumis, pointes, salleSecrete } from './chunks/caves';
+import { balise, courant, dalles, eclats, lumis, pointes, salleSecrete } from './chunks/caves';
 import { lengthen } from './chunks/kit';
 import { TILE } from './types';
 
@@ -86,7 +86,7 @@ export function buildW0201() {
   // Allongé (0.58.0) : deux passages en tronçons, chacun fini par une balise, posés juste après une balise du
   // niveau d'origine (ou à son début), qui glisse intacte vers la droite. Le robot joue chaque passage.
   return lengthen(b.build(), [
-    [40, [[dalles], [balise], [eclats], [pointes], [balise], [lumis], [balise]]],
-    [110, [[pointes], [balise], [eclats, { n: 2 }], [salleSecrete, { plain: true }], [balise], [dalles], [balise]]],
+    [40, [[dalles, { v: 6 }], [balise], [eclats, { v: 0 }], [pointes, { v: 2 }], [balise], [lumis, { v: 2 }], [balise]]],
+    [110, [[pointes, { v: 3 }], [balise], [eclats, { n: 2, v: 0 }], [salleSecrete, { plain: true, v: 0 }], [balise], [dalles, { v: 7 }], [balise], [courant, { v: 11 }], [balise]]],
   ], 2017);
 }

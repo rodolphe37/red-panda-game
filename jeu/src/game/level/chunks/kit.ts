@@ -24,12 +24,20 @@ export type Fiche = {
 /** Réglages d'un tronçon, figés par le tirage : `frag` pose son fragment, `n` répète son motif, `hard` le durcit ;
  * `plain` : la salle secrète garde son coffre, mais il donne des lucioles (passage d'un niveau du chapitre 1, `lengthen`) ;
  * `power` : le tronçon cache cet objet à pouvoir (`game/powers.ts`), pour les tronçons qui le prévoient (planches de la
- * forêt, grenier du village). */
-export type Opts = { frag?: boolean; n?: number; hard?: boolean; foe?: EntityType; plain?: boolean; warden?: WardenSpecies; power?: PowerId };
+ * forêt, grenier du village) ; `v` : la variante du tronçon (0.69.0, voir `Chunk.variants`). Les listes faites main et
+ * le générateur l'écrivent, pour tenir la longueur voulue et ne jamais reposer une suite déjà vue ailleurs ; absente,
+ * `resolve` la tire. */
+export type Opts = { frag?: boolean; n?: number; hard?: boolean; foe?: EntityType; plain?: boolean; warden?: WardenSpecies; power?: PowerId; v?: number };
 
 export type Chunk = {
   id: string;
   fiche: Fiche;
+  /**
+   * Variantes (0.69.0) : autant d'agencements différents du même tronçon (hauteurs, écarts, longueurs, ordre des éléments,
+   * ennemis et pièges associés), choisis par `v` (0 à `variants` − 1 ; 0 : l'agencement d'origine). Absent : une seule.
+   * Un niveau ne pose jamais deux fois la même variante d'un tronçon (`resolve`, contrôlé par `scripts/check-levels.mjs`).
+   */
+  variants?: number;
   /** Largeur en tuiles (8 à 24 pour une épreuve). */
   width(o: Opts): number;
   build(s: Section, o: Opts): void;
@@ -103,6 +111,132 @@ export class Section {
   bounce(col: number, to: number) { this.step({ do: 'bounce', x: this.x(col), to: this.x(to) }); }
   /** Courant ascendant : sauter dedans à la colonne `col`, monter en planant jusqu'à la hauteur `y`, sortir vers `to`. */
   rise(col: number, wind: number, y: number, to: number) { this.step({ do: 'rise', x: this.x(col), y, to: this.x(to), t: this.x(wind) }); }
+  /** Le même tronçon, `cols` colonnes plus loin (cadres des variantes, `framed`). */
+  sub(cols: number) { return new Section(this.b, this.c0 + cols, this.shared); }
+}
+
+/** Sol d'un monde : terre pleine (forêt, grottes), planchers (village), îlots (îles-nuages). Surface en haut de `row`. */
+export type Floor = (s: Section, c0: number, c1: number, row?: number) => void;
+
+/**
+ * Bouts de terrain des cadres (0.69.0), posés avant ou après le cœur d'un tronçon. Tous entrent et sortent au sol de la
+ * ligne 10. `saut` : une trouée de deux tuiles ; `marches` : deux marches d'une tuile qu'on monte d'un saut chacune, puis
+ * qu'on redescend en marchant ; `gue` : deux trouées et une pierre au milieu (de l'eau dessous en forêt et dans les grottes).
+ */
+type Bit = 'saut' | 'marches' | 'gue';
+const BITS: Record<Bit, { w: number; draw(s: Section, floor: Floor, wet: boolean): void }> = {
+  saut: {
+    w: 7,
+    draw(s, floor) {
+      floor(s, 0, 2);
+      floor(s, 5, 6);
+      s.arc(2, 5, s.G - 60, 40);
+      s.jump(2.5, 5.6);
+      s.go(6.5);
+    },
+  },
+  marches: {
+    w: 12,
+    draw(s, floor) {
+      floor(s, 0, 1);
+      floor(s, 2, 5, 9);
+      floor(s, 6, 8, 8);
+      floor(s, 9, 10, 9);
+      floor(s, 11, 11);
+      s.fireflies(3, 4, s.top(9) - 30);
+      s.fireflies(6, 8, s.top(8) - 30, 'gold');
+      s.jump(1.2, 3);
+      s.jump(5.2, 7);
+      s.go(11.5);
+    },
+  },
+  gue: {
+    w: 9,
+    draw(s, floor, wet) {
+      floor(s, 0, 1);
+      floor(s, 4, 5);
+      floor(s, 8, 8);
+      if (wet) { s.water(2, 3); s.water(6, 7); }
+      s.arc(1, 4, s.G - 60, 40);
+      s.arc(5, 8, s.G - 60, 40);
+      s.jump(1.5, 4.6);
+      s.jump(5.5, 8.6);
+      s.go(8.9);
+    },
+  },
+};
+/** Cadres : rien, puis un bout de terrain avant ou après le cœur du tronçon. */
+const FRAMES: [Bit | null, Bit | null][] = [
+  [null, null], ['saut', null], [null, 'marches'], ['gue', null], [null, 'saut'], ['marches', null], [null, 'gue'],
+];
+
+/**
+ * Tronçon encadré (0.69.0) : ses variantes propres (`variants`), chacune seule ou précédée ou suivie d'un bout de terrain
+ * (`FRAMES`). `v` = variante propre + nombre de variantes propres × cadre ; `v` 0 reste le tronçon d'origine. Le cœur
+ * garde son parcours, décalé : le robot joue le bout de terrain, puis le cœur, puis l'autre bout.
+ */
+export function framed(ch: Chunk, floor: Floor, wet = false): Chunk {
+  const own = ch.variants ?? 1;
+  const split = (o: Opts) => {
+    const v = o.v ?? 0;
+    return { core: { ...o, v: v % own }, frame: FRAMES[Math.floor(v / own) % FRAMES.length] };
+  };
+  const bw = (b: Bit | null) => (b ? BITS[b].w : 0);
+  return {
+    ...ch,
+    variants: own * FRAMES.length,
+    width(o) { const { core, frame } = split(o); return bw(frame[0]) + ch.width(core) + bw(frame[1]); },
+    build(s, o) {
+      const { core, frame: [lead, tail] } = split(o);
+      if (lead) BITS[lead].draw(s, floor, wet);
+      ch.build(s.sub(bw(lead)), core);
+      if (tail) BITS[tail].draw(s.sub(bw(lead) + ch.width(core)), floor, wet);
+    },
+  };
+}
+
+/**
+ * Signature d'une épreuve (0.69.0) : le tronçon et ce qui change son parcours (variante, nombre de motifs, version dure,
+ * ennemi ajouté, gardien). Le fragment, le coffre à lucioles et l'objet à pouvoir n'y entrent pas : ils ne changent pas
+ * le chemin. Deux épreuves de même signature sont le même parcours.
+ */
+export function signature(ch: Chunk, o: Opts = {}): string {
+  let sig = ch.id;
+  if (o.v) sig += `/v${o.v}`;
+  if ((o.n ?? 1) !== 1) sig += `/n${o.n}`;
+  if (o.hard) sig += '/dur';
+  if (o.foe) sig += `/${o.foe}`;
+  if (o.warden) sig += `/${o.warden}`;
+  return sig;
+}
+
+/** Empreinte FNV-1a d'un texte : un nombre stable, pour les tirages reproductibles. */
+function fnv(text: string): number {
+  let h = 2166136261;
+  for (let i = 0; i < text.length; i++) h = Math.imul(h ^ text.charCodeAt(i), 16777619) >>> 0;
+  return h;
+}
+
+/**
+ * Variantes d'un niveau (0.69.0) : chaque épreuve sans `v` écrit reçoit une variante de son tronçon tirée d'après
+ * l'identifiant du niveau, parmi celles que le niveau n'a pas encore posées. Deux niveaux qui posent le même tronçon en
+ * ont ainsi, le plus souvent, deux agencements différents, et un niveau n'en pose jamais deux fois le même (si toutes
+ * sont prises, la dernière revient, et le contrôle des niveaux le signale). `used` : signatures déjà posées.
+ */
+export function resolve(levelId: string, parts: [Chunk, Opts?][], used = new Set<string>()): [Chunk, Opts][] {
+  return parts.map(([ch, o0]) => {
+    const o: Opts = { ...(o0 ?? {}) };
+    if (ch.fiche.calm) return [ch, o];
+    // Un objet à pouvoir est posé à sa place dans l'agencement d'origine du tronçon.
+    if (o.power != null && o.v == null) o.v = 0;
+    const count = ch.variants ?? 1;
+    if (o.v == null && count > 1) {
+      const order = [...Array(count).keys()].sort((a, b) => fnv(`${levelId}/${ch.id}/${a}`) - fnv(`${levelId}/${ch.id}/${b}`));
+      o.v = order.find(v => !used.has(signature(ch, { ...o, v }))) ?? order[order.length - 1];
+    }
+    used.add(signature(ch, o));
+    return [ch, o];
+  });
 }
 
 /** Largeur de la clairière d'un gardien de passage. */
@@ -126,19 +260,22 @@ export function clearing(s: Section, species: WardenSpecies, floor: (c0: number,
 export function assemble(
   id: string, name: string, seed: number, parts: [Chunk, Opts?][], mood?: LevelData['mood'], theme: LevelData['theme'] = 'caves',
 ): LevelData {
-  const cols = parts.reduce((n, [ch, o]) => n + ch.width(o ?? {}), 0);
+  const placed = resolve(id, parts);
+  const cols = placed.reduce((n, [ch, o]) => n + ch.width(o), 0);
   const b = new LevelBuilder(id, name, cols, 14);
   b.theme = theme;
   b.mood = mood;
   const shared: Shared = { frags: 0 };
+  const route: NonNullable<LevelData['route']> = [];
   let c = 0;
-  for (const [ch, o] of parts) {
-    ch.build(new Section(b, c, shared), o ?? {});
-    c += ch.width(o ?? {});
+  for (const [ch, o] of placed) {
+    if (!ch.fiche.calm) route.push({ x: c * TILE, sig: signature(ch, o) });
+    ch.build(new Section(b, c, shared), o);
+    c += ch.width(o);
   }
   if (shared.frags !== 3) throw new Error(`${id} : ${shared.frags} fragments posés, il en faut 3`);
   b.dress(seed);
-  return b.build();
+  return { ...b.build(), route };
 }
 
 /**
@@ -156,14 +293,17 @@ const CUT_REACH = 12, PERCH = 100, PERCH_FROM = 60;
 
 export function lengthen(lv: LevelData, inserts: [number, [Chunk, Opts?][]][], seed: number): LevelData {
   // De droite à gauche : les colonnes d'origine des passages suivants restent justes.
-  const sorted = [...inserts].sort((a, b) => b[0] - a[0]);
-  let out = lv;
+  // Les variantes se tirent de gauche à droite, sur tout le niveau : aucune ne revient d'un passage à l'autre.
+  const used = new Set<string>();
+  const placed = [...inserts].sort((a, b) => a[0] - b[0]).map(([col, parts]) => [col, resolve(lv.id, parts, used)] as [number, [Chunk, Opts][]]);
+  const sorted = placed.sort((a, b) => b[0] - a[0]);
+  let out: LevelData = { ...lv, route: lv.route ?? [{ x: 0, sig: `#${lv.id}` }] };
   sorted.forEach(([col, parts], k) => { out = splice(out, col, parts, seed + 7 * k); });
   return out;
 }
 
-function splice(lv: LevelData, col: number, parts: [Chunk, Opts?][], seed: number): LevelData {
-  const W = parts.reduce((n, [ch, o]) => n + ch.width(o ?? {}), 0);
+function splice(lv: LevelData, col: number, parts: [Chunk, Opts][], seed: number): LevelData {
+  const W = parts.reduce((n, [ch, o]) => n + ch.width(o), 0);
   const X = col * TILE, DX = W * TILE;
   const fail = (why: string) => { throw new Error(`${lv.id} : passage à la colonne ${col} impossible, ${why}`); };
   // 1. Le raccord : un sol plat (ligne 8 à 11), rien au-dessus sur six lignes, des deux côtés de la coupure. Le passage,
@@ -204,10 +344,12 @@ function splice(lv: LevelData, col: number, parts: [Chunk, Opts?][], seed: numbe
   b.theme = lv.theme;
   b.mood = lv.mood;
   const shared: Shared = { frags: 0 };
+  const passage: NonNullable<LevelData['route']> = [];
   let c = 0;
   for (const [ch, o] of parts) {
-    ch.build(new Section(b, c, shared), o ?? {});
-    c += ch.width(o ?? {});
+    if (!ch.fiche.calm) passage.push({ x: X + c * TILE, sig: signature(ch, o) });
+    ch.build(new Section(b, c, shared), o);
+    c += ch.width(o);
   }
   if (shared.frags) fail('un tronçon y pose un fragment');
   if (b.entities.some(e => e.type === 'exit')) fail('un tronçon y pose un portail');
@@ -269,5 +411,7 @@ function splice(lv: LevelData, col: number, parts: [Chunk, Opts?][], seed: numbe
     shades: [...lv.shades.map(s => ({ ...s, x: sx(s.x) })), ...b.shades.map(s => ({ ...s, x: s.x + X, y: s.y + DY }))],
     ...(lv.lessons ? { lessons: lv.lessons.map(l => ({ ...l, x0: sx(l.x0), x1: sx(l.x1) })) } : {}),
     plan, segments,
+    // Le parcours : ce qui suit la coupure glisse, le passage s'insère, puis la partie faite main reprend.
+    route: [...(lv.route ?? []).map(r => ({ ...r, x: sx(r.x) })), ...passage, { x: X + DX, sig: `#${lv.id}` }].sort((a, b2) => a.x - b2.x),
   };
 }

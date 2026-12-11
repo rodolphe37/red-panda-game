@@ -103,7 +103,7 @@ export function buildW0101() {
   // Allongé (0.58.0) : deux passages en tronçons, chacun fini par une balise, posés juste après une balise du
   // niveau d'origine (ou à son début), qui glisse intacte vers la droite. Le robot joue chaque passage.
   return lengthen(b.build(), [
-    [58, [[buttes], [balise], [roncebulles], [balise], [trouees], [planches], [balise]]],
-    [122, [[fleur], [balise], [roncebulles], [terrier, { plain: true }], [balise], [buttes], [balise]]],
+    [58, [[buttes, { v: 19 }], [balise], [roncebulles, { v: 6 }], [balise], [trouees, { v: 15 }], [planches, { v: 12 }], [balise]]],
+    [122, [[fleur, { v: 2 }], [balise], [roncebulles, { v: 4 }], [terrier, { plain: true, v: 0 }], [balise], [buttes, { v: 14 }], [balise], [trouees, { v: 3 }], [balise]]],
   ], 1017);
 }

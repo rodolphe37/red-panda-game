@@ -6,7 +6,9 @@
 // descendent → balise, atelier à la herse (levier haut perché) → deux ponts → balise, fleur vers la soupente
 // (fragment 2), plané vers la planche du fragment 3 → portail.
 import { LevelBuilder } from './builder';
-import { balise, ballotins, grenier, nacelle, oiseaux, pontsCordes, poupons, scarabees } from './chunks/village';
+import {
+  balise, ballotins, branchotins, escalier, grenier, nacelle, oiseauTrouee, oiseaux, pontsCordes, poupons, scarabees,
+} from './chunks/village';
 import { lengthen } from './chunks/kit';
 import { TILE } from './types';
 
@@ -103,7 +105,7 @@ export function buildW0309() {
   // Allongé (0.58.0) : deux passages en tronçons, chacun fini par une balise, posés juste après une balise du
   // niveau d'origine (ou à son début), qui glisse intacte vers la droite. Le robot joue chaque passage.
   return lengthen(b.build(), [
-    [11, [[poupons, { n: 2 }], [balise], [oiseaux], [nacelle], [balise], [scarabees, { n: 2 }], [balise]]],
-    [103, [[ballotins, { n: 2 }], [balise], [pontsCordes, { n: 2 }], [grenier, { plain: true }], [balise], [oiseaux, { n: 2 }], [balise]]],
+    [11, [[poupons, { n: 2, v: 5 }], [balise], [oiseaux, { v: 4 }], [balise], [escalier, { v: 6 }], [nacelle, { v: 12 }], [balise], [scarabees, { n: 2, v: 0 }], [balise]]],
+    [103, [[ballotins, { n: 2, v: 4 }], [balise], [branchotins, { v: 0 }], [balise], [pontsCordes, { n: 2, v: 6 }], [grenier, { plain: true, v: 1 }], [balise], [oiseaux, { n: 2, v: 5 }], [balise], [oiseauTrouee, { v: 0 }], [balise]]],
   ], 3097);
 }

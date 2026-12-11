@@ -7,84 +7,104 @@
 //   W04-14 cerfs-volants, poissons-volants · W04-15 le troupeau, méduses, liane · W04-16 trouées et tourbillons
 //   W04-17 aurores et plumettes · W04-18 et W04-19 : tout, de plus en plus serré
 //
-// Longueur : au moins autant que le chapitre 1 (302 à 376 colonnes). Chaque niveau a sa grotte sous l'îlot et ses dalles
+// Longueur : 391 à 537 colonnes depuis la 0.69.0 (un tiers de plus ; `v` choisit la variante de chaque tronçon, voir
+// `kit.ts`, jamais deux fois la même dans un niveau). Chaque niveau a sa grotte sous l'îlot et ses dalles
 // lumineuses ; trois fragments par niveau (`plain` : le coffre ne donne que des lucioles).
 import { assemble } from './chunks/kit';
 import {
-  aurore, balise, cachette, cerfsVolants, cerfVolantVide, courant, dalles, entree, grotte, ilots, liane, meduses, moutons,
-  navette, nuages, plumettes, poissons, rafale, sortie, tourbillons, troupeau,
+  aurore, balise, cachette, cerfsVolants, cerfVolantVide, courant, dalles, entree, grotte, ilots, liane, marelle,
+  meduses, medusesMarche, moutonNuages, moutons, navette, nuages, plumettes, poissonNuages, poissons, rafale, sortie,
+  tourbillons, troupeau,
 } from './chunks/clouds';
 
 const SKY = 'clouds' as const;
 
 /** W04-11 « Les bergeries du couchant » : le mouton-nuage, seul puis par deux. */
 export const buildW0411 = () => assemble('w04-11', 'Les bergeries du couchant', 40411, [
-  [entree], [moutons], [balise], [ilots, { frag: true }], [balise], [moutons], [balise], [navette], [balise], [grotte],
-  [balise], [moutons, { n: 2 }], [balise], [cachette, { plain: true }], [balise], [dalles], [balise], [nuages], [balise],
-  [moutons], [balise], [courant, { frag: true }], [balise], [meduses], [balise], [moutons, { n: 2 }], [balise], [navette],
-  [balise], [ilots], [sortie],
+  [entree], [moutons, { v: 0 }], [balise], [ilots, { frag: true, v: 0 }], [balise], [moutons, { v: 4 }], [balise],
+  [navette, { v: 8 }], [balise], [grotte, { v: 0 }], [balise], [moutonNuages, { v: 3 }], [balise],
+  [cachette, { plain: true, v: 0 }], [balise], [dalles, { v: 13 }], [balise], [nuages, { v: 12 }], [balise],
+  [moutonNuages, { v: 0 }], [balise], [courant, { frag: true, v: 8 }], [balise], [meduses, { v: 1 }], [balise],
+  [courant, { v: 2 }], [balise], [navette, { v: 0 }], [balise], [ilots, { v: 9 }], [sortie],
 ], 'dusk', SKY);
 
 /** W04-12 « Les cerfs-volants du soir » : le cerf-volant vivant, seul puis par deux. */
 export const buildW0412 = () => assemble('w04-12', 'Les cerfs-volants du soir', 40412, [
-  [entree], [cerfsVolants], [balise], [nuages], [balise], [cerfsVolants], [balise], [ilots, { frag: true }], [balise],
-  [cerfsVolants, { n: 2 }], [balise], [dalles], [balise], [grotte, { plain: true }], [balise], [poissons], [balise],
-  [cerfVolantVide], [balise], [cachette], [balise], [moutons], [balise], [cerfsVolants, { n: 2 }], [balise],
-  [courant, { frag: true }], [balise], [navette], [balise], [cerfsVolants], [sortie],
+  [entree], [cerfsVolants, { v: 0 }], [balise], [nuages, { v: 3 }], [balise], [cerfsVolants, { v: 1 }], [balise],
+  [ilots, { frag: true, v: 3 }], [balise], [cerfVolantVide, { v: 0 }], [balise], [dalles, { v: 1 }], [balise],
+  [grotte, { plain: true, v: 1 }], [balise], [poissons, { v: 0 }], [balise], [cerfVolantVide, { v: 1 }], [balise],
+  [cachette, { v: 1 }], [balise], [moutons, { v: 4 }], [balise], [moutonNuages, { v: 3 }], [balise],
+  [courant, { frag: true, v: 0 }], [balise], [navette, { v: 9 }], [balise], [moutonNuages, { v: 0 }], [balise],
+  [moutons, { v: 5 }], [sortie],
 ], 'dusk', SKY);
 
 /** W04-13 « Les prés venteux » : moutons, nuages solides et rafales. */
 export const buildW0413 = () => assemble('w04-13', 'Les prés venteux', 40413, [
-  [entree], [moutons], [balise], [rafale], [balise], [nuages], [balise], [moutons, { n: 2 }], [balise],
-  [ilots, { frag: true }], [balise], [rafale, { hard: true }], [balise], [grotte], [balise], [dalles], [balise],
-  [cerfsVolants], [balise], [moutons], [balise], [cachette, { plain: true }], [balise], [nuages], [balise],
-  [aurore, { frag: true }], [balise], [moutons, { n: 2 }], [balise], [rafale], [sortie],
+  [entree], [moutons, { v: 0 }], [balise], [rafale, { v: 3 }], [balise], [nuages, { v: 9 }], [balise],
+  [moutons, { n: 2, v: 0 }], [balise], [ilots, { frag: true, v: 9 }], [balise], [rafale, { hard: true, v: 0 }],
+  [balise], [grotte, { v: 0 }], [balise], [dalles, { v: 8 }], [balise], [cerfsVolants, { v: 3 }], [balise],
+  [cerfVolantVide, { v: 4 }], [balise], [cachette, { plain: true, v: 0 }], [balise], [nuages, { v: 12 }], [balise],
+  [aurore, { frag: true, v: 2 }], [balise], [cerfsVolants, { v: 0 }], [balise], [marelle, { v: 1 }], [balise],
+  [moutonNuages, { v: 0 }], [sortie],
 ], 'dusk', SKY);
 
 /** W04-14 « Le vent des ficelles » : cerfs-volants, poissons-volants et rafales. */
 export const buildW0414 = () => assemble('w04-14', 'Le vent des ficelles', 40414, [
-  [entree], [cerfsVolants], [balise], [poissons, { n: 2 }], [balise], [rafale], [balise], [cerfVolantVide], [balise],
-  [liane, { frag: true }], [balise], [cerfsVolants, { n: 2 }], [balise], [dalles], [balise], [grotte, { plain: true }],
-  [balise], [poissons], [balise], [rafale, { hard: true }], [balise], [cachette], [balise], [moutons], [balise],
-  [cerfsVolants], [balise], [courant, { frag: true }], [balise], [navette], [sortie],
+  [entree], [cerfsVolants, { v: 6 }], [balise], [poissons, { n: 2, v: 4 }], [balise], [rafale, { v: 4 }], [balise],
+  [cerfVolantVide, { v: 0 }], [balise], [liane, { frag: true, v: 1 }], [balise], [cerfsVolants, { n: 2, v: 4 }],
+  [balise], [dalles, { v: 9 }], [balise], [grotte, { plain: true, v: 1 }], [balise], [nuages, { v: 4 }], [balise],
+  [rafale, { hard: true, v: 4 }], [balise], [cachette, { v: 1 }], [balise], [moutons, { v: 4 }], [balise],
+  [cerfVolantVide, { v: 2 }], [balise], [courant, { frag: true, v: 0 }], [balise], [moutonNuages, { v: 0 }], [balise],
+  [navette, { v: 0 }], [sortie],
 ], 'dusk', SKY);
 
 /** W04-15 « Le troupeau des brumes » : moutons et cerfs-volants ensemble, méduses, liane. */
 export const buildW0415 = () => assemble('w04-15', 'Le troupeau des brumes', 40415, [
-  [entree], [troupeau], [balise], [meduses, { n: 2 }], [balise], [liane, { frag: true }], [balise], [moutons, { n: 2 }],
-  [balise], [nuages], [balise], [troupeau], [balise], [grotte], [balise], [dalles, { frag: true }], [balise],
-  [cerfsVolants, { n: 2 }], [balise], [cachette, { plain: true }], [balise], [meduses], [balise], [liane], [balise],
-  [troupeau], [sortie],
+  [entree], [troupeau, { v: 0 }], [balise], [meduses, { n: 2, v: 6 }], [balise], [moutonNuages, { v: 4 }], [balise],
+  [liane, { frag: true, v: 8 }], [balise], [moutons, { n: 2, v: 0 }], [balise], [nuages, { v: 2 }], [balise],
+  [troupeau, { v: 1 }], [balise], [grotte, { v: 0 }], [balise], [dalles, { frag: true, v: 0 }], [balise],
+  [cerfsVolants, { n: 2, v: 1 }], [balise], [cachette, { plain: true, v: 0 }], [balise], [meduses, { v: 6 }],
+  [balise], [cerfVolantVide, { v: 1 }], [balise], [cerfsVolants, { v: 0 }], [balise], [moutonNuages, { v: 6 }],
+  [sortie],
 ], 'dusk', SKY);
 
 /** W04-16 « Les ponts du crépuscule » : trouées, tourbillons et cerfs-volants. */
 export const buildW0416 = () => assemble('w04-16', 'Les ponts du crépuscule', 40416, [
-  [entree], [cerfVolantVide], [balise], [tourbillons, { n: 2 }], [balise], [nuages], [balise], [moutons], [balise],
-  [ilots, { frag: true }], [balise], [cerfVolantVide], [balise], [grotte, { plain: true }], [balise], [tourbillons],
-  [balise], [dalles], [balise], [navette], [balise], [troupeau], [balise], [cachette], [balise], [cerfVolantVide],
-  [balise], [courant, { frag: true }], [balise], [tourbillons, { n: 2 }], [sortie],
+  [entree], [cerfVolantVide, { v: 0 }], [balise], [tourbillons, { n: 2, v: 0 }], [balise], [medusesMarche, { v: 4 }],
+  [balise], [nuages, { v: 3 }], [balise], [moutons, { v: 0 }], [balise], [ilots, { frag: true, v: 4 }], [balise],
+  [cerfVolantVide, { v: 4 }], [balise], [grotte, { plain: true, v: 1 }], [balise], [tourbillons, { v: 0 }], [balise],
+  [dalles, { v: 1 }], [balise], [navette, { v: 2 }], [balise], [troupeau, { v: 1 }], [balise], [cachette, { v: 1 }],
+  [balise], [troupeau, { v: 0 }], [balise], [courant, { frag: true, v: 12 }], [balise], [medusesMarche, { v: 0 }],
+  [balise], [poissonNuages, { v: 4 }], [sortie],
 ], 'dusk', SKY);
 
 /** W04-17 « Les aurores du soir » : souffle des aurores, plumettes d'orage, moutons. */
 export const buildW0417 = () => assemble('w04-17', 'Les aurores du soir', 40417, [
-  [entree], [aurore, { frag: true }], [balise], [moutons, { n: 2 }], [balise], [plumettes, { n: 2 }], [balise],
-  [aurore], [balise], [cerfsVolants], [balise], [dalles], [balise], [grotte], [balise], [rafale, { hard: true }],
-  [balise], [troupeau], [balise], [cachette, { plain: true }], [balise], [aurore, { frag: true }], [balise],
-  [plumettes], [balise], [moutons], [balise], [nuages], [sortie],
+  [entree], [aurore, { frag: true, v: 2 }], [balise], [moutons, { n: 2, v: 4 }], [balise], [marelle, { v: 4 }],
+  [balise], [plumettes, { n: 2, v: 4 }], [balise], [courant, { v: 1 }], [balise], [cerfsVolants, { v: 4 }], [balise],
+  [dalles, { v: 0 }], [balise], [grotte, { v: 0 }], [balise], [rafale, { hard: true, v: 4 }], [balise],
+  [troupeau, { v: 4 }], [balise], [cachette, { plain: true, v: 0 }], [balise], [aurore, { frag: true, v: 0 }],
+  [balise], [plumettes, { v: 4 }], [balise], [moutons, { v: 4 }], [balise], [troupeau, { v: 0 }], [balise],
+  [nuages, { v: 18 }], [sortie],
 ], 'dusk', SKY);
 
 /** W04-18 « Les nuées pourpres » : tout le chapitre, serré. */
 export const buildW0418 = () => assemble('w04-18', 'Les nuées pourpres', 40418, [
-  [entree], [troupeau], [balise], [poissons, { n: 2 }], [balise], [cerfVolantVide], [balise], [rafale, { hard: true }],
-  [balise], [liane, { frag: true }], [balise], [moutons, { n: 2 }], [balise], [tourbillons], [balise],
-  [grotte, { plain: true }], [balise], [aurore], [balise], [dalles, { frag: true }], [balise], [cerfsVolants, { n: 2 }],
-  [balise], [meduses, { n: 2 }], [balise], [cachette], [balise], [troupeau], [sortie],
+  [entree], [troupeau, { v: 6 }], [balise], [poissons, { n: 2, v: 3 }], [balise], [poissonNuages, { v: 4 }], [balise],
+  [cerfVolantVide, { v: 4 }], [balise], [rafale, { hard: true, v: 1 }], [balise], [liane, { frag: true, v: 1 }],
+  [balise], [moutons, { n: 2, v: 1 }], [balise], [tourbillons, { v: 0 }], [balise], [grotte, { plain: true, v: 1 }],
+  [balise], [aurore, { v: 8 }], [balise], [dalles, { frag: true, v: 9 }], [balise], [cerfsVolants, { n: 2, v: 0 }],
+  [balise], [meduses, { n: 2, v: 4 }], [balise], [cachette, { v: 1 }], [balise], [poissonNuages, { v: 0 }], [balise],
+  [troupeau, { v: 5 }], [sortie],
 ], 'dusk', SKY);
 
 /** W04-19 « La dernière bergerie » : tout ce que les îles-nuages ont appris, à la suite. */
 export const buildW0419 = () => assemble('w04-19', 'La dernière bergerie', 40419, [
-  [entree], [moutons], [balise], [cerfsVolants], [balise], [meduses], [balise], [poissons], [balise], [plumettes],
-  [balise], [tourbillons], [balise], [rafale, { hard: true }], [balise], [nuages], [balise], [liane, { frag: true }],
-  [balise], [dalles, { frag: true }], [balise], [aurore], [balise], [grotte, { plain: true }], [balise], [troupeau],
-  [balise], [moutons, { n: 2 }], [balise], [cerfVolantVide], [balise], [cachette], [balise], [troupeau], [sortie],
+  [entree], [moutons, { v: 4 }], [balise], [cerfsVolants, { v: 4 }], [balise], [moutonNuages, { v: 0 }], [balise],
+  [meduses, { v: 1 }], [balise], [poissons, { v: 0 }], [balise], [plumettes, { v: 0 }], [balise],
+  [tourbillons, { v: 0 }], [balise], [rafale, { hard: true, v: 4 }], [balise], [nuages, { v: 2 }], [balise],
+  [liane, { frag: true, v: 8 }], [balise], [moutonNuages, { v: 1 }], [balise], [dalles, { frag: true, v: 0 }],
+  [balise], [aurore, { v: 8 }], [balise], [grotte, { plain: true, v: 0 }], [balise], [troupeau, { v: 4 }], [balise],
+  [moutons, { n: 2, v: 0 }], [balise], [cerfVolantVide, { v: 4 }], [balise], [cachette, { v: 0 }], [balise],
+  [marelle, { v: 1 }], [balise], [troupeau, { v: 0 }], [sortie],
 ], 'dusk', SKY);

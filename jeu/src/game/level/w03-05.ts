@@ -5,7 +5,9 @@
 // (coffre du fragment 1) → échelle → balise, deux plateformes en opposition jusqu'au plancher du sommet (fragment 2) →
 // descente → balise, vague de trois plateformes (fragment 3 au-dessus de la dernière) → portail.
 import { LevelBuilder } from './builder';
-import { balise, ballotins, lumis, nacelle, oiseaux, planches, poupons, scarabees, trouees } from './chunks/village';
+import {
+  balise, ballotins, branchotins, garde, lumis, nacelle, oiseaux, planches, poupons, scarabees, trouees,
+} from './chunks/village';
 import { lengthen } from './chunks/kit';
 import { TILE } from './types';
 
@@ -83,7 +85,7 @@ export function buildW0305() {
   // Allongé (0.58.0) : deux passages en tronçons, chacun fini par une balise, posés juste après une balise du
   // niveau d'origine (ou à son début), qui glisse intacte vers la droite. Le robot joue chaque passage.
   return lengthen(b.build(), [
-    [11, [[trouees], [balise], [nacelle], [oiseaux], [balise], [planches], [balise]]],
-    [95, [[ballotins], [balise], [poupons], [lumis], [balise], [scarabees], [balise]]],
+    [11, [[trouees, { v: 9 }], [balise], [nacelle, { v: 8 }], [balise], [garde, { v: 4 }], [oiseaux, { v: 0 }], [balise], [planches, { v: 9 }], [balise]]],
+    [95, [[ballotins, { v: 0 }], [balise], [poupons, { v: 1 }], [lumis, { v: 1 }], [balise], [scarabees, { v: 4 }], [balise], [branchotins, { v: 0 }], [balise]]],
   ], 3057);
 }
