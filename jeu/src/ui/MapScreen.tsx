@@ -242,7 +242,7 @@ async function worldSteps(n: number, map: string): Promise<Step[]> {
 }
 
 /**
- * Écran de chargement d'une carte de monde, à sa première ouverture : le panda court sur le sentier, sa lanterne
+ * Écran de chargement d'une carte de monde, à sa première ouverture depuis le démarrage du jeu : le panda court sur le sentier, sa lanterne
  * allumée, pendant que le monde arrive pour de bon (carte, images de ses niveaux, gardiens, musique, gardés ensuite sur
  * l'appareil). La barre suit les fichiers reçus, sans dépasser le rythme de MAP_MIN ; le texte dit l'étape en cours.
  */

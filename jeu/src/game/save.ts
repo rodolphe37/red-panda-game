@@ -324,10 +324,10 @@ function markOpened(key: string, already: boolean): boolean {
 }
 /** Marque le niveau comme ouvert ; vrai si c'est sa première ouverture. */
 export function markLevelOpened(id: string): boolean { return markOpened(id, !!getSave().levels[id]); }
-/** Vrai si la carte du monde n'a jamais été ouverte sur cet appareil (un monde déjà joué compte comme ouvert). */
-export function mapFirstOpen(world: number): boolean {
-  const prefix = `w${String(world).padStart(2, '0')}-`;
-  return !readOpened().has(`carte-${world}`) && !Object.keys(getSave().levels).some(id => id.startsWith(prefix));
-}
-/** Retient que la carte du monde a été ouverte. */
-export function markMapOpened(world: number) { markOpened(`carte-${world}`, true); }
+/** Cartes déjà ouvertes depuis le démarrage du jeu (en mémoire seulement : le prochain démarrage repart de zéro). */
+const mapsThisRun = new Set<number>();
+/** Vrai à la première ouverture de la carte du monde depuis le démarrage du jeu (0.71.0, demandé par le joueur) : l'écran
+ *  de chargement laisse le temps aux images du monde d'arriver en arrière-plan, à chaque démarrage. */
+export function mapFirstOpen(world: number): boolean { return !mapsThisRun.has(world); }
+/** Retient que la carte du monde a été ouverte depuis le démarrage. */
+export function markMapOpened(world: number) { mapsThisRun.add(world); }
