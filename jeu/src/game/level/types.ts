@@ -21,7 +21,7 @@ export type EntityType =
   | 'firefly' | 'gold' | 'fragment' | 'checkpoint' | 'flower' | 'roncebulle' | 'exit'
   | 'branchotin' | 'chest' | 'mover' | 'fragile' | 'lumi' | 'lever' | 'door'
   | 'sign' | 'hint' | 'decor' | 'animal' | 'water' | 'relay'
-  | 'eclatillon' | 'crab' | 'shade' | 'top' | 'slug' | 'mole' | 'hog' | 'crow' | 'squirrel' | 'spider' | 'puppet' | 'beetle' | 'paperbird' | 'windbag' | 'medusa' | 'plume' | 'skyfish' | 'whirl' | 'sheep' | 'kite' | 'gust' | 'socle' | 'tilt' | 'frog' | 'moth' | 'reed' | 'angler' | 'dragonfly' | 'turtle' | 'gloom' | 'snail' | 'louse' | 'slab' | 'seal' | 'spikes' | 'vine' | 'wind' | 'crate' | 'prism' | 'bridge' | 'crusher' | 'cog' | 'current' | 'warden' | 'power';
+  | 'eclatillon' | 'crab' | 'shade' | 'top' | 'slug' | 'mole' | 'hog' | 'crow' | 'squirrel' | 'spider' | 'puppet' | 'beetle' | 'paperbird' | 'windbag' | 'medusa' | 'plume' | 'skyfish' | 'whirl' | 'sheep' | 'kite' | 'gust' | 'socle' | 'tilt' | 'frog' | 'moth' | 'reed' | 'angler' | 'dragonfly' | 'turtle' | 'scorpion' | 'snake' | 'cactus' | 'jerboa' | 'lizard' | 'jar' | 'echo' | 'gloom' | 'snail' | 'louse' | 'slab' | 'seal' | 'spikes' | 'vine' | 'wind' | 'crate' | 'prism' | 'bridge' | 'crusher' | 'cog' | 'current' | 'warden' | 'power';
 
 /** Gardiens de passage (`scenes/Warden.ts`) : hulotte des averses, phalène des fougères (forêt), chauve-souris de quartz,
  *  grande luciole d'ombre (grottes), cerf-volant d'orage, araignée tisseuse (village). */
@@ -108,17 +108,17 @@ export type LevelData = {
   platforms: Platform[];
   entities: EntityDef[];
   spawn: { x: number; y: number };
-  /** Monde : forêt, grottes de cristal, village perché, îles-nuages ou marais lunaire en parallaxe, ou arène du gardien. */
-  theme: 'forest' | 'caves' | 'village' | 'clouds' | 'marsh' | 'arena';
+  /** Monde : forêt, grottes de cristal, village perché, îles-nuages, marais lunaire ou dunes chantantes en parallaxe, ou arène du gardien. */
+  theme: 'forest' | 'caves' | 'village' | 'clouds' | 'marsh' | 'dunes' | 'arena';
   /** Zones sombres derrière le décor : tunnels et grottes. */
   shades: { x: number; y: number; w: number; h: number }[];
   /** Ambiance du chapitre (guide § 8.4), obtenue dans le moteur à partir du décor de jour : `dusk` = crépuscule. */
   mood?: 'dusk';
   /** Arène : le gardien à apaiser (Sylvandre si `kind` est absent). `royalcrab`, `roncemere`, `poupon` : les mini-gardiens du chapitre 2. */
-  boss?: { x: number; minX: number; maxX: number; groundY: number; kind?: 'sylvandre' | 'prismal' | 'brindacier' | 'royalcrab' | 'roncemere' | 'poupon' | 'nimbelis' | 'medusaqueen' | 'selunacre' | 'giantfrog' };
+  boss?: { x: number; minX: number; maxX: number; groundY: number; kind?: 'sylvandre' | 'prismal' | 'brindacier' | 'royalcrab' | 'roncemere' | 'poupon' | 'nimbelis' | 'medusaqueen' | 'selunacre' | 'giantfrog' | 'dunaroc' | 'scarab' };
   /** Arène d'un autre monde que la forêt : son illustration, le décor de son monde, et un sol dessiné si
    *  l'illustration n'en montre pas. */
-  arena?: { bg: string; art: 'forest' | 'caves' | 'village' | 'clouds' | 'marsh'; ground?: boolean };
+  arena?: { bg: string; art: 'forest' | 'caves' | 'village' | 'clouds' | 'marsh' | 'dunes'; ground?: boolean };
   /** Niveau d'entraînement : la consigne écrite tant que le panda est entre `x0` et `x1` (u). */
   lessons?: Lesson[];
   /** Parcours du robot de contrôle (guide § 10.11), écrit par les tronçons ; le jeu ne le lit jamais. */

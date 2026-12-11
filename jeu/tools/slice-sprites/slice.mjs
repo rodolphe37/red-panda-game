@@ -327,6 +327,31 @@ async function makeTileable(buf, w, h, fadeX, fadeY) {
   return { buf: cur, w: W, h: H };
 }
 
+/** Un disque effacé (voir `heal` dans `processImage`) : chaque ligne refaite d'un bord à l'autre, en fondu. */
+function healDisk(data, w, h, { cx, cy, r, feather }) {
+  const R = r + feather, healed = Buffer.from(data);
+  const sample = (x, y) => {
+    const out = [0, 0, 0];
+    for (let d = -2; d <= 2; d++) {
+      const k = (y * w + Math.min(w - 1, Math.max(0, x + d))) * 4;
+      for (let c = 0; c < 3; c++) out[c] += data[k + c] / 5;
+    }
+    return out;
+  };
+  for (let y = Math.max(0, cy - R); y <= Math.min(h - 1, cy + R); y++) {
+    const half = Math.sqrt(Math.max(0, R * R - (y - cy) ** 2));
+    const xa = Math.round(cx - half - 3), xb = Math.round(cx + half + 3), A = sample(xa, y), B = sample(xb, y);
+    for (let x = Math.max(0, xa); x <= Math.min(w - 1, xb); x++) {
+      const d = Math.hypot(x - cx, y - cy);
+      if (d > R) continue;
+      const t = (x - xa) / (xb - xa), u = d <= r ? 1 : 1 - (d - r) / feather, k = (y * w + x) * 4;
+      const wgt = u * u * (3 - 2 * u);
+      for (let c = 0; c < 3; c++) healed[k + c] = Math.round(data[k + c] * (1 - wgt) + (A[c] * (1 - t) + B[c] * t) * wgt);
+    }
+  }
+  return healed;
+}
+
 async function processImage(im) {
   const file = path.join(REF_DIR, im.src);
   let pipe = sharp(file).ensureAlpha();
@@ -342,8 +367,12 @@ async function processImage(im) {
   // à l'autre du disque, en fondu sur `feather` px ; le ciel se répète alors sans deux lunes. Avec `healDiff`, l'image
   // garde au contraire ce que la réparation a retiré (la lune seule, sur du noir), dans le carré du disque : le jeu la
   // pose une fois, en addition, sur le ciel réparé.
-  if (im.heal) {
-    const { cx, cy, r, feather } = im.heal, R = r + feather, healed = Buffer.from(data);
+  // `heal` peut aussi être une liste de disques (0.74.0, rebords des dunes : les galets coupés par le bord du rebord sont
+  // effacés, chaque disque refait à son tour) ; `healDiff` ne vaut que pour un disque seul.
+  for (const disk of Array.isArray(im.heal) ? im.heal.slice(0, -1) : []) data = healDisk(data, w, h, disk);
+  const lastHeal = Array.isArray(im.heal) ? im.heal[im.heal.length - 1] : im.heal;
+  if (lastHeal) {
+    const { cx, cy, r, feather } = lastHeal, R = r + feather, healed = Buffer.from(data);
     const sample = (x, y) => {
       const out = [0, 0, 0];
       for (let d = -2; d <= 2; d++) {
@@ -374,6 +403,13 @@ async function processImage(im) {
       }
       data = out; w = side; h = side;
     } else data = healed;
+  }
+  // `narrow` (0.74.0) : après la réparation, seules `width` colonnes du côté `from` sont gardées (la réparation a eu besoin
+  // de voir au-delà, le rebord n'en garde que sa bande).
+  if (im.narrow) {
+    const { from, width } = im.narrow, x0 = from === 'left' ? 0 : w - width, out = Buffer.alloc(width * h * 4);
+    for (let y = 0; y < h; y++) data.copy(out, y * width * 4, (y * w + x0) * 4, (y * w + x0 + width) * 4);
+    data = out; w = width;
   }
   // `trim` (opacité) : l'image est resserrée sur son dessin, à `trimPad` px près (4 par défaut) : un portrait posé contre
   // une fenêtre la touche, sans bande vide entre les deux.

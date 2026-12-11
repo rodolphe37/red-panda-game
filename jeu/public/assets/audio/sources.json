@@ -236,6 +236,12 @@
    "bytes": 1882798,
    "source": "musique/au02_w01_forested.wav"
   },
+  "w01_dusk": {
+   "file": "assets/audio/music/w01_dusk.m4a",
+   "seconds": 128,
+   "bytes": 1907071,
+   "source": "musique/au02_w01_alt_bright-days.wav"
+  },
   "boss": {
    "file": "assets/audio/music/boss.m4a",
    "seconds": 53.4,
@@ -260,6 +266,12 @@
    "bytes": 1151820,
    "source": "musique/au02_w03_doo-doo-doo.wav"
   },
+  "w03_dusk": {
+   "file": "assets/audio/music/w03_dusk.m4a",
+   "seconds": 76.8,
+   "bytes": 1153024,
+   "source": "musique/au02_w03_alt_afternoon.wav"
+  },
   "boss2": {
    "file": "assets/audio/music/boss2.m4a",
    "seconds": 49.7,
@@ -271,18 +283,6 @@
    "seconds": 46.5,
    "bytes": 666317,
    "source": "musique/au03_w03_brindacier.wav"
-  },
-  "w01_dusk": {
-   "file": "assets/audio/music/w01_dusk.m4a",
-   "seconds": 128,
-   "bytes": 1907071,
-   "source": "musique/au02_w01_alt_bright-days.wav"
-  },
-  "w03_dusk": {
-   "file": "assets/audio/music/w03_dusk.m4a",
-   "seconds": 76.8,
-   "bytes": 1153024,
-   "source": "musique/au02_w03_alt_afternoon.wav"
   },
   "w04": {
    "file": "assets/audio/music/w04.m4a",
@@ -307,6 +307,18 @@
    "seconds": 104.1,
    "bytes": 1479343,
    "source": "musique/au15_zen_alt_zen.wav"
+  },
+  "w06": {
+   "file": "assets/audio/music/w06.m4a",
+   "seconds": 78.7,
+   "bytes": 1125494,
+   "source": "musique/au02_w01_alt_gently-jolly.wav"
+  },
+  "w06_dusk": {
+   "file": "assets/audio/music/w06_dusk.m4a",
+   "seconds": 96,
+   "bytes": 1364642,
+   "source": "musique/au15_zen_verdant-zen.wav"
   }
  }
 }

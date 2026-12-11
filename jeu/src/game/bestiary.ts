@@ -125,6 +125,24 @@ export const BESTIARY: readonly BestiaryEntry[] = [
     tip: 'elle marche lentement sur la berge ; saute-lui dessus : elle rentre dans sa carapace, qui te fait rebondir très haut' },
   { id: 'giantfrog', name: 'La grenouille de nacre géante', world: 5, chapter: 2, guardian: true, level: 'w05-20', pic: portrait('mg13_portrait', 440, 420),
     tip: 'elle gonfle ses joues et bondit sur la marque : écarte-toi, puis saute les ondes de sa retombée ; essoufflée, elle s\'assied : calme-la avec la lanterne, deux fois' },
+  // Monde 6, dunes chantantes.
+  { id: 'scorpion', name: 'Scorpion de grès', world: 6, chapter: 1, level: 'w06-01', pic: foe('scorpion_idle', 4, 330, 270),
+    tip: 'il lève la queue, puis fonce droit devant jusqu\'au bout de son chemin ; saute par-dessus quand il s\'arrête, ou calme-le avec la lanterne' },
+  { id: 'snake', name: 'Serpent des sables', world: 6, chapter: 1, level: 'w06-02', pic: foe('snake_idle', 4, 396, 285),
+    tip: 'seule sa tête dépasse du sable et te suit ; ne reste pas sur place, il surgit sous toi' },
+  { id: 'jerboa', name: 'Gerboise-ressort', world: 6, chapter: 1, level: 'w06-04', pic: foe('jerboa_idle', 4, 300, 264),
+    tip: 'elle se ramasse quand tu approches, puis bondit en arc vers toi ; écarte-toi, passe après son bond, ou calme-la avec la lanterne' },
+  { id: 'cactus', name: 'Cactus-grelot', world: 6, chapter: 1, level: 'w06-06', pic: foe('cactus_idle', 4, 360, 300),
+    tip: 'il roule sur le sable, tourne plus vite, puis fonce d\'une impulsion ; saute par-dessus pendant qu\'il reprend son souffle, ou calme-le avec la lanterne' },
+  { id: 'dunaroc', name: 'Dunaroc', world: 6, chapter: 1, guardian: true, level: 'w06-10', pic: portrait('duna_portrait', 420, 420),
+    tip: 'saute l\'onde de son coup de patte, écarte-toi de la marque du rocher, place-toi entre ses tourbillons ; quand il s\'affaisse, rends l\'eau à un puits avec la lanterne. Trois puits, et son oasis reverdit' },
+  // Dunes chantantes, chapitre 2 (crépuscule).
+  { id: 'lizard', name: 'Lézard-mirage', world: 6, chapter: 2, level: 'w06-11', pic: foe('lizard_idle', 4, 300, 225),
+    tip: 'à moitié transparent, il patrouille sur le sable d\'un bout à l\'autre ; saute par-dessus, ou calme-le avec la lanterne' },
+  { id: 'jar', name: 'Cruche vivante', world: 6, chapter: 2, level: 'w06-12', pic: foe('jar_idle', 4, 330, 270),
+    tip: 'elle s\'éveille, penche, puis roule droit devant jusqu\'au bout de son chemin ; saute par-dessus quand elle s\'arrête, ou calme-la avec la lanterne' },
+  { id: 'scarab', name: 'Le scarabée roule-dune', world: 6, chapter: 2, guardian: true, level: 'w06-20', pic: portrait('mg16_portrait', 555, 420),
+    tip: 'il gratte le sable, puis pousse sa boule d\'un mur à l\'autre : monte sur une corniche haute ; essoufflé, calme-le avec la lanterne, deux fois' },
 ];
 
 const BY_ID = new Map(BESTIARY.map(b => [b.id, b]));

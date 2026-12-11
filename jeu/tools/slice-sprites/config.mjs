@@ -779,7 +779,7 @@ SHEETS.push(
   { key: 'louse_walk', src: EN61B, out: 'characters/enemies/louse_walk', cell: [180, 150], anchor: 'feet', groundY: 146, minArea: 8000, alphaFloor: 24, scale: 0.445, meta: { fps: 8, loop: true } },
 );
 
-// ── Monde 5 : marais lunaire (W05-01 à W05-10, guide § 12.40). Tout est dans le lot `w05`, chargé à l'entrée des niveaux
+// ── Monde 5 : marais lunaire (W05-01 à W05-10, guide § 12.42). Tout est dans le lot `w05`, chargé à l'entrée des niveaux
 // du monde ; Sélunacre (G05) dans le lot `boss5`. Les verts vifs du générateur (mousse, feuilles, joncs) sont refroidis
 // vers le vert d'eau du marais (`MOSS` : chaque teinte se rapproche de 150°, saturation réduite), le même réglage pour
 // toutes les pièces, pour qu'elles s'accordent entre elles et avec le fond bleu nuit.
@@ -898,7 +898,7 @@ SHEETS.push(
   selu('selu_recover', 'G05-H_selunacre_recuperation_4_v3.png', 0.7, 5),
   selu('selu_appease', 'G05-I_selunacre_apaisement_6_v3.png', 0.98, 5),
 );
-// ── Monde 5, chapitre 2 : le marais au crépuscule (W05-11 à W05-20, guide § 12.41), lot `w05` ; la grenouille de nacre
+// ── Monde 5, chapitre 2 : le marais au crépuscule (W05-11 à W05-20, guide § 12.43), lot `w05` ; la grenouille de nacre
 // géante (MG13) dans le lot `mini5`. Libellule d'argent (EN49) = cerf-volant vivant (elle plane, se recule pour
 // avertir, puis file là où elle a vu le panda) : mêmes cases que lui. Planche A : 0 face, 1 profil, 2–5 vol sur place,
 // 6–9 apaisement ; planche B : 0–2 battements, 3 recul d'avertissement, 4 élan à plat, 5 vol. Tortue de vase (EN50) =
@@ -930,4 +930,157 @@ IMAGES.push(
   { key: 'selu_portrait', src: EN + 'G05-J_selunacre_portrait_v3.png', trim: 40, height: 420, pack: 'dom', out: 'shared/ui/selu_portrait' },
   { key: 'mg13_portrait', src: EN + 'MG13-J_grenouille-geante_portrait_v3_voile-a-couper.png', trim: 40, alphaFloor: 40, height: 420, pack: 'dom', out: 'shared/ui/mg13_portrait' },
   { key: 'bg_arena_w05', src: OB + 'W05-15_arene-selunacre_v3.png', height: 1080, jpg: true, pack: 'boss5', out: 'worlds/w05/bg_arena' },
+);
+
+// ── Monde 6 : dunes chantantes (W06-01 à W06-20, guide § 12.44). Tout est dans le lot `w06`, chargé à l'entrée des niveaux
+// du monde ; Dunaroc (G06) dans le lot `boss6`, le scarabée roule-dune (MG16) dans `mini6`. Sable doré sur grès terre
+// cuite, tuiles turquoise d'oasis ; le violet-pourpre ne marque que les dangers (épines, tempête, fissure du rocher).
+const W6T = OB + 'W06-01_terrain-dunes-chantantes_6_v3.png';
+const W6P = OB + 'W06-02_plateformes-architecture-dunes_12_v3.png';
+const W6M = OB + 'W06-06_mecanismes-dunes_12_v3.png';
+const W6Q = OB + 'W06-07_plateforme-lumineuse-dunes_10_v3_fond-noir.png';
+const W6D = OB + 'P21-P22_tempete-sable-buissons-epines_6_v3.png';
+const W6E = OB + 'FX31_echo-des-dunes_12_v3_fond-noir.png';
+const EN21A = EN + 'EN21-A_scorpion-gres_concept_10_v3.png', EN21B = EN + 'EN21-B_scorpion-gres_alerte-marche_6_v3.png';
+const EN22A = EN + 'EN22-A_serpent-sables_concept_10_v3.png', EN22B = EN + 'EN22-B_serpent-sables_glisse-bond_6_v3.png';
+const EN23A = EN + 'EN23-A_cactus-grelot_concept_10_v3.png', EN23B = EN + 'EN23-B_cactus-grelot_roulade_8_v3.png';
+const EN24A = EN + 'EN24-A_gerboise-ressort_concept_10_v3.png', EN24B = EN + 'EN24-B_gerboise-ressort_bond_6_v3.png';
+const EN51A = EN + 'EN51-A_lezard-mirage_concept_10_v3.png', EN51B = EN + 'EN51-B_lezard-mirage_course-arret_6_v3.png';
+const EN52A = EN + 'EN52-A_cruche-vivante_concept_10_v3.png', EN52B = EN + 'EN52-B_cruche-vivante_roulade_6_v3.png';
+const w6 = 'worlds/w06/';
+/** Soleil voilé du ciel des dunes (W06-13, couche 1, 1672 × 941) : disque de 76 px de rayon ; effacé, halo compris, sur
+ *  125 px, en fondu jusqu'à 160. Posé une seule fois par le jeu, comme la lune du marais : le ciel répété en montrait deux. */
+const SUN = { cx: 522, cy: 232, r: 125, feather: 35 };
+const dunes = (sheet) => ({ ...sheet, pack: 'w06' });
+/** Ennemi des dunes : les planches A (attente 2–5, apaisement 6–9) et B, dans une case 1,5 fois plus grande que celle de
+ *  l'ennemi dont il prend le comportement, au même repère des pieds (même fraction de la hauteur) : de la place pour la
+ *  queue levée du scorpion ou le bond de la gerboise, sans rien rogner. */
+const desert = (name, a, b, cell, groundY, scaleA, scaleB, extraB = {}) => {
+  const base = { cell, anchor: 'feet', groundY, minArea: 8000, alphaFloor: 40 };
+  const out = k => 'characters/enemies/' + name + '_' + k;
+  return [
+    { key: name + '_idle', src: a, out: out('idle'), pick: [2, 3, 4, 5], scale: scaleA, meta: { fps: 6, loop: true }, ...base },
+    { key: name + '_shelter', src: a, out: out('shelter'), pick: [6, 7, 8, 9], scale: scaleA, meta: { fps: 8, loop: false }, ...base },
+    { key: name + '_move', src: b, out: out('move'), scale: scaleB, meta: { fps: 10, loop: true }, ...base, ...extraB },
+  ].map(dunes);
+};
+SHEETS.push(
+  // Ennemis du chapitre 1. Scorpion de grès (EN21) = hérisson / mouton (il s'alarme, queue levée, puis fonce droit devant
+  // et s'arrête) : planche B 0 repos, 1 alerte, 2–5 marche. Serpent des sables (EN22) = lueur des profondeurs (sous le
+  // sable, seule sa tête dépasse ; il surgit sous le panda) : B 0–1 glisse, 2–4 bond, 5 il replonge. Cactus-grelot
+  // (EN23) = tourbillon de coton (il roule, tourne plus vite, puis fonce) : B, 8 quarts de tour. Gerboise-ressort (EN24) =
+  // grenouille de nacre (elle se ramasse, puis bondit en arc vers le panda) : B dessinée le long d'un arc, chaque dessin
+  // recalé sur ses pieds ; l'ordre de lecture la mélange (0 poussée, 1 montée, 2 en l'air, 3 réception, 4 ramassée,
+  // 5 posée) : `jerboa_hop` garde 4, 0, 2, 3, comme `frog_hop`.
+  ...desert('scorpion', EN21A, EN21B, [330, 270], 261, 0.55, 0.55),
+  ...desert('snake', EN22A, EN22B, [396, 285], 276, 0.55, 0.55),
+  ...desert('cactus', EN23A, EN23B, [360, 300], 291, 0.52, 0.4),
+  ...desert('jerboa', EN24A, EN24B, [300, 264], 255, 0.55, 0.55, { key: 'jerboa_hop', out: 'characters/enemies/jerboa_hop', pick: [4, 0, 2, 3], meta: { fps: 10, loop: false } }),
+  // Chapitre 2. Lézard-mirage (EN51) = scarabée de cuivre (il file sur la berge ; le jeu le rend translucide) : B 0–3
+  // course, 4 arrêt, 5 à plat. Cruche vivante (EN52) = hérisson (endormie, elle se réveille, roule droit devant puis
+  // s'arrête) : B, 6 temps d'un tour.
+  ...desert('lizard', EN51A, EN51B, [300, 225], 216, 0.5, 0.5),
+  ...desert('jar', EN52A, EN52B, [330, 270], 261, 0.52, 0.48),
+  // Décor : grands éléments (palmier, cactus, acacia, champignon de grès, cruche dans le sable, dune), petits (herbes,
+  // cactus fleuri, cactus double, pot, amphore, tapis roulé, panier de dattes, palme, pierres empilées), architecture
+  // (arche, pilier, porte de caravansérail, muret à losanges, tente, puits de briques), pièces de la ligne 1 (banc, tapis
+  // tendu, colonne brisée), avant-plan.
+  dunes({ key: 'du_big', src: OB + 'W06-03_grands-elements-decor-dunes_6_v3.png', out: w6 + 'big', cell: [600, 520], anchor: 'feet', groundY: 514, minArea: 8000, alphaFloor: 40, scale: 1, meta: {} }),
+  dunes({ key: 'du_item', src: OB + 'W06-04_petits-elements-decor-dunes_10_v3_voile-a-couper.png', out: w6 + 'item', cell: [320, 320], anchor: 'feet', groundY: 316, minArea: 8000, alphaFloor: 40, scale: 0.66, meta: {} }),
+  dunes({ key: 'du_arch', src: W6P, out: w6 + 'arch', pick: [6, 7, 8, 9, 10, 11], cell: [360, 330], anchor: 'feet', groundY: 324, minArea: 8000, alphaFloor: 40, scale: 0.95, meta: {} }),
+  dunes({ key: 'du_prop', src: W6P, out: w6 + 'prop', pick: [3, 4, 5], cell: [270, 210], anchor: 'feet', groundY: 206, minArea: 8000, alphaFloor: 40, scale: 0.9, meta: {} }),
+  // Corniches qui font la navette (W06-02, ligne 1 : dalle de deux tuiles, rocher plat de trois, longue corniche), calées
+  // sur leur dessus : la ligne de marche est en haut de la case.
+  dunes({ key: 'du_plat', src: W6P, out: w6 + 'plat', pick: [0, 1, 2], cell: [240, 84], padX: 4, anchor: 'top', topY: 4, minArea: 8000, alphaFloor: 40, scale: 0.627, meta: {} }),
+  dunes({ key: 'du_fg', src: OB + 'W06-14_avant-plan-silhouettes_5_v3.png', out: w6 + 'fg', cell: [500, 450], anchor: 'center', minArea: 8000, alphaFloor: 40, scale: 0.6, meta: {} }),
+  // Mécanismes (W06-06), chaque ligne découpée par cases (le même objet au même endroit) : sable qui s'écoule (0 plein,
+  // 1 à moitié vidé, 2 vide : le cadre seul), planche fragile du monde ; pierre qui chante (0 muette, 1 elle vibre,
+  // 2 elle chante), relais du monde ; dune-tremplin (0 au repos, 1 écrasée, 2 étirée) ; dalle de sable chantant qui monte
+  // (0 rides, 1 à moitié sortie, 2 levée), l'écho des dunes.
+  dunes({ key: 'du_drain', src: W6M, out: w6 + 'drain', cells: [[30, 50, 385, 250], [437, 50, 385, 250], [846, 50, 385, 250]], anchor: 'grid', cell: [212, 138], scale: 0.55, alphaFloor: 40, minArea: 6, meta: {} }),
+  dunes({ key: 'du_spring', src: W6M, out: w6 + 'spring', cells: [[30, 620, 385, 275], [437, 620, 385, 275], [846, 620, 385, 275]], anchor: 'grid', cell: [162, 116], scale: 0.42, alphaFloor: 40, minArea: 6, meta: { fps: 14, loop: false } }),
+  dunes({ key: 'du_slab', src: W6M, out: w6 + 'slab', cells: [[30, 955, 385, 230], [437, 955, 385, 230], [846, 955, 385, 230]], anchor: 'grid', cell: [246, 148], scale: 0.64, alphaFloor: 40, minArea: 6, meta: { fps: 12, loop: false } }),
+  // Puits de l'oasis (O27) : 0 sec, 1 l'eau monte, 2 plein, jeune palmier reverdi ; les trois puits de l'arène de Dunaroc.
+  dunes({ key: 'du_well', src: OB + 'O27_puits-oasis_3_v3.png', out: w6 + 'well', cell: [380, 250], anchor: 'feet', groundY: 246, minArea: 20000, alphaFloor: 40, scale: 0.5, meta: {} }),
+  // Tempête de sable (P21, ligne 1, faite de volutes séparées : découpée par cases) : 0 elle se lève, 1 au plus épaisse,
+  // cœur pourpre, 2 elle retombe. Buissons d'épines (P22, ligne 2) : les pointes du monde. Rocher roulant (P23) : 8 huitièmes de tour.
+  dunes({ key: 'du_storm', src: W6D, out: w6 + 'storm', cells: [[40, 15, 520, 480], [562, 15, 520, 480], [1105, 15, 520, 480]], anchor: 'grid', cell: [312, 288], scale: 0.6, minArea: 6, alphaMin: 12, meta: {} }),
+  dunes({ key: 'du_thorn', src: W6D, out: w6 + 'thorn', pick: [2, 3, 4], cell: [200, 150], anchor: 'feet', groundY: 146, minArea: 30000, alphaFloor: 40, scale: 0.4, meta: {} }),
+  dunes({ key: 'du_boulder', src: OB + 'P23_rocher-roulant_8_v3.png', out: w6 + 'boulder', cell: [180, 180], anchor: 'center', minArea: 20000, alphaFloor: 40, scale: 0.5, meta: { fps: 12, loop: true } }),
+  // Blocs propres aux dunes (W06-18) : passage secret (0 normal, 1 fissures, 2 ouvert ; 192 px dans sa case, comme les
+  // autres mondes) et bloc cassable (0 intact, 1 fissuré, 2 éboulé ; 3–7 débris).
+  dunes({ key: 'du_secret', src: OB + 'W06-18-2_bloc-passage-secret-dunes_3_v3.png', out: w6 + 'secret', cell: [208, 208], anchor: 'center', minArea: 20000, scale: 192 / 524, meta: {} }),
+  dunes({ key: 'du_breakable', src: OB + 'W06-18-1_bloc-cassable-dunes_9_v3.png', out: w6 + 'breakable', cell: [208, 208], anchor: 'center', minArea: 5000, alphaFloor: 40, scale: 0.47, meta: {} }),
+  // Plateformes lumineuses (W06-07, fond noir) : 6 images d'allumage (pas de 270 px), 4 d'extinction dessinées 29 % plus
+  // grandes (pas de 370 px), ramenées à la taille de la première ligne ; la dalle à la même hauteur dans les deux cases.
+  dunes({ key: 'du_lumi_on', src: W6Q, out: w6 + 'lumi_on', crop: { left: 25, top: 236, width: 1620, height: 116 }, grid: [6, 1], cellCut: true, feather: 8, blackKey: { gain: 4, floor: 8 }, anchor: 'grid', cell: [320, 128], scale: 1.1, minArea: 6, alphaMin: 12, meta: { fps: 12, loop: false } }),
+  dunes({ key: 'du_lumi_off', src: W6Q, out: w6 + 'lumi_off', crop: { left: 94, top: 574, width: 1480, height: 150 }, grid: [4, 1], cellCut: true, feather: 8, blackKey: { gain: 4, floor: 8 }, anchor: 'grid', cell: [320, 128], scale: 1.1 * 241 / 310, minArea: 6, alphaMin: 12, meta: { fps: 10, loop: false } }),
+  // Écho des dunes (FX31, fond noir) : ligne 1, l'anneau turquoise qui s'élargit ; ligne 2, le sable qui monte en volute
+  // jusqu'à la dalle.
+  dunes({ key: 'fx_echo', src: W6E, out: w6 + 'echo', crop: { left: 20, top: 110, width: 1632, height: 290 }, grid: [6, 1], cellCut: true, feather: 6, blackKey: { gain: 1.6, floor: 6 }, anchor: 'grid', cell: [136, 145], scale: 0.5, minArea: 6, alphaMin: 12, meta: { fps: 14, loop: false } }),
+  dunes({ key: 'fx_echo_sand', src: W6E, out: w6 + 'echo_sand', crop: { left: 18, top: 470, width: 1638, height: 285 }, grid: [6, 1], cellCut: true, feather: 6, blackKey: { gain: 1.6, floor: 6 }, anchor: 'grid', cell: [137, 143], scale: 0.5, minArea: 6, alphaMin: 12, meta: { fps: 12, loop: false } }),
+);
+IMAGES.push(
+  // Sol des dunes : sable damé ridé sur grès en strates. Bande prise dans le milieu de la ligne 1 (sans tuile ni galet),
+  // à l'échelle 0,59 ; les embouts sont les bouts arrondis des pièces gauche et droite (coupés avant leur tuile
+  // turquoise), au bord intérieur fondu ; les
+  // flancs, le rebord du bloc carré (dessin 4), répété sur la hauteur de chaque paroi à l'air libre.
+  { key: 'du_ground_top', src: W6T, crop: { left: 640, top: 156, width: 150, height: 162 }, alphaFloor: 40, tileX: 0.15, height: 96, out: w6 + 'ground_top', pack: 'w06' },
+  { key: 'du_ground_fill', src: W6T, crop: { left: 95, top: 535, width: 340, height: 320 }, tileX: 0.2, tileY: 0.2, height: 192, out: w6 + 'ground_fill', pack: 'w06' },
+  { key: 'du_ground_cap_l', src: W6T, crop: { left: 28, top: 156, width: 140, height: 200 }, alphaFloor: 40, fadeInner: { side: 'right', width: 0.3 }, height: 119, out: w6 + 'ground_cap_l', pack: 'w06' },
+  { key: 'du_ground_cap_r', src: W6T, crop: { left: 1380, top: 156, width: 128, height: 200 }, alphaFloor: 40, fadeInner: { side: 'left', width: 0.3 }, height: 119, out: w6 + 'ground_cap_r', pack: 'w06' },
+  // Rebords : les galets que le bord de la bande couperait sont effacés (sur une bande plus large, pour que la réparation
+  // voie le grès de part et d'autre), puis seule la bande du bord est gardée.
+  { key: 'du_ground_side_l', src: W6T, crop: { left: 86, top: 535, width: 110, height: 320 }, heal: [{ cx: 59, cy: 134, r: 32, feather: 6 }, { cx: 49, cy: 268, r: 15, feather: 5 }], narrow: { from: 'left', width: 70 }, alphaFloor: 40, fadeInner: { side: 'right', width: 0.45 }, tileY: 0.25, height: 144, out: w6 + 'ground_side_l', pack: 'w06' },
+  { key: 'du_ground_side_r', src: W6T, crop: { left: 314, top: 535, width: 130, height: 320 }, heal: [{ cx: 50, cy: 292, r: 35, feather: 6 }, { cx: 84, cy: 170, r: 17, feather: 5 }], narrow: { from: 'right', width: 70 }, alphaFloor: 40, fadeInner: { side: 'left', width: 0.45 }, tileY: 0.25, height: 144, out: w6 + 'ground_side_r', pack: 'w06' },
+  { key: 'du_ground_under', src: W6T, crop: { left: 640, top: 292, width: 150, height: 64 }, alphaFloor: 40, tileX: 0.15, height: 38, out: w6 + 'ground_under', pack: 'w06' },
+  // Plateforme fine : la longue corniche de grès (W06-02, pièce 3), coupée entre ses galets : bouts arrondis, milieu répété.
+  { key: 'du_plank_mid', src: W6P, crop: { left: 742, top: 190, width: 78, height: 123 }, alphaFloor: 40, height: 54, out: w6 + 'plank_mid', pack: 'w06' },
+  { key: 'du_plank_l', src: W6P, crop: { left: 530, top: 190, width: 56, height: 123 }, alphaFloor: 40, height: 54, out: w6 + 'plank_l', pack: 'w06' },
+  { key: 'du_plank_r', src: W6P, crop: { left: 851, top: 190, width: 54, height: 123 }, alphaFloor: 40, height: 54, out: w6 + 'plank_r', pack: 'w06' },
+  // Sables mouvants, l'eau des dunes : surface prise dans la bande de rides de la dalle de sable chantant (W06-06, dessin
+  // 10), corps dans le sable damé de la dalle levée (dessin 12).
+  { key: 'du_quick_top', src: W6M, crop: { left: 70, top: 1090, width: 300, height: 62 }, alphaFloor: 40, tileX: 0.2, height: 44, out: w6 + 'quick_top', pack: 'w06' },
+  { key: 'du_quick_body', src: W6M, crop: { left: 960, top: 1000, width: 170, height: 90 }, tileX: 0.2, tileY: 0.2, height: 128, out: w6 + 'quick_body', pack: 'w06' },
+  { key: 'du_portal_frame', src: OB + 'W06-12_portail-dunes_v3.png', height: 360, out: w6 + 'portal_frame', pack: 'w06' },
+  { key: 'du_bg_sky', src: OB + 'W06-13_couche1-ciel_v3.png', heal: SUN, tileX: 0.15, height: 1080, jpg: true, out: w6 + 'bg_sky', pack: 'w06' },
+  { key: 'du_sun', src: OB + 'W06-13_couche1-ciel_v3.png', heal: SUN, healDiff: true, height: Math.round((2 * (SUN.r + SUN.feather) + 1) * 1080 / 941), jpg: true, out: w6 + 'sun_disc', pack: 'w06' },
+  { key: 'du_bg_far', src: OB + 'W06-13_couche2-lointain_v3.png', tileX: 0.12, height: 1080, out: w6 + 'bg_far', pack: 'w06' },
+  { key: 'du_bg_midfar', src: OB + 'W06-13_couche3-intermediaire_v3_voile-a-couper.png', alphaFloor: 40, tileX: 0.12, height: 1080, out: w6 + 'bg_midfar', pack: 'w06' },
+  { key: 'du_bg_midnear', src: OB + 'W06-13_couche4-proche_deux-palmiers_v3.png', tileX: 0.12, height: 1080, out: w6 + 'bg_midnear', pack: 'w06' },
+);
+
+// Dunaroc (G06), gardien des dunes, lot `boss6` : au sol, chaque planche calée sur ses pieds, à l'échelle de l'attente
+// (B, ≈ 355 px de long) : marche (C) dessinée plus petite, avertissement (D) et récupération (H) plus grands. Les
+// poussières du coup de patte (E) sont écartées (`minArea`). Portrait (J) pour la fin et le carnet.
+const duna = (key, src, scale, fps, loop = false) => ({
+  key, src: EN + src, out: 'characters/guardians/' + key, cell: [460, 420], anchor: 'feet', groundY: 412,
+  minArea: 20000, alphaFloor: 40, scale, pack: 'boss6', meta: { fps, loop },
+});
+SHEETS.push(
+  duna('duna_idle', 'G06-B_dunaroc-attente_6_v3.png', 1, 6, true),
+  duna('duna_walk', 'G06-C_dunaroc-marche_8_v3.png', 355 / 253, 10, true),
+  duna('duna_warn', 'G06-D_dunaroc-avertissement_4_v3.png', 0.72, 6),
+  duna('duna_paw', 'G06-E_dunaroc-coup-de-patte_6_v3.png', 1, 10),
+  duna('duna_shake', 'G06-F_dunaroc-carapace-secouee_6_v3.png', 1, 9),
+  duna('duna_breath', 'G06-G_dunaroc-souffle_6_v3.png', 1, 8),
+  duna('duna_recover', 'G06-H_dunaroc-recuperation_4_v3.png', 0.72, 5),
+  duna('duna_appease', 'G06-I_dunaroc-apaisement_6_v3.png', 1, 5),
+);
+// Scarabée roule-dune (MG16), mini-gardien des dunes, lot `mini6` : au sol, à l'échelle de l'attente (B) ; la poussée de
+// la boule (E) est dessinée plus petite.
+const mg16 = (key, file, scale, fps, loop = false) => ({
+  key, src: EN + file, out: 'characters/guardians/' + key, cell: [560, 460], anchor: 'feet', groundY: 452,
+  minArea: 20000, alphaFloor: 40, scale, pack: 'mini6', meta: { fps, loop },
+});
+SHEETS.push(
+  mg16('mg16_idle', 'MG16-B_scarabee-attente_4_v3.png', 0.78, 5, true),
+  mg16('mg16_warn', 'MG16-D_scarabee-avertissement_4_v3.png', 0.78, 7),
+  mg16('mg16_push', 'MG16-E_scarabee-pousse-boule_6_v3.png', 0.78 * 508 / 327, 12, true),
+  mg16('mg16_appease', 'MG16-I_scarabee-apaisement_4_v3.png', 0.78, 4),
+);
+IMAGES.push(
+  { key: 'duna_portrait', src: EN + 'G06-J_dunaroc-portrait_v3.png', trim: 40, alphaFloor: 40, height: 420, pack: 'dom', out: 'shared/ui/duna_portrait' },
+  { key: 'mg16_portrait', src: EN + 'MG16-J_scarabee-portrait_v3.png', trim: 40, alphaFloor: 40, height: 420, pack: 'dom', out: 'shared/ui/mg16_portrait' },
+  { key: 'bg_arena_w06', src: OB + 'W06-15_arene-dunaroc_fond_v3.png', height: 1080, jpg: true, pack: 'boss6', out: 'worlds/w06/bg_arena' },
 );

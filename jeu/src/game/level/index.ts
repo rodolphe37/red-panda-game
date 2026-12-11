@@ -55,6 +55,10 @@ import { buildW0510 } from './w05-10';
 import { buildW0501, buildW0502, buildW0503, buildW0504, buildW0505, buildW0506, buildW0507, buildW0508, buildW0509 } from './w05';
 import { buildW0511, buildW0512, buildW0513, buildW0514, buildW0515, buildW0516, buildW0517, buildW0518, buildW0519 } from './w05c2';
 import { buildW0520 } from './w05-20';
+import { buildW0610 } from './w06-10';
+import { buildW0601, buildW0602, buildW0603, buildW0604, buildW0605, buildW0606, buildW0607, buildW0608, buildW0609 } from './w06';
+import { buildW0611, buildW0612, buildW0613, buildW0614, buildW0615, buildW0616, buildW0617, buildW0618, buildW0619 } from './w06c2';
+import { buildW0620 } from './w06-20';
 import { buildW0312, buildW0313, buildW0314, buildW0316, buildW0317, buildW0318 } from './generated/w03';
 import { buildTraining, TRAINING_ID } from './training';
 import { placeLice } from './lice';
@@ -66,7 +70,7 @@ import type { WeatherId } from '../weather';
 export type LevelInfo = {
   id: string;
   name: string;
-  /** Monde : 1 forêt, 2 grottes de cristal, 3 village perché, 4 îles-nuages, 5 marais lunaire. */
+  /** Monde : 1 forêt, 2 grottes de cristal, 3 village perché, 4 îles-nuages, 5 marais lunaire, 6 dunes chantantes. */
   world: number;
   /** Emplacement sur la carte de son chapitre : 1 à 10. */
   slot: number;
@@ -87,6 +91,9 @@ export type LevelInfo = {
   /** Lumière lunaire (débloquée en W05-04) : l'onde de la lanterne devient la lumière de la lune, qui dissipe les ombres
    *  bloquantes (P19). */
   moon?: boolean;
+  /** Écho des dunes (débloqué en W06-04) : l'onde de la lanterne devient un écho qui fait monter les dalles de sable
+   *  chantant en plateformes, quelques secondes. */
+  echo?: boolean;
   /** Consigne écrite au départ, tant que le panda n'a pas fait dix tuiles (ce que le niveau apporte de nouveau). */
   intro?: string;
   /**
@@ -272,6 +279,43 @@ const CHAIN: LevelInfo[] = [
     intro: 'Tout ce que le marais t\'a appris, au crépuscule : une balise avant chaque épreuve' },
   { id: 'w05-20', name: 'L\'étang de la grenouille géante', world: 5, chapter: 2, slot: 10, build: buildW0520, packs: ['w05', 'mini5'], extra: ['bg_arena_w05'], guardian: true, moon: true,
     intro: 'Écarte-toi de la marque de son bond, saute les ondes de sa retombée ; essoufflée, elle s\'assied : calme-la avec la lanterne' },
+  // Monde 6, les dunes chantantes (chapitre 1), en plein jour. L'écho des dunes est débloqué en W06-04.
+  { id: 'w06-01', name: 'La porte de l\'oasis', world: 6, slot: 1, build: buildW0601, packs: ['w06'], link: true, aurora: true,
+    intro: 'Le scorpion de grès lève la queue, puis fonce droit devant : saute par-dessus quand il s\'arrête' },
+  { id: 'w06-02', name: 'Les sables qui s\'écoulent', world: 6, slot: 2, build: buildW0602, packs: ['w06'], link: true, aurora: true,
+    intro: 'Le sable s\'écoule sous ton poids : traverse les cadres sans t\'arrêter' },
+  { id: 'w06-03', name: 'Les dunes qui rebondissent', world: 6, slot: 3, build: buildW0603, packs: ['w06'], link: true, aurora: true,
+    intro: 'Touche la dune-tremplin : elle te renvoie bien plus haut qu\'un saut' },
+  { id: 'w06-04', name: 'L\'écho des dunes', world: 6, slot: 4, build: buildW0604, packs: ['w06'], link: true, aurora: true, echo: true,
+    intro: 'Écho des dunes : l\'onde de la lanterne fait désormais monter le sable chantant en dalle, quelques secondes' },
+  { id: 'w06-05', name: 'La tempête annoncée', world: 6, slot: 5, build: buildW0605, packs: ['w06'], link: true, aurora: true, echo: true,
+    intro: 'Quand le sable se lève, accroupis-toi (Bas) : la tempête ne te pousse plus' },
+  { id: 'w06-06', name: 'La caravane endormie', world: 6, slot: 6, build: buildW0606, packs: ['w06'], link: true, aurora: true, echo: true,
+    intro: 'Le cactus-grelot tourne plus vite, puis fonce : saute par-dessus pendant qu\'il reprend son souffle' },
+  { id: 'w06-07', name: 'Le chemin de soleil', world: 6, slot: 7, build: buildW0607, packs: ['w06'], link: true, aurora: true, echo: true,
+    intro: 'Le chemin ne paraît qu\'à la lumière : relance la lanterne de dalle en dalle' },
+  { id: 'w06-08', name: 'Le puits des échos', world: 6, slot: 8, build: buildW0608, packs: ['w06'], link: true, aurora: true, echo: true },
+  { id: 'w06-09', name: 'Les six vents', world: 6, slot: 9, build: buildW0609, packs: ['w06'], link: true, aurora: true, echo: true,
+    everyChallenge: true,
+    intro: 'Tout ce que les dunes t\'ont appris : une balise avant chaque épreuve' },
+  { id: 'w06-10', name: 'Le réveil de Dunaroc', world: 6, slot: 10, build: buildW0610, packs: ['w06', 'boss6'], guardian: true, echo: true,
+    intro: 'Esquive ses gestes ; quand Dunaroc s\'affaisse, rends l\'eau à un puits avec la lanterne' },
+  // Monde 6, chapitre 2 : les dunes au crépuscule.
+  { id: 'w06-11', name: 'Les mirages du soir', world: 6, chapter: 2, slot: 1, build: buildW0611, packs: ['w06'], link: true, aurora: true, echo: true,
+    intro: 'Le lézard-mirage patrouille sur le sable : saute par-dessus' },
+  { id: 'w06-12', name: 'Les cruches du couchant', world: 6, chapter: 2, slot: 2, build: buildW0612, packs: ['w06'], link: true, aurora: true, echo: true,
+    intro: 'La cruche s\'éveille, penche, puis roule droit devant : saute par-dessus quand elle s\'arrête' },
+  { id: 'w06-13', name: 'La caravane du soir', world: 6, chapter: 2, slot: 3, build: buildW0613, packs: ['w06'], link: true, aurora: true, echo: true },
+  { id: 'w06-14', name: 'Le vent du soir', world: 6, chapter: 2, slot: 4, build: buildW0614, packs: ['w06'], link: true, aurora: true, echo: true },
+  { id: 'w06-15', name: 'L\'écho du couchant', world: 6, chapter: 2, slot: 5, build: buildW0615, packs: ['w06'], link: true, aurora: true, echo: true },
+  { id: 'w06-16', name: 'Le chemin des braises', world: 6, chapter: 2, slot: 6, build: buildW0616, packs: ['w06'], link: true, aurora: true, echo: true },
+  { id: 'w06-17', name: 'Les dunes grondantes', world: 6, chapter: 2, slot: 7, build: buildW0617, packs: ['w06'], link: true, aurora: true, echo: true },
+  { id: 'w06-18', name: 'Les sables mêlés', world: 6, chapter: 2, slot: 8, build: buildW0618, packs: ['w06'], link: true, aurora: true, echo: true },
+  { id: 'w06-19', name: 'Le dernier soir des dunes', world: 6, chapter: 2, slot: 9, build: buildW0619, packs: ['w06'], link: true, aurora: true, echo: true,
+    everyChallenge: true,
+    intro: 'Tout ce que les dunes t\'ont appris, au crépuscule : une balise avant chaque épreuve' },
+  { id: 'w06-20', name: 'La dune du scarabée', world: 6, chapter: 2, slot: 10, build: buildW0620, packs: ['w06', 'mini6'], extra: ['bg_arena_w06'], guardian: true, echo: true,
+    intro: 'Quand il gratte le sable, monte sur une corniche haute ; essoufflé, il ne fait plus mal : calme-le avec la lanterne' },
 ];
 
 /** La chaîne des niveaux, balises espacées par une seule règle (`checkpoints.ts`). */
@@ -289,8 +333,8 @@ export const WORLDS = [
   { n: 3, name: 'Village perché', map: 'map_w03' },
   { n: 4, name: 'Îles-nuages', map: 'map_w04' },
   { n: 5, name: 'Marais lunaire', map: 'map_w05' },
-  // Mondes 6 à 10 : leurs cartes (C11, C13 à C16) sont prêtes, leurs niveaux pas encore.
   { n: 6, name: 'Dunes chantantes', map: 'map_w06' },
+  // Mondes 7 à 10 : leurs cartes (C13 à C16) sont prêtes, leurs niveaux pas encore.
   { n: 7, name: 'Cimes de givre', map: 'map_w07' },
   { n: 8, name: 'Lagune des coraux', map: 'map_w08' },
   { n: 9, name: 'Forges endormies', map: 'map_w09' },

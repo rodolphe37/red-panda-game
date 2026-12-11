@@ -79,6 +79,11 @@ export const MUSIC = {
   music_w05: 'musique/au02_w05_alt_moody.wav',
   // Son crépuscule (chapitre 2) : « Zen » (Sara Garrard, crédit obligatoire), un morceau calme et mélodique.
   music_w05_dusk: 'musique/au15_zen_alt_zen.wav',
+  // Dunes chantantes : « Gently jolly » (pack « Sunset Evening » de MakiRose) au chapitre 1, « Verdant zen » (Sara
+  // Garrard, crédit obligatoire) au crépuscule. « Dawn calm loop », l'autre morceau zen, n'est qu'une nappe continue
+  // (volume qui ne varie que de 0,7 dB) : écarté.
+  music_w06: 'musique/au02_w01_alt_gently-jolly.wav',
+  music_w06_dusk: 'musique/au15_zen_verdant-zen.wav',
 };
 
 const ff = (args) => spawnSync('ffmpeg', ['-hide_banner', '-nostdin', ...args], { encoding: 'utf8' });

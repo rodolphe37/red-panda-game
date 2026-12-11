@@ -122,6 +122,12 @@ export class LevelBuilder {
           if (rnd() < 0.6) this.decor('mr_big', [0, 1, 3, 0, 1][Math.floor(rnd() * 5)], c + rnd(), y, { layer: 'far', scale: 0.85 + rnd() * 0.3, flip: rnd() < 0.5 });
           else this.decor('mr_arch', [0, 1, 3, 4, 5][Math.floor(rnd() * 5)], c + rnd(), y, { layer: 'far', scale: 0.85 + rnd() * 0.25, flip: rnd() < 0.5 });
           nextTree = c + 7 + rnd() * 6;
+        } else if (this.theme === 'dunes') {
+          // Dunes chantantes : palmier, cactus, acacia, rocher-champignon ; ou l'oasis bâtie (arche de grès, colonne,
+          // porte, muret, tente, margelle). Jamais la jarre renversée ni le tas de sable, posés plus près.
+          if (rnd() < 0.6) this.decor('du_big', [0, 1, 2, 3, 0, 2][Math.floor(rnd() * 6)], c + rnd(), y, { layer: 'far', scale: 0.85 + rnd() * 0.3, flip: rnd() < 0.5 });
+          else this.decor('du_arch', [0, 1, 2, 3, 4, 5][Math.floor(rnd() * 6)], c + rnd(), y, { layer: 'far', scale: 0.85 + rnd() * 0.25, flip: rnd() < 0.5 });
+          nextTree = c + 7 + rnd() * 6;
         } else if (this.theme === 'village') {
           this.decor('vg_house', Math.floor(rnd() * 5), c + rnd(), y, { layer: 'far', scale: 0.9 + rnd() * 0.25, flip: rnd() < 0.5 });
           nextTree = c + 9 + rnd() * 6;
@@ -154,6 +160,13 @@ export class LevelBuilder {
             const ahead = front && (frame === 2 || frame === 3);
             if (k < 0.1 && wide) this.add('decor', x, y, { sheet: 'mr_big', frame: rnd() < 0.5 ? 4 : 5, layer: 'back', scale: 0.55 + rnd() * 0.2, flip: rnd() < 0.5 });
             else if (frame === 6 || frame === 8 ? wide : true) this.add('decor', x, y, { sheet: 'mr_item', frame, layer: ahead ? 'front' : 'back', scale: (ahead ? 0.85 : 0.9) + rnd() * 0.3, flip: rnd() < 0.5 });
+          } else if (this.theme === 'dunes') {
+            // Herbes sèches, cactus, poteries, natte roulée, panier de dattes, palme tombée, cairn ; parfois la jarre
+            // renversée ou le tas de sable ; un peu d'herbes sèches devant.
+            const frame = [0, 1, 1, 2, 3, 4, 5, 6, 7, 8, 9, 0, 1][Math.floor(rnd() * 13)];
+            const ahead = front && (frame === 0 || frame === 1);
+            if (k < 0.1 && wide) this.add('decor', x, y, { sheet: 'du_big', frame: rnd() < 0.5 ? 4 : 5, layer: 'back', scale: 0.55 + rnd() * 0.2, flip: rnd() < 0.5 });
+            else if (frame === 6 || frame === 7 ? wide : true) this.add('decor', x, y, { sheet: 'du_item', frame, layer: ahead ? 'front' : 'back', scale: (ahead ? 0.85 : 0.9) + rnd() * 0.3, flip: rnd() < 0.5 });
           } else if (this.theme === 'village') {
             // Enseigne, établi, tonneau : peu d'objets, le plancher reste dégagé.
             if (k < 0.5) this.add('decor', x, y, { sheet: 'vg_item', frame: [3, 5, 6, 6][Math.floor(rnd() * 4)], layer: 'back', scale: 0.9 + rnd() * 0.25, flip: rnd() < 0.5 });

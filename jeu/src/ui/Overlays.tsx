@@ -14,6 +14,7 @@ const GUARDIANS: Record<number, { name: string; portrait: string; fem?: boolean 
   3: { name: 'Brindacier', portrait: 'brind_portrait' },
   4: { name: 'Nimbélis', portrait: 'nimb_portrait', fem: true },
   5: { name: 'Sélunacre', portrait: 'selu_portrait' },
+  6: { name: 'Dunaroc', portrait: 'duna_portrait' },
 };
 
 /** Mini-gardiens des chapitres 2 à 4 (guide § 9.2), par niveau. */
@@ -23,6 +24,7 @@ const MINI_GUARDIANS: Record<string, { name: string; portrait: string; fem?: boo
   'w03-20': { name: 'le Grand Poupon-poulie', portrait: 'mg07_portrait' },
   'w04-20': { name: 'la grande méduse de nuage', portrait: 'mg10_portrait', fem: true },
   'w05-20': { name: 'la grenouille de nacre géante', portrait: 'mg13_portrait', fem: true },
+  'w06-20': { name: 'le scarabée roule-dune', portrait: 'mg16_portrait' },
 };
 const capital = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 

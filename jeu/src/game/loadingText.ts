@@ -30,6 +30,11 @@ const WORLD: Record<number, WorldText> = {
     build: 'Les berges de mousse se dessinent, les nénuphars s’ouvrent sur l’eau sombre…',
     music: 'Les grenouilles du marais accordent leur chant…', guardian: 'Sélunacre', mini: 'la grenouille de nacre géante',
   },
+  6: {
+    title: 'Le soleil se lève sur les dunes…', dusk: 'Le couchant cuivre les dunes chantantes…',
+    build: 'Les dunes se dessinent, le sable chante sous le vent de l’oasis…',
+    music: 'Les dunes accordent leur chant…', guardian: 'Dunaroc', mini: 'le scarabée roule-dune',
+  },
 };
 
 export type EntryTexts = { title: string; level: string; images: string; build: string; music: string; ready: string };
