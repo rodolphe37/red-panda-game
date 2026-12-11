@@ -63,6 +63,8 @@ import { buildW0710 } from './w07-10';
 import { buildW0701, buildW0702, buildW0703, buildW0704, buildW0705, buildW0706, buildW0707, buildW0708, buildW0709 } from './w07';
 import { buildW0711, buildW0712, buildW0713, buildW0714, buildW0715, buildW0716, buildW0717, buildW0718, buildW0719 } from './w07c2';
 import { buildW0720 } from './w07-20';
+import { buildW0801, buildW0802, buildW0803, buildW0804, buildW0805, buildW0806, buildW0807, buildW0808, buildW0809 } from './w08';
+import { buildW0810 } from './w08-10';
 import { buildW0312, buildW0313, buildW0314, buildW0316, buildW0317, buildW0318 } from './generated/w03';
 import { buildTraining, TRAINING_ID } from './training';
 import { placeLice } from './lice';
@@ -101,6 +103,9 @@ export type LevelInfo = {
   /** Chaleur de la lanterne (débloquée en W07-04) : l'onde de la lanterne réchauffe, fait fondre les murs de glace et dégèle
    *  les mécanismes de bronze. */
   heat?: boolean;
+  /** Bulle d'air (débloquée en W08-04) : l'onde de la lanterne enferme le panda dans une bulle qui flotte sur l'eau
+   *  quelques secondes ; il traverse une nappe d'eau trop large pour un saut, ou monte avec la marée. */
+  bubble?: boolean;
   /** Consigne écrite au départ, tant que le panda n'a pas fait dix tuiles (ce que le niveau apporte de nouveau). */
   intro?: string;
   /**
@@ -360,6 +365,27 @@ const CHAIN: LevelInfo[] = [
     intro: 'Tout ce que les cimes t\'ont appris, au crépuscule : une balise avant chaque épreuve' },
   { id: 'w07-20', name: 'Le col du bouquetin', world: 7, chapter: 2, slot: 10, build: buildW0720, packs: ['w07', 'mini7'], extra: ['bg_arena_w07'], guardian: true, heat: true,
     intro: 'Quand il racle la neige, monte sur une corniche haute ; essoufflé, il ne fait plus mal : calme-le avec la lanterne' },
+  // Monde 8, la lagune des coraux (chapitre 1), en plein jour. La bulle d'air de la lanterne est débloquée en W08-04.
+  { id: 'w08-01', name: 'La plage rose', world: 8, slot: 1, build: buildW0801, packs: ['w08'], link: true, aurora: true,
+    intro: 'Saute sur le bernard-l\'ermite : il rentre dans sa coquille, qui te fait rebondir très haut' },
+  { id: 'w08-02', name: 'La marée basse', world: 8, slot: 2, build: buildW0802, packs: ['w08'], link: true, aurora: true,
+    intro: 'La marée monte et descend dans les bassins : traverse-les à marée basse, quand le poteau est sec' },
+  { id: 'w08-03', name: 'Les bulles porteuses', world: 8, slot: 3, build: buildW0803, packs: ['w08'], link: true, aurora: true,
+    intro: 'Saute dans la colonne de bulles du coquillage : elle te porte jusqu\'en haut du récif' },
+  { id: 'w08-04', name: 'La bulle d\'air', world: 8, slot: 4, build: buildW0804, packs: ['w08'], link: true, aurora: true, bubble: true,
+    intro: 'Bulle d\'air : la lanterne t\'enferme désormais dans une bulle qui flotte sur l\'eau quelques secondes' },
+  { id: 'w08-05', name: 'Les courants', world: 8, slot: 5, build: buildW0805, packs: ['w08'], link: true, aurora: true, bubble: true,
+    intro: 'Quand l\'eau se trouble, accroupis-toi (Bas) : le courant marin ne te pousse plus' },
+  { id: 'w08-06', name: 'Le récif aux arches', world: 8, slot: 6, build: buildW0806, packs: ['w08'], link: true, aurora: true, bubble: true,
+    intro: 'Rallume les coraux avec la lanterne : ils mettent la longue planche en marche' },
+  { id: 'w08-07', name: 'La marée haute', world: 8, slot: 7, build: buildW0807, packs: ['w08'], link: true, aurora: true, bubble: true },
+  { id: 'w08-08', name: 'Le jardin d\'anémones', world: 8, slot: 8, build: buildW0808, packs: ['w08'], link: true, aurora: true, bubble: true,
+    intro: 'Le chemin de nacre ne paraît qu\'à la lumière : relance la lanterne de dalle en dalle' },
+  { id: 'w08-09', name: 'L\'épave fleurie', world: 8, slot: 9, build: buildW0809, packs: ['w08'], link: true, aurora: true, bubble: true,
+    everyChallenge: true,
+    intro: 'Tout ce que la lagune t\'a appris : une balise avant chaque épreuve' },
+  { id: 'w08-10', name: 'Le repos de Corallène', world: 8, slot: 10, build: buildW0810, packs: ['w08', 'boss8'], guardian: true, bubble: true,
+    intro: 'Esquive ses gestes ; quand Corallène se penche, épuisée, rallume un corail avec la lanterne' },
 ];
 
 /** La chaîne des niveaux, balises espacées par une seule règle (`checkpoints.ts`). */

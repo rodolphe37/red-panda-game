@@ -40,6 +40,11 @@ const WORLD: Record<number, WorldText> = {
     build: 'Les pentes de neige se dessinent, les lacs gèlent sous le vent des sommets…',
     music: 'Les cimes remontent leur boîte à musique…', guardian: 'Givrelune', mini: 'le bouquetin de glace',
   },
+  8: {
+    title: 'Le soleil se lève sur la lagune…', dusk: 'Le couchant dore la lagune des coraux…',
+    build: 'Le sable se dépose entre les coraux, la marée se retire et les coquillages s’ouvrent…',
+    music: 'Les vagues de la lagune s’accordent…', guardian: 'Corallène', mini: 'le crabe-ermite géant',
+  },
 };
 
 export type EntryTexts = { title: string; level: string; images: string; build: string; music: string; ready: string };

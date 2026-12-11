@@ -18,13 +18,13 @@ const SFX = {
   firefly: 0.3, fragment: 0.55, checkpoint: 0.5,
   hurt: 0.9, fall: 0.45, splash: 0.5, respawn: 0.4, lantern: 0.5,
   lever: 0.7, door: 0.5, crack: 0.4, collapse: 0.45, wall: 0.55, secret: 0.8, lumi: 0.35,
-  creak: 0.5, thud: 0.5, swipe: 0.45, twigs: 0.5, shelter: 0.45, appease: 0.55,
+  creak: 0.5, thud: 0.5, swipe: 0.45, gust: 0.5, twigs: 0.5, shelter: 0.45, appease: 0.55,
   chest: 0.5, victory: 0.6,
   ui_click: 0.35, ui_tap: 0.6, ui_back: 0.35, ui_open: 0.35, ui_start: 0.4,
 } as const;
 export type SfxId = keyof typeof SFX;
 
-const MUSIC = { menu: 0.5, w01: 0.5, w01_dusk: 0.5, w02: 0.5, w02_dusk: 0.5, w03: 0.5, w03_dusk: 0.5, w04: 0.5, w04_dusk: 0.5, w05: 0.5, w05_dusk: 0.5, w06: 0.5, w06_dusk: 0.5, w07: 0.5, w07_dusk: 0.5, boss: 0.55, boss2: 0.55, boss3: 0.55 } as const;
+const MUSIC = { menu: 0.5, w01: 0.5, w01_dusk: 0.5, w02: 0.5, w02_dusk: 0.5, w03: 0.5, w03_dusk: 0.5, w04: 0.5, w04_dusk: 0.5, w05: 0.5, w05_dusk: 0.5, w06: 0.5, w06_dusk: 0.5, w07: 0.5, w07_dusk: 0.5, w08: 0.5, boss: 0.55, boss2: 0.55, boss3: 0.55 } as const;
 export type Track = keyof typeof MUSIC;
 
 // ── Réglages du joueur ──
@@ -194,6 +194,8 @@ function levelTrack(id: string): Track {
   if (world === 5) return dusk ? 'w05_dusk' : 'w05';
   if (world === 6) return dusk ? 'w06_dusk' : 'w06';
   if (world === 7) return dusk ? 'w07_dusk' : 'w07';
+  // La lagune n'a encore que son chapitre 1 : le morceau du jour.
+  if (world === 8) return 'w08';
   return dusk && world === 1 ? 'w01_dusk' : 'w01';
 }
 

@@ -331,6 +331,12 @@
    "seconds": 187.4,
    "bytes": 2665846,
    "source": "musique/au02_w02_lac_water.wav"
+  },
+  "w08": {
+   "file": "assets/audio/music/w08.m4a",
+   "seconds": 96.05,
+   "bytes": 1385608,
+   "source": "musique/au02_w08_endless-blue.mp3"
   }
  }
 }

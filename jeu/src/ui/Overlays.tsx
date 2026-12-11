@@ -5,28 +5,8 @@ import { Card } from './Card';
 import { Distinctions, Sprite } from './Sprite';
 import { formatTime, uiUrl } from './util';
 import { levelInfo } from '../game/level';
+import { GUARDIANS, MINI_GUARDIANS } from '../game/guardians';
 
-/** Gardien de chaque monde : nom et portrait de l'écran de fin. */
-/** `fem` : gardienne (« Nimbélis est apaisée »). */
-const GUARDIANS: Record<number, { name: string; portrait: string; fem?: boolean }> = {
-  1: { name: 'Sylvandre', portrait: 'sylv_portrait' },
-  2: { name: 'Prismal', portrait: 'prism_portrait' },
-  3: { name: 'Brindacier', portrait: 'brind_portrait' },
-  4: { name: 'Nimbélis', portrait: 'nimb_portrait', fem: true },
-  5: { name: 'Sélunacre', portrait: 'selu_portrait' },
-  6: { name: 'Dunaroc', portrait: 'duna_portrait' },
-};
-
-/** Mini-gardiens des chapitres 2 à 4 (guide § 9.2), par niveau. */
-const MINI_GUARDIANS: Record<string, { name: string; portrait: string; fem?: boolean }> = {
-  'w01-20': { name: 'la Roncemère', portrait: 'mg01_portrait', fem: true },
-  'w02-20': { name: 'le crabe-géode royal', portrait: 'mg04_portrait' },
-  'w03-20': { name: 'le Grand Poupon-poulie', portrait: 'mg07_portrait' },
-  'w04-20': { name: 'la grande méduse de nuage', portrait: 'mg10_portrait', fem: true },
-  'w05-20': { name: 'la grenouille de nacre géante', portrait: 'mg13_portrait', fem: true },
-  'w06-20': { name: 'le scarabée roule-dune', portrait: 'mg16_portrait' },
-  'w07-20': { name: 'le bouquetin de glace', portrait: 'mg19_portrait' },
-};
 const capital = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 
 export function Overlays() {

@@ -99,14 +99,19 @@ export class LevelBuilder {
     let s = seed >>> 0;
     const rnd = () => ((s = (Math.imul(s, 1664525) + 1013904223) >>> 0) / 4294967296);
     const busy = this.entities.filter(e => !['firefly', 'gold', 'fragment', 'decor', 'animal', 'mover', 'fragile', 'lumi', 'water'].includes(e.type));
-    const free = (x: number, margin: number) => !busy.some(e => Math.abs(e.x - x) < margin);
+    // Bassin à marée (lagune) : rien n'est posé dans le bassin, que l'eau recouvre.
+    const basins = this.entities.filter(e => e.type === 'tide');
+    // Corail à rallumer (lagune) : aucun grand corail du décor derrière lui, qui se confondrait avec lui.
+    const relays = this.entities.filter(e => e.type === 'relay');
+    const free = (x: number, margin: number) => !busy.some(e => Math.abs(e.x - x) < margin)
+      && !basins.some(e => x > e.x - 30 && x < e.x + (e.w ?? 0) + 30);
     let nextTree = 2 + rnd() * 3, nextLow = 1 + rnd() * 2;
     for (let c = 0; c < this.cols; c++) {
       const r = this.surfaceRow(c);
       if (r < 0) continue;
       const y = r * TILE;
       const wide = this.surfaceRow(c - 1) === r && this.surfaceRow(c + 1) === r;
-      if (c >= nextTree && wide) {
+      if (c >= nextTree && wide && free((c + 0.5) * TILE, 0)) {
         if (this.theme === 'caves') {
           this.decor('cv_pillar', [0, 1, 2, 2][Math.floor(rnd() * 4)], c + rnd(), y, { layer: 'far', scale: 0.8 + rnd() * 0.4, flip: rnd() < 0.5 });
           nextTree = c + 8 + rnd() * 7;
@@ -134,6 +139,14 @@ export class LevelBuilder {
           // la colonne de glace, trop hautes pour le fond.
           if (rnd() < 0.6) this.decor('pk_big', [0, 1, 2, 3, 0, 1][Math.floor(rnd() * 6)], c + rnd(), y, { layer: 'far', scale: 0.85 + rnd() * 0.3, flip: rnd() < 0.5 });
           else this.decor('pk_arch', [0, 1, 2, 3, 4, 5][Math.floor(rnd() * 6)], c + rnd(), y, { layer: 'far', scale: 0.85 + rnd() * 0.25, flip: rnd() < 0.5 });
+          nextTree = c + 7 + rnd() * 6;
+        } else if (this.theme === 'lagoon') {
+          if (relays.some(e => Math.abs(e.x - (c + 0.5) * TILE) < 3 * TILE)) continue;
+          // Lagune des coraux : palmier, éventail de corail, corail-cerveau, grandes algues ; ou la lagune bâtie (arche de
+          // corail, pilier, épave, phare, pile de coquillages, grotte). Jamais l'épave couchée ni le rocher à oursins, trop
+          // larges pour le fond.
+          if (rnd() < 0.6) this.decor('lg_big', [0, 1, 2, 5, 0, 1][Math.floor(rnd() * 6)], c + rnd(), y, { layer: 'far', scale: 0.85 + rnd() * 0.3, flip: rnd() < 0.5 });
+          else this.decor('lg_arch', [0, 1, 2, 3, 4, 5][Math.floor(rnd() * 6)], c + rnd(), y, { layer: 'far', scale: 0.85 + rnd() * 0.25, flip: rnd() < 0.5 });
           nextTree = c + 7 + rnd() * 6;
         } else if (this.theme === 'village') {
           this.decor('vg_house', Math.floor(rnd() * 5), c + rnd(), y, { layer: 'far', scale: 0.9 + rnd() * 0.25, flip: rnd() < 0.5 });
@@ -181,6 +194,13 @@ export class LevelBuilder {
             const ahead = front && (frame === 4 || frame === 5);
             if (k < 0.1 && wide) this.add('decor', x, y, { sheet: 'pk_big', frame: rnd() < 0.5 ? 4 : 5, layer: 'back', scale: 0.5 + rnd() * 0.2, flip: rnd() < 0.5 });
             else if (frame === 3 || frame === 7 ? wide : true) this.add('decor', x, y, { sheet: 'pk_item', frame, layer: ahead ? 'front' : 'back', scale: (ahead ? 0.85 : 0.9) + rnd() * 0.3, flip: rnd() < 0.5 });
+          } else if (this.theme === 'lagoon') {
+            // Coquillages, algues, coraux, filet, ancre, tonnelet, petit crabe ; parfois le corail-cerveau ou le rocher à
+            // oursins ; un peu d'algues devant.
+            const frame = [0, 1, 2, 3, 4, 5, 2, 3, 4, 6, 7, 8, 9][Math.floor(rnd() * 13)];
+            const ahead = front && (frame === 2 || frame === 3);
+            if (k < 0.1 && wide) this.add('decor', x, y, { sheet: 'lg_big', frame: rnd() < 0.5 ? 2 : 4, layer: 'back', scale: 0.5 + rnd() * 0.2, flip: rnd() < 0.5 });
+            else if (frame === 6 || frame === 7 ? wide : true) this.add('decor', x, y, { sheet: 'lg_item', frame, layer: ahead ? 'front' : 'back', scale: (ahead ? 0.85 : 0.9) + rnd() * 0.3, flip: rnd() < 0.5 });
           } else if (this.theme === 'village') {
             // Enseigne, établi, tonneau : peu d'objets, le plancher reste dégagé.
             if (k < 0.5) this.add('decor', x, y, { sheet: 'vg_item', frame: [3, 5, 6, 6][Math.floor(rnd() * 4)], layer: 'back', scale: 0.9 + rnd() * 0.25, flip: rnd() < 0.5 });

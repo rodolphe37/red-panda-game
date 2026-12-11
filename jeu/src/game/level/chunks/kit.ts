@@ -103,6 +103,8 @@ export class Section {
   stop(col: number) { this.step({ do: 'stop', x: this.x(col) }); }
   /** Sauter de la colonne `col` et retomber à la colonne `to` ; `glide` : en planant ; `for` : attendre d'abord. */
   jump(col: number, to: number, o: JumpOpts = {}) { this.step({ do: 'jump', x: this.x(col), to: this.x(to), ...o, ...(o.via != null ? { via: this.x(o.via) } : {}) }); }
+  /** S'arrêter à la colonne, au bord d'un bassin à marée, jusqu'à ce que la marée basse laisse le temps de le traverser. */
+  tideWait(col: number) { this.step({ do: 'stop', x: this.x(col), for: 'tide' }); }
   /** Lanterne à la colonne (le robot attend qu'elle soit rechargée). */
   pulse(col: number) { this.step({ do: 'pulse', x: this.x(col) }); }
   /** Coffre à la colonne : s'arrêter devant et l'ouvrir. */

@@ -48,6 +48,9 @@ export const SFX = {
   shelter: E + 'au10_mise_abri.wav',
   appease: E + 'au10_apaisement.wav',
   swipe: P + 'au05_glissade-plane_swipe.wav',
+  // Rafale des îles-nuages et tempête des dunes (0.76.0) : un souffle continu, à elles. Elles avaient le « swipe » de la
+  // plumette d'orage, et le joueur croyait entendre une plumette invisible.
+  gust: M + 'au09_courant_air_boucle.wav',
   chest: J + 'au12_coffre.wav',
   victory: J + 'au12_victoire.wav',
   ui_click: U + 'au11_clic-a.ogg',
@@ -89,10 +92,22 @@ export const MUSIC = {
   // au crépuscule (le dossier n'a plus d'autre morceau neuf).
   music_w07: 'musique/au01_menu_alt_music-box.mp3',
   music_w07_dusk: 'musique/au02_w02_lac_water.wav',
+  // Lagune des coraux : « Endless Blue » de Nihilore (Creative Commons Attribution 4.0, crédit dans Réglages), pris dans
+  // le dossier de morceaux libres ajouté par le joueur le 11 déc. ; la piste entière dure 4 min 10, la boucle en garde
+  // 96 s (voir CUT).
+  music_w08: 'musique/au02_w08_endless-blue.mp3',
 };
 
 /** Musiques coupées avant leur fin (s) : la boîte à musique finit sur 3,3 s de silence, qui s'entendraient à chaque boucle. */
-const CUT = { music_w07: 101.1 };
+const CUT = { music_w07: 101.1, music_w08: 96.05, gust: 1.6 };
+/** Sons coupés, fondus sur leur fin (s) : la rafale souffle 1,5 s, le courant d'air en dure 3. */
+const FADE = { gust: 0.45 };
+/**
+ * Musiques prises au milieu d'un morceau entier (s) : la boucle part de là et dure CUT. Les deux bouts ont été cherchés
+ * pour se ressembler (mêmes accords et même rythme sur 3 s : `node tools/audio/loop.mjs fichier`) ; un fondu de 15 ms
+ * à chaque bout évite le claquement du raccord.
+ */
+const START = { music_w08: 150 };
 
 const ff = (args) => spawnSync('ffmpeg', ['-hide_banner', '-nostdin', ...args], { encoding: 'utf8' });
 
@@ -108,8 +123,11 @@ function encode(id, rel, music) {
   if (!existsSync(src)) throw new Error(`Source absente pour « ${id} » : ${src}`);
   const out = path.join(OUT, music ? 'music' : 'sfx', id.replace(/^music_/, '') + '.m4a');
   mkdirSync(path.dirname(out), { recursive: true });
-  const filter = music ? 'loudnorm=I=-18:TP=-1.5:LRA=11' : `volume=${(-3 - peak(src)).toFixed(1)}dB`;
-  const args = ['-y', '-i', src, ...(CUT[id] ? ['-t', String(CUT[id])] : []), '-vn', '-af', filter, '-ar', '44100', '-ac', music ? '2' : '1',
+  const norm = music ? 'loudnorm=I=-18:TP=-1.5:LRA=11' : `volume=${(-3 - peak(src)).toFixed(1)}dB`;
+  const filter = START[id] !== undefined ? `afade=t=in:d=0.015,afade=t=out:st=${(CUT[id] - 0.015).toFixed(3)}:d=0.015,${norm}`
+    : FADE[id] ? `afade=t=in:d=0.08,afade=t=out:st=${(CUT[id] - FADE[id]).toFixed(3)}:d=${FADE[id]},${norm}` : norm;
+  // Le saut au départ se fait avant la lecture (`-ss` devant `-i`) : l'horloge des filtres repart de 0, les fondus aussi.
+  const args = ['-y', ...(START[id] !== undefined ? ['-ss', String(START[id])] : []), '-i', src, ...(CUT[id] ? ['-t', String(CUT[id])] : []), '-vn', '-af', filter, '-ar', '44100', '-ac', music ? '2' : '1',
     '-c:a', 'aac', '-b:a', music ? '112k' : '72k', '-movflags', '+faststart', out];
   const r = ff(args);
   if (r.status !== 0) throw new Error(`ffmpeg a échoué pour « ${id} »\n` + r.stderr.slice(-600));

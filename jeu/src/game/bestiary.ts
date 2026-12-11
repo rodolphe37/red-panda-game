@@ -161,6 +161,17 @@ export const BESTIARY: readonly BestiaryEntry[] = [
     tip: 'il traverse son couloir d\'un trait, à hauteur de tête, en tournant ; accroupis-toi (Bas), ou calme-le avec la lanterne' },
   { id: 'ibex', name: 'Le bouquetin de glace', world: 7, chapter: 2, guardian: true, level: 'w07-20', pic: portrait('mg19_portrait', 355, 420),
     tip: 'il racle la neige, puis charge d\'un mur à l\'autre : monte sur une corniche haute ; essoufflé, calme-le avec la lanterne, deux fois' },
+  // Monde 8, lagune des coraux.
+  { id: 'hermit', name: 'Bernard-l\'ermite', world: 8, chapter: 1, level: 'w08-01', pic: foe('hermit_idle', 4, 220, 160),
+    tip: 'il marche sur le sable d\'un bout à l\'autre ; saute sur lui : il rentre dans sa coquille, qui te fait rebondir bien plus haut qu\'un saut' },
+  { id: 'urchin', name: 'Oursin roulant', world: 8, chapter: 1, level: 'w08-02', pic: foe('urchin_idle', 4, 330, 280),
+    tip: 'il se hérisse, puis roule droit devant jusqu\'au bout de son chemin ; saute par-dessus quand il s\'arrête, ou calme-le avec la lanterne' },
+  { id: 'anemone', name: 'Anémone claqueuse', world: 8, chapter: 1, level: 'w08-03', pic: foe('anemone_idle', 4, 300, 280),
+    tip: 'elle tremble quand tu approches, puis se referme d\'un coup en bouton ; saute par-dessus pendant qu\'elle reste fermée, ou calme-la avec la lanterne' },
+  { id: 'puffer', name: 'Poisson-globe', world: 8, chapter: 1, level: 'w08-04', pic: foe('puffer_idle', 4, 380, 310),
+    tip: 'il flotte au ras du sable, se gonfle, puis bondit trois fois tout rond ; passe dessous pendant qu\'il est en l\'air, ou calme-le avec la lanterne' },
+  { id: 'coralene', name: 'Corallène', world: 8, chapter: 1, guardian: true, level: 'w08-10', pic: portrait('coral_portrait', 211, 420),
+    tip: 'saute la vague de sa marée, écarte-toi de la marque de ses bulles, place-toi entre ses tourbillons de courant ; quand elle se penche, épuisée, rallume un corail avec la lanterne. Trois coraux, et elle s\'apaise' },
 ];
 
 const BY_ID = new Map(BESTIARY.map(b => [b.id, b]));

@@ -21,7 +21,8 @@ export type EntityType =
   | 'firefly' | 'gold' | 'fragment' | 'checkpoint' | 'flower' | 'roncebulle' | 'exit'
   | 'branchotin' | 'chest' | 'mover' | 'fragile' | 'lumi' | 'lever' | 'door'
   | 'sign' | 'hint' | 'decor' | 'animal' | 'water' | 'relay'
-  | 'eclatillon' | 'crab' | 'shade' | 'top' | 'slug' | 'mole' | 'hog' | 'crow' | 'squirrel' | 'spider' | 'puppet' | 'beetle' | 'paperbird' | 'windbag' | 'medusa' | 'plume' | 'skyfish' | 'whirl' | 'sheep' | 'kite' | 'gust' | 'socle' | 'tilt' | 'frog' | 'moth' | 'reed' | 'angler' | 'dragonfly' | 'turtle' | 'scorpion' | 'snake' | 'cactus' | 'jerboa' | 'lizard' | 'jar' | 'echo' | 'penguin' | 'snowball' | 'stoat' | 'icicle' | 'pup' | 'flake' | 'ice' | 'gloom' | 'snail' | 'louse' | 'slab' | 'seal' | 'spikes' | 'vine' | 'wind' | 'crate' | 'prism' | 'bridge' | 'crusher' | 'cog' | 'current' | 'warden' | 'power';
+  | 'eclatillon' | 'crab' | 'shade' | 'top' | 'slug' | 'mole' | 'hog' | 'crow' | 'squirrel' | 'spider' | 'puppet' | 'beetle' | 'paperbird' | 'windbag' | 'medusa' | 'plume' | 'skyfish' | 'whirl' | 'sheep' | 'kite' | 'gust' | 'socle' | 'tilt' | 'frog' | 'moth' | 'reed' | 'angler' | 'dragonfly' | 'turtle' | 'scorpion' | 'snake' | 'cactus' | 'jerboa' | 'lizard' | 'jar' | 'echo' | 'penguin' | 'snowball' | 'stoat' | 'icicle' | 'pup' | 'flake' | 'ice' | 'gloom' | 'snail' | 'louse' | 'slab' | 'seal' | 'spikes' | 'vine' | 'wind' | 'crate' | 'prism' | 'bridge' | 'crusher' | 'cog' | 'current' | 'warden' | 'power'
+  | 'hermit' | 'urchin' | 'puffer' | 'anemone' | 'tide';
 
 /** Gardiens de passage (`scenes/Warden.ts`) : hulotte des averses, phalène des fougères (forêt), chauve-souris de quartz,
  *  grande luciole d'ombre (grottes), cerf-volant d'orage, araignée tisseuse (village). */
@@ -51,7 +52,11 @@ export type EntityDef = {
    * lueur des profondeurs (`angler`) comme la taupe de géode ; au chapitre 2, libellule d'argent (`dragonfly`) comme le
    * cerf-volant vivant, tortue de vase (`turtle`) comme l'escargot de mousse. Ombre bloquante (`gloom`, P19) : `x` milieu de sa colonne,
    * `y` le sol ; elle barre les quatre cases au-dessus du sol (cases `DOOR`) jusqu'à ce que la lumière lunaire la dissipe. Rafale (`gust`) : `x` son panneau, `minX`–`maxX` la zone où le vent souffle, vers la gauche (vers la droite
-   * avec `flip`), `phase` (0 à 1) où il en est de son cycle au départ. */
+   * avec `flip`), `phase` (0 à 1) où il en est de son cycle au départ. Lagune : bernard-l'ermite (`hermit`) comme la
+   * tortue de vase, oursin roulant (`urchin`) comme le pingouin-luge, poisson-globe (`puffer`) comme l'écureuil à ressort,
+   * anémone claqueuse (`anemone`) comme le crabe-géode, sans marche ni élan. Marée montante (`tide`) : `x` bord gauche du
+   * bassin, `w` sa largeur, `y` son fond (le sable de la marée basse), `h` la hauteur de la marée haute au-dessus du fond,
+   * `period` son cycle (s), `phase` (0 à 1) où elle en est au départ ; son poteau est posé à gauche du bassin. */
   minX?: number;
   maxX?: number;
   /** Fragment : numéro 0 à 2. */
@@ -109,16 +114,16 @@ export type LevelData = {
   entities: EntityDef[];
   spawn: { x: number; y: number };
   /** Monde : forêt, grottes de cristal, village perché, îles-nuages, marais lunaire ou dunes chantantes en parallaxe, ou arène du gardien. */
-  theme: 'forest' | 'caves' | 'village' | 'clouds' | 'marsh' | 'dunes' | 'peaks' | 'arena';
+  theme: 'forest' | 'caves' | 'village' | 'clouds' | 'marsh' | 'dunes' | 'peaks' | 'lagoon' | 'arena';
   /** Zones sombres derrière le décor : tunnels et grottes. */
   shades: { x: number; y: number; w: number; h: number }[];
   /** Ambiance du chapitre (guide § 8.4), obtenue dans le moteur à partir du décor de jour : `dusk` = crépuscule. */
   mood?: 'dusk';
   /** Arène : le gardien à apaiser (Sylvandre si `kind` est absent). `royalcrab`, `roncemere`, `poupon` : les mini-gardiens du chapitre 2. */
-  boss?: { x: number; minX: number; maxX: number; groundY: number; kind?: 'sylvandre' | 'prismal' | 'brindacier' | 'royalcrab' | 'roncemere' | 'poupon' | 'nimbelis' | 'medusaqueen' | 'selunacre' | 'giantfrog' | 'givrelune' | 'ibex' | 'dunaroc' | 'scarab' };
+  boss?: { x: number; minX: number; maxX: number; groundY: number; kind?: 'sylvandre' | 'prismal' | 'brindacier' | 'royalcrab' | 'roncemere' | 'poupon' | 'nimbelis' | 'medusaqueen' | 'selunacre' | 'giantfrog' | 'givrelune' | 'ibex' | 'dunaroc' | 'scarab' | 'coralene' };
   /** Arène d'un autre monde que la forêt : son illustration, le décor de son monde, et un sol dessiné si
    *  l'illustration n'en montre pas. */
-  arena?: { bg: string; art: 'forest' | 'caves' | 'village' | 'clouds' | 'marsh' | 'dunes' | 'peaks'; ground?: boolean };
+  arena?: { bg: string; art: 'forest' | 'caves' | 'village' | 'clouds' | 'marsh' | 'dunes' | 'peaks' | 'lagoon'; ground?: boolean };
   /** Niveau d'entraînement : la consigne écrite tant que le panda est entre `x0` et `x1` (u). */
   lessons?: Lesson[];
   /** Parcours du robot de contrôle (guide § 10.11), écrit par les tronçons ; le jeu ne le lit jamais. */
@@ -146,7 +151,8 @@ export type LevelData = {
  */
 export type PlanStep = {
   do: 'go' | 'stop' | 'jump' | 'pulse' | 'open' | 'bounce' | 'rise';
-  x: number; to?: number; y?: number; t?: number; glide?: boolean; for?: 'crusher';
+  /** `for: 'tide'` (sur `stop`) : attendre que la marée du bassin qui suit commence à descendre. */
+  x: number; to?: number; y?: number; t?: number; glide?: boolean; for?: 'crusher' | 'tide';
   /** Saut sur une fleur élastique (ou une coquille) en `via` : le panda y rebondit, puis vise `to`. */
   via?: number;
   /** Détour facultatif (fragment) : sauté par le style « fonceur ». */

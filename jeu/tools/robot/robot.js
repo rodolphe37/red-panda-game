@@ -26,6 +26,10 @@ const KEYS = { left: 'ArrowLeft', right: 'ArrowRight', down: 'ArrowDown', jump: 
 const FOE_HALF = { roncebulle: 17, snail: 16, branchotin: 15, eclatillon: 15, crab: 17, shade: 14, top: 15, slug: 14, mole: 17, hog: 16, crow: 14, squirrel: 15, spider: 17, puppet: 16, beetle: 16, paperbird: 14, windbag: 16 };
 /** Ennemis qui vont et viennent sans s'arrêter devant le panda (vitesse en u/s) : on les saute quand ils viennent vers soi. */
 const PATROL = { roncebulle: 62, snail: 22, beetle: 80 };
+/** Marée de la lagune (même cycle que le jeu, `LevelScene`) : marée basse, montée, marée haute, descente (s). */
+const TIDE = [3.4, 1.2, 2.2, 1.4];
+/** Ce qui reste de la marée basse (s) au temps `t` de son cycle ; 0 si l'eau est déjà dans le bassin. */
+const tideCalm = t => { const c = TIDE.reduce((a, b) => a + b), u = ((t % c) + c) % c; return u < TIDE[0] ? TIDE[0] - u : u > c - 0.15 ? TIDE[0] + c - u : 0; };
 
 const scene = () => window.__level;
 const sleep = ms => new Promise(r => setTimeout(r, ms));
@@ -754,7 +758,15 @@ class Robot {
     switch (st.do) {
       case 'go': if (act(this.walk(st.x)) === 'done') next(); break;
       case 'stop':
-        if (act(this.walk(st.x)) === 'done') { if (this.holdAt(st.x)) next(); }
+        if (act(this.walk(st.x)) === 'done') {
+          // Bassin à marée : on n'y descend que si la marée basse dure le temps de le traverser et d'en remonter.
+          if (st.for === 'tide') {
+            const td = (L.tides ?? []).find(o => o.def.x > st.x - 10 && o.def.x < st.x + 160);
+            const need = td ? ((td.def.x + td.def.w - p.centerX) + 40) / SPEED + 1.1 + (this.delayed ? 0.07 : 0) : 0;
+            if (td && tideCalm(td.t) < need) { this.note = 'attend la marée basse'; this.holdAt(st.x); break; }
+          }
+          if (this.holdAt(st.x)) next();
+        }
         break;
       case 'pulse': {
         if (!this.lanternReady() && Math.abs(st.x - p.centerX) < 140) {
@@ -1233,7 +1245,7 @@ export async function run(opts = {}) {
   const L = scene();
   if (!L) throw new Error('Aucun niveau affiché');
   const kind = L.level.boss?.kind;
-  const robot = kind === 'roncemere' || kind === 'scarab' || kind === 'ibex' ? new RoncemereRobot(opts) : kind === 'poupon' ? new PouponRobot(opts) : kind === 'medusaqueen' ? new MedusaQueenRobot(opts) : kind === 'selunacre' || kind === 'dunaroc' || kind === 'givrelune' ? new SelunacreRobot(opts) : kind === 'giantfrog' ? new GiantFrogRobot(opts) : L.level.boss ? new ArenaRobot(opts) : new Robot(opts);
+  const robot = kind === 'roncemere' || kind === 'scarab' || kind === 'ibex' ? new RoncemereRobot(opts) : kind === 'poupon' ? new PouponRobot(opts) : kind === 'medusaqueen' ? new MedusaQueenRobot(opts) : kind === 'selunacre' || kind === 'dunaroc' || kind === 'givrelune' || kind === 'coralene' ? new SelunacreRobot(opts) : kind === 'giantfrog' ? new GiantFrogRobot(opts) : L.level.boss ? new ArenaRobot(opts) : new Robot(opts);
   const max = (opts.max ?? 420) / DT;
   // Le jeu en pause : seul le robot fait avancer la simulation, pas à pas, comme le ferait la boucle du jeu.
   L.paused = true;

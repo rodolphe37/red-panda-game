@@ -121,6 +121,66 @@ function hsvRetouch(data, sheet) {
   }
 }
 
+/**
+ * Corps d'un objet qui s'allume, case par case (`glow`) : 1 dans le corps, 0 dans le halo, entre les deux sur 2 px ; −1
+ * hors des cases `frames` (elles gardent le traitement ordinaire). Forme prise sur la case `ref` : pixels plus clairs que
+ * `level`, et tout ce que le fond (atteint depuis les bords de la case) n'atteint pas.
+ */
+function glowBody(img, grid, { ref, frames, level }) {
+  const { width: w, height: h, data } = img;
+  const cw = Math.floor(w / grid[0]);
+  const m = new Uint8Array(cw * h);
+  for (let y = 0; y < h; y++) for (let x = 0; x < cw; x++) {
+    const k = (y * w + ref * cw + x) * 4;
+    m[y * cw + x] = Math.max(data[k], data[k + 1], data[k + 2]) > level ? 1 : 0;
+  }
+  const shape = new Uint8Array(cw * h).fill(1), stack = [];
+  const push = i => { if (!m[i] && shape[i]) { shape[i] = 0; stack.push(i); } };
+  for (let x = 0; x < cw; x++) { push(x); push((h - 1) * cw + x); }
+  for (let y = 0; y < h; y++) { push(y * cw); push(y * cw + cw - 1); }
+  while (stack.length) {
+    const i = stack.pop(), x = i % cw, y = (i - x) / cw;
+    if (x > 0) push(i - 1); if (x < cw - 1) push(i + 1); if (y > 0) push(i - cw); if (y < h - 1) push(i + cw);
+  }
+  const soft = soften(shape, cw, h, 2);
+  const out = new Float32Array(w * h).fill(-1);
+  // Chaque case est recalée sur la forme : le décalage (jusqu'à 14 px de côté, 6 en hauteur) qui met le plus de pixels
+  // clairs de la case dans la forme. Le générateur ne dessine pas toujours l'objet au même endroit d'une case à l'autre.
+  const bright = (f, x, y) => { const k = (y * w + f * cw + x) * 4; return Math.max(data[k], data[k + 1], data[k + 2]) > 150; };
+  for (const f of frames) {
+    let best = -1, bx = 0, by = 0;
+    for (let dy = -6; dy <= 6; dy++) for (let dx = -14; dx <= 14; dx++) {
+      let n = 0;
+      for (let y = Math.max(0, dy); y < Math.min(h, h + dy); y += 2) for (let x = Math.max(0, dx); x < Math.min(cw, cw + dx); x += 2) {
+        if (shape[(y - dy) * cw + x - dx]) n += bright(f, x, y) ? 1 : 0;
+        else n -= bright(f, x, y) ? 1 : 0;
+      }
+      if (n > best) { best = n; bx = dx; by = dy; }
+    }
+    for (let y = 0; y < h; y++) for (let x = 0; x < cw && f * cw + x < w; x++) {
+      const sx = x - bx, sy = y - by;
+      out[y * w + f * cw + x] = sx >= 0 && sx < cw && sy >= 0 && sy < h ? soft[sy * cw + sx] : 0;
+    }
+  }
+  return out;
+}
+
+/** Masque adouci : moyenne sur un carré de 2 × `r` + 1 px (deux passes, en ligne puis en colonne), de 0 à 1. */
+function soften(mask, w, h, r) {
+  const a = new Float32Array(w * h), b = new Float32Array(w * h), n = 2 * r + 1;
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+    let t = 0;
+    for (let d = -r; d <= r; d++) t += mask[y * w + Math.min(w - 1, Math.max(0, x + d))];
+    a[y * w + x] = t / n;
+  }
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+    let t = 0;
+    for (let d = -r; d <= r; d++) t += a[Math.min(h - 1, Math.max(0, y + d)) * w + x];
+    b[y * w + x] = t / n;
+  }
+  return b;
+}
+
 async function sliceSheet(sheet) {
   const file = path.join(REF_DIR, sheet.src);
   const img = await loadRGBA(file, sheet.crop);
@@ -128,11 +188,19 @@ async function sliceSheet(sheet) {
   if (sheet.alphaFloor) for (let k = 3; k < img.data.length; k += 4) if (img.data[k] < sheet.alphaFloor) img.data[k] = 0;
   // Planche sur fond noir : l'opacité suit la luminosité (au-dessus de `floor`, multipliée par `gain`), et les couleurs
   // sont rendues à leur intensité (division par l'opacité). Gain fort pour un objet plein, environ 1,6 pour une lueur.
+  // `glow` { ref, frames, level, gain } : objet plein entouré d'un halo (plateformes lumineuses, qui s'allument de case en
+  // case sans bouger). La forme du corps est prise sur la case `ref`, presque sans halo (pixels plus clairs que `level`,
+  // trous bouchés), puis posée sur chaque case de `frames`, bord adouci sur 2 px : le corps y suit `gain`, le halo autour
+  // `glow.gain`, bien plus faible. Sinon la lueur orangée, peu claire sur le noir, devenait une ombre brune presque opaque
+  // (0.76.0). Un seuil sur la clarté ne suffit pas : le halo d'une case allumée est plus clair que le corps d'une éteinte.
   if (sheet.blackKey) {
-    const { gain, floor = 0 } = sheet.blackKey;
+    const { gain, floor = 0, glow } = sheet.blackKey;
+    const body = glow ? glowBody(img, sheet.grid, glow) : null;
     for (let k = 0; k < img.data.length; k += 4) {
       const mx = Math.max(img.data[k], img.data[k + 1], img.data[k + 2]);
-      const a = Math.max(0, Math.min(255, (mx - floor) * gain));
+      const t = body ? body[k >> 2] : -1;
+      const g = t < 0 ? gain : glow.gain + (gain - glow.gain) * t;
+      const a = Math.max(0, Math.min(255, (mx - floor) * g));
       if (a <= 0) { img.data[k + 3] = 0; continue; }
       for (let c = 0; c < 3; c++) img.data[k + c] = Math.min(255, Math.round(img.data[k + c] * 255 / Math.max(a, mx)));
       img.data[k + 3] = Math.round(a);
@@ -410,6 +478,13 @@ async function processImage(im) {
     const { from, width } = im.narrow, x0 = from === 'left' ? 0 : w - width, out = Buffer.alloc(width * h * 4);
     for (let y = 0; y < h; y++) data.copy(out, y * width * 4, (y * w + x0) * 4, (y * w + x0 + width) * 4);
     data = out; w = width;
+  }
+  // `flop` (0.76.0, lagune) : l'image retournée de gauche à droite. Le bout droit d'une plateforme fine est le bout gauche
+  // retourné quand le bout droit dessiné porte un objet (un coquillage posé dessus) qu'on ne peut pas effacer proprement.
+  if (im.flop) {
+    const out = Buffer.alloc(w * h * 4);
+    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) data.copy(out, (y * w + (w - 1 - x)) * 4, (y * w + x) * 4, (y * w + x) * 4 + 4);
+    data = out;
   }
   // `trim` (opacité) : l'image est resserrée sur son dessin, à `trimPad` px près (4 par défaut) : un portrait posé contre
   // une fenêtre la touche, sans bande vide entre les deux.

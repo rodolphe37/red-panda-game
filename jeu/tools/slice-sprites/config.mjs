@@ -415,8 +415,8 @@ SHEETS.push(
   { key: 'cv_secret', src: OB + 'W02-18_bloc-secret-grottes_3_v2.png', out: w2 + 'secret', cell: [208, 208], anchor: 'center', minArea: 20000, meta: {} },
   { key: 'vg_secret', src: OB + 'W03-18_bloc-secret-village_3_v2.png', out: w3 + 'secret', cell: [208, 208], anchor: 'center', minArea: 20000, meta: {} },
   { key: 'vg_breakable', src: OB + 'W03-18_bloc-cassable-village_9_v2_voile-a-couper.png', out: w3 + 'breakable', alphaFloor: 110, cell: [192, 192], anchor: 'center', minArea: 2000, meta: {} },
-  { key: 'cv_lumi_on', src: W2Q, out: w2 + 'lumi_on', crop: { left: 14, top: 225, width: 1750, height: 110 }, ...QUARTZ, meta: { fps: 12, loop: false } },
-  { key: 'cv_lumi_off', src: W2Q, out: w2 + 'lumi_off', crop: { left: 146, top: 549, width: 1485, height: 110 }, ...QUARTZ, grid: [4, 1], scale: 0.973, meta: { fps: 10, loop: false } },
+  { key: 'cv_lumi_on', src: W2Q, out: w2 + 'lumi_on', crop: { left: 14, top: 225, width: 1750, height: 110 }, ...QUARTZ, blackKey: { ...QUARTZ.blackKey, glow: { ref: 1, frames: [1, 2, 3, 4, 5], level: 60, gain: 1.4 } }, meta: { fps: 12, loop: false } },
+  { key: 'cv_lumi_off', src: W2Q, out: w2 + 'lumi_off', crop: { left: 146, top: 549, width: 1485, height: 110 }, ...QUARTZ, grid: [4, 1], scale: 0.973, blackKey: { ...QUARTZ.blackKey, glow: { ref: 2, frames: [0, 1, 2], level: 60, gain: 1.4 } }, meta: { fps: 10, loop: false } },
   // Voile du portail (FX30, sur fond noir) : 0–3 ouverture, 4–11 boucle. Dessiné blanc doré, passé en blanc à la découpe :
   // le jeu le teinte selon le monde.
   // Les images ne sont pas espacées de 362 px comme la planche le laisse croire, mais de 343 × 353 : recadrage pour que
@@ -678,8 +678,8 @@ SHEETS.push(
   sky({ key: 'cl_breakable', src: OB + 'W04-18_bloc-cassable-nuages_9_v2_voile-a-couper.png', out: w4 + 'breakable', alphaFloor: 60, cell: [192, 192], anchor: 'center', minArea: 400, meta: {} }),
   // Plateformes lumineuses (W04-07, fond noir) : 6 images d'allumage (pas de 271 px), 4 d'extinction dessinées 10 % plus
   // grandes (pas de 354 px), ramenées à la taille de la première ligne ; la dalle est au milieu de chaque case.
-  sky({ key: 'cl_lumi_on', src: CLQ, out: w4 + 'lumi_on', crop: { left: 25, top: 232, width: 1626, height: 130 }, ...CLOUDQ, meta: { fps: 12, loop: false } }),
-  sky({ key: 'cl_lumi_off', src: CLQ, out: w4 + 'lumi_off', crop: { left: 132, top: 565, width: 1416, height: 140 }, ...CLOUDQ, grid: [4, 1], scale: 1.1 * 228 / 252, meta: { fps: 10, loop: false } }),
+  sky({ key: 'cl_lumi_on', src: CLQ, out: w4 + 'lumi_on', crop: { left: 25, top: 232, width: 1626, height: 130 }, ...CLOUDQ, blackKey: { ...CLOUDQ.blackKey, glow: { ref: 1, frames: [1, 2, 3, 4, 5], level: 60, gain: 1.4 } }, meta: { fps: 12, loop: false } }),
+  sky({ key: 'cl_lumi_off', src: CLQ, out: w4 + 'lumi_off', crop: { left: 132, top: 565, width: 1416, height: 140 }, ...CLOUDQ, grid: [4, 1], scale: 1.1 * 228 / 252, blackKey: { ...CLOUDQ.blackKey, glow: { ref: 2, frames: [0, 1, 2], level: 60, gain: 1.4 } }, meta: { fps: 10, loop: false } }),
   sky({ key: 'cl_updraft', src: OB + 'O23_courant-ascendant_colonne_4_v2_fond-noir.png', out: w4 + 'updraft', cells: [[110, 0, 350, 724], [650, 0, 350, 724], [1192, 0, 350, 724], [1734, 0, 350, 724]], anchor: 'grid', cell: [175, 362], blackKey: { gain: 4, floor: 10 }, minArea: 6, alphaMin: 12, meta: { fps: 8, loop: true } }),
   // Souffle des aurores (FX22) : rubans lilas et vert pâle qui montent, s'élargissent, s'effacent.
   sky({ key: 'fx_aurora', src: OB + 'FX22_souffle-des-aurores_6_v2_fond-noir.png', out: w4 + 'aurora', grid: [6, 1], cellCut: true, feather: 6, blackKey: { gain: 1.6, floor: 6 }, anchor: 'grid', cell: [181, 362], minArea: 6, alphaMin: 12, meta: { fps: 10, loop: true } }),
@@ -847,8 +847,8 @@ SHEETS.push(
   marsh({ key: 'mr_breakable', src: OB + 'W05-18_bloc-cassable_9_v2.png', out: w5 + 'breakable', cell: [192, 192], anchor: 'center', minArea: 5000, scale: 0.46, recolor: MOSS, meta: {} }),
   // Plateformes lumineuses (W05-07, fond noir) : 6 images d'allumage (pas de 271 px), 4 d'extinction dessinées un peu plus
   // grandes (pas de 360 px), ramenées à la taille de la première ligne ; la dalle est au milieu de chaque case.
-  marsh({ key: 'mr_lumi_on', src: W5Q, out: w5 + 'lumi_on', crop: { left: 18, top: 270, width: 1628, height: 100 }, grid: [6, 1], cellCut: true, feather: 8, ...MARSHQ, meta: { fps: 12, loop: false } }),
-  marsh({ key: 'mr_lumi_off', src: W5Q, out: w5 + 'lumi_off', crop: { left: 117, top: 567, width: 1440, height: 100 }, grid: [4, 1], cellCut: true, feather: 8, ...MARSHQ, cell: [370, 112], scale: 1.1 * 236 / 255, meta: { fps: 10, loop: false } }),
+  marsh({ key: 'mr_lumi_on', src: W5Q, out: w5 + 'lumi_on', crop: { left: 18, top: 270, width: 1628, height: 100 }, grid: [6, 1], cellCut: true, feather: 8, ...MARSHQ, blackKey: { ...MARSHQ.blackKey, glow: { ref: 1, frames: [1, 2, 3, 4, 5], level: 60, gain: 1.4 } }, meta: { fps: 12, loop: false } }),
+  marsh({ key: 'mr_lumi_off', src: W5Q, out: w5 + 'lumi_off', crop: { left: 117, top: 567, width: 1440, height: 100 }, grid: [4, 1], cellCut: true, feather: 8, ...MARSHQ, cell: [370, 112], scale: 1.1 * 236 / 255, blackKey: { ...MARSHQ.blackKey, glow: { ref: 2, frames: [0, 1, 2], level: 60, gain: 1.4 } }, meta: { fps: 10, loop: false } }),
   // Lumière lunaire (FX23, fond noir) : un anneau qui s'élargit et s'efface. Le vert du générateur est passé au bleu
   // argenté de la lune.
   marsh({ key: 'fx_moon', src: OB + 'FX23_lumiere-lunaire_6_v3_fond-noir.png', out: w5 + 'moon', crop: { left: 0, top: 140, width: 2172, height: 444 }, grid: [6, 1], cellCut: true, feather: 6, blackKey: { gain: 1.6, floor: 6 }, anchor: 'grid', cell: [181, 222], scale: 0.5, minArea: 6, alphaMin: 12,
@@ -1013,8 +1013,8 @@ SHEETS.push(
   dunes({ key: 'du_breakable', src: OB + 'W06-18-1_bloc-cassable-dunes_9_v3.png', out: w6 + 'breakable', cell: [208, 208], anchor: 'center', minArea: 5000, alphaFloor: 40, scale: 0.47, meta: {} }),
   // Plateformes lumineuses (W06-07, fond noir) : 6 images d'allumage (pas de 270 px), 4 d'extinction dessinées 29 % plus
   // grandes (pas de 370 px), ramenées à la taille de la première ligne ; la dalle à la même hauteur dans les deux cases.
-  dunes({ key: 'du_lumi_on', src: W6Q, out: w6 + 'lumi_on', crop: { left: 25, top: 236, width: 1620, height: 116 }, grid: [6, 1], cellCut: true, feather: 8, blackKey: { gain: 4, floor: 8 }, anchor: 'grid', cell: [320, 128], scale: 1.1, minArea: 6, alphaMin: 12, meta: { fps: 12, loop: false } }),
-  dunes({ key: 'du_lumi_off', src: W6Q, out: w6 + 'lumi_off', crop: { left: 94, top: 574, width: 1480, height: 150 }, grid: [4, 1], cellCut: true, feather: 8, blackKey: { gain: 4, floor: 8 }, anchor: 'grid', cell: [320, 128], scale: 1.1 * 241 / 310, minArea: 6, alphaMin: 12, meta: { fps: 10, loop: false } }),
+  dunes({ key: 'du_lumi_on', src: W6Q, out: w6 + 'lumi_on', crop: { left: 25, top: 236, width: 1620, height: 116 }, grid: [6, 1], cellCut: true, feather: 8, blackKey: { gain: 4, floor: 8, glow: { ref: 1, frames: [1, 2, 3, 4, 5], level: 60, gain: 1.4 } }, anchor: 'grid', cell: [320, 128], scale: 1.1, minArea: 6, alphaMin: 12, meta: { fps: 12, loop: false } }),
+  dunes({ key: 'du_lumi_off', src: W6Q, out: w6 + 'lumi_off', crop: { left: 94, top: 574, width: 1480, height: 150 }, grid: [4, 1], cellCut: true, feather: 8, blackKey: { gain: 4, floor: 8, glow: { ref: 2, frames: [0, 1, 2], level: 70, gain: 1.4 } }, anchor: 'grid', cell: [320, 128], scale: 1.1 * 241 / 310, minArea: 6, alphaMin: 12, meta: { fps: 10, loop: false } }),
   // Écho des dunes (FX31, fond noir) : ligne 1, l'anneau turquoise qui s'élargit ; ligne 2, le sable qui monte en volute
   // jusqu'à la dalle.
   dunes({ key: 'fx_echo', src: W6E, out: w6 + 'echo', crop: { left: 20, top: 110, width: 1632, height: 290 }, grid: [6, 1], cellCut: true, feather: 6, blackKey: { gain: 1.6, floor: 6 }, anchor: 'grid', cell: [136, 145], scale: 0.5, minArea: 6, alphaMin: 12, meta: { fps: 14, loop: false } }),
@@ -1166,8 +1166,8 @@ SHEETS.push(
   peaks({ key: 'pk_breakable', src: OB + 'W07-18-1_bloc-cassable-cimes_9_v3.png', out: w7 + 'breakable', cell: [208, 208], anchor: 'center', minArea: 3000, alphaFloor: 40, scale: 0.47, meta: {} }),
   // Plateformes lumineuses (W07-07, fond noir) : 6 images d'allumage (pas de 272 px), 4 d'extinction dessinées environ
   // 30 % plus grandes (pas de 400 px), ramenées à la taille de la première ligne ; la dalle au même endroit dans les deux.
-  peaks({ key: 'pk_lumi_on', src: W7Q, out: w7 + 'lumi_on', crop: { left: 25, top: 250, width: 1632, height: 116 }, grid: [6, 1], cellCut: true, feather: 8, blackKey: { gain: 4, floor: 8 }, anchor: 'grid', cell: [320, 128], scale: 1.1, minArea: 6, alphaMin: 12, meta: { fps: 12, loop: false } }),
-  peaks({ key: 'pk_lumi_off', src: W7Q, out: w7 + 'lumi_off', crop: { left: 40, top: 578, width: 1600, height: 154 }, grid: [4, 1], cellCut: true, feather: 8, blackKey: { gain: 4, floor: 8 }, anchor: 'grid', cell: [336, 128], scale: 0.83, minArea: 6, alphaMin: 12, meta: { fps: 10, loop: false } }),
+  peaks({ key: 'pk_lumi_on', src: W7Q, out: w7 + 'lumi_on', crop: { left: 25, top: 250, width: 1632, height: 116 }, grid: [6, 1], cellCut: true, feather: 8, blackKey: { gain: 4, floor: 8, glow: { ref: 1, frames: [1, 2, 3, 4, 5], level: 60, gain: 1.4 } }, anchor: 'grid', cell: [320, 128], scale: 1.1, minArea: 6, alphaMin: 12, meta: { fps: 12, loop: false } }),
+  peaks({ key: 'pk_lumi_off', src: W7Q, out: w7 + 'lumi_off', crop: { left: 40, top: 578, width: 1600, height: 154 }, grid: [4, 1], cellCut: true, feather: 8, blackKey: { gain: 4, floor: 8, glow: { ref: 2, frames: [0, 1, 2], level: 60, gain: 1.4 } }, anchor: 'grid', cell: [336, 128], scale: 0.83, minArea: 6, alphaMin: 12, meta: { fps: 10, loop: false } }),
   // Chaleur de lanterne (FX32, fond noir) : ligne 1, l'anneau ambré qui s'élargit ; ligne 2, le bloc de glace qui fond en
   // flaque et en vapeur (les murs de glace que la chaleur fait fondre).
   peaks({ key: 'fx_heat', src: W7H, out: w7 + 'heat', crop: { left: 0, top: 60, width: 1393, height: 390 }, grid: [5, 1], cellCut: true, feather: 6, blackKey: { gain: 1.6, floor: 6 }, anchor: 'grid', cell: [140, 196], scale: 0.5, minArea: 6, alphaMin: 12, meta: { fps: 14, loop: false } }),
@@ -1242,4 +1242,130 @@ IMAGES.push(
   { key: 'givre_portrait', src: EN + 'G07-J_givrelune_portrait_1_v3.png', trim: 40, alphaFloor: 40, height: 420, pack: 'dom', out: 'shared/ui/givre_portrait' },
   { key: 'mg19_portrait', src: EN + 'MG19-J_bouquetin-glace_portrait_1_v3.png', trim: 40, alphaFloor: 40, height: 420, pack: 'dom', out: 'shared/ui/mg19_portrait' },
   { key: 'bg_arena_w07', src: OB + 'W07-15_arene-givrelune_v3.png', height: 1080, jpg: true, pack: 'boss7', out: 'worlds/w07/bg_arena' },
+);
+
+// ── Monde 8 : lagune des coraux, chapitre 1 (W08-01 à W08-10, guide § 12.46). Tout est dans le lot `w08`, chargé à
+// l'entrée des niveaux du monde ; Corallène (G08) dans le lot `boss8`. Sable crème sur roche de corail orangé, lagune
+// turquoise ; le pourpre ne marque que les dangers (oursins, marée montante), l'ambre que la lumière de la lanterne.
+const W8T = OB + 'W08-01_terrain-lagune-corail_6_v3.png';
+const W8P = OB + 'W08-02_plateformes-architecture-lagune_12_v3.png';
+const W8M = OB + 'W08-06_mecanismes-lagune_16_v3.png';
+const W8Q = OB + 'W08-07_plateforme-lumineuse-lagune_10_v3_fond-noir.png';
+const W8D = OB + 'P27-P29_courant-oursins-maree_11_v3.png';
+const W8B = OB + 'FX33_bulle-air_12_v3_fond-noir.png';
+const EN29A = EN + 'EN29-A_bernard-ermite_concept_10_v3.png', EN29B = EN + 'EN29-B_bernard-ermite_marche-cachette_6_v3.png';
+const EN30A = EN + 'EN30-A_oursin-roulant_concept_10_v3.png', EN30B = EN + 'EN30-B_oursin-roulant_roulade_8_v3.png';
+const EN31A = EN + 'EN31-A_poisson-globe_concept_10_v3.png', EN31B = EN + 'EN31-B_poisson-globe_gonflement_6_v3.png';
+const EN32A = EN + 'EN32-A_anemone-claquante_concept_10_v3.png', EN32B = EN + 'EN32-B_anemone-claquante_alerte-claque_6_v3.png';
+const w8 = 'worlds/w08/';
+const lagoon = (sheet) => ({ ...sheet, pack: 'w08' });
+/** Ennemi de la lagune : planches A (attente 2–5, apaisement 6–9) et B, dans une case au repère des pieds de l'ennemi
+ *  qui a le même comportement. */
+const coral = (name, a, b, cell, groundY, scaleA, scaleB, extraB = {}) => {
+  const base = { cell, anchor: 'feet', groundY, minArea: 8000, alphaFloor: 40 };
+  const out = k => 'characters/enemies/' + name + '_' + k;
+  return [
+    { key: name + '_idle', src: a, out: out('idle'), pick: [2, 3, 4, 5], scale: scaleA, meta: { fps: 6, loop: true }, ...base },
+    { key: name + '_shelter', src: a, out: out('shelter'), pick: [6, 7, 8, 9], scale: scaleA, meta: { fps: 8, loop: false }, ...base },
+    { key: name + '_move', src: b, out: out('move'), scale: scaleB, meta: { fps: 10, loop: true }, ...base, ...extraB },
+  ].map(lagoon);
+};
+SHEETS.push(
+  // Ennemis. Bernard-l'ermite (EN29) = tortue de vase (il marche, rentre dans sa coquille, qui fait rebondir) : B seule,
+  // 0–2 marche, 3 il s'arrête, 4 yeux seuls, 5 coquille vide ; la coquille fermée a la hauteur de celle de l'escargot.
+  // Oursin roulant (EN30) = pingouin-luge (il se met en boule et roule droit devant) : B, huit huitièmes de tour calés sur
+  // le milieu de la boule (`mass`). Poisson-globe (EN31) = écureuil à ressort (il flotte au ras du sable, se gonfle et
+  // bondit trois fois) : B 0 normal, 1–3 il gonfle, 4 il dégonfle, 5 un peu étourdi. Anémone claqueuse (EN32) = crabe-
+  // géode sans marche ni élan (elle tremble, se referme en bouton, se rouvre) : B 0 ouverte, 1–2 elle tremble, 3–4 bouton
+  // fermé, 5 elle se rouvre.
+  lagoon({ key: 'hermit', src: EN29B, out: 'characters/enemies/hermit', cell: [220, 160], anchor: 'feet', groundY: 154, minArea: 8000, alphaFloor: 40, scale: 0.44, meta: { fps: 8, loop: false } }),
+  lagoon({ key: 'hermit_idle', src: EN29A, out: 'characters/enemies/hermit_idle', pick: [2, 3, 4, 5], cell: [220, 160], anchor: 'feet', groundY: 154, minArea: 8000, alphaFloor: 40, scale: 0.5, meta: { fps: 6, loop: true } }),
+  ...coral('urchin', EN30A, EN30B, [330, 280], 271, 0.5, 0.42, { anchor: 'mass', dy: 54 }),
+  ...coral('puffer', EN31A, EN31B, [380, 310], 290, 0.55, 0.5),
+  ...coral('anemone', EN32A, EN32B, [300, 280], 272, 0.62, 0.45),
+  // Décor : grands éléments (palmier, corail-éventail, corail-cerveau, barque échouée, rocher aux oursins verts, algues),
+  // petits (coquillage, conque, deux algues, corail, corail turquoise, filet, ancre, seau, petit crabe), architecture
+  // (arche, corail-arbre, épave, phare, pilier de coquilles, grotte), avant-plan.
+  lagoon({ key: 'lg_big', src: OB + 'W08-03_grands-elements-decor-lagune_6_v3.png', out: w8 + 'big', cell: [480, 560], anchor: 'feet', groundY: 552, minArea: 8000, alphaFloor: 40, scale: 1, meta: {} }),
+  lagoon({ key: 'lg_item', src: OB + 'W08-04_petits-elements-decor-lagune_10_v3.png', out: w8 + 'item', cell: [320, 320], anchor: 'feet', groundY: 316, minArea: 8000, alphaFloor: 40, scale: 0.66, meta: {} }),
+  lagoon({ key: 'lg_arch', src: W8P, out: w8 + 'arch', pick: [6, 7, 8, 9, 10, 11], cell: [360, 310], anchor: 'feet', groundY: 304, minArea: 8000, alphaFloor: 40, scale: 0.95, meta: {} }),
+  // Plateformes qui font la navette (W08-02, ligne 1 : roche de corail courte, dalle de sable, long récif), calées sur
+  // leur dessus.
+  lagoon({ key: 'lg_plat', src: W8P, out: w8 + 'plat', pick: [0, 1, 2], cell: [260, 100], padX: 4, anchor: 'top', topY: 4, minArea: 8000, alphaFloor: 40, scale: 0.655, meta: {} }),
+  lagoon({ key: 'lg_fg', src: OB + 'W08-14_avant-plan-lagune_5_v3.png', out: w8 + 'fg', cell: [500, 450], anchor: 'center', minArea: 8000, alphaFloor: 40, scale: 0.6, meta: {} }),
+  // Mécanismes (W08-06), chaque ligne découpée par cases (le même objet au même endroit) : bulle porteuse (0 elle naît,
+  // 1 à demi, 2 pleine, 3 elle éclate en gouttes) ; coquillage-souffleur (0 fermé, 1 il s'ouvre, 2 grand ouvert, 3 grand
+  // ouvert, des bulles qui montent) ; poteau de marée (0 sec, 1 à 3 l'eau monte d'un anneau à l'autre).
+  lagoon({ key: 'lg_bubble', src: W8M, out: w8 + 'bubble', cells: [[0, 20, 310, 310], [310, 20, 310, 310], [620, 20, 310, 310], [930, 20, 310, 310]], anchor: 'grid', cell: [186, 186], scale: 0.6, alphaFloor: 40, minArea: 6, meta: { fps: 8, loop: false } }),
+  lagoon({ key: 'lg_shell', src: W8M, out: w8 + 'shell', cells: [[40, 330, 300, 290], [350, 330, 300, 290], [640, 330, 300, 290], [945, 330, 300, 290]], anchor: 'grid', cell: [180, 174], scale: 0.6, alphaFloor: 40, minArea: 6, meta: { fps: 6, loop: false } }),
+  lagoon({ key: 'lg_post', src: W8M, out: w8 + 'post', cells: [[60, 880, 250, 340], [360, 880, 250, 340], [660, 880, 250, 340], [960, 880, 250, 340]], anchor: 'grid', cell: [200, 272], scale: 0.8, alphaFloor: 40, minArea: 6, meta: {} }),
+  // Corail à rallumer (O29) : 0 terne et gris, 1 il reprend ses couleurs par la base, 2 éclatant. Les relais de la lagune
+  // (la lanterne le rallume) et les trois coraux de l'arène de Corallène.
+  lagoon({ key: 'lg_coral', src: OB + 'O29_corail-a-rallumer_3_v3.png', out: w8 + 'coral', cells: [[20, 20, 700, 640], [740, 20, 700, 640], [1460, 20, 700, 640]], anchor: 'grid', cell: [300, 274], scale: 0.42, alphaFloor: 40, minArea: 6, meta: {} }),
+  // Rochers aux oursins (P28, ligne 2) : le petit rocher à deux oursins, les pointes du monde.
+  lagoon({ key: 'lg_spike', src: W8D, out: w8 + 'spike', crop: { left: 0, top: 330, width: 1672, height: 280 }, pick: [0], cell: [240, 200], anchor: 'feet', groundY: 194, minArea: 20000, alphaFloor: 40, scale: 0.55, meta: {} }),
+  // Blocs propres à la lagune (W08-18) : passage secret (0 normal, 1 fissures ambre, 2 ouvert) et bloc cassable (0 intact,
+  // 1 fissuré, 2 éboulé ; 3–8 débris).
+  lagoon({ key: 'lg_secret', src: OB + 'W08-18_bloc-secret-lagune_3_v3.png', out: w8 + 'secret', cell: [208, 208], anchor: 'center', minArea: 20000, alphaFloor: 40, scale: 192 / 506, meta: {} }),
+  lagoon({ key: 'lg_breakable', src: OB + 'W08-18_bloc-cassable-lagune_9_v3.png', out: w8 + 'breakable', cell: [208, 208], anchor: 'center', minArea: 3000, alphaFloor: 40, scale: 0.472, meta: {} }),
+  // Plateformes lumineuses (W08-07, fond noir) : 6 images d'allumage, 4 d'extinction dessinées environ 30 % plus grandes,
+  // ramenées à la taille de la première ligne.
+  lagoon({ key: 'lg_lumi_on', src: W8Q, out: w8 + 'lumi_on', crop: { left: 20, top: 215, width: 1632, height: 110 }, grid: [6, 1], cellCut: true, feather: 8, blackKey: { gain: 4, floor: 8, glow: { ref: 1, frames: [1, 2, 3, 4, 5], level: 60, gain: 1.4 } }, anchor: 'grid', cell: [320, 128], scale: 1.1, minArea: 6, alphaMin: 12, meta: { fps: 12, loop: false } }),
+  lagoon({ key: 'lg_lumi_off', src: W8Q, out: w8 + 'lumi_off', crop: { left: 60, top: 570, width: 1540, height: 135 }, grid: [4, 1], cellCut: true, feather: 8, blackKey: { gain: 4, floor: 8, glow: { ref: 2, frames: [0, 1, 2], level: 60, gain: 1.4 } }, anchor: 'grid', cell: [336, 128], scale: 0.85, minArea: 6, alphaMin: 12, meta: { fps: 10, loop: false } }),
+  // Bulle d'air (FX33, fond noir) : elle se forme, flotte (une boucle douce), éclate en gouttes ; le pouvoir de W08-04, le
+  // panda enfermé dedans.
+  lagoon({ key: 'fx_airform', src: W8B, out: w8 + 'airform', crop: { left: 0, top: 45, width: 1672, height: 260 }, grid: [4, 1], cellCut: true, feather: 6, blackKey: { gain: 2, floor: 6 }, anchor: 'grid', cell: [256, 256], scale: 0.6, minArea: 6, alphaMin: 12, meta: { fps: 14, loop: false } }),
+  lagoon({ key: 'fx_airfloat', src: W8B, out: w8 + 'airfloat', crop: { left: 0, top: 320, width: 1672, height: 290 }, grid: [4, 1], cellCut: true, feather: 6, blackKey: { gain: 2, floor: 6 }, anchor: 'grid', cell: [256, 256], scale: 0.6, minArea: 6, alphaMin: 12, meta: { fps: 5, loop: true } }),
+  lagoon({ key: 'fx_airpop', src: W8B, out: w8 + 'airpop', crop: { left: 0, top: 610, width: 1672, height: 300 }, grid: [4, 1], cellCut: true, feather: 6, blackKey: { gain: 2, floor: 6 }, anchor: 'grid', cell: [256, 256], scale: 0.6, minArea: 6, alphaMin: 12, meta: { fps: 14, loop: false } }),
+);
+IMAGES.push(
+  // Sol de la lagune : sable crème festonné sur roche de corail orangé. Bande prise dans la pièce de gauche de la ligne 1
+  // (entre son algue et le bout coupé, sans coquillage), fondue en bas dans la roche du remplissage ; embouts arrondis des
+  // pièces gauche et droite ; remplissage dans le bloc carré (dessin 4), flancs pris sur ses bords.
+  { key: 'lg_ground_top', src: W8T, crop: { left: 340, top: 196, width: 146, height: 150 }, alphaFloor: 40, fadeBottom: 0.2, tileX: 0.15, height: 96, out: w8 + 'ground_top', pack: 'w08' },
+  { key: 'lg_ground_fill', src: W8T, crop: { left: 112, top: 552, width: 312, height: 312 }, tileX: 0.2, tileY: 0.2, height: 192, out: w8 + 'ground_fill', pack: 'w08' },
+  { key: 'lg_ground_cap_l', src: W8T, crop: { left: 66, top: 196, width: 150, height: 206 }, alphaFloor: 40, fadeInner: { side: 'right', width: 0.3 }, height: 132, out: w8 + 'ground_cap_l', pack: 'w08' },
+  { key: 'lg_ground_cap_r', src: W8T, crop: { left: 1316, top: 196, width: 150, height: 206 }, alphaFloor: 40, fadeInner: { side: 'left', width: 0.3 }, height: 132, out: w8 + 'ground_cap_r', pack: 'w08' },
+  { key: 'lg_ground_side_l', src: W8T, crop: { left: 98, top: 560, width: 110, height: 300 }, narrow: { from: 'left', width: 70 }, alphaFloor: 40, fadeInner: { side: 'right', width: 0.45 }, tileY: 0.25, height: 144, out: w8 + 'ground_side_l', pack: 'w08' },
+  { key: 'lg_ground_side_r', src: W8T, crop: { left: 324, top: 560, width: 112, height: 300 }, narrow: { from: 'right', width: 70 }, alphaFloor: 40, fadeInner: { side: 'left', width: 0.45 }, tileY: 0.25, height: 144, out: w8 + 'ground_side_r', pack: 'w08' },
+  { key: 'lg_ground_under', src: W8T, crop: { left: 150, top: 826, width: 130, height: 48 }, alphaFloor: 40, tileX: 0.15, height: 30, out: w8 + 'ground_under', pack: 'w08' },
+  // Plateforme fine : la dalle de sable (W08-02, pièce 2). Son bout droit porte un coquillage : c'est le bout gauche
+  // retourné (`flop`).
+  { key: 'lg_plank_mid', src: W8P, crop: { left: 336, top: 244, width: 84, height: 100 }, alphaFloor: 40, height: 50, out: w8 + 'plank_mid', pack: 'w08' },
+  { key: 'lg_plank_l', src: W8P, crop: { left: 268, top: 244, width: 64, height: 100 }, alphaFloor: 40, height: 50, out: w8 + 'plank_l', pack: 'w08' },
+  { key: 'lg_plank_r', src: W8P, crop: { left: 268, top: 244, width: 64, height: 100 }, flop: true, alphaFloor: 40, height: 50, out: w8 + 'plank_r', pack: 'w08' },
+  // Eau de la lagune (W08-06, ligne 3, dessin 9) : la crête de la vague et le corps aux reflets, répétables.
+  { key: 'lg_water_top', src: W8M, crop: { left: 44, top: 706, width: 262, height: 58 }, alphaFloor: 40, tileX: 0.12, height: 44, out: w8 + 'water_top', pack: 'w08' },
+  { key: 'lg_water_body', src: W8M, crop: { left: 60, top: 768, width: 230, height: 38 }, tileX: 0.2, tileY: 0.3, height: 64, out: w8 + 'water_body', pack: 'w08' },
+  // Courant marin (P27, ligne 1, dessin 1) : bande turquoise aux traînées en flèches, répétée sur la zone du courant ; le
+  // jeu la fait défiler. Marée montante (P29, ligne 3, dessin 8) : crête pourpre, répétée sur la largeur de la marée.
+  { key: 'lg_current', src: W8D, crop: { left: 48, top: 146, width: 352, height: 128 }, alphaFloor: 40, tileX: 0.12, height: 60, out: w8 + 'current', pack: 'w08' },
+  { key: 'lg_tide_top', src: W8D, crop: { left: 48, top: 688, width: 356, height: 112 }, alphaFloor: 40, tileX: 0.12, height: 72, out: w8 + 'tide_top', pack: 'w08' },
+  { key: 'lg_portal_frame', src: OB + 'W08-12_portail-lagune_v3.png', height: 360, out: w8 + 'portal_frame', pack: 'w08' },
+  { key: 'lg_bg_sky', src: OB + 'W08-13_parallaxe-couche1-ciel-mer_v3.png', tileX: 0.15, height: 1080, jpg: true, out: w8 + 'bg_sky', pack: 'w08' },
+  { key: 'lg_bg_far', src: OB + 'W08-13_parallaxe-couche2-lointain_v3.png', tileX: 0.12, height: 1080, out: w8 + 'bg_far', pack: 'w08' },
+  { key: 'lg_bg_midfar', src: OB + 'W08-13_parallaxe-couche3-intermediaire_v3.png', alphaFloor: 40, tileX: 0.12, height: 1080, out: w8 + 'bg_midfar', pack: 'w08' },
+  { key: 'lg_bg_midnear', src: OB + 'W08-13_parallaxe-couche4-proche_v3.png', tileX: 0.12, height: 1080, out: w8 + 'bg_midnear', pack: 'w08' },
+);
+
+// Corallène (G08), gardienne de la lagune, lot `boss8` : un hippocampe qui flotte debout, chaque planche calée sur le
+// bout de sa queue, à l'échelle de l'attente (B, ≈ 410 px de haut) ; nage (C) dessinée 1,36 fois plus petite.
+// Portrait (J) pour la fin et le carnet.
+const coralene = (key, src, scale, fps, loop = false) => ({
+  key, src: EN + src, out: 'characters/guardians/' + key, cell: [440, 500], anchor: 'feet', groundY: 490,
+  minArea: 20000, alphaFloor: 40, scale, pack: 'boss8', meta: { fps, loop },
+});
+SHEETS.push(
+  coralene('coral_idle', 'G08-B_corallene_attente_6_v3.png', 0.7, 6, true),
+  coralene('coral_swim', 'G08-C_corallene_nage_8_v3.png', 0.7 * 1.36, 10, true),
+  coralene('coral_warn', 'G08-D_corallene_avertissement_4_v3.png', 0.7, 6),
+  coralene('coral_bubbles', 'G08-E_corallene_attaque1-bulles_6_v3.png', 0.7, 9),
+  coralene('coral_tide', 'G08-F_corallene_attaque2-maree_6_v3.png', 0.7, 8),
+  coralene('coral_spin', 'G08-G_corallene_attaque3-courant_6_v3.png', 0.7, 9),
+  coralene('coral_recover', 'G08-H_corallene_recuperation_4_v3.png', 0.7, 5),
+  coralene('coral_appease', 'G08-I_corallene_apaisement_6_v3.png', 0.7, 5),
+);
+IMAGES.push(
+  { key: 'coral_portrait', src: EN + 'G08-J_corallene_portrait_v3.png', trim: 40, alphaFloor: 40, height: 420, pack: 'dom', out: 'shared/ui/coral_portrait' },
+  { key: 'bg_arena_w08', src: OB + 'W08-15_arene-corallene_fond_v3.png', height: 1080, jpg: true, pack: 'boss8', out: 'worlds/w08/bg_arena' },
 );

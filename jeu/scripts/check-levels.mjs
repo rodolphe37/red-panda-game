@@ -17,7 +17,9 @@
 // - un cloporte-tonnelet au moins dans chaque niveau du village hors gardiens (0.70.0 : W03-19 allongé n'en avait plus) ;
 // - chaque caisse se pousse : d'un côté au moins, le panda tient sur le sol contre elle (0.71.1, W03-06) ;
 // - aucun coffre, balise, levier ni caisse du village devant une cabane du décor (0.71.1 : bois sur bois, le coffre de
-//   W03-05 et des balises disparaissaient).
+//   W03-05 et des balises disparaissaient) ;
+// - chaque arène a son nom et son portrait d'écran de fin (`game/guardians.ts`) : le gardien de son monde au chapitre 1, son
+//   mini-gardien au chapitre 2, et ce portrait existe dans les images (0.76.0 : la fin de W07-10 montrait Sylvandre).
 // Les fichiers TypeScript des niveaux sont chargés par Vite, comme dans le jeu.
 import { createServer } from 'vite';
 
@@ -45,6 +47,10 @@ try {
   const { houseHides, HOUSE_FREE } = await vite.ssrLoadModule('/src/game/level/houses.ts');
   const { POWERS } = await vite.ssrLoadModule('/src/game/powers.ts');
   const { MIN_GAP, EACH_GAP, EXIT_GAP } = await vite.ssrLoadModule('/src/game/level/checkpoints.ts');
+  const { GUARDIANS, MINI_GUARDIANS } = await vite.ssrLoadModule('/src/game/guardians.ts');
+  const { readFileSync } = await import('node:fs');
+  const images = JSON.parse(readFileSync('public/assets/manifest.json', 'utf8'));
+  const known = new Set(Object.values(images).flatMap(v => (v && typeof v === 'object' ? Object.keys(v) : [])));
   /** Objets à pouvoir trouvés dans les niveaux : identifiant → niveaux qui le cachent. */
   const placed = new Map(POWERS.map(p => [p.id, []]));
   /** Parcours relevés : niveau → suites d'épreuves contiguës (coupées par les parties faites main). */
@@ -64,6 +70,11 @@ try {
       };
       if (code(lv.spawn.x, lv.spawn.y - 10) === SOLID) problems.push('le panda part dans le sol');
       if (lv.theme !== 'arena' && !lv.entities.some(e => e.type === 'exit')) problems.push('pas de portail');
+      if (info.guardian) {
+        const g = (info.chapter ?? 1) >= 2 ? MINI_GUARDIANS[info.id] : GUARDIANS[info.world];
+        if (!g) problems.push(`arène sans nom ni portrait d'écran de fin (game/guardians.ts)`);
+        else if (!known.has(g.portrait)) problems.push(`portrait ${g.portrait} absent des images`);
+      }
       for (const e of lv.entities) {
         if (e.type === 'power') {
           if (!placed.has(e.power)) problems.push(`objet à pouvoir inconnu : ${e.power}`);
