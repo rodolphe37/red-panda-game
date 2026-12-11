@@ -322,9 +322,9 @@
   },
   "w07": {
    "file": "assets/audio/music/w07.m4a",
-   "seconds": 113.5,
-   "bytes": 1627674,
-   "source": "musique/au02_w02_sparkly.wav"
+   "seconds": 101.1,
+   "bytes": 1452880,
+   "source": "musique/au01_menu_alt_music-box.mp3"
   },
   "w07_dusk": {
    "file": "assets/audio/music/w07_dusk.m4a",

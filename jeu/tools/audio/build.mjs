@@ -84,11 +84,15 @@ export const MUSIC = {
   // (volume qui ne varie que de 0,7 dB) : écarté.
   music_w06: 'musique/au02_w01_alt_gently-jolly.wav',
   music_w06_dusk: 'musique/au15_zen_verdant-zen.wav',
-  // Cimes de givre : les deux morceaux cristallins des grottes, « Sparkly » au chapitre 1 et « Lac water » au crépuscule.
-  // Le dossier n'a plus de morceau neuf : la boîte à musique, le seul libre, est sous licence non commerciale (§ 14.20.1).
-  music_w07: 'musique/au02_w02_sparkly.wav',
+  // Cimes de givre : « Nostalgic music box » de megumi-ryu au chapitre 1 (licence non commerciale : le jeu est gratuit,
+  // sans publicité ni achat, § 14.20.1 ; crédit dans Réglages), « Lac water », le morceau cristallin du soir des grottes,
+  // au crépuscule (le dossier n'a plus d'autre morceau neuf).
+  music_w07: 'musique/au01_menu_alt_music-box.mp3',
   music_w07_dusk: 'musique/au02_w02_lac_water.wav',
 };
+
+/** Musiques coupées avant leur fin (s) : la boîte à musique finit sur 3,3 s de silence, qui s'entendraient à chaque boucle. */
+const CUT = { music_w07: 101.1 };
 
 const ff = (args) => spawnSync('ffmpeg', ['-hide_banner', '-nostdin', ...args], { encoding: 'utf8' });
 
@@ -105,7 +109,7 @@ function encode(id, rel, music) {
   const out = path.join(OUT, music ? 'music' : 'sfx', id.replace(/^music_/, '') + '.m4a');
   mkdirSync(path.dirname(out), { recursive: true });
   const filter = music ? 'loudnorm=I=-18:TP=-1.5:LRA=11' : `volume=${(-3 - peak(src)).toFixed(1)}dB`;
-  const args = ['-y', '-i', src, '-vn', '-af', filter, '-ar', '44100', '-ac', music ? '2' : '1',
+  const args = ['-y', '-i', src, ...(CUT[id] ? ['-t', String(CUT[id])] : []), '-vn', '-af', filter, '-ar', '44100', '-ac', music ? '2' : '1',
     '-c:a', 'aac', '-b:a', music ? '112k' : '72k', '-movflags', '+faststart', out];
   const r = ff(args);
   if (r.status !== 0) throw new Error(`ffmpeg a échoué pour « ${id} »\n` + r.stderr.slice(-600));

@@ -38,7 +38,7 @@ const WORLD: Record<number, WorldText> = {
   7: {
     title: 'Le jour se lève sur les cimes…', dusk: 'Le couchant rosit les cimes de givre…',
     build: 'Les pentes de neige se dessinent, les lacs gèlent sous le vent des sommets…',
-    music: 'Les cimes accordent leur chant de cristal…', guardian: 'Givrelune', mini: 'le bouquetin de glace',
+    music: 'Les cimes remontent leur boîte à musique…', guardian: 'Givrelune', mini: 'le bouquetin de glace',
   },
 };
 
