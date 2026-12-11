@@ -3,7 +3,8 @@
 // allumés par la lanterne, mettent les poulies en marche.
 // Déroulé : levier sur une planche trop haute → poulie → balise, deux relais pour la seconde poulie → plancher
 // du sommet (balise), plané vers la planche du fragment 1, échelle → levier haut perché, nacelle → balise, deux
-// relais pour la dernière poulie → plancher haut (coffre du fragment 2), plané vers la planche du fragment 3 → portail.
+// relais pour la dernière poulie → plancher haut (coffre du fragment 2), plané vers la planche du fragment 3 (ou, d'en bas,
+// rebond sur l'escargot) → portail.
 import { LevelBuilder } from './builder';
 import { balise, ballotins, grenier, lumis, nacelle as nacelleTroncon, oiseaux, pontsCordes, poupons, scarabees } from './chunks/village';
 import { lengthen } from './chunks/kit';
@@ -79,6 +80,9 @@ export function buildW0304() {
   deck(110, 131, 9);
   b.add('checkpoint', 112 * TILE, top(9));
   b.fireflies(118, 121, top(9) - 30);
+  // Sous la planche du fragment 3, un escargot (0.67.0, idée du joueur) : sauter sur son dos le fait rentrer dans sa
+  // coquille, qui renvoie le panda assez haut pour atteindre la planche. Second chemin, pour qui a manqué le plané.
+  b.add('snail', 121.5 * TILE, top(9), { minX: 120.5 * TILE, maxX: 122.5 * TILE });
   b.add('exit', 127.5 * TILE, top(9));
 
   for (const [col, frame, scale] of [[8, 1, 0.8], [30, 4, 0.7], [64, 2, 0.75], [94, 3, 0.7], [120, 0, 0.7]] as const) {
@@ -89,6 +93,7 @@ export function buildW0304() {
   // niveau d'origine (ou à son début), qui glisse intacte vers la droite. Le robot joue chaque passage.
   return lengthen(b.build(), [
     [62, [[poupons], [balise], [ballotins], [lumis], [balise], [grenier, { plain: true }], [balise]]],
-    [121, [[oiseaux], [balise], [pontsCordes, { n: 2 }], [scarabees, { n: 2 }], [balise], [nacelleTroncon], [balise]]],
+    // Après la planche du fragment 3 (posé en 121 jusqu'à la 0.66.4, il la séparait du plancher haut d'où l'on plane).
+    [125, [[oiseaux], [balise], [pontsCordes, { n: 2 }], [scarabees, { n: 2 }], [balise], [nacelleTroncon], [balise]]],
   ], 3047);
 }

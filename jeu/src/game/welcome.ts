@@ -34,7 +34,7 @@ export const useWelcomeOpen = () => useSyncExternalStore(l => { listeners.add(l)
 
 /** Rouvrir l'accueil depuis les réglages (« Revoir l'accueil »), au début. */
 export function reopenWelcome() {
-  write('hello');
+  write('start');
   open = true;
   notify();
 }

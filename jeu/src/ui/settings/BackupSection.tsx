@@ -1,10 +1,11 @@
 import { useEffect, useRef, useState } from 'react';
 import { serverAvailable } from '../../game/api';
-import { disableCloud, enableCloud, exportFile, getCloud, importFile, restoreWithCode, syncCloud, type CloudConfig } from '../../game/cloud';
+import { disableCloud, enableCloud, exportFile, getCloud, importFile, syncCloud, type CloudConfig } from '../../game/cloud';
 import { getSave, replaceSave } from '../../game/save';
 import { ConflictDialog } from '../ConflictDialog';
 import { Dialog, Notice, Section } from '../Controls';
 import { RecoveryCard } from '../RecoveryCard';
+import { RestoreForm } from './RestoreForm';
 
 type Pending =
   | { kind: 'import'; file: File }
@@ -24,7 +25,6 @@ export function BackupSection({ toast }: { toast: (text: string) => void }) {
   const [busy, setBusy] = useState(false);
   const [dialog, setDialog] = useState<Pending>(null);
   const [showCode, setShowCode] = useState(false);
-  const [input, setInput] = useState('');
   const fileRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
@@ -91,6 +91,8 @@ export function BackupSection({ toast }: { toast: (text: string) => void }) {
                   return result.status === 'sent' ? 'Sauvegarde envoyée.' : 'Tout est déjà à jour.';
                 })}
               >Synchroniser</button>
+              {/* Le code d'un autre appareil : sa progression remplace celle d'ici, et ce code devient celui d'ici. */}
+              <button type="button" className="small" disabled={busy} onClick={() => setDialog({ kind: 'restore' })}>J’entre un autre code</button>
             </div>
             <button type="button" className="link" disabled={busy} onClick={() => setDialog({ kind: 'disable' })}>Désactiver la sauvegarde en ligne</button>
           </>
@@ -98,7 +100,8 @@ export function BackupSection({ toast }: { toast: (text: string) => void }) {
           <>
             <p className="set-text">
               Une copie chiffrée de ta progression, envoyée toute seule à chaque progrès et retrouvée sur n’importe quel appareil avec
-              un code de récupération. Le serveur ne voit ni ton code ni ta progression.
+              un code de récupération. Le serveur ne voit ni ton code ni ta progression. Tu as déjà un code ? Entre-le pour reprendre ta
+              progression ici.
             </p>
             <div className="row">
               <button
@@ -108,7 +111,7 @@ export function BackupSection({ toast }: { toast: (text: string) => void }) {
                   setDialog({ kind: 'code', code: config.code, at: Date.now() });
                 })}
               >Activer</button>
-              <button type="button" className="small" disabled={busy} onClick={() => setDialog({ kind: 'restore' })}>Retrouver avec mon code</button>
+              <button type="button" className="small" disabled={busy} onClick={() => setDialog({ kind: 'restore' })}>J’entre mon code</button>
             </div>
           </>
         )}
@@ -165,24 +168,18 @@ export function BackupSection({ toast }: { toast: (text: string) => void }) {
       )}
 
       {dialog?.kind === 'restore' && (
-        <Dialog title="Retrouver" onClose={() => setDialog(null)}>
-          <p>Saisis ton code de récupération. Ta progression actuelle sur cet appareil sera remplacée.</p>
-          <input
-            className="text-input" value={input} onChange={e => setInput(e.target.value)} placeholder="XXXX-XXXX-XXXX-XXXX"
-            aria-label="Code de récupération" autoComplete="off" autoCapitalize="characters" spellCheck={false} autoFocus
-          />
-          <div className="row">
-            <button type="button" onClick={() => setDialog(null)}>Annuler</button>
-            <button
-              type="button" className="primary" disabled={busy || input.trim() === ''}
-              onClick={() => void run(async () => {
-                replaceSave(await restoreWithCode(input, getSave()));
-                setDialog(null);
-                setInput('');
-                return 'Progression retrouvée.';
-              })}
-            >{busy ? 'Recherche…' : 'Retrouver'}</button>
-          </div>
+        <Dialog title="Ton code de récupération" onClose={() => setDialog(null)}>
+          <p>
+            {cloud
+              ? 'Le code de ta carte du code, celui d’un autre appareil par exemple. Sa progression remplacera celle de cet appareil, et ce code deviendra le sien.'
+              : 'Le code de ta carte du code. La progression qu’il garde remplacera celle de cet appareil, et la sauvegarde automatique reprendra avec lui.'}
+          </p>
+          <RestoreForm onCancel={() => setDialog(null)} onRestored={() => {
+            setDialog(null);
+            setCloud(getCloud());
+            setShowCode(false);
+            toast('Progression restaurée.');
+          }} />
         </Dialog>
       )}
 

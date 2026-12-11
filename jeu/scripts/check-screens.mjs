@@ -250,8 +250,8 @@ async function runScreens(size, context) {
     }
     await page.getByRole('tab', { name: 'Sauvegarde' }).click();
     await settle(page);
-    await click(page, 'Retrouver avec mon code');
-    await check(page, size, 'fenêtre « Retrouver »');
+    await click(page, 'J’entre mon code');
+    await check(page, size, 'fenêtre « Ton code de récupération »');
     await page.locator('.overlay.dialog .card-close').click();
     await settle(page);
     await click(page, 'Activer');
@@ -284,12 +284,12 @@ async function runScreens(size, context) {
       if (seen.at(-1) !== title) seen.push(title);
       await check(page, size, `accueil des nouveaux joueurs, étape ${seen.length} (${title})`);
       if (await button(page, 'M’entraîner').count()) break;
-      const next = ['Pas maintenant', 'C’est parti', 'Suivant', 'Code à l’abri'];
+      const next = ['Je n’ai pas de code', 'Pas maintenant', 'C’est parti', 'Suivant', 'Code à l’abri'];
       let moved = false;
       for (const n of next) if (await button(page, n).count()) { await button(page, n).first().click(); moved = true; break; }
       if (!moved) break;
     }
-    const expected = ['Bienvenue !', 'Ta langue', 'Sons et musique', 'Installer le jeu', 'Rappel du jour', 'Ta sauvegarde', 'Prêt à jouer ?'];
+    const expected = ['Bienvenue !', 'Ton aventure', 'Ta langue', 'Sons et musique', 'Installer le jeu', 'Rappel du jour', 'Ta sauvegarde', 'Prêt à jouer ?'];
     if (seen.join(' → ') !== expected.join(' → ')) {
       failures.push({ where: `${size.name} · accueil des nouveaux joueurs`, problems: [`étapes : ${seen.join(' → ')} ; attendu : ${expected.join(' → ')}`] });
     }
@@ -327,7 +327,7 @@ async function runScreens(size, context) {
       await page.waitForSelector('.welcome .card');
       await settle(page);
       if (await welcomeTitle(page) !== 'Ta sauvegarde') problems.push(`sans notifications, après l'installation : « ${await welcomeTitle(page)} » au lieu de la sauvegarde`);
-      if (await page.locator('.welcome-dot').count() !== 5) problems.push(`sans notifications : ${await page.locator('.welcome-dot').count()} étapes au lieu de 5`);
+      if (await page.locator('.welcome-dot').count() !== 6) problems.push(`sans notifications : ${await page.locator('.welcome-dot').count()} étapes au lieu de 6`);
       await page.close();
     }
     {
@@ -338,6 +338,19 @@ async function runScreens(size, context) {
       await page.evaluate(() => window.dispatchEvent(new Event('appinstalled')));
       await settle(page);
       if (await welcomeTitle(page) !== 'Rappel du jour') problems.push(`jeu installé pendant l'accueil : « ${await welcomeTitle(page)} » au lieu du rappel`);
+      await page.close();
+    }
+    // « J'ai un code » (0.67.0) : la page de saisie du code de récupération, comptée dans les étapes.
+    {
+      const { page } = await open(context, { path: '/?accueil', welcome: null });
+      await page.waitForSelector('.welcome .card');
+      await settle(page);
+      await click(page, 'J’ai un code');
+      await settle(page);
+      if (await welcomeTitle(page) !== 'Ton code de récupération') problems.push(`« J’ai un code » : « ${await welcomeTitle(page)} » au lieu de la saisie du code`);
+      if (!await page.locator('.welcome input.text-input').count()) problems.push('« J’ai un code » : pas de champ pour le code');
+      if (await page.locator('.welcome-dot').count() !== 7) problems.push(`avec un code : ${await page.locator('.welcome-dot').count()} étapes au lieu de 7`);
+      await check(page, size, 'accueil, saisie du code de récupération');
       await page.close();
     }
     if (problems.length) failures.push({ where: 'accueil, étapes selon l\'appareil', problems });

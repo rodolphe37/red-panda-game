@@ -148,6 +148,12 @@ export function assemble(
  * zone sombre) ; il n'a ni entrée, ni portail, ni fragment : ceux du niveau restent les siens. Son décor est tiré à part
  * (`seed`), ses objets reçoivent des identifiants neufs. Le parcours du robot ne couvre que les passages (`segments`).
  */
+/**
+ * Coupure d'un passage : un fragment perché (plus de `PERCH` u au-dessus du sol du raccord) à moins de `CUT_REACH` colonnes
+ * ne doit pas avoir, de l'autre côté, un plancher d'où l'on plonge vers lui (plus haut que `PERCH_FROM` u sous lui).
+ */
+const CUT_REACH = 12, PERCH = 100, PERCH_FROM = 60;
+
 export function lengthen(lv: LevelData, inserts: [number, [Chunk, Opts?][]][], seed: number): LevelData {
   // De droite à gauche : les colonnes d'origine des passages suivants restent justes.
   const sorted = [...inserts].sort((a, b) => b[0] - a[0]);
@@ -178,6 +184,19 @@ function splice(lv: LevelData, col: number, parts: [Chunk, Opts?][], seed: numbe
     let hi = Math.max(e.x, e.maxX ?? e.x, e.type === 'mover' ? e.x + Math.max(0, e.dx ?? 0) : e.x);
     if (e.type === 'water') hi = e.x + (e.w ?? 0);
     if (lo < X && hi >= X) fail(`${e.id} passe d'un côté à l'autre`);
+    // Un fragment (ou un objet à pouvoir) perché près de la coupure peut s'atteindre d'un plané parti de l'autre côté : le
+    // passage l'en éloignerait de toute sa largeur, hors d'atteinte (W03-04, fragment 3, de la 0.58.0 à la 0.66.4).
+    if ((e.type === 'fragment' || e.type === 'power') && Math.abs(e.x - X) < CUT_REACH * TILE && e.y < row * TILE - PERCH) {
+      const other = (x: number) => (e.x < X ? x >= X : x < X) && Math.abs(x - e.x) < CUT_REACH * TILE;
+      const above = (y: number) => y < e.y + PERCH_FROM;
+      const high = lv.platforms.some(p => (other(p.x) || other(p.x + p.w)) && above(p.y));
+      let ground = false;
+      for (let c = 0; c < lv.cols && !ground; c++) {
+        if (!other((c + 0.5) * TILE)) continue;
+        for (let r = 1; r < lv.rows; r++) if (at(c, r) === SOLID && at(c, r - 1) === EMPTY && above(r * TILE)) { ground = true; break; }
+      }
+      if (high || ground) fail(`${e.id} est perché près de la coupure, sous un plancher de l'autre côté`);
+    }
   }
 
   // 2. Le passage, construit à part avec le décor du niveau, au sol de la ligne 10.

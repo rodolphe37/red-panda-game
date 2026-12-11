@@ -48,7 +48,7 @@ export function RecoveryCard({ code, since, compact, toast }: { code: string; si
     title: 'Nima & the Lost Lanterns · code de récupération',
     steps: [
       `Ouvre le jeu (${location.host}) sur le nouvel appareil.`,
-      'Va dans Réglages, onglet « Sauvegarde », puis « Retrouver avec mon code ».',
+      'Touche « J’ai un code » à l’accueil, ou va dans Réglages, onglet « Sauvegarde », « J’entre mon code ».',
       'Tape ce code : ta progression revient.',
     ],
     warn: 'Garde ce papier en lieu sûr. Sans ce code, personne ne peut retrouver ta sauvegarde, pas même nous.',

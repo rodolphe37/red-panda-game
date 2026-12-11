@@ -8,6 +8,8 @@ import { startTraining } from '../game/training';
 import { saveTuning, tuning } from '../game/tuning';
 import { forgetTempAssist } from '../game/assist';
 import { reopenWelcome } from '../game/welcome';
+import { useFullscreen } from '../game/fullscreen';
+import { usePwaInstall } from '../game/install';
 import { Card } from './Card';
 import { Dialog, Notice, Section, Toggle } from './Controls';
 import { useToast } from './useToast';
@@ -165,6 +167,23 @@ function AssistSection() {
   );
 }
 
+/**
+ * « Affichage » : la case Plein écran et l'installation du jeu, là où elles servent. Dans le jeu installé, il n'y a ni l'une
+ * ni l'autre : la rubrique n'est pas montrée (elle restait vide jusqu'à la 0.66.4).
+ */
+function DisplaySection() {
+  const fs = useFullscreen();
+  const install = usePwaInstall();
+  if (!fs.can && !install.nativeAvailable && !install.iosManual) return null;
+  return (
+    <Section title="Affichage">
+      {fs.can && <div className="checks"><FullscreenCheck /></div>}
+      <InstallIosHint />
+      {install.nativeAvailable && <div className="row"><InstallButton /></div>}
+    </Section>
+  );
+}
+
 function GameTab({ toast, onTuning }: { toast: (text: string) => void; onTuning: () => void }) {
   return (
     <>
@@ -175,11 +194,7 @@ function GameTab({ toast, onTuning }: { toast: (text: string) => void; onTuning:
         </div>
         <p className="set-text">Le jeu n’existe qu’en français pour l’instant. D’autres langues arriveront.</p>
       </Section>
-      <Section title="Affichage">
-        <div className="checks"><FullscreenCheck /></div>
-        <InstallIosHint />
-        <div className="row"><InstallButton /></div>
-      </Section>
+      <DisplaySection />
       <ReminderSection toast={toast} />
       <AssistSection />
       <Section title="Règles du jeu">

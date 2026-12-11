@@ -14,25 +14,28 @@ import { useToast } from './useToast';
 import { HowToPlay } from './HowToPlay';
 import { InstallIosHint } from './Install';
 import { RecoveryCard } from './RecoveryCard';
+import { RestoreForm } from './settings/RestoreForm';
 import { REMINDER_ABOUT, ReminderTime } from './settings/ReminderSection';
 import { useReminder } from './useReminder';
 import { uiUrl } from './util';
 
 /** Toutes les étapes, dans l'ordre ; certaines ne sont montrées que si elles servent (installation, rappel). */
-const ORDER = ['hello', 'lang', 'sound', 'install', 'reminder', 'backup', 'play'] as const;
+const ORDER = ['start', 'restore', 'hello', 'lang', 'sound', 'install', 'reminder', 'backup', 'play'] as const;
 type Step = (typeof ORDER)[number];
 const isStep = (s: string | number): s is Step => (ORDER as readonly (string | number)[]).includes(s);
 
 /** Pose du panda à chaque étape (les deux illustrations de fin de niveau). */
 const ART: Record<Step, string> = {
-  hello: 'panda_success', lang: 'panda_retry', sound: 'panda_success', install: 'panda_retry', reminder: 'panda_success', backup: 'panda_retry',
+  start: 'panda_success', restore: 'panda_retry', hello: 'panda_success', lang: 'panda_retry', sound: 'panda_success', install: 'panda_retry', reminder: 'panda_success', backup: 'panda_retry',
   play: 'panda_success',
 };
 
 /**
  * Accueil des nouveaux joueurs, sur le modèle de Gemmora Blast. Au tout premier lancement, il vient après l'histoire et
  * s'ouvre sur la carte du monde (App.tsx) : quelques pages qui se suivent dans la fenêtre parchemin, le
- * panda qui présente, et « Passer » toujours là. Bienvenue, langue, sons, installation du jeu (seulement si c'est possible et
+ * panda qui présente, et « Passer » toujours là. D'abord : « J'ai un code de récupération » ou non. Avec un code, une page
+ * pour le saisir : la progression revient, la sauvegarde automatique reprend avec ce code, et les pages suivantes le
+ * montrent (bon retour, sauvegarde déjà activée, « Jouer » en premier). Puis bienvenue, langue, sons, installation du jeu (seulement si c'est possible et
  * pas déjà fait), rappel du jour (seulement si les notifications marchent ici : sur iPhone, dans le jeu installé seulement),
  * sauvegarde automatique en ligne (une fois activée, la carte du code s'affiche, à copier, enregistrer ou imprimer ; remise à
  * plus tard, le chemin des réglages est rappelé), puis les commandes et « Jouer ».
@@ -55,12 +58,16 @@ export function WelcomeScreen() {
   const [current, setCurrent] = useState<Step>(() => {
     const saved = readWelcomeStep();
     if (isStep(saved)) return saved;
-    // Numéro retenu avant la 0.60.0 : la liste d'alors (sans le rappel).
+    // Numéro retenu avant la 0.60.0 : la liste d'alors (sans le rappel ni le choix du code).
     const old: Step[] = ['hello', 'lang', 'sound', ...(canInstall ? (['install'] as const) : []), 'backup', 'play'];
-    return typeof saved === 'number' ? old[Math.min(saved, old.length - 1)] : 'hello';
+    return typeof saved === 'number' && saved > 0 ? old[Math.min(saved, old.length - 1)] : 'start';
   });
+  // « J'ai un code » : la page de saisie fait partie du parcours ; `restored` une fois la progression revenue.
+  const [hasCode, setHasCode] = useState(current === 'restore');
+  const [restored, setRestored] = useState(false);
   const steps = ORDER.filter(s =>
-    s === 'install' ? canInstall
+    s === 'restore' ? hasCode
+    : s === 'install' ? canInstall
       // Tant que l'état des notifications n'est pas connu, l'étape n'est gardée que pour qui la reprend.
       : s === 'reminder' ? offerReminder ?? current === 'reminder'
         : true);
@@ -109,12 +116,46 @@ export function WelcomeScreen() {
     }
   };
 
+  const save = getSave();
+  const done = Object.values(save.levels).filter(l => l.done).length;
+  const fragments = Object.values(save.levels).reduce((n, l) => n + l.fragments.filter(Boolean).length, 0);
+
   let title: string;
   let body;
   switch (step) {
-    case 'hello':
+    case 'start':
       title = 'Bienvenue !';
       body = (
+        <>
+          <p>As-tu déjà une progression sauvegardée, sur un autre téléphone, une tablette ou avant de réinstaller le jeu ?</p>
+          <p className="welcome-note">Avec ton code de récupération (celui de ta carte du code), tu la reprends ici, là où tu l’avais laissée.</p>
+        </>
+      );
+      break;
+    case 'restore':
+      title = 'Ton code de récupération';
+      body = restored ? (
+        <>
+          <p>Progression retrouvée : {done} niveau{done > 1 ? 'x' : ''} terminé{done > 1 ? 's' : ''}, {fragments} fragment{fragments > 1 ? 's' : ''}.</p>
+          <p className="welcome-note">La sauvegarde automatique continue sur cet appareil avec ce code. Encore quelques réglages pour cet appareil, et tu reprends.</p>
+        </>
+      ) : !server ? (
+        <Notice>Le serveur de sauvegarde n’est pas joignable pour l’instant. Reviens en arrière pour jouer sans attendre : tu pourras entrer ton code plus tard dans Réglages, onglet « Sauvegarde ».</Notice>
+      ) : (
+        <>
+          <p>Les 16 caractères de ta carte du code. La progression qu’il garde remplacera celle de cet appareil.</p>
+          <RestoreForm onRestored={() => { setRestored(true); setCloud(getCloud()); }} />
+        </>
+      );
+      break;
+    case 'hello':
+      title = restored ? 'Content de te revoir !' : 'Ton aventure';
+      body = restored ? (
+        <>
+          <p>Ta progression est revenue : le petit panda roux reprend sa route vers les lanternes perdues, là où tu l’avais laissé.</p>
+          <p className="welcome-note">Quelques réglages propres à cet appareil (langue, sons, rappel), et c’est reparti.</p>
+        </>
+      ) : (
         <>
           <p>Un petit panda roux part rallumer les lanternes perdues de la forêt, des grottes et du village perché. Saute, roule, plane, et trouve les fragments cachés.</p>
           <p className="welcome-note">Tout se joue à ton rythme : pas de vies à attendre, aucun achat. Quelques réglages rapides, et c’est parti.</p>
@@ -187,7 +228,7 @@ export function WelcomeScreen() {
       title = 'Ta sauvegarde';
       body = cloud ? (
         <>
-          <p>Sauvegarde automatique activée. Voici ton code de récupération : c’est la seule clé de ta progression. Sans lui, personne ne peut la retrouver, pas même nous.</p>
+          <p>{restored ? 'Sauvegarde automatique déjà activée sur cet appareil, avec ton code de récupération' : 'Sauvegarde automatique activée. Voici ton code de récupération'} : c’est la seule clé de ta progression. Sans lui, personne ne peut la retrouver, pas même nous.</p>
           <RecoveryCard code={cloud.code} since={cloud.enabledAt} compact toast={toast} />
           <p className="welcome-note">Garde-le hors du téléphone. Tu le retrouves à tout moment dans Réglages, onglet « Sauvegarde », « Voir mon code ».</p>
         </>
@@ -208,8 +249,13 @@ export function WelcomeScreen() {
       );
       break;
     default:
-      title = 'Prêt à jouer ?';
-      body = (
+      title = restored ? 'Prêt à reprendre ?' : 'Prêt à jouer ?';
+      body = restored ? (
+        <>
+          <p>Ta progression t’attend sur la carte. Envie de te remettre les gestes en main avant ? L’entraînement ne compte pas dans ta progression.</p>
+          <HowToPlay />
+        </>
+      ) : (
         <>
           <p>Un petit entraînement pour essayer chaque geste ? La main te montre où appuyer, et il ne compte pas dans ta progression.</p>
           <HowToPlay />
@@ -219,7 +265,8 @@ export function WelcomeScreen() {
 
   const last = step === 'play';
   // Rappel et sauvegarde : « Suivant » seulement une fois le choix fait (activé, remis à plus tard, ou impossible).
-  const waiting = (step === 'backup' && !cloud && !later && server)
+  const waiting = (step === 'restore' && !restored)
+    || (step === 'backup' && !cloud && !later && server)
     || (step === 'reminder' && !reminder.on && !reminderLater && reminder.status !== 'denied');
   return (
     <div className="overlay welcome" role="dialog" aria-modal="true" aria-label="Accueil">
@@ -233,7 +280,17 @@ export function WelcomeScreen() {
           {/* Tous les boutons sur une rangée, à la même taille ; l'action principale en bois clair. */}
           <div className="row welcome-actions">
             {index > 0 && <button type="button" onClick={() => go(index - 1)}>Retour</button>}
-            {last ? (
+            {step === 'start' ? (
+              <>
+                <button type="button" onClick={() => { setHasCode(true); goTo('restore'); }}>J’ai un code</button>
+                <button type="button" className="primary" autoFocus onClick={() => { fullscreenForPlay(); setHasCode(false); goTo('hello'); }}>Je n’ai pas de code</button>
+              </>
+            ) : last && restored ? (
+              <>
+                <button type="button" onClick={() => finish('training')}>M’entraîner</button>
+                <button type="button" className="primary" autoFocus onClick={() => finish(true)}>Jouer</button>
+              </>
+            ) : last ? (
               <>
                 <button type="button" onClick={() => finish(true)}>Jouer</button>
                 <button type="button" className="primary" autoFocus onClick={() => finish('training')}>M’entraîner</button>
@@ -242,8 +299,8 @@ export function WelcomeScreen() {
               <>
                 <button type="button" onClick={() => finish(false)}>Passer</button>
                 {!waiting && (
-                  <button type="button" className="primary" autoFocus onClick={() => { if (index === 0) fullscreenForPlay(); /* « C'est parti » : plein écran dès ce toucher, comme « Jouer » */ after(step); }}>
-                    {index === 0 ? 'C’est parti' : step === 'backup' && cloud ? 'Code à l’abri' : 'Suivant'}
+                  <button type="button" className="primary" autoFocus onClick={() => { if (step === 'hello') fullscreenForPlay(); /* « C'est parti » : plein écran dès ce toucher, comme « Jouer » */ after(step); }}>
+                    {step === 'hello' ? 'C’est parti' : step === 'backup' && cloud && !restored ? 'Code à l’abri' : 'Suivant'}
                   </button>
                 )}
               </>

@@ -104,6 +104,11 @@ body { -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; }
 .hud-icon { width: max(34px, calc(var(--u) * 54)); height: max(34px, calc(var(--u) * 54)); padding: 0; border: 0; background: none; cursor: pointer; filter: drop-shadow(0 2px 3px rgb(0 0 0 / .45)); }
 .hud-icon .spr { width: 100%; height: 100%; }
 .hud-icon:hover { filter: brightness(1.1) drop-shadow(0 2px 3px rgb(0 0 0 / .45)); }
+/* Pendant un niveau, les boutons du haut (réglages, pause) et la lanterne sont plus grands (0.67.0 : 54 u, 34 px au moins,
+   trop petits sous le doigt), et chaque bouton se touche jusqu'à mi-chemin de son voisin. */
+.hud-right .hud-icon { position: relative; width: max(44px, calc(var(--u) * 64)); height: max(44px, calc(var(--u) * 64)); }
+.hud-right .hud-icon::after { content: ''; position: absolute; inset: calc(var(--u) * -6); }
+.hud-right .lantern-ring { width: max(46px, calc(var(--u) * 68)); height: max(46px, calc(var(--u) * 68)); }
 /* Gardien : son nom et les relais rallumés, en haut au centre. */
 .boss { position: absolute; left: 50%; top: calc(var(--u) * 14); transform: translateX(-50%); display: flex; align-items: center; gap: calc(var(--u) * 12); padding: calc(var(--u) * 6) calc(var(--u) * 18); border-radius: 999px; background: rgb(31 59 44 / .82); border: max(1px, calc(var(--u) * 2)) solid var(--bois); font-size: calc(var(--u) * 20); }
 .boss b { color: var(--ambre); }

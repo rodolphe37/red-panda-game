@@ -198,7 +198,8 @@ const THEMES: Record<ThemeKey, ThemeArt> = {
     lumi: { on: 'lumi_on', off: 'lumi_off', oy: 29 / 91, ghostH: 27 },
     relay: 'relay_w3',
     hang: { sheet: 'vg_mech', frame: 0, oy: 138 / 232, w: 104, scale: 0.8, ropeX: 94 },
-    nacelle: { sheet: 'vg_mech', frame: 2, oy: 150 / 232, w: 110, scale: 1.45, hook: 4 },
+    // Ligne de marche : le plancher, derrière les barreaux (150, le haut de la rambarde, jusqu'à la 0.66.4 : le panda flottait).
+    nacelle: { sheet: 'vg_mech', frame: 2, oy: 177 / 232, w: 110, scale: 1.45, hook: 4 },
     fragile: { sheet: 'vg_rbridge', w: 150, scale: 0.78, ox: 262 / 574, oy: 104 / 204, shake: 0.9 },
     climb: true,
     keepTop: true,

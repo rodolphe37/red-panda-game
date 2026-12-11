@@ -1,6 +1,7 @@
 // Registre des niveaux jouables. L'ordre est celui du déblocage.
 import type { Pack } from '../assets';
 import type { LevelData } from './types';
+import { EACH_GAP, MIN_GAP, spaceCheckpoints } from './checkpoints';
 import { buildW0101 } from './w01-01';
 import { buildW0102 } from './w01-02';
 import { buildW0103 } from './w01-03';
@@ -79,11 +80,16 @@ export type LevelInfo = {
   aurora?: boolean;
   /** Consigne écrite au départ, tant que le panda n'a pas fait dix tuiles (ce que le niveau apporte de nouveau). */
   intro?: string;
+  /**
+   * Niveau-récapitulatif : une balise avant chaque épreuve, comme le promet sa consigne. Elles ne sont espacées que de
+   * `EACH_GAP` cases au moins (`checkpoints.ts`), au lieu de `MIN_GAP`.
+   */
+  everyChallenge?: boolean;
   /** Météo de décor (FX36 à FX38, `game/weather.ts`). */
   weather?: WeatherId;
 };
 
-export const LEVELS: LevelInfo[] = [
+const CHAIN: LevelInfo[] = [
   { id: 'w01-01', name: 'Sentier des lucioles', world: 1, slot: 1, build: buildW0101, glides: 2 },
   { id: 'w01-02', name: 'Les racines dorées', world: 1, slot: 2, build: buildW0102, glides: 2 },
   { id: 'w01-03', name: 'Le ruisseau des feuilles', world: 1, slot: 3, build: buildW0103, glides: 2 },
@@ -96,6 +102,7 @@ export const LEVELS: LevelInfo[] = [
   { id: 'w01-08', name: 'Le chemin des lucioles', world: 1, slot: 8, build: buildW0108,
     intro: 'Pousse les caisses, brise la terre fissurée : le chemin a ses détours' },
   { id: 'w01-09', name: 'L\'arbre aux mille balises', world: 1, slot: 9, build: buildW0109,
+    everyChallenge: true,
     intro: 'Tout ce que la forêt t\'a appris, à la suite : une balise à chaque épreuve' },
   { id: 'w01-10', name: 'Le sanctuaire de Sylvandre', world: 1, slot: 10, build: buildW0110, packs: ['boss'], guardian: true },
   // Chapitre 2 de la forêt, au crépuscule (guide § 8.4) : 11, 15, 19 et 20 faits main, les autres par `npm run niveaux`.
@@ -110,6 +117,7 @@ export const LEVELS: LevelInfo[] = [
   { id: 'w01-17', name: 'Le gué des lucioles', world: 1, chapter: 2, slot: 7, build: buildW0117, packs: ['pass1'] },
   { id: 'w01-18', name: 'Le bois des sentinelles', world: 1, chapter: 2, slot: 8, build: buildW0118 },
   { id: 'w01-19', name: 'La dernière clairière', world: 1, chapter: 2, slot: 9, build: buildW0119, packs: ['pass1'],
+    everyChallenge: true,
     intro: 'Tout le crépuscule à la suite : une balise avant chaque épreuve, la plus dure pour finir' },
   { id: 'w01-20', name: 'Le roncier de la Roncemère', world: 1, chapter: 2, slot: 10, build: buildW0120, packs: ['mini1'], extra: ['bg_arena'], guardian: true,
     intro: 'Monte sur une branche quand elle roule ; étourdie contre le mur, calme la Roncemère avec la lanterne' },
@@ -144,6 +152,7 @@ export const LEVELS: LevelInfo[] = [
   { id: 'w02-17', name: 'Les pilons du soir', world: 2, chapter: 2, slot: 7, build: buildW0217, packs: ['pass2'] },
   { id: 'w02-18', name: 'La faille aux taupes', world: 2, chapter: 2, slot: 8, build: buildW0218 },
   { id: 'w02-19', name: 'Le dernier écho', world: 2, chapter: 2, slot: 9, build: buildW0219, packs: ['pass2'],
+    everyChallenge: true,
     intro: 'Tout le crépuscule à la suite : une balise avant chaque épreuve, la plus dure pour finir' },
   { id: 'w02-20', name: 'La salle du crabe royal', world: 2, chapter: 2, slot: 10, build: buildW0220, packs: ['mini2'], extra: ['bg_arena_w02'], guardian: true,
     intro: 'Saute ses vagues de cristaux ; quand le crabe royal s\'essouffle, fais résonner un prisme avec la lanterne' },
@@ -178,6 +187,7 @@ export const LEVELS: LevelInfo[] = [
   { id: 'w03-17', name: 'Les poutres de l\'horloger', world: 3, chapter: 2, slot: 7, build: buildW0317, packs: ['pass3'], link: true },
   { id: 'w03-18', name: 'Le guet des toits', world: 3, chapter: 2, slot: 8, build: buildW0318, link: true, weather: 'village-rain' },
   { id: 'w03-19', name: 'Le dernier atelier', world: 3, chapter: 2, slot: 9, build: buildW0319, packs: ['pass3'], link: true,
+    everyChallenge: true,
     intro: 'Tout le crépuscule à la suite : une balise avant chaque épreuve, la plus dure pour finir' },
   { id: 'w03-20', name: 'L\'atelier du Grand Poupon-poulie', world: 3, chapter: 2, slot: 10, build: buildW0320, packs: ['mini3'], extra: ['bg_arena_w03'], guardian: true,
     intro: 'Écarte-toi de sa marque, baisse-toi sous ses bras ; ses cordes emmêlées, calme-le avec la lanterne' },
@@ -196,6 +206,7 @@ export const LEVELS: LevelInfo[] = [
   { id: 'w04-07', name: 'Le pont de pluie', world: 4, slot: 7, build: buildW0407, packs: ['w04'], link: true, aurora: true },
   { id: 'w04-08', name: 'Les anneaux célestes', world: 4, slot: 8, build: buildW0408, packs: ['w04'], link: true, aurora: true },
   { id: 'w04-09', name: 'Le sommet des vents', world: 4, slot: 9, build: buildW0409, packs: ['w04'], link: true, aurora: true,
+    everyChallenge: true,
     intro: 'Tout ce que les îles-nuages t\'ont appris : une balise avant chaque épreuve' },
   { id: 'w04-10', name: 'Le vol de Nimbélis', world: 4, slot: 10, build: buildW0410, packs: ['w04', 'boss4'], guardian: true,
     intro: 'Esquive ses gestes ; quand Nimbélis se repose, calme un courant sauvage avec la lanterne' },
@@ -211,10 +222,14 @@ export const LEVELS: LevelInfo[] = [
   { id: 'w04-17', name: 'Les aurores du soir', world: 4, chapter: 2, slot: 7, build: buildW0417, packs: ['w04'], link: true, aurora: true },
   { id: 'w04-18', name: 'Les nuées pourpres', world: 4, chapter: 2, slot: 8, build: buildW0418, packs: ['w04'], link: true, aurora: true },
   { id: 'w04-19', name: 'La dernière bergerie', world: 4, chapter: 2, slot: 9, build: buildW0419, packs: ['w04'], link: true, aurora: true,
+    everyChallenge: true,
     intro: 'Tout ce que les îles-nuages t\'ont appris, au crépuscule : une balise avant chaque épreuve' },
   { id: 'w04-20', name: 'Le nid de la grande méduse', world: 4, chapter: 2, slot: 10, build: buildW0420, packs: ['w04', 'mini4'], extra: ['bg_arena_w04'], guardian: true,
     intro: 'Écarte-toi de la marque où sa pluie va tomber ; épuisée, elle descend : calme-la avec la lanterne' },
 ];
+
+/** La chaîne des niveaux, balises espacées par une seule règle (`checkpoints.ts`). */
+export const LEVELS: LevelInfo[] = CHAIN.map(l => ({ ...l, build: () => spaceCheckpoints(l.build(), l.everyChallenge ? EACH_GAP : MIN_GAP) }));
 
 /** Les mondes, dans l'ordre. `map` : image de la carte (C06 à C11, puis C13 à C16). */
 export const WORLDS = [

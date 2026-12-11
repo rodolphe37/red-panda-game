@@ -375,7 +375,8 @@ export async function restoreWithCode(input: string, current: SaveData): Promise
   const code = normalizeCode(input);
   if (!code) throw new Error(t('Ce code n’est pas valide : il compte 16 caractères.'));
   const secrets = await deriveSecrets(code);
-  return downloadWith({ code, ...secrets, lastUploadAt: null, lastHash: null, serverAt: null }, current);
+  // Pour cet appareil, la sauvegarde en ligne commence maintenant (date inscrite sur sa carte du code).
+  return downloadWith({ code, ...secrets, lastUploadAt: null, lastHash: null, serverAt: null, enabledAt: Date.now() }, current);
 }
 
 /** Désactive la copie en ligne ; `erase` efface aussi la copie du serveur. */
