@@ -4,7 +4,7 @@
 // → pont de corde gardé par un escargot → passage secret → balise → long gué avec un îlot → deux escargots → portail.
 // Sauts obligatoires : 2 tuiles d'écart au plus (≈ 75 u entre deux appuis ici), 1,5 tuile de hauteur au plus.
 import { LevelBuilder } from './builder';
-import { balise, escargots, fleur, planches, radeau, rondins, trouees } from './chunks/forest';
+import { balise, escargots, fleur, planches, radeau, rondins, souches, trouees } from './chunks/forest';
 import { lengthen } from './chunks/kit';
 import { SECRET, TILE } from './types';
 
@@ -153,7 +153,7 @@ export function buildW0103() {
   // Allongé (0.58.0) : deux passages en tronçons, chacun fini par une balise, posés juste après une balise du
   // niveau d'origine (ou à son début), qui glisse intacte vers la droite. Le robot joue chaque passage.
   return lengthen(b.build(), [
-    [54, [[escargots], [balise], [rondins], [fleur], [balise], [trouees], [balise]]],
-    [100, [[radeau], [balise], [escargots, { n: 2 }], [planches], [balise], [fleur], [balise]]],
+    [54, [[escargots, { v: 0 }], [balise], [rondins, { v: 8 }], [fleur, { v: 5 }], [balise], [trouees, { v: 5 }], [balise]]],
+    [100, [[radeau, { v: 12 }], [balise], [escargots, { n: 2, v: 0 }], [planches, { v: 9 }], [balise], [fleur, { v: 4 }], [balise], [souches, { v: 5 }], [balise]]],
   ], 1037);
 }

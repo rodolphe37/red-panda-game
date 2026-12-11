@@ -5,7 +5,7 @@
 // stalactite → balise, première toupie de quartz → montée au fragment 2 en plateformes lumineuses → gouffre d'un pont de cinq secondes (trop
 // long pour le plané) → balise → cabane : dalles de prisme pour passer dessus, mur secret pour entrer (fragment 3) → portail.
 import { LevelBuilder } from './builder';
-import { balise, crabes, eclats, lumis, pontPrisme, stalactites, toupies } from './chunks/caves';
+import { balise, crabes, eclats, gradins, lumis, pontPrisme, stalactites, toupies } from './chunks/caves';
 import { lengthen } from './chunks/kit';
 import { SECRET, TILE } from './types';
 
@@ -91,7 +91,7 @@ export function buildW0204() {
   // 0.68.0 : passage déplacé (colonne 121 → 120) : il séparait le prisme et ses ponts de cristal, laissés à 80 cases l'un
   // de l'autre depuis la 0.58.0 ; `splice` refuse désormais une telle coupure.
   return lengthen(b.build(), [
-    [61, [[toupies], [balise], [lumis], [pontPrisme], [balise], [eclats], [balise]]],
-    [120, [[toupies, { n: 2 }], [balise], [lumis], [crabes], [balise], [stalactites], [balise]]],
+    [61, [[toupies, { v: 4 }], [balise], [lumis, { v: 7 }], [pontPrisme, { v: 4 }], [balise], [eclats, { v: 3 }], [balise]]],
+    [120, [[toupies, { n: 2, v: 4 }], [balise], [gradins, { v: 5 }], [crabes, { v: 6 }], [balise], [stalactites, { v: 0 }], [balise], [gradins, { v: 4 }], [balise]]],
   ], 2047);
 }

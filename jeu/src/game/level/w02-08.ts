@@ -5,7 +5,7 @@
 // corniche voisine) → balise → couloir de cristaux-pilons, deux relais entre eux → balise → relais sous un sol secret
 // (coffre du fragment 2) et relais en hauteur → balise → relais facultatif : ses dalles montent au fragment 3 → portail.
 import { LevelBuilder } from './builder';
-import { balise, courant, crabes, lac, ombres, pilons, relais } from './chunks/caves';
+import { balise, courant, crabes, gradins, lac, ombres, ombreStalactite, pilons, relais } from './chunks/caves';
 import { lengthen } from './chunks/kit';
 import { SECRET, TILE } from './types';
 
@@ -91,7 +91,7 @@ export function buildW0208() {
   // Allongé (0.58.0) : deux passages en tronçons, chacun fini par une balise, posés juste après une balise du
   // niveau d'origine (ou à son début), qui glisse intacte vers la droite. Le robot joue chaque passage.
   return lengthen(b.build(), [
-    [63, [[relais], [balise], [pilons], [lac], [balise], [ombres], [balise]]],
-    [123, [[relais], [balise], [crabes], [courant], [balise], [pilons, { n: 3 }], [balise]]],
+    [63, [[relais, { v: 3 }], [balise], [pilons, { v: 2 }], [balise], [ombreStalactite, { v: 6 }], [lac, { v: 9 }], [balise], [ombres, { v: 5 }], [balise]]],
+    [123, [[relais, { v: 1 }], [balise], [crabes, { v: 3 }], [courant, { v: 2 }], [balise], [pilons, { n: 3, v: 0 }], [balise], [gradins, { v: 1 }], [balise]]],
   ], 2087);
 }

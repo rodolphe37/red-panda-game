@@ -6,16 +6,25 @@
 // - chaque objet à pouvoir (`game/powers.ts`) est caché une fois, dans le niveau que le catalogue lui donne, sans
 //   toucher le sol plein, et sa phrase d'explication tient sur la bande des messages (60 signes au plus) (0.59.0) ;
 // - les balises sont espacées (0.67.0, `level/checkpoints.ts`) : au moins MIN_GAP cases entre deux (sauf celle de la
-//   clairière d'un gardien ; EACH_GAP dans un niveau-récapitulatif), aucune à moins de EXIT_GAP cases du portail.
+//   clairière d'un gardien ; EACH_GAP dans un niveau-récapitulatif), aucune à moins de EXIT_GAP cases du portail ;
 // - chaque lien existe et reste court (0.68.0) : un levier, une dalle, un relais, un prisme ou une roue et ce qu'ils
 //   commandent (`target`) sont à moins de LINK_REACH cases l'un de l'autre, à portée de vue. L'allongement de la 0.58.0
-//   avait laissé des leviers 75 à 90 cases avant leur plateforme (W01-04, W02-04, W03-02, W03-09).
+//   avait laissé des leviers 75 à 90 cases avant leur plateforme (W01-04, W02-04, W03-02, W03-09) ;
+// - diversité des parcours (0.69.0, `level.route`, écrit par `assemble` et `lengthen`) : dans un niveau, jamais deux fois la
+//   même épreuve (même tronçon, même variante), jamais plus de FAMILY_MAX fois le même tronçon (sous des variantes
+//   différentes), jamais deux fois de suite le même tronçon, jamais deux fois la même suite de deux tronçons ; d'un niveau
+//   à l'autre, jamais le même parcours, ni la même suite de RUN épreuves. Tout niveau hors arène a son parcours relevé ;
+// - un cloporte-tonnelet au moins dans chaque niveau du village hors gardiens (0.70.0 : W03-19 allongé n'en avait plus).
 // Les fichiers TypeScript des niveaux sont chargés par Vite, comme dans le jeu.
 import { createServer } from 'vite';
 
 const SOLID = 1;
 const R = 14;
 const LINK_REACH = 20;
+/** Un même tronçon, sous des variantes différentes, au plus deux fois par niveau. */
+const FAMILY_MAX = 2;
+/** Aucune suite de trois épreuves identiques d'un niveau à l'autre. */
+const RUN = 3;
 
 // Cache à part et aucune préparation de dépendances : le script ne dérange pas un serveur de développement en marche.
 const vite = await createServer({
@@ -30,6 +39,8 @@ try {
   const { MIN_GAP, EACH_GAP, EXIT_GAP } = await vite.ssrLoadModule('/src/game/level/checkpoints.ts');
   /** Objets à pouvoir trouvés dans les niveaux : identifiant → niveaux qui le cachent. */
   const placed = new Map(POWERS.map(p => [p.id, []]));
+  /** Parcours relevés : niveau → suites d'épreuves contiguës (coupées par les parties faites main). */
+  const routes = new Map();
   for (const info of [...LEVELS, TRAINING]) {
     const problems = [];
     let lv;
@@ -61,6 +72,37 @@ try {
           problems.push(`${e.type} ${e.id} (colonne ${(e.x / TILE).toFixed(1)}) à ${(Math.abs(e.x - t.x) / TILE).toFixed(1)} cases de ${t.type} ${t.id} qu'il commande (${LINK_REACH} au plus)`);
         }
       }
+      if (info !== TRAINING && !info.guardian) {
+        // Diversité du parcours.
+        if (!lv.route?.length) problems.push('parcours en tronçons non relevé (level.route)');
+        else {
+          const runs = [[]];
+          for (const r of lv.route) if (r.sig.startsWith('#')) runs.push([]); else runs.at(-1).push(r);
+          const all = runs.flat();
+          const fam = sig => sig.split('/')[0];
+          const at = r => `colonne ${(r.x / TILE).toFixed(0)}`;
+          const seen = new Map(), count = new Map(), pairs = new Map();
+          for (const r of all) {
+            if (seen.has(r.sig)) problems.push(`épreuve ${r.sig} posée deux fois (${at(seen.get(r.sig))} et ${at(r)})`);
+            else seen.set(r.sig, r);
+            count.set(fam(r.sig), (count.get(fam(r.sig)) ?? 0) + 1);
+          }
+          for (const [f, n] of count) if (n > FAMILY_MAX) problems.push(`tronçon ${f} posé ${n} fois (${FAMILY_MAX} au plus, sous des variantes différentes)`);
+          for (const run of runs) {
+            for (let i = 1; i < run.length; i++) {
+              const a = fam(run[i - 1].sig), b = fam(run[i].sig);
+              if (a === b) problems.push(`tronçon ${a} deux fois de suite (${at(run[i])})`);
+              const key = `${a} → ${b}`;
+              if (pairs.has(key)) problems.push(`suite ${key} deux fois (${at(pairs.get(key))} et ${at(run[i - 1])})`);
+              else pairs.set(key, run[i - 1]);
+            }
+          }
+          routes.set(info.id, runs.map(run => run.map(r => r.sig)));
+        }
+      }
+      if (info.world === 3 && !info.guardian && !lv.entities.some(e => e.type === 'louse')) {
+        problems.push('aucun cloporte-tonnelet (un au moins dans chaque niveau du village hors gardiens)');
+      }
       if (info !== TRAINING) {
         const col = x => (x / TILE).toFixed(1);
         const cps = lv.entities.filter(e => e.type === 'checkpoint').map(e => e.x).sort((a, b) => a - b);
@@ -83,6 +125,23 @@ try {
     } else {
       console.log(`✓ ${info.id} ${info.name}`);
     }
+  }
+  // D'un niveau à l'autre : jamais le même parcours, ni la même suite de RUN épreuves.
+  {
+    const whole = new Map(), triples = new Map();
+    let shared = 0;
+    for (const [id, runs] of routes) {
+      const key = runs.map(r => r.join(' · ')).join(' | ');
+      if (whole.has(key)) { failures++; console.error(`✗ ${id} : même parcours que ${whole.get(key)}`); }
+      else whole.set(key, id);
+      const mine = new Set();
+      for (const run of runs) for (let i = 0; i + RUN <= run.length; i++) mine.add(run.slice(i, i + RUN).join(' · '));
+      for (const t of mine) {
+        if (triples.has(t)) { failures++; shared++; console.error(`✗ ${id} : la suite ${t} est déjà dans ${triples.get(t)}`); }
+        else triples.set(t, id);
+      }
+    }
+    if (!shared) console.log(`✓ ${routes.size} parcours tous différents, aucune suite de ${RUN} épreuves commune à deux niveaux`);
   }
   for (const p of POWERS) {
     if (!p.hint || p.hint.length > 60) { failures++; console.error(`✗ objet à pouvoir ${p.id} : explication absente ou trop longue (${p.hint?.length ?? 0} signes, 60 au plus)`); }

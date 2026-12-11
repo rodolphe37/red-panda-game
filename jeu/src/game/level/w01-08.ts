@@ -10,7 +10,9 @@
 // tunnel est à sept tuiles du bord de la marche : en la descendant en boule, on passe ; sinon, on prend de l'élan sur
 // le replat et on saute en boule.
 import { LevelBuilder } from './builder';
-import { balise, branchotins, courant, escargots, fleur, lumis, planches, roncebulles, terrier } from './chunks/forest';
+import {
+  balise, branchotins, courant, escargotFleur, escargots, fleur, lumis, planches, radeau, roncebulles, terrier,
+} from './chunks/forest';
 import { lengthen } from './chunks/kit';
 import { BREAKABLE, SECRET, TILE } from './types';
 
@@ -112,7 +114,7 @@ export function buildW0108() {
   // Allongé (0.58.0) : deux passages en tronçons, chacun fini par une balise, posés juste après une balise du
   // niveau d'origine (ou à son début), qui glisse intacte vers la droite. Le robot joue chaque passage.
   return lengthen(b.build(), [
-    [64, [[terrier, { plain: true }], [balise], [branchotins, { n: 2 }], [lumis], [balise], [fleur], [balise]]],
-    [128, [[roncebulles, { n: 2 }], [balise], [courant], [planches], [balise], [escargots], [balise]]],
+    [64, [[terrier, { plain: true, v: 1 }], [balise], [branchotins, { n: 2, v: 6 }], [balise], [radeau, { v: 2 }], [lumis, { v: 8 }], [balise], [fleur, { v: 6 }], [balise]]],
+    [128, [[roncebulles, { n: 2, v: 6 }], [balise], [courant, { v: 10 }], [planches, { v: 13 }], [balise], [escargots, { v: 1 }], [balise], [escargotFleur, { v: 0 }], [balise]]],
   ], 1087);
 }

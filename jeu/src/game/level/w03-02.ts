@@ -6,7 +6,9 @@
 // planche haute (fragment 2) → levier, longue nacelle → balise, plancher sous l'atelier (coffre du fragment 3) et
 // échelle pour remonter → portail.
 import { LevelBuilder } from './builder';
-import { balise, nacelle as nacelleTroncon, planches, pontsCordes, poupons, scarabees, trouees } from './chunks/village';
+import {
+  balise, nacelle as nacelleTroncon, planches, pontsCordes, poupons, scarabeePont, scarabees, trouees,
+} from './chunks/village';
 import { lengthen } from './chunks/kit';
 import { TILE } from './types';
 
@@ -105,7 +107,7 @@ export function buildW0302() {
   // 0.68.0 : passage déplacé (colonne 13 → 8) : il séparait le levier et la poulie qu'il met en marche, laissés à 80 cases l'un
   // de l'autre depuis la 0.58.0 ; `splice` refuse désormais une telle coupure.
   return lengthen(b.build(), [
-    [8, [[poupons], [balise], [scarabees], [nacelleTroncon], [balise], [trouees], [balise]]],
-    [63, [[pontsCordes], [balise], [poupons, { n: 2 }], [planches], [balise], [scarabees], [balise]]],
+    [8, [[poupons, { v: 6 }], [balise], [scarabees, { v: 6 }], [nacelleTroncon, { v: 8 }], [balise], [trouees, { v: 12 }], [balise]]],
+    [63, [[pontsCordes, { v: 0 }], [balise], [poupons, { n: 2, v: 6 }], [planches, { v: 0 }], [balise], [scarabees, { v: 4 }], [balise], [scarabeePont, { v: 0 }], [balise]]],
   ], 3027);
 }

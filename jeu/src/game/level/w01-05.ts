@@ -6,7 +6,7 @@
 // Une liane accrochée à une branche commence 118 u au-dessus du sol où l'on saute en la quittant ; celles qui tombent
 // de la canopée commencent hors de l'écran.
 import { LevelBuilder } from './builder';
-import { balise, branchotins, escargots, fleur, planches, rondins, trouees } from './chunks/forest';
+import { balise, branchotins, escargots, fleur, planches, ronceButte, rondins, trouees } from './chunks/forest';
 import { lengthen } from './chunks/kit';
 import { TILE } from './types';
 
@@ -115,7 +115,7 @@ export function buildW0105() {
   // Allongé (0.58.0) : deux passages en tronçons, chacun fini par une balise, posés juste après une balise du
   // niveau d'origine (ou à son début), qui glisse intacte vers la droite. Le robot joue chaque passage.
   return lengthen(b.build(), [
-    [41, [[escargots], [balise], [rondins], [branchotins], [balise], [fleur], [balise]]],
-    [92, [[trouees], [balise], [branchotins, { n: 2 }], [planches], [balise], [escargots], [balise]]],
+    [41, [[escargots, { v: 3 }], [balise], [rondins, { v: 0 }], [balise], [ronceButte, { v: 3 }], [branchotins, { v: 4 }], [balise], [fleur, { v: 8 }], [balise]]],
+    [92, [[trouees, { v: 13 }], [balise], [branchotins, { n: 2, v: 0 }], [planches, { v: 1 }], [balise], [escargots, { v: 0 }], [balise], [ronceButte, { v: 2 }], [balise]]],
   ], 1057);
 }

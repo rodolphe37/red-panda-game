@@ -7,7 +7,7 @@
 // cristaux → balise → plateformes lumineuses (fragment 2) → deux cristaux → dalles sous un cristal → balise → salle
 // sous un sol secret (fragment 3) → dernier cristal, luciole d'ombre → portail.
 import { LevelBuilder } from './builder';
-import { balise, courant, dalles, ombres, pilons, stalactites, toupies } from './chunks/caves';
+import { balise, courant, dalles, eclatPointes, gradins, ombres, pilons, stalactites, toupies } from './chunks/caves';
 import { lengthen } from './chunks/kit';
 import { SECRET, TILE } from './types';
 
@@ -98,7 +98,7 @@ export function buildW0207() {
   // Allongé (0.58.0) : deux passages en tronçons, chacun fini par une balise, posés juste après une balise du
   // niveau d'origine (ou à son début), qui glisse intacte vers la droite. Le robot joue chaque passage.
   return lengthen(b.build(), [
-    [51, [[pilons], [balise], [ombres], [dalles], [balise], [pilons, { n: 3 }], [balise]]],
-    [115, [[pilons, { foe: 'top' }], [balise], [courant], [toupies], [balise], [stalactites], [balise]]],
+    [51, [[pilons, { v: 6 }], [balise], [ombres, { v: 4 }], [balise], [eclatPointes, { v: 3 }], [dalles, { v: 4 }], [balise], [gradins, { v: 1 }], [balise]]],
+    [115, [[pilons, { foe: 'top', v: 6 }], [balise], [courant, { v: 0 }], [toupies, { v: 3 }], [balise], [stalactites, { v: 6 }], [balise], [ombres, { v: 0 }], [balise]]],
   ], 2077);
 }

@@ -5,7 +5,9 @@
 // côté d'un vide franchi sur des plateformes lumineuses → herse → portail.
 // Sauts obligatoires : 2 tuiles d'écart au plus, 1,5 tuile de hauteur au plus.
 import { LevelBuilder } from './builder';
-import { balise, branchotins, buttes, escargots, lumis, planches, roncebulles, trouees } from './chunks/forest';
+import {
+  balise, branchotins, buttes, escargotFleur, escargots, lumis, planches, roncebulles, trouees,
+} from './chunks/forest';
 import { lengthen } from './chunks/kit';
 import { SECRET, TILE } from './types';
 
@@ -124,7 +126,7 @@ export function buildW0104() {
   // 0.68.0 : passage déplacé (colonne 54 → 41) : il séparait les dalles et le passage qu'elles ouvrent, laissés à 80 cases l'un
   // de l'autre depuis la 0.58.0 ; `splice` refuse désormais une telle coupure.
   return lengthen(b.build(), [
-    [41, [[lumis], [balise], [roncebulles], [planches], [balise], [escargots], [trouees], [balise]]],
-    [106, [[branchotins], [balise], [lumis], [buttes], [balise], [roncebulles, { n: 2 }], [balise]]],
+    [41, [[lumis, { v: 6 }], [balise], [roncebulles, { v: 2 }], [planches, { v: 11 }], [balise], [escargots, { v: 6 }], [trouees, { v: 18 }], [balise]]],
+    [106, [[branchotins, { v: 1 }], [balise], [lumis, { v: 0 }], [buttes, { v: 12 }], [balise], [roncebulles, { n: 2, v: 0 }], [balise], [escargotFleur, { v: 3 }], [balise]]],
   ], 1047);
 }

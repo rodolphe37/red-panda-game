@@ -311,7 +311,9 @@ function MapLoader({ n, name, src }: { n: number; name: string; src: string }) {
         <span className="ml-glow" />
         {[0, 1, 2, 3, 4].map(i => <span key={i} className={`ml-firefly f${i}`} />)}
         <span className="ml-path" />
-        <span className="ml-panda" style={{ backgroundImage: `url(${run})` }} />
+        {/* Cadre qui sautille, image de course qui défile dedans : deux éléments, chacun une seule animation de
+            transformation. Une même image animée par son fond et par une transformation ne s'affichait pas sur iPhone. */}
+        <span className="ml-panda"><img className="ml-run" src={run} alt="" draggable={false} /></span>
       </div>
       <div className="bar ml-bar" role="progressbar" aria-label="Chargement du monde" aria-valuemin={0} aria-valuemax={100} aria-valuenow={view.pct}>
         <span style={{ width: `${view.pct}%` }} />

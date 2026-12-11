@@ -3,7 +3,10 @@
 // Refusé ici :
 // - `filter` dans un bloc @keyframes ;
 // - `filter` dans une `transition` ;
-// - une règle qui pose à la fois `filter` et `animation` (mettre le filtre sur un enfant, l'animation sur l'enveloppe).
+// - une règle qui pose à la fois `filter` et `animation` (mettre le filtre sur un enfant, l'animation sur l'enveloppe) ;
+// - une règle dont les animations bougent à la fois `transform` et `background-position` (0.70.0 : le panda de l'écran de
+//   chargement de la carte, qui courait par son fond et sautillait par une transformation, n'apparaissait pas sur iPhone ;
+//   séparer en deux éléments, et faire défiler une image par une transformation).
 import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 
@@ -20,10 +23,13 @@ const problems = [];
 for (const file of files) {
   const css = readFileSync(file, 'utf8').replace(/\/\*[\s\S]*?\*\//g, m => m.replace(/[^\n]/g, ' '));
   const line = i => css.slice(0, i).split('\n').length;
-  // Blocs @keyframes (accolades équilibrées).
+  // Blocs @keyframes (accolades équilibrées), avec ce que chacun anime.
+  const moves = new Map();
   for (const m of css.matchAll(/@keyframes\s+([\w-]+)\s*\{/g)) {
     let depth = 1, i = m.index + m[0].length;
     while (depth && i < css.length) { if (css[i] === '{') depth++; else if (css[i] === '}') depth--; i++; }
+    const block = css.slice(m.index + m[0].length, i);
+    moves.set(m[1], { transform: /(^|[\s;{])transform\s*:/.test(block), background: /(^|[\s;{])background-position\s*:/.test(block) });
     if (/(^|[\s;{])(-webkit-)?filter\s*:/.test(css.slice(m.index + m[0].length, i))) {
       problems.push(`${file}:${line(m.index)} : @keyframes ${m[1]} anime un filtre`);
     }
@@ -35,6 +41,13 @@ for (const file of files) {
     const hasFilter = /(^|;)\s*(-webkit-)?filter\s*:\s*(?!none)/.test(body);
     if (/(^|;)\s*transition\s*:[^;]*\bfilter\b/.test(body)) problems.push(`${file}:${line(m.index)} : transition sur un filtre (${sel.trim()})`);
     if (hasFilter && /(^|;)\s*animation\s*:\s*(?!none)/.test(body)) problems.push(`${file}:${line(m.index)} : filtre et animation sur la même règle (${sel.trim()})`);
+    const anim = body.match(/(^|;)\s*animation(-name)?\s*:([^;]*)/);
+    if (anim) {
+      const used = anim[3].split(',').map(a => a.trim().split(/\s+/).find(w => moves.has(w))).filter(Boolean).map(n => moves.get(n));
+      if (used.some(u => u.transform) && used.some(u => u.background)) {
+        problems.push(`${file}:${line(m.index)} : animations de transformation et de position du fond sur la même règle (${sel.trim()})`);
+      }
+    }
   }
 }
 if (problems.length) {

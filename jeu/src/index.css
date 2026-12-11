@@ -836,11 +836,13 @@ button:focus-visible { outline: 3px solid var(--ambre); outline-offset: 2px; }
 }
 @keyframes ml-path { from { background-position: 0 0; } to { background-position: -34px 0; } }
 .ml-panda {
-  position: absolute; left: 50%; bottom: 10px; width: 128px; height: 128px; margin-left: -64px;
-  background-repeat: no-repeat; background-size: 1024px 128px; background-position: 0 0;
-  animation: ml-run .62s steps(8) infinite, ml-bob .31s ease-in-out infinite alternate;
+  position: absolute; left: 50%; bottom: 10px; width: 128px; height: 128px; margin-left: -64px; overflow: hidden;
+  animation: ml-bob .31s ease-in-out infinite alternate;
 }
-@keyframes ml-run { from { background-position: 0 0; } to { background-position: -1024px 0; } }
+/* Les 8 images de course côte à côte, décalées par une transformation (jamais par la position d'un fond, que l'iPhone
+   n'affichait pas avec la transformation du sautillement sur le même élément). */
+.ml-run { display: block; width: 1024px; max-width: none; height: 128px; animation: ml-run .62s steps(8) infinite; }
+@keyframes ml-run { from { transform: translateX(0); } to { transform: translateX(-1024px); } }
 @keyframes ml-bob { from { transform: translateY(0); } to { transform: translateY(-3px); } }
 .ml-glow {
   position: absolute; left: 50%; top: 30px; width: 150px; height: 150px; margin-left: -60px; border-radius: 50%;
@@ -864,6 +866,6 @@ button:focus-visible { outline: 3px solid var(--ambre); outline-offset: 2px; }
 }
 .ml-bar { width: min(320px, 70%); margin-top: 6px; }
 @media (prefers-reduced-motion: reduce) {
-  .ml-path, .ml-panda, .ml-glow, .ml-firefly { animation: none; }
+  .ml-path, .ml-panda, .ml-run, .ml-glow, .ml-firefly { animation: none; }
   .ml-firefly { opacity: .8; }
 }

@@ -6,7 +6,10 @@
 // planches en escalier → balise → planches au-dessus d'un corbeau → un corbeau dans son pré → balise → rondins sur la
 // mare → corbeau au bord d'une trouée → terrier secret (fragment 2) → balise → plateformes lumineuses (fragment 3) →
 // portail.
-import { balise, branchotins, buttes, corbeauVide, corbeaux, entree, escargots, fleur, herissons, lumis, planches, radeau, roncebulles, rondins, sortie, terrier, trouees } from './chunks/forest';
+import {
+  balise, branchotins, buttes, corbeauVide, corbeaux, entree, escargots, fleur, herissonButte, herissons, lumis,
+  planches, radeau, roncebulles, rondins, sortie, souches, terrier, trouees,
+} from './chunks/forest';
 import { assemble, type Chunk } from './chunks/kit';
 
 /** Planche au-dessus d'un hérisson : il fonce dessous sans pouvoir atteindre le panda, qui le regarde faire. */
@@ -47,35 +50,37 @@ const pontCorbeau: Chunk = {
 export const buildW0111 = () => assemble('w01-11', 'Le sentier des bogues', 20111, [
   [entree],
   [pontHerisson],
-  [herissons],
+  [herissons, { v: 0 }],
   [balise],
-  [trouees, { frag: true }],
-  [planches, { power: 'feather' }],
+  [trouees, { frag: true, v: 12 }],
+  [planches, { power: 'feather', v: 0 }],
   [balise],
-  [roncebulles],
-  [buttes],
+  [roncebulles, { v: 0 }],
+  [buttes, { v: 9 }],
   [balise],
-  [herissons],
-  [escargots],
+  [herissons, { v: 1 }],
+  [escargots, { v: 4 }],
   [balise],
   [pontCorbeau],
-  [corbeaux],
+  [corbeaux, { v: 0 }],
   [balise],
-  [rondins],
-  [fleur],
+  [rondins, { v: 2 }],
+  [fleur, { v: 0 }],
   [balise],
-  [corbeaux],
-  [radeau],
+  [corbeaux, { v: 1 }],
+  [radeau, { v: 0 }],
   [balise],
-  [corbeauVide],
-  [terrier],
+  [corbeauVide, { v: 4 }],
+  [terrier, { v: 1 }],
   [balise],
-  [branchotins],
-  [herissons, { n: 2 }],
+  [branchotins, { v: 0 }],
+  [herissonButte, { v: 4 }],
   [balise],
-  [buttes],
-  [corbeaux],
+  [buttes, { v: 2 }],
+  [herissonButte, { v: 6 }],
   [balise],
-  [lumis, { frag: true }],
+  [souches, { v: 3 }],
+  [balise],
+  [lumis, { frag: true, v: 0 }],
   [sortie],
 ], 'dusk', 'forest');

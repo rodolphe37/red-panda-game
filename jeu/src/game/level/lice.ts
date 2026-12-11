@@ -16,7 +16,10 @@ const EDGES = [5, 4, 3];
 /** Ni à moins de `FROM_PLAN` cases d'un saut prévu (départ, arrivée, rebond) du chemin du niveau. */
 const FROM_PLAN = 6;
 const FROM_SPAWN = 15, FROM_EXIT = 15, BETWEEN = 60;
-/** Rien d'autre que des lucioles, de l'or, un fragment ou du décor à moins de `CLEAR` cases (balise : `CP_CLEAR`). */
+/** Rien d'autre que des lucioles, de l'or, un fragment ou du décor à moins de `CLEAR` cases (balise : `CP_CLEAR`).
+ *  Un niveau où aucune place ne reste à ces distances (un récapitulatif chargé, comme W03-19 allongé en 0.69.0) voit un
+ *  de ses scarabées devenir cloporte : sa place a déjà été pensée pour un ennemi qui marche au sol, et aucun niveau du
+ *  village ne reste sans cloporte. */
 const CLEAR = 7, CP_CLEAR = 8;
 const FREE_TYPES = new Set(['firefly', 'gold', 'fragment', 'decor', 'animal']);
 const BOUNCE_LOW = 100, BOUNCE_HIGH = 230;
@@ -104,5 +107,23 @@ export function placeLice(lv: LevelData): LevelData {
       minX: mid - 1.5 * TILE, maxX: mid + 1.5 * TILE, flip: chosen.length % 2 === 1,
     });
   }
-  return { ...lv, entities: [...lv.entities, ...chosen] };
+  if (chosen.length || placed.length) return { ...lv, entities: [...lv.entities, ...chosen] };
+
+  // Aucune place : le scarabée le plus dégagé (loin des sauts prévus et des autres ennemis), sur un sol plat sous un
+  // plafond libre, devient cloporte, à sa place, avec la ronde de trois cases des autres.
+  const room = (e: EntityDef) => {
+    const c = Math.floor(e.x / TILE), row = Math.round(e.y / TILE);
+    if (surface(c) !== row || surface(c - 1) !== row || surface(c + 1) !== row) return -1;
+    const others = busy.filter(o => o !== e).map(o => Math.abs(o.x - e.x));
+    return Math.min(...others, ...jumps.map(x => Math.abs(x - e.x)), Infinity);
+  };
+  const beetle = lv.entities.filter(e => e.type === 'beetle').map(e => ({ e, room: room(e) }))
+    .filter(b => b.room >= 0).sort((p, q) => q.room - p.room)[0]?.e;
+  if (!beetle) return lv;
+  return {
+    ...lv,
+    entities: lv.entities.map(e => e !== beetle ? e : {
+      id: 'louse-001', type: 'louse', x: e.x, y: e.y, minX: e.x - 1.5 * TILE, maxX: e.x + 1.5 * TILE, flip: e.flip,
+    }),
+  };
 }
