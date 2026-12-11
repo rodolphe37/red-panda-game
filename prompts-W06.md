@@ -39,7 +39,7 @@
 
 ## Chapitre 1 (W06-01 à W06-10)
 
-### 01 · W06-01 — Kit de terrain · ☐ À FAIRE
+### 01 · W06-01 — Kit de terrain · ✅ FAIT ET VALIDÉ (11 déc. 2026, W06-01_terrain-dunes-chantantes_6_v3.png ; 6 morceaux, dessus de bande plat à 4 px près, léger voile (3,4 %) ; → R-DUNES, R-BLOC-DUNES (morceau 4))
 - **Joindre, dans cet ordre :**
   1. `R-SOL__TL01_terrain-W01_6_v2_voile-coupe.png` — principe du kit seulement (bandes de sol, échelle d’une tuile, rendu)
 - **Format à choisir avant d'envoyer :** paysage 3:2
@@ -57,9 +57,9 @@ DO NOT INCLUDE: forest leaves, grass, moss, flowers, mushrooms, brown forest ear
 FINAL CHECK: 3 + 3 = 6 pieces; the strip top perfectly flat; transparent background.
 ```
 
-### 02 · W06-02 + W06-11 — Plateformes et architecture · ☐ À FAIRE
+### 02 · W06-02 + W06-11 — Plateformes et architecture · ✅ FAIT ET VALIDÉ (11 déc. 2026, W06-02_plateformes-architecture-dunes_12_v3.png ; 12 pièces ; colonne cassée (6) avec un cran sur le dessus, à aplanir à la découpe ; voile léger 5 %)
 - **Joindre, dans cet ordre :**
-  1. `R-DUNES__…png` — le kit W06-01 validé : couleurs, matières et échelle du monde (créé au tri de la demande 01) *(n'existe pas encore : créée au tri de la demande qui la produit)*
+  1. `R-DUNES__W06-01_terrain-dunes-chantantes_6_v3.png` — le kit W06-01 validé : couleurs, matières et échelle du monde (créé au tri de la demande 01)
 - **Format à choisir avant d'envoyer :** paysage 16:9
 - **Au tri, vérifier :** douze pièces (6 + 6), dessus plats, rien de suspendu (ni corde ni échelle), aucun battant à la porte.
 
@@ -75,9 +75,9 @@ DO NOT INCLUDE: rope ladder, rope, pulley, handle, hanging cloth, lantern, water
 FINAL CHECK: 6 + 6 = 12 pieces; every platform top flat; transparent background.
 ```
 
-### 03 · W06-03 — Grands éléments de décor · ☐ À FAIRE
+### 03 · W06-03 — Grands éléments de décor · ✅ FAIT ET VALIDÉ (11 déc. 2026, W06-03_grands-elements-decor-dunes_6_v3.png ; 6 éléments ; palmier et cactus à 2 px l'un de l'autre (séparés) ; feuillage de l'acacia couleur sable)
 - **Joindre, dans cet ordre :**
-  1. `R-DUNES__…png` — le kit W06-01 validé : couleurs, matières et échelle du monde (créé au tri de la demande 01) *(n'existe pas encore : créée au tri de la demande qui la produit)*
+  1. `R-DUNES__W06-01_terrain-dunes-chantantes_6_v3.png` — le kit W06-01 validé : couleurs, matières et échelle du monde (créé au tri de la demande 01)
 - **Format à choisir avant d'envoyer :** paysage très large 3:1
 - **Au tri, vérifier :** six éléments entiers, inoffensifs : aucune épine dessinée, aucun visage.
 
@@ -92,9 +92,9 @@ DO NOT INCLUDE: spines, thorns, face, eyes, water, rope, vine, lantern, glow, gl
 FINAL CHECK: six elements on one ground line; transparent background.
 ```
 
-### 04 · W06-04 — Petits éléments de décor · ☐ À FAIRE
+### 04 · W06-04 — Petits éléments de décor · ✅ FAIT ET VALIDÉ (11 déc. 2026, W06-04_petits-elements-decor-dunes_10_v3_voile-a-couper.png ; 10 éléments ; voile léger à couper (8 % presque transparent))
 - **Joindre, dans cet ordre :**
-  1. `R-DUNES__…png` — le kit W06-01 validé : couleurs, matières et échelle du monde (créé au tri de la demande 01) *(n'existe pas encore : créée au tri de la demande qui la produit)*
+  1. `R-DUNES__W06-01_terrain-dunes-chantantes_6_v3.png` — le kit W06-01 validé : couleurs, matières et échelle du monde (créé au tri de la demande 01)
 - **Format à choisir avant d'envoyer :** paysage 16:9
 - **Au tri, vérifier :** dix éléments (5 + 5), inoffensifs, aucune épine pointue.
 
@@ -109,9 +109,9 @@ DO NOT INCLUDE: spines, thorns, water, lantern, glow, glowing amber, pink, viole
 FINAL CHECK: 5 + 5 = 10 elements; transparent background.
 ```
 
-### 05 · W06-06 — Mécanismes du monde · ☐ À FAIRE
+### 05 · W06-06 — Mécanismes du monde · ✅ FAIT ET VALIDÉ (11 déc. 2026, W06-06_mecanismes-dunes_12_v3.png ; 12 dessins ; voile presque invisible (alpha 1 à 7, enlevé par le nettoyage habituel) ; lueur de la pierre qui chante déborde un peu des traits)
 - **Joindre, dans cet ordre :**
-  1. `R-DUNES__…png` — le kit W06-01 validé : couleurs, matières et échelle du monde (créé au tri de la demande 01) *(n'existe pas encore : créée au tri de la demande qui la produit)*
+  1. `R-DUNES__W06-01_terrain-dunes-chantantes_6_v3.png` — le kit W06-01 validé : couleurs, matières et échelle du monde (créé au tri de la demande 01)
 - **Format à choisir avant d'envoyer :** carré 1:1
 - **Au tri, vérifier :** douze dessins (4 lignes de 3) ; dans chaque ligne le même objet au même endroit et à la même taille ; aucun personnage. Le sable qui s’écoule a 3 états au lieu des 4 de la fiche (grille régulière).
 
@@ -127,9 +127,9 @@ DO NOT INCLUDE: character, water, rays, halo, sparkles, lantern, glowing amber, 
 FINAL CHECK: 3 + 3 + 3 + 3 = 12 drawings; transparent background.
 ```
 
-### 06 · W06-07 — Plateformes lumineuses des dunes · ☐ À FAIRE
+### 06 · W06-07 — Plateformes lumineuses des dunes · ✅ FAIT ET VALIDÉ (11 déc. 2026, W06-07_plateforme-lumineuse-dunes_10_v3_fond-noir.png ; 6 + 4 sur noir pur ; la ligne 2 est dessinée environ 25 % plus grande que la ligne 1 : à ramener à la même taille à la découpe)
 - **Joindre, dans cet ordre :**
-  1. `R-DUNES__…png` — le kit W06-01 validé : couleurs, matières et échelle du monde (créé au tri de la demande 01) *(n'existe pas encore : créée au tri de la demande qui la produit)*
+  1. `R-DUNES__W06-01_terrain-dunes-chantantes_6_v3.png` — le kit W06-01 validé : couleurs, matières et échelle du monde (créé au tri de la demande 01)
   2. `R-FX__FX01-FX10_collecte-luciole-balise_12_v2_fond-noir.png` — douceur de la lumière seulement
 - **Format à choisir avant d'envoyer :** paysage 16:9
 - **Au tri, vérifier :** fond noir pur ; ligne 1 : contour pointillé puis la dalle qui s’emplit de lumière (6) ; ligne 2 : extinction jusqu’au contour (4). Même découpe que P04, W02-07, W04-07 et W05-07.
@@ -145,9 +145,9 @@ DO NOT INCLUDE: rays, sparkles flying away, leaf, flower, plant, crystal, purple
 FINAL CHECK: 6 drawings in row 1, 4 in row 2, 10 in all, on pure black.
 ```
 
-### 07 · W06-18 (1) — Bloc cassable des dunes · ☐ À FAIRE
+### 07 · W06-18 (1) — Bloc cassable des dunes · ✅ FAIT ET VALIDÉ (11 déc. 2026, W06-18-1_bloc-cassable-dunes_9_v3.png ; 3 blocs + 6 débris, fissures ambre)
 - **Joindre, dans cet ordre :**
-  1. `R-DUNES__…png` — le kit W06-01 validé : couleurs, matières et échelle du monde (créé au tri de la demande 01) *(n'existe pas encore : créée au tri de la demande qui la produit)*
+  1. `R-DUNES__W06-01_terrain-dunes-chantantes_6_v3.png` — le kit W06-01 validé : couleurs, matières et échelle du monde (créé au tri de la demande 01)
 - **Format à choisir avant d'envoyer :** 4:3
 - **Au tri, vérifier :** trois blocs puis six débris ; le bloc reprend le bloc de remplissage du kit ; fissures ambre ; aucun sable doré lumineux.
 
@@ -163,9 +163,9 @@ DO NOT INCLUDE: sand on top of the block, grass, leaf, crystal, purple, violet, 
 FINAL CHECK: 3 blocks, then 6 pieces of debris; transparent background.
 ```
 
-### 08 · W06-18 (2) — Bloc du passage secret des dunes · ☐ À FAIRE
+### 08 · W06-18 (2) — Bloc du passage secret des dunes · ✅ FAIT ET VALIDÉ (11 déc. 2026, W06-18-2_bloc-passage-secret-dunes_3_v3.png ; 3 dessins peints, le 1 reprend le bloc du kit, fissures discrètes, passage peint en profondeur)
 - **Joindre, dans cet ordre :**
-  1. `R-BLOC-DUNES__…png` — le bloc de remplissage du kit seul, à reprendre tel quel (découpé au tri de la demande 01) *(n'existe pas encore : créée au tri de la demande qui la produit)*
+  1. `R-BLOC-DUNES__W06-01_bloc-de-remplissage_seul.png` — le bloc de remplissage du kit seul, à reprendre tel quel (découpé au tri de la demande 01)
 - **Format à choisir avant d'envoyer :** paysage 16:9
 - **Au tri, vérifier :** trois dessins peints, pas collés par programme ; le 1 identique au bloc de remplissage du kit (pas au bloc cassable) ; fissures du 2 discrètes mais lisibles ; passage du 3 peint en profondeur. Si ChatGPT annonce une « méthode hybride » ou du code, refuser et redemander.
 
@@ -180,7 +180,7 @@ DO NOT INCLUDE: sand dune on top, grass, plants, runes, stars, gold, violet, pur
 FINAL CHECK: three drawings in one row; drawing 1 matches Image 1; transparent background.
 ```
 
-### 09 · W06-12 — Portail de fin de niveau · ☐ À FAIRE
+### 09 · W06-12 — Portail de fin de niveau · ✅ FAIT ET VALIDÉ (11 déc. 2026, W06-12_portail-dunes_v3.png ; cadre seul, intérieur transparent, rune turquoise éteinte ; sable du sommet à 3 px du bord haut)
 - **Joindre, dans cet ordre :**
   1. `R-PORTAIL__O06_portail-cadre_v2.png` — forme et construction du portail seulement
 - **Format à choisir avant d'envoyer :** carré 1:1
@@ -197,9 +197,9 @@ DO NOT INCLUDE: glow, lit lantern, gold, glowing amber, pink, violet, purple, te
 FINAL CHECK: one portal frame, its inside empty and transparent.
 ```
 
-### 10 · W06-13 (1) — Parallaxe, couche 1 : ciel · ☐ À FAIRE
+### 10 · W06-13 (1) — Parallaxe, couche 1 : ciel · ✅ FAIT ET VALIDÉ (11 déc. 2026, W06-13_couche1-ciel_v3.png ; opaque, soleil voilé à 31 % de la largeur, raccord gauche-droite mesuré (écart moyen 1,8 sur 255) ; 1672 × 941)
 - **Joindre, dans cet ordre :**
-  1. `R-DUNES__…png` — le kit W06-01 validé : couleurs, matières et échelle du monde (créé au tri de la demande 01) *(n'existe pas encore : créée au tri de la demande qui la produit)*
+  1. `R-DUNES__W06-01_terrain-dunes-chantantes_6_v3.png` — le kit W06-01 validé : couleurs, matières et échelle du monde (créé au tri de la demande 01)
 - **Format à choisir avant d'envoyer :** paysage 16:9
 - **Au tri, vérifier :** image opaque, soleil voilé loin des bords, raccord gauche-droite (mêmes couleurs à la même hauteur).
 
@@ -214,9 +214,9 @@ DO NOT INCLUDE: full panorama, transparent holes inside the masses, playable gro
 FINAL CHECK: one single layer; its left and right edges match seamlessly.
 ```
 
-### 11 · W06-13 (2) — Parallaxe, couche 2 : lointain · ☐ À FAIRE
+### 11 · W06-13 (2) — Parallaxe, couche 2 : lointain · ✅ FAIT ET VALIDÉ (11 déc. 2026, W06-13_couche2-lointain_v3.png ; dunes + mesa à 64 % de la largeur ; la crête touche les deux bords à 66 % de la hauteur (au lieu de 60), à la même hauteur des deux côtés, couleurs raccord (écart moyen 3,5))
 - **Joindre, dans cet ordre :**
-  1. `R-DUNES__…png` — le kit W06-01 validé : couleurs, matières et échelle du monde (créé au tri de la demande 01) *(n'existe pas encore : créée au tri de la demande qui la produit)*
+  1. `R-DUNES__W06-01_terrain-dunes-chantantes_6_v3.png` — le kit W06-01 validé : couleurs, matières et échelle du monde (créé au tri de la demande 01)
 - **Format à choisir avant d'envoyer :** paysage 16:9
 - **Au tri, vérifier :** bande de dunes lointaines, haut transparent, la ligne de crête touche les deux bords à 60 % de la hauteur.
 
@@ -231,9 +231,9 @@ DO NOT INCLUDE: full panorama, transparent holes inside the masses, playable gro
 FINAL CHECK: one single layer; its left and right edges match seamlessly.
 ```
 
-### 12 · W06-13 (3) — Parallaxe, couche 3 : intermédiaire · ☐ À FAIRE
+### 12 · W06-13 (3) — Parallaxe, couche 3 : intermédiaire · ✅ FAIT ET VALIDÉ (11 déc. 2026, W06-13_couche3-intermediaire_v3_voile-a-couper.png ; dunes jusqu'au bas, oasis au milieu, palmiers loin des bords, raccord à 66 % des deux côtés ; voile 6,6 % coupé → R-DUNES-FOND)
 - **Joindre, dans cet ordre :**
-  1. `R-DUNES__…png` — le kit W06-01 validé : couleurs, matières et échelle du monde (créé au tri de la demande 01) *(n'existe pas encore : créée au tri de la demande qui la produit)*
+  1. `R-DUNES__W06-01_terrain-dunes-chantantes_6_v3.png` — le kit W06-01 validé : couleurs, matières et échelle du monde (créé au tri de la demande 01)
 - **Format à choisir avant d'envoyer :** paysage 16:9
 - **Au tri, vérifier :** dunes moyennes, palmiers jamais coupés par les bords, haut transparent ; raccord à 65 %. Au tri : la couche validée (voile coupé) devient **R-DUNES-FOND**.
 
@@ -242,16 +242,16 @@ STRICT GAME ASSET. This is a production sprite sheet for an original 2D platform
 
 FORMAT: wide landscape 16:9 (at least 2048 × 1152). ONE single background layer for the parallax scrolling of the singing-dunes world. True transparent background (real alpha channel), never a drawn checkerboard, no haze, no shadow.
 ATTACHED IMAGES: Image 1 is the validated terrain kit of the singing-dunes world (packed pale golden sand with wind ripples on top, terracotta sandstone with horizontal strata below): use only its colours; draw none of its pieces and ignore its background.
-SUBJECT: mid-distance: a continuous band of medium dunes whose top stays between 55 % and 70 % of the image height from the top, with three small groups of date palms and, in the middle, a distant oasis: a small pool of turquoise water among a few palms. The palms rise higher, up to about 30 % from the top, and none of them is cut by the left or right edge. Only the dunes meet the left and right edges, at the same height (65 % from the top) and with the same colours on both sides, so that the layer can be repeated horizontally without a seam. Draw no sky, no sun and no clouds: everything above the dunes and the palms is fully transparent.
+SUBJECT: mid-distance: a continuous band of medium dunes whose top stays between 55 % and 70 % of the image height from the top, with three small groups of date palms and, in the middle, a distant oasis: a small pool of turquoise water among a few palms. The palms rise higher, up to about 30 % from the top, and none of them is cut by the left or right edge. Only the dunes meet the left and right edges, at the same height (65 % from the top) and with the same colours on both sides, so that the layer can be repeated horizontally without a seam. The dunes fill everything below their top line down to the bottom edge of the image, with no gap and no straight cut. Draw no sky, no sun and no clouds: everything above the dunes and the palms is fully transparent.
 STYLE AND COLOURS: soft painted style, a warm, quiet desert painted only in pale golden sand, ochre, terracotta and oasis turquoise, low contrast so the action stays readable.
 DO NOT INCLUDE: full panorama, transparent holes inside the masses, playable ground, character, rope, ladder, lantern, floating lights, glowing amber, pink, violet, purple, sky, sun, clouds, hanging palm fronds reaching the ground, text, letters, numbers, logo.
 FINAL CHECK: one single layer; its left and right edges match seamlessly.
 ```
 
-### 13 · W06-13 (4) — Parallaxe, couche 4 : proche · ☐ À FAIRE
+### 13 · W06-13 (4) — Parallaxe, couche 4 : proche · ✅ FAIT ET VALIDÉ (11 déc. 2026, W06-13_couche4-proche_deux-palmiers_v3.png ; deux troncs de palmier à 22 % et 75 % de la largeur, marges vides de 187 et 190 px ; le pied (rocher) s'arrête 13 px au-dessus du bas, caché par le sol)
 - **Joindre, dans cet ordre :**
   1. `R-COUCHE-PROCHE__W03-16_couche4-mid-near_deux-troncs_v2.png` — composition d’une couche proche seulement
-  2. `R-DUNES__…png` — le kit W06-01 validé : couleurs, matières et échelle du monde (créé au tri de la demande 01) *(n'existe pas encore : créée au tri de la demande qui la produit)*
+  2. `R-DUNES__W06-01_terrain-dunes-chantantes_6_v3.png` — le kit W06-01 validé : couleurs, matières et échelle du monde (créé au tri de la demande 01)
 - **Format à choisir avant d'envoyer :** paysage 16:9
 - **Au tri, vérifier :** deux troncs de palmier entiers à un quart de chaque bord, bords gauche et droit vides, rien de suspendu.
 
@@ -266,10 +266,10 @@ DO NOT INCLUDE: full panorama, transparent holes inside the masses, playable gro
 FINAL CHECK: one single layer; its left and right edges match seamlessly.
 ```
 
-### 14 · W06-14 — Avant-plan · ☐ À FAIRE
+### 14 · W06-14 — Avant-plan · ✅ FAIT ET VALIDÉ (11 déc. 2026, W06-14_avant-plan-silhouettes_5_v3.png ; 5 éléments séparés, seule la palme touche le haut (bord gauche libre à 3 px), luminance max 127 (≤ gris moyen), bas vide)
 - **Joindre, dans cet ordre :**
   1. `R-AVANT-PLAN__W04-14_avant-plan-silhouettes_5_v2.png` — composition d’un avant-plan seulement
-  2. `R-DUNES__…png` — le kit W06-01 validé : couleurs, matières et échelle du monde (créé au tri de la demande 01) *(n'existe pas encore : créée au tri de la demande qui la produit)*
+  2. `R-DUNES__W06-01_terrain-dunes-chantantes_6_v3.png` — le kit W06-01 validé : couleurs, matières et échelle du monde (créé au tri de la demande 01)
 - **Format à choisir avant d'envoyer :** paysage 16:9
 - **Au tri, vérifier :** cinq éléments sombres (palme, rocher, jarre, deux touffes d’herbes), séparés, aucun ne touche le bas de l’image, aucune bande de sol, tous plus sombres que le kit.
 
@@ -285,10 +285,10 @@ DO NOT INCLUDE: branch, ground strip, sand bank, dune along the bottom, stones a
 FINAL CHECK: five separate elements, none standing on the bottom edge; transparent background.
 ```
 
-### 15 · EN21-A — Scorpion de grès, planche A · ☐ À FAIRE
+### 15 · EN21-A — Scorpion de grès, planche A · ✅ FAIT ET VALIDÉ (11 déc. 2026, EN21-A_scorpion-gres_concept_10_v3.png ; 10 dessins, plume au bout de la queue, pinces rondes ; air grognon (sourcils froncés) en vue de face et en ligne 2, comme demandé (« grumpy ») ; → R-SCORPION)
 - **Joindre, dans cet ordre :**
   1. `R-ENNEMI-2__EN03_papillon-crepusculaire_10_v2.png` — style seul (laine feutrée, grands yeux, lumière en haut à gauche)
-  2. `R-DUNES__…png` — le kit W06-01 validé : couleurs, matières et échelle du monde (créé au tri de la demande 01) *(n'existe pas encore : créée au tri de la demande qui la produit)*
+  2. `R-DUNES__W06-01_terrain-dunes-chantantes_6_v3.png` — le kit W06-01 validé : couleurs, matières et échelle du monde (créé au tri de la demande 01)
 - **Format à choisir avant d'envoyer :** paysage 3:2
 - **Au tri, vérifier :** dix dessins (2, 4, 4) ; queue terminée par une plume douce, aucun dard, pinces arrondies sans pointe. Au tri, découper la vue de profil seule : elle devient **R-SCORPION**.
 
@@ -303,9 +303,9 @@ DO NOT INCLUDE: stinger, sharp points, sand, dust, glow, motion lines, symbols, 
 FINAL CHECK: 2 + 4 + 4 = 10 drawings of the same character; rows 2 and 3 all facing right; transparent background.
 ```
 
-### 16 · EN21-B — Scorpion de grès, planche B · ☐ À FAIRE
+### 16 · EN21-B — Scorpion de grès, planche B · ✅ FAIT ET VALIDÉ (11 déc. 2026, EN21-B_scorpion-gres_alerte-marche_6_v3.png ; 6 profils (alerte puis marche) ; sourcils froncés repris du profil validé (air grognon de la planche A) alors que la fiche dit « never frowning » ; pinces ouvertes du 2 à bouts arrondis)
 - **Joindre, dans cet ordre :**
-  1. `R-SCORPION__…png` — vue de profil seule de EN21-A validée, créée au tri *(n'existe pas encore : créée au tri de la demande qui la produit)*
+  1. `R-SCORPION__EN21-A_scorpion-gres_profil-seul.png` — vue de profil seule de EN21-A validée, créée au tri
 - **Format à choisir avant d'envoyer :** paysage très large 3:1
 - **Au tri, vérifier :** 6 dessins de profil, même personnage que la planche A.
 
@@ -320,10 +320,10 @@ DO NOT INCLUDE: stinger, sharp points, sand, dust, glow, motion lines, symbols, 
 FINAL CHECK: six drawings in one row, all facing right, the same character as Image 1; transparent background.
 ```
 
-### 17 · EN22-A — Serpent des sables, planche A · ☐ À FAIRE
+### 17 · EN22-A — Serpent des sables, planche A · ✅ FAIT ET VALIDÉ (11 déc. 2026, EN22-A_serpent-sables_concept_10_v3.png ; 10 dessins, yeux turquoise, écailles en tuiles, ni crochets ni langue → R-SERPENT)
 - **Joindre, dans cet ordre :**
   1. `R-ENNEMI-2__EN03_papillon-crepusculaire_10_v2.png` — style seul (laine feutrée, grands yeux, lumière en haut à gauche)
-  2. `R-DUNES__…png` — le kit W06-01 validé : couleurs, matières et échelle du monde (créé au tri de la demande 01) *(n'existe pas encore : créée au tri de la demande qui la produit)*
+  2. `R-DUNES__W06-01_terrain-dunes-chantantes_6_v3.png` — le kit W06-01 validé : couleurs, matières et échelle du monde (créé au tri de la demande 01)
 - **Format à choisir avant d'envoyer :** paysage 3:2
 - **Au tri, vérifier :** dix dessins (2, 4, 4) ; yeux turquoise, écailles en petites tuiles, ni crochets ni langue fourchue. Au tri, découper la vue de profil seule : elle devient **R-SERPENT**.
 
@@ -338,9 +338,9 @@ DO NOT INCLUDE: sand, dust, splash, fangs, tongue, glow, motion lines, symbols, 
 FINAL CHECK: 2 + 4 + 4 = 10 drawings of the same character; rows 2 and 3 all facing right; transparent background.
 ```
 
-### 18 · EN22-B — Serpent des sables, planche B · ☐ À FAIRE
+### 18 · EN22-B — Serpent des sables, planche B · ✅ FAIT ET VALIDÉ (11 déc. 2026, EN22-B_serpent-sables_glisse-bond_6_v3.png ; 6 profils (glisse puis bond) ; le bond du 4 est plus une montée en S qu'une haute arche)
 - **Joindre, dans cet ordre :**
-  1. `R-SERPENT__…png` — vue de profil seule de EN22-A validée, créée au tri *(n'existe pas encore : créée au tri de la demande qui la produit)*
+  1. `R-SERPENT__EN22-A_serpent-sables_profil-seul.png` — vue de profil seule de EN22-A validée, créée au tri
 - **Format à choisir avant d'envoyer :** paysage très large 3:1
 - **Au tri, vérifier :** 6 dessins de profil, même personnage que la planche A.
 
@@ -355,10 +355,10 @@ DO NOT INCLUDE: sand, dust, splash, fangs, tongue, glow, motion lines, symbols, 
 FINAL CHECK: six drawings in one row, all facing right, the same character as Image 1; transparent background.
 ```
 
-### 19 · EN23-A — Cactus-grelot, planche A · ☐ À FAIRE
+### 19 · EN23-A — Cactus-grelot, planche A · ✅ FAIT ET VALIDÉ (11 déc. 2026, EN23-A_cactus-grelot_concept_10_v3.png ; 10 dessins, sans épines, fleur crème (cœur jaune), grelot ; au dernier dessin le grelot posé est séparé du corps (à garder avec lui à la découpe) ; voile léger 8,5 % → R-CACTUS)
 - **Joindre, dans cet ordre :**
   1. `R-ENNEMI-2__EN03_papillon-crepusculaire_10_v2.png` — style seul (laine feutrée, grands yeux, lumière en haut à gauche)
-  2. `R-DUNES__…png` — le kit W06-01 validé : couleurs, matières et échelle du monde (créé au tri de la demande 01) *(n'existe pas encore : créée au tri de la demande qui la produit)*
+  2. `R-DUNES__W06-01_terrain-dunes-chantantes_6_v3.png` — le kit W06-01 validé : couleurs, matières et échelle du monde (créé au tri de la demande 01)
 - **Format à choisir avant d'envoyer :** paysage 3:2
 - **Au tri, vérifier :** dix dessins (2, 4, 4) ; aucune épine, une petite fleur crème sur la tête (repère de la roulade), grelot de graines dans une main. Au tri, découper la vue de profil seule : elle devient **R-CACTUS**.
 
@@ -373,9 +373,9 @@ DO NOT INCLUDE: spines, thorns, sand, dust, glow, motion lines, symbols, yellow-
 FINAL CHECK: 2 + 4 + 4 = 10 drawings of the same character; rows 2 and 3 all facing right; transparent background.
 ```
 
-### 20 · EN23-B — Cactus-grelot, planche B · ☐ À FAIRE
+### 20 · EN23-B — Cactus-grelot, planche B · ✅ FAIT ET VALIDÉ (11 déc. 2026, EN23-B_cactus-grelot_roulade_8_v3.png ; le cactus entier tourne, fleur à 12 h, 1 h 30, 3 h… 10 h 30, à l'envers au 5 ; yeux plissés dessinés en petits traits doublés)
 - **Joindre, dans cet ordre :**
-  1. `R-CACTUS__…png` — vue de profil seule de EN23-A validée, créée au tri *(n'existe pas encore : créée au tri de la demande qui la produit)*
+  1. `R-CACTUS__EN23-A_cactus-grelot_profil-seul.png` — vue de profil seule de EN23-A validée, créée au tri
 - **Format à choisir avant d'envoyer :** paysage 16:9
 - **Au tri, vérifier :** 8 dessins de profil, même personnage que la planche A.
 
@@ -385,15 +385,15 @@ STRICT GAME ASSET. This is a production sprite sheet for an original 2D platform
 FORMAT: landscape 16:9. Exactly EIGHT drawings on two rows of four, same size, well apart, nothing cut off. True transparent background (real alpha channel), never a drawn checkerboard, no haze, no shadow.
 ATTACHED IMAGES: Image 1 is the validated side view of the Rattle Cactus: keep its shape, colours, proportions and rendering exactly. Make a NEW image; do not edit Image 1 and do not reuse its layout.
 CHARACTER: the Rattle Cactus: a small round barrel cactus made of matte felted wool (not glossy, not plastic): soft sage green with rounded vertical ribs and tiny pale cream dots instead of spines; on top of its head, one small pale-cream flower; two big round dark-brown eyes with white highlights and a small closed smile; two short stubby arms, one of them holding a small round dry seed-pod rattle in pale tan; two short round feet. It has no spines, no thorns and no teeth.
-LAYOUT: all eight in strict side view facing right, it rolls to the right like a ball, arms and feet tucked in, eyes squeezed shut, the rattle held against its body; the cream flower is the marker of the rotation: eight drawings on two rows of four, the cactus turning clockwise: the flower at 12 o’clock on drawing 1, then 1:30, 3, 4:30, 6, 7:30, 9 and 10:30 on drawing 8. Same size and same centre in every cell.
+LAYOUT: all eight in strict side view facing right, it rolls to the right like a ball, arms and feet tucked in, eyes squeezed shut, the rattle held against its body; the cream flower is the marker of the rotation: eight drawings on two rows of four, the cactus turning clockwise: the flower at 12 o’clock on drawing 1, then 1:30, 3, 4:30, 6, 7:30, 9 and 10:30 on drawing 8. The WHOLE cactus turns as one solid ball, like a wheel: its face, its tucked arms, its feet and its rattle turn with the flower, by 45 degrees from one drawing to the next; on drawing 5 the cactus is completely upside down, its face at the bottom and its feet at the top. Same size and same centre in every cell.
 DO NOT INCLUDE: spines, thorns, sand, dust, glow, motion lines, symbols, yellow-orange flower, glowing amber, pink, violet, purple, front view, three-quarter view, back view, a second character, text, letters, numbers, logo.
 FINAL CHECK: eight drawings on two rows of four, all facing right, the same character as Image 1; transparent background.
 ```
 
-### 21 · EN24-A — Gerboise-ressort, planche A · ☐ À FAIRE
+### 21 · EN24-A — Gerboise-ressort, planche A · ✅ FAIT ET VALIDÉ (11 déc. 2026, EN24-A_gerboise-ressort_concept_10_v3.png ; 10 dessins, grandes oreilles, longues pattes arrière, queue à houppe (moins longue que demandé) → R-GERBOISE)
 - **Joindre, dans cet ordre :**
   1. `R-ENNEMI-2__EN03_papillon-crepusculaire_10_v2.png` — style seul (laine feutrée, grands yeux, lumière en haut à gauche)
-  2. `R-DUNES__…png` — le kit W06-01 validé : couleurs, matières et échelle du monde (créé au tri de la demande 01) *(n'existe pas encore : créée au tri de la demande qui la produit)*
+  2. `R-DUNES__W06-01_terrain-dunes-chantantes_6_v3.png` — le kit W06-01 validé : couleurs, matières et échelle du monde (créé au tri de la demande 01)
 - **Format à choisir avant d'envoyer :** paysage 3:2
 - **Au tri, vérifier :** dix dessins (2, 4, 4) ; grandes oreilles, longues pattes arrière, longue queue à houppe. Au tri, découper la vue de profil seule : elle devient **R-GERBOISE**.
 
@@ -408,9 +408,9 @@ DO NOT INCLUDE: sand, dust, glow, motion lines, symbols, glowing amber, pink, vi
 FINAL CHECK: 2 + 4 + 4 = 10 drawings of the same character; rows 2 and 3 all facing right; transparent background.
 ```
 
-### 22 · EN24-B — Gerboise-ressort, planche B · ☐ À FAIRE
+### 22 · EN24-B — Gerboise-ressort, planche B · ✅ FAIT ET VALIDÉ (11 déc. 2026, EN24-B_gerboise-ressort_bond_6_v3.png ; 6 profils du bond ; dessinés le long d'un arc au lieu de la même hauteur : chaque dessin est à recaler à la découpe (séparés, rien de coupé) ; voile léger 7,9 %)
 - **Joindre, dans cet ordre :**
-  1. `R-GERBOISE__…png` — vue de profil seule de EN24-A validée, créée au tri *(n'existe pas encore : créée au tri de la demande qui la produit)*
+  1. `R-GERBOISE__EN24-A_gerboise-ressort_profil-seul.png` — vue de profil seule de EN24-A validée, créée au tri
 - **Format à choisir avant d'envoyer :** paysage très large 3:1
 - **Au tri, vérifier :** 6 dessins de profil, même personnage que la planche A.
 
@@ -425,7 +425,7 @@ DO NOT INCLUDE: sand, dust, glow, motion lines, symbols, glowing amber, pink, vi
 FINAL CHECK: six drawings in one row, all facing right, the same character as Image 1; transparent background.
 ```
 
-### 23 · FX31 — Écho des dunes · ☐ À FAIRE
+### 23 · FX31 — Écho des dunes · ✅ FAIT ET VALIDÉ (11 déc. 2026, FX31_echo-des-dunes_12_v3_fond-noir.png ; noir pur ; 6 anneaux turquoise au centre sombre, aucun disque plein ; 6 états du sable jusqu'à la dalle)
 - **Joindre, dans cet ordre :**
   1. `R-FX__FX01-FX10_collecte-luciole-balise_12_v2_fond-noir.png` — douceur de la lumière seulement
 - **Format à choisir avant d'envoyer :** paysage 16:9
@@ -441,9 +441,9 @@ DO NOT INCLUDE: filled disc, flash, rays, stars, sparkles, character, glowing am
 FINAL CHECK: 6 rings in row 1, 6 sand drawings in row 2, on pure black.
 ```
 
-### 24 · O27 — Puits de l’oasis · ☐ À FAIRE
+### 24 · O27 — Puits de l’oasis · ✅ FAIT ET VALIDÉ (11 déc. 2026, O27_puits-oasis_3_v3.png ; 3 états au même endroit (sec, eau qui monte, plein) ; jeune palmier qui reverdit, fleurs crème)
 - **Joindre, dans cet ordre :**
-  1. `R-DUNES__…png` — le kit W06-01 validé : couleurs, matières et échelle du monde (créé au tri de la demande 01) *(n'existe pas encore : créée au tri de la demande qui la produit)*
+  1. `R-DUNES__W06-01_terrain-dunes-chantantes_6_v3.png` — le kit W06-01 validé : couleurs, matières et échelle du monde (créé au tri de la demande 01)
 - **Format à choisir avant d'envoyer :** paysage très large 3:1
 - **Au tri, vérifier :** trois états du même puits au même endroit ; eau turquoise seulement dans le dernier ; fleur du palmier crème, jamais rose.
 
@@ -458,9 +458,9 @@ DO NOT INCLUDE: water overflowing, splash, rays, glow, character, rope, bucket, 
 FINAL CHECK: three drawings in one row of the same well; transparent background.
 ```
 
-### 25 · P21 + P22 — Tempête de sable et buissons d’épines · ☐ À FAIRE
+### 25 · P21 + P22 — Tempête de sable et buissons d’épines · ✅ FAIT ET VALIDÉ (11 déc. 2026, P21-P22_tempete-sable-buissons-epines_6_v3.png ; rideau de tempête en 3 états (pourpre au plus épais), 3 buissons aux épines en perles pourpres ; voile presque invisible (alpha 1 à 7))
 - **Joindre, dans cet ordre :**
-  1. `R-DUNES__…png` — le kit W06-01 validé : couleurs, matières et échelle du monde (créé au tri de la demande 01) *(n'existe pas encore : créée au tri de la demande qui la produit)*
+  1. `R-DUNES__W06-01_terrain-dunes-chantantes_6_v3.png` — le kit W06-01 validé : couleurs, matières et échelle du monde (créé au tri de la demande 01)
 - **Format à choisir avant d'envoyer :** paysage 16:9
 - **Au tri, vérifier :** ligne 1 : trois états du même rideau de tempête ; ligne 2 : trois buissons aux épines arrondies pourpres (le violet-pourpre signale un danger dans tout le jeu, guide § 1).
 
@@ -470,15 +470,15 @@ STRICT GAME ASSET. This is a production sprite sheet for an original 2D platform
 FORMAT: landscape 16:9. Two rows of exactly THREE drawings each, same size, well apart, nothing cut off, strictly from the side. True transparent background (real alpha channel), never a drawn checkerboard, no haze, no shadow.
 ATTACHED IMAGES: Image 1 is the validated terrain kit of the singing-dunes world (packed pale golden sand with wind ripples on top, terracotta sandstone with horizontal strata below): copy ONLY its materials, its colours and its scale; draw none of its pieces.
 SUBJECT: two dangers of the singing dunes; in this game, a dusky purple touch marks a danger.
-LAYOUT: Row 1, a sandstorm curtain announced, two tiles wide and three tiles tall, the same outline in all three: 1 first grains: a thin, sparse veil of pale sand grains; 2 the thick curtain: a dense swirling wall of ochre sand with a few dusky purple streaks in its thickest part; 3 falling back: a low, thinning cloud of grains settling down. Row 2, three dry thorn bushes, each about one tile tall, different shapes: dry pale-ochre twigs whose rounded thorns are tinted a clear dusky purple.
+LAYOUT: Row 1, a sandstorm curtain announced, two tiles wide and three tiles tall, the same outline in all three: 1 first grains: a thin, sparse veil of pale sand grains; 2 the thick curtain: a dense swirling wall of ochre sand with a few dusky purple streaks in its thickest part; 3 falling back: a low, thinning cloud of grains settling down. Row 2, three dry thorn bushes, each about one tile tall, different shapes: dry pale-ochre twigs whose thorns are tinted a clear dusky purple; every thorn is a short, blunt rounded nub with a soft ball-shaped tip, like a felt bead, never a sharp point.
 STYLE AND COLOURS: soft 3D rendering, light from the top left, a warm, quiet desert painted only in pale golden sand, ochre, terracotta and oasis turquoise, the dusky purple only on the dangerous parts.
 DO NOT INCLUDE: ground, character, face, eyes, glow, pink, glowing amber, purple anywhere else, text, letters, numbers, logo.
 FINAL CHECK: 3 storm drawings in row 1, 3 thorn bushes in row 2; transparent background.
 ```
 
-### 26 · P23 — Rocher roulant · ☐ À FAIRE
+### 26 · P23 — Rocher roulant · ✅ FAIT ET VALIDÉ (11 déc. 2026, P23_rocher-roulant_8_v3.png ; fissure pourpre à 12 h, 1 h 30… 10 h 30, strates qui tournent avec (prompt précisé d'avance comme pour le cactus) ; les cailloux incrustés changent un peu de place d'un dessin à l'autre)
 - **Joindre, dans cet ordre :**
-  1. `R-DUNES__…png` — le kit W06-01 validé : couleurs, matières et échelle du monde (créé au tri de la demande 01) *(n'existe pas encore : créée au tri de la demande qui la produit)*
+  1. `R-DUNES__W06-01_terrain-dunes-chantantes_6_v3.png` — le kit W06-01 validé : couleurs, matières et échelle du monde (créé au tri de la demande 01)
 - **Format à choisir avant d'envoyer :** paysage 16:9
 - **Au tri, vérifier :** huit dessins du même rocher, même taille et même centre ; la fissure pourpre (danger) sert de repère de rotation.
 
@@ -487,15 +487,15 @@ STRICT GAME ASSET. This is a production sprite sheet for an original 2D platform
 
 FORMAT: landscape 16:9. Exactly EIGHT drawings on two rows of four, same size and same centre in every cell, well apart, nothing cut off. True transparent background (real alpha channel), never a drawn checkerboard, no haze, no shadow.
 ATTACHED IMAGES: Image 1 is the validated terrain kit of the singing-dunes world (packed pale golden sand with wind ripples on top, terracotta sandstone with horizontal strata below): copy ONLY its materials, its colours and its scale; draw none of its pieces.
-SUBJECT: a round boulder of terracotta sandstone with horizontal strata, about one and a half tiles tall, rolling to the right. One crack on its surface is tinted a clear dusky purple (in this game, purple marks a danger) and serves as the marker of the rotation: the boulder turns clockwise, the crack at 12 o’clock on drawing 1, then 1:30, 3, 4:30, 6, 7:30, 9 and 10:30 on drawing 8.
+SUBJECT: a round boulder of terracotta sandstone with horizontal strata, about one and a half tiles tall, rolling to the right. One crack on its surface is tinted a clear dusky purple (in this game, purple marks a danger) and serves as the marker of the rotation: the boulder turns clockwise, the crack at 12 o’clock on drawing 1, then 1:30, 3, 4:30, 6, 7:30, 9 and 10:30 on drawing 8. The WHOLE boulder turns as one solid ball, like a wheel: its strata, its pebbles and the crack all turn together, by 45 degrees from one drawing to the next, while the light stays from the top left.
 STYLE AND COLOURS: soft 3D rendering, light from the top left, a warm, quiet desert painted only in pale golden sand, ochre, terracotta and oasis turquoise.
 DO NOT INCLUDE: ground, sand, dust, motion lines, face, eyes, glow, pink, glowing amber, purple anywhere else than the crack, text, letters, numbers, logo.
 FINAL CHECK: eight drawings of the same boulder; transparent background.
 ```
 
-### 27 · W06-15 — Arène de Dunaroc (fond) · ☐ À FAIRE
+### 27 · W06-15 — Arène de Dunaroc (fond) · ✅ FAIT ET VALIDÉ (11 déc. 2026, W06-15_arene-dunaroc_fond_v3.png ; opaque ; 3 puits vides, bassin sec craquelé au centre, palmiers flétris ; tiers bas uni ocre plus sombre)
 - **Joindre, dans cet ordre :**
-  1. `R-DUNES-FOND__…png` — la couche 3 de W06-13 validée : style peint et couleurs du fond (créée au tri de la demande 12) *(n'existe pas encore : créée au tri de la demande qui la produit)*
+  1. `R-DUNES-FOND__W06-13_couche3-intermediaire_v3_voile-coupe.png` — la couche 3 de W06-13 validée : style peint et couleurs du fond (créée au tri de la demande 12)
 - **Format à choisir avant d'envoyer :** paysage 16:9
 - **Au tri, vérifier :** image opaque, exactement trois puits vides, tiers bas calme et uni, aucun personnage.
 
@@ -510,7 +510,7 @@ DO NOT INCLUDE: water, lantern, floating lights, sun rays, character, guardian, 
 FINAL CHECK: three empty wells, not two, not four; the bottom third calm and even.
 ```
 
-### 28 · G06-A — Dunaroc, concept · ☐ À FAIRE
+### 28 · G06-A — Dunaroc, concept · ✅ FAIT ET VALIDÉ (11 déc. 2026, G06-A_dunaroc-concept_3_v3.png ; 3 vues ; carapace en dunes, bassin sec + 2 palmiers flétris, cœur turquoise (un peu brillant), sourcils tristes relevés au milieu ; → R-DUNAROC + R-DUNAROC-PROFIL (vue 2 seule))
 - **Joindre, dans cet ordre :**
   1. `R-PANDA__REF01_M09_profils_droite_gauche.png` — échelle et rendu peluche seulement
   2. `R-ENNEMI-2__EN03_papillon-crepusculaire_10_v2.png` — style seul (laine feutrée, grands yeux, lumière en haut à gauche)
@@ -528,9 +528,9 @@ DO NOT INCLUDE: glow or effect outside its body, water, sand around it, ground, 
 FINAL CHECK: three views of the same character; transparent background.
 ```
 
-### 29 · G06-B — Dunaroc, attente · ☐ À FAIRE
+### 29 · G06-B — Dunaroc, attente · ✅ FAIT ET VALIDÉ (11 déc. 2026, G06-B_dunaroc-attente_6_v3.png ; 6 dessins séparés mais serrés (5 à 7 px entre eux), plus petits que la référence (≈ 355 px de large) ; respiration de la carapace, clignement au 4 ; sourcils de profil comme sur R-DUNAROC-PROFIL (paupières lourdes) ; → R-DUNAROC-ATTENTE)
 - **Joindre, dans cet ordre :**
-  1. `R-DUNAROC-PROFIL__…png` — vue de profil seule du concept validé *(n'existe pas encore : créée au tri de la demande qui la produit)*
+  1. `R-DUNAROC-PROFIL__G06-A_dunaroc_profil-seul.png` — vue de profil seule du concept validé
 - **Format à choisir avant d'envoyer :** paysage très large 3:1
 - **Au tri, vérifier :** 6 dessins de profil ; carapace en dunes, oasis et deux palmiers, quatre pattes, sourcils jamais froncés, rien dessiné hors du corps. Au tri : la planche validée devient **R-DUNAROC-ATTENTE**.
 
@@ -545,9 +545,9 @@ DO NOT INCLUDE: sand wave, sandstorm, flying rocks, dust, glow outside its body,
 FINAL CHECK: 6 drawings in one row, all facing right, the same character as Image 1; transparent background.
 ```
 
-### 30 · G06-C — Dunaroc, marche · ☐ À FAIRE
+### 30 · G06-C — Dunaroc, marche · ✅ FAIT ET VALIDÉ (11 déc. 2026, G06-C_dunaroc-marche_8_v3.png ; 8 dessins séparés, petits (≈ 253 px de large) ; museau du dessin 8 au bord droit (dernière colonne alpha ≤ 98, au plus 1 px perdu) ; pattes qui se lèvent tour à tour)
 - **Joindre, dans cet ordre :**
-  1. `R-DUNAROC-PROFIL__…png` — vue de profil seule du concept validé *(n'existe pas encore : créée au tri de la demande qui la produit)*
+  1. `R-DUNAROC-PROFIL__G06-A_dunaroc_profil-seul.png` — vue de profil seule du concept validé
 - **Format à choisir avant d'envoyer :** paysage très large 3:1
 - **Au tri, vérifier :** 8 dessins de profil ; carapace en dunes, oasis et deux palmiers, quatre pattes, sourcils jamais froncés, rien dessiné hors du corps. 
 
@@ -562,10 +562,10 @@ DO NOT INCLUDE: sand wave, sandstorm, flying rocks, dust, glow outside its body,
 FINAL CHECK: 8 drawings in one row, all facing right, the same character as Image 1; transparent background.
 ```
 
-### 31 · G06-D — Dunaroc, avertissement · ☐ À FAIRE
+### 31 · G06-D — Dunaroc, avertissement · ✅ FAIT ET VALIDÉ (11 déc. 2026, G06-D_dunaroc-avertissement_4_v3.png ; 4 dessins ; s'arrête inquiet, rentre la tête par étapes, pattes qui plient ; sourcils inquiets)
 - **Joindre, dans cet ordre :**
-  1. `R-DUNAROC-PROFIL__…png` — vue de profil seule du concept validé *(n'existe pas encore : créée au tri de la demande qui la produit)*
-  2. `R-DUNAROC-ATTENTE__…png` — planche B validée : allure et taille seulement *(n'existe pas encore : créée au tri de la demande qui la produit)*
+  1. `R-DUNAROC-PROFIL__G06-A_dunaroc_profil-seul.png` — vue de profil seule du concept validé
+  2. `R-DUNAROC-ATTENTE__G06-B_dunaroc-attente_6_v3.png` — planche B validée : allure et taille seulement
 - **Format à choisir avant d'envoyer :** paysage très large 3:1
 - **Au tri, vérifier :** 4 dessins de profil ; carapace en dunes, oasis et deux palmiers, quatre pattes, sourcils jamais froncés, rien dessiné hors du corps. 
 
@@ -580,10 +580,10 @@ DO NOT INCLUDE: sand wave, sandstorm, flying rocks, dust, glow outside its body,
 FINAL CHECK: 4 drawings in one row, all facing right, the same character as Image 1; transparent background.
 ```
 
-### 32 · G06-E — Dunaroc, attaque 1, coup de patte · ☐ À FAIRE
+### 32 · G06-E — Dunaroc, attaque 1, coup de patte · ✅ FAIT ET VALIDÉ (11 déc. 2026, G06-E_dunaroc-coup-de-patte_6_v3.png ; 6 dessins ; patte levée (2-3), frappée (4), yeux fermés (5) ; 3 petits morceaux (poussières) à nettoyer ; sourcils du dessin 4 un peu bas)
 - **Joindre, dans cet ordre :**
-  1. `R-DUNAROC-PROFIL__…png` — vue de profil seule du concept validé *(n'existe pas encore : créée au tri de la demande qui la produit)*
-  2. `R-DUNAROC-ATTENTE__…png` — planche B validée : allure et taille seulement *(n'existe pas encore : créée au tri de la demande qui la produit)*
+  1. `R-DUNAROC-PROFIL__G06-A_dunaroc_profil-seul.png` — vue de profil seule du concept validé
+  2. `R-DUNAROC-ATTENTE__G06-B_dunaroc-attente_6_v3.png` — planche B validée : allure et taille seulement
 - **Format à choisir avant d'envoyer :** paysage très large 3:1
 - **Au tri, vérifier :** 6 dessins de profil ; carapace en dunes, oasis et deux palmiers, quatre pattes, sourcils jamais froncés, rien dessiné hors du corps. 
 
@@ -598,10 +598,10 @@ DO NOT INCLUDE: sand wave, sandstorm, flying rocks, dust, glow outside its body,
 FINAL CHECK: 6 drawings in one row, all facing right, the same character as Image 1; transparent background.
 ```
 
-### 33 · G06-F — Dunaroc, attaque 2, carapace secouée · ☐ À FAIRE
+### 33 · G06-F — Dunaroc, attaque 2, carapace secouée · ✅ FAIT ET VALIDÉ (11 déc. 2026, G06-F_dunaroc-carapace-secouee_6_v3.png ; 6 dessins ; inclinaison légère gauche/droite (le jeu peut l'accentuer), yeux fermés au 5)
 - **Joindre, dans cet ordre :**
-  1. `R-DUNAROC-PROFIL__…png` — vue de profil seule du concept validé *(n'existe pas encore : créée au tri de la demande qui la produit)*
-  2. `R-DUNAROC-ATTENTE__…png` — planche B validée : allure et taille seulement *(n'existe pas encore : créée au tri de la demande qui la produit)*
+  1. `R-DUNAROC-PROFIL__G06-A_dunaroc_profil-seul.png` — vue de profil seule du concept validé
+  2. `R-DUNAROC-ATTENTE__G06-B_dunaroc-attente_6_v3.png` — planche B validée : allure et taille seulement
 - **Format à choisir avant d'envoyer :** paysage très large 3:1
 - **Au tri, vérifier :** 6 dessins de profil ; carapace en dunes, oasis et deux palmiers, quatre pattes, sourcils jamais froncés, rien dessiné hors du corps. 
 
@@ -616,10 +616,10 @@ DO NOT INCLUDE: sand wave, sandstorm, flying rocks, dust, glow outside its body,
 FINAL CHECK: 6 drawings in one row, all facing right, the same character as Image 1; transparent background.
 ```
 
-### 34 · G06-G — Dunaroc, attaque 3, souffle · ☐ À FAIRE
+### 34 · G06-G — Dunaroc, attaque 3, souffle · ✅ FAIT ET VALIDÉ (11 déc. 2026, G06-G_dunaroc-souffle_6_v3.png ; 6 dessins presque collés (0 à 1 px, morceaux séparés : découpe par composante) ; joues gonflées au 3, petit « o » au 4 et 5)
 - **Joindre, dans cet ordre :**
-  1. `R-DUNAROC-PROFIL__…png` — vue de profil seule du concept validé *(n'existe pas encore : créée au tri de la demande qui la produit)*
-  2. `R-DUNAROC-ATTENTE__…png` — planche B validée : allure et taille seulement *(n'existe pas encore : créée au tri de la demande qui la produit)*
+  1. `R-DUNAROC-PROFIL__G06-A_dunaroc_profil-seul.png` — vue de profil seule du concept validé
+  2. `R-DUNAROC-ATTENTE__G06-B_dunaroc-attente_6_v3.png` — planche B validée : allure et taille seulement
 - **Format à choisir avant d'envoyer :** paysage très large 3:1
 - **Au tri, vérifier :** 6 dessins de profil ; carapace en dunes, oasis et deux palmiers, quatre pattes, sourcils jamais froncés, rien dessiné hors du corps. 
 
@@ -634,10 +634,10 @@ DO NOT INCLUDE: sand wave, sandstorm, flying rocks, dust, glow outside its body,
 FINAL CHECK: 6 drawings in one row, all facing right, the same character as Image 1; transparent background.
 ```
 
-### 35 · G06-H — Dunaroc, récupération · ☐ À FAIRE
+### 35 · G06-H — Dunaroc, récupération · ✅ FAIT ET VALIDÉ (11 déc. 2026, G06-H_dunaroc-recuperation_4_v3.png ; 4 dessins ; à plat, menton au sol, yeux mi-clos, carapace qui monte (3) et redescend)
 - **Joindre, dans cet ordre :**
-  1. `R-DUNAROC-PROFIL__…png` — vue de profil seule du concept validé *(n'existe pas encore : créée au tri de la demande qui la produit)*
-  2. `R-DUNAROC-ATTENTE__…png` — planche B validée : allure et taille seulement *(n'existe pas encore : créée au tri de la demande qui la produit)*
+  1. `R-DUNAROC-PROFIL__G06-A_dunaroc_profil-seul.png` — vue de profil seule du concept validé
+  2. `R-DUNAROC-ATTENTE__G06-B_dunaroc-attente_6_v3.png` — planche B validée : allure et taille seulement
 - **Format à choisir avant d'envoyer :** paysage très large 3:1
 - **Au tri, vérifier :** 4 dessins de profil ; carapace en dunes, oasis et deux palmiers, quatre pattes, sourcils jamais froncés, rien dessiné hors du corps. 
 
@@ -652,10 +652,10 @@ DO NOT INCLUDE: sand wave, sandstorm, flying rocks, dust, glow outside its body,
 FINAL CHECK: 4 drawings in one row, all facing right, the same character as Image 1; transparent background.
 ```
 
-### 36 · G06-I — Dunaroc, apaisement · ☐ À FAIRE
+### 36 · G06-I — Dunaroc, apaisement · ✅ FAIT ET VALIDÉ (11 déc. 2026, G06-I_dunaroc-apaisement_6_v3.png ; 6 dessins ; cœur qui s'allume (2-3), bassin rempli + palmiers verts (4), yeux ouverts et sourire (5-6) ; cœur du dessin 1 déjà assez turquoise)
 - **Joindre, dans cet ordre :**
-  1. `R-DUNAROC-PROFIL__…png` — vue de profil seule du concept validé *(n'existe pas encore : créée au tri de la demande qui la produit)*
-  2. `R-DUNAROC-ATTENTE__…png` — planche B validée : allure et taille seulement *(n'existe pas encore : créée au tri de la demande qui la produit)*
+  1. `R-DUNAROC-PROFIL__G06-A_dunaroc_profil-seul.png` — vue de profil seule du concept validé
+  2. `R-DUNAROC-ATTENTE__G06-B_dunaroc-attente_6_v3.png` — planche B validée : allure et taille seulement
 - **Format à choisir avant d'envoyer :** paysage très large 3:1
 - **Au tri, vérifier :** 6 dessins de profil ; carapace en dunes, oasis et deux palmiers, quatre pattes, sourcils jamais froncés, rien dessiné hors du corps. 
 
@@ -670,9 +670,9 @@ DO NOT INCLUDE: sand wave, sandstorm, flying rocks, dust, glow outside its body,
 FINAL CHECK: 6 drawings in one row, all facing right, the same character as Image 1; transparent background.
 ```
 
-### 37 · G06-J — Dunaroc, portrait · ☐ À FAIRE
+### 37 · G06-J — Dunaroc, portrait · ✅ FAIT ET VALIDÉ (11 déc. 2026, G06-J_dunaroc-portrait_v3.png ; trois quarts, sourire, palmiers verts, bassin plein, cœur allumé dans la pierre)
 - **Joindre, dans cet ordre :**
-  1. `R-DUNAROC__…png` — concept entier validé *(n'existe pas encore : créée au tri de la demande qui la produit)*
+  1. `R-DUNAROC__G06-A_dunaroc-concept_3_v3.png` — concept entier validé
 - **Format à choisir avant d'envoyer :** carré 1:1
 - **Au tri, vérifier :** portrait de trois quarts, souriant, cœur turquoise allumé dedans seulement, oasis verte.
 
@@ -681,20 +681,20 @@ STRICT GAME ASSET. This is a production sprite sheet for an original 2D platform
 
 FORMAT: square 1:1. One single large portrait. True transparent background (real alpha channel), never a drawn checkerboard, no haze, no shadow.
 ATTACHED IMAGES: Image 1 is the validated concept of this exact character: keep its shape, colours and matte felted rendering.
-CHARACTER: Dunaroc, a huge, heavy and gentle old tortoise made of matte felted wool (not glossy, not plastic, not stone shine): its head, neck and four thick legs are terracotta sandstone with faint horizontal strata, each foot with three round toenails; a broad, high-domed shell of pale golden sand covered in soft rolling dunes, with no spikes and no plates; on top of the shell, a small dried-up oasis: an empty round pool of cracked pale stone and two small withered date palms with drooping brown fronds; set in the middle of the side of its shell, one round oasis-turquoise stone like a heart, dull and unlit; big gentle tired eyes, dark brown with white highlights, under heavy eyelids; a small closed mouth; a short stubby tail. It has no teeth, no claws, no horns, no crown and no armour.
+CHARACTER: Dunaroc, a huge, heavy and gentle old tortoise made of matte felted wool (not glossy, not plastic, not stone shine): its head, neck and four thick legs are terracotta sandstone with faint horizontal strata, each foot with three round toenails; a broad, high-domed shell of pale golden sand covered in soft rolling dunes, with no spikes and no plates; on top of the shell, a small healed oasis: a round pool of pale stone full of calm turquoise water and two small healthy date palms with fresh green fronds standing up straight; set in the middle of the side of its shell, one round oasis-turquoise stone like a heart, softly lit from inside; big gentle eyes wide open, dark brown with white highlights; a small warm smile; a short stubby tail. It has no teeth, no claws, no horns, no crown and no armour.
 LAYOUT: a friendly portrait in three-quarter view, showing its head, its front legs and the side of its shell with the turquoise heart; calm and smiling, eyes open, eyebrows relaxed and slanting gently up toward the middle; the heart softly lit in turquoise, the light staying inside the stone; the oasis on its shell green, its pool full of turquoise water.
 DO NOT INCLUDE: glow outside its body, sand, sky, glowing amber, pink, violet, purple, text, letters, numbers, logo.
-FINAL CHECK: one front portrait, smiling; transparent background.
+FINAL CHECK: one three-quarter portrait, smiling, green palms, full pool, lit heart; transparent background.
 ```
 
 ## Chapitre 2 (W06-11 à W06-20)
 
 Le décor du chapitre 2 est une teinte de crépuscule faite par le jeu : rien à générer pour lui.
 
-### 38 · EN51-A — Lézard-mirage, planche A · ☐ À FAIRE
+### 38 · EN51-A — Lézard-mirage, planche A · ✅ FAIT ET VALIDÉ (11 déc. 2026, EN51-A_lezard-mirage_concept_10_v3.png ; 10 dessins (2, 4, 4) ; voile à alpha 1 à 7 seulement (45 % des pixels, invisible) ; 4 à 5 bandes turquoise au lieu de 3, couleurs un peu vives ; → R-LEZARD (profil seul))
 - **Joindre, dans cet ordre :**
   1. `R-ENNEMI-2__EN03_papillon-crepusculaire_10_v2.png` — style seul (laine feutrée, grands yeux, lumière en haut à gauche)
-  2. `R-DUNES__…png` — le kit W06-01 validé : couleurs, matières et échelle du monde (créé au tri de la demande 01) *(n'existe pas encore : créée au tri de la demande qui la produit)*
+  2. `R-DUNES__W06-01_terrain-dunes-chantantes_6_v3.png` — le kit W06-01 validé : couleurs, matières et échelle du monde (créé au tri de la demande 01)
 - **Format à choisir avant d'envoyer :** paysage 3:2
 - **Au tri, vérifier :** dix dessins (2, 4, 4) ; corps opaque (le jeu le rend transparent), bandes turquoise pâle, contours de la queue ondulés. Au tri, découper la vue de profil seule : elle devient **R-LEZARD**.
 
@@ -709,9 +709,9 @@ DO NOT INCLUDE: transparency, ghostly or see-through body, sand, dust, glow, mot
 FINAL CHECK: 2 + 4 + 4 = 10 drawings of the same character; rows 2 and 3 all facing right; transparent background.
 ```
 
-### 39 · EN51-B — Lézard-mirage, planche B · ☐ À FAIRE
+### 39 · EN51-B — Lézard-mirage, planche B · ✅ FAIT ET VALIDÉ (11 déc. 2026, EN51-B_lezard-mirage_course-arret_6_v3.png ; 6 dessins ; course 1-4 (le 3 en l'air, 22 px au-dessus de la ligne), arrêt tête levée (5), à plat yeux mi-clos (6))
 - **Joindre, dans cet ordre :**
-  1. `R-LEZARD__…png` — vue de profil seule de EN51-A validée, créée au tri *(n'existe pas encore : créée au tri de la demande qui la produit)*
+  1. `R-LEZARD__EN51-A_lezard-mirage_profil-seul.png` — vue de profil seule de EN51-A validée, créée au tri
 - **Format à choisir avant d'envoyer :** paysage très large 3:1
 - **Au tri, vérifier :** 6 dessins de profil, même personnage que la planche A.
 
@@ -726,10 +726,10 @@ DO NOT INCLUDE: transparency, ghostly or see-through body, sand, dust, glow, mot
 FINAL CHECK: six drawings in one row, all facing right, the same character as Image 1; transparent background.
 ```
 
-### 40 · EN52-A — Cruche vivante, planche A · ☐ À FAIRE
+### 40 · EN52-A — Cruche vivante, planche A · ✅ FAIT ET VALIDÉ (11 déc. 2026, EN52-A_cruche-vivante_concept_10_v3.png ; 10 dessins (2, 4, 4) ; frise turquoise en triangles, anse, 2 pieds, pas de bras ; paupières mi-closes l'air endormi, pas fâché ; → R-CRUCHE (profil seul))
 - **Joindre, dans cet ordre :**
   1. `R-ENNEMI-2__EN03_papillon-crepusculaire_10_v2.png` — style seul (laine feutrée, grands yeux, lumière en haut à gauche)
-  2. `R-DUNES__…png` — le kit W06-01 validé : couleurs, matières et échelle du monde (créé au tri de la demande 01) *(n'existe pas encore : créée au tri de la demande qui la produit)*
+  2. `R-DUNES__W06-01_terrain-dunes-chantantes_6_v3.png` — le kit W06-01 validé : couleurs, matières et échelle du monde (créé au tri de la demande 01)
 - **Format à choisir avant d'envoyer :** paysage 3:2
 - **Au tri, vérifier :** dix dessins (2, 4, 4) ; cruche de terre cuite à frise turquoise, deux petites jambes, aucun bras, aucune eau qui coule. Au tri, découper la vue de profil seule : elle devient **R-CRUCHE**.
 
@@ -744,9 +744,9 @@ DO NOT INCLUDE: water, spill, sand, dust, cracks, glow, motion lines, symbols, g
 FINAL CHECK: 2 + 4 + 4 = 10 drawings of the same character; rows 2 and 3 all facing right; transparent background.
 ```
 
-### 41 · EN52-B — Cruche vivante, planche B · ☐ À FAIRE
+### 41 · EN52-B — Cruche vivante, planche B · ✅ FAIT ET VALIDÉ (11 déc. 2026, EN52-B_cruche-vivante_roulade_6_v3.png ; quart, demi et trois quarts de tour justes (bouche, anse, pieds, visage) ; le jeu tourne avec)
 - **Joindre, dans cet ordre :**
-  1. `R-CRUCHE__…png` — vue de profil seule de EN52-A validée, créée au tri *(n'existe pas encore : créée au tri de la demande qui la produit)*
+  1. `R-CRUCHE__EN52-A_cruche-vivante_profil-seul.png` — vue de profil seule de EN52-A validée, créée au tri
 - **Format à choisir avant d'envoyer :** paysage très large 3:1
 - **Au tri, vérifier :** 6 dessins de profil, même personnage que la planche A.
 
@@ -756,12 +756,12 @@ STRICT GAME ASSET. This is a production sprite sheet for an original 2D platform
 FORMAT: very wide landscape 3:1. One single row of exactly SIX drawings, same size, well apart, nothing cut off. True transparent background (real alpha channel), never a drawn checkerboard, no haze, no shadow.
 ATTACHED IMAGES: Image 1 is the validated side view of the Living Jug: keep its shape, colours, proportions and rendering exactly. Make a NEW image; do not edit Image 1 and do not reuse its layout.
 CHARACTER: the Living Jug: a small round water jug of terracotta clay made of matte felted wool (not glossy, not ceramic shine): a round body, a short neck and a wide round mouth at the top, one small handle on its back; a band of simple oasis-turquoise geometric pattern painted around its belly; a gentle face on its front with two big round dark-brown eyes with white highlights and a small smile; two short stubby legs with round feet. It has no arms, no teeth and no water spilling.
-LAYOUT: all six in strict side view facing right, it leans forward, then rolls to the right, legs tucked in, its body turning clockwise: 1 standing, eyes on the target ahead; 2 leaning far forward (the warning); 3 tipping over at about 45 degrees, legs tucked; 4 lying on its belly, its mouth pointing right; 5 upside down; 6 lying on its back, its mouth pointing left. Same size and same centre in every cell; eyes open, never frowning.
+LAYOUT: all six in strict side view facing right, it leans forward, then rolls to the right, legs tucked in, its body turning clockwise: 1 standing, eyes on the target ahead; 2 leaning far forward (the warning); 3 tipping over at about 45 degrees, legs tucked; 4 turned a quarter turn: mouth pointing right, handle on top, feet on the left, face at the bottom; 5 turned a half turn, upside down: mouth at the bottom, handle on the right, feet at the top, face on the left; 6 turned three quarters: mouth pointing left, handle at the bottom, feet on the right, face on top. The WHOLE jug turns as one solid piece, like a wheel: its face, its handle, its tucked feet and its pattern all turn together with its mouth. Same size and same centre in every cell; eyes open, never frowning.
 DO NOT INCLUDE: water, spill, sand, dust, cracks, glow, motion lines, symbols, glowing amber, pink, violet, purple, front view, three-quarter view, back view, a second character, text, letters, numbers, logo.
 FINAL CHECK: six drawings in one row, all facing right, the same character as Image 1; transparent background.
 ```
 
-### 42 · MG16-A — Scarabée roule-dune, concept · ☐ À FAIRE
+### 42 · MG16-A — Scarabée roule-dune, concept · ✅ FAIT ET VALIDÉ (11 déc. 2026, MG16-A_scarabee-roule-dune_concept_3_v3.png ; 3 vues ; cuivre terni à patine turquoise, sourcils tristes ; boule à peu près de sa taille (pas deux fois plus grande) ; → R-MG16 + R-MG16-PROFIL)
 - **Joindre, dans cet ordre :**
   1. `R-PANDA__REF01_M09_profils_droite_gauche.png` — échelle et rendu peluche seulement
   2. `R-ENNEMI-2__EN03_papillon-crepusculaire_10_v2.png` — style seul (laine feutrée, grands yeux, lumière en haut à gauche)
@@ -779,9 +779,9 @@ DO NOT INCLUDE: glow or effect outside its body, ground, sand trail, resemblance
 FINAL CHECK: three views of the same character with its sand ball; transparent background.
 ```
 
-### 43 · MG16-B — Scarabée roule-dune, attente · ☐ À FAIRE
+### 43 · MG16-B — Scarabée roule-dune, attente · ✅ FAIT ET VALIDÉ (11 déc. 2026, MG16-B_scarabee-attente_4_v3.png ; 4 dessins, pattes avant sur la boule ; antennes levées (2), clignement (4) ; 4 pattes visibles de profil ; → R-MG16-ATTENTE)
 - **Joindre, dans cet ordre :**
-  1. `R-MG16-PROFIL__…png` — vue de profil seule du concept validé, avec sa boule *(n'existe pas encore : créée au tri de la demande qui la produit)*
+  1. `R-MG16-PROFIL__MG16-A_scarabee_profil-seul.png` — vue de profil seule du concept validé, avec sa boule
 - **Format à choisir avant d'envoyer :** paysage très large 3:1
 - **Au tri, vérifier :** 4 dessins de profil avec la boule ; six pattes, sourcils jamais froncés. Au tri : la planche validée devient **R-MG16-ATTENTE**.
 
@@ -796,10 +796,10 @@ DO NOT INCLUDE: sand trail, dust, glow outside its body, motion lines, exclamati
 FINAL CHECK: 4 drawings in one row, all facing right, the same character and ball as Image 1; transparent background.
 ```
 
-### 44 · MG16-D — Scarabée roule-dune, avertissement · ☐ À FAIRE
+### 44 · MG16-D — Scarabée roule-dune, avertissement · ✅ FAIT ET VALIDÉ (11 déc. 2026, MG16-D_scarabee-avertissement_4_v3.png ; 4 dessins ; s'arrête, tête contre la boule, pattes arrière enfoncées, corps bas ; sourcils inquiets (vérifiés de près))
 - **Joindre, dans cet ordre :**
-  1. `R-MG16-PROFIL__…png` — vue de profil seule du concept validé, avec sa boule *(n'existe pas encore : créée au tri de la demande qui la produit)*
-  2. `R-MG16-ATTENTE__…png` — planche B validée : allure et taille seulement *(n'existe pas encore : créée au tri de la demande qui la produit)*
+  1. `R-MG16-PROFIL__MG16-A_scarabee_profil-seul.png` — vue de profil seule du concept validé, avec sa boule
+  2. `R-MG16-ATTENTE__MG16-B_scarabee-attente_4_v3.png` — planche B validée : allure et taille seulement
 - **Format à choisir avant d'envoyer :** paysage très large 3:1
 - **Au tri, vérifier :** 4 dessins de profil avec la boule ; six pattes, sourcils jamais froncés. 
 
@@ -814,10 +814,10 @@ DO NOT INCLUDE: sand trail, dust, glow outside its body, motion lines, exclamati
 FINAL CHECK: 4 drawings in one row, all facing right, the same character and ball as Image 1; transparent background.
 ```
 
-### 45 · MG16-E — Scarabée roule-dune, action · ☐ À FAIRE
+### 45 · MG16-E — Scarabée roule-dune, action · ✅ FAIT ET VALIDÉ (11 déc. 2026, MG16-E_scarabee-pousse-boule_6_v3.png ; 6 dessins ; caillou à ≈ 11 h, 2, 4, 6, 8, 10 h (phrase « WHOLE ball » ajoutée d'avance), stries qui tournent, pattes alternées)
 - **Joindre, dans cet ordre :**
-  1. `R-MG16-PROFIL__…png` — vue de profil seule du concept validé, avec sa boule *(n'existe pas encore : créée au tri de la demande qui la produit)*
-  2. `R-MG16-ATTENTE__…png` — planche B validée : allure et taille seulement *(n'existe pas encore : créée au tri de la demande qui la produit)*
+  1. `R-MG16-PROFIL__MG16-A_scarabee_profil-seul.png` — vue de profil seule du concept validé, avec sa boule
+  2. `R-MG16-ATTENTE__MG16-B_scarabee-attente_4_v3.png` — planche B validée : allure et taille seulement
 - **Format à choisir avant d'envoyer :** paysage très large 3:1
 - **Au tri, vérifier :** 6 dessins de profil avec la boule ; six pattes, sourcils jamais froncés. 
 
@@ -827,15 +827,15 @@ STRICT GAME ASSET. This is a production sprite sheet for an original 2D platform
 FORMAT: very wide landscape 3:1. One single row of exactly 6 drawings, same size, same invisible ground line, well apart, drawn as big as on the reference. True transparent background (real alpha channel), never a drawn checkerboard, no haze, no shadow.
 ATTACHED IMAGES: Image 1 is the validated side view of this exact character with its sand ball: keep its shape, colours, proportions and matte felted rendering. Image 2 is its validated idle sheet: use it only to check its look and its size; do not copy its poses or its layout. Make a NEW image; do not edit the attached images.
 CHARACTER: the Dune-Roller Beetle, a big, round beetle made of matte felted wool (not glossy, not metal shine): its domed wing case is tarnished copper, a dull warm brown with soft patches of oasis-turquoise patina; a small dark-brown head with two big round dark eyes with white highlights and two short antennae ending in small round tips; six short sturdy legs; it always has with it a ball of packed pale golden sand twice as big as itself, with one small pale pebble stuck in it. It has no horns, no pincers, no teeth and no wings spread. Lost and sad rather than mean, readable.
-LAYOUT: all 6 in strict side view facing right, the sand ball always in front of it on its right, it pushes its ball to the right with its head and front legs, walking forward; the ball rolls clockwise: its pebble at 12 o’clock on drawing 1, then 2, 4, 6, 8 and 10 o’clock on drawing 6; the beetle’s legs alternate step by step. Worried, never angry, eyebrows slanting up toward the middle, never down toward the nose, never frowning.
+LAYOUT: all 6 in strict side view facing right, the sand ball always in front of it on its right, it pushes its ball to the right with its head and front legs, walking forward; the ball rolls clockwise: its pebble at 12 o’clock on drawing 1, then 2, 4, 6, 8 and 10 o’clock on drawing 6; the WHOLE ball turns like a wheel, its wavy ripples turning together with the pebble, by 60 degrees from one drawing to the next; the beetle’s legs alternate step by step. Worried, never angry, eyebrows slanting up toward the middle, never down toward the nose, never frowning.
 DO NOT INCLUDE: sand trail, dust, glow outside its body, motion lines, exclamation mark, hearts, sparkles, symbols, glowing amber, pink, violet, purple, text, letters, numbers, logo.
 FINAL CHECK: 6 drawings in one row, all facing right, the same character and ball as Image 1; transparent background.
 ```
 
-### 46 · MG16-I — Scarabée roule-dune, apaisement · ☐ À FAIRE
+### 46 · MG16-I — Scarabée roule-dune, apaisement · ✅ FAIT ET VALIDÉ (11 déc. 2026, MG16-I_scarabee-apaisement_4_v3.png ; corps de profil, tête un peu tournée vers nous (sourires visibles) ; yeux fermés en arcs heureux (2-3), yeux ouverts et sourire (4))
 - **Joindre, dans cet ordre :**
-  1. `R-MG16-PROFIL__…png` — vue de profil seule du concept validé, avec sa boule *(n'existe pas encore : créée au tri de la demande qui la produit)*
-  2. `R-MG16-ATTENTE__…png` — planche B validée : allure et taille seulement *(n'existe pas encore : créée au tri de la demande qui la produit)*
+  1. `R-MG16-PROFIL__MG16-A_scarabee_profil-seul.png` — vue de profil seule du concept validé, avec sa boule
+  2. `R-MG16-ATTENTE__MG16-B_scarabee-attente_4_v3.png` — planche B validée : allure et taille seulement
 - **Format à choisir avant d'envoyer :** paysage très large 3:1
 - **Au tri, vérifier :** 4 dessins de profil avec la boule ; six pattes, sourcils jamais froncés. 
 
@@ -845,14 +845,14 @@ STRICT GAME ASSET. This is a production sprite sheet for an original 2D platform
 FORMAT: very wide landscape 3:1. One single row of exactly 4 drawings, same size, same invisible ground line, well apart, drawn as big as on the reference. True transparent background (real alpha channel), never a drawn checkerboard, no haze, no shadow.
 ATTACHED IMAGES: Image 1 is the validated side view of this exact character with its sand ball: keep its shape, colours, proportions and matte felted rendering. Image 2 is its validated idle sheet: use it only to check its look and its size; do not copy its poses or its layout. Make a NEW image; do not edit the attached images.
 CHARACTER: the Dune-Roller Beetle, a big, round beetle made of matte felted wool (not glossy, not metal shine): its domed wing case is tarnished copper, a dull warm brown with soft patches of oasis-turquoise patina; a small dark-brown head with two big round dark eyes with white highlights and two short antennae ending in small round tips; six short sturdy legs; it always has with it a ball of packed pale golden sand twice as big as itself, with one small pale pebble stuck in it. It has no horns, no pincers, no teeth and no wings spread. Lost and sad rather than mean, readable.
-LAYOUT: all 4 in strict side view facing right, the sand ball always in front of it on its right, resting on the ground, it calms down: 1 it lets go of the ball, eyes half closed; 2 it sits back, eyes closed; 3 eyes closed, a small gentle smile; 4 sitting peacefully beside its ball, smiling. Never frowning.
+LAYOUT: all 4 in strict side view facing right, the sand ball always in front of it on its right, resting on the ground, it calms down: its body stays in side view but its head is turned slightly toward the viewer so that both eyes and its mouth are clearly visible in all four; 1 it lets go of the ball, eyes open and soft, eyebrows raised gently, a small relieved smile; 2 it sits back, eyes closed like two happy little arches, a small smile; 3 eyes closed like two happy little arches, a wider gentle smile; 4 sitting peacefully beside its ball, eyes open and bright, a warm smile. Relieved and happy, never bored, never sad, never frowning.
 DO NOT INCLUDE: sand trail, dust, glow outside its body, motion lines, exclamation mark, hearts, sparkles, symbols, glowing amber, pink, violet, purple, text, letters, numbers, logo.
 FINAL CHECK: 4 drawings in one row, all facing right, the same character and ball as Image 1; transparent background.
 ```
 
-### 47 · MG16-J — Scarabée roule-dune, portrait · ☐ À FAIRE
+### 47 · MG16-J — Scarabée roule-dune, portrait · ✅ FAIT ET VALIDÉ (11 déc. 2026, MG16-J_scarabee-portrait_v3.png ; de face, souriant, boule et caillou à côté, sourcils détendus)
 - **Joindre, dans cet ordre :**
-  1. `R-MG16__…png` — concept entier validé *(n'existe pas encore : créée au tri de la demande qui la produit)*
+  1. `R-MG16__MG16-A_scarabee-roule-dune_concept_3_v3.png` — concept entier validé
 - **Format à choisir avant d'envoyer :** carré 1:1
 - **Au tri, vérifier :** portrait de face, souriant.
 
