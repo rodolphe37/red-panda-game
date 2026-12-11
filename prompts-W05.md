@@ -2,6 +2,8 @@
 
 **Version 3 des prompts — 11 décembre 2026** · Fichier de travail compagnon de `prompts-chatgpt.md` (v2.29) et du guide (§ 12.29). Il remplace, pour le monde 5, les « Version 2 » de `prompts-chatgpt.md` : chaque prompt ci-dessous est **complet, préambule compris**, à coller tel quel.
 
+**Monde 5 terminé le 11 décembre 2026 : les 35 demandes sont faites et validées (guide § 12.30, § 12.31 et § 12.39), plus rien à générer.**
+
 **Fait et validé, ne pas redemander :** tout le décor du chapitre 1 (W05-01 à W05-07, W05-12, les quatre couches de W05-13, l'avant-plan W05-14), le bloc cassable W05-18 (1) et la carte C10. Le décor du chapitre 2 est une teinte de crépuscule faite par le jeu : rien à générer.
 
 ## Marche à suivre
@@ -62,7 +64,7 @@ DO NOT INCLUDE: lily pad, water, splash, dust, glow, halo, motion lines, symbols
 FINAL CHECK: 2 + 4 + 4 = 10 drawings of the same character; rows 2 and 3 all facing right; transparent background.
 ```
 
-### 03 · EN17-B — Grenouille de nacre, planche B · ☐ À FAIRE
+### 03 · EN17-B — Grenouille de nacre, planche B · ✅ FAIT ET VALIDÉ (11 déc. 2026, EN17-B_grenouille-nacre_saut_6_v3.png)
 - **Joindre, dans cet ordre :**
   1. `R-GRENOUILLE__EN17_grenouille-nacre_profil-seul.png` — vue de profil seule de EN17-A validée, créée au tri
 - **Format à choisir avant d'envoyer :** paysage très large 3:1
@@ -304,7 +306,7 @@ DO NOT INCLUDE: glow or effect outside its body, water, lily pad, ground, resemb
 FINAL CHECK: three views of the same character; transparent background.
 ```
 
-### 17 · G05-B — Sélunacre, attente · ☐ À FAIRE
+### 17 · G05-B — Sélunacre, attente · ✅ FAIT ET VALIDÉ (11 déc. 2026, G05-B_selunacre_attente_6_v3.png ; devenu R-SELUNACRE-ATTENTE)
 - **Joindre, dans cet ordre :**
   1. `R-SELUNACRE-PROFIL__G05-A_selunacre_profil-seul.png` — vue de profil seule du concept validé
 - **Format à choisir avant d'envoyer :** paysage très large 3:1
@@ -321,7 +323,7 @@ DO NOT INCLUDE: water, wave, splash, mist, shadow shape, glow outside its body, 
 FINAL CHECK: 6 drawings in one row, all facing right, the same character as Image 1; transparent background.
 ```
 
-### 18 · G05-C — Sélunacre, marche · ☐ À FAIRE
+### 18 · G05-C — Sélunacre, marche · ✅ FAIT ET VALIDÉ (11 déc. 2026, 2e essai, G05-C_selunacre_marche_8_v3.png ; 1er essai X86)
 - **Joindre, dans cet ordre :**
   1. `R-SELUNACRE-PROFIL__G05-A_selunacre_profil-seul.png` — vue de profil seule du concept validé
 - **Format à choisir avant d'envoyer :** paysage très large 3:1
@@ -338,10 +340,10 @@ DO NOT INCLUDE: water, wave, splash, mist, shadow shape, glow outside its body, 
 FINAL CHECK: 8 drawings in one row, all facing right, the same character as Image 1; transparent background.
 ```
 
-### 19 · G05-D — Sélunacre, avertissement · ☐ À FAIRE
+### 19 · G05-D — Sélunacre, avertissement · ✅ FAIT ET VALIDÉ (11 déc. 2026, G05-D_selunacre_avertissement_4_v3.png)
 - **Joindre, dans cet ordre :**
   1. `R-SELUNACRE-PROFIL__G05-A_selunacre_profil-seul.png` — vue de profil seule du concept validé
-  2. `R-SELUNACRE-ATTENTE__…png` — planche B validée : allure et taille seulement *(n'existe pas encore : créée au tri de la demande qui la produit)*
+  2. `R-SELUNACRE-ATTENTE__G05-B_selunacre_attente_6_v3.png` — planche B validée : allure et taille seulement
 - **Format à choisir avant d'envoyer :** paysage très large 3:1
 - **Au tri, vérifier :** 4 dessins de profil ; carapace en cape, quatre pattes, sourcils jamais froncés, rien dessiné hors du corps. 
 
@@ -356,10 +358,10 @@ DO NOT INCLUDE: water, wave, splash, mist, shadow shape, glow outside its body, 
 FINAL CHECK: 4 drawings in one row, all facing right, the same character as Image 1; transparent background.
 ```
 
-### 20 · G05-E — Sélunacre, attaque 1, plongeon · ☐ À FAIRE
+### 20 · G05-E — Sélunacre, attaque 1, plongeon · ✅ FAIT ET VALIDÉ (11 déc. 2026, G05-E_selunacre_plongeon_6_v3_decouper-par-forme.png : dessins 3 et 4 se chevauchent en largeur sans se toucher)
 - **Joindre, dans cet ordre :**
   1. `R-SELUNACRE-PROFIL__G05-A_selunacre_profil-seul.png` — vue de profil seule du concept validé
-  2. `R-SELUNACRE-ATTENTE__…png` — planche B validée : allure et taille seulement *(n'existe pas encore : créée au tri de la demande qui la produit)*
+  2. `R-SELUNACRE-ATTENTE__G05-B_selunacre_attente_6_v3.png` — planche B validée : allure et taille seulement
 - **Format à choisir avant d'envoyer :** paysage très large 3:1
 - **Au tri, vérifier :** 6 dessins de profil ; carapace en cape, quatre pattes, sourcils jamais froncés, rien dessiné hors du corps. 
 
@@ -374,10 +376,10 @@ DO NOT INCLUDE: water, wave, splash, mist, shadow shape, glow outside its body, 
 FINAL CHECK: 6 drawings in one row, all facing right, the same character as Image 1; transparent background.
 ```
 
-### 21 · G05-F — Sélunacre, attaque 2, ombre qui rampe · ☐ À FAIRE
+### 21 · G05-F — Sélunacre, attaque 2, ombre qui rampe · ✅ FAIT ET VALIDÉ (11 déc. 2026, G05-F_selunacre_ombre-qui-rampe_6_v3.png)
 - **Joindre, dans cet ordre :**
   1. `R-SELUNACRE-PROFIL__G05-A_selunacre_profil-seul.png` — vue de profil seule du concept validé
-  2. `R-SELUNACRE-ATTENTE__…png` — planche B validée : allure et taille seulement *(n'existe pas encore : créée au tri de la demande qui la produit)*
+  2. `R-SELUNACRE-ATTENTE__G05-B_selunacre_attente_6_v3.png` — planche B validée : allure et taille seulement
 - **Format à choisir avant d'envoyer :** paysage très large 3:1
 - **Au tri, vérifier :** 6 dessins de profil ; carapace en cape, quatre pattes, sourcils jamais froncés, rien dessiné hors du corps. 
 
@@ -392,10 +394,10 @@ DO NOT INCLUDE: water, wave, splash, mist, shadow shape, glow outside its body, 
 FINAL CHECK: 6 drawings in one row, all facing right, the same character as Image 1; transparent background.
 ```
 
-### 22 · G05-G — Sélunacre, attaque 3, brume · ☐ À FAIRE
+### 22 · G05-G — Sélunacre, attaque 3, brume · ✅ FAIT ET VALIDÉ (11 déc. 2026, G05-G_selunacre_brume_6_v3.png ; poche de gorge moins ronde que demandé, mais lisible)
 - **Joindre, dans cet ordre :**
   1. `R-SELUNACRE-PROFIL__G05-A_selunacre_profil-seul.png` — vue de profil seule du concept validé
-  2. `R-SELUNACRE-ATTENTE__…png` — planche B validée : allure et taille seulement *(n'existe pas encore : créée au tri de la demande qui la produit)*
+  2. `R-SELUNACRE-ATTENTE__G05-B_selunacre_attente_6_v3.png` — planche B validée : allure et taille seulement
 - **Format à choisir avant d'envoyer :** paysage très large 3:1
 - **Au tri, vérifier :** 6 dessins de profil ; carapace en cape, quatre pattes, sourcils jamais froncés, rien dessiné hors du corps. 
 
@@ -410,10 +412,10 @@ DO NOT INCLUDE: water, wave, splash, mist, shadow shape, glow outside its body, 
 FINAL CHECK: 6 drawings in one row, all facing right, the same character as Image 1; transparent background.
 ```
 
-### 23 · G05-H — Sélunacre, récupération · ☐ À FAIRE
+### 23 · G05-H — Sélunacre, récupération · ✅ FAIT ET VALIDÉ (11 déc. 2026, G05-H_selunacre_recuperation_4_v3.png)
 - **Joindre, dans cet ordre :**
   1. `R-SELUNACRE-PROFIL__G05-A_selunacre_profil-seul.png` — vue de profil seule du concept validé
-  2. `R-SELUNACRE-ATTENTE__…png` — planche B validée : allure et taille seulement *(n'existe pas encore : créée au tri de la demande qui la produit)*
+  2. `R-SELUNACRE-ATTENTE__G05-B_selunacre_attente_6_v3.png` — planche B validée : allure et taille seulement
 - **Format à choisir avant d'envoyer :** paysage très large 3:1
 - **Au tri, vérifier :** 4 dessins de profil ; carapace en cape, quatre pattes, sourcils jamais froncés, rien dessiné hors du corps. 
 
@@ -428,10 +430,10 @@ DO NOT INCLUDE: water, wave, splash, mist, shadow shape, glow outside its body, 
 FINAL CHECK: 4 drawings in one row, all facing right, the same character as Image 1; transparent background.
 ```
 
-### 24 · G05-I — Sélunacre, apaisement · ☐ À FAIRE
+### 24 · G05-I — Sélunacre, apaisement · ✅ FAIT ET VALIDÉ (11 déc. 2026, G05-I_selunacre_apaisement_6_v3.png ; sourire à peine visible au dessin 5, net au 6)
 - **Joindre, dans cet ordre :**
   1. `R-SELUNACRE-PROFIL__G05-A_selunacre_profil-seul.png` — vue de profil seule du concept validé
-  2. `R-SELUNACRE-ATTENTE__…png` — planche B validée : allure et taille seulement *(n'existe pas encore : créée au tri de la demande qui la produit)*
+  2. `R-SELUNACRE-ATTENTE__G05-B_selunacre_attente_6_v3.png` — planche B validée : allure et taille seulement
 - **Format à choisir avant d'envoyer :** paysage très large 3:1
 - **Au tri, vérifier :** 6 dessins de profil ; carapace en cape, quatre pattes, sourcils jamais froncés, rien dessiné hors du corps. 
 
@@ -446,7 +448,7 @@ DO NOT INCLUDE: water, wave, splash, mist, shadow shape, glow outside its body, 
 FINAL CHECK: 6 drawings in one row, all facing right, the same character as Image 1; transparent background.
 ```
 
-### 25 · G05-J — Sélunacre, portrait · ☐ À FAIRE
+### 25 · G05-J — Sélunacre, portrait · ✅ FAIT ET VALIDÉ (11 déc. 2026, G05-J_selunacre_portrait_v3.png)
 - **Joindre, dans cet ordre :**
   1. `R-SELUNACRE__G05-A_selunacre_concept_3_v3.png` — concept entier validé
 - **Format à choisir avant d'envoyer :** carré 1:1
@@ -465,7 +467,7 @@ FINAL CHECK: one front portrait, smiling; transparent background.
 
 ## Chapitre 2 (W05-11 à W05-20)
 
-### 26 · EN49-A — Libellule d'argent, planche A · ☐ À FAIRE
+### 26 · EN49-A — Libellule d'argent, planche A · ✅ FAIT ET VALIDÉ (11 déc. 2026, EN49-A_libellule-argent_face-profil-attente-apaisement_10_v3.png ; devenu R-LIBELLULE)
 - **Joindre, dans cet ordre :**
   1. `R-ENNEMI-2__EN03_papillon-crepusculaire_10_v2.png` — style seul (laine feutrée, grands yeux, lumière en haut à gauche)
   2. `R-MARAIS__W05-01_terrain-marais-lunaire_6_v2.png` — couleurs et matières du monde seulement
@@ -483,9 +485,9 @@ DO NOT INCLUDE: glow or halo around the wings, motion lines, speed lines, trail,
 FINAL CHECK: 2 + 4 + 4 = 10 drawings of the same character; rows 2 and 3 all facing right; transparent background.
 ```
 
-### 27 · EN49-B — Libellule d'argent, planche B · ☐ À FAIRE
+### 27 · EN49-B — Libellule d'argent, planche B · ✅ FAIT ET VALIDÉ (11 déc. 2026, EN49-B_libellule-argent_vol-elan_6_v3.png)
 - **Joindre, dans cet ordre :**
-  1. `R-LIBELLULE__…png` — vue de profil seule de EN49-A validée, créée au tri *(n'existe pas encore : créée au tri de la demande qui la produit)*
+  1. `R-LIBELLULE__EN49_libellule-argent_profil-seul.png` — vue de profil seule de EN49-A validée, créée au tri
 - **Format à choisir avant d'envoyer :** paysage très large 3:1
 - **Au tri, vérifier :** six dessins de profil sur une ligne, même personnage que la planche A.
 
@@ -500,7 +502,7 @@ DO NOT INCLUDE: glow or halo around the wings, motion lines, speed lines, trail,
 FINAL CHECK: six drawings in one row, all facing right, the same character as Image 1; transparent background.
 ```
 
-### 28 · EN50-A — Tortue de vase, planche A · ☐ À FAIRE
+### 28 · EN50-A — Tortue de vase, planche A · ✅ FAIT ET VALIDÉ (11 déc. 2026, EN50-A_tortue-vase_face-profil-attente-cachette_10_v3.png ; mousse vert vif plutôt que vert d’eau ; devenu R-TORTUE)
 - **Joindre, dans cet ordre :**
   1. `R-ENNEMI-2__EN03_papillon-crepusculaire_10_v2.png` — style seul (laine feutrée, grands yeux, lumière en haut à gauche)
   2. `R-MARAIS__W05-01_terrain-marais-lunaire_6_v2.png` — couleurs et matières du monde seulement
@@ -518,9 +520,9 @@ DO NOT INCLUDE: water, puddle, mud splashes, dust, glow, motion lines, symbols, 
 FINAL CHECK: 2 + 4 + 4 = 10 drawings of the same character; rows 2 and 3 all facing right; transparent background.
 ```
 
-### 29 · EN50-B — Tortue de vase, planche B · ☐ À FAIRE
+### 29 · EN50-B — Tortue de vase, planche B · ✅ FAIT ET VALIDÉ (11 déc. 2026, EN50-B_tortue-vase_sortie-marche-cachette_6_v3.png)
 - **Joindre, dans cet ordre :**
-  1. `R-TORTUE__…png` — vue de profil seule de EN50-A validée, créée au tri *(n'existe pas encore : créée au tri de la demande qui la produit)*
+  1. `R-TORTUE__EN50_tortue-vase_profil-seul.png` — vue de profil seule de EN50-A validée, créée au tri
 - **Format à choisir avant d'envoyer :** paysage très large 3:1
 - **Au tri, vérifier :** six dessins de profil sur une ligne, même personnage que la planche A.
 
@@ -535,7 +537,7 @@ DO NOT INCLUDE: water, puddle, mud splashes, dust, glow, motion lines, symbols, 
 FINAL CHECK: six drawings in one row, all facing right, the same character as Image 1; transparent background.
 ```
 
-### 30 · MG13-A — Grenouille de nacre géante, concept · ☐ À FAIRE
+### 30 · MG13-A — Grenouille de nacre géante, concept · ✅ FAIT ET VALIDÉ (11 déc. 2026, 2e essai, MG13-A_grenouille-geante_concept_3_v3.png ; devenu R-MG13 et R-MG13-PROFIL ; 1er essai X87)
 - **Joindre, dans cet ordre :**
   1. `R-PANDA__REF01_M09_profils_droite_gauche.png` — le héros exact
   2. `R-GRENOUILLE__EN17_grenouille-nacre_profil-seul.png` — la petite grenouille EN17 : même créature, en plus grand
@@ -553,9 +555,9 @@ DO NOT INCLUDE: glow or effect outside its body, water, lily pad, ground, resemb
 FINAL CHECK: three views of the same character; transparent background.
 ```
 
-### 31 · MG13-B — Grenouille de nacre géante, attente · ☐ À FAIRE
+### 31 · MG13-B — Grenouille de nacre géante, attente · ✅ FAIT ET VALIDÉ (11 déc. 2026, MG13-B_grenouille-geante_attente_4_v3.png ; clignement du dessin 4 un peu blasé ; devenu R-MG13-ATTENTE)
 - **Joindre, dans cet ordre :**
-  1. `R-MG13-PROFIL__…png` — vue de profil seule du concept validé *(n'existe pas encore : créée au tri de la demande qui la produit)*
+  1. `R-MG13-PROFIL__MG13-A_grenouille-geante_profil-seul.png` — vue de profil seule du concept validé
 - **Format à choisir avant d'envoyer :** paysage très large 3:1
 - **Au tri, vérifier :** 4 dessins de profil ; joues gonflées, quatre pattes, sourcils jamais froncés. Au tri : la planche validée devient **R-MG13-ATTENTE**.
 
@@ -570,10 +572,10 @@ DO NOT INCLUDE: water, lily pad, splash, dust, glow outside its body, motion lin
 FINAL CHECK: 4 drawings in one row, all facing right, the same character as Image 1; transparent background.
 ```
 
-### 32 · MG13-D — Grenouille de nacre géante, avertissement · ☐ À FAIRE
+### 32 · MG13-D — Grenouille de nacre géante, avertissement · ✅ FAIT ET VALIDÉ (11 déc. 2026, MG13-D_grenouille-geante_avertissement_4_v3.png)
 - **Joindre, dans cet ordre :**
-  1. `R-MG13-PROFIL__…png` — vue de profil seule du concept validé *(n'existe pas encore : créée au tri de la demande qui la produit)*
-  2. `R-MG13-ATTENTE__…png` — planche B validée : allure et taille seulement *(n'existe pas encore : créée au tri de la demande qui la produit)*
+  1. `R-MG13-PROFIL__MG13-A_grenouille-geante_profil-seul.png` — vue de profil seule du concept validé
+  2. `R-MG13-ATTENTE__MG13-B_grenouille-geante_attente_4_v3.png` — planche B validée : allure et taille seulement
 - **Format à choisir avant d'envoyer :** paysage très large 3:1
 - **Au tri, vérifier :** 4 dessins de profil ; joues gonflées, quatre pattes, sourcils jamais froncés. 
 
@@ -588,10 +590,10 @@ DO NOT INCLUDE: water, lily pad, splash, dust, glow outside its body, motion lin
 FINAL CHECK: 4 drawings in one row, all facing right, the same character as Image 1; transparent background.
 ```
 
-### 33 · MG13-E — Grenouille de nacre géante, action · ☐ À FAIRE
+### 33 · MG13-E — Grenouille de nacre géante, action · ✅ FAIT ET VALIDÉ (11 déc. 2026, 2e essai, MG13-E_grenouille-geante_saut_6_v3_decouper-par-forme.png : dessins 3-4 et 4-5 se chevauchent en largeur ; 1er essai X88)
 - **Joindre, dans cet ordre :**
-  1. `R-MG13-PROFIL__…png` — vue de profil seule du concept validé *(n'existe pas encore : créée au tri de la demande qui la produit)*
-  2. `R-MG13-ATTENTE__…png` — planche B validée : allure et taille seulement *(n'existe pas encore : créée au tri de la demande qui la produit)*
+  1. `R-MG13-PROFIL__MG13-A_grenouille-geante_profil-seul.png` — vue de profil seule du concept validé
+  2. `R-MG13-ATTENTE__MG13-B_grenouille-geante_attente_4_v3.png` — planche B validée : allure et taille seulement
 - **Format à choisir avant d'envoyer :** paysage très large 3:1
 - **Au tri, vérifier :** 6 dessins de profil ; joues gonflées, quatre pattes, sourcils jamais froncés. 
 
@@ -606,10 +608,10 @@ DO NOT INCLUDE: water, lily pad, splash, dust, glow outside its body, motion lin
 FINAL CHECK: 6 drawings in one row, all facing right, the same character as Image 1; transparent background.
 ```
 
-### 34 · MG13-I — Grenouille de nacre géante, apaisement · ☐ À FAIRE
+### 34 · MG13-I — Grenouille de nacre géante, apaisement · ✅ FAIT ET VALIDÉ (11 déc. 2026, MG13-I_grenouille-geante_apaisement_4_v3.png)
 - **Joindre, dans cet ordre :**
-  1. `R-MG13-PROFIL__…png` — vue de profil seule du concept validé *(n'existe pas encore : créée au tri de la demande qui la produit)*
-  2. `R-MG13-ATTENTE__…png` — planche B validée : allure et taille seulement *(n'existe pas encore : créée au tri de la demande qui la produit)*
+  1. `R-MG13-PROFIL__MG13-A_grenouille-geante_profil-seul.png` — vue de profil seule du concept validé
+  2. `R-MG13-ATTENTE__MG13-B_grenouille-geante_attente_4_v3.png` — planche B validée : allure et taille seulement
 - **Format à choisir avant d'envoyer :** paysage très large 3:1
 - **Au tri, vérifier :** 4 dessins de profil ; joues gonflées, quatre pattes, sourcils jamais froncés. 
 
@@ -624,9 +626,9 @@ DO NOT INCLUDE: water, lily pad, splash, dust, glow outside its body, motion lin
 FINAL CHECK: 4 drawings in one row, all facing right, the same character as Image 1; transparent background.
 ```
 
-### 35 · MG13-J — Grenouille de nacre géante, portrait · ☐ À FAIRE
+### 35 · MG13-J — Grenouille de nacre géante, portrait · ✅ FAIT ET VALIDÉ (11 déc. 2026, MG13-J_grenouille-geante_portrait_v3_voile-a-couper.png)
 - **Joindre, dans cet ordre :**
-  1. `R-MG13__…png` — concept entier validé *(n'existe pas encore : créée au tri de la demande qui la produit)*
+  1. `R-MG13__MG13-A_grenouille-geante_concept_3_v3.png` — concept entier validé
 - **Format à choisir avant d'envoyer :** carré 1:1
 - **Au tri, vérifier :** portrait de face, souriant.
 
