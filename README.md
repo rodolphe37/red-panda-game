@@ -4,7 +4,7 @@ Jeu de plateforme en 2D à défilement horizontal, en application web installabl
 
 - **Nom de travail :** « Panda aventurier ». C'est encore le nom des dossiers, du paquet npm et des clés de sauvegarde.
 - **Modèle :** gratuit, sans publicité ni achat réel.
-- **État :** en développement, version **0.82.0** du jeu (`jeu/package.json`).
+- **État :** en développement, version **0.83.0** du jeu (`jeu/package.json`).
 
 ---
 
@@ -122,11 +122,11 @@ Avec Claude Code, la configuration `.claude/launch.json` (dossier parent) lance 
 
 **Manette de jeu : pas encore prise en charge**, à faire **plus tard, une fois le jeu complet** (décidé le 11 décembre 2026). Il faudra : la manette dans les niveaux, les combats et les menus (API Gamepad, disposition standard Xbox / PlayStation / Switch Pro) ; une rubrique « Manette » dans Réglages → Jeu, montrée quand une manette est branchée ; dans les consignes, le nom du bouton de la manette quand on joue avec ; et une manette simulée dans `npm test`, faute de manette pour essayer.
 
-**Niveau de difficulté : pas encore fait**, à faire **une fois tous les mondes et niveaux terminés** (décidé le 12 décembre 2026, détail dans le guide § 6.3). Un choix Facile / Normal / Difficile pour tout le jeu, gardiens compris : Facile au rythme d'ennemis de la 0.76.0 avec 3 lotus par niveau, Normal au rythme de la 0.77.0 avec 2 lotus (le réglage du jeu depuis la 0.80.0), Difficile environ 15 % plus vif avec 1 lotus (avertissements jamais sous 0,6 s). Il se choisit dans un écran de plus de l'accueil au premier lancement, et se change dans Réglages → Jeu → Difficulté ; le mode assisté reste à part. Le robot joueur devra jouer tous les niveaux dans les trois réglages.
+**Niveau de difficulté : pas encore fait**, à faire **une fois tous les mondes et niveaux terminés** (décidé le 12 décembre 2026, détail dans le guide § 6.3). Un choix Facile / Normal / Difficile pour tout le jeu, gardiens compris : Facile au rythme d'ennemis de la 0.76.0 avec 3 lotus par niveau, Normal au rythme de la 0.77.0 avec 2 lotus (le réglage du jeu depuis la 0.80.0), Difficile environ 15 % plus vif avec 1 lotus (avertissements jamais sous 0,6 s). Il se choisit dans un écran de plus de l'accueil au premier lancement, et se change dans Réglages → Jeu → Difficulté ; le mode assisté reste à part. Le robot joueur devra jouer tous les niveaux dans les trois réglages. La lanterne-étoile (pièce secrète du monde 10) ajoute un lotus à chacun des trois.
 
-**Pièce secrète : en jeu dans les mondes 1 à 9 depuis la 0.82.0** (guide § 8.5, § 12.55) : une entrée dans le sol d'un niveau tiré parmi les niveaux 1 à 4 de chaque monde, une fois pour toutes (le même pour tous les joueurs), ouverte à la lanterne ; dessous, le refuge des gardiens des lanternes et un objet de pouvoir sur son piédestal ; l'objet pris, l'entrée se referme. Celle du monde 10 (W10-02) et le **mode duo** (un second joueur joue le lapin, référence REF07) ne sont pas encore en jeu ; leurs images sont faites (`prompts-apres-mondes.md`).
+**Pièce secrète : en jeu dans les dix mondes** (mondes 1 à 9 depuis la 0.82.0, monde 10 depuis la 0.83.0 ; guide § 8.5, § 12.55, § 12.56) : une entrée dans le sol d'un niveau tiré parmi les niveaux 1 à 4 de chaque monde, une fois pour toutes (le même pour tous les joueurs), ouverte à la lanterne ; dessous, le refuge des gardiens des lanternes et un objet de pouvoir sur son piédestal ; l'objet pris, l'entrée se referme. Celle du monde 10 est en W10-02, au tout début du monde, pour que son objet (la lanterne-étoile : un lotus de plus dans chaque niveau) serve encore. Le **mode duo** (un second joueur joue le lapin, référence REF07) n'est pas encore en jeu ; ses images sont faites (`prompts-apres-mondes.md`).
 
-**Ce qui est jouable (0.82.0) :** l'écran d'accueil, l'introduction, la carte des mondes (dix cartes) et **les 200 niveaux** : les dix mondes complets (forêt des lucioles, grottes de cristal, village perché, îles-nuages, marais lunaire, dunes chantantes, cimes de givre, lagune des coraux, forges endormies, sanctuaire des lanternes perdues), chacun avec son chapitre 1 (jour, neuf niveaux et l'arène du gardien) et son chapitre 2 (crépuscule, neuf niveaux et l'arène d'un mini-gardien). S'y ajoutent un niveau d'entraînement, la météo de quelques niveaux, le carnet des rencontres, quinze objets à pouvoir et leur inventaire (Réglages → Aventure) : six cachés dans des passages secrets, neuf sur le piédestal de la pièce secrète de chaque monde 1 à 9 (une entrée dans le sol, ouverte à la lanterne, qui se referme une fois l'objet pris), les règles du jeu illustrées, le mode assisté, les sons et les musiques (une par monde et par crépuscule), les réglages, le plein écran, l'installation, le mode hors ligne et la sauvegarde en ligne.
+**Ce qui est jouable (0.83.0) :** l'écran d'accueil, l'introduction, la carte des mondes (dix cartes) et **les 200 niveaux** : les dix mondes complets (forêt des lucioles, grottes de cristal, village perché, îles-nuages, marais lunaire, dunes chantantes, cimes de givre, lagune des coraux, forges endormies, sanctuaire des lanternes perdues), chacun avec son chapitre 1 (jour, neuf niveaux et l'arène du gardien) et son chapitre 2 (crépuscule, neuf niveaux et l'arène d'un mini-gardien). S'y ajoutent un niveau d'entraînement, la météo de quelques niveaux, le carnet des rencontres, seize objets à pouvoir et leur inventaire (Réglages → Aventure) : six cachés dans des passages secrets, dix sur le piédestal de la pièce secrète de chaque monde (une entrée dans le sol, ouverte à la lanterne, qui se referme une fois l'objet pris), les règles du jeu illustrées, le mode assisté, les sons et les musiques (une par monde et par crépuscule), les réglages, le plein écran, l'installation, le mode hors ligne et la sauvegarde en ligne.
 
 ---
 
@@ -135,10 +135,10 @@ Avec Claude Code, la configuration `.claude/launch.json` (dossier parent) lance 
 | Sujet | Résumé | Détail |
 | --- | --- | --- |
 | Pile technique | React 19, Vite 8, TypeScript, Phaser 4 ; physique écrite à la main, à pas fixe de 60 Hz, déterministe ; vite-plugin-pwa + Workbox pour le hors-ligne | Guide § 10, `jeu/README.md` |
-| Campagne visée | **200 niveaux** : 10 mondes de 2 chapitres de 10 niveaux (décidé le 9 décembre 2026 ; 60 sont faits, les deux chapitres des mondes 1 à 3). Les chapitres 3 à 5 sont en réserve pour une extension, si les joueurs en redemandent. | Guide § 7, § 8.4 |
+| Campagne visée | **200 niveaux** : 10 mondes de 2 chapitres de 10 niveaux (décidé le 9 décembre 2026) ; **les 200 sont en jeu** depuis la 0.81.0. Les chapitres 3 à 5 sont en réserve pour une extension, si les joueurs en redemandent. | Guide § 7, § 8.4 |
 | Fabrication des niveaux | Les niveaux clés sont faits à la main. Les autres sont assemblés par un générateur à partir de tronçons dessinés à la main, puis gardés seulement si un robot panda les finit (méthode de Gemmora Blast). | Guide § 8.4, § 10.11 |
-| Mondes | Forêt des lucioles, Grottes de cristal, Village perché, Îles-nuages, Marais lunaire, puis cinq mondes proposés (Dunes chantantes, Cimes de givre, Lagune des coraux, Forges endormies, Sanctuaire des lanternes perdues) | Guide § 8.1 |
-| Images | Générées avec ChatGPT à partir des prompts, triées, puis découpées par `npm run assets`. `prompts-chatgpt.md` range tout ce qu'il faut générer **par monde**, avec un prompt complet par planche et le niveau qui en a besoin. | `prompts-chatgpt.md` (tableau de bord au § 4), guide § 12 à § 14 |
+| Mondes | Forêt des lucioles, Grottes de cristal, Village perché, Îles-nuages, Marais lunaire, Dunes chantantes, Cimes de givre, Lagune des coraux, Forges endormies, Sanctuaire des lanternes perdues : les dix en jeu, chacun avec sa pièce secrète | Guide § 8.1 |
+| Images | Générées avec ChatGPT à partir des prompts, triées, puis découpées par `npm run assets`. **Tout est généré** depuis le 12 décembre 2026 : les dix mondes, la pièce secrète et le lapin du mode duo. Prompts : `prompts-chatgpt.md` (mondes 1 à 4 et partie commune), `prompts-W05.md` à `prompts-W10.md`, `prompts-apres-mondes.md` (pièce secrète, lapin). | `prompts-chatgpt.md` (tableau de bord au § 4), guide § 12 à § 14 |
 | Sons | Packs libres, préparés par `npm run audio` ; crédits dans Réglages → Crédits | `audio/CREDITS.md` |
 
 ### Règles du projet
@@ -157,7 +157,7 @@ Avec Claude Code, la configuration `.claude/launch.json` (dossier parent) lance 
 | --- | --- |
 | `jeu/` | Le jeu. Son fonctionnement détaillé est dans [jeu/README.md](jeu/README.md). |
 | `GUIDE-COMPLET-panda-aventurier.md` | Le guide de conception, qui fait foi : univers, règles, physique, mondes et niveaux, technique, inventaire des images, ce qui manque, journal des versions |
-| `prompts-chatgpt.md`, `prompts-reference/` | Les prompts des images du jeu et les images de référence à leur joindre |
+| `prompts-chatgpt.md`, `prompts-W05.md` à `prompts-W10.md`, `prompts-apres-mondes.md`, `prompts-reference/` | Les prompts des images du jeu (une demande par conversation ChatGPT, références jointes) et les images de référence à leur joindre |
 | `docs/` | Les plans d'origine |
 | `communication/` | Les textes d'annonce et la bande-annonce (projet Remotion dans `communication/video/`, voir son README) |
 

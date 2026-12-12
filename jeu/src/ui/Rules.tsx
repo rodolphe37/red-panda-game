@@ -1,6 +1,6 @@
 // Règles du jeu (Réglages → Jeu) : ce que montre le HUD et ce qui compte dans un niveau, chaque règle avec son image.
 import type { CSSProperties, ReactNode } from 'react';
-import { tuning } from '../game/tuning';
+import { lotusPerLevel } from '../game/save';
 
 const base = import.meta.env.BASE_URL;
 
@@ -30,7 +30,8 @@ function Rule({ pic, title, children }: { pic: ReactNode; title: string; childre
 }
 
 export function Rules() {
-  const lives = tuning.lives;
+  // Avec la lanterne-étoile (pièce secrète du monde 10) allumée, un lotus de plus : le compte que le joueur a vraiment.
+  const lives = lotusPerLevel();
   return (
     <ul className="rules">
       <Rule pic={<Pic file="shared/objects/portal_frame" style={{ aspectRatio: '411 / 360' }} />} title="Le but.">

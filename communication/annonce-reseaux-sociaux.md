@@ -4,6 +4,8 @@ Textes prêts à coller, en français puis en anglais. Vidéos à joindre : `red
 
 Les passages entre crochets sont à compléter ou à retirer avant de publier.
 
+Listes « déjà dans le jeu » mises à jour le 12 décembre 2026 (jeu 0.83.0 : les dix mondes et les 200 niveaux). Les vidéos, elles, ont été filmées dans le monde 1 : si l'annonce part avec elles, rien n'y contredit les listes, mais une nouvelle vidéo montrerait mieux les autres mondes.
+
 ---
 
 ## Français
@@ -25,11 +27,11 @@ Encore en cours de développement. Premières images 👇
 Je vous présente **Nima & the Lost Lanterns**, le jeu de plateforme en 2D que je développe en ce moment.
 
 Ce qu'il y a déjà dans le jeu :
-🌿 la forêt des lucioles, avec ses sentiers, ses plateformes mouvantes et ses passages cachés
-✨ des lucioles à rassembler et des feuilles dorées à dénicher
-🍃 un panda qui court, saute, grimpe et plane
-🌳 Sylvandre, le gardien de la forêt, qui vous attend au bout du premier monde
-🕯️ deux autres mondes en préparation : les grottes et le village perché
+🌿 dix mondes et 200 niveaux, de la forêt des lucioles au sanctuaire des lanternes perdues, en passant par les grottes de cristal, les îles-nuages, les dunes chantantes et la lagune des coraux
+✨ des lucioles à rassembler, des fragments de lanterne à dénicher et une pièce secrète cachée dans chaque monde
+🍃 un panda qui court, saute, roule en boule et plane
+🌳 des gardiens qu'on apaise au lieu de les combattre
+🕯️ une lanterne qui ouvre les passages, rallume les balises et réveille les mondes endormis
 
 Le jeu se joue dans le navigateur, sur téléphone comme sur ordinateur, et s'installe comme une application.
 
@@ -76,11 +78,11 @@ Still in development. Here's a first look 👇
 Meet **Nima & the Lost Lanterns**, the 2D platformer I'm currently working on.
 
 What's already in the game:
-🌿 the Firefly Forest, with its trails, moving platforms and hidden paths
-✨ fireflies to gather and golden leaves to track down
-🍃 a panda who runs, jumps, climbs and glides
-🌳 Sylvandre, the guardian of the forest, waiting at the end of the first world
-🕯️ two more worlds in the works: the caves and the treetop village
+🌿 ten worlds and 200 levels, from the Firefly Forest to the Sanctuary of Lost Lanterns, by way of crystal caves, cloud islands, singing dunes and a coral lagoon
+✨ fireflies to gather, lantern fragments to track down and a secret room hidden in every world
+🍃 a panda who runs, jumps, rolls into a ball and glides
+🌳 guardians you calm down instead of fighting
+🕯️ a lantern that opens hidden paths, relights beacons and wakes the sleeping worlds
 
 It plays in the browser, on phone and computer, and installs like an app.
 

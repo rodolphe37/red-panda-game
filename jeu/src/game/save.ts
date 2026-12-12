@@ -1,6 +1,8 @@
 // Progression gardée dans le navigateur : niveaux terminés et meilleures distinctions.
 import { LEVELS } from './level';
 import { hud } from './store';
+import { STAR_LOTUS } from './powers';
+import { tuning } from './tuning';
 
 export type LevelSave = {
   done: boolean;
@@ -37,7 +39,7 @@ export type SaveData = {
 export const POWER_IDS = [
   'jar', 'feather', 'compass', 'lotus', 'goggles', 'scarf',
   // Objets des pièces secrètes (guide § 8.5), un par monde : on les trouve dans l'ordre des mondes.
-  'bell', 'pocketprism', 'spring', 'vane', 'pearl', 'hourglass', 'mittens', 'conch', 'hammer',
+  'bell', 'pocketprism', 'spring', 'vane', 'pearl', 'hourglass', 'mittens', 'conch', 'hammer', 'star',
 ] as const;
 export type PowerId = typeof POWER_IDS[number];
 type Save = SaveData;
@@ -302,6 +304,8 @@ export function markFoeSeen(kind: string) {
 export function powerFound(id: PowerId): boolean { return save.powers?.[id] !== undefined; }
 /** Pouvoir trouvé et allumé dans l'inventaire. */
 export function powerOn(id: PowerId): boolean { return save.powers?.[id] === true; }
+/** Lotus d'un niveau : le réglage, plus celui de la lanterne-étoile (pièce secrète du monde 10) si elle est allumée. */
+export function lotusPerLevel(): number { return tuning.lives + (powerOn('star') ? STAR_LOTUS : 0); }
 /** Objet ramassé dans un niveau : gardé aussitôt, pouvoir allumé. Rend faux s'il l'était déjà. */
 export function markPowerFound(id: PowerId): boolean {
   if (powerFound(id)) return false;

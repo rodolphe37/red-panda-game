@@ -12,10 +12,10 @@ import { Weather, WEATHER } from '../weather';
 import { memoryKnown, markMemoryKnown, pendulumKnown, markPendulumKnown, emberKnown, markEmberKnown, beltKnown, markBeltKnown, ventKnown, markVentKnown, bubbleKnown, markBubbleKnown, tideKnown, markTideKnown, heatKnown, markHeatKnown, slipKnown, markSlipKnown, auroraKnown, gustKnown, markAuroraKnown, markGustKnown, markMoonKnown, moonKnown, echoKnown, markEchoKnown, markMirrorKnown, mirrorKnown, getSave, glideKnown, markGlideKnown, markShellKnown, markVineKnown, markPushKnown, markSpringKnown, markDropKnown, dropKnown, markPrismKnown, prismKnown, markCrusherKnown, crusherKnown, markTiltKnown, tiltKnown, foeKnown, markFoeKnown, markFoeSeen, jellyKnown, markJellyKnown, linkKnown, markLinkKnown, markTrained, markWindKnown, pushKnown, recordResult, shellKnown, springKnown, vineKnown, windKnown } from '../save';
 import { commands, ENTRY_MIN, hud } from '../store';
 import { entryTexts } from '../loadingText';
-import { BELL_GAP, BELL_NEAR, CONCH_TIME, HAMMER_FALL, HOURGLASS_TIME, JAR_RADIUS, JAR_SPEED, PEARL_TIME, POWER, PRISM_REACH, syncPerks, VANE_PUSH } from '../powers';
+import { BELL_GAP, BELL_NEAR, CONCH_TIME, HAMMER_FALL, HOURGLASS_TIME, JAR_RADIUS, JAR_SPEED, PEARL_TIME, POWER, PRISM_REACH, STAR_LOTUS, syncPerks, VANE_PUSH } from '../powers';
 import { closeRoom } from '../level/secretRoom';
 import { SecretRoom } from './SecretRoom';
-import { markPowerFound, markPowerHintSeen, powerFound, powerHintSeen, powerOn } from '../save';
+import { lotusPerLevel, markPowerFound, markPowerHintSeen, powerFound, powerHintSeen, powerOn } from '../save';
 import type { PowerId } from '../save';
 import { eff, tuning } from '../tuning';
 import { acceptAssist, clearStuck, declineAssist, endTempAssist, lotusLost, shouldOfferAssist, tempAssistLevel } from '../assist';
@@ -1053,7 +1053,7 @@ export class LevelScene extends Phaser.Scene {
   private respawnPoint = { x: 0, y: 0 };
   private vigour = 3;
   /** Lotus restants (3 pétales chacun) ; le dernier perdu, le niveau recommence depuis le début. */
-  private lotus = tuning.lives;
+  private lotus = lotusPerLevel();
   /** Niveaux recommencés faute de lotus depuis la construction de la scène (le robot s'arrête alors). */
   lotusRestarts = 0;
   private collected = 0;
@@ -1128,7 +1128,7 @@ export class LevelScene extends Phaser.Scene {
     this.timers = [];
     this.art = THEMES[this.level.theme === 'arena' ? this.level.arena?.art ?? 'forest' : this.level.theme];
     this.farTint = (this.level.mood === 'dusk' ? this.art.dusk?.farTint : undefined) ?? this.art.farTint;
-    this.acc = 0; this.vigour = 3; this.lotus = tuning.lives; this.collected = 0; this.bonusTotal = 0; this.hurts = 0; this.elapsed = 0;
+    this.acc = 0; this.vigour = 3; this.lotus = lotusPerLevel(); this.collected = 0; this.bonusTotal = 0; this.hurts = 0; this.elapsed = 0;
     this.paused = false; this.finished = false; this.perfect = false; this.pendingRespawn = 0; this.lookAhead = 0;
     // La pause fige TOUTES les animations du jeu (gestionnaire commun à toutes les scènes). « Recommencer » ou « Carte »
     // depuis la pause, ou un niveau perdu pendant l'offre du mode assisté, ne passaient pas par la reprise : le niveau
@@ -1295,7 +1295,12 @@ export class LevelScene extends Phaser.Scene {
   private setPaused(p: boolean) {
     this.paused = p;
     hud.set({ paused: p });
-    if (p) this.anims.pauseAll(); else { this.anims.resumeAll(); input.clearPresses(); }
+    if (p) this.anims.pauseAll();
+    else {
+      this.anims.resumeAll(); input.clearPresses();
+      // La lanterne-étoile éteinte dans l'inventaire pendant la pause : son lotus s'en va (jamais le dernier).
+      this.lotus = Math.max(1, Math.min(this.lotus, lotusPerLevel())); hud.set(this.lotusHud());
+    }
   }
 
   // ───────────────────────── Construction ─────────────────────────
@@ -2472,6 +2477,8 @@ export class LevelScene extends Phaser.Scene {
       const entry = POWER[it.def.power!];
       if (!this.finished && !isTraining(this.levelId)) markPowerFound(entry.id);
       if (entry.id === 'lotus') p.shield = true;
+      // Lanterne-étoile : son lotus compte dès ce niveau.
+      if (entry.id === 'star' && powerOn('star')) { this.lotus = Math.min(this.lotus + STAR_LOTUS, lotusPerLevel()); hud.set(this.lotusHud()); }
       sfx('fragment');
       this.sparks.explode(26, it.sprite.x, it.sprite.y);
       this.fx('fx_chest', it.def.x, it.def.y + 10, 0.7, { depth: Z.fx });
@@ -4729,7 +4736,7 @@ export class LevelScene extends Phaser.Scene {
   }
 
   /** Lotus pour le HUD ; en mode assisté, pas de compteur : le retour à la balise est sans limite. */
-  private lotusHud() { return { lotus: Math.max(0, this.lotus), lotusMax: tuning.assisted ? 0 : tuning.lives }; }
+  private lotusHud() { return { lotus: Math.max(0, this.lotus), lotusMax: tuning.assisted ? 0 : lotusPerLevel() }; }
 
   /**
    * Retour à la dernière balise. À 0 pétale, un lotus est perdu et la vigueur restaurée (guide § 4.5) ; le dernier

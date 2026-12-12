@@ -79,6 +79,9 @@ export const POWERS: readonly PowerEntry[] = [
   { id: 'hammer', name: 'Marteau de braise', the: 'le marteau de braise', world: 9, chapter: 1, level: 'w09-02', sheet: 'power_room2', frame: 3, frames: 5,
     effect: 'en retombant d’un saut sur un bloc fissuré, tu le casses',
     hint: 'Marteau de braise : ton saut casse les blocs fissurés' },
+  { id: 'star', name: 'Lanterne-étoile', the: 'la lanterne-étoile', world: 10, chapter: 1, level: 'w10-02', sheet: 'power_room2', frame: 4, frames: 5,
+    effect: 'un lotus de plus dans chaque niveau',
+    hint: 'Lanterne-étoile : un lotus de plus dans chaque niveau' },
 ];
 
 export const POWER = Object.fromEntries(POWERS.map(p => [p.id, p])) as Record<PowerId, PowerEntry>;
@@ -119,3 +122,6 @@ export function syncPerks(perks: Perks, on: (id: PowerId) => boolean) {
   perks.spring = on('spring');
   perks.mittens = on('mittens');
 }
+
+/** Lanterne-étoile : lotus en plus dans chaque niveau (`lotusPerLevel`, `save.ts`). */
+export const STAR_LOTUS = 1;

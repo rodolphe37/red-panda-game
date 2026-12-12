@@ -217,7 +217,7 @@ try {
     failures++;
     console.error(`✗ objet à pouvoir ${p.id} : attendu une fois dans ${p.level}, trouvé dans ${where.length ? where.join(', ') : 'aucun niveau'}`);
   }
-  for (let w = 1; w <= 9; w++) {
+  for (let w = 1; w <= 10; w++) {
     const where = rooms.get(w) ?? [];
     if (where.length === 1) { console.log(`✓ pièce secrète du monde ${w} dans ${where[0]}`); continue; }
     failures++;

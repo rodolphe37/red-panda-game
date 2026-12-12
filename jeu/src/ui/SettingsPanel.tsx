@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type KeyboardEvent as ReactKeyboardEvent } from 'react';
 import { fetchLatestVersion, forceUpdate, isNewer } from '../game/appUpdate';
 import { CAN_VIBRATE, setAudioSettings, sfx, useAudioSettings } from '../game/audio';
-import { resetSave, getSave } from '../game/save';
+import { resetSave, getSave, lotusPerLevel } from '../game/save';
 import { computeStats } from '../game/stats';
 import { GameTitle } from './GameTitle';
 import { hud, useHud } from '../game/store';
@@ -155,7 +155,7 @@ function AssistSection() {
     forgetTempAssist();
     tuning.assisted = v; saveTuning(); setOn(v);
     // En plein niveau : le compteur de lotus apparaît ou disparaît tout de suite.
-    hud.set({ lotusMax: v ? 0 : tuning.lives });
+    hud.set({ lotusMax: v ? 0 : lotusPerLevel() });
   };
   return (
     <Section title="Difficulté">

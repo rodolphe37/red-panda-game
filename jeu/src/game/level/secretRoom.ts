@@ -10,8 +10,10 @@
 // dans le parcours du robot. Le jeu : `scenes/SecretRoom.ts`.
 //
 // Niveaux tirés au sort une fois pour toutes (12 décembre 2026, parmi les niveaux 1 à 4 du chapitre 1 de chaque monde,
-// choix du joueur ; graine 20261212) : W01-03, W02-03, W03-03, W04-01, W05-02, W06-04, W07-01, W08-01, W09-02. L'entrée est
-// posée vers 40 % du niveau, sur un sol plat et calme : ni ennemi qui y patrouille, ni balise, ni objet à côté.
+// choix du joueur ; graine 20261212) : W01-03, W02-03, W03-03, W04-01, W05-02, W06-04, W07-01, W08-01, W09-02 ; pour le
+// monde 10, W10-02, choisi avec le monde (tout début, pour que l'objet serve encore). L'entrée est posée vers 40 % du
+// niveau (35 % en W10-02, la seule place qui convienne), sur un sol plat et calme : ni ennemi qui y patrouille, ni balise,
+// ni objet à côté.
 import type { PowerId } from '../save';
 import { EMPTY, SECRET, SOLID, TILE, type EntityDef, type LevelData, type PlanStep, type RoomInfo } from './types';
 
@@ -26,6 +28,7 @@ export const ROOM_SITES: Record<string, { world: number; power: PowerId; col: nu
   'w07-01': { world: 7, power: 'mittens', col: 130 },
   'w08-01': { world: 8, power: 'conch', col: 144 },
   'w09-02': { world: 9, power: 'hammer', col: 186 },
+  'w10-02': { world: 10, power: 'star', col: 152 },
 };
 
 /** Largeur de la pièce (cases : 960 u, la largeur de la vue) et de la cloison pleine qui la sépare du niveau. */
