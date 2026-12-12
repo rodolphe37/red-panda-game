@@ -22,7 +22,7 @@ export type EntityType =
   | 'branchotin' | 'chest' | 'mover' | 'fragile' | 'lumi' | 'lever' | 'door'
   | 'sign' | 'hint' | 'decor' | 'animal' | 'water' | 'relay'
   | 'eclatillon' | 'crab' | 'shade' | 'top' | 'slug' | 'mole' | 'hog' | 'crow' | 'squirrel' | 'spider' | 'puppet' | 'beetle' | 'paperbird' | 'windbag' | 'medusa' | 'plume' | 'skyfish' | 'whirl' | 'sheep' | 'kite' | 'gust' | 'socle' | 'tilt' | 'frog' | 'moth' | 'reed' | 'angler' | 'dragonfly' | 'turtle' | 'scorpion' | 'snake' | 'cactus' | 'jerboa' | 'lizard' | 'jar' | 'echo' | 'penguin' | 'snowball' | 'stoat' | 'icicle' | 'pup' | 'flake' | 'ice' | 'gloom' | 'snail' | 'louse' | 'slab' | 'seal' | 'spikes' | 'vine' | 'wind' | 'crate' | 'prism' | 'bridge' | 'crusher' | 'cog' | 'current' | 'warden' | 'power'
-  | 'hermit' | 'urchin' | 'puffer' | 'anemone' | 'tide';
+  | 'hermit' | 'urchin' | 'puffer' | 'anemone' | 'tide' | 'gull' | 'shrimp';
 
 /** Gardiens de passage (`scenes/Warden.ts`) : hulotte des averses, phalène des fougères (forêt), chauve-souris de quartz,
  *  grande luciole d'ombre (grottes), cerf-volant d'orage, araignée tisseuse (village). */
@@ -54,7 +54,9 @@ export type EntityDef = {
    * `y` le sol ; elle barre les quatre cases au-dessus du sol (cases `DOOR`) jusqu'à ce que la lumière lunaire la dissipe. Rafale (`gust`) : `x` son panneau, `minX`–`maxX` la zone où le vent souffle, vers la gauche (vers la droite
    * avec `flip`), `phase` (0 à 1) où il en est de son cycle au départ. Lagune : bernard-l'ermite (`hermit`) comme la
    * tortue de vase, oursin roulant (`urchin`) comme le pingouin-luge, poisson-globe (`puffer`) comme l'écureuil à ressort,
-   * anémone claqueuse (`anemone`) comme le crabe-géode, sans marche ni élan. Marée montante (`tide`) : `x` bord gauche du
+   * anémone claqueuse (`anemone`) comme le crabe-géode, sans marche ni élan ; au chapitre 2, mouette de corail (`gull`)
+   * comme le corbeau-brindilles (son perchoir est un pilier de coquilles), crevette sauteuse (`shrimp`) comme
+   * l'éclatillon. Marée montante (`tide`) : `x` bord gauche du
    * bassin, `w` sa largeur, `y` son fond (le sable de la marée basse), `h` la hauteur de la marée haute au-dessus du fond,
    * `period` son cycle (s), `phase` (0 à 1) où elle en est au départ ; son poteau est posé à gauche du bassin. */
   minX?: number;
@@ -120,7 +122,7 @@ export type LevelData = {
   /** Ambiance du chapitre (guide § 8.4), obtenue dans le moteur à partir du décor de jour : `dusk` = crépuscule. */
   mood?: 'dusk';
   /** Arène : le gardien à apaiser (Sylvandre si `kind` est absent). `royalcrab`, `roncemere`, `poupon` : les mini-gardiens du chapitre 2. */
-  boss?: { x: number; minX: number; maxX: number; groundY: number; kind?: 'sylvandre' | 'prismal' | 'brindacier' | 'royalcrab' | 'roncemere' | 'poupon' | 'nimbelis' | 'medusaqueen' | 'selunacre' | 'giantfrog' | 'givrelune' | 'ibex' | 'dunaroc' | 'scarab' | 'coralene' };
+  boss?: { x: number; minX: number; maxX: number; groundY: number; kind?: 'sylvandre' | 'prismal' | 'brindacier' | 'royalcrab' | 'roncemere' | 'poupon' | 'nimbelis' | 'medusaqueen' | 'selunacre' | 'giantfrog' | 'givrelune' | 'ibex' | 'dunaroc' | 'scarab' | 'coralene' | 'hermitcrab' };
   /** Arène d'un autre monde que la forêt : son illustration, le décor de son monde, et un sol dessiné si
    *  l'illustration n'en montre pas. */
   arena?: { bg: string; art: 'forest' | 'caves' | 'village' | 'clouds' | 'marsh' | 'dunes' | 'peaks' | 'lagoon'; ground?: boolean };

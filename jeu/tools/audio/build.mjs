@@ -96,10 +96,17 @@ export const MUSIC = {
   // le dossier de morceaux libres ajouté par le joueur le 11 déc. ; la piste entière dure 4 min 10, la boucle en garde
   // 96 s (voir CUT).
   music_w08: 'musique/au02_w08_endless-blue.mp3',
+  // Son crépuscule (chapitre 2) : « Facticity » de Nihilore (même licence, même crédit), choisi par le joueur le 12 déc. ;
+  // la boucle en garde 86,9 s à partir de 68,85 s (voir START et CUT).
+  music_w08_dusk: 'musique/au02_w08_alt_facticity.mp3',
+  // Arènes de la lagune, choisies par le joueur le 12 déc. (Nihilore, même licence, même crédit) : « Haven » pour
+  // Corallène (W08-10), « Crux » pour le crabe-ermite géant (W08-20) ; boucles prises au milieu des morceaux (START, CUT).
+  music_boss8: 'musique/au03_w08_haven.mp3',
+  music_mini8: 'musique/au03_w08_alt_crux.mp3',
 };
 
 /** Musiques coupées avant leur fin (s) : la boîte à musique finit sur 3,3 s de silence, qui s'entendraient à chaque boucle. */
-const CUT = { music_w07: 101.1, music_w08: 96.05, gust: 1.6 };
+const CUT = { music_w07: 101.1, music_w08: 96.05, music_w08_dusk: 86.9, music_boss8: 104.05, music_mini8: 101.1, gust: 1.6 };
 /** Sons coupés, fondus sur leur fin (s) : la rafale souffle 1,5 s, le courant d'air en dure 3. */
 const FADE = { gust: 0.45 };
 /**
@@ -107,7 +114,7 @@ const FADE = { gust: 0.45 };
  * pour se ressembler (mêmes accords et même rythme sur 3 s : `node tools/audio/loop.mjs fichier`) ; un fondu de 15 ms
  * à chaque bout évite le claquement du raccord.
  */
-const START = { music_w08: 150 };
+const START = { music_w08: 150, music_w08_dusk: 68.85, music_boss8: 104.5, music_mini8: 71.3 };
 
 const ff = (args) => spawnSync('ffmpeg', ['-hide_banner', '-nostdin', ...args], { encoding: 'utf8' });
 

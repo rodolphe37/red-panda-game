@@ -3627,6 +3627,96 @@
       "pack": "boss8",
       "fps": 5,
       "loop": false
+    },
+    "gull_idle": {
+      "file": "assets/characters/enemies/gull_idle.webp",
+      "frameWidth": 220,
+      "frameHeight": 190,
+      "frames": 4,
+      "pack": "w08",
+      "fps": 6,
+      "loop": true
+    },
+    "gull_shelter": {
+      "file": "assets/characters/enemies/gull_shelter.webp",
+      "frameWidth": 220,
+      "frameHeight": 190,
+      "frames": 4,
+      "pack": "w08",
+      "fps": 8,
+      "loop": false
+    },
+    "gull_fly": {
+      "file": "assets/characters/enemies/gull_fly.webp",
+      "frameWidth": 230,
+      "frameHeight": 190,
+      "frames": 6,
+      "pack": "w08",
+      "fps": 10,
+      "loop": true
+    },
+    "shrimp_idle": {
+      "file": "assets/characters/enemies/shrimp_idle.webp",
+      "frameWidth": 200,
+      "frameHeight": 176,
+      "frames": 4,
+      "pack": "w08",
+      "fps": 6,
+      "loop": true
+    },
+    "shrimp_shelter": {
+      "file": "assets/characters/enemies/shrimp_shelter.webp",
+      "frameWidth": 200,
+      "frameHeight": 176,
+      "frames": 4,
+      "pack": "w08",
+      "fps": 8,
+      "loop": false
+    },
+    "mg22_idle": {
+      "file": "assets/characters/guardians/mg22_idle.webp",
+      "frameWidth": 600,
+      "frameHeight": 520,
+      "frames": 4,
+      "pack": "mini8",
+      "fps": 5,
+      "loop": true
+    },
+    "mg22_warn": {
+      "file": "assets/characters/guardians/mg22_warn.webp",
+      "frameWidth": 600,
+      "frameHeight": 520,
+      "frames": 4,
+      "pack": "mini8",
+      "fps": 7,
+      "loop": false
+    },
+    "mg22_act": {
+      "file": "assets/characters/guardians/mg22_act.webp",
+      "frameWidth": 600,
+      "frameHeight": 520,
+      "frames": 6,
+      "pack": "mini8",
+      "fps": 9,
+      "loop": false
+    },
+    "shrimp_hop": {
+      "file": "assets/characters/enemies/shrimp_hop.webp",
+      "frameWidth": 200,
+      "frameHeight": 176,
+      "frames": 4,
+      "pack": "w08",
+      "fps": 10,
+      "loop": false
+    },
+    "mg22_appease": {
+      "file": "assets/characters/guardians/mg22_appease.webp",
+      "frameWidth": 600,
+      "frameHeight": 520,
+      "frames": 4,
+      "pack": "mini8",
+      "fps": 4,
+      "loop": false
     }
   },
   "images": {
@@ -4746,6 +4836,12 @@
       "width": 1919,
       "height": 1080,
       "pack": "boss8"
+    },
+    "mg22_portrait": {
+      "file": "assets/shared/ui/mg22_portrait.webp",
+      "width": 386,
+      "height": 420,
+      "pack": "dom"
     }
   }
 }

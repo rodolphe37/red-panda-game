@@ -101,8 +101,9 @@ export class LevelBuilder {
     const busy = this.entities.filter(e => !['firefly', 'gold', 'fragment', 'decor', 'animal', 'mover', 'fragile', 'lumi', 'water'].includes(e.type));
     // Bassin à marée (lagune) : rien n'est posé dans le bassin, que l'eau recouvre.
     const basins = this.entities.filter(e => e.type === 'tide');
-    // Corail à rallumer (lagune) : aucun grand corail du décor derrière lui, qui se confondrait avec lui.
-    const relays = this.entities.filter(e => e.type === 'relay');
+    // Corail à rallumer (lagune) : aucun grand corail du décor derrière lui, qui se confondrait avec lui. De même derrière
+    // la mouette de corail et son pilier de coquilles.
+    const relays = this.entities.filter(e => e.type === 'relay' || e.type === 'gull');
     const free = (x: number, margin: number) => !busy.some(e => Math.abs(e.x - x) < margin)
       && !basins.some(e => x > e.x - 30 && x < e.x + (e.w ?? 0) + 30);
     let nextTree = 2 + rnd() * 3, nextLow = 1 + rnd() * 2;

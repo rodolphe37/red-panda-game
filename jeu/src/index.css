@@ -364,11 +364,14 @@ button:focus-visible { outline: 3px solid var(--ambre); outline-offset: 2px; }
 .lang-row { display: flex; align-items: center; gap: 12px; padding: 6px 10px; border-radius: 12px; background: rgb(255 248 230 / .6); border: 1px solid rgb(156 76 12 / .25); }
 .flag { border-radius: 50%; box-shadow: 0 1px 3px rgb(0 0 0 / .35); }
 .lang-name { font-weight: 700; font-size: 16px; }
-.about { display: flex; align-items: flex-start; gap: 12px; }
+.about { display: flex; align-items: center; gap: 12px; }
 .about > img { border-radius: 12px; box-shadow: 0 2px 5px rgb(0 0 0 / .3); }
-.about > div { display: flex; flex-direction: column; gap: 1px; font-size: 14px; }
+/* Le nom du jeu, et la version juste à sa droite : sur un petit écran, c'est le texte de la version qui revient à la ligne. */
+.about-name { display: flex; align-items: center; gap: 16px; min-width: 0; }
+.about-title { flex: none; }
+.about-version { display: flex; flex-direction: column; gap: 2px; min-width: 0; font-size: 14px; }
 /* Le nom du jeu sur le parchemin : posé sur une plaque du ciel de nuit du site, pour garder ses couleurs. */
-.about-title { align-self: flex-start; font-size: 58px; padding: .1em .32em .16em; margin-bottom: 4px; border-radius: 12px; background: linear-gradient(160deg, #0d1a33, #26306b 58%, #4e3a6c); box-shadow: 0 2px 5px rgb(0 0 0 / .3); }
+.about-title { font-size: 58px; padding: .1em .32em .16em; border-radius: 12px; background: linear-gradient(160deg, #0d1a33, #26306b 58%, #4e3a6c); box-shadow: 0 2px 5px rgb(0 0 0 / .3); }
 .about-status { font-weight: 700; }
 .about-status.latest { color: #3f6f22; }
 .about-status.newer, .about-status.updating { color: var(--brun-vif); }

@@ -65,6 +65,8 @@ import { buildW0711, buildW0712, buildW0713, buildW0714, buildW0715, buildW0716,
 import { buildW0720 } from './w07-20';
 import { buildW0801, buildW0802, buildW0803, buildW0804, buildW0805, buildW0806, buildW0807, buildW0808, buildW0809 } from './w08';
 import { buildW0810 } from './w08-10';
+import { buildW0820 } from './w08-20';
+import { buildW0811, buildW0812, buildW0813, buildW0814, buildW0815, buildW0816, buildW0817, buildW0818, buildW0819 } from './w08c2';
 import { buildW0312, buildW0313, buildW0314, buildW0316, buildW0317, buildW0318 } from './generated/w03';
 import { buildTraining, TRAINING_ID } from './training';
 import { placeLice } from './lice';
@@ -386,6 +388,22 @@ const CHAIN: LevelInfo[] = [
     intro: 'Tout ce que la lagune t\'a appris : une balise avant chaque épreuve' },
   { id: 'w08-10', name: 'Le repos de Corallène', world: 8, slot: 10, build: buildW0810, packs: ['w08', 'boss8'], guardian: true, bubble: true,
     intro: 'Esquive ses gestes ; quand Corallène se penche, épuisée, rallume un corail avec la lanterne' },
+  // Monde 8, chapitre 2 : la lagune au crépuscule.
+  { id: 'w08-11', name: 'Les mouettes du soir', world: 8, chapter: 2, slot: 1, build: buildW0811, packs: ['w08'], link: true, aurora: true, bubble: true,
+    intro: 'La mouette de corail pique là où tu es quand tu passes sous son pilier : ne t\'arrête pas' },
+  { id: 'w08-12', name: 'Les crevettes du couchant', world: 8, chapter: 2, slot: 2, build: buildW0812, packs: ['w08'], link: true, aurora: true, bubble: true,
+    intro: 'La crevette sauteuse bondit vers toi quand tu approches : écarte-toi, puis passe pendant qu\'elle reprend son souffle' },
+  { id: 'w08-13', name: 'La marée du soir', world: 8, chapter: 2, slot: 3, build: buildW0813, packs: ['w08'], link: true, aurora: true, bubble: true },
+  { id: 'w08-14', name: 'Les courants du couchant', world: 8, chapter: 2, slot: 4, build: buildW0814, packs: ['w08'], link: true, aurora: true, bubble: true },
+  { id: 'w08-15', name: 'Les bulles du soir', world: 8, chapter: 2, slot: 5, build: buildW0815, packs: ['w08'], link: true, aurora: true, bubble: true },
+  { id: 'w08-16', name: 'Le récif au couchant', world: 8, chapter: 2, slot: 6, build: buildW0816, packs: ['w08'], link: true, aurora: true, bubble: true },
+  { id: 'w08-17', name: 'Les vagues du soir', world: 8, chapter: 2, slot: 7, build: buildW0817, packs: ['w08'], link: true, aurora: true, bubble: true },
+  { id: 'w08-18', name: 'Les coraux mêlés', world: 8, chapter: 2, slot: 8, build: buildW0818, packs: ['w08'], link: true, aurora: true, bubble: true },
+  { id: 'w08-19', name: 'Le dernier soir de la lagune', world: 8, chapter: 2, slot: 9, build: buildW0819, packs: ['w08'], link: true, aurora: true, bubble: true,
+    everyChallenge: true,
+    intro: 'Tout ce que la lagune t\'a appris, au crépuscule : une balise avant chaque épreuve' },
+  { id: 'w08-20', name: 'L\'épave du crabe-ermite', world: 8, chapter: 2, slot: 10, build: buildW0820, packs: ['w08', 'mini8'], extra: ['bg_arena_w08'], guardian: true, bubble: true,
+    intro: 'Quand il lève ses pinces, monte sur une corniche haute ; essoufflé, il ne fait plus mal : calme-le avec la lanterne' },
 ];
 
 /** La chaîne des niveaux, balises espacées par une seule règle (`checkpoints.ts`). */

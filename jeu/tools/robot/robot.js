@@ -126,10 +126,20 @@ class Eyes {
       const m = tau ? this.mover(pl) : null;
       const px = m ? this.moverX(m, tau) - m.w / 2 : pl.x + (tau ? (this.pv.get(pl) ?? 0) * tau : 0);
       if (pl.off || x < Math.max(pl.x, px) || x > Math.min(pl.x, px) + pl.w || pl.y < fromY - 6) continue;
+      // Eau sous la bulle d'air (nappe, bassin à marée) : depuis la rive, elle ne porte que si la bulle dure jusqu'à l'autre
+      // bord, comme un joueur voit qu'elle clignote (W08-12 : une bulle lancée sur une crevette, presque finie, menait au
+      // milieu de la nappe du radeau). Déjà à flot, on continue.
+      if (tau && this.afloatOn(pl) && !this.afloatOn(this.p.platform)) {
+        const dir = Math.sign(x - this.cx) || 1, rest = dir > 0 ? pl.x + pl.w - x : x - pl.x;
+        if ((this.L.bubbleT ?? 0) < tau + rest / SPEED + 0.25) continue;
+      }
       if (best === null || pl.y < best) best = pl.y;
     }
     return best;
   }
+
+  /** Surface d'eau qui ne porte que dans la bulle d'air : nappe (`floats`) ou bassin à marée. */
+  afloatOn(pl) { return !!pl && ((this.L.floats ?? []).includes(pl) || (this.L.tides ?? []).some(td => td.plat === pl)); }
 
   /** Plateforme mobile (radeau, nacelle) dont `pl` est le plancher ; `null` pour les autres. */
   mover(pl) {
@@ -1246,7 +1256,7 @@ export async function run(opts = {}) {
   const L = scene();
   if (!L) throw new Error('Aucun niveau affiché');
   const kind = L.level.boss?.kind;
-  const robot = kind === 'roncemere' || kind === 'scarab' || kind === 'ibex' ? new RoncemereRobot(opts) : kind === 'poupon' ? new PouponRobot(opts) : kind === 'medusaqueen' ? new MedusaQueenRobot(opts) : kind === 'selunacre' || kind === 'dunaroc' || kind === 'givrelune' || kind === 'coralene' ? new SelunacreRobot(opts) : kind === 'giantfrog' ? new GiantFrogRobot(opts) : L.level.boss ? new ArenaRobot(opts) : new Robot(opts);
+  const robot = kind === 'roncemere' || kind === 'scarab' || kind === 'ibex' || kind === 'hermitcrab' ? new RoncemereRobot(opts) : kind === 'poupon' ? new PouponRobot(opts) : kind === 'medusaqueen' ? new MedusaQueenRobot(opts) : kind === 'selunacre' || kind === 'dunaroc' || kind === 'givrelune' || kind === 'coralene' ? new SelunacreRobot(opts) : kind === 'giantfrog' ? new GiantFrogRobot(opts) : L.level.boss ? new ArenaRobot(opts) : new Robot(opts);
   const max = (opts.max ?? 420) / DT;
   // Le jeu en pause : seul le robot fait avancer la simulation, pas à pas, comme le ferait la boucle du jeu.
   L.paused = true;
@@ -1281,7 +1291,11 @@ export async function run(opts = {}) {
       const wd = (L.wardens ?? []).filter(w => Math.abs(w.x - cx) < 400 && w.state !== 'calm').map(w => `gardien/${w.state}${w.timer.toFixed(2)}@${Math.round(w.x)},${Math.round(w.y)}→${Math.round(w.mark)}`);
       // Arène : le geste du gardien, sa place, et ce qu'il lance (ondes, brume).
       const f = L.fight, fg = f ? [`combat/${f.state}/${f.attack ?? ''}${f.timer != null ? f.timer.toFixed(2) : ''}@${Math.round(f.x)}`, ...(f.waves ?? []).map(w => `onde${w.dir > 0 ? '→' : '←'}${Math.round(w.x)}${w.delay > 0 ? '…' : ''}`), ...(f.mists ?? []).map(m => `brume@${Math.round(m)}`)] : [];
-      ring.push(`${(n * DT).toFixed(2)} x${Math.round(cx)} y${Math.round(p.bottom)} vx${Math.round(p.vx)} [${robot.kb.held()}] i${robot.i} « ${robot.note} » ${[...foes, ...cr, ...wd, ...fg].join(' ')}`);
+      // Plateformes mobiles proches (radeau, nacelle) : bords gauche et droit de leur plancher.
+      const mv = (L.movers ?? []).filter(m => Math.abs(m.plat.x - cx) < 300).map(m => `mobile@${Math.round(m.plat.x)}–${Math.round(m.plat.x + m.plat.w)}`);
+      // Bulle d'air de la lagune : le temps qui lui reste.
+      if (L.bubbleT > 0) mv.push(`bulle${L.bubbleT.toFixed(1)}`);
+      ring.push(`${(n * DT).toFixed(2)} x${Math.round(cx)} y${Math.round(p.bottom)} vx${Math.round(p.vx)} [${robot.kb.held()}] i${robot.i} « ${robot.note} » ${[...foes, ...cr, ...wd, ...fg, ...mv].join(' ')}`);
       if (ring.length > 14) ring.shift();
     }
     if (opts.watch && n % opts.watch === 0) { L.paused = false; await sleep(0); L.paused = true; }

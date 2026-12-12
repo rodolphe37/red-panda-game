@@ -1,7 +1,7 @@
-// Tronçons de la lagune des coraux (monde 8), pour les niveaux du chapitre 1 (W08-01 à W08-09). Le monde est fait de sable
-// rose posé sur la roche de corail orange, entre des nappes d'eau turquoise : y tomber, c'est revenir à la balise (sauf
-// dans la bulle d'air). Tous les tronçons entrent et sortent sur le sable de la ligne 10 : ils se raccordent sans tronçon
-// de liaison. Repères du panda : un saut franchit 3 tuiles et monte de 2.
+// Tronçons de la lagune des coraux (monde 8), pour les niveaux des chapitres 1 et 2 (W08-01 à W08-09, W08-11 à W08-19).
+// Le monde est fait de sable rose posé sur la roche de corail orange, entre des nappes d'eau turquoise : y tomber, c'est
+// revenir à la balise (sauf dans la bulle d'air). Tous les tronçons entrent et sortent sur le sable de la ligne 10 : ils se
+// raccordent sans tronçon de liaison. Repères du panda : un saut franchit 3 tuiles et monte de 2.
 // Nouveautés du monde : le bernard-l'ermite (EN29, il marche ; sauté dessus, il rentre dans sa coquille qui fait rebondir :
 // comme la tortue de vase), l'oursin roulant (EN30, il se hérisse puis roule droit devant : comme le pingouin-luge),
 // l'anémone claqueuse (EN32, elle se referme d'un coup sur place : comme le crabe, sans marcher), le poisson-globe (EN31,
@@ -738,7 +738,208 @@ export const anemoneCourant: Chunk = frame({
   },
 });
 
+// ── Chapitre 2, au crépuscule (W08-11 à W08-19) : la mouette de corail (EN55, perchée sur un pilier de coquilles, elle
+// pique là où elle a vu le panda : comme le corbeau-brindilles) et la crevette sauteuse (EN56, elle se ramasse puis
+// bondit en arc vers le panda : comme la grenouille de nacre), seules puis mêlées à ce que le chapitre 1 a appris.
+
+/**
+ * Mouettes de corail (EN55) : une ou deux, chacune sur son pilier de coquilles au début d'une étendue de sable de dix
+ * tuiles. Le panda passé dessous, elle pique là où elle le voit : qui ne s'arrête pas passe. Les lucioles se prennent d'un
+ * saut, sans s'arrêter.
+ */
+export const mouettes: Chunk = frame({
+  id: 'mouettes',
+  fiche: { worlds: LAGOON, mechanics: ['mouette de corail'], difficulty: 2, in: 10, out: 10, slots: ['fragment', 'fireflies'] },
+  // Variante 1 : la mouette garde un banc de sable entre deux nappes.
+  variants: 2,
+  width: o => (o.v === 1 ? 20 : 2 + 10 * (o.n ?? 1)),
+  build(s, o) {
+    if (o.v === 1) {
+      sand(s, 0, 3);
+      s.water(4, 5);
+      sand(s, 6, 13);
+      s.water(14, 15);
+      sand(s, 16, 19);
+      s.foe('gull', 8, 6.5, 13.5);
+      s.arc(3, 6, s.G - 60, 40);
+      s.arc(13, 16, s.G - 60, 40);
+      if (o.frag) s.fragment(11, s.G - 100);
+      s.jump(3.5, 6.6);
+      s.jump(13.4, 16.6);
+      s.go(19.5);
+      return;
+    }
+    const n = o.n ?? 1, w = 2 + 10 * n;
+    sand(s, 0, w - 1);
+    for (let i = 0; i < n; i++) {
+      const c = 1 + 10 * i;
+      s.foe('gull', c + 2, c + 0.5, c + 9.5);
+      s.arc(c + 5, c + 7, s.G - 70, 24);
+    }
+    if (o.frag) s.fragment(w - 2.5, s.G - 100);
+    fore(s, w - 1.5, 4, 0.7);
+    s.go(w - 0.5);
+  },
+});
+
+/**
+ * Crevettes sauteuses (EN56) : une ou deux sur le sable, qui se ramassent quand le panda approche, puis bondissent en arc
+ * vers lui. On s'écarte, on la laisse retomber, on passe pendant qu'elle reprend son souffle.
+ */
+export const crevettes: Chunk = frame({
+  id: 'crevettes',
+  fiche: { worlds: LAGOON, mechanics: ['crevette sauteuse'], difficulty: 2, in: 10, out: 10, slots: ['fragment', 'fireflies'] },
+  // Variante 1 : la crevette attend sur un banc haut d'une ligne, après une nappe.
+  variants: 2,
+  width: o => (o.v === 1 ? 17 : 6 + 8 * (o.n ?? 1)),
+  build(s, o) {
+    if (o.v === 1) {
+      sand(s, 0, 3);
+      s.water(4, 5);
+      sand(s, 6, 16, 9);
+      s.arc(3, 6, s.top(9) - 60, 40);
+      s.foe('shrimp', 12, 9, 14.5, s.top(9));
+      s.fireflies(7, 9, s.top(9) - 30);
+      if (o.frag) s.fragment(15, s.top(9) - 100);
+      s.jump(3.5, 6.6);
+      s.go(16.5);
+      return;
+    }
+    const n = o.n ?? 1, w = 6 + 8 * n;
+    sand(s, 0, w - 1);
+    for (let i = 0; i < n; i++) {
+      s.foe('shrimp', 6 + 8 * i, 4 + 8 * i, 8.5 + 8 * i);
+      s.fireflies(2 + 8 * i, 3 + 8 * i, s.G - 30);
+    }
+    if (o.frag) s.fragment(w - 2, s.G - 100);
+    fore(s, 1, 2, 0.7);
+    s.go(w - 0.5);
+  },
+});
+
+/** Une longue planche qui fait la navette sur une nappe, puis une mouette sur son pilier, sur le sable d'arrivée. */
+export const mouetteRadeau: Chunk = frame({
+  id: 'mouetteRadeau',
+  fiche: { worlds: LAGOON, mechanics: ['plateforme mobile', 'mouette de corail'], difficulty: 3, in: 10, out: 10, slots: ['fireflies'] },
+  width: () => 22,
+  build(s) {
+    sand(s, 0, 1);
+    s.water(2, 9);
+    raft(s, 3.2, 2, 262, 6);
+    sand(s, 10, 21);
+    s.arc(4, 8, s.G - 50, 30);
+    s.foe('gull', 13, 11.5, 20.5);
+    s.arc(16, 18, s.G - 70, 24);
+    s.go(21.5);
+  },
+});
+
+/** Un bassin à marée, puis une crevette sauteuse sur le sable d'arrivée. */
+export const crevetteBassin: Chunk = frame({
+  id: 'crevetteBassin',
+  fiche: { worlds: LAGOON, mechanics: ['marée', 'crevette sauteuse'], difficulty: 3, in: 10, out: 10, slots: ['fireflies'] },
+  width: () => 22,
+  build(s) {
+    sand(s, 0, 3);
+    basin(s, 4, 7);
+    sand(s, 8, 21);
+    s.fireflies(5, 6, s.top(11) - 30);
+    s.foe('shrimp', 16, 13.5, 18.5);
+    s.fireflies(19, 20, s.G - 30);
+    s.tideWait(3.3);
+    s.go(7.4);
+    s.jump(7.5, 8.8);
+    s.go(21.5);
+  },
+});
+
+/** Une mouette sur son pilier, puis une crevette sauteuse plus loin : ne pas s'arrêter sous l'une, s'écarter de l'autre. */
+export const mouetteCrevette: Chunk = frame({
+  id: 'mouetteCrevette',
+  fiche: { worlds: LAGOON, mechanics: ['mouette de corail', 'crevette sauteuse'], difficulty: 3, in: 10, out: 10, slots: ['fireflies'] },
+  width: () => 24,
+  build(s) {
+    sand(s, 0, 23);
+    s.foe('gull', 3, 1.5, 10.5);
+    s.arc(6, 8, s.G - 70, 24);
+    s.foe('shrimp', 18, 15.5, 20.5);
+    s.fireflies(21, 22, s.G - 30);
+    s.go(23.5);
+  },
+});
+
+/** Une crevette sauteuse sur un banc de sable entre deux nappes : on attend son bond, puis on passe. */
+export const crevetteIlot: Chunk = frame({
+  id: 'crevetteIlot',
+  fiche: { worlds: LAGOON, mechanics: ['crevette sauteuse', 'saut'], difficulty: 3, in: 10, out: 10, slots: ['fireflies'] },
+  width: () => 20,
+  build(s) {
+    sand(s, 0, 3);
+    s.water(4, 5);
+    sand(s, 6, 13);
+    s.water(14, 15);
+    sand(s, 16, 19);
+    s.foe('shrimp', 11, 8.5, 12.5);
+    s.arc(3, 6, s.G - 60, 40);
+    s.arc(13, 16, s.G - 60, 40);
+    s.jump(3.5, 6.6);
+    s.jump(13.4, 16.6);
+    s.go(19.5);
+  },
+});
+
+/** Une nappe à traverser dans la bulle d'air, puis une mouette sur son pilier (à partir de W08-04). */
+export const mouetteBulle: Chunk = frame({
+  id: 'mouetteBulle',
+  fiche: { worlds: LAGOON, mechanics: ['bulle d\'air', 'lanterne', 'mouette de corail'], difficulty: 3, in: 10, out: 10, slots: ['fireflies'] },
+  width: () => 24,
+  build(s) {
+    sand(s, 0, 2);
+    s.water(3, 7);
+    sand(s, 8, 23);
+    s.fireflies(3, 7, s.G - 40);
+    s.foe('gull', 12, 10.5, 19.5);
+    s.arc(15, 17, s.G - 70, 24);
+    s.pulse(2.3);
+    s.go(23.5);
+  },
+});
+
+/** Une crevette sauteuse, puis un poisson-globe plus loin : s'écarter du bond de l'une, passer sous les bonds de l'autre. */
+export const crevetteGlobe: Chunk = frame({
+  id: 'crevetteGlobe',
+  fiche: { worlds: LAGOON, mechanics: ['crevette sauteuse', 'poisson-globe'], difficulty: 4, in: 10, out: 10, slots: ['fireflies'] },
+  width: () => 26,
+  build(s) {
+    sand(s, 0, 25);
+    s.foe('shrimp', 7, 4.5, 9.5);
+    s.fireflies(2, 3, s.G - 30);
+    puffer(s, 18.5);
+    s.fireflies(20, 22, s.G - 30);
+    s.go(25.5);
+  },
+});
+
+/** Un courant marin, puis une mouette sur son pilier au bout de la zone (à partir de W08-05). */
+export const mouetteCourant: Chunk = frame({
+  id: 'mouetteCourant',
+  fiche: { worlds: LAGOON, mechanics: ['courant marin', 'accroupi', 'mouette de corail'], difficulty: 4, in: 10, out: 10, slots: ['fireflies'] },
+  width: () => 28,
+  build(s) {
+    sand(s, 0, 3);
+    s.water(4, 5);
+    sand(s, 6, 27);
+    current(s, 6, 14);
+    s.arc(3, 6, s.G - 60, 40);
+    s.foe('gull', 18, 16.5, 26.5);
+    s.arc(21, 23, s.G - 70, 24);
+    s.jump(3.5, 6.6);
+    s.go(27.5);
+  },
+});
+
 /** Tous les tronçons de la lagune des coraux. */
 export const LAGOON_CHUNKS: Chunk[] = [entree, balise, sortie, nappes, radeaux, ermites, oursins, anemones, globes, rochers,
   bassins, colonnes, bulle, courants, recif, nacre, cheminNacre, grotte, cachette, ermiteRadeau, oursinBassin, anemoneRochers,
-  globeBulle, anemoneCourant];
+  globeBulle, anemoneCourant, mouettes, crevettes, mouetteRadeau, crevetteBassin, mouetteCrevette, crevetteIlot,
+  mouetteBulle, crevetteGlobe, mouetteCourant];

@@ -23,4 +23,5 @@ export const MINI_GUARDIANS: Record<string, { name: string; portrait: string; fe
   'w05-20': { name: 'la grenouille de nacre géante', portrait: 'mg13_portrait', fem: true },
   'w06-20': { name: 'le scarabée roule-dune', portrait: 'mg16_portrait' },
   'w07-20': { name: 'le bouquetin de glace', portrait: 'mg19_portrait' },
+  'w08-20': { name: 'le crabe-ermite géant', portrait: 'mg22_portrait' },
 };

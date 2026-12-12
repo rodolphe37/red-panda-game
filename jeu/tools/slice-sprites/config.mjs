@@ -1238,6 +1238,20 @@ SHEETS.push(
   mg19('mg19_charge', 'MG19-E_bouquetin-glace_charge_6_v3.png', 0.8 / 0.57, 12, true),
   mg19('mg19_appease', 'MG19-I_bouquetin-glace_apaisement_4_v3.png', 0.8, 4),
 );
+// Crabe-ermite géant (MG22), mini-gardien de la lagune, lot `mini8` : dans la case du bouquetin, à sa taille (462 px de
+// haut). Attente (B) et avertissement (D) à 81 % ; frappe-marche (E), dessinée plus petite (395 px contre 570), à 117 % :
+// 0 pinces levées, 1 elles s'abattent, 2 pressées sur le sable, 3–5 il marche. Apaisement (I), dessiné 5 % plus grand que
+// l'attente, à 77,5 %.
+const mg22 = (key, file, scale, fps, loop = false) => ({
+  key, src: EN + file, out: 'characters/guardians/' + key, cell: [600, 520], anchor: 'feet', groundY: 512,
+  minArea: 20000, alphaFloor: 40, scale, pack: 'mini8', meta: { fps, loop },
+});
+SHEETS.push(
+  mg22('mg22_idle', 'MG22-B_crabe-ermite-geant_attente_4_v3.png', 0.81, 5, true),
+  mg22('mg22_warn', 'MG22-D_crabe-ermite-geant_avertissement_4_v3.png', 0.82, 7),
+  mg22('mg22_act', 'MG22-E_crabe-ermite-geant_frappe-marche_6_v3.png', 1.17, 9),
+  mg22('mg22_appease', 'MG22-I_crabe-ermite-geant_apaisement_4_v3.png', 0.775, 4),
+);
 IMAGES.push(
   { key: 'givre_portrait', src: EN + 'G07-J_givrelune_portrait_1_v3.png', trim: 40, alphaFloor: 40, height: 420, pack: 'dom', out: 'shared/ui/givre_portrait' },
   { key: 'mg19_portrait', src: EN + 'MG19-J_bouquetin-glace_portrait_1_v3.png', trim: 40, alphaFloor: 40, height: 420, pack: 'dom', out: 'shared/ui/mg19_portrait' },
@@ -1257,6 +1271,9 @@ const EN29A = EN + 'EN29-A_bernard-ermite_concept_10_v3.png', EN29B = EN + 'EN29
 const EN30A = EN + 'EN30-A_oursin-roulant_concept_10_v3.png', EN30B = EN + 'EN30-B_oursin-roulant_roulade_8_v3.png';
 const EN31A = EN + 'EN31-A_poisson-globe_concept_10_v3.png', EN31B = EN + 'EN31-B_poisson-globe_gonflement_6_v3.png';
 const EN32A = EN + 'EN32-A_anemone-claquante_concept_10_v3.png', EN32B = EN + 'EN32-B_anemone-claquante_alerte-claque_6_v3.png';
+const EN55A = EN + 'EN55-A_mouette-corail_concept_10_v3.png', EN55B = EN + 'EN55-B_mouette-corail_plane-pique_6_v3.png';
+const EN56A = EN + 'EN56-A_crevette-sauteuse_concept_10_v3.png';
+const EN56B = EN + 'EN56-B_crevette-sauteuse_saut_6_v3.png';
 const w8 = 'worlds/w08/';
 const lagoon = (sheet) => ({ ...sheet, pack: 'w08' });
 /** Ennemi de la lagune : planches A (attente 2–5, apaisement 6–9) et B, dans une case au repère des pieds de l'ennemi
@@ -1283,6 +1300,18 @@ SHEETS.push(
   ...coral('urchin', EN30A, EN30B, [330, 280], 271, 0.5, 0.42, { anchor: 'mass', dy: 54 }),
   ...coral('puffer', EN31A, EN31B, [380, 310], 290, 0.55, 0.5),
   ...coral('anemone', EN32A, EN32B, [300, 280], 272, 0.62, 0.45),
+  // Chapitre 2. Mouette de corail (EN55) = corbeau-brindilles (posée sur son perchoir, le pilier de coquilles, elle pique
+  // là où elle a vu le panda) : A dans la case du corbeau (attente 2–5, apaisement 6–9), B 0–2 plané ailes ouvertes, 3–5
+  // piqué ailes repliées, calées sur le milieu du corps (`mass`).
+  lagoon({ key: 'gull_idle', src: EN55A, out: 'characters/enemies/gull_idle', pick: [2, 3, 4, 5], cell: [220, 190], anchor: 'feet', groundY: 184, minArea: 8000, alphaFloor: 40, scale: 0.64, meta: { fps: 6, loop: true } }),
+  lagoon({ key: 'gull_shelter', src: EN55A, out: 'characters/enemies/gull_shelter', pick: [6, 7, 8, 9], cell: [220, 190], anchor: 'feet', groundY: 184, minArea: 8000, alphaFloor: 40, scale: 0.64, meta: { fps: 8, loop: false } }),
+  lagoon({ key: 'gull_fly', src: EN55B, out: 'characters/enemies/gull_fly', cell: [230, 190], anchor: 'mass', minArea: 8000, alphaFloor: 40, scale: 0.6, meta: { fps: 10, loop: true } }),
+  // Crevette sauteuse (EN56) = grenouille de nacre (elle se ramasse, puis bondit en arc vers le panda) : A dans la case de
+  // la grenouille, au même repère des pieds. B : 0 ramassée en C, 1 poussée, 2 droite en l'air, 3 cambrée, 4 queue sous
+  // le ventre, 5 posée ; `shrimp_hop` garde 5, 0, 2, 4 (posée, ramassée, en l'air, réception), comme `frog_hop`.
+  lagoon({ key: 'shrimp_idle', src: EN56A, out: 'characters/enemies/shrimp_idle', pick: [2, 3, 4, 5], cell: [200, 176], anchor: 'feet', groundY: 170, minArea: 8000, alphaFloor: 40, scale: 0.48, meta: { fps: 6, loop: true } }),
+  lagoon({ key: 'shrimp_hop', src: EN56B, out: 'characters/enemies/shrimp_hop', pick: [5, 0, 2, 4], cell: [200, 176], anchor: 'feet', groundY: 170, minArea: 8000, alphaFloor: 40, scale: 0.48, meta: { fps: 10, loop: false } }),
+  lagoon({ key: 'shrimp_shelter', src: EN56A, out: 'characters/enemies/shrimp_shelter', pick: [6, 7, 8, 9], cell: [200, 176], anchor: 'feet', groundY: 170, minArea: 8000, alphaFloor: 40, scale: 0.48, meta: { fps: 8, loop: false } }),
   // Décor : grands éléments (palmier, corail-éventail, corail-cerveau, barque échouée, rocher aux oursins verts, algues),
   // petits (coquillage, conque, deux algues, corail, corail turquoise, filet, ancre, seau, petit crabe), architecture
   // (arche, corail-arbre, épave, phare, pilier de coquilles, grotte), avant-plan.
@@ -1367,5 +1396,6 @@ SHEETS.push(
 );
 IMAGES.push(
   { key: 'coral_portrait', src: EN + 'G08-J_corallene_portrait_v3.png', trim: 40, alphaFloor: 40, height: 420, pack: 'dom', out: 'shared/ui/coral_portrait' },
+  { key: 'mg22_portrait', src: EN + 'MG22-J_crabe-ermite-geant_portrait_v3.png', trim: 40, alphaFloor: 40, height: 420, pack: 'dom', out: 'shared/ui/mg22_portrait' },
   { key: 'bg_arena_w08', src: OB + 'W08-15_arene-corallene_fond_v3.png', height: 1080, jpg: true, pack: 'boss8', out: 'worlds/w08/bg_arena' },
 );

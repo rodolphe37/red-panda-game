@@ -307,16 +307,19 @@ function AboutTab() {
       <Section title="Le jeu">
         <div className="about">
           <img src="/pwa-192.png" alt="" width={56} height={56} draggable={false} />
-          <div>
+          {/* Le nom du jeu, et à sa droite la version et son état. */}
+          <div className="about-name">
             <GameTitle as="div" className="about-title" />
-            <span>version {__APP_VERSION__}</span>
-            <span className={`about-status ${check.kind}`} role="status">
-              {check.kind === 'checking' && 'Recherche d’une mise à jour…'}
-              {check.kind === 'latest' && '✓ C’est la dernière version'}
-              {check.kind === 'newer' && `Version ${check.version} disponible`}
-              {check.kind === 'updating' && `Mise à jour vers la version ${check.version}…`}
-              {check.kind === 'unknown' && 'Impossible de vérifier (pas de réseau ?)'}
-            </span>
+            <div className="about-version">
+              <span>Version {__APP_VERSION__}</span>
+              <span className={`about-status ${check.kind}`} role="status">
+                {check.kind === 'checking' && 'Recherche d’une mise à jour…'}
+                {check.kind === 'latest' && '✓ C’est la dernière version'}
+                {check.kind === 'newer' && `Version ${check.version} disponible`}
+                {check.kind === 'updating' && `Mise à jour vers la version ${check.version}…`}
+                {check.kind === 'unknown' && 'Impossible de vérifier (pas de réseau ?)'}
+              </span>
+            </div>
           </div>
         </div>
         {(check.kind === 'newer' || check.kind === 'updating') && (
@@ -340,7 +343,7 @@ function AboutTab() {
           <p>Music by Sara Garrard — https://sonatina.itch.io</p>
           <p>Music: Sunset Evening by MakiRose — https://makirose.itch.io/sunset-evening</p>
           <p>Music: Nostalgic Music Box by megumi-ryu (itch.io)</p>
-          <p>Music: “Endless Blue” by Nihilore — https://nihilore.com<br />Licensed under Creative Commons Attribution 4.0 International</p>
+          <p>Music: “Endless Blue”, “Facticity”, “Haven” and “Crux” by Nihilore — https://nihilore.com<br />Licensed under Creative Commons Attribution 4.0 International</p>
           <p>Menu Music Loops by SamWritesMusic</p>
           <p>Guardian themes rendered with the TimGM6mb soundfont by Tim Brechbill</p>
           <p><b>Effets sonores</b></p>

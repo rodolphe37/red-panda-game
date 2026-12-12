@@ -170,6 +170,12 @@ export const BESTIARY: readonly BestiaryEntry[] = [
     tip: 'elle tremble quand tu approches, puis se referme d\'un coup en bouton ; saute par-dessus pendant qu\'elle reste fermée, ou calme-la avec la lanterne' },
   { id: 'puffer', name: 'Poisson-globe', world: 8, chapter: 1, level: 'w08-04', pic: foe('puffer_idle', 4, 380, 310),
     tip: 'il flotte au ras du sable, se gonfle, puis bondit trois fois tout rond ; passe dessous pendant qu\'il est en l\'air, ou calme-le avec la lanterne' },
+  { id: 'gull', name: 'Mouette de corail', world: 8, chapter: 2, level: 'w08-11', pic: foe('gull_idle', 4, 220, 190),
+    tip: 'perchée sur son pilier de coquilles, elle pique là où tu es quand tu passes dessous ; ne t\'arrête pas, ou calme-la avec la lanterne' },
+  { id: 'shrimp', name: 'Crevette sauteuse', world: 8, chapter: 2, level: 'w08-12', pic: foe('shrimp_idle', 4, 200, 176),
+    tip: 'elle se ramasse quand tu approches, puis bondit en arc vers toi ; écarte-toi, passe après son bond, ou calme-la avec la lanterne' },
+  { id: 'hermitcrab', name: 'Le crabe-ermite géant', world: 8, chapter: 2, guardian: true, level: 'w08-20', pic: portrait('mg22_portrait', 400, 420),
+    tip: 'il lève ses pinces, frappe le sable et traverse l\'arène : monte sur une corniche haute (resté au sol, saute la vague) ; essoufflé, calme-le avec la lanterne, deux fois' },
   { id: 'coralene', name: 'Corallène', world: 8, chapter: 1, guardian: true, level: 'w08-10', pic: portrait('coral_portrait', 211, 420),
     tip: 'saute la vague de sa marée, écarte-toi de la marque de ses bulles, place-toi entre ses tourbillons de courant ; quand elle se penche, épuisée, rallume un corail avec la lanterne. Trois coraux, et elle s\'apaise' },
 ];

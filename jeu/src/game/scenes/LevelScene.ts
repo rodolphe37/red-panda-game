@@ -31,6 +31,7 @@ import { ScarabFight } from './ScarabFight';
 import { GivreluneFight } from './GivreluneFight';
 import { CoraleneFight } from './CoraleneFight';
 import { IbexFight } from './IbexFight';
+import { HermitCrabFight } from './HermitCrabFight';
 import { RoncemereFight } from './RoncemereFight';
 import { PouponFight } from './PouponFight';
 import { Warden } from './Warden';
@@ -416,6 +417,9 @@ const THEMES: Record<ThemeKey, ThemeArt> = {
       { sheet: 'lg_plat', frame: 1, oy: 4 / 100, w: 74, scale: 1 },
       { sheet: 'lg_plat', frame: 2, oy: 4 / 100, w: 112, scale: 1 },
     ],
+    // Crépuscule (chapitre 2) : le soleil se couche sur la mer, ciel pêche et corail, îles au lilas, lueur orangée à
+    // l'horizon ; poussières dorées et turquoise.
+    dusk: { layers: [0xffa0b0, 0xf0a8c0, 0xd8a0c0, 0xbc94b8], farTint: 0xc4a2bc, mist: 0xffd2bc, arena: 0xf0c2c0, motes: [0xfff0d0, 0xffd0a0, 0xd6fff4], glow: 0xff6a30 },
   },
 };
 
@@ -527,7 +531,7 @@ type Crate = { def: EntityDef; x: number; y: number; vy: number; sprite: Phaser.
  *  libellule d'argent (`dragonfly`) celui du cerf-volant vivant, la tortue de vase (`turtle`) celui de l'escargot. */
 type Species = 'medusa' | 'plume' | 'skyfish' | 'whirl' | 'sheep' | 'kite' | 'louse' | 'frog' | 'moth' | 'reed' | 'angler' | 'dragonfly' | 'turtle'
   | 'scorpion' | 'snake' | 'cactus' | 'jerboa' | 'lizard' | 'jar' | 'penguin' | 'snowball' | 'stoat' | 'icicle' | 'pup' | 'flake'
-  | 'hermit' | 'urchin' | 'puffer' | 'anemone';
+  | 'hermit' | 'urchin' | 'puffer' | 'anemone' | 'gull' | 'shrimp';
 type Enemy = {
   species?: Species;
   kind: 'roncebulle' | 'branchotin' | 'eclatillon' | 'snail' | 'crab' | 'shade' | 'top' | 'slug' | 'mole' | 'hog' | 'crow' | 'squirrel' | 'spider' | 'puppet' | 'beetle' | 'paperbird' | 'windbag'; def: EntityDef; sprite: Phaser.GameObjects.Sprite;
@@ -547,7 +551,7 @@ type Enemy = {
 /** Demi-largeur de la boîte de contact de chaque ennemi (u) : un carré posé sur sa ligne de sol, ou de vol. */
 const FOE_HALF: Record<Enemy['kind'], number> = { roncebulle: 17, snail: 16, branchotin: 15, eclatillon: 15, crab: 17, shade: 14, top: 15, slug: 14, mole: 17, hog: 16, crow: 14, squirrel: 15, spider: 17, puppet: 16, beetle: 16, paperbird: 14, windbag: 16 };
 /** Ennemis dont la consigne est écrite tant que le joueur n'en a pas passé deux (tous sauf l'escargot, qui a la sienne). */
-const HINTED_FOES = ['roncebulle', 'branchotin', 'eclatillon', 'crab', 'shade', 'top', 'slug', 'mole', 'hog', 'crow', 'squirrel', 'spider', 'puppet', 'beetle', 'paperbird', 'windbag', 'medusa', 'plume', 'skyfish', 'whirl', 'sheep', 'kite', 'frog', 'moth', 'reed', 'angler', 'dragonfly', 'scorpion', 'snake', 'cactus', 'jerboa', 'lizard', 'jar', 'penguin', 'snowball', 'stoat', 'icicle', 'pup', 'flake', 'urchin', 'puffer', 'anemone'] as const;
+const HINTED_FOES = ['roncebulle', 'branchotin', 'eclatillon', 'crab', 'shade', 'top', 'slug', 'mole', 'hog', 'crow', 'squirrel', 'spider', 'puppet', 'beetle', 'paperbird', 'windbag', 'medusa', 'plume', 'skyfish', 'whirl', 'sheep', 'kite', 'frog', 'moth', 'reed', 'angler', 'dragonfly', 'scorpion', 'snake', 'cactus', 'jerboa', 'lizard', 'jar', 'penguin', 'snowball', 'stoat', 'icicle', 'pup', 'flake', 'urchin', 'puffer', 'anemone', 'gull', 'shrimp'] as const;
 /** Planches des ennemis dont le nom de planche n'est pas celui de l'espèce. */
 const FOE_SHEET: Partial<Record<Enemy['kind'], string>> = { puppet: 'poupon', eclatillon: 'eclat' };
 const isHintedFoe = (k: string): k is CaveFoe => (HINTED_FOES as readonly string[]).includes(k);
@@ -680,6 +684,10 @@ const CROW_PERCH = ((STUMP_FOOT - STUMP_TOP) * STUMP_SCALE) / RS;
  *  au-dessus de la ligne du perchoir (u), pour que la queue ne traîne pas au sol au bas du piqué, et échelle d'affichage
  *  (30 % plus grand que le corbeau, dont il garde les règles et la zone qui blesse). */
 const KITE_FOOT = 224 / 230, KITE_BODY = 30, KITE_SCALE = CROW_SCALE * 1.3;
+/** Le cerf-volant et la libellule ont leur case et leur échelle ; la mouette de corail a celles du corbeau. */
+const isKiteLike = (sp?: string) => sp === 'kite' || sp === 'dragonfly';
+/** Perchoir de la mouette de corail : le pilier de coquilles (`lg_arch`, image 4), dessus à la hauteur de la souche. */
+const GULL_POST = 4, GULL_POST_SCALE = 0.42;
 /**
  * Écureuil à ressort (EN45, chapitre 2 du village) : assis à son poste, il guette. Le panda à moins de SQ_SEE u sur son
  * plancher, il se ramasse sur son ressort (SQ_CROUCH s, avertissement) et bondit droit en l'air, SQ_BOUNDS fois de suite :
@@ -764,6 +772,8 @@ export class LevelScene extends Phaser.Scene {
   private confetti!: Phaser.GameObjects.Particles.ParticleEmitter;
   private parallax: { sprite: Phaser.GameObjects.TileSprite; factor: number }[] = [];
   private mist: Phaser.GameObjects.TileSprite | null = null;
+  /** Lueur du couchant (crépuscule des dunes et de la lagune) : elle s'élargit avec l'écran, comme les plans du décor. */
+  private duskGlow: Phaser.GameObjects.Image | null = null;
 
   private fireflies: Collectible[] = [];
   /** Lucioles attirées par le bocal : elles volent vers le panda. */
@@ -846,7 +856,7 @@ export class LevelScene extends Phaser.Scene {
   private exit: { def: EntityDef; sprite: Phaser.GameObjects.Sprite; open: boolean; glow?: Phaser.GameObjects.Image; veil?: Phaser.GameObjects.Sprite } | null = null;
   private spikes: Spike[] = [];
   private art: ThemeArt = THEMES.forest;
-  private fight: SylvandreFight | PrismalFight | BrindacierFight | NimbelisFight | RoyalCrabFight | RoncemereFight | PouponFight | MedusaQueenFight | SelunacreFight | GiantFrogFight | DunarocFight | ScarabFight | GivreluneFight | CoraleneFight | IbexFight | null = null;
+  private fight: SylvandreFight | PrismalFight | BrindacierFight | NimbelisFight | RoyalCrabFight | RoncemereFight | PouponFight | MedusaQueenFight | SelunacreFight | GiantFrogFight | DunarocFight | ScarabFight | GivreluneFight | CoraleneFight | IbexFight | HermitCrabFight | null = null;
   /** Gardiens de passage : chacun garde une clairière fermée par un voile (`Warden`). */
   private wardens: Warden[] = [];
   /** Suites de gestes en attente, comptées par la simulation (`after`). */
@@ -930,7 +940,7 @@ export class LevelScene extends Phaser.Scene {
     ensureAnims(this);
     this.level = this.info.build();
     this.world = new World(this.level);
-    this.parallax = []; this.fireflies = []; this.fragments = []; this.checkpoints = []; this.pulled.clear(); this.powerItems = []; this.hintQueue = [];
+    this.parallax = []; this.duskGlow = null; this.fireflies = []; this.fragments = []; this.checkpoints = []; this.pulled.clear(); this.powerItems = []; this.hintQueue = [];
     this.flowers = []; this.enemies = []; this.blocks = []; this.grassUnder.clear(); this.exit = null;
     this.gusts = []; this.socles = []; this.glooms = []; this.gustBraced = 0; this.slipFrames = 0; this.auroraRide = 0; this.chests = []; this.movers = []; this.spinners = []; this.linkUses = 0; this.fragiles = []; this.lumis = []; this.echoes = []; this.prisms = []; this.crushers = []; this.relays = []; this.crushPassed.clear(); this.foesPassed.clear(); this.bridges = []; this.prismWakes = 0; this.slabs = []; this.tilts = []; this.weather = null; this.seenFoes = new Set(getSave().seen); this.vines = []; this.crates = []; this.winds = []; this.seals = []; this.levers = []; this.doors = [];
     this.hasJumped = false; this.glideTime = 0;
@@ -1001,7 +1011,7 @@ export class LevelScene extends Phaser.Scene {
 
     if (this.level.boss) {
       const kind = this.level.boss.kind ?? 'sylvandre';
-      const name = kind === 'prismal' ? 'Prismal' : kind === 'brindacier' ? 'Brindacier' : kind === 'nimbelis' ? 'Nimbélis' : kind === 'royalcrab' ? 'Crabe-géode royal' : kind === 'roncemere' ? 'Roncemère' : kind === 'poupon' ? 'Grand Poupon-poulie' : kind === 'medusaqueen' ? 'Grande méduse de nuage' : kind === 'selunacre' ? 'Sélunacre' : kind === 'giantfrog' ? 'Grenouille de nacre géante' : kind === 'dunaroc' ? 'Dunaroc' : kind === 'scarab' ? 'Scarabée roule-dune' : kind === 'givrelune' ? 'Givrelune' : kind === 'coralene' ? 'Corallène' : kind === 'ibex' ? 'Bouquetin de glace' : 'Sylvandre';
+      const name = kind === 'prismal' ? 'Prismal' : kind === 'brindacier' ? 'Brindacier' : kind === 'nimbelis' ? 'Nimbélis' : kind === 'royalcrab' ? 'Crabe-géode royal' : kind === 'roncemere' ? 'Roncemère' : kind === 'poupon' ? 'Grand Poupon-poulie' : kind === 'medusaqueen' ? 'Grande méduse de nuage' : kind === 'selunacre' ? 'Sélunacre' : kind === 'giantfrog' ? 'Grenouille de nacre géante' : kind === 'dunaroc' ? 'Dunaroc' : kind === 'scarab' ? 'Scarabée roule-dune' : kind === 'givrelune' ? 'Givrelune' : kind === 'coralene' ? 'Corallène' : kind === 'ibex' ? 'Bouquetin de glace' : kind === 'hermitcrab' ? 'Crabe-ermite géant' : 'Sylvandre';
       const host = {
         fx: (key: string, x: number, y: number, scale?: number) => { this.fx(key, x, y, scale); },
         sparks: (x: number, y: number, n: number) => this.sparks.explode(n, x * RS, y * RS),
@@ -1023,6 +1033,7 @@ export class LevelScene extends Phaser.Scene {
         : kind === 'givrelune' ? new GivreluneFight(this, this.level, this.player, host)
         : kind === 'coralene' ? new CoraleneFight(this, this.level, this.player, host)
         : kind === 'ibex' ? new IbexFight(this, this.level, this.player, host)
+        : kind === 'hermitcrab' ? new HermitCrabFight(this, this.level, this.player, host)
         : new SylvandreFight(this, this.level, this.player, host);
     } else hud.set({ boss: null });
 
@@ -1135,7 +1146,7 @@ export class LevelScene extends Phaser.Scene {
         t.context.fillRect(0, 0, 4, 128);
         t.refresh();
       }
-      this.add.image(0, 0, 'dusk_glow').setOrigin(0).setScrollFactor(0).setDisplaySize(VIEW_W * RS, VIEW_H * RS)
+      this.duskGlow = this.add.image(0, 0, 'dusk_glow').setOrigin(0).setScrollFactor(0).setDisplaySize(this.screenW * RS, VIEW_H * RS)
         .setDepth(-99.7).setBlendMode(Phaser.BlendModes.ADD).setTint(dusk.glow);
     }
     if (art.moon) {
@@ -1493,10 +1504,11 @@ export class LevelScene extends Phaser.Scene {
         }
         case 'frog':
         case 'jerboa':
+        case 'shrimp':
         case 'eclatillon': {
-          // Grenouille de nacre, gerboise-ressort : le comportement de l'éclatillon (elle se ramasse, puis bondit en arc vers
-          // le panda). La gerboise a une case 1,5 fois plus grande, au même repère des pieds.
-          const species = def.type === 'frog' || def.type === 'jerboa' ? def.type : undefined, key = (species ?? 'eclat') + '_idle';
+          // Grenouille de nacre, gerboise-ressort, crevette sauteuse : le comportement de l'éclatillon (elle se ramasse,
+          // puis bondit en arc vers le panda). La gerboise a une case 1,5 fois plus grande, au même repère des pieds.
+          const species = def.type === 'frog' || def.type === 'jerboa' || def.type === 'shrimp' ? def.type : undefined, key = (species ?? 'eclat') + '_idle';
           const sprite = this.add.sprite(x, y, key, 0).setOrigin(0.5, 170 / 176).setScale(ECLAT_SCALE).setDepth(Z.enemy);
           sprite.play({ key, startFrame: Math.floor(Math.random() * 4) });
           this.enemies.push({ kind: 'eclatillon', species, def, sprite, x: def.x, prevX: def.x, dir: -1, mode: 'move', timer: 0, warned: false, cool: 0, hop: 0, prevHop: 0 });
@@ -1590,12 +1602,16 @@ export class LevelScene extends Phaser.Scene {
         }
         case 'kite':
         case 'dragonfly':
+        case 'gull':
         case 'crow': {
           // Corbeau-brindilles : sa souche est un décor (on passe devant), il se pose sur son dessus. Le cerf-volant vivant
-          // plane à la même hauteur, sans souche, la queue pendante.
-          const species = def.type === 'kite' || def.type === 'dragonfly' ? def.type : undefined, key = (species ?? 'crow') + '_idle';
+          // plane à la même hauteur, sans souche, la queue pendante. La mouette de corail (lagune, crépuscule) se pose sur
+          // un pilier de coquilles (W08-02), à la hauteur de la souche ; elle a la taille et le repère du corbeau.
+          const species = def.type === 'kite' || def.type === 'dragonfly' || def.type === 'gull' ? def.type : undefined, key = (species ?? 'crow') + '_idle';
+          const big = isKiteLike(species);
           if (!species) this.add.image(x, y, 'isle', 4).setOrigin(222 / 448, STUMP_FOOT / 136).setScale(STUMP_SCALE).setFlipX(!!def.flip).setDepth(Z.decor);
-          const sprite = this.add.sprite(x, y - CROW_PERCH * RS, key, 0).setOrigin(0.5, species ? KITE_FOOT : 184 / 190).setScale(species ? KITE_SCALE : CROW_SCALE).setDepth(Z.enemy);
+          else if (species === 'gull') this.add.image(x, y, 'lg_arch', GULL_POST).setOrigin(0.5, 304 / 310).setScale(GULL_POST_SCALE).setDepth(Z.decor);
+          const sprite = this.add.sprite(x, y - CROW_PERCH * RS, key, 0).setOrigin(0.5, big ? KITE_FOOT : 184 / 190).setScale(big ? KITE_SCALE : CROW_SCALE).setDepth(Z.enemy);
           sprite.play({ key, startFrame: Math.floor(def.x / 13) % 4 });
           this.enemies.push({ kind: 'crow', species, def, sprite, x: def.x, prevX: def.x, dir: def.flip ? 1 : -1, mode: 'move', timer: 0, warned: false, cool: 0, hop: CROW_PERCH, prevHop: CROW_PERCH });
           break;
@@ -3846,6 +3862,9 @@ export class LevelScene extends Phaser.Scene {
         : e.mode === 'rest' ? 'L\'oursin s\'arrête au bout de sa course : saute par-dessus maintenant' : foeTip('urchin');
       case 'puffer': return e.mode === 'warn' ? 'Le poisson-globe se gonfle : il va bondir, passe dessous quand il est en l\'air !'
         : e.mode === 'dash' ? 'Le poisson-globe est en l\'air : passe dessous maintenant' : foeTip('puffer');
+      case 'gull': return e.mode === 'warn' ? 'La mouette bat des ailes : elle va piquer là où tu es, ne t\'arrête pas !' : foeTip('gull');
+      case 'shrimp': return e.mode === 'warn' ? 'La crevette se ramasse : elle va bondir vers toi, écarte-toi !'
+        : e.mode === 'rest' ? 'La crevette reprend son souffle après son bond : passe maintenant' : foeTip('shrimp');
       case 'anemone': return e.mode === 'warn' ? 'L\'anémone tremble : elle va se refermer d\'un coup, recule !'
         : e.mode === 'rest' ? 'L\'anémone est fermée en bouton : saute par-dessus maintenant' : foeTip('anemone');
       case 'jar': return e.mode === 'warn' ? 'La cruche s\'éveille et penche : elle va rouler droit devant, saute par-dessus !'
@@ -4292,9 +4311,10 @@ export class LevelScene extends Phaser.Scene {
         else if (e.mode !== 'shelter') e.sprite.clearTint();
       } else if (e.kind === 'crow') {
         // Dessiné tourné vers la droite. Posé, l'image tient par les pattes ; en vol, par le milieu du corps.
-        e.sprite.setScale(e.species ? KITE_SCALE : CROW_SCALE);
-        if (e.sprite.texture.key === fk(e, 'fly')) { e.sprite.setOrigin(0.5, 0.5); e.sprite.y -= (e.species ? KITE_BODY : CROW_BODY) * RS; }
-        else e.sprite.setOrigin(0.5, e.species ? KITE_FOOT : 184 / 190);
+        const big = isKiteLike(e.species);
+        e.sprite.setScale(big ? KITE_SCALE : CROW_SCALE);
+        if (e.sprite.texture.key === fk(e, 'fly')) { e.sprite.setOrigin(0.5, 0.5); e.sprite.y -= (big ? KITE_BODY : CROW_BODY) * RS; }
+        else e.sprite.setOrigin(0.5, big ? KITE_FOOT : 184 / 190);
         if (e.mode !== 'shelter') e.sprite.setFlipX(e.dir < 0);
         if (e.mode === 'warn') { e.sprite.y -= Math.abs(Math.sin(t * 14)) * 6; e.sprite.setTint(Math.sin(t * 24) > 0 ? 0xffffff : 0xffc890); }
         else if (e.mode !== 'shelter') e.sprite.clearTint();
@@ -4577,6 +4597,7 @@ export class LevelScene extends Phaser.Scene {
     this.screenW = gameW / RS;
     for (const l of this.parallax) l.sprite.setSize(gameW, gameH);
     this.mist?.setSize(gameW, 150);
+    this.duskGlow?.setDisplaySize(gameW, gameH);
 
     const forced = import.meta.env.DEV ? Number(new URLSearchParams(window.location.search).get('zoom')) : 0;
     let zoom = 1;
