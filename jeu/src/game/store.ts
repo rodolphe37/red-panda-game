@@ -1,5 +1,6 @@
 // État partagé entre la scène Phaser et l'interface React (carte, HUD, résultats, réglages).
 import { useSyncExternalStore } from 'react';
+import { tuning } from './tuning';
 
 export type Results = {
   levelId: string; levelName: string;
@@ -69,7 +70,7 @@ export type HudState = {
 
 let state: HudState = {
   loading: 0, ready: false, screen: 'home', settings: false, levelId: 'w01-01', levelName: '', packLoading: false, packProgress: 0, packFetch: false, entrySteps: [], entryAt: 0, wide: false,
-  vigour: 3, lotus: 5, lotusMax: 0, notice: null, assistOffer: false, fireflies: 0, firefliesTotal: 0, fragments: [false, false, false],
+  vigour: 3, lotus: tuning.lives, lotusMax: 0, notice: null, assistOffer: false, fireflies: 0, firefliesTotal: 0, fragments: [false, false, false],
   lanternReady: 1, glides: 0, glidesMax: 0, prompt: null, promptKey: 'F', tutoKey: null, boss: null, paused: false, results: null, saveTick: 0, debug: '',
 };
 const listeners = new Set<() => void>();

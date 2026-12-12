@@ -12,6 +12,7 @@ export const GUARDIANS: Record<number, { name: string; portrait: string; fem?: b
   6: { name: 'Dunaroc', portrait: 'duna_portrait' },
   7: { name: 'Givrelune', portrait: 'givre_portrait', fem: true },
   8: { name: 'Corallène', portrait: 'coral_portrait', fem: true },
+  9: { name: 'Braséole', portrait: 'bras_portrait', fem: true },
 };
 
 /** Mini-gardiens des chapitres 2 à 4 (guide § 9.2), par niveau. */
@@ -24,4 +25,5 @@ export const MINI_GUARDIANS: Record<string, { name: string; portrait: string; fe
   'w06-20': { name: 'le scarabée roule-dune', portrait: 'mg16_portrait' },
   'w07-20': { name: 'le bouquetin de glace', portrait: 'mg19_portrait' },
   'w08-20': { name: 'le crabe-ermite géant', portrait: 'mg22_portrait' },
+  'w09-20': { name: 'le golem de lave froide', portrait: 'mg25_portrait' },
 };

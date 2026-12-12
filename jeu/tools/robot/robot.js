@@ -184,8 +184,14 @@ class Eyes {
     if (t < upT + 0.6 + fallT + 0.5) return travel;
     return travel * (1 - (t - upT - 0.6 - fallT - 0.5) / riseT);
   }
-  /** Le cristal reste-t-il au-dessus de la hauteur `headY` de `t0` à `t1` secondes d'ici ? */
+  /** Le cristal reste-t-il au-dessus de la hauteur `headY` de `t0` à `t1` secondes d'ici ? Coulée de lave et jet de
+   *  vapeur des forges (`kind` 2 et 3) : ils brûlent sur toute leur hauteur dès qu'ils sortent ; seul compte qu'ils soient
+   *  rentrés tout le temps du passage. */
   crusherSafe(c, t0, t1, headY) {
+    if (c.def.kind === 2 || c.def.kind === 3) {
+      for (let t = Math.max(0, t0); t <= t1; t += 0.03) if (this.crusherDrop(c, t) > 0) return false;
+      return true;
+    }
     const limit = headY - 14 - (c.def.y + 126);
     for (let t = Math.max(0, t0); t <= t1; t += 0.03) if (this.crusherDrop(c, t) > limit) return false;
     return true;
@@ -196,12 +202,15 @@ class Eyes {
    * avec la boîte qui blesse dans le jeu (40 u de large, la moitié basse du cristal) et une marge.
    */
   crusherJumpSafe(c, x0, x1, t0, feet) {
-    const v = 540, g = 1500, air = 2 * v / g, half = 15 + 20 + 8;
+    // Demi-largeur de ce qui blesse, plus celle du panda et une marge : cristal et piston 20, coulée 13, jet de vapeur 22.
+    const v = 540, g = 1500, air = 2 * v / g, half = 15 + (c.def.kind === 2 ? 13 : c.def.kind === 3 ? 22 : 20) + 8;
     for (let k = -0.1; k <= air + 0.1; k += 0.02) {
       const tau = Math.min(Math.max(k, 0), air);
       const x = x0 + (x1 - x0) * tau / air;
       if (Math.abs(x - c.def.x) >= half) continue;
       const bottom = feet - (v * tau - g / 2 * tau * tau), top = bottom - 46;
+      if (c.def.kind === 2) { if (this.crusherDrop(c, t0 + k) > 0) return false; continue; }
+      if (c.def.kind === 3) { if (bottom > c.def.y - this.crusherDrop(c, t0 + k) - 10 && this.crusherDrop(c, t0 + k) > 0) return false; continue; }
       const tip = c.def.y + this.crusherDrop(c, t0 + k) + 126;
       if (top < tip + 10 && bottom > tip - 63 - 10) return false;
     }
@@ -327,6 +336,16 @@ class Robot {
     for (const f of e.foes()) {
       if (f.kind !== 'mole' || !e.sameFloor(f)) continue;
       const d = (f.x - cx) * dir;
+      // Serpent des sables : il sort devant et se jette sur un panda à moins de 170 u ; on reste hors de sa portée jusqu'à
+      // ce qu'il replonge, puis on passe pendant qu'il reste sous le sable.
+      if (f.species === 'snake') {
+        // Il gratte sous nos pattes ou derrière : on file, son bond ne nous rattrapera pas.
+        if (f.mode === 'warn' && d < 30) continue;
+        if ((f.mode === 'warn' || f.mode === 'dash') && d > -40 && d < 250 + SPEED * (f.mode === 'warn' ? f.timer : 0)) {
+          this.note = 'le serpent va bondir'; this.holdAt(this.safeHold(f.x - dir * 240, dir)); return 'hold';
+        }
+        continue;
+      }
       if (f.mode === 'dash' && d > -20 && d < 76) { this.note = 'taupe sortie'; this.holdAt(this.safeHold(f.x - dir * 84, dir)); return 'hold'; }
       // Elle gratte sous le sol : elle sortira là. On ne marche pas dessus, sauf si l'on est déjà passé avant sa sortie.
       if (f.mode === 'warn' && d > -34 && d < 110) {
@@ -1256,7 +1275,7 @@ export async function run(opts = {}) {
   const L = scene();
   if (!L) throw new Error('Aucun niveau affiché');
   const kind = L.level.boss?.kind;
-  const robot = kind === 'roncemere' || kind === 'scarab' || kind === 'ibex' || kind === 'hermitcrab' ? new RoncemereRobot(opts) : kind === 'poupon' ? new PouponRobot(opts) : kind === 'medusaqueen' ? new MedusaQueenRobot(opts) : kind === 'selunacre' || kind === 'dunaroc' || kind === 'givrelune' || kind === 'coralene' ? new SelunacreRobot(opts) : kind === 'giantfrog' ? new GiantFrogRobot(opts) : L.level.boss ? new ArenaRobot(opts) : new Robot(opts);
+  const robot = kind === 'roncemere' || kind === 'scarab' || kind === 'ibex' || kind === 'hermitcrab' || kind === 'golem' ? new RoncemereRobot(opts) : kind === 'poupon' ? new PouponRobot(opts) : kind === 'medusaqueen' ? new MedusaQueenRobot(opts) : kind === 'selunacre' || kind === 'dunaroc' || kind === 'givrelune' || kind === 'coralene' || kind === 'braseole' ? new SelunacreRobot(opts) : kind === 'giantfrog' ? new GiantFrogRobot(opts) : L.level.boss ? new ArenaRobot(opts) : new Robot(opts);
   const max = (opts.max ?? 420) / DT;
   // Le jeu en pause : seul le robot fait avancer la simulation, pas à pas, comme le ferait la boucle du jeu.
   L.paused = true;

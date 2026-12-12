@@ -129,7 +129,7 @@ export const BESTIARY: readonly BestiaryEntry[] = [
   { id: 'scorpion', name: 'Scorpion de grès', world: 6, chapter: 1, level: 'w06-01', pic: foe('scorpion_idle', 4, 330, 270),
     tip: 'il lève la queue, puis fonce droit devant jusqu\'au bout de son chemin ; saute par-dessus quand il s\'arrête, ou calme-le avec la lanterne' },
   { id: 'snake', name: 'Serpent des sables', world: 6, chapter: 1, level: 'w06-02', pic: foe('snake_idle', 4, 396, 285),
-    tip: 'seule sa tête dépasse du sable et te suit ; ne reste pas sur place, il surgit sous toi' },
+    tip: 'sous le sable, il file sortir devant toi ; ne t\'approche pas, il se jetterait sur toi : passe pendant qu\'il replonge, ou calme-le avec la lanterne' },
   { id: 'jerboa', name: 'Gerboise-ressort', world: 6, chapter: 1, level: 'w06-04', pic: foe('jerboa_idle', 4, 300, 264),
     tip: 'elle se ramasse quand tu approches, puis bondit en arc vers toi ; écarte-toi, passe après son bond, ou calme-la avec la lanterne' },
   { id: 'cactus', name: 'Cactus-grelot', world: 6, chapter: 1, level: 'w06-06', pic: foe('cactus_idle', 4, 360, 300),
@@ -138,7 +138,7 @@ export const BESTIARY: readonly BestiaryEntry[] = [
     tip: 'saute l\'onde de son coup de patte, écarte-toi de la marque du rocher, place-toi entre ses tourbillons ; quand il s\'affaisse, rends l\'eau à un puits avec la lanterne. Trois puits, et son oasis reverdit' },
   // Dunes chantantes, chapitre 2 (crépuscule).
   { id: 'lizard', name: 'Lézard-mirage', world: 6, chapter: 2, level: 'w06-11', pic: foe('lizard_idle', 4, 300, 225),
-    tip: 'à moitié transparent, il patrouille sur le sable d\'un bout à l\'autre ; saute par-dessus, ou calme-le avec la lanterne' },
+    tip: 'il miroite comme un mirage et patrouille sur le sable d\'un bout à l\'autre ; saute par-dessus, ou calme-le avec la lanterne' },
   { id: 'jar', name: 'Cruche vivante', world: 6, chapter: 2, level: 'w06-12', pic: foe('jar_idle', 4, 330, 270),
     tip: 'elle s\'éveille, penche, puis roule droit devant jusqu\'au bout de son chemin ; saute par-dessus quand elle s\'arrête, ou calme-la avec la lanterne' },
   { id: 'scarab', name: 'Le scarabée roule-dune', world: 6, chapter: 2, guardian: true, level: 'w06-20', pic: portrait('mg16_portrait', 555, 420),
@@ -178,6 +178,23 @@ export const BESTIARY: readonly BestiaryEntry[] = [
     tip: 'il lève ses pinces, frappe le sable et traverse l\'arène : monte sur une corniche haute (resté au sol, saute la vague) ; essoufflé, calme-le avec la lanterne, deux fois' },
   { id: 'coralene', name: 'Corallène', world: 8, chapter: 1, guardian: true, level: 'w08-10', pic: portrait('coral_portrait', 211, 420),
     tip: 'saute la vague de sa marée, écarte-toi de la marque de ses bulles, place-toi entre ses tourbillons de courant ; quand elle se penche, épuisée, rallume un corail avec la lanterne. Trois coraux, et elle s\'apaise' },
+  // Monde 9, forges endormies.
+  { id: 'lavasnail', name: 'Escargot de lave', world: 9, chapter: 1, level: 'w09-01', pic: foe('lavasnail_idle', 4, 220, 160),
+    tip: 'il rampe lentement, sa coquille veinée de braise ; saute sur lui : il rentre dans sa coquille, qui te fait rebondir bien plus haut qu\'un saut' },
+  { id: 'soot', name: 'Boule de suie', world: 9, chapter: 1, level: 'w09-02', pic: foe('soot_idle', 4, 240, 210),
+    tip: 'elle traverse son couloir d\'un trait, à hauteur de tête, en battant des ailes ; accroupis-toi (Bas), ou calme-la avec la lanterne' },
+  { id: 'hammer', name: 'Marteau-pilon', world: 9, chapter: 1, level: 'w09-03', pic: foe('hammer_idle', 4, 300, 280),
+    tip: 'il se lève quand tu approches, puis frappe le sol d\'un coup, sur place ; saute par-dessus pendant qu\'il reste écrasé, ou calme-le avec la lanterne' },
+  { id: 'ant', name: 'Fourmi de cuivre', world: 9, chapter: 1, level: 'w09-05', pic: foe('ant_idle', 4, 300, 225),
+    tip: 'elle patrouille vite d\'un bout à l\'autre de son chemin ; saute par-dessus, ou calme-la avec la lanterne' },
+  { id: 'cauldron', name: 'Chaudron sautillant', world: 9, chapter: 2, level: 'w09-11', pic: foe('cauldron_idle', 4, 200, 176),
+    tip: 'il se ramasse quand tu approches, puis bondit en arc vers toi ; écarte-toi, passe après son bond, ou calme-le avec la lanterne' },
+  { id: 'spark', name: 'Étincelle errante', world: 9, chapter: 2, level: 'w09-12', pic: foe('spark_idle', 4, 200, 170),
+    tip: 'elle file d\'un bout à l\'autre de son vol, à hauteur de tête, puis se pose un moment ; accroupis-toi (Bas) quand elle passe, ou calme-la avec la lanterne' },
+  { id: 'braseole', name: 'Braséole', world: 9, chapter: 1, guardian: true, level: 'w09-10', pic: portrait('bras_portrait', 476, 420),
+    tip: 'saute la roche qu\'elle crache, écarte-toi de la braise qui tombe, place-toi entre ses geysers ; quand elle se couche, épuisée, rallume une forge avec la lanterne. Trois forges, et elle s\'apaise' },
+  { id: 'golem', name: 'Le golem de lave froide', world: 9, chapter: 2, guardian: true, level: 'w09-20', pic: portrait('mg25_portrait', 427, 420),
+    tip: 'il lève les poings, frappe le sol et traverse l\'arène : monte sur une corniche haute (resté au sol, saute l\'onde) ; essoufflé, calme-le avec la lanterne, deux fois' },
 ];
 
 const BY_ID = new Map(BESTIARY.map(b => [b.id, b]));

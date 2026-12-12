@@ -219,6 +219,8 @@ IMAGES.push(
   { key: 'water_top', src: OB + 'TL05_eau_8_v2.png', crop: { left: 39, top: 155, width: 500, height: 85 }, tileX: 0.15, height: 44, out: 'worlds/w01/water_top' },
   { key: 'water_body', src: OB + 'TL05_eau_8_v2.png', crop: { left: 70, top: 470, width: 620, height: 120 }, tileX: 0.15, tileY: 0.2, height: 96, out: 'worlds/w01/water_body' },
   { key: 'mist', src: OB + 'TL08_brume_3-calques_v2.png', crop: { left: 5, top: 247, width: 2163, height: 166 }, tileX: 0.1, height: 150, out: 'worlds/w01/mist' },
+  // Fumée de cendre des forges (monde 9) : la même brume, grise, que le thème teinte de cendre chaude.
+  { key: 'fo_mist', src: OB + 'TL08_brume_3-calques_v2.png', crop: { left: 5, top: 247, width: 2163, height: 166 }, gray: 1.9, tileX: 0.1, height: 150, out: 'worlds/w09/mist', pack: 'w09' },
   { key: 'bg_arena', src: OB + 'W01-15_arene-sylvandre_fond_16x9_v2.png', height: 1080, jpg: true, pack: 'boss', out: 'worlds/w01/bg_arena' },
   { key: 'map_w01', src: OB + 'C06_carte-foret_16x9_v2.png', height: 900, jpg: true, pack: 'dom', out: 'shared/ui/map_w01' },
   { key: 'sylv_portrait', src: EN + 'G01-J_sylvandre_portrait_v2.png', trim: 40, height: 420, pack: 'dom', out: 'shared/ui/sylv_portrait' },
@@ -1398,4 +1400,171 @@ IMAGES.push(
   { key: 'coral_portrait', src: EN + 'G08-J_corallene_portrait_v3.png', trim: 40, alphaFloor: 40, height: 420, pack: 'dom', out: 'shared/ui/coral_portrait' },
   { key: 'mg22_portrait', src: EN + 'MG22-J_crabe-ermite-geant_portrait_v3.png', trim: 40, alphaFloor: 40, height: 420, pack: 'dom', out: 'shared/ui/mg22_portrait' },
   { key: 'bg_arena_w08', src: OB + 'W08-15_arene-corallene_fond_v3.png', height: 1080, jpg: true, pack: 'boss8', out: 'worlds/w08/bg_arena' },
+);
+
+// ── Monde 9 : forges endormies (W09-01 à W09-20, guide § 12.50). Tout est dans le lot `w09`, chargé à l'entrée des
+// niveaux du monde ; Braséole (G09) dans le lot `boss9`, le golem de lave froide (MG25) dans `mini9`. Basalte en colonnes
+// sur roche de cendre veinée de braise rouge-orangé sombre, laiton terne ; le pourpre ne marque que les dangers (coulée,
+// grille de vapeur, piston), l'ambre que la lumière de la lanterne.
+const W9T = OB + 'W09-01_terrain-forges_6_v3.png';
+const W9P = OB + 'W09-02_plateformes-architecture-forges_12_v3.png';
+const W9M = OB + 'W09-06_mecanismes-forges_16_v3.png';
+const W9Q = OB + 'W09-07_plateforme-lumineuse-forges_10_v3_fond-noir.png';
+const W9D = OB + 'P30-P32_coulee-grille-vapeur-piston_11_v3.png';
+const W9E = OB + 'FX34_coeur-braise_12_v3_fond-noir.png';
+const EN33A = EN + 'EN33-A_escargot-lave_10_v3.png', EN33B = EN + 'EN33-B_escargot-lave_reptation_6_v3.png';
+const EN34A = EN + 'EN34-A_boule-suie_10_v3.png', EN34B = EN + 'EN34-B_boule-suie_vol_6_v3.png';
+const EN35A = EN + 'EN35-A_marteau-pilon_10_v3.png', EN35B = EN + 'EN35-B_marteau-pilon_frappe_6_v3.png';
+const EN36A = EN + 'EN36-A_fourmi-cuivre_10_v3.png', EN36B = EN + 'EN36-B_fourmi-cuivre_marche_6_v3.png';
+const EN57A = EN + 'EN57-A_chaudron-sautillant_10_v3.png', EN57B = EN + 'EN57-B_chaudron-sautillant_saut_6_v3.png';
+const EN58A = EN + 'EN58-A_etincelle-errante_10_v3.png', EN58B = EN + 'EN58-B_etincelle-errante_vol_6_v3.png';
+const w9 = 'worlds/w09/';
+const forge = (sheet) => ({ ...sheet, pack: 'w09' });
+/** Ennemi des forges : planches A (attente 2–5, apaisement 6–9) et B, dans la case de l'ennemi qui a le même comportement,
+ *  au même repère des pieds. */
+const ember = (name, a, b, cell, groundY, scaleA, scaleB, extraB = {}) => {
+  const base = { cell, anchor: 'feet', groundY, minArea: 8000, alphaFloor: 40 };
+  const out = k => 'characters/enemies/' + name + '_' + k;
+  return [
+    { key: name + '_idle', src: a, out: out('idle'), pick: [2, 3, 4, 5], scale: scaleA, meta: { fps: 6, loop: true }, ...base },
+    { key: name + '_shelter', src: a, out: out('shelter'), pick: [6, 7, 8, 9], scale: scaleA, meta: { fps: 8, loop: false }, ...base },
+    { key: name + '_move', src: b, out: out('move'), scale: scaleB, meta: { fps: 10, loop: true }, ...base, ...extraB },
+  ].map(forge);
+};
+SHEETS.push(
+  // Ennemis. Escargot de lave (EN33) = escargot de mousse (il rampe ; sauté dessus, il rentre dans sa coquille, qui fait
+  // rebondir) : `lavasnail` garde de A le profil (2), l'œil qui se ferme (7), le sourire (8) et la tête rentrée (9) ; B six
+  // temps de reptation. Boule de suie (EN34) = luciole d'ombre (elle traverse son couloir d'un trait) : B six battements
+  // d'ailes calés sur le milieu du corps (`mass`). Marteau-pilon (EN35) = anémone claqueuse (il se lève, frappe le sol sur
+  // place, reste écrasé un moment puis se relève) : B 0 posé, 1–2 il se lève, 3 il frappe, 4 écrasé, 5 il se relève ; B
+  // dessinée 1,25 fois plus grande que A. Fourmi de cuivre (EN36) = scarabée de cuivre (elle patrouille, vite) : B six pas.
+  forge({ key: 'lavasnail', src: EN33A, out: 'characters/enemies/lavasnail', pick: [2, 7, 8, 9], cell: [220, 160], anchor: 'feet', groundY: 154, minArea: 8000, alphaFloor: 40, scale: 0.57, meta: { fps: 8, loop: false } }),
+  forge({ key: 'lavasnail_move', src: EN33B, out: 'characters/enemies/lavasnail_move', cell: [220, 160], anchor: 'feet', groundY: 154, minArea: 8000, alphaFloor: 40, scale: 0.54, meta: { fps: 6, loop: true } }),
+  forge({ key: 'lavasnail_idle', src: EN33A, out: 'characters/enemies/lavasnail_idle', pick: [2, 3, 4, 5], cell: [220, 160], anchor: 'feet', groundY: 154, minArea: 8000, alphaFloor: 40, scale: 0.57, meta: { fps: 6, loop: true } }),
+  ...ember('soot', EN34A, EN34B, [240, 210], 204, 0.6, 0.5, { anchor: 'mass', dy: 8 }),
+  ...ember('hammer', EN35A, EN35B, [300, 280], 272, 0.5, 0.4),
+  ...ember('ant', EN36A, EN36B, [300, 225], 216, 0.5, 0.46),
+  // Chapitre 2. Chaudron sautillant (EN57) = crevette sauteuse (il se ramasse, puis bondit en arc vers le panda) : B 0
+  // ramassé, 1 poussée, 2 en l'air, 3 penché, 4 réception, 5 debout ; posé sur la ligne des pieds (les sauts, dessinés le
+  // long d'un arc, reviennent sur une même ligne) ; `cauldron_hop` garde 5, 0, 2, 4 ; B dessinée 1,2 fois plus grande que
+  // A. Étincelle errante (EN58) = poisson-volant (elle file d'un bout à l'autre de son vol, se repose, repart) : B six
+  // temps de flottement, posés sur le bas du corps (la pointe de la flamme change de hauteur).
+  forge({ key: 'cauldron_idle', src: EN57A, out: 'characters/enemies/cauldron_idle', pick: [2, 3, 4, 5], cell: [200, 176], anchor: 'feet', groundY: 170, minArea: 8000, alphaFloor: 40, scale: 0.5, meta: { fps: 6, loop: true } }),
+  forge({ key: 'cauldron_hop', src: EN57B, out: 'characters/enemies/cauldron_hop', pick: [5, 0, 2, 4], cell: [200, 176], anchor: 'feet', groundY: 170, minArea: 8000, alphaFloor: 40, scale: 0.42, meta: { fps: 10, loop: false } }),
+  forge({ key: 'cauldron_shelter', src: EN57A, out: 'characters/enemies/cauldron_shelter', pick: [6, 7, 8, 9], cell: [200, 176], anchor: 'feet', groundY: 170, minArea: 8000, alphaFloor: 40, scale: 0.5, meta: { fps: 8, loop: false } }),
+  ...ember('spark', EN58A, EN58B, [200, 170], 164, 0.46, 0.32),
+  // Décor : grands éléments (forge éteinte, roue de laiton, tas de minerai, chaudron renversé, colonne brisée, arbre
+  // calciné), petits (deux tas de charbon, pince, marteau, seau de cendres, chaîne, lingots, fumerolle éteinte, engrenage
+  // tombé, enclume), architecture (arche de basalte, pile de colonnes, cheminée froide, soufflet, porte de mine, coude de
+  // laiton), avant-plan (chaîne, tuyau, tas de minerai, colonne, engrenage).
+  forge({ key: 'fo_big', src: OB + 'W09-03_grands-elements-decor-forges_6_v3.png', out: w9 + 'big', cell: [480, 560], anchor: 'feet', groundY: 552, minArea: 8000, alphaFloor: 40, scale: 1, meta: {} }),
+  forge({ key: 'fo_item', src: OB + 'W09-04_petits-elements-decor-forges_10_v3.png', out: w9 + 'item', cell: [320, 320], anchor: 'feet', groundY: 316, minArea: 8000, alphaFloor: 40, scale: 0.66, meta: {} }),
+  forge({ key: 'fo_arch', src: W9P, out: w9 + 'arch', pick: [6, 7, 8, 9, 10, 11], cell: [360, 310], anchor: 'feet', groundY: 304, minArea: 8000, alphaFloor: 40, scale: 0.95, meta: {} }),
+  // Plateformes qui font la navette (W09-02, ligne 1 : dalle de basalte, bloc hexagonal, grande dalle de forge), calées
+  // sur leur dessus.
+  forge({ key: 'fo_plat', src: W9P, out: w9 + 'plat', pick: [0, 1, 2], cell: [260, 112], padX: 4, anchor: 'top', topY: 4, minArea: 8000, alphaFloor: 40, scale: 0.68, meta: {} }),
+  forge({ key: 'fo_fg', src: OB + 'W09-14_avant-plan-forges_5_v3.png', out: w9 + 'fg', cell: [500, 450], anchor: 'center', minArea: 8000, alphaFloor: 40, scale: 0.6, meta: {} }),
+  // Mécanismes (W09-06), chaque ligne découpée par cases (le même objet au même endroit) : geyser (0 un filet, 1 il monte,
+  // 2 pleine hauteur, 3 il retombe), réveillé par le cœur de braise ; roche tiède (0 pierre grise, 1 croûte fendue,
+  // 2 braises, 3 lave), la planche fragile du monde : elle s'amollit sous le poids et fond dans la lave, puis durcit de
+  // nouveau ; vanne de laiton (rayon repère à midi, 3 h, 6 h, 9 h), le levier du monde.
+  forge({ key: 'fo_geyser', src: W9M, out: w9 + 'geyser', cells: [[33, 20, 300, 395], [332, 20, 300, 395], [628, 20, 300, 395], [926, 20, 300, 395]], anchor: 'grid', cell: [150, 198], scale: 0.5, alphaFloor: 40, minArea: 6, meta: { fps: 8, loop: false } }),
+  forge({ key: 'fo_rock', src: W9M, out: w9 + 'rock', cells: [[935, 470, 290, 160], [633, 470, 290, 160], [333, 470, 290, 160], [30, 470, 290, 160]], anchor: 'grid', cell: [209, 115], scale: 0.72, alphaFloor: 40, minArea: 6, meta: {} }),
+  forge({ key: 'fo_valve', src: W9M, out: w9 + 'valve', cells: [[30, 675, 300, 275], [328, 675, 300, 275], [626, 675, 300, 275], [925, 675, 300, 275]], anchor: 'grid', cell: [180, 165], scale: 0.6, alphaFloor: 40, minArea: 6, meta: {} }),
+  // Forge à rallumer (O30) : 0 éteinte et froide, 1 braises qui rougeoient, 2 feu vif. Les relais des forges (le cœur de
+  // braise les rallume) et les trois forges de l'arène de Braséole.
+  forge({ key: 'fo_forge', src: OB + 'O30_forge-a-rallumer_3_v3.png', out: w9 + 'forge', cells: [[90, 40, 610, 640], [768, 40, 610, 640], [1447, 40, 610, 640]], anchor: 'grid', cell: [256, 269], scale: 0.42, alphaFloor: 40, minArea: 6, meta: {} }),
+  // Dangers (P30 à P32) : coulée qui sort de son bec (0 un filet, 1 elle descend, 2 large, 3 la croûte se fige) ; grille de
+  // vapeur (0 froide, 1 elle siffle, 2 le jet) ; le jeu prolonge la coulée et le jet jusqu'où ils vont. Le haut du jet de
+  // la grille touche la case de la dernière coulée, et la croûte de celle-ci la case du jet : chacun est effacé de l'autre.
+  forge({ key: 'fo_spout', src: W9D, out: w9 + 'spout', cells: [[132, 20, 320, 300], [506, 20, 320, 300], [879, 20, 320, 300], [1253, 20, 320, 300]], erase: [[1150, 272, 1325, 330]], anchor: 'grid', cell: [141, 132], scale: 0.44, alphaFloor: 40, minArea: 6, meta: {} }),
+  forge({ key: 'fo_grate', src: W9D, out: w9 + 'grate', cells: [[240, 260, 300, 320], [684, 260, 300, 320], [1124, 260, 300, 320]], erase: [[1325, 255, 1430, 292]], anchor: 'grid', cell: [141, 150], scale: 0.47, alphaFloor: 40, minArea: 6, meta: {} }),
+  // Blocs propres aux forges (W09-18) : passage secret (0 normal, 1 fissures ambre, 2 ouvert) et bloc cassable (0 intact,
+  // 1 fissuré, 2 éboulé ; 3–8 débris).
+  forge({ key: 'fo_secret', src: OB + 'W09-18_bloc-secret-forges_3_v3.png', out: w9 + 'secret', cell: [208, 208], anchor: 'center', minArea: 20000, alphaFloor: 40, scale: 192 / 516, meta: {} }),
+  forge({ key: 'fo_breakable', src: OB + 'W09-18_bloc-cassable-forges_9_v3.png', out: w9 + 'breakable', cell: [224, 208], anchor: 'center', minArea: 3000, alphaFloor: 40, scale: 0.472, meta: {} }),
+  // Plateformes lumineuses (W09-07, fond noir) : 6 images d'allumage, 4 d'extinction, les deux lignes à la même taille.
+  forge({ key: 'fo_lumi_on', src: W9Q, out: w9 + 'lumi_on', crop: { left: 38, top: 255, width: 1596, height: 150 }, grid: [6, 1], cellCut: true, feather: 8, blackKey: { gain: 4, floor: 8, glow: { ref: 1, frames: [1, 2, 3, 4, 5], level: 60, gain: 1.4 } }, anchor: 'grid', cell: [320, 160], scale: 1.18, minArea: 6, alphaMin: 12, meta: { fps: 12, loop: false } }),
+  forge({ key: 'fo_lumi_off', src: W9Q, out: w9 + 'lumi_off', crop: { left: 38, top: 525, width: 1064, height: 150 }, grid: [4, 1], cellCut: true, feather: 8, blackKey: { gain: 4, floor: 8, glow: { ref: 2, frames: [0, 1, 2], level: 60, gain: 1.4 } }, anchor: 'grid', cell: [320, 160], scale: 1.18, minArea: 6, alphaMin: 12, meta: { fps: 10, loop: false } }),
+  // Cœur de braise (FX34, fond noir), le pouvoir de W09-04 : la braise s'embrase en petite flamme, puis l'onde de chaleur
+  // part du panda avec quelques étincelles.
+  forge({ key: 'fx_ember', src: W9E, out: w9 + 'ember', crop: { left: 38, top: 170, width: 1596, height: 180 }, grid: [6, 1], cellCut: true, feather: 6, blackKey: { gain: 2, floor: 6 }, anchor: 'grid', cell: [134, 90], scale: 0.5, minArea: 6, alphaMin: 12, meta: { fps: 14, loop: false } }),
+  forge({ key: 'fx_emberwave', src: W9E, out: w9 + 'emberwave', crop: { left: 38, top: 500, width: 1596, height: 300 }, grid: [6, 1], cellCut: true, feather: 6, blackKey: { gain: 2, floor: 6 }, anchor: 'grid', cell: [134, 150], scale: 0.5, minArea: 6, alphaMin: 12, meta: { fps: 14, loop: false } }),
+);
+IMAGES.push(
+  // Sol des forges : colonnes de basalte sur roche de cendre veinée de braise. Bande prise dans la pièce du milieu de la
+  // ligne 1 (quatre colonnes), fondue en bas dans la roche du remplissage ; embouts des pièces gauche et droite ;
+  // remplissage dans le bloc carré (dessin 4), flancs pris sur ses bords.
+  { key: 'fo_ground_top', src: W9T, crop: { left: 592, top: 198, width: 288, height: 150 }, alphaFloor: 40, fadeBottom: 0.2, tileX: 0.15, height: 96, out: w9 + 'ground_top', pack: 'w09' },
+  { key: 'fo_ground_fill', src: W9T, crop: { left: 100, top: 560, width: 330, height: 300 }, tileX: 0.2, tileY: 0.2, height: 192, out: w9 + 'ground_fill', pack: 'w09' },
+  { key: 'fo_ground_cap_l', src: W9T, crop: { left: 35, top: 194, width: 150, height: 206 }, alphaFloor: 40, fadeInner: { side: 'right', width: 0.3 }, height: 132, out: w9 + 'ground_cap_l', pack: 'w09' },
+  { key: 'fo_ground_cap_r', src: W9T, crop: { left: 1350, top: 194, width: 150, height: 206 }, alphaFloor: 40, fadeInner: { side: 'left', width: 0.3 }, height: 132, out: w9 + 'ground_cap_r', pack: 'w09' },
+  { key: 'fo_ground_side_l', src: W9T, crop: { left: 74, top: 570, width: 110, height: 280 }, narrow: { from: 'left', width: 70 }, alphaFloor: 40, fadeInner: { side: 'right', width: 0.45 }, tileY: 0.25, height: 144, out: w9 + 'ground_side_l', pack: 'w09' },
+  { key: 'fo_ground_side_r', src: W9T, crop: { left: 347, top: 570, width: 110, height: 280 }, narrow: { from: 'right', width: 70 }, alphaFloor: 40, fadeInner: { side: 'left', width: 0.45 }, tileY: 0.25, height: 144, out: w9 + 'ground_side_r', pack: 'w09' },
+  { key: 'fo_ground_under', src: W9T, crop: { left: 130, top: 834, width: 130, height: 48 }, alphaFloor: 40, tileX: 0.15, height: 30, out: w9 + 'ground_under', pack: 'w09' },
+  // Plateforme fine : la bande rivetée du haut du coffre de laiton (W09-02, pièce 4) ; son bout droit est le gauche retourné.
+  { key: 'fo_plank_mid', src: W9P, crop: { left: 930, top: 204, width: 110, height: 48 }, alphaFloor: 40, tileX: 0.1, height: 44, out: w9 + 'plank_mid', pack: 'w09' },
+  { key: 'fo_plank_l', src: W9P, crop: { left: 876, top: 204, width: 48, height: 48 }, alphaFloor: 40, height: 44, out: w9 + 'plank_l', pack: 'w09' },
+  { key: 'fo_plank_r', src: W9P, crop: { left: 876, top: 204, width: 48, height: 48 }, flop: true, alphaFloor: 40, height: 44, out: w9 + 'plank_r', pack: 'w09' },
+  // Lave des vides (W09-06, ligne 2, dessin 1, la roche en fusion) : sa croûte du dessus et le cœur rougeoyant, répétables.
+  { key: 'fo_lava_top', src: W9M, crop: { left: 60, top: 489, width: 220, height: 40 }, alphaFloor: 40, tileX: 0.15, height: 44, out: w9 + 'lava_top', pack: 'w09' },
+  { key: 'fo_lava_body', src: W9M, crop: { left: 70, top: 522, width: 200, height: 70 }, tileX: 0.2, tileY: 0.3, height: 64, out: w9 + 'lava_body', pack: 'w09' },
+  // Tapis de laiton (W09-06, ligne 4) : ses deux bouts à rouleau et sa bande, qui se raccorde et que le jeu fait défiler.
+  { key: 'fo_belt_l', src: W9M, crop: { left: 51, top: 1031, width: 120, height: 148 }, alphaFloor: 40, height: 60, out: w9 + 'belt_l', pack: 'w09' },
+  { key: 'fo_belt_mid', src: W9M, crop: { left: 353, top: 1031, width: 255, height: 148 }, alphaFloor: 40, height: 60, out: w9 + 'belt_mid', pack: 'w09' },
+  { key: 'fo_belt_r', src: W9M, crop: { left: 1078, top: 1031, width: 120, height: 148 }, alphaFloor: 40, height: 60, out: w9 + 'belt_r', pack: 'w09' },
+  // Piston de forge (P32, dessin 3) : sa tête rayée de pourpre ; le jeu dessine la tige de laiton au-dessus. Coulée (P30,
+  // dessin 3) : la coulée large juste sous son bec, où elle tombe encore droite (pas son bas, qui s'évase), aux bords
+  // adoucis, répétée vers le bas ; les cases des becs sont centrées sur leur bouche, pour que coulée, bec et bout s'alignent.
+  { key: 'fo_ram', src: W9D, crop: { left: 960, top: 792, width: 162, height: 72 }, alphaFloor: 40, height: 47, out: w9 + 'ram', pack: 'w09' },
+  // Son bout arrondi (P30, dessin 3) : le bas de la coulée large, centré sur elle, dont le haut s'efface sur la coulée.
+  { key: 'fo_flow_tip', src: W9D, crop: { left: 979, top: 236, width: 120, height: 80 }, alphaFloor: 40, fadeTop: 0.4, height: 35, out: w9 + 'flow_tip', pack: 'w09' },
+  // La croûte figée (P30, dessin 4) : le même filet devenu roche pourpre, pris sur le bloc, et son bout arrondi, pour que
+  // toute la coulée du jeu se fige avant de remonter.
+  { key: 'fo_crust', src: W9D, crop: { left: 1380, top: 150, width: 70, height: 72 }, fadeInner: { side: 'both', width: 0.14 }, tileY: 0.3, height: 72, out: w9 + 'crust', pack: 'w09' },
+  { key: 'fo_crust_tip', src: W9D, crop: { left: 1353, top: 236, width: 120, height: 52 }, alphaFloor: 40, fadeTop: 0.35, height: 23, out: w9 + 'crust_tip', pack: 'w09' },
+  { key: 'fo_flow', src: W9D, crop: { left: 999, top: 224, width: 80, height: 28 }, fadeInner: { side: 'both', width: 0.14 }, tileY: 0.3, height: 28, out: w9 + 'flow', pack: 'w09' },
+  { key: 'fo_portal_frame', src: OB + 'W09-12_portail-forges_v3.png', height: 360, out: w9 + 'portal_frame', pack: 'w09' },
+  { key: 'fo_bg_sky', src: OB + 'W09-13_parallaxe-couche1-ciel-cendre_v3.png', tileX: 0.15, height: 1080, jpg: true, out: w9 + 'bg_sky', pack: 'w09' },
+  { key: 'fo_bg_far', src: OB + 'W09-13_parallaxe-couche2-lointain_v3.png', tileX: 0.12, height: 1080, out: w9 + 'bg_far', pack: 'w09' },
+  { key: 'fo_bg_midfar', src: OB + 'W09-13_parallaxe-couche3-intermediaire_v3.png', alphaFloor: 40, tileX: 0.12, height: 1080, out: w9 + 'bg_midfar', pack: 'w09' },
+  { key: 'fo_bg_midnear', src: OB + 'W09-13_parallaxe-couche4-proche_v3.png', tileX: 0.12, height: 1080, out: w9 + 'bg_midnear', pack: 'w09' },
+);
+
+// Braséole (G09), gardienne des forges, lot `boss9` : une salamandre de basalte, chaque planche calée sur ses pattes, à
+// l'échelle de l'attente (B, 335 × 205 px). Marche (C) dessinée 1,37 fois plus petite ; avertissement (D) et récupération
+// (H), plus grandes, ramenées à 63 % et 66 %. Portrait (J) pour la fin et le carnet.
+const braseole = (key, src, scale, fps, loop = false) => ({
+  key, src: EN + src, out: 'characters/guardians/' + key, cell: [560, 360], anchor: 'feet', groundY: 352,
+  minArea: 20000, alphaFloor: 40, scale, pack: 'boss9', meta: { fps, loop },
+});
+SHEETS.push(
+  braseole('bras_idle', 'G09-B_braseole_attente_6_v3.png', 1, 6, true),
+  { ...braseole('bras_walk', 'G09-C_braseole_marche_8_v3.png', 1.37, 10, true), minArea: 12000 },
+  braseole('bras_warn', 'G09-D_braseole_avertissement_4_v3.png', 0.63, 6),
+  braseole('bras_tail', 'G09-E_braseole_attaque1_6_v3.png', 1, 9),
+  braseole('bras_spit', 'G09-F_braseole_attaque2_6_v3.png', 1, 8),
+  braseole('bras_crest', 'G09-G_braseole_attaque3_6_v3.png', 1, 9),
+  braseole('bras_recover', 'G09-H_braseole_recuperation_4_v3.png', 0.66, 5),
+  braseole('bras_appease', 'G09-I_braseole_apaisement_6_v3.png', 1, 5),
+);
+// Golem de lave froide (MG25), mini-gardien des forges, lot `mini9` : dans la case du crabe-ermite, à sa taille (462 px de
+// haut). Attente (B) et avertissement (D) à 72,6 % ; frappe-marche (E), dessinée plus petite, en deux parties : frappe
+// (0 bras levés, 1 il frappe, 2 poings au sol) à 90 %, marche (3–5) à 105 %. Apaisement (I), dessiné 6 % plus grand que
+// l'attente, à 68,4 %.
+const mg25 = (key, file, scale, fps, loop = false, extra = {}) => ({
+  key, src: EN + file, out: 'characters/guardians/' + key, cell: [600, 520], anchor: 'feet', groundY: 512,
+  minArea: 20000, alphaFloor: 40, scale, pack: 'mini9', meta: { fps, loop }, ...extra,
+});
+SHEETS.push(
+  mg25('mg25_idle', 'MG25-B_golem-lave-froide_attente_4_v3.png', 0.726, 5, true),
+  mg25('mg25_warn', 'MG25-D_golem-lave-froide_avertissement_4_v3.png', 0.726, 7),
+  mg25('mg25_slam', 'MG25-E_golem-lave-froide_frappe-marche_6_v3.png', 0.9, 8, false, { pick: [0, 1, 2] }),
+  mg25('mg25_walk', 'MG25-E_golem-lave-froide_frappe-marche_6_v3.png', 1.05, 9, true, { pick: [3, 4, 5] }),
+  mg25('mg25_appease', 'MG25-I_golem-lave-froide_apaisement_4_v3.png', 0.684, 4),
+);
+IMAGES.push(
+  { key: 'bras_portrait', src: EN + 'G09-J_braseole_portrait_v3.png', trim: 40, alphaFloor: 40, height: 420, pack: 'dom', out: 'shared/ui/bras_portrait' },
+  { key: 'mg25_portrait', src: EN + 'MG25-J_golem-lave-froide_portrait_v3.png', trim: 40, alphaFloor: 40, height: 420, pack: 'dom', out: 'shared/ui/mg25_portrait' },
+  { key: 'bg_arena_w09', src: OB + 'W09-15_arene-braseole_v3.png', height: 1080, jpg: true, pack: 'boss9', out: 'worlds/w09/bg_arena' },
 );

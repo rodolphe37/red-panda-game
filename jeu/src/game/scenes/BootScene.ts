@@ -40,6 +40,15 @@ export class BootScene extends Phaser.Scene {
       d.context.fillStyle = dg;
       d.context.fillRect(0, 0, 32, 32);
       d.refresh();
+      // Bouffée de vapeur blanche (geysers et grilles des forges) : le halo est doré, la vapeur doit rester blanche.
+      const v = this.textures.createCanvas('steam', 128, 128)!;
+      const vg = v.context.createRadialGradient(64, 64, 0, 64, 64, 64);
+      vg.addColorStop(0, 'rgba(255,255,255,0.95)');
+      vg.addColorStop(0.45, 'rgba(250,248,250,0.6)');
+      vg.addColorStop(1, 'rgba(245,242,246,0)');
+      v.context.fillStyle = vg;
+      v.context.fillRect(0, 0, 128, 128);
+      v.refresh();
     }
 
     // L'accueil d'abord ; la carte s'ouvrira sur le niveau le plus avancé.

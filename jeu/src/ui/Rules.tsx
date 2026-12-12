@@ -39,7 +39,7 @@ export function Rules() {
       <Rule pic={<Pic file="shared/ui/lotus" frames={10} frame={3} style={{ aspectRatio: '192 / 160' }} />} title="Le lotus de vigueur.">
         Ses 3 pétales sont la santé du panda : un coup en retire un, une chute dans le vide aussi.
       </Rule>
-      <Rule pic={<span className="rule-lives">{Array.from({ length: 3 }, (_, i) => <Pic key={i} file="shared/ui/lotus" frames={10} frame={3} style={{ aspectRatio: '192 / 160' }} />)}</span>}
+      <Rule pic={<span className="rule-lives">{Array.from({ length: lives }, (_, i) => <Pic key={i} file="shared/ui/lotus" frames={10} frame={3} style={{ aspectRatio: '192 / 160' }} />)}</span>}
         title="Les lotus du niveau.">
         Chaque niveau en donne {lives} (les petits lotus du haut de l’écran). Quand le grand lotus n’a plus de pétale, un
         lotus est perdu et le panda repart de la dernière balise. Le dernier perdu, le niveau recommence depuis le début.

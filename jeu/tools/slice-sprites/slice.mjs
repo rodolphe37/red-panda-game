@@ -503,16 +503,36 @@ async function processImage(im) {
   // Extrémité de sol : ni sa terre ni son herbe ne viennent du même endroit de la planche que le remplissage et la bande
   // d'herbe, posés dessous. Du côté qui recouvre le bloc, elle s'efface en dégradé (`width` : part de la largeur) pour
   // s'y fondre ; elle reste entière sur sa part qui dépasse du bloc, où rien n'est dessous.
+  // Gris (`gray` : facteur de clarté) : la brume du fond des vides, sans sa teinte, pour un monde où elle devient fumée
+  // (les cendres des forges) ; la teinte du thème la colore ensuite dans le jeu.
+  if (im.gray) {
+    for (let k = 0; k < w * h * 4; k += 4) {
+      const l = Math.min(255, Math.round((0.299 * data[k] + 0.587 * data[k + 1] + 0.114 * data[k + 2]) * im.gray));
+      data[k] = data[k + 1] = data[k + 2] = l;
+    }
+  }
   if (im.fadeInner) {
+    // `both` : les deux bords (la coulée de lave des forges, répétée en hauteur, aux bords adoucis).
     const { side, width } = im.fadeInner, span = Math.round(w * width);
-    for (let y = 0; y < h; y++) for (let x = 0; x < span; x++) {
-      const px = side === 'left' ? x : w - 1 - x, k = (y * w + px) * 4;
-      const t = x / span, ease = t * t * (3 - 2 * t);
-      data[k + 3] = Math.round(data[k + 3] * ease);
+    for (const sd of side === 'both' ? ['left', 'right'] : [side]) {
+      for (let y = 0; y < h; y++) for (let x = 0; x < span; x++) {
+        const px = sd === 'left' ? x : w - 1 - x, k = (y * w + px) * 4;
+        const t = x / span, ease = t * t * (3 - 2 * t);
+        data[k + 3] = Math.round(data[k + 3] * ease);
+      }
     }
   }
   // Bande de sol posée sur le remplissage (`fadeBottom` : part de la hauteur) : son bas s'efface en dégradé, et la roche
   // du remplissage, dessinée dessous, prend le relais sans ligne de coupe (veines de glace des cimes).
+  // Haut effacé (`fadeTop` : part de la hauteur) : une pièce posée au bout d'une autre qui se répète (le bout arrondi de
+  // la coulée de lave des forges, sous la coulée) s'y fond sans ligne de coupe.
+  if (im.fadeTop) {
+    const span = Math.round(h * im.fadeTop);
+    for (let i = 0; i < span; i++) {
+      const t = i / span, ease = t * t * (3 - 2 * t);
+      for (let x = 0; x < w; x++) data[(i * w + x) * 4 + 3] = Math.round(data[(i * w + x) * 4 + 3] * ease);
+    }
+  }
   if (im.fadeBottom) {
     const span = Math.round(h * im.fadeBottom);
     for (let i = 0; i < span; i++) {

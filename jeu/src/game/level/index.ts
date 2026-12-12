@@ -67,6 +67,10 @@ import { buildW0801, buildW0802, buildW0803, buildW0804, buildW0805, buildW0806,
 import { buildW0810 } from './w08-10';
 import { buildW0820 } from './w08-20';
 import { buildW0811, buildW0812, buildW0813, buildW0814, buildW0815, buildW0816, buildW0817, buildW0818, buildW0819 } from './w08c2';
+import { buildW0901, buildW0902, buildW0903, buildW0904, buildW0905, buildW0906, buildW0907, buildW0908, buildW0909 } from './w09';
+import { buildW0910 } from './w09-10';
+import { buildW0920 } from './w09-20';
+import { buildW0911, buildW0912, buildW0913, buildW0914, buildW0915, buildW0916, buildW0917, buildW0918, buildW0919 } from './w09c2';
 import { buildW0312, buildW0313, buildW0314, buildW0316, buildW0317, buildW0318 } from './generated/w03';
 import { buildTraining, TRAINING_ID } from './training';
 import { placeLice } from './lice';
@@ -78,7 +82,8 @@ import type { WeatherId } from '../weather';
 export type LevelInfo = {
   id: string;
   name: string;
-  /** Monde : 1 forêt, 2 grottes de cristal, 3 village perché, 4 îles-nuages, 5 marais lunaire, 6 dunes chantantes. */
+  /** Monde : 1 forêt, 2 grottes de cristal, 3 village perché, 4 îles-nuages, 5 marais lunaire, 6 dunes chantantes,
+   *  7 cimes de givre, 8 lagune des coraux, 9 forges endormies. */
   world: number;
   /** Emplacement sur la carte de son chapitre : 1 à 10. */
   slot: number;
@@ -108,6 +113,9 @@ export type LevelInfo = {
   /** Bulle d'air (débloquée en W08-04) : l'onde de la lanterne enferme le panda dans une bulle qui flotte sur l'eau
    *  quelques secondes ; il traverse une nappe d'eau trop large pour un saut, ou monte avec la marée. */
   bubble?: boolean;
+  /** Cœur de braise (débloqué en W09-04) : l'onde de la lanterne devient une onde de chaleur rouge-orangé, qui rallume les
+   *  forges éteintes (relais) et réveille les geysers dont le jet de vapeur porte le panda. */
+  ember?: boolean;
   /** Consigne écrite au départ, tant que le panda n'a pas fait dix tuiles (ce que le niveau apporte de nouveau). */
   intro?: string;
   /**
@@ -404,6 +412,44 @@ const CHAIN: LevelInfo[] = [
     intro: 'Tout ce que la lagune t\'a appris, au crépuscule : une balise avant chaque épreuve' },
   { id: 'w08-20', name: 'L\'épave du crabe-ermite', world: 8, chapter: 2, slot: 10, build: buildW0820, packs: ['w08', 'mini8'], extra: ['bg_arena_w08'], guardian: true, bubble: true,
     intro: 'Quand il lève ses pinces, monte sur une corniche haute ; essoufflé, il ne fait plus mal : calme-le avec la lanterne' },
+  // Monde 9, les forges endormies (chapitre 1), au pied du volcan. Le cœur de braise de la lanterne est débloqué en W09-04.
+  { id: 'w09-01', name: 'Le pied du volcan', world: 9, slot: 1, build: buildW0901, packs: ['w09'], link: true, aurora: true,
+    intro: 'Saute sur l\'escargot de lave : il rentre dans sa coquille, qui te fait rebondir très haut' },
+  { id: 'w09-02', name: 'Les geysers', world: 9, slot: 2, build: buildW0902, packs: ['w09'], link: true, aurora: true,
+    intro: 'Saute dans le jet de vapeur du geyser : il te porte jusqu\'en haut des colonnes' },
+  { id: 'w09-03', name: 'Les roches tièdes', world: 9, slot: 3, build: buildW0903, packs: ['w09'], link: true, aurora: true,
+    intro: 'Les roches tièdes fondent sous ton poids : traverse-les sans t\'arrêter' },
+  { id: 'w09-04', name: 'Le cœur de braise', world: 9, slot: 4, build: buildW0904, packs: ['w09'], link: true, aurora: true, ember: true,
+    intro: 'Cœur de braise : la lanterne réveille désormais les geysers endormis et rallume les forges' },
+  { id: 'w09-05', name: 'Les coulées annoncées', world: 9, slot: 5, build: buildW0905, packs: ['w09'], link: true, aurora: true, ember: true,
+    intro: 'Le filet de lave s\'allonge avant que la coulée tombe : passe quand elle s\'est retirée' },
+  { id: 'w09-06', name: 'Les forges éteintes', world: 9, slot: 6, build: buildW0906, packs: ['w09'], link: true, aurora: true, ember: true,
+    intro: 'Rallume les forges avec la lanterne : elles mettent la grande dalle en marche' },
+  { id: 'w09-07', name: 'Les tapis de laiton', world: 9, slot: 7, build: buildW0907, packs: ['w09'], link: true, aurora: true, ember: true,
+    intro: 'Le tapis de laiton t\'emporte ; la grille siffle avant que la vapeur jaillisse' },
+  { id: 'w09-08', name: 'Les cheminées', world: 9, slot: 8, build: buildW0908, packs: ['w09'], link: true, aurora: true, ember: true,
+    intro: 'Les dalles de braise ne paraissent qu\'à la lumière : relance la lanterne de dalle en dalle' },
+  { id: 'w09-09', name: 'La grande enclume', world: 9, slot: 9, build: buildW0909, packs: ['w09'], link: true, aurora: true, ember: true,
+    everyChallenge: true,
+    intro: 'Tout ce que les forges t\'ont appris : une balise avant chaque épreuve' },
+  { id: 'w09-10', name: 'Le repos de Braséole', world: 9, slot: 10, build: buildW0910, packs: ['w09', 'boss9'], guardian: true, ember: true,
+    intro: 'Esquive ses gestes ; quand Braséole s\'allonge, épuisée, rallume une forge avec la lanterne' },
+  // Monde 9, chapitre 2 : les forges au crépuscule.
+  { id: 'w09-11', name: 'Les chaudrons du soir', world: 9, chapter: 2, slot: 1, build: buildW0911, packs: ['w09'], link: true, aurora: true, ember: true,
+    intro: 'Le chaudron sautillant bondit vers toi quand tu approches : écarte-toi, puis passe pendant qu\'il reprend son souffle' },
+  { id: 'w09-12', name: 'Les étincelles', world: 9, chapter: 2, slot: 2, build: buildW0912, packs: ['w09'], link: true, aurora: true, ember: true,
+    intro: 'L\'étincelle errante file d\'un bout à l\'autre de son couloir : baisse-toi quand elle passe' },
+  { id: 'w09-13', name: 'Les roches du couchant', world: 9, chapter: 2, slot: 3, build: buildW0913, packs: ['w09'], link: true, aurora: true, ember: true },
+  { id: 'w09-14', name: 'Les tapis du soir', world: 9, chapter: 2, slot: 4, build: buildW0914, packs: ['w09'], link: true, aurora: true, ember: true },
+  { id: 'w09-15', name: 'Les becs du crépuscule', world: 9, chapter: 2, slot: 5, build: buildW0915, packs: ['w09'], link: true, aurora: true, ember: true },
+  { id: 'w09-16', name: 'Les forges du soir', world: 9, chapter: 2, slot: 6, build: buildW0916, packs: ['w09'], link: true, aurora: true, ember: true },
+  { id: 'w09-17', name: 'Les cheminées du soir', world: 9, chapter: 2, slot: 7, build: buildW0917, packs: ['w09'], link: true, aurora: true, ember: true },
+  { id: 'w09-18', name: 'Les forges mêlées', world: 9, chapter: 2, slot: 8, build: buildW0918, packs: ['w09'], link: true, aurora: true, ember: true },
+  { id: 'w09-19', name: 'Le dernier soir des forges', world: 9, chapter: 2, slot: 9, build: buildW0919, packs: ['w09'], link: true, aurora: true, ember: true,
+    everyChallenge: true,
+    intro: 'Tout ce que les forges t\'ont appris, au crépuscule : une balise avant chaque épreuve' },
+  { id: 'w09-20', name: 'L\'enclume du golem', world: 9, chapter: 2, slot: 10, build: buildW0920, packs: ['w09', 'mini9'], extra: ['bg_arena_w09'], guardian: true, ember: true,
+    intro: 'Quand il lève les poings, monte sur une corniche haute ; essoufflé, il ne fait plus mal : calme-le avec la lanterne' },
 ];
 
 /** La chaîne des niveaux, balises espacées par une seule règle (`checkpoints.ts`). */
@@ -423,7 +469,7 @@ export const WORLDS = [
   { n: 5, name: 'Marais lunaire', map: 'map_w05' },
   { n: 6, name: 'Dunes chantantes', map: 'map_w06' },
   { n: 7, name: 'Cimes de givre', map: 'map_w07' },
-  // Mondes 8 à 10 : leurs cartes (C14 à C16) sont prêtes, leurs niveaux pas encore.
+  // Monde 10 : sa carte (C16) est prête, ses niveaux pas encore.
   { n: 8, name: 'Lagune des coraux', map: 'map_w08' },
   { n: 9, name: 'Forges endormies', map: 'map_w09' },
   { n: 10, name: 'Sanctuaire des lanternes perdues', map: 'map_w10' },

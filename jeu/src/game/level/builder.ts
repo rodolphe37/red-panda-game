@@ -149,6 +149,14 @@ export class LevelBuilder {
           if (rnd() < 0.6) this.decor('lg_big', [0, 1, 2, 5, 0, 1][Math.floor(rnd() * 6)], c + rnd(), y, { layer: 'far', scale: 0.85 + rnd() * 0.3, flip: rnd() < 0.5 });
           else this.decor('lg_arch', [0, 1, 2, 3, 4, 5][Math.floor(rnd() * 6)], c + rnd(), y, { layer: 'far', scale: 0.85 + rnd() * 0.25, flip: rnd() < 0.5 });
           nextTree = c + 7 + rnd() * 6;
+        } else if (this.theme === 'forge') {
+          if (relays.some(e => Math.abs(e.x - (c + 0.5) * TILE) < 3 * TILE)) continue;
+          // Forges endormies : four à cheminée, roue de laiton, souche de basalte, arbre calciné ; ou les forges bâties
+          // (arche et pilier de basalte, cheminée, soufflet, entrée de mine, coude de tuyau). Jamais le tas de pierres ni
+          // le chaudron renversé, trop bas pour le fond. Pas de four derrière une forge à rallumer (ils se confondraient).
+          if (rnd() < 0.6) this.decor('fo_big', [0, 1, 4, 5, 1, 4][Math.floor(rnd() * 6)], c + rnd(), y, { layer: 'far', scale: 0.85 + rnd() * 0.3, flip: rnd() < 0.5 });
+          else this.decor('fo_arch', [0, 1, 2, 3, 4, 5][Math.floor(rnd() * 6)], c + rnd(), y, { layer: 'far', scale: 0.85 + rnd() * 0.25, flip: rnd() < 0.5 });
+          nextTree = c + 7 + rnd() * 6;
         } else if (this.theme === 'village') {
           this.decor('vg_house', Math.floor(rnd() * 5), c + rnd(), y, { layer: 'far', scale: 0.9 + rnd() * 0.25, flip: rnd() < 0.5 });
           nextTree = c + 9 + rnd() * 6;
@@ -202,6 +210,13 @@ export class LevelBuilder {
             const ahead = front && (frame === 2 || frame === 3);
             if (k < 0.1 && wide) this.add('decor', x, y, { sheet: 'lg_big', frame: rnd() < 0.5 ? 2 : 4, layer: 'back', scale: 0.5 + rnd() * 0.2, flip: rnd() < 0.5 });
             else if (frame === 6 || frame === 7 ? wide : true) this.add('decor', x, y, { sheet: 'lg_item', frame, layer: ahead ? 'front' : 'back', scale: (ahead ? 0.85 : 0.9) + rnd() * 0.3, flip: rnd() < 0.5 });
+          } else if (this.theme === 'forge') {
+            // Cailloux de basalte, tenailles, marteau, seau de cendre, chaîne, lingots, petit cône fumant, roue dentée,
+            // enclume ; parfois le tas de pierres ou le chaudron renversé ; un peu de cailloux devant.
+            const frame = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 0, 1][Math.floor(rnd() * 12)];
+            const ahead = front && (frame === 0 || frame === 1);
+            if (k < 0.1 && wide) this.add('decor', x, y, { sheet: 'fo_big', frame: rnd() < 0.5 ? 2 : 3, layer: 'back', scale: 0.5 + rnd() * 0.2, flip: rnd() < 0.5 });
+            else if (frame === 7 || frame === 9 ? wide : true) this.add('decor', x, y, { sheet: 'fo_item', frame, layer: ahead ? 'front' : 'back', scale: (ahead ? 0.85 : 0.9) + rnd() * 0.3, flip: rnd() < 0.5 });
           } else if (this.theme === 'village') {
             // Enseigne, établi, tonneau : peu d'objets, le plancher reste dégagé.
             if (k < 0.5) this.add('decor', x, y, { sheet: 'vg_item', frame: [3, 5, 6, 6][Math.floor(rnd() * 4)], layer: 'back', scale: 0.9 + rnd() * 0.25, flip: rnd() < 0.5 });

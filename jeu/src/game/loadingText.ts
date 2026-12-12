@@ -45,6 +45,11 @@ const WORLD: Record<number, WorldText> = {
     build: 'Le sable se dépose entre les coraux, la marée se retire et les coquillages s’ouvrent…',
     music: 'Les vagues de la lagune s’accordent…', guardian: 'Corallène', mini: 'le crabe-ermite géant',
   },
+  9: {
+    title: 'Les forges s’éveillent au pied du volcan…', dusk: 'Le couchant rougit les forges endormies…',
+    build: 'Les colonnes de basalte se dressent, la braise rougeoie sous la cendre…',
+    music: 'Les enclumes des forges s’accordent…', guardian: 'Braséole', mini: 'le golem de lave froide',
+  },
 };
 
 export type EntryTexts = { title: string; level: string; images: string; build: string; music: string; ready: string };

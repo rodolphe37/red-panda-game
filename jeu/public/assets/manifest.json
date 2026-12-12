@@ -3717,6 +3717,414 @@
       "pack": "mini8",
       "fps": 4,
       "loop": false
+    },
+    "lavasnail": {
+      "file": "assets/characters/enemies/lavasnail.webp",
+      "frameWidth": 220,
+      "frameHeight": 160,
+      "frames": 4,
+      "pack": "w09",
+      "fps": 8,
+      "loop": false
+    },
+    "lavasnail_move": {
+      "file": "assets/characters/enemies/lavasnail_move.webp",
+      "frameWidth": 220,
+      "frameHeight": 160,
+      "frames": 6,
+      "pack": "w09",
+      "fps": 6,
+      "loop": true
+    },
+    "lavasnail_idle": {
+      "file": "assets/characters/enemies/lavasnail_idle.webp",
+      "frameWidth": 220,
+      "frameHeight": 160,
+      "frames": 4,
+      "pack": "w09",
+      "fps": 6,
+      "loop": true
+    },
+    "soot_idle": {
+      "file": "assets/characters/enemies/soot_idle.webp",
+      "frameWidth": 240,
+      "frameHeight": 210,
+      "frames": 4,
+      "pack": "w09",
+      "fps": 6,
+      "loop": true
+    },
+    "soot_shelter": {
+      "file": "assets/characters/enemies/soot_shelter.webp",
+      "frameWidth": 240,
+      "frameHeight": 210,
+      "frames": 4,
+      "pack": "w09",
+      "fps": 8,
+      "loop": false
+    },
+    "soot_move": {
+      "file": "assets/characters/enemies/soot_move.webp",
+      "frameWidth": 240,
+      "frameHeight": 210,
+      "frames": 6,
+      "pack": "w09",
+      "fps": 10,
+      "loop": true
+    },
+    "hammer_idle": {
+      "file": "assets/characters/enemies/hammer_idle.webp",
+      "frameWidth": 300,
+      "frameHeight": 280,
+      "frames": 4,
+      "pack": "w09",
+      "fps": 6,
+      "loop": true
+    },
+    "hammer_shelter": {
+      "file": "assets/characters/enemies/hammer_shelter.webp",
+      "frameWidth": 300,
+      "frameHeight": 280,
+      "frames": 4,
+      "pack": "w09",
+      "fps": 8,
+      "loop": false
+    },
+    "hammer_move": {
+      "file": "assets/characters/enemies/hammer_move.webp",
+      "frameWidth": 300,
+      "frameHeight": 280,
+      "frames": 6,
+      "pack": "w09",
+      "fps": 10,
+      "loop": true
+    },
+    "ant_idle": {
+      "file": "assets/characters/enemies/ant_idle.webp",
+      "frameWidth": 300,
+      "frameHeight": 225,
+      "frames": 4,
+      "pack": "w09",
+      "fps": 6,
+      "loop": true
+    },
+    "ant_shelter": {
+      "file": "assets/characters/enemies/ant_shelter.webp",
+      "frameWidth": 300,
+      "frameHeight": 225,
+      "frames": 4,
+      "pack": "w09",
+      "fps": 8,
+      "loop": false
+    },
+    "ant_move": {
+      "file": "assets/characters/enemies/ant_move.webp",
+      "frameWidth": 300,
+      "frameHeight": 225,
+      "frames": 6,
+      "pack": "w09",
+      "fps": 10,
+      "loop": true
+    },
+    "cauldron_idle": {
+      "file": "assets/characters/enemies/cauldron_idle.webp",
+      "frameWidth": 200,
+      "frameHeight": 176,
+      "frames": 4,
+      "pack": "w09",
+      "fps": 6,
+      "loop": true
+    },
+    "cauldron_hop": {
+      "file": "assets/characters/enemies/cauldron_hop.webp",
+      "frameWidth": 200,
+      "frameHeight": 176,
+      "frames": 4,
+      "pack": "w09",
+      "fps": 10,
+      "loop": false
+    },
+    "cauldron_shelter": {
+      "file": "assets/characters/enemies/cauldron_shelter.webp",
+      "frameWidth": 200,
+      "frameHeight": 176,
+      "frames": 4,
+      "pack": "w09",
+      "fps": 8,
+      "loop": false
+    },
+    "spark_idle": {
+      "file": "assets/characters/enemies/spark_idle.webp",
+      "frameWidth": 200,
+      "frameHeight": 170,
+      "frames": 4,
+      "pack": "w09",
+      "fps": 6,
+      "loop": true
+    },
+    "spark_shelter": {
+      "file": "assets/characters/enemies/spark_shelter.webp",
+      "frameWidth": 200,
+      "frameHeight": 170,
+      "frames": 4,
+      "pack": "w09",
+      "fps": 8,
+      "loop": false
+    },
+    "spark_move": {
+      "file": "assets/characters/enemies/spark_move.webp",
+      "frameWidth": 200,
+      "frameHeight": 170,
+      "frames": 6,
+      "pack": "w09",
+      "fps": 10,
+      "loop": true
+    },
+    "fo_big": {
+      "file": "assets/worlds/w09/big.webp",
+      "frameWidth": 480,
+      "frameHeight": 560,
+      "frames": 6,
+      "pack": "w09"
+    },
+    "fo_item": {
+      "file": "assets/worlds/w09/item.webp",
+      "frameWidth": 320,
+      "frameHeight": 320,
+      "frames": 10,
+      "pack": "w09"
+    },
+    "fo_arch": {
+      "file": "assets/worlds/w09/arch.webp",
+      "frameWidth": 360,
+      "frameHeight": 310,
+      "frames": 6,
+      "pack": "w09"
+    },
+    "fo_plat": {
+      "file": "assets/worlds/w09/plat.webp",
+      "frameWidth": 268,
+      "frameHeight": 112,
+      "frames": 3,
+      "pack": "w09"
+    },
+    "fo_fg": {
+      "file": "assets/worlds/w09/fg.webp",
+      "frameWidth": 500,
+      "frameHeight": 450,
+      "frames": 5,
+      "pack": "w09"
+    },
+    "fo_geyser": {
+      "file": "assets/worlds/w09/geyser.webp",
+      "frameWidth": 150,
+      "frameHeight": 198,
+      "frames": 4,
+      "pack": "w09",
+      "fps": 8,
+      "loop": false
+    },
+    "fo_rock": {
+      "file": "assets/worlds/w09/rock.webp",
+      "frameWidth": 209,
+      "frameHeight": 115,
+      "frames": 4,
+      "pack": "w09"
+    },
+    "fo_valve": {
+      "file": "assets/worlds/w09/valve.webp",
+      "frameWidth": 180,
+      "frameHeight": 165,
+      "frames": 4,
+      "pack": "w09"
+    },
+    "fo_forge": {
+      "file": "assets/worlds/w09/forge.webp",
+      "frameWidth": 256,
+      "frameHeight": 269,
+      "frames": 3,
+      "pack": "w09"
+    },
+    "fo_spout": {
+      "file": "assets/worlds/w09/spout.webp",
+      "frameWidth": 141,
+      "frameHeight": 132,
+      "frames": 4,
+      "pack": "w09"
+    },
+    "fo_grate": {
+      "file": "assets/worlds/w09/grate.webp",
+      "frameWidth": 141,
+      "frameHeight": 150,
+      "frames": 3,
+      "pack": "w09"
+    },
+    "fo_secret": {
+      "file": "assets/worlds/w09/secret.webp",
+      "frameWidth": 208,
+      "frameHeight": 208,
+      "frames": 3,
+      "pack": "w09"
+    },
+    "fo_breakable": {
+      "file": "assets/worlds/w09/breakable.webp",
+      "frameWidth": 224,
+      "frameHeight": 208,
+      "frames": 9,
+      "pack": "w09"
+    },
+    "fo_lumi_on": {
+      "file": "assets/worlds/w09/lumi_on.webp",
+      "frameWidth": 320,
+      "frameHeight": 160,
+      "frames": 6,
+      "pack": "w09",
+      "fps": 12,
+      "loop": false
+    },
+    "fo_lumi_off": {
+      "file": "assets/worlds/w09/lumi_off.webp",
+      "frameWidth": 320,
+      "frameHeight": 160,
+      "frames": 4,
+      "pack": "w09",
+      "fps": 10,
+      "loop": false
+    },
+    "fx_ember": {
+      "file": "assets/worlds/w09/ember.webp",
+      "frameWidth": 134,
+      "frameHeight": 90,
+      "frames": 6,
+      "pack": "w09",
+      "fps": 14,
+      "loop": false
+    },
+    "fx_emberwave": {
+      "file": "assets/worlds/w09/emberwave.webp",
+      "frameWidth": 134,
+      "frameHeight": 150,
+      "frames": 6,
+      "pack": "w09",
+      "fps": 14,
+      "loop": false
+    },
+    "bras_idle": {
+      "file": "assets/characters/guardians/bras_idle.webp",
+      "frameWidth": 560,
+      "frameHeight": 360,
+      "frames": 6,
+      "pack": "boss9",
+      "fps": 6,
+      "loop": true
+    },
+    "bras_walk": {
+      "file": "assets/characters/guardians/bras_walk.webp",
+      "frameWidth": 560,
+      "frameHeight": 360,
+      "frames": 8,
+      "pack": "boss9",
+      "fps": 10,
+      "loop": true
+    },
+    "bras_warn": {
+      "file": "assets/characters/guardians/bras_warn.webp",
+      "frameWidth": 560,
+      "frameHeight": 360,
+      "frames": 4,
+      "pack": "boss9",
+      "fps": 6,
+      "loop": false
+    },
+    "bras_tail": {
+      "file": "assets/characters/guardians/bras_tail.webp",
+      "frameWidth": 560,
+      "frameHeight": 360,
+      "frames": 6,
+      "pack": "boss9",
+      "fps": 9,
+      "loop": false
+    },
+    "bras_spit": {
+      "file": "assets/characters/guardians/bras_spit.webp",
+      "frameWidth": 560,
+      "frameHeight": 360,
+      "frames": 6,
+      "pack": "boss9",
+      "fps": 8,
+      "loop": false
+    },
+    "bras_crest": {
+      "file": "assets/characters/guardians/bras_crest.webp",
+      "frameWidth": 560,
+      "frameHeight": 360,
+      "frames": 6,
+      "pack": "boss9",
+      "fps": 9,
+      "loop": false
+    },
+    "bras_recover": {
+      "file": "assets/characters/guardians/bras_recover.webp",
+      "frameWidth": 560,
+      "frameHeight": 360,
+      "frames": 4,
+      "pack": "boss9",
+      "fps": 5,
+      "loop": false
+    },
+    "bras_appease": {
+      "file": "assets/characters/guardians/bras_appease.webp",
+      "frameWidth": 560,
+      "frameHeight": 360,
+      "frames": 6,
+      "pack": "boss9",
+      "fps": 5,
+      "loop": false
+    },
+    "mg25_idle": {
+      "file": "assets/characters/guardians/mg25_idle.webp",
+      "frameWidth": 600,
+      "frameHeight": 520,
+      "frames": 4,
+      "pack": "mini9",
+      "fps": 5,
+      "loop": true
+    },
+    "mg25_warn": {
+      "file": "assets/characters/guardians/mg25_warn.webp",
+      "frameWidth": 600,
+      "frameHeight": 520,
+      "frames": 4,
+      "pack": "mini9",
+      "fps": 7,
+      "loop": false
+    },
+    "mg25_slam": {
+      "file": "assets/characters/guardians/mg25_slam.webp",
+      "frameWidth": 600,
+      "frameHeight": 520,
+      "frames": 3,
+      "pack": "mini9",
+      "fps": 8,
+      "loop": false
+    },
+    "mg25_walk": {
+      "file": "assets/characters/guardians/mg25_walk.webp",
+      "frameWidth": 600,
+      "frameHeight": 520,
+      "frames": 3,
+      "pack": "mini9",
+      "fps": 9,
+      "loop": true
+    },
+    "mg25_appease": {
+      "file": "assets/characters/guardians/mg25_appease.webp",
+      "frameWidth": 600,
+      "frameHeight": 520,
+      "frames": 4,
+      "pack": "mini9",
+      "fps": 4,
+      "loop": false
     }
   },
   "images": {
@@ -4842,6 +5250,180 @@
       "width": 386,
       "height": 420,
       "pack": "dom"
+    },
+    "fo_ground_top": {
+      "file": "assets/worlds/w09/ground_top.webp",
+      "width": 157,
+      "height": 96,
+      "pack": "w09"
+    },
+    "fo_ground_fill": {
+      "file": "assets/worlds/w09/ground_fill.webp",
+      "width": 211,
+      "height": 192,
+      "pack": "w09"
+    },
+    "fo_ground_cap_l": {
+      "file": "assets/worlds/w09/ground_cap_l.webp",
+      "width": 96,
+      "height": 132,
+      "pack": "w09"
+    },
+    "fo_ground_cap_r": {
+      "file": "assets/worlds/w09/ground_cap_r.webp",
+      "width": 96,
+      "height": 132,
+      "pack": "w09"
+    },
+    "fo_ground_side_l": {
+      "file": "assets/worlds/w09/ground_side_l.webp",
+      "width": 48,
+      "height": 144,
+      "pack": "w09"
+    },
+    "fo_ground_side_r": {
+      "file": "assets/worlds/w09/ground_side_r.webp",
+      "width": 48,
+      "height": 144,
+      "pack": "w09"
+    },
+    "fo_ground_under": {
+      "file": "assets/worlds/w09/ground_under.webp",
+      "width": 69,
+      "height": 30,
+      "pack": "w09"
+    },
+    "fo_plank_mid": {
+      "file": "assets/worlds/w09/plank_mid.webp",
+      "width": 91,
+      "height": 44,
+      "pack": "w09"
+    },
+    "fo_plank_l": {
+      "file": "assets/worlds/w09/plank_l.webp",
+      "width": 44,
+      "height": 44,
+      "pack": "w09"
+    },
+    "fo_plank_r": {
+      "file": "assets/worlds/w09/plank_r.webp",
+      "width": 44,
+      "height": 44,
+      "pack": "w09"
+    },
+    "fo_lava_top": {
+      "file": "assets/worlds/w09/lava_top.webp",
+      "width": 206,
+      "height": 44,
+      "pack": "w09"
+    },
+    "fo_lava_body": {
+      "file": "assets/worlds/w09/lava_body.webp",
+      "width": 209,
+      "height": 64,
+      "pack": "w09"
+    },
+    "fo_belt_l": {
+      "file": "assets/worlds/w09/belt_l.webp",
+      "width": 49,
+      "height": 60,
+      "pack": "w09"
+    },
+    "fo_belt_mid": {
+      "file": "assets/worlds/w09/belt_mid.webp",
+      "width": 103,
+      "height": 60,
+      "pack": "w09"
+    },
+    "fo_belt_r": {
+      "file": "assets/worlds/w09/belt_r.webp",
+      "width": 49,
+      "height": 60,
+      "pack": "w09"
+    },
+    "fo_ram": {
+      "file": "assets/worlds/w09/ram.webp",
+      "width": 106,
+      "height": 47,
+      "pack": "w09"
+    },
+    "fo_flow": {
+      "file": "assets/worlds/w09/flow.webp",
+      "width": 112,
+      "height": 28,
+      "pack": "w09"
+    },
+    "fo_portal_frame": {
+      "file": "assets/worlds/w09/portal_frame.webp",
+      "width": 360,
+      "height": 360,
+      "pack": "w09"
+    },
+    "fo_bg_sky": {
+      "file": "assets/worlds/w09/bg_sky.webp",
+      "width": 1631,
+      "height": 1080,
+      "pack": "w09"
+    },
+    "fo_bg_far": {
+      "file": "assets/worlds/w09/bg_far.webp",
+      "width": 1688,
+      "height": 1080,
+      "pack": "w09"
+    },
+    "fo_bg_midfar": {
+      "file": "assets/worlds/w09/bg_midfar.webp",
+      "width": 1688,
+      "height": 1080,
+      "pack": "w09"
+    },
+    "fo_bg_midnear": {
+      "file": "assets/worlds/w09/bg_midnear.webp",
+      "width": 1688,
+      "height": 1080,
+      "pack": "w09"
+    },
+    "bras_portrait": {
+      "file": "assets/shared/ui/bras_portrait.webp",
+      "width": 476,
+      "height": 420,
+      "pack": "dom"
+    },
+    "mg25_portrait": {
+      "file": "assets/shared/ui/mg25_portrait.webp",
+      "width": 427,
+      "height": 420,
+      "pack": "dom"
+    },
+    "bg_arena_w09": {
+      "file": "assets/worlds/w09/bg_arena.webp",
+      "width": 1919,
+      "height": 1080,
+      "pack": "boss9"
+    },
+    "fo_mist": {
+      "file": "assets/worlds/w09/mist.webp",
+      "width": 1759,
+      "height": 150,
+      "pack": "w09"
+    },
+    "fo_flow_tip": {
+      "file": "assets/worlds/w09/flow_tip.webp",
+      "width": 53,
+      "height": 35,
+      "pack": "w09"
+    },
+    "fo_crust": {
+      "file": "assets/worlds/w09/crust.webp",
+      "width": 101,
+      "height": 72,
+      "pack": "w09"
+    },
+    "fo_crust_tip": {
+      "file": "assets/worlds/w09/crust_tip.webp",
+      "width": 53,
+      "height": 23,
+      "pack": "w09"
     }
   }
 }

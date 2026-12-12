@@ -33,7 +33,8 @@ export const DEFAULT_TUNING = {
   hurtKnockY: 220,
   invulnerability: 1.2,
   // Lotus par niveau : chaque lotus a 3 pétales ; le dernier perdu, le niveau recommence (pas en mode assisté).
-  lives: 5,
+  // 2 depuis la 0.80.0 (décision du 12 déc. 2026 : 2 en Normal ; 3 en Facile et 1 en Difficile, prévus avec la difficulté).
+  lives: 2,
   // Options du prototype
   // Plané ouvert dès le premier niveau (décision du 8 déc. 2026) ; le guide le prévoyait au niveau 6.
   glideUnlocked: true,

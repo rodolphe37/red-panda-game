@@ -4,6 +4,8 @@
 // sol, puis traverse l'arène d'un mur à l'autre. On l'esquive sur les corniches hautes, où ni la vague ni lui ne montent
 // (resté au sol, on saute la vague, mais pas le crabe). Au bout de sa série, il s'essouffle contre le mur, les yeux
 // mi-clos : c'est le moment de s'approcher et de le calmer avec la lanterne. Deux fois, et il sourit, apaisé.
+// Le golem de lave froide (MG25), mini-gardien du chapitre 2 des forges, fait de même (`GOLEM`) : il lève les poings,
+// frappe le sol (une onde de roche court au ras du sol), puis traverse l'arène de son pas lourd.
 import * as Phaser from 'phaser';
 import { sfx } from '../audio';
 import { RS } from '../assets';
@@ -17,9 +19,6 @@ import type { FightHost } from './SylvandreFight';
  *  bouquetin de glace : deux fois et demie la taille du panda. Case des planches : 600 × 520, pieds à 512. */
 const SCALE = 0.5;
 const FOOT = 512 / 520;
-/** Boîte qui blesse : le corps, les pinces et la coque, sans le mât (plus basse que les corniches de l'arène, à 128 u
- *  du sol). */
-const HALF = 50, TALL = 84;
 /** Traversée : vitesse (u/s) à la première phase, en plus à chaque apaisement. Il marche : moins vite que la charge du
  *  bouquetin. */
 const WALK_SPEED = 210, WALK_MORE = 40;
@@ -27,6 +26,40 @@ const WALK_SPEED = 210, WALK_MORE = 40;
 const WAVE_SPEED = 300, WAVE_H = 24, WAVE_HALF = 15;
 /** Frappe : les pinces touchent le sable SLAM_HIT s après le début du geste ; il se met en marche SLAM_TIME s après. */
 const SLAM_HIT = 0.22, SLAM_TIME = 0.6;
+
+/** Ce qui change d'un mini-gardien à l'autre : ses images, sa boîte, ses consignes, la couleur de sa vague. */
+export type CrossLook = {
+  /** Animations : attente, avertissement, frappe, marche, essoufflé, apaisement ; image du choc contre le mur et du coup
+   *  de lanterne ([planche, image]). */
+  idle: string; warn: string; slam: string; walk: string; tired: string; appease: string;
+  crash: [string, number]; hit: [string, number];
+  half: number; tall: number;
+  /** Consignes : la frappe et la traversée, la vague. */
+  hintWalk: string; hintWave: string;
+  /** Teinte de l'avertissement, couleurs de la vague (dessous, corps, contour, crête, embruns). */
+  warnTint: number; wave: [number, number, number, number, number];
+  /** Son de la vague au moment de la frappe. */
+  waveSound: 'splash' | 'crack';
+};
+
+/** Crabe-ermite géant (MG22) : boîte du corps, des pinces et de la coque, sans le mât. */
+const HERMIT: CrossLook = {
+  idle: 'mg22_idle', warn: 'mg22_warn', slam: 'mg22_slam', walk: 'mg22_walk', tired: 'mg22_tired', appease: 'mg22_appease',
+  crash: ['mg22_act', 1], hit: ['mg22_appease', 1], half: 50, tall: 84,
+  hintWalk: 'Le crabe-ermite va frapper le sable, puis traverser : monte sur une corniche haute',
+  hintWave: 'Saute par-dessus la vague de sable',
+  warnTint: 0xc8fff4, wave: [0xa8743e, 0xe8c48c, 0x8a5a2c, 0x4fd0c8, 0xffffff], waveSound: 'splash',
+};
+
+/** Golem de lave froide (MG25) : ~115 u de haut (sous les corniches à 128 u), boîte de son corps de basalte ; sa vague est
+ *  une onde de roche aux fissures de braise. */
+export const GOLEM: CrossLook = {
+  idle: 'mg25_idle', warn: 'mg25_warn', slam: 'mg25_slam', walk: 'mg25_walk', tired: 'mg25_tired', appease: 'mg25_appease',
+  crash: ['mg25_slam', 2], hit: ['mg25_appease', 1], half: 40, tall: 100,
+  hintWalk: 'Le golem va frapper le sol, puis traverser : monte sur une corniche haute',
+  hintWave: 'Saute par-dessus l\'onde de roche',
+  warnTint: 0xffd2a8, wave: [0x3a2c28, 0x6a524a, 0x261a18, 0xff7a32, 0xffd890], waveSound: 'crack',
+};
 
 type State = 'intro' | 'pause' | 'warn' | 'slam' | 'walk' | 'crash' | 'recover' | 'hit' | 'rise' | 'appease' | 'calm';
 type Wave = { x: number; prevX: number; dir: number; passed: boolean };
@@ -60,16 +93,17 @@ export class HermitCrabFight {
   private sprite: Phaser.GameObjects.Sprite;
   private marker: Phaser.GameObjects.Graphics;
   private fxg: Phaser.GameObjects.Graphics;
+  private look: CrossLook;
 
-  constructor(scene: Phaser.Scene, level: LevelData, player: Player, host: FightHost) {
-    this.scene = scene; this.player = player; this.host = host;
+  constructor(scene: Phaser.Scene, level: LevelData, player: Player, host: FightHost, look: CrossLook = HERMIT) {
+    this.scene = scene; this.player = player; this.host = host; this.look = look;
     this.boss = level.boss!;
     this.width = level.cols * 48;
     this.x = this.prevX = this.boss.x;
     this.marker = scene.add.graphics().setDepth(2.3);
     this.fxg = scene.add.graphics().setDepth(2.6);
-    this.sprite = scene.add.sprite(this.x * RS, this.boss.groundY * RS, 'mg22_idle', 0).setOrigin(0.5, FOOT).setScale(SCALE).setDepth(2.5);
-    this.sprite.play('mg22_idle');
+    this.sprite = scene.add.sprite(this.x * RS, this.boss.groundY * RS, look.idle, 0).setOrigin(0.5, FOOT).setScale(SCALE).setDepth(2.5);
+    this.sprite.play(look.idle);
     this.walksLeft = PATTERNS[0];
     host.onProgress(0, this.total);
   }
@@ -79,9 +113,9 @@ export class HermitCrabFight {
   get hint(): string | null {
     if (this.state === 'recover') return 'Essoufflé, il ne fait plus mal : approche-toi et calme-le avec la lanterne';
     if ((this.state === 'warn' || this.state === 'slam' || this.state === 'walk') && this.dodged < 2) {
-      return 'Le crabe-ermite va frapper le sable, puis traverser : monte sur une corniche haute';
+      return this.look.hintWalk;
     }
-    if (this.waves.length && this.dodgedWaves < 2) return 'Saute par-dessus la vague de sable';
+    if (this.waves.length && this.dodgedWaves < 2) return this.look.hintWave;
     return null;
   }
 
@@ -91,16 +125,16 @@ export class HermitCrabFight {
   private go(state: State) {
     this.state = state;
     this.timer = 0;
-    const s = this.sprite;
+    const s = this.sprite, lk = this.look;
     switch (state) {
-      case 'intro': case 'pause': case 'rise': s.play('mg22_idle', true); break;
-      case 'warn': s.play('mg22_warn'); sfx('creak', { rate: 0.7, vol: 0.7 }); sfx('splash', { rate: 0.7, vol: 0.35 }); break;
-      case 'slam': s.play('mg22_slam'); this.struck = false; break;
-      case 'walk': s.play('mg22_walk'); sfx('swipe', { rate: 0.5 }); this.hurtThisWalk = false; this.passed = false; break;
-      case 'crash': s.anims.stop(); s.setTexture('mg22_act', 1); break;
-      case 'recover': s.play('mg22_tired'); sfx('creak', { rate: 0.55, vol: 0.7 }); break;
-      case 'hit': s.anims.stop(); s.setTexture('mg22_appease', 1); break;
-      case 'appease': s.play('mg22_appease'); sfx('appease', { rate: 0.85 }); break;
+      case 'intro': case 'pause': case 'rise': s.play(lk.idle, true); break;
+      case 'warn': s.play(lk.warn); sfx('creak', { rate: 0.7, vol: 0.7 }); sfx(lk.waveSound, { rate: 0.7, vol: 0.35 }); break;
+      case 'slam': s.play(lk.slam); this.struck = false; break;
+      case 'walk': s.play(lk.walk); sfx('swipe', { rate: 0.5 }); this.hurtThisWalk = false; this.passed = false; break;
+      case 'crash': s.anims.stop(); s.setTexture(lk.crash[0], lk.crash[1]); break;
+      case 'recover': s.play(lk.tired); sfx('creak', { rate: 0.55, vol: 0.7 }); break;
+      case 'hit': s.anims.stop(); s.setTexture(lk.hit[0], lk.hit[1]); break;
+      case 'appease': s.play(lk.appease); sfx('appease', { rate: 0.85 }); break;
       case 'calm': break;
     }
   }
@@ -134,10 +168,10 @@ export class HermitCrabFight {
           // Les pinces s'abattent : le sable tremble, une vague part devant lui vers le mur.
           this.struck = true;
           this.scene.cameras.main.shake(180, 0.005);
-          this.host.puff(this.x + this.facing * (HALF + 10), g, 10);
+          this.host.puff(this.x + this.facing * (this.look.half + 10), g, 10);
           sfx('land_heavy', { rate: 0.75 });
-          sfx('splash', { rate: 0.8, vol: 0.5 });
-          const from = this.x + this.facing * (HALF + 10);
+          sfx(this.look.waveSound, { rate: 0.8, vol: 0.5 });
+          const from = this.x + this.facing * (this.look.half + 10);
           this.waves.push({ x: from, prevX: from, dir: this.facing, passed: false });
         }
         if (this.timer >= SLAM_TIME * assisted) this.go('walk');
@@ -145,7 +179,7 @@ export class HermitCrabFight {
       case 'walk': {
         this.x += this.facing * this.speed * dt;
         // Esquivé : il est passé sous le panda (ou derrière lui) sans le toucher.
-        if (!this.passed && (this.x - p.centerX) * this.facing > HALF + p.w) {
+        if (!this.passed && (this.x - p.centerX) * this.facing > this.look.half + p.w) {
           this.passed = true;
           if (!this.hurtThisWalk && !p.invulnerable) this.dodged++;
         }
@@ -199,7 +233,7 @@ export class HermitCrabFight {
 
     // Debout, en frappe ou en marche, ses pinces et ses pattes blessent ; essoufflé, touché ou apaisé, il est inoffensif.
     if (this.state === 'intro' || this.state === 'pause' || this.state === 'warn' || this.state === 'slam' || this.state === 'walk') {
-      if (overlaps(p.x, p.y, p.w, p.h, this.x - HALF, g - TALL, HALF * 2, TALL) && p.hurt(this.x)) this.hurtThisWalk = true;
+      if (overlaps(p.x, p.y, p.w, p.h, this.x - this.look.half, g - this.look.tall, this.look.half * 2, this.look.tall) && p.hurt(this.x)) this.hurtThisWalk = true;
     }
   }
 
@@ -229,7 +263,7 @@ export class HermitCrabFight {
     // Dessiné tourné vers la droite.
     s.setFlipX(this.facing < 0).setPosition(x * RS, g * RS);
     if (this.state === 'hit') s.setTint(Math.floor(time * 12) % 2 ? 0xffe2c8 : 0xffffff);
-    else if (this.state === 'warn') s.setTint(Math.sin(time * 24) > 0 ? 0xffffff : 0xc8fff4);
+    else if (this.state === 'warn') s.setTint(Math.sin(time * 24) > 0 ? 0xffffff : this.look.warnTint);
     else s.clearTint();
     if (this.state === 'warn' || this.state === 'crash') s.x += Math.sin(time * 60) * 3;
 
@@ -240,30 +274,30 @@ export class HermitCrabFight {
     if (this.state === 'warn') {
       // Plus opaque que chez Corallène : ici la zone passe devant l'eau turquoise du fond, où un rouge léger vire au gris.
       const pulse = 0.46 + 0.14 * Math.sin(time * 14);
-      const x0 = this.x + this.facing * HALF, x1 = this.facing > 0 ? this.boss.maxX + HALF : this.boss.minX - HALF;
-      const zx = Math.min(x0, x1), zw = Math.abs(x1 - x0), h = TALL * 0.5;
+      const x0 = this.x + this.facing * this.look.half, x1 = this.facing > 0 ? this.boss.maxX + this.look.half : this.boss.minX - this.look.half;
+      const zx = Math.min(x0, x1), zw = Math.abs(x1 - x0), h = this.look.tall * 0.5;
       m.fillStyle(0xe8203c, pulse).fillRoundedRect(zx * RS, (g - h) * RS, zw * RS, h * RS, 14);
       m.lineStyle(5, 0xfff8f0, 0.95).strokeRoundedRect(zx * RS, (g - h) * RS, zw * RS, h * RS, 14);
     }
 
     // Vague de sable, à la taille de ce qui blesse (24 u de haut) : sable sombre soulevé, crête claire, écume turquoise et
     // embruns devant. Le sol est du même sable : le dessous plus foncé et la crête cernée la détachent.
-    const f = this.fxg, k = RS;
+    const f = this.fxg, k = RS, [under, body, rim, crest, spray] = this.look.wave;
     f.clear();
     for (const w of this.waves) {
       const wx = Phaser.Math.Linear(w.prevX, w.x, alpha) * RS, gy = g * RS, d = w.dir;
       const wob = Math.sin(time * 18 + w.x * 0.05) * 2 * k;
-      f.fillStyle(0xa8743e, 0.95).fillEllipse(wx - d * 4 * k, gy - 4 * k, 66 * k, 18 * k);
-      f.fillStyle(0xe8c48c, 1).fillEllipse(wx + d * 4 * k, gy - 11 * k, 42 * k, 22 * k + wob);
-      f.lineStyle(2 * k, 0x8a5a2c, 0.9).strokeEllipse(wx + d * 4 * k, gy - 11 * k, 42 * k, 22 * k + wob);
-      f.fillStyle(0x4fd0c8, 0.95).fillEllipse(wx + d * 10 * k, gy - 21 * k, 24 * k, 9 * k);
-      f.fillStyle(0xffffff, 0.95).fillCircle(wx + d * 18 * k, gy - 25 * k, 3 * k).fillCircle(wx + d * 24 * k, gy - 18 * k, 2.2 * k)
+      f.fillStyle(under, 0.95).fillEllipse(wx - d * 4 * k, gy - 4 * k, 66 * k, 18 * k);
+      f.fillStyle(body, 1).fillEllipse(wx + d * 4 * k, gy - 11 * k, 42 * k, 22 * k + wob);
+      f.lineStyle(2 * k, rim, 0.9).strokeEllipse(wx + d * 4 * k, gy - 11 * k, 42 * k, 22 * k + wob);
+      f.fillStyle(crest, 0.95).fillEllipse(wx + d * 10 * k, gy - 21 * k, 24 * k, 9 * k);
+      f.fillStyle(spray, 0.95).fillCircle(wx + d * 18 * k, gy - 25 * k, 3 * k).fillCircle(wx + d * 24 * k, gy - 18 * k, 2.2 * k)
         .fillCircle(wx + d * 12 * k, gy - 27 * k, 1.8 * k);
     }
   }
 
   debug(g: Phaser.GameObjects.Graphics) {
-    g.lineStyle(2, 0xff4466, 1).strokeRect((this.x - HALF) * RS, (this.ground - TALL) * RS, HALF * 2 * RS, TALL * RS);
+    g.lineStyle(2, 0xff4466, 1).strokeRect((this.x - this.look.half) * RS, (this.ground - this.look.tall) * RS, this.look.half * 2 * RS, this.look.tall * RS);
     for (const w of this.waves) g.strokeRect((w.x - WAVE_HALF) * RS, (this.ground - WAVE_H) * RS, WAVE_HALF * 2 * RS, WAVE_H * RS);
   }
 }

@@ -420,7 +420,8 @@ export const echo: Chunk = frame({
       s.pulse(3.4);
       s.jump(3.5, 6);
       if (o.frag) s.opt(() => s.jump(6, 6));
-      s.jump(6.4, 9.8);
+      // On repart du milieu de la dalle (64 u) : visé plus loin, un panda posé un peu avant s'arrêtait au bord et attendait.
+      s.jump(6.2, 9.8);
       s.go(13.5);
       return;
     }
