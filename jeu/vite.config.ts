@@ -95,7 +95,7 @@ export default defineConfig({
       // Le manifeste d'installation est écrit à la main : public/manifest.webmanifest.
       manifest: false,
       injectManifest: {
-        globPatterns: ['**/*.{js,css,html,svg,png,webp,json,m4a,webmanifest}'],
+        globPatterns: ['**/*.{js,css,html,svg,png,webp,json,m4a,webmanifest,woff2}'],
         // Les sources des sons ne servent qu'à la préparation.
         globIgnores: ['**/audio/sources.json'],
         maximumFileSizeToCacheInBytes: 6 * 1024 * 1024,

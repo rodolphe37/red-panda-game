@@ -20,6 +20,7 @@ import { readScreenProblem, subscribeScreen } from './ui/rotate';
 import { uiUrl } from './ui/util';
 import { TouchControls } from './ui/TouchControls';
 import { FullscreenButton } from './ui/Install';
+import { GameTitle } from './ui/GameTitle';
 import { TuningPanel } from './ui/TuningPanel';
 import { UpdateBanner } from './ui/UpdateBanner';
 import { WelcomeScreen } from './ui/WelcomeScreen';
@@ -118,7 +119,7 @@ export default function App() {
       className={shape ? 'loading full' : 'loading'}
       style={{ backgroundImage: `url(${uiUrl(shape === 'rotate' ? 'loading_9x16' : 'home_16x9')})` }}
     >{/* illustration A04 ; téléphone debout : A05 en hauteur, la même que le panneau « Tourne ton téléphone » qui suit */}
-      <h1 className="loading-title">Nima <small>&amp; the Lost Lanterns</small></h1>
+      <GameTitle className="loading-title" />
       <div className="loading-box">
         <div className="bar" role="progressbar" aria-label="Chargement" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(loading * 100)}>
           <span style={{ width: `${Math.round(loading * 100)}%` }} />

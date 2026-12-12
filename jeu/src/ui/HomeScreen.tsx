@@ -2,6 +2,7 @@ import { fullscreenForPlay } from '../game/fullscreen';
 import { introSeen } from '../game/save';
 import { hud } from '../game/store';
 import { useWelcomeOpen } from '../game/welcome';
+import { GameTitle } from './GameTitle';
 import { InstallBanner } from './Install';
 import { Sprite } from './Sprite';
 import { uiUrl } from './util';
@@ -13,7 +14,7 @@ export function HomeScreen() {
   return (
     <div className="home" style={{ backgroundImage: `url(${uiUrl('loading_16x9')})` }}>
       <div className="home-panel">
-        <h1 className="game-title">Nima <small>&amp; the Lost Lanterns</small></h1>
+        <GameTitle className="game-title" />
         <nav className="home-menu" aria-label="Menu principal">
           <button className="primary" autoFocus onClick={() => { fullscreenForPlay(); hud.set({ screen: introSeen() ? 'map' : 'intro' }); }}>Jouer</button>
           <button onClick={() => hud.set({ screen: 'intro' })}>Histoire</button>

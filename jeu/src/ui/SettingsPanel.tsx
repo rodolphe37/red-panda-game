@@ -3,6 +3,7 @@ import { fetchLatestVersion, forceUpdate, isNewer } from '../game/appUpdate';
 import { CAN_VIBRATE, setAudioSettings, sfx, useAudioSettings } from '../game/audio';
 import { resetSave, getSave } from '../game/save';
 import { computeStats } from '../game/stats';
+import { GameTitle } from './GameTitle';
 import { hud, useHud } from '../game/store';
 import { startTraining } from '../game/training';
 import { saveTuning, tuning } from '../game/tuning';
@@ -307,7 +308,7 @@ function AboutTab() {
         <div className="about">
           <img src="/pwa-192.png" alt="" width={56} height={56} draggable={false} />
           <div>
-            <b>Nima &amp; the Lost Lanterns</b>
+            <GameTitle as="div" className="about-title" />
             <span>version {__APP_VERSION__}</span>
             <span className={`about-status ${check.kind}`} role="status">
               {check.kind === 'checking' && 'Recherche d’une mise à jour…'}
