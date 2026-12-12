@@ -60,9 +60,9 @@ const ZOOM_REF_HEIGHT = 660;
 /** Course de la herse quand elle se lève, en unités de jeu : le passage fait deux tuiles de haut. */
 const GATE_LIFT = 84;
 /** Éclatillon : échelle d'affichage, durée, portée et hauteur de son bond. */
-const ECLAT_SCALE = 0.5, ECLAT_HOP_TIME = 0.72, ECLAT_HOP_SPEED = 165, ECLAT_HOP_HEIGHT = 62;
+const ECLAT_SCALE = 0.5, ECLAT_HOP_TIME = 0.62, ECLAT_HOP_SPEED = 192, ECLAT_HOP_HEIGHT = 62;
 /** Escargot de mousse : échelle, vitesse de reptation (u/s), durée à l'abri (s), hauteur de sa coquille fermée (u). */
-const SNAIL_SCALE = 0.5, SNAIL_SPEED = 22, SNAIL_HIDE = 4.5, SNAIL_SHELL = 30;
+const SNAIL_SCALE = 0.5, SNAIL_SPEED = 26, SNAIL_HIDE = 4.5, SNAIL_SHELL = 30;
 /** Images de l'escargot de mousse ou du cloporte-tonnelet (planche `louse` : 0 profil, 1 surpris, 2–3 il se roule,
  *  4 il regarde entre ses lattes, 5 tonneau fermé). Le tonneau fermé a la hauteur de la coquille (SNAIL_SHELL). */
 const SHELL_LOOK = {
@@ -588,7 +588,7 @@ type Bridge = { def: EntityDef; plat: Platform; sprite: Phaser.GameObjects.Image
 const PRISM_CHAIN = 340, PRISM_DELAY = 0.35, PRISM_FADE = 1.6;
 /** Cristal-pilon : pend sous le plafond, s'illumine CRUSH_WARN s, tombe, reste CRUSH_HOLD s, remonte. `drop` : descente actuelle (u). */
 type Crusher = { def: EntityDef; sprite: Phaser.GameObjects.Image; glow: Phaser.GameObjects.Image; rod: Phaser.GameObjects.Rectangle; t: number; drop: number; mode: 'up' | 'warn' | 'down' | 'hold' | 'rise' };
-const CRUSH_WARN = 0.65, CRUSH_HOLD = 0.5, CRUSH_FALL = 900, CRUSH_RISE = 130, CRUSH_LEN = 126, CRUSH_W = 40;
+const CRUSH_WARN = 0.6, CRUSH_HOLD = 0.5, CRUSH_FALL = 1050, CRUSH_RISE = 130, CRUSH_LEN = 126, CRUSH_W = 40;
 /** Relais de résonance : allumé pour de bon par la lanterne ; sa veine court jusqu'au prisme `def.target`, qui
  * s'éveille quand tous ses relais sont allumés. */
 type Relay = { def: EntityDef; sprite: Phaser.GameObjects.Sprite; vein: Phaser.GameObjects.Graphics; lit: boolean };
@@ -608,8 +608,9 @@ type Spike = {
   /** Stalactite qui se détache : accrochée, tremble, tombe, brisée. `trickle` : prochaine pluie de gravillons. */
   drop?: { mode: 'hang' | 'shake' | 'fall' | 'gone'; t: number; vy: number; trickle: number };
 };
-/** Stalactite qui se détache : tremblement avant la chute (s), panda « dessous » à moins de DROP_NEAR u. */
-const DROP_SHAKE = 0.65, DROP_NEAR = 40;
+/** Stalactite qui se détache : tremblement avant la chute (s), panda « dessous » à moins de DROP_NEAR u, chute à
+ *  DROP_GRAVITY fois la gravité du panda (et autant de fois sa vitesse terminale). */
+const DROP_SHAKE = 0.5, DROP_NEAR = 56, DROP_GRAVITY = 1.5;
 /**
  * Dessin de la stalactite qui tombe (P09) : échelle pour une pointe d'échelle 1, part du morceau de plafond prise dans
  * la roche (px), et hauteur du morceau de plafond au-dessus de la pointe (px de la planche).
@@ -617,30 +618,40 @@ const DROP_SHAKE = 0.65, DROP_NEAR = 40;
 const STAL_SCALE = 0.55, STAL_EMBED = 10, STAL_TIP_TOP = 39;
 /** Ennemis des grottes (tri du 9 décembre) : échelle d'affichage, puis réglages de chaque espèce (u, u/s, s). */
 const FOE_SCALE = 0.5;
+/**
+ * Allure des ennemis relevée le 12 déc. (demandé par le joueur : ils étaient faciles à passer) : environ 20 % plus vifs,
+ * avertissements raccourcis sans descendre sous 0,6 s (guide § 8.3). Roncebulle (RB_) et branchotin (BR_) : marche,
+ * avertissement, charge (s, u/s), repos et attente avant de revoir le panda ; éclatillon : avertissement, repos, attente ;
+ * crabe : repos après son coup de pince.
+ */
+const RB_SPEED = 74, RB_WARN = 0.6;
+const BR_SPEED = 48, BR_WARN = 0.6, BR_DASH = 0.95, BR_DASH_SPEED = 180, BR_REST = 0.7, BR_COOL = 1;
+const ECLAT_WARN = 0.6, ECLAT_REST = 0.5, ECLAT_COOL = 0.8;
+const CRAB_REST = 0.7;
 /** Crabe-géode : il marche de côté ; en voyant le panda il se fige (avertissement), puis donne un coup de pince en se jetant de côté. */
-const CRAB_SPEED = 26, CRAB_SEE = 150, CRAB_WARN = 0.7, CRAB_LUNGE = 0.42, CRAB_LUNGE_SPEED = 200;
+const CRAB_SPEED = 31, CRAB_SEE = 150, CRAB_WARN = 0.6, CRAB_LUNGE = 0.36, CRAB_LUNGE_SPEED = 234;
 /** Anémone claqueuse (lagune) : temps qu'elle reste fermée en bouton (s), demi-largeur de sa prise quand elle se referme (u). */
 const ANEMONE_SHUT = 1.3, ANEMONE_REACH = 30;
 /** Luciole d'ombre : elle attend à un bout de son couloir, s'assombrit (avertissement), puis le traverse d'un trait.
  *  Elle vole à SHADE_FLY u du sol : accroupi ou en roulade, le panda passe dessous. Elle réagit dès que le panda est à
  *  SHADE_SEE u de son couloir : posée au bout le plus proche, elle a fini son avertissement et s'est envolée vers
- *  l'autre bout avant qu'il n'arrive sur elle. */
-const SHADE_FLY = 32, SHADE_WARN = 0.75, SHADE_SPEED = 250, SHADE_SEE = 110;
+ *  l'autre bout avant qu'il n'arrive sur elle (SHADE_SEE ≥ SHADE_WARN × vitesse du panda, avec une marge). */
+const SHADE_FLY = 32, SHADE_WARN = 0.65, SHADE_SPEED = 290, SHADE_SEE = 150;
 /** Toupie de quartz : elle va et vient sans arrêt sur son trajet balisé, avec une pause à chaque bout. */
-const TOP_SPEED = 72, TOP_PAUSE = 0.55;
+const TOP_SPEED = 86, TOP_PAUSE = 0.45;
 /**
  * Limace-cristal (EN43, chapitre 2) : elle rampe SLUG_CRAWL s sans s'occuper du panda, se ramasse SLUG_WARN s
  * (avertissement), s'étire d'un coup droit devant elle (SLUG_LUNGE s à SLUG_LUNGE_SPEED, environ 60 u), souffle, et
  * recommence. Endormie par la lanterne SLUG_HIDE s, son dos de gelée (SLUG_TOP u de haut) fait rebondir comme la
  * coquille de l'escargot.
  */
-const SLUG_SPEED = 20, SLUG_CRAWL = 1.5, SLUG_WARN = 0.7, SLUG_LUNGE = 0.32, SLUG_LUNGE_SPEED = 190, SLUG_REST = 0.5, SLUG_HIDE = 4.5, SLUG_TOP = 24;
+const SLUG_SPEED = 24, SLUG_CRAWL = 1.3, SLUG_WARN = 0.6, SLUG_LUNGE = 0.27, SLUG_LUNGE_SPEED = 225, SLUG_REST = 0.45, SLUG_HIDE = 4.5, SLUG_TOP = 24;
 /**
  * Taupe de géode (EN44, chapitre 2) : sous le sol, seuls ses cristaux dépassent ; elle suit le panda à MOLE_SPEED,
  * moins vite que lui. Arrivée sous lui, elle s'arrête : le monticule tremble MOLE_WARN s (avertissement), puis elle
  * surgit et reste dressée MOLE_UP s : elle ne blesse que dehors. Elle replonge (MOLE_DIG s) et attend MOLE_COOL s.
  */
-const MOLE_SPEED = 120, MOLE_WARN = 0.75, MOLE_UP = 1.2, MOLE_DIG = 0.35, MOLE_COOL = 0.9;
+const MOLE_SPEED = 140, MOLE_WARN = 0.65, MOLE_UP = 1.2, MOLE_DIG = 0.3, MOLE_COOL = 0.8;
 /** Lueur des profondeurs : part du dessin hors de la vase sous le sol (son lumignon), pendant l'avertissement (ses yeux) ;
  *  vitesse à laquelle elle sort ou replonge (part par seconde) ; hauteur du dessin et ligne de ses pieds (px de la case). */
 const ANGLER_LOW = 0.3, ANGLER_WARN = 0.55, ANGLER_RISE = 5, ANGLER_BODY = 150, ANGLER_FOOT = 184;
@@ -651,7 +662,7 @@ const ANGLER_LOW = 0.3, ANGLER_WARN = 0.55, ANGLER_RISE = 5, ANGLER_BODY = 150, 
  * chemin, il n'a plus la place de foncer.
  * HOG_GROUND et HOG_BALL : pieds et centre de la boule dans la case de sa planche (px), pour la faire tourner sur elle-même.
  */
-const HOG_SEE = 210, HOG_WARN = 0.7, HOG_SPEED = 240, HOG_REST = 0.75, HOG_COOL = 1, HOG_GROUND = 174, HOG_BALL = 93;
+const HOG_SEE = 210, HOG_WARN = 0.6, HOG_SPEED = 280, HOG_REST = 0.65, HOG_COOL = 0.85, HOG_GROUND = 174, HOG_BALL = 93;
 /**
  * Corbeau-brindilles (EN42, chapitre 2 de la forêt) : perché sur sa souche (CROW_PERCH u du sol, au-dessus de la tête du
  * panda), il bat des ailes quand le panda passe sous lui (à moins de CROW_SEE u ; CROW_WARN s, avertissement), puis
@@ -661,7 +672,7 @@ const HOG_SEE = 210, HOG_WARN = 0.7, HOG_SPEED = 240, HOG_REST = 0.75, HOG_COOL 
  * il piquait alors à la rencontre d'un panda qui court vers lui.) Dessiné plus petit que les
  * autres (CROW_SCALE) ; en vol, l'image est centrée sur le corps, CROW_BODY u au-dessus de son bas.
  */
-const CROW_SEE = 36, CROW_WARN = 0.7, CROW_DIVE = 0.8, CROW_LOW = 3, CROW_BACK = 130, CROW_COOL = 1.3, CROW_SCALE = 0.44, CROW_BODY = 16;
+const CROW_SEE = 36, CROW_WARN = 0.6, CROW_DIVE = 0.68, CROW_LOW = 3, CROW_BACK = 155, CROW_COOL = 1.1, CROW_SCALE = 0.44, CROW_BODY = 16;
 /** Souche du corbeau (W01-02, image 4) : échelle, pied et dessus de la planche (px) ; le corbeau se pose sur le dessus. */
 const STUMP_SCALE = 1, STUMP_FOOT = 126, STUMP_TOP = 20;
 const CROW_PERCH = ((STUMP_FOOT - STUMP_TOP) * STUMP_SCALE) / RS;
@@ -676,7 +687,7 @@ const KITE_FOOT = 224 / 230, KITE_BODY = 30, KITE_SCALE = CROW_SCALE * 1.3;
  * se rassoit SQ_PAUSE s. On passe dessous pendant qu'il est en l'air (plus de 46 u : la hauteur du panda, pendant les
  * trois quarts du vol), ou par-dessus pendant qu'il se repose.
  */
-const SQ_SEE = 230, SQ_CROUCH = 0.55, SQ_CROUCH2 = 0.3, SQ_AIR = 0.9, SQ_HIGH = 140, SQ_LAND = 0.4, SQ_BOUNDS = 3, SQ_PAUSE = 1.6, SQ_FOOT = 184 / 190;
+const SQ_SEE = 230, SQ_CROUCH = 0.55, SQ_CROUCH2 = 0.3, SQ_AIR = 0.8, SQ_HIGH = 140, SQ_LAND = 0.35, SQ_BOUNDS = 3, SQ_PAUSE = 1.4, SQ_FOOT = 184 / 190;
 /** Poisson-globe (lagune) : repère du ventre posé sur le sable dans sa case. */
 const PUFFER_FOOT = 290 / 310;
 /**
@@ -686,8 +697,12 @@ const PUFFER_FOOT = 290 / 310;
  * Un panda qui passe sans ralentir est loin quand elle arrive en bas ; qui s'arrête sous elle est touché.
  * SP_BODY : du haut du dôme (où le fil s'attache) au bas du corps (u).
  */
-/** Méduse de nuage : elle descend deux fois moins vite que l'araignée (« flotte puis tombe lentement »). */
-const MEDUSA_DROP = 260;
+/**
+ * Méduse de nuage et glaçon ailé : comme l'araignée, mais ils voient le panda de plus loin (FALL_SEE u), frémissent moins
+ * longtemps (FALL_WARN s) et tombent plus vite (MEDUSA_DROP, ICICLE_DROP u/s ; la méduse reste la plus lente : « flotte
+ * puis tombe »). L'araignée garde ses réglages.
+ */
+const MEDUSA_DROP = 340, ICICLE_DROP = 600, FALL_SEE = 64, FALL_WARN = 0.3;
 const SP_HANG = 104, SP_SEE = 56, SP_WARN = 0.35, SP_DROP = 520, SP_LOW = 4, SP_HOLD = 0.6, SP_CLIMB = 115, SP_COOL = 0.9, SP_BODY = 40;
 /**
  * Poupon-poulie (EN09, chapitre 1 du village) : pendu à sa poulie, il descend puis remonte en rythme, sans s'occuper du
@@ -696,21 +711,21 @@ const SP_HANG = 104, SP_SEE = 56, SP_WARN = 0.35, SP_DROP = 520, SP_LOW = 4, SP_
  * u/s. On passe dessous pendant qu'il est en haut, ou par-dessus quand il se balance en bas. PP_BODY : de la poulie au
  * bas de ses pieds (u).
  */
-const PP_HIGH = 96, PP_LOW = 6, PP_UP = 1.6, PP_WARN = 0.5, PP_DROP = 260, PP_SWING = 1.3, PP_CLIMB = 150, PP_BODY = 65;
+const PP_HIGH = 96, PP_LOW = 6, PP_UP = 1.35, PP_WARN = 0.5, PP_DROP = 320, PP_SWING = 1.3, PP_CLIMB = 170, PP_BODY = 65;
 /** Scarabée de cuivre (EN10) : il file d'un bout à l'autre de sa patrouille à BT_SPEED, s'arrête BT_PAUSE s à chaque bout. */
-const BT_SPEED = 80, BT_PAUSE = 0.9, BT_SCALE = 0.5;
+const BT_SPEED = 96, BT_PAUSE = 0.75, BT_SCALE = 0.5;
 /**
  * Oiseau de papier (EN11) : il fait la navette entre les deux bouts de son vol, à PB_FLY u du plancher (le bas de ses
  * pattes : accroupi, le panda passe dessous ; d'un saut, par-dessus). À chaque bout, il bat des ailes sur place PB_TURN s,
  * dont PB_WARN s d'avertissement avant de repartir. Apaisé, il se pose au sol, replié, puis remonte.
  */
-const PB_FLY = 30, PB_SPEED = 128, PB_TURN = 1, PB_WARN = 0.5;
+const PB_FLY = 30, PB_SPEED = 150, PB_TURN = 0.85, PB_WARN = 0.5;
 /**
  * Ballotin de vent (EN12) : assis à son poste, il guette. Le panda à moins de WB_SEE u sur son plancher, il se gonfle
  * (WB_INFLATE s, avertissement), souffle WB_BLOW s, puis se repose WB_REST s. Son souffle repousse le panda debout
  * (WB_PUSH u/s) jusqu'à WB_REACH u devant lui ; accroupi, on y résiste. On passe par-dessus quand il se repose.
  */
-const WB_SEE = 280, WB_INFLATE = 0.8, WB_BLOW = 1.3, WB_REST = 1.3, WB_PUSH = 210, WB_REACH = 210, WB_HIGH = 80;
+const WB_SEE = 280, WB_INFLATE = 0.7, WB_BLOW = 1.3, WB_REST = 1.1, WB_PUSH = 230, WB_REACH = 210, WB_HIGH = 80;
 /**
  * Dalle basculante (P12) : une dalle de pierre sur un pivot de bronze. Le panda dessus, elle craque TILT_SHAKE s, puis
  * bascule du côté où il se tient (TILT_ANGLE degrés) et le laisse tomber ; elle se remet à plat TILT_BACK s plus tard.
@@ -2597,7 +2612,7 @@ export class LevelScene extends Phaser.Scene {
         sp.img.setFrame(Math.sin(d.t * 26) > 0 ? 1 : 0);
         if (d.t <= 0) { d.mode = 'fall'; d.vy = 0; sp.img.x = cx * RS; sp.img.setFrame(2); sp.stub?.setVisible(true); }
       } else {
-        d.vy = Math.min(d.vy + tuning.gravity * 1.2 * dt, tuning.terminalSpeed * 1.2);
+        d.vy = Math.min(d.vy + tuning.gravity * DROP_GRAVITY * dt, tuning.terminalSpeed * DROP_GRAVITY);
         sp.y += d.vy * dt;
         // La pointe seule (image 2) part de l'endroit où elle pendait, sous son morceau de plafond.
         const k = sp.def.scale ?? 1;
@@ -3114,11 +3129,11 @@ export class LevelScene extends Phaser.Scene {
         if (e.mode === 'move') {
           // Avertissement lisible avant le premier contact possible (guide § 8.3 : ≥ 0,6 s).
           if (!e.warned && dist < 170 && sameFloor) {
-            e.warned = true; e.mode = 'warn'; e.timer = 0.7; if (Math.abs(e.x - p.centerX) < 520) sfx('twigs');
+            e.warned = true; e.mode = 'warn'; e.timer = RB_WARN; if (Math.abs(e.x - p.centerX) < 520) sfx('twigs');
             e.sprite.play('roncebulle_warn');
             e.sprite.setFlipX(p.centerX < e.x);
           } else {
-            patrol(62);
+            patrol(RB_SPEED);
             if (dist > 420) e.warned = false;
           }
         } else if (e.timer <= 0) {
@@ -3159,7 +3174,7 @@ export class LevelScene extends Phaser.Scene {
         e.prevHop = e.hop;
         if (e.mode === 'move') {
           if (e.cool <= 0 && dist < 215 && sameFloor) {
-            e.mode = 'warn'; e.timer = 0.65;
+            e.mode = 'warn'; e.timer = ECLAT_WARN;
             e.dir = p.centerX < e.x ? -1 : 1;
             e.sprite.anims.stop();
             e.sprite.setTexture(fk(e, 'hop'), 1);
@@ -3171,9 +3186,9 @@ export class LevelScene extends Phaser.Scene {
           e.x = Phaser.Math.Clamp(e.x + e.dir * ECLAT_HOP_SPEED * dt, minX, maxX);
           const k = 1 - e.timer / ECLAT_HOP_TIME;
           e.hop = 4 * ECLAT_HOP_HEIGHT * k * (1 - k);
-          if (e.timer <= 0) { e.hop = 0; e.mode = 'rest'; e.timer = 0.55; e.sprite.setFrame(3); }
+          if (e.timer <= 0) { e.hop = 0; e.mode = 'rest'; e.timer = ECLAT_REST; e.sprite.setFrame(3); }
         } else if (e.timer <= 0) {
-          e.mode = 'move'; e.cool = 0.9; e.hop = 0;
+          e.mode = 'move'; e.cool = ECLAT_COOL; e.hop = 0;
           e.sprite.clearTint().play(fk(e, 'idle'));
         }
       } else if (e.kind === 'crab') {
@@ -3197,7 +3212,7 @@ export class LevelScene extends Phaser.Scene {
         } else if (e.mode === 'dash') {
           if (!anemone) e.x = Phaser.Math.Clamp(e.x + e.dir * CRAB_LUNGE_SPEED * dt, minX, maxX);
           if (e.timer <= 0) {
-            e.mode = 'rest'; e.timer = anemone ? ANEMONE_SHUT : 0.8; e.sprite.anims.timeScale = 1;
+            e.mode = 'rest'; e.timer = anemone ? ANEMONE_SHUT : CRAB_REST; e.sprite.anims.timeScale = 1;
             if (anemone) { e.sprite.anims.stop(); e.sprite.setTexture('anemone_move', 4); } else e.sprite.play(fk(e, 'idle'));
           }
         } else if (anemone && e.timer <= 0) {
@@ -3433,8 +3448,8 @@ export class LevelScene extends Phaser.Scene {
         e.prevHop = e.hop;
         if (e.mode === 'move') {
           const under = p.bottom > e.def.y - 90 && p.bottom < e.def.y + 12;
-          if (e.cool <= 0 && under && dist < SP_SEE) {
-            e.mode = 'warn'; e.timer = SP_WARN;
+          if (e.cool <= 0 && under && dist < (e.species ? FALL_SEE : SP_SEE)) {
+            e.mode = 'warn'; e.timer = e.species ? FALL_WARN : SP_WARN;
             e.sprite.anims.stop(); e.sprite.setTexture(fk(e, 'hang'), e.species === 'icicle' ? 3 : 0);
             if (dist < 520) sfx('creak', { rate: 1.8, vol: 0.5 });
           }
@@ -3443,7 +3458,7 @@ export class LevelScene extends Phaser.Scene {
         } else if (e.mode === 'dash') {
           // Elle tombe, puis reste en bas SP_HOLD s avant de remonter.
           if (e.hop > SP_LOW) {
-            e.hop = Math.max(SP_LOW, e.hop - (e.species ? MEDUSA_DROP : SP_DROP) * dt);
+            e.hop = Math.max(SP_LOW, e.hop - (e.species === 'medusa' ? MEDUSA_DROP : e.species === 'icicle' ? ICICLE_DROP : SP_DROP) * dt);
             if (e.hop <= SP_LOW) {
               e.timer = SP_HOLD; e.sprite.anims.stop(); e.sprite.setTexture(fk(e, 'hang'), e.species === 'icicle' ? 5 : 3);
               if (dist < 520) sfx('thud', { vol: 0.35, rate: 1.6 });
@@ -3529,20 +3544,20 @@ export class LevelScene extends Phaser.Scene {
       } else if (e.mode === 'move') {
         // Branchotin : il trottine, se fige en voyant le panda, puis charge droit devant.
         if (e.cool <= 0 && dist < 190 && sameFloor) {
-          e.mode = 'warn'; e.timer = 0.7;
+          e.mode = 'warn'; e.timer = BR_WARN;
           e.dir = p.centerX < e.x ? -1 : 1;
           e.sprite.play('branchotin_warn');
-        } else patrol(40);
+        } else patrol(BR_SPEED);
       } else if (e.mode === 'warn') {
-        if (e.timer <= 0) { e.mode = 'dash'; e.timer = 1.1; e.sprite.play('branchotin_walk'); e.sprite.anims.timeScale = 2.2; }
+        if (e.timer <= 0) { e.mode = 'dash'; e.timer = BR_DASH; e.sprite.play('branchotin_walk'); e.sprite.anims.timeScale = 2.6; }
       } else if (e.mode === 'dash') {
-        e.x += e.dir * 150 * dt;
+        e.x += e.dir * BR_DASH_SPEED * dt;
         const stopped = e.x <= minX || e.x >= maxX;
         e.x = Phaser.Math.Clamp(e.x, minX, maxX);
-        if (stopped || e.timer <= 0) { e.mode = 'rest'; e.timer = 0.8; e.sprite.anims.timeScale = 1; e.sprite.anims.stop(); e.sprite.setFrame(0); }
+        if (stopped || e.timer <= 0) { e.mode = 'rest'; e.timer = BR_REST; e.sprite.anims.timeScale = 1; e.sprite.anims.stop(); e.sprite.setFrame(0); }
       } else if (e.timer <= 0) {
         // Fin du repos ou de l'apaisement.
-        e.mode = 'move'; e.cool = 1.2;
+        e.mode = 'move'; e.cool = BR_COOL;
         e.sprite.clearTint().play('branchotin_walk');
       }
 

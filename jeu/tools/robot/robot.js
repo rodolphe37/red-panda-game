@@ -25,7 +25,7 @@ const SPEED = 220;
 const KEYS = { left: 'ArrowLeft', right: 'ArrowRight', down: 'ArrowDown', jump: 'Space', lantern: 'KeyE', interact: 'KeyF' };
 const FOE_HALF = { roncebulle: 17, snail: 16, branchotin: 15, eclatillon: 15, crab: 17, shade: 14, top: 15, slug: 14, mole: 17, hog: 16, crow: 14, squirrel: 15, spider: 17, puppet: 16, beetle: 16, paperbird: 14, windbag: 16 };
 /** Ennemis qui vont et viennent sans s'arrêter devant le panda (vitesse en u/s) : on les saute quand ils viennent vers soi. */
-const PATROL = { roncebulle: 62, snail: 22, beetle: 80 };
+const PATROL = { roncebulle: 74, snail: 26, beetle: 96 };
 /** Marée de la lagune (même cycle que le jeu, `LevelScene`) : marée basse, montée, marée haute, descente (s). */
 const TIDE = [3.4, 1.2, 2.2, 1.4];
 /** Ce qui reste de la marée basse (s) au temps `t` de son cycle ; 0 si l'eau est déjà dans le bassin. */
@@ -166,13 +166,13 @@ class Eyes {
   /** Course du cristal dans `tau` secondes : la même horloge que le jeu, lue comme un joueur lit son rythme. */
   crusherDrop(c, tau) {
     const period = c.def.period ?? 3, travel = c.def.h ?? 150;
-    const fallT = travel / 900, riseT = travel / 130;
-    const upT = Math.max(0.2, period - 0.65 - fallT - 0.5 - riseT);
+    const fallT = travel / 1050, riseT = travel / 130;
+    const upT = Math.max(0.2, period - 0.6 - fallT - 0.5 - riseT);
     const t = (((c.t + tau) % period) + period) % period;
-    if (t < upT + 0.65) return 0;
-    if (t < upT + 0.65 + fallT) return travel * (t - upT - 0.65) / fallT;
-    if (t < upT + 0.65 + fallT + 0.5) return travel;
-    return travel * (1 - (t - upT - 0.65 - fallT - 0.5) / riseT);
+    if (t < upT + 0.6) return 0;
+    if (t < upT + 0.6 + fallT) return travel * (t - upT - 0.6) / fallT;
+    if (t < upT + 0.6 + fallT + 0.5) return travel;
+    return travel * (1 - (t - upT - 0.6 - fallT - 0.5) / riseT);
   }
   /** Le cristal reste-t-il au-dessus de la hauteur `headY` de `t0` à `t1` secondes d'ici ? */
   crusherSafe(c, t0, t1, headY) {
@@ -542,7 +542,7 @@ class Robot {
       if (f.mode === 'shelter') return null;
       if (d < -10) return null;
       if (f.mode === 'dash' && d < 250) { this.note = 'accroupi contre le souffle'; this.keys({ down: true }); return 'hold'; }
-      const calm = f.mode === 'warn' ? f.timer : f.mode === 'rest' ? f.timer + 0.3 + 0.8 : f.cool + 0.8;
+      const calm = f.mode === 'warn' ? f.timer : f.mode === 'rest' ? f.timer + 0.3 + 0.7 : f.cool + 0.7;
       if (calm > Math.max(0, d - 70) / SPEED + 0.8 + lag) return this.jumpOver(f, dir);
       if (d < 300) { this.note = 'attend le souffle'; this.holdAt(this.safeHold(f.x - dir * 240, dir), d < 250); return 'hold'; }
       return null;
@@ -620,7 +620,7 @@ class Robot {
       this.note = 'appâte'; this.holdAt(this.waitSpot(f, dir, bait));
       return 'hold';
     }
-    const safe = (f.mode === 'rest' ? f.timer + (f.kind === 'crab' ? 1.1 : 0.9) : f.cool) + (f.kind === 'crab' ? 0.7 : 0.65);
+    const safe = (f.mode === 'rest' ? f.timer + (f.kind === 'crab' ? 1.1 : 0.8) : f.cool) + 0.6;
     if (safe > Math.max(0, d - 79) / SPEED + 0.6) return this.jumpOver(f, dir);
     this.note = 'attend'; this.holdAt(this.safeHold(f.x - dir * 240, dir));
     return 'hold';
@@ -630,8 +630,8 @@ class Robot {
   foeAt(f, t) {
     const [za, zb] = this.eyes.zone(f);
     if (f.kind === 'top') {
-      if (f.mode === 'move') return Math.min(zb, Math.max(za, f.x + f.dir * 72 * t));
-      return t > f.timer ? f.x + f.dir * 72 * (t - f.timer) : f.x;
+      if (f.mode === 'move') return Math.min(zb, Math.max(za, f.x + f.dir * 86 * t));
+      return t > f.timer ? f.x + f.dir * 86 * (t - f.timer) : f.x;
     }
     if (PATROL[f.kind]) {
       // Au bout de son chemin il fait demi-tour (le scarabée après une pause) ; il s'arrête un instant en voyant le panda.
@@ -642,14 +642,14 @@ class Robot {
       for (let k = 0; k < 4 && tt > 0; k++) {
         const end = dirf > 0 ? zb : za, run = Math.abs(end - x) / v;
         if (tt <= run) { x += dirf * v * tt; break; }
-        x = end; tt -= run + (f.kind === 'beetle' ? 0.9 : 0); dirf = -dirf;
+        x = end; tt -= run + (f.kind === 'beetle' ? 0.75 : 0); dirf = -dirf;
       }
       return x;
     }
     // La limace rampe, se ramasse, s'étire, se repose : entre deux coups, elle n'avance que de quelques unités.
     // Au bout de sa zone elle fait demi-tour et revient.
     if (f.kind === 'slug' && (f.mode === 'move' || f.mode === 'rest')) {
-      const x = f.x + f.dir * 20 * (f.mode === 'move' ? Math.min(t, f.timer) : Math.max(0, t - f.timer));
+      const x = f.x + f.dir * 24 * (f.mode === 'move' ? Math.min(t, f.timer) : Math.max(0, t - f.timer));
       return x < za ? 2 * za - x : x > zb ? 2 * zb - x : x;
     }
     return f.x;
@@ -680,8 +680,9 @@ class Robot {
     const far = run ? 158 - 52 - half : 132 - 42 - half;
     if (d0 < -20) return null;
     if (d1 > far) {
-      // Trop loin encore. Une toupie qui s'éloigne ne se rattrape pas d'un saut : on la suit de loin, elle reviendra.
-      const away = (f.kind === 'top' || PATROL[f.kind]) && f.mode === 'move' && f.dir === dir;
+      // Trop loin encore. Une toupie qui s'éloigne ne se rattrape pas d'un saut : on la suit de loin, elle reviendra. De même
+      // pour celle qui se repose au bout de son trajet, déjà tournée dans notre sens : elle va repartir devant nous.
+      const away = (f.kind === 'top' || PATROL[f.kind]) && (f.mode === 'move' || f.mode === 'rest') && f.dir === dir;
       if (away && at(0) < 150) return wait(this.waitSpot(f, dir), 'suit la toupie');
       return null;
     }

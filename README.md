@@ -4,7 +4,7 @@ Jeu de plateforme en 2D à défilement horizontal, en application web installabl
 
 - **Nom de travail :** « Panda aventurier ». C'est encore le nom des dossiers, du paquet npm et des clés de sauvegarde.
 - **Modèle :** gratuit, sans publicité ni achat réel.
-- **État :** en développement, version **0.76.0** du jeu (`jeu/package.json`).
+- **État :** en développement, version **0.77.0** du jeu (`jeu/package.json`).
 
 ---
 
@@ -122,7 +122,11 @@ Avec Claude Code, la configuration `.claude/launch.json` (dossier parent) lance 
 
 **Manette de jeu : pas encore prise en charge**, à faire **plus tard, une fois le jeu complet** (décidé le 11 décembre 2026). Il faudra : la manette dans les niveaux, les combats et les menus (API Gamepad, disposition standard Xbox / PlayStation / Switch Pro) ; une rubrique « Manette » dans Réglages → Jeu, montrée quand une manette est branchée ; dans les consignes, le nom du bouton de la manette quand on joue avec ; et une manette simulée dans `npm test`, faute de manette pour essayer.
 
-**Ce qui est jouable :** l'écran d'accueil, l'introduction, la carte des mondes (dix cartes ; les mondes 4 à 10 n'ont encore que la leur) et les trois premiers mondes complets, soit 60 niveaux : forêt des lucioles, grottes de cristal et village perché, chacun avec son chapitre 1 (jour, neuf niveaux et l'arène du gardien : Sylvandre, Prismal, Brindacier) et son chapitre 2 (crépuscule, neuf niveaux et l'arène d'un mini-gardien : la Roncemère, le crabe-géode royal, le Grand Poupon-poulie). S'y ajoutent un niveau d'entraînement, la météo de quelques niveaux, le carnet des rencontres, six objets à pouvoir cachés et leur inventaire (Réglages → Aventure), les règles du jeu illustrées, le mode assisté, les sons et les musiques (une par monde et par crépuscule), les réglages, le plein écran, l'installation, le mode hors ligne et la sauvegarde en ligne.
+**Niveau de difficulté : pas encore fait**, à faire **une fois tous les mondes et niveaux terminés** (décidé le 12 décembre 2026, détail dans le guide § 6.3). Un choix Facile / Normal / Difficile pour tout le jeu, gardiens compris : Facile au rythme d'ennemis de la 0.76.0 avec 5 lotus par niveau, Normal au rythme de la 0.77.0 avec 4 lotus, Difficile environ 15 % plus vif avec 3 lotus (avertissements jamais sous 0,6 s). Il se choisit dans un écran de plus de l'accueil au premier lancement, et se change dans Réglages → Jeu → Difficulté ; le mode assisté reste à part. Le robot joueur devra jouer tous les niveaux dans les trois réglages.
+
+**Salles au trésor et mode duo : pas encore faits**, prévus le 12 décembre 2026 (guide § 8.5). Une salle au trésor par monde, cachée derrière un passage discret dans un niveau tiré au sort une fois pour toutes (le même pour tous les joueurs) : beaucoup de lucioles et un objet de pouvoir de plus. Et un mode duo où un second joueur joue le lapin (référence REF07). Leurs images se génèrent **juste après celles des dix mondes** (`prompts-apres-mondes.md`, 35 demandes) ; la mise en jeu vient une fois tous les mondes et niveaux terminés.
+
+**Ce qui est jouable (0.77.0) :** l'écran d'accueil, l'introduction, la carte des mondes (dix cartes) et **150 niveaux sur 200** : les sept premiers mondes complets (forêt des lucioles, grottes de cristal, village perché, îles-nuages, marais lunaire, dunes chantantes, cimes de givre), chacun avec son chapitre 1 (jour, neuf niveaux et l'arène du gardien) et son chapitre 2 (crépuscule, neuf niveaux et l'arène d'un mini-gardien), plus le chapitre 1 du monde 8, la lagune des coraux (neuf niveaux et la gardienne Corallène). S'y ajoutent un niveau d'entraînement, la météo de quelques niveaux, le carnet des rencontres, six objets à pouvoir cachés et leur inventaire (Réglages → Aventure), les règles du jeu illustrées, le mode assisté, les sons et les musiques (une par monde et par crépuscule), les réglages, le plein écran, l'installation, le mode hors ligne et la sauvegarde en ligne.
 
 ---
 
