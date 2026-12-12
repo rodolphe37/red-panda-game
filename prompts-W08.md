@@ -2,7 +2,7 @@
 
 **Version 3 des prompts — 11 décembre 2026** · Fichier de travail compagnon de `prompts-chatgpt.md` (v2.36) et du guide (§ 12.44). Il remplace, pour le monde 8, les prompts en français de `prompts-chatgpt.md` : chaque prompt ci-dessous est **en anglais, complet, préambule compris**, à coller tel quel. Même méthode que `prompts-W07.md`, avec les leçons du monde 7 (guide § 12.44) écrites d'avance dans chaque prompt : écart d'au moins 3 % entre deux dessins, marge de 5 % sur les quatre côtés, transparence vraie sans voile, sourire toujours fermé, œil somnolent en trait courbe, personnage guéri décrit guéri, lumière qui ne tourne jamais avec un objet qui roule. Monde validé pour la génération le 11 décembre 2026 (l'utilisateur a demandé de passer au monde 8 après le monde 7).
 
-**Déjà fait et validé, ne pas redemander :** la carte du monde C14. Tout le reste est à générer. Le décor du chapitre 2 est une teinte de crépuscule faite par le jeu : rien à générer pour lui.
+**Monde 8 entièrement généré (12 déc. 2026, guide § 12.46) : les 46 demandes sont faites et validées, ne rien redemander.** Déjà fait avant : la carte du monde C14. Le décor du chapitre 2 est une teinte de crépuscule faite par le jeu : rien à générer pour lui.
 
 **Nouveau par rapport aux fiches :** W08-07 (plateformes lumineuses de la lagune) et W08-18 (blocs cassable et secret de la lagune), comme aux mondes 4 à 7, pour que le monde 8 n'emprunte rien à la forêt. 46 demandes en tout.
 
@@ -738,7 +738,7 @@ DO NOT INCLUDE: bubbles, water, sand piles, glow, motion lines, symbols, sharp p
 FINAL CHECK: 2 + 4 + 4 = 10 drawings of the same character, well apart; rows 2 and 3 facing right; no pink anywhere; transparent background.
 ```
 
-### 40 · EN56-B — Crevette sauteuse, planche B · ☐ À REFAIRE (1er essai écarté X116 : six poses presque identiques ; prompt précisé, quota ChatGPT atteint le 11 déc., reprise le 12 après 12:28)
+### 40 · EN56-B — Crevette sauteuse, planche B · ✅ FAIT ET VALIDÉ (12 déc. 2026, EN56-B_crevette-sauteuse_saut_6_v3.png ; 2e essai (X116 écarté) : 6 formes nettes (C serré, poussée, droite, cambrée, queue sous le ventre, réception), même ligne, 0 px rose)
 - **Joindre, dans cet ordre :**
   1. `R-CREVETTE__EN56-A_crevette-sauteuse_profil-seul.png` — vue de profil seule de EN56-A validée, créée au tri
 - **Format à choisir avant d'envoyer :** paysage très large 3:1
@@ -755,7 +755,7 @@ DO NOT INCLUDE: bubbles, water, sand piles, glow, motion lines, symbols, sharp p
 FINAL CHECK: six drawings in one row, all facing right, the same character as Image 1; no pink anywhere; transparent background.
 ```
 
-### 41 · MG22-A — Crabe-ermite géant, concept · ☐ À FAIRE
+### 41 · MG22-A — Crabe-ermite géant, concept · ✅ FAIT ET VALIDÉ (12 déc. 2026, MG22-A_crabe-ermite-geant_concept_3_v3.png ; 3 vues, coque d’épave ouverte vers l’arrière, pinces en moufles, sourcils tristes ; petit fanion déchiré au mât (non demandé, gardé) ; → R-MG22, R-MG22-PROFIL)
 - **Joindre, dans cet ordre :**
   1. `R-PANDA__REF01_M09_profils_droite_gauche.png` — échelle et rendu peluche seulement
   2. `R-ENNEMI-2__EN03_papillon-crepusculaire_10_v2.png` — style seul (laine feutrée, grands yeux, lumière en haut à gauche)
@@ -773,7 +773,7 @@ DO NOT INCLUDE: water, ground, sand around it, glow or effect outside its body, 
 FINAL CHECK: three views of the same character, well apart; no pink anywhere; transparent background.
 ```
 
-### 42 · MG22-B — Crabe-ermite géant, attente · ☐ À FAIRE
+### 42 · MG22-B — Crabe-ermite géant, attente · ✅ FAIT ET VALIDÉ (12 déc. 2026, MG22-B_crabe-ermite-geant_attente_4_v3.png ; 2e essai (X117 écarté : œil fermé en arc ∩ qui faisait froncer) ; œil fermé en U au 4 ; → R-MG22-ATTENTE)
 - **Joindre, dans cet ordre :**
   1. `R-MG22-PROFIL__…png` — vue de profil seule du concept validé *(n'existe pas encore : créée au tri de la demande qui la produit)*
 - **Format à choisir avant d'envoyer :** paysage très large 3:1
@@ -785,12 +785,12 @@ STRICT GAME ASSET. This is a production sprite sheet for an original 2D platform
 FORMAT: very wide landscape 3:1. One single row of exactly 4 drawings, same size, same invisible ground line. Between two neighbouring drawings there is a clear empty gap of at least 3 % of the image width, and nothing ever overlaps the next drawing: draw each drawing a little smaller if needed. Leave a margin of at least 5 % of the image size on every side (left, right, top and bottom): nothing touches any edge. REAL transparent background (real alpha channel): never a white, grey or coloured background, never a drawn checkerboard. The space between and around the drawings is 100 % transparent: no haze, no mist, no pale band, no halo, no cast shadow, no specks; each drawing has a clean, crisp outline.
 ATTACHED IMAGES: Image 1 is the validated side view of this exact character: keep its shape, colours, proportions and matte felted rendering. Make a NEW image; do not edit Image 1 and do not reuse its layout.
 CHARACTER: the Giant Hermit Crab, a big, sturdy hermit crab. Its body, legs and two big pincers are matte felted wool (not glossy, not plastic) in soft coral orange with cream undersides, never pink, never red; its two big pincers are round and soft like mittens, never sharp; two big round dark eyes with white highlights on short thick stalks; a small dark nose-less face with a mouth that stays closed. On its back it carries, instead of a shell, the rounded hull of a small old wooden shipwreck, weathered grey-brown planks overgrown with turquoise seaweed and small barnacles, with a tiny broken mast; the opening of the hull faces backward. It has no teeth, no sharp points and no armour. Lost and sad rather than mean, readable.
-LAYOUT: all 4 in strict side view facing right, idle loop, standing on its legs: 1 at rest, pincers down; 2 pincers lifted a little, eye stalks rising; 3 at rest; 4 a slow blink, its eyes drawn as soft curved lines bowed downward like gentle smiles (no flat heavy eyelid lying across an open eye). Calm and a little sad, eyebrows slanting up toward the middle, never down toward the nose, never frowning.
+LAYOUT: all 4 in strict side view facing right, idle loop, standing on its legs: 1 at rest, pincers down; 2 pincers lifted a little, eye stalks rising; 3 at rest; 4 a slow blink: the eye on its stalk is closed, drawn as ONE soft curved line shaped like a U, its two ends higher than its middle, like a gentle smile (never an upside-down U, never an arch that looks like a frown; no flat heavy eyelid lying across an open eye). Calm and a little sad, eyebrows slanting up toward the middle, never down toward the nose, never frowning.
 DO NOT INCLUDE: water, sand spray, dust, debris, glow outside its body, motion lines, exclamation mark, hearts, sparkles, symbols, open mouth, tongue, glowing amber, pink, salmon, violet, purple, text, letters, numbers, logo.
-FINAL CHECK: 4 drawings in one row, the same character as Image 1; no pink anywhere; transparent background.
+FINAL CHECK: 4 drawings in one row, the same character as Image 1; the closed eye of drawing 4 is a U-shaped smile line; no pink anywhere; transparent background.
 ```
 
-### 43 · MG22-D — Crabe-ermite géant, avertissement · ☐ À FAIRE
+### 43 · MG22-D — Crabe-ermite géant, avertissement · ✅ FAIT ET VALIDÉ (12 déc. 2026, MG22-D_crabe-ermite-geant_avertissement_4_v3.png ; se fige, lève les pinces, s’arc-boute ; taille de l’attente)
 - **Joindre, dans cet ordre :**
   1. `R-MG22-PROFIL__…png` — vue de profil seule du concept validé *(n'existe pas encore : créée au tri de la demande qui la produit)*
   2. `R-MG22-ATTENTE__…png` — planche B validée : allure et taille seulement *(n'existe pas encore : créée au tri de la demande qui la produit)*
@@ -808,7 +808,7 @@ DO NOT INCLUDE: water, sand spray, dust, debris, glow outside its body, motion l
 FINAL CHECK: 4 drawings in one row, the same character as Image 1; no pink anywhere; transparent background.
 ```
 
-### 44 · MG22-E — Crabe-ermite géant, action · ☐ À FAIRE
+### 44 · MG22-E — Crabe-ermite géant, action · ✅ FAIT ET VALIDÉ (12 déc. 2026, MG22-E_crabe-ermite-geant_frappe-marche_6_v3.png ; réserves : dessins plus petits que l’attente (395 px contre 570, ×1,45 au découpage), pinces à mi-hauteur au 1 (enchaîner depuis le 4 de l’avertissement))
 - **Joindre, dans cet ordre :**
   1. `R-MG22-PROFIL__…png` — vue de profil seule du concept validé *(n'existe pas encore : créée au tri de la demande qui la produit)*
   2. `R-MG22-ATTENTE__…png` — planche B validée : allure et taille seulement *(n'existe pas encore : créée au tri de la demande qui la produit)*
@@ -826,25 +826,26 @@ DO NOT INCLUDE: water, sand spray, dust, debris, glow outside its body, motion l
 FINAL CHECK: 6 drawings in one row, the same character as Image 1; no pink anywhere; transparent background.
 ```
 
-### 45 · MG22-I — Crabe-ermite géant, apaisement · ☐ À FAIRE
+### 45 · MG22-I — Crabe-ermite géant, apaisement · ✅ FAIT ET VALIDÉ (12 déc. 2026, MG22-I_crabe-ermite-geant_apaisement_4_v3.png ; Version 2 (X118 écarté : yeux peints à plat sur une tête ronde, sans pédoncules), portrait validé joint en Image 3 : yeux sur leurs pédoncules dans les 4, sourcils en arcs, sourires fermés, arcs heureux au 2-3)
 - **Joindre, dans cet ordre :**
-  1. `R-MG22-PROFIL__…png` — vue de profil seule du concept validé *(n'existe pas encore : créée au tri de la demande qui la produit)*
-  2. `R-MG22-ATTENTE__…png` — planche B validée : allure et taille seulement *(n'existe pas encore : créée au tri de la demande qui la produit)*
+  1. `R-MG22-PROFIL__MG22-A_crabe-ermite-geant_profil-seul.png` — vue de profil seule du concept validé
+  2. `R-MG22-ATTENTE__MG22-B_crabe-ermite-geant_attente_4_v3.png` — planche B validée : allure et taille seulement
+  3. `R-MG22-HEUREUX__MG22-J_crabe-ermite-geant_portrait_v3.png` — portrait validé : visage heureux, yeux sur leurs pédoncules
 - **Format à choisir avant d'envoyer :** paysage très large 3:1
-- **Au tri, vérifier :** 4 dessins, corps de profil, tête un peu tournée vers nous ; sourires fermés visibles ; coque d’épave, pinces en moufles, bouche fermée, sourcils jamais froncés, aucun rose.
+- **Au tri, vérifier :** 4 dessins, corps de profil, tête un peu tournée vers nous ; **yeux en boules sur leurs pédoncules, au-dessus du visage, comme au portrait (jamais peints à plat sur une tête ronde)** ; sourires fermés visibles ; coque d’épave, pinces en moufles, sourcils jamais froncés, aucun rose.
 
 ```text
 STRICT GAME ASSET. This is a production sprite sheet for an original 2D platformer game, not an illustration. Follow the format, the layout, the count and the colours below exactly, and add nothing that is not listed. Each attached image has one role, stated below: use it for that role only; never copy its content, its layout or its background.
 
 FORMAT: very wide landscape 3:1. One single row of exactly 4 drawings, same size, same invisible ground line. Between two neighbouring drawings there is a clear empty gap of at least 3 % of the image width, and nothing ever overlaps the next drawing: draw each drawing a little smaller if needed. Leave a margin of at least 5 % of the image size on every side (left, right, top and bottom): nothing touches any edge. REAL transparent background (real alpha channel): never a white, grey or coloured background, never a drawn checkerboard. The space between and around the drawings is 100 % transparent: no haze, no mist, no pale band, no halo, no cast shadow, no specks; each drawing has a clean, crisp outline.
-ATTACHED IMAGES: Image 1 is the validated side view of this exact character: keep its shape, colours, proportions and matte felted rendering. Image 2 is its validated idle sheet: keep the same size and the same ground line; do not copy its poses or its layout. Make a NEW image; do not edit the attached images. Do not copy its sad expression.
+ATTACHED IMAGES: Image 1 is the validated side view of this exact character: keep its shape, colours, proportions and matte felted rendering. Image 2 is its validated idle sheet: keep the same size and the same ground line; do not copy its poses or its layout. Image 3 is its validated happy portrait: copy ONLY its happy face: the two round eyes sitting on their short thick stalks above the face, the relaxed arched eyebrows and the thin closed smile. Make a NEW image; do not edit the attached images. Do not copy the sad expression of Images 1 and 2.
 CHARACTER: the Giant Hermit Crab, a big, sturdy hermit crab. Its body, legs and two big pincers are matte felted wool (not glossy, not plastic) in soft coral orange with cream undersides, never pink, never red; its two big pincers are round and soft like mittens, never sharp; two big round dark eyes with white highlights on short thick stalks; a small dark nose-less face with a mouth that stays closed. On its back it carries, instead of a shell, the rounded hull of a small old wooden shipwreck, weathered grey-brown planks overgrown with turquoise seaweed and small barnacles, with a tiny broken mast; the opening of the hull faces backward. It has no teeth, no sharp points and no armour. It is HEALED and HAPPY now, no longer lost or sad.
-LAYOUT: all 4, its body in strict side view facing right, it calms down: its body stays in side view but its face is turned slightly toward the viewer so that both eyes and its smile are clearly visible in all four; its smile is always a thin dark curved line with the mouth closed: never an open mouth, never a tongue, never any pink. 1 standing, pincers lowered, eyes open, round and bright, a small relieved smile; 2 it settles down, legs folded under it, eyes closed, drawn as two soft curved lines bowed upward like happy little arches, a small smile; 3 resting, eyes closed, drawn as two soft curved lines bowed upward like happy little arches, a wider gentle closed smile; 4 resting peacefully, eyes open and bright, a warm closed smile, cheeks lifted. Relieved and happy, its eyebrows relaxed, high and smoothly rounded like little happy arches, both ends at the same height: never slanted, never worried, never frowning (unlike the sad brows of the attached images) in all four drawings, never bored, never sad, never heavy eyelids.
+LAYOUT: all 4, its body in strict side view facing right, it calms down: its body stays in side view but its face is turned slightly toward the viewer so that both eyes and its smile are clearly visible in all four; its eyes ALWAYS stay two separate round balls on their short thick stalks, standing above its face exactly as in Images 1 and 3 (never eyes painted flat on a round head, never a head like a caterpillar or a worm), and its small mouth is on the front of its body under the stalks; its smile is always a thin dark curved line with the mouth closed: never an open mouth, never a tongue, never any pink. 1 standing, pincers lowered, eyes open, round and bright, a small relieved smile; 2 it settles down, legs folded under it, eyes closed, drawn as two soft curved lines bowed upward like happy little arches, a small smile; 3 resting, eyes closed, drawn as two soft curved lines bowed upward like happy little arches, a wider gentle closed smile; 4 resting peacefully, eyes open and bright, a warm closed smile, cheeks lifted. Relieved and happy, its eyebrows relaxed, high and smoothly rounded like little happy arches, both ends at the same height: never slanted, never worried, never frowning (unlike the sad brows of Images 1 and 2) in all four drawings, never bored, never sad, never heavy eyelids.
 DO NOT INCLUDE: water, sand spray, dust, debris, glow outside its body, motion lines, exclamation mark, hearts, sparkles, symbols, open mouth, tongue, glowing amber, pink, salmon, violet, purple, text, letters, numbers, logo.
-FINAL CHECK: 4 drawings in one row, the same character as Image 1; no pink anywhere; transparent background.
+FINAL CHECK: 4 drawings in one row, the same character as Images 1 and 3, eyes on their stalks in all four; no pink anywhere; transparent background.
 ```
 
-### 46 · MG22-J — Crabe-ermite géant, portrait · ☐ À FAIRE
+### 46 · MG22-J — Crabe-ermite géant, portrait · ✅ FAIT ET VALIDÉ (12 déc. 2026, MG22-J_crabe-ermite-geant_portrait_v3.png ; 1254², de face, guéri, sourire fermé, coque d’épave derrière, mât à 14 px du haut sans toucher, 0 px rose)
 - **Joindre, dans cet ordre :**
   1. `R-MG22__…png` — concept entier validé *(n'existe pas encore : créée au tri de la demande qui la produit)*
 - **Format à choisir avant d'envoyer :** carré 1:1
