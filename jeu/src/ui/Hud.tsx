@@ -119,7 +119,8 @@ export function Hud() {
           {promptKey && <kbd>{promptKey}</kbd>}
           {/* Écran tactile : pas de touche à lire, on montre le bouton à presser. */}
           {promptKey && <Sprite sheet="ui_pad" frames={7} frame={PAD_FRAME[promptKey]} className="prompt-pad" />}
-          {prompt}
+          {/* Espaces insécables avant ; : ! ? : une ligne de la consigne ne commence jamais par l'un d'eux. */}
+          {prompt.replace(/ ([;:!?])/g, '\u00a0$1')}
         </div>
       )}
     </div>

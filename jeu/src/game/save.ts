@@ -12,7 +12,7 @@ export type LevelSave = {
   bestFireflies: number;
 };
 /** Drapeaux « le joueur sait déjà faire ceci » : on ne lui explique plus. */
-const FLAGS = ['intro', 'glide', 'shell', 'vine', 'wind', 'spring', 'push', 'drop', 'prism', 'crusher', 'link', 'trained', 'crab', 'shade', 'top', 'slug', 'mole', 'jelly', 'hog', 'crow', 'squirrel', 'spider', 'puppet', 'beetle', 'paperbird', 'windbag', 'tilt', 'roncebulle', 'branchotin', 'eclatillon', 'medusa', 'plume', 'skyfish', 'whirl', 'gust', 'aurora', 'sheep', 'kite', 'louse', 'frog', 'moth', 'reed', 'angler', 'moon', 'mirror', 'dragonfly', 'turtle', 'scorpion', 'snake', 'cactus', 'jerboa', 'lizard', 'jar', 'echo', 'penguin', 'snowball', 'stoat', 'icicle', 'pup', 'flake', 'heat', 'slip', 'hermit', 'urchin', 'puffer', 'anemone', 'bubble', 'tide', 'gull', 'shrimp', 'lavasnail', 'soot', 'hammer', 'ant', 'cauldron', 'spark', 'ember', 'belt', 'vent'] as const;
+const FLAGS = ['intro', 'glide', 'shell', 'vine', 'wind', 'spring', 'push', 'drop', 'prism', 'crusher', 'link', 'trained', 'crab', 'shade', 'top', 'slug', 'mole', 'jelly', 'hog', 'crow', 'squirrel', 'spider', 'puppet', 'beetle', 'paperbird', 'windbag', 'tilt', 'roncebulle', 'branchotin', 'eclatillon', 'medusa', 'plume', 'skyfish', 'whirl', 'gust', 'aurora', 'sheep', 'kite', 'louse', 'frog', 'moth', 'reed', 'angler', 'moon', 'mirror', 'dragonfly', 'turtle', 'scorpion', 'snake', 'cactus', 'jerboa', 'lizard', 'jar', 'echo', 'penguin', 'snowball', 'stoat', 'icicle', 'pup', 'flake', 'heat', 'slip', 'hermit', 'urchin', 'puffer', 'anemone', 'bubble', 'tide', 'gull', 'shrimp', 'lavasnail', 'soot', 'hammer', 'ant', 'cauldron', 'spark', 'ember', 'belt', 'vent', 'lantern', 'ashmoth', 'statue', 'shroud', 'glass', 'wisp', 'memory', 'pendulum'] as const;
 type Flag = typeof FLAGS[number];
 /**
  * Toute la progression : niveaux, drapeaux des explications déjà données, dernier jour joué (pour le rappel du jour).
@@ -255,6 +255,12 @@ export function beltKnown(): boolean { return save.belt === true; }
 export function markBeltKnown() { if (save.belt) return; save.belt = true; write(); }
 export function ventKnown(): boolean { return save.vent === true; }
 export function markVentKnown() { if (save.vent) return; save.vent = true; write(); }
+/** Sanctuaire (monde 10) : la mémoire des lanternes (W10-03 : le joueur a déjà rallumé deux lanternes-souvenirs) et le
+ *  pendule (il en a déjà passé trois). */
+export function memoryKnown(): boolean { return save.memory === true; }
+export function markMemoryKnown() { if (save.memory) return; save.memory = true; write(); }
+export function pendulumKnown(): boolean { return save.pendulum === true; }
+export function markPendulumKnown() { if (save.pendulum) return; save.pendulum = true; write(); }
 /** Glace glissante des cimes (P24) : le joueur a déjà traversé une plaque de glace. */
 export function slipKnown(): boolean { return save.slip === true; }
 export function markSlipKnown() { if (save.slip) return; save.slip = true; write(); }
@@ -275,7 +281,8 @@ export type CaveFoe = 'roncebulle' | 'branchotin' | 'eclatillon' | 'crab' | 'sha
   | 'scorpion' | 'snake' | 'cactus' | 'jerboa' | 'lizard' | 'jar'
   | 'penguin' | 'snowball' | 'stoat' | 'icicle' | 'pup' | 'flake'
   | 'hermit' | 'urchin' | 'puffer' | 'anemone' | 'gull' | 'shrimp'
-  | 'lavasnail' | 'soot' | 'hammer' | 'ant' | 'cauldron' | 'spark';
+  | 'lavasnail' | 'soot' | 'hammer' | 'ant' | 'cauldron' | 'spark'
+  | 'lantern' | 'ashmoth' | 'statue' | 'shroud' | 'glass' | 'wisp';
 /** Le joueur en a déjà passé deux de cette espèce. */
 export function foeKnown(kind: CaveFoe): boolean { return save[kind] === true; }
 export function markFoeKnown(kind: CaveFoe) {

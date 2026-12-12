@@ -176,6 +176,9 @@ class Eyes {
   /** Course du cristal dans `tau` secondes : la même horloge que le jeu, lue comme un joueur lit son rythme. */
   crusherDrop(c, tau) {
     const period = c.def.period ?? 3, travel = c.def.h ?? 150;
+    // Pendule du sanctuaire (`kind` 4) : 1 quand sa boule passe en bas de sa course, à hauteur du panda (LevelScene,
+    // PEND_SWING et PEND_LOW).
+    if (c.def.kind === 4) return Math.abs(0.96 * Math.sin(((((c.t + tau) % period) + period) % period) / period * Math.PI * 2)) < 0.29 ? 1 : 0;
     const fallT = travel / 1050, riseT = travel / 130;
     const upT = Math.max(0.2, period - 0.6 - fallT - 0.5 - riseT);
     const t = (((c.t + tau) % period) + period) % period;
@@ -188,7 +191,7 @@ class Eyes {
    *  vapeur des forges (`kind` 2 et 3) : ils brûlent sur toute leur hauteur dès qu'ils sortent ; seul compte qu'ils soient
    *  rentrés tout le temps du passage. */
   crusherSafe(c, t0, t1, headY) {
-    if (c.def.kind === 2 || c.def.kind === 3) {
+    if (c.def.kind === 2 || c.def.kind === 3 || c.def.kind === 4) {
       for (let t = Math.max(0, t0); t <= t1; t += 0.03) if (this.crusherDrop(c, t) > 0) return false;
       return true;
     }
@@ -203,19 +206,40 @@ class Eyes {
    */
   crusherJumpSafe(c, x0, x1, t0, feet) {
     // Demi-largeur de ce qui blesse, plus celle du panda et une marge : cristal et piston 20, coulée 13, jet de vapeur 22.
-    const v = 540, g = 1500, air = 2 * v / g, half = 15 + (c.def.kind === 2 ? 13 : c.def.kind === 3 ? 22 : 20) + 8;
+    const v = 540, g = 1500, air = 2 * v / g, half = c.def.kind === 4 ? this.crushReach(c) : 15 + (c.def.kind === 2 ? 13 : c.def.kind === 3 ? 22 : 20) + 8;
     for (let k = -0.1; k <= air + 0.1; k += 0.02) {
       const tau = Math.min(Math.max(k, 0), air);
       const x = x0 + (x1 - x0) * tau / air;
       if (Math.abs(x - c.def.x) >= half) continue;
       const bottom = feet - (v * tau - g / 2 * tau * tau), top = bottom - 46;
-      if (c.def.kind === 2) { if (this.crusherDrop(c, t0 + k) > 0) return false; continue; }
+      if (c.def.kind === 2 || c.def.kind === 4) { if (this.crusherDrop(c, t0 + k) > 0) return false; continue; }
       if (c.def.kind === 3) { if (bottom > c.def.y - this.crusherDrop(c, t0 + k) - 10 && this.crusherDrop(c, t0 + k) > 0) return false; continue; }
       const tip = c.def.y + this.crusherDrop(c, t0 + k) + 126;
       if (top < tip + 10 && bottom > tip - 63 - 10) return false;
     }
     return true;
   }
+  /**
+   * Pendule (`kind` 4) : le panda, debout, qui part de `x0` dans `t0` s et marche vers `dir` à la vitesse `speed`, passe-t-il
+   * sous la boule sans la toucher ? On suit la boule au même instant, avec la même géométrie que le jeu (LevelScene,
+   * PEND_SWING, PEND_PIVOT, PEND_R : tige de `def.h` u, boîte de 0,85 × 22 u de rayon), et une marge.
+   */
+  pendulumClear(c, x0, dir, t0, speed, feet) {
+    const period = c.def.period ?? 3, len = c.def.h ?? 196, r = 22 * 0.85 + 8;
+    const reach = this.crushReach(c);
+    for (let k = 0; k <= 3; k += 0.02) {
+      const x = x0 + dir * speed * k;
+      if ((x - c.def.x) * dir > reach) break;
+      const a = 0.96 * Math.sin(((((c.t + t0 + k) % period) + period) % period) / period * Math.PI * 2);
+      const bx = c.def.x + len * Math.sin(a), by = c.def.y + 12 + len * Math.cos(a);
+      if (Math.abs(bx - x) < 15 + r && by + r > feet - 46 && by - r < feet) return false;
+    }
+    return true;
+  }
+  /** Demi-largeur de la place qu'un pilon interdit au panda (u) : 40 sous un cristal, un piston, une coulée ou un jet ;
+   *  sous un pendule, la course de sa boule quand elle descend à hauteur du panda (54 u de part et d'autre, tige de 220 u),
+   *  son rayon (19 u), le panda (15) et une marge. */
+  crushReach(c) { return c.def.kind === 4 ? 96 : 40; }
   /** Stalactites encore accrochées (ou qui tremblent). */
   drops() { return this.L.spikes.filter(s => s.drop && s.drop.mode !== 'gone'); }
   foes() { return this.L.enemies; }
@@ -254,7 +278,7 @@ class Robot {
   safeHold(x, dir, back = false) {
     const e = this.eyes;
     for (let n = 0; n < 40; n++) {
-      const bad = e.crushers().some(c => Math.abs(c.def.x - x) < 60)
+      const bad = e.crushers().some(c => Math.abs(c.def.x - x) < e.crushReach(c) + 20)
         || e.drops().some(s => Math.abs(s.def.x - x) < 72)
         || e.foes().some(f => {
           if (!e.sameFloor(f) || f.mode === 'shelter') return false;
@@ -288,7 +312,7 @@ class Robot {
     for (const c of e.crushers()) {
       // Le cristal pend du plafond : il compte s'il descend jusqu'au sol où marche l'ennemi.
       if (c.def.y > f.def.y || c.def.y + 126 + (c.def.h ?? 150) < f.def.y - 60) continue;
-      const edge = c.def.x + dir * 62;
+      const edge = c.def.x + dir * (e.crushReach(c) + 22);
       if ((near - c.def.x) * dir > 0 && (edge - back) * dir > 0) back = edge;
     }
     for (const g of e.foes()) {
@@ -296,6 +320,12 @@ class Robot {
       const [a, b] = e.zone(g);
       const edge = (dir > 0 ? b : a) + dir * 44;
       if ((near - (dir > 0 ? a : b)) * dir > 0 && (edge - back) * dir > 0) back = edge;
+    }
+    // Ni dans l'eau ni dans un trou : on n'attend pas au-delà du dernier sol ferme avant lui (le panda qui retombe d'un saut
+    // juste au bord d'une mare reculerait dedans en freinant).
+    for (let x = near; (x - back) * dir > 0; x -= dir * 8) {
+      const s = e.support(x - dir * 16, f.def.y);
+      if (s === null || s > f.def.y + 6) { back = x + dir * 8; break; }
     }
     return [back, near];
   }
@@ -387,12 +417,17 @@ class Robot {
 
     // Cristaux-pilons : on ne s'engage que si le cristal reste en haut tout le temps du passage.
     for (const c of e.crushers()) {
-      const ahead = (c.def.x - cx) * dir;
-      // À moins de 40 u du cristal on est dessous : on ne s'y arrête plus.
-      if (ahead < 40 || ahead > 420 || (x - c.def.x) * dir < -30) continue;
-      const hold = this.safeHold(c.def.x - dir * 64, dir);
-      const tin = Math.max(0, (ahead - 40) / SPEED - 0.1), tout = (ahead + 40) / SPEED + 0.16 + lag + (this.style === 'fonceur' ? 0 : 0.12);
-      if (!e.crusherSafe(c, tin, tout, e.feet - 46)) {
+      const ahead = (c.def.x - cx) * dir, reach = e.crushReach(c);
+      // À moins de 40 u du cristal on est dessous : on ne s'y arrête plus (sous la course d'un pendule, de même).
+      if (ahead < reach || ahead > 420 + reach - 40 || (x - c.def.x) * dir < -30) continue;
+      const hold = this.safeHold(c.def.x - dir * (reach + 24), dir);
+      const tin = Math.max(0, (ahead - reach) / SPEED - 0.1), tout = (ahead + reach) / SPEED + 0.16 + lag + (this.style === 'fonceur' ? 0 : 0.12);
+      // Sous un pendule, on suit sa boule pas à pas : on passe derrière elle, quand elle remonte de l'autre côté. Le panda à
+      // l'arrêt repart un peu plus lentement (il accélère) : on compte une vitesse moindre et le temps de réaction.
+      const clear = c.def.kind === 4
+        ? e.pendulumClear(c, cx, dir, lag, Math.abs(p.vx) > 150 ? SPEED : 170, e.feet) && e.pendulumClear(c, cx, dir, lag + 0.12, Math.abs(p.vx) > 150 ? SPEED : 170, e.feet)
+        : e.crusherSafe(c, tin, tout, e.feet - 46);
+      if (!clear) {
         this.note = 'pilon';
         if ((hold - cx) * dir > 12) { this.keys({ left: dir < 0, right: dir > 0 }); return 'go'; }
         this.holdAt(hold);
@@ -588,7 +623,10 @@ class Robot {
     // (un ennemi juste derrière un cristal-pilon), tout joueur sort la lanterne si elle est prête.
     const lantern = this.style === 'lanterne' || (this.style === 'fonceur' && this.lanternReady() && f.kind !== 'top' && f.kind !== 'slug')
       || (this.lanternReady() && f.kind !== 'shade' && this.tight(f, dir));
-    if (lantern) {
+    // Une luciole d'ombre (ou ce qui vole comme elle) qui fonce déjà, à portée : on reste accroupi, elle passe au-dessus.
+    // Se relever pour sortir la lanterne (on ne la lance pas accroupi en glissade), c'est se mettre sur son chemin.
+    const dashing = f.kind === 'shade' && (f.mode === 'dash' || f.mode === 'warn') && cx > za - 70 && cx < zb + 70 && p.low;
+    if (lantern && !dashing) {
       if (d <= 100 && d > -30) {
         if (this.lanternReady()) { this.press('lantern'); this.note = 'lanterne'; }
         else if (d < 70) { this.holdAt(this.safeHold(f.x - dir * 170, dir), f.kind === 'shade'); return 'hold'; }
@@ -728,13 +766,13 @@ class Robot {
     const fx = this.foeAt(f, 0.65 + lag);
     let land = cx + p.vx * lag + dir * (run ? 158 : 132), short = false;
     for (const c of e.crushers()) {
-      const ahead = (c.def.x - land) * dir;
-      if (ahead > -44 && ahead < 62) { land = c.def.x - dir * 64; short = true; }
+      const ahead = (c.def.x - land) * dir, reach = e.crushReach(c);
+      if (ahead > -reach - 4 && ahead < reach + 22) { land = c.def.x - dir * (reach + 24); short = true; }
     }
     if ((land - fx) * dir < 40 + half) return wait(this.waitSpot(f, dir), 'attend qu\'il s\'écarte');
     // Un cristal-pilon au-dessus du saut : il doit rester en haut tout le temps du vol.
     for (const c of e.crushers()) {
-      if ((c.def.x - cx) * dir < -44 || (c.def.x - land) * dir > 44) continue;
+      if ((c.def.x - cx) * dir < -e.crushReach(c) - 4 || (c.def.x - land) * dir > e.crushReach(c) + 4) continue;
       if (!e.crusherSafe(c, 0, 0.8 + lag, e.feet - 46 - 100)) return wait(this.waitSpot(f, dir), 'pilon au-dessus du saut');
     }
     if (e.support(land) === null) return null;
@@ -1299,7 +1337,7 @@ export async function run(opts = {}) {
   const L = scene();
   if (!L) throw new Error('Aucun niveau affiché');
   const kind = L.level.boss?.kind;
-  const robot = kind === 'roncemere' || kind === 'scarab' || kind === 'ibex' || kind === 'hermitcrab' || kind === 'golem' ? new RoncemereRobot(opts) : kind === 'poupon' ? new PouponRobot(opts) : kind === 'medusaqueen' ? new MedusaQueenRobot(opts) : kind === 'selunacre' || kind === 'dunaroc' || kind === 'givrelune' || kind === 'coralene' || kind === 'braseole' ? new SelunacreRobot(opts) : kind === 'giantfrog' ? new GiantFrogRobot(opts) : L.level.boss ? new ArenaRobot(opts) : new Robot(opts);
+  const robot = kind === 'roncemere' || kind === 'scarab' || kind === 'ibex' || kind === 'hermitcrab' || kind === 'golem' || kind === 'woodecho' ? new RoncemereRobot(opts) : kind === 'poupon' ? new PouponRobot(opts) : kind === 'medusaqueen' ? new MedusaQueenRobot(opts) : kind === 'selunacre' || kind === 'dunaroc' || kind === 'givrelune' || kind === 'coralene' || kind === 'braseole' || kind === 'lumaelle' ? new SelunacreRobot(opts) : kind === 'giantfrog' ? new GiantFrogRobot(opts) : L.level.boss ? new ArenaRobot(opts) : new Robot(opts);
   const max = (opts.max ?? 420) / DT;
   // Le jeu en pause : seul le robot fait avancer la simulation, pas à pas, comme le ferait la boucle du jeu.
   L.paused = true;

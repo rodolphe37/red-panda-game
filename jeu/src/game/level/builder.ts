@@ -157,6 +157,14 @@ export class LevelBuilder {
           if (rnd() < 0.6) this.decor('fo_big', [0, 1, 4, 5, 1, 4][Math.floor(rnd() * 6)], c + rnd(), y, { layer: 'far', scale: 0.85 + rnd() * 0.3, flip: rnd() < 0.5 });
           else this.decor('fo_arch', [0, 1, 2, 3, 4, 5][Math.floor(rnd() * 6)], c + rnd(), y, { layer: 'far', scale: 0.85 + rnd() * 0.25, flip: rnd() < 0.5 });
           nextTree = c + 7 + rnd() * 6;
+        } else if (this.theme === 'sanctuary') {
+          if (relays.some(e => Math.abs(e.x - (c + 0.5) * TILE) < 3 * TILE)) continue;
+          // Sanctuaire : arbre d'or, colonne-lanterne, étagère à lanternes, rideau entre deux colonnes ; ou l'architecture
+          // (arche, colonne, escalier, balustrade, niche, porte voûtée). Jamais la cloche ni la vasque, trop basses pour le
+          // fond ; ni colonne-lanterne ni étagère derrière une lanterne ancestrale à rallumer (elles se confondraient).
+          if (rnd() < 0.6) this.decor('sa_big', [0, 1, 2, 4, 0, 4][Math.floor(rnd() * 6)], c + rnd(), y, { layer: 'far', scale: 0.85 + rnd() * 0.3, flip: rnd() < 0.5 });
+          else this.decor('sa_arch', [0, 1, 2, 3, 4, 5][Math.floor(rnd() * 6)], c + rnd(), y, { layer: 'far', scale: 0.85 + rnd() * 0.25, flip: rnd() < 0.5 });
+          nextTree = c + 7 + rnd() * 6;
         } else if (this.theme === 'village') {
           this.decor('vg_house', Math.floor(rnd() * 5), c + rnd(), y, { layer: 'far', scale: 0.9 + rnd() * 0.25, flip: rnd() < 0.5 });
           nextTree = c + 9 + rnd() * 6;
@@ -217,6 +225,13 @@ export class LevelBuilder {
             const ahead = front && (frame === 0 || frame === 1);
             if (k < 0.1 && wide) this.add('decor', x, y, { sheet: 'fo_big', frame: rnd() < 0.5 ? 2 : 3, layer: 'back', scale: 0.5 + rnd() * 0.2, flip: rnd() < 0.5 });
             else if (frame === 7 || frame === 9 ? wide : true) this.add('decor', x, y, { sheet: 'fo_item', frame, layer: ahead ? 'front' : 'back', scale: (ahead ? 0.85 : 0.9) + rnd() * 0.3, flip: rnd() < 0.5 });
+          } else if (this.theme === 'sanctuary') {
+            // Lanternes rondes et hautes, plante en pot, vasque fleurie, livres, tapis roulé, bougeoir, coussin, clochette,
+            // coupe ; parfois la cloche ou la vasque ; un peu de plantes devant.
+            const frame = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 2, 3][Math.floor(rnd() * 12)];
+            const ahead = front && (frame === 2 || frame === 3);
+            if (k < 0.1 && wide) this.add('decor', x, y, { sheet: 'sa_big', frame: rnd() < 0.5 ? 3 : 5, layer: 'back', scale: 0.5 + rnd() * 0.2, flip: rnd() < 0.5 });
+            else if (frame === 3 || frame === 5 ? wide : true) this.add('decor', x, y, { sheet: 'sa_item', frame, layer: ahead ? 'front' : 'back', scale: (ahead ? 0.85 : 0.9) + rnd() * 0.3, flip: rnd() < 0.5 });
           } else if (this.theme === 'village') {
             // Enseigne, établi, tonneau : peu d'objets, le plancher reste dégagé.
             if (k < 0.5) this.add('decor', x, y, { sheet: 'vg_item', frame: [3, 5, 6, 6][Math.floor(rnd() * 4)], layer: 'back', scale: 0.9 + rnd() * 0.25, flip: rnd() < 0.5 });

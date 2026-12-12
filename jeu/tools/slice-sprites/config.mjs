@@ -1569,6 +1569,163 @@ IMAGES.push(
   { key: 'bg_arena_w09', src: OB + 'W09-15_arene-braseole_v3.png', height: 1080, jpg: true, pack: 'boss9', out: 'worlds/w09/bg_arena' },
 );
 
+// ── Monde 10 : sanctuaire des lanternes perdues (W10-01 à W10-20, guide § 12.51). Tout est dans le lot `w10`, chargé à
+// l'entrée des niveaux du monde ; Lumaëlle (G10) dans le lot `boss10`, l'Écho des bois (MG28) dans `mini10`. Pierre ivoire
+// polie au liseré d'or pâle sur une bande de pierre bleu nuit ; le pourpre ne marque que les dangers (pics, pendule).
+const W10T = OB + 'W10-01_terrain-sanctuaire_6_v3.png';
+const W10P = OB + 'W10-02_plateformes-architecture-sanctuaire_12_v3.png';
+const W10M = OB + 'W10-06_mecanismes-sanctuaire_16_v3.png';
+const W10Q = OB + 'W10-07_plateforme-lumineuse-sanctuaire_10_v3.png';
+const W10D = OB + 'P33-P35_pics-pendule-dalle_11_v3.png';
+const W10E = OB + 'FX35_memoire-lanternes_v3.png';
+const W10L = OB + 'O31_lueurs-lanterne-ancestrale_v3.png';
+const EN37A = EN + 'EN37-A_lanterne-errante_10_v3.png', EN37B = EN + 'EN37-B_lanterne-errante_6_v3.png';
+const EN38A = EN + 'EN38-A_papillon-cendre_10_v3.png', EN38B = EN + 'EN38-B_papillon-cendre_vol_6_v3.png';
+const EN39A = EN + 'EN39-A_statuette-eveillee_10_v3.png', EN39B = EN + 'EN39-B_statuette-eveillee_6_v3.png';
+const EN40A = EN + 'EN40-A_voile-oubli_10_v3.png', EN40B = EN + 'EN40-B_voile-oubli_6_v3.png';
+const w10 = 'worlds/w10/';
+const sanct = (sheet) => ({ ...sheet, pack: 'w10' });
+/** Ennemi du sanctuaire : planches A (attente 2–5, apaisement 6–9) et B, dans la case de l'ennemi qui a le même
+ *  comportement, au même repère des pieds. */
+const memory = (name, a, b, cell, groundY, scaleA, scaleB, extraB = {}) => {
+  const base = { cell, anchor: 'feet', groundY, minArea: 8000, alphaFloor: 40 };
+  const out = k => 'characters/enemies/' + name + '_' + k;
+  return [
+    { key: name + '_idle', src: a, out: out('idle'), pick: [2, 3, 4, 5], scale: scaleA, meta: { fps: 6, loop: true }, ...base },
+    { key: name + '_shelter', src: a, out: out('shelter'), pick: [6, 7, 8, 9], scale: scaleA, meta: { fps: 8, loop: false }, ...base },
+    { key: name + '_move', src: b, out: out('move'), scale: scaleB, meta: { fps: 10, loop: true }, ...base, ...extraB },
+  ].map(sanct);
+};
+SHEETS.push(
+  // Ennemis. Lanterne errante (EN37) = fourmi de cuivre (elle patrouille d'un bout à l'autre de son chemin) : B six pas
+  // sur ses petits pieds. Papillon de cendre (EN38) = boule de suie (il traverse son couloir à hauteur de tête) : B six
+  // battements d'ailes calés sur le milieu du corps. Statuette éveillée (EN39) = chaudron sautillant (elle se ramasse puis
+  // bondit en arc vers le panda) : B 0 debout, 1–2 elle se penche, 3–4 ramassée, 5 debout ; `statue_hop` garde 5, 4, 0, 3.
+  // Voile d'oubli (EN40) = limace-cristal (il se ramasse en boule puis s'étire d'un coup au ras du sol) : B six temps.
+  ...memory('lantern', EN37A, EN37B, [300, 225], 216, 0.42, 0.27),
+  ...memory('ashmoth', EN38A, EN38B, [240, 210], 204, 0.5, 0.42, { anchor: 'mass', dy: 8 }),
+  sanct({ key: 'statue_idle', src: EN39A, out: 'characters/enemies/statue_idle', pick: [2, 3, 4, 5], cell: [200, 176], anchor: 'feet', groundY: 170, minArea: 8000, alphaFloor: 40, scale: 0.44, meta: { fps: 6, loop: true } }),
+  sanct({ key: 'statue_hop', src: EN39B, out: 'characters/enemies/statue_hop', pick: [5, 4, 0, 3], cell: [200, 176], anchor: 'feet', groundY: 170, minArea: 8000, alphaFloor: 40, scale: 0.29, meta: { fps: 10, loop: false } }),
+  sanct({ key: 'statue_shelter', src: EN39A, out: 'characters/enemies/statue_shelter', pick: [6, 7, 8, 9], cell: [200, 176], anchor: 'feet', groundY: 170, minArea: 8000, alphaFloor: 40, scale: 0.44, meta: { fps: 8, loop: false } }),
+  ...memory('shroud', EN40A, EN40B, [220, 180], 174, 0.5, 0.45),
+  // Décor : grands éléments (arbre doré, colonne-lanterne, étagère à lanternes, cloche, rideau, vasque), petits (lanterne
+  // ronde, lanterne haute, plante en pot, vasque fleurie, livres, tapis roulé, bougeoir, coussin, clochette, coupe),
+  // architecture (arche, colonne, escalier, balustrade, niche, porte voûtée), avant-plan (chaîne, rideau, lanterne
+  // éteinte, colonne brisée, branche).
+  sanct({ key: 'sa_big', src: OB + 'W10-03_grands-elements-decor-sanctuaire_6_v3.png', out: w10 + 'big', cell: [480, 560], anchor: 'feet', groundY: 552, minArea: 8000, alphaFloor: 40, scale: 0.85, meta: {} }),
+  sanct({ key: 'sa_item', src: OB + 'W10-04_petits-elements-decor-sanctuaire_10_v3.png', out: w10 + 'item', cell: [320, 320], anchor: 'feet', groundY: 316, minArea: 8000, alphaFloor: 40, scale: 0.66, meta: {} }),
+  sanct({ key: 'sa_arch', src: W10P, out: w10 + 'arch', pick: [6, 7, 8, 9, 10, 11], cell: [360, 310], anchor: 'feet', groundY: 304, minArea: 8000, alphaFloor: 40, scale: 0.95, meta: {} }),
+  // Plateformes qui font la navette (W10-02, ligne 1 : dalle, console, longue dalle), calées sur leur dessus.
+  sanct({ key: 'sa_plat', src: W10P, out: w10 + 'plat', pick: [0, 1, 2], cell: [260, 112], padX: 4, anchor: 'top', topY: 4, minArea: 8000, alphaFloor: 40, scale: 0.68, meta: {} }),
+  sanct({ key: 'sa_fg', src: OB + 'W10-14_avant-plan-sanctuaire_5_v3.png', out: w10 + 'fg', cell: [500, 450], anchor: 'center', minArea: 8000, alphaFloor: 40, scale: 0.6, meta: {} }),
+  // Mécanismes (W10-06), chaque ligne découpée par cases. Lanterne-souvenir sur son socle (ligne 2 : 0 éteinte, 1 qui
+  // s'éveille, 2 allumée, 3 le socle vide) : le « prisme » du sanctuaire, que la mémoire des lanternes rallume et qui tient
+  // les ponts de lumière. Dalle de mémoire (ligne 3 : 0 entière, 1 qui s'effrite en poussière d'or, 2 presque partie,
+  // 3 quelques paillettes) : la planche fragile du monde, qui se refait un peu plus tard. Porte ronde (ligne 4 : 0 fermée,
+  // 1 son mécanisme tourne, 2 entrouverte, 3 ouverte) : la porte que le levier du monde ouvre.
+  sanct({ key: 'sa_lamp', src: W10M, out: w10 + 'lamp', cells: [[340, 330, 260, 290], [638, 330, 260, 290], [940, 330, 260, 290], [50, 330, 260, 290]], anchor: 'grid', cell: [156, 174], scale: 0.6, alphaFloor: 40, minArea: 6, meta: { fps: 8, loop: false } }),
+  sanct({ key: 'sa_slab', src: W10M, out: w10 + 'slab', cells: [[30, 680, 296, 160], [330, 680, 296, 160], [630, 680, 296, 160], [930, 680, 296, 160]], anchor: 'grid', cell: [192, 104], scale: 0.65, alphaFloor: 40, minArea: 6, meta: {} }),
+  sanct({ key: 'sa_door', src: W10M, out: w10 + 'door', cells: [[30, 905, 298, 290], [328, 905, 298, 290], [622, 905, 302, 290], [930, 905, 298, 290]], anchor: 'grid', cell: [179, 174], scale: 0.6, alphaFloor: 40, minArea: 6, meta: {} }),
+  // Dangers (P33 à P35) : pics de cristal pâle aux pointes pourpres (le rang d'une tuile), pendule de bronze (plus bas,
+  // en deux morceaux), dalle qui s'effondre (0 entière, 1 fendue de pourpre, 2 qui tombe,
+  // 3 quelques débris).
+  sanct({ key: 'sa_spike', src: W10D, out: w10 + 'spike', crop: { left: 0, top: 40, width: 1672, height: 220 }, pick: [0], cell: [240, 200], anchor: 'feet', groundY: 194, minArea: 15000, alphaFloor: 40, scale: 0.55, meta: {} }),
+  sanct({ key: 'sa_crumble', src: W10D, out: w10 + 'crumble', cells: [[45, 650, 380, 230], [444, 650, 380, 230], [840, 650, 400, 230], [1240, 650, 380, 230]], anchor: 'grid', cell: [228, 138], scale: 0.6, alphaFloor: 40, minArea: 6, meta: {} }),
+  // Blocs propres au sanctuaire (W10-18) : passage secret (0 normal, 1 fissures d'or, 2 ouvert) et bloc cassable (0
+  // intact, 1 fissuré, 2 éboulé ; 3–8 débris).
+  sanct({ key: 'sa_secret', src: OB + 'W10-18_bloc-secret-sanctuaire_3_v3.png', out: w10 + 'secret', cell: [208, 208], anchor: 'center', minArea: 20000, alphaFloor: 40, scale: 192 / 506, meta: {} }),
+  sanct({ key: 'sa_breakable', src: OB + 'W10-18_bloc-cassable-sanctuaire_9_v3.png', out: w10 + 'breakable', cell: [224, 208], anchor: 'center', minArea: 3000, alphaFloor: 40, scale: 0.57, meta: {} }),
+  // Plateformes lumineuses (W10-07, fond noir) : 6 images d'allumage, 4 d'extinction, les deux lignes à la même taille.
+  sanct({ key: 'sa_lumi_on', src: W10Q, out: w10 + 'lumi_on', crop: { left: 38, top: 240, width: 1596, height: 150 }, grid: [6, 1], cellCut: true, feather: 8, blackKey: { gain: 4, floor: 8, glow: { ref: 1, frames: [1, 2, 3, 4, 5], level: 60, gain: 1.4 } }, anchor: 'grid', cell: [320, 160], scale: 1.18, minArea: 6, alphaMin: 12, meta: { fps: 12, loop: false } }),
+  sanct({ key: 'sa_lumi_off', src: W10Q, out: w10 + 'lumi_off', crop: { left: 38, top: 540, width: 1064, height: 150 }, grid: [4, 1], cellCut: true, feather: 8, blackKey: { gain: 4, floor: 8, glow: { ref: 2, frames: [0, 1, 2], level: 60, gain: 1.4 } }, anchor: 'grid', cell: [320, 160], scale: 1.18, minArea: 6, alphaMin: 12, meta: { fps: 10, loop: false } }),
+  // Mémoire des lanternes (FX35, fond noir), le pouvoir de W10-03 : six lueurs des contrées se rejoignent en une petite
+  // flamme d'ambre (ligne 2), puis un trait de lumière se dessine (ligne 1), l'onde du pouvoir.
+  sanct({ key: 'fx_memory', src: W10E, out: w10 + 'memory', crop: { left: 38, top: 520, width: 1596, height: 240 }, grid: [6, 1], cellCut: true, feather: 6, blackKey: { gain: 2, floor: 6 }, anchor: 'grid', cell: [134, 120], scale: 0.5, minArea: 6, alphaMin: 12, meta: { fps: 14, loop: false } }),
+  sanct({ key: 'fx_memoryline', src: W10E, out: w10 + 'memoryline', crop: { left: 38, top: 220, width: 1596, height: 120 }, grid: [6, 1], cellCut: true, feather: 6, blackKey: { gain: 2, floor: 6 }, anchor: 'grid', cell: [134, 60], scale: 0.5, minArea: 6, alphaMin: 12, meta: { fps: 14, loop: false } }),
+  // Lueurs des contrées et lanterne ancestrale (O31) : les dix lueurs (une par monde), et la grande lanterne (0 éteinte,
+  // 1 à demi rallumée, 2 rallumée) : les trois lanternes de l'arène de Lumaëlle.
+  sanct({ key: 'sa_glows', src: W10L, out: w10 + 'glows', crop: { left: 0, top: 100, width: 1672, height: 160 }, cell: [120, 120], anchor: 'center', minArea: 3000, alphaFloor: 20, scale: 1, meta: {} }),
+  sanct({ key: 'sa_ancestral', src: W10L, out: w10 + 'ancestral', cells: [[200, 290, 330, 560], [672, 290, 330, 560], [1140, 290, 334, 560]], anchor: 'grid', cell: [200, 336], scale: 0.6, alphaFloor: 40, minArea: 6, meta: {} }),
+);
+IMAGES.push(
+  // Sol du sanctuaire : dalles d'ivoire au liseré d'or sur la maçonnerie ivoire. Bande prise dans la pièce du milieu de
+  // la ligne 1 (à gauche de sa niche), fondue en bas dans la maçonnerie du remplissage ; embouts des pièces gauche et
+  // droite (arrondi et colonne) ; remplissage dans le bloc carré (dessin 4), flancs pris sur ses bords ; dessous : la
+  // bande de pierre bleu nuit du bas des pièces.
+  { key: 'sa_ground_top', src: W10T, crop: { left: 560, top: 188, width: 220, height: 150 }, alphaFloor: 40, fadeBottom: 0.2, tileX: 0.15, height: 96, out: w10 + 'ground_top', pack: 'w10' },
+  { key: 'sa_ground_fill', src: W10T, crop: { left: 110, top: 606, width: 322, height: 228 }, tileX: 0.2, tileY: 0.2, height: 192, out: w10 + 'ground_fill', pack: 'w10' },
+  { key: 'sa_ground_cap_l', src: W10T, crop: { left: 70, top: 186, width: 150, height: 206 }, alphaFloor: 40, fadeInner: { side: 'right', width: 0.3 }, height: 132, out: w10 + 'ground_cap_l', pack: 'w10' },
+  { key: 'sa_ground_cap_r', src: W10T, crop: { left: 1316, top: 186, width: 150, height: 206 }, alphaFloor: 40, fadeInner: { side: 'left', width: 0.3 }, height: 132, out: w10 + 'ground_cap_r', pack: 'w10' },
+  { key: 'sa_ground_side_l', src: W10T, crop: { left: 106, top: 610, width: 110, height: 220 }, narrow: { from: 'left', width: 55 }, alphaFloor: 40, fadeInner: { side: 'right', width: 0.45 }, tileY: 0.25, height: 144, out: w10 + 'ground_side_l', pack: 'w10' },
+  { key: 'sa_ground_side_r', src: W10T, crop: { left: 324, top: 610, width: 110, height: 220 }, narrow: { from: 'right', width: 55 }, alphaFloor: 40, fadeInner: { side: 'left', width: 0.45 }, tileY: 0.25, height: 144, out: w10 + 'ground_side_r', pack: 'w10' },
+  { key: 'sa_ground_under', src: W10T, crop: { left: 130, top: 836, width: 130, height: 48 }, alphaFloor: 40, tileX: 0.15, height: 30, out: w10 + 'ground_under', pack: 'w10' },
+  // Plateforme fine : la barre d'or (W10-02, pièce 4) ; son bout droit est le gauche retourné.
+  { key: 'sa_plank_mid', src: W10P, crop: { left: 990, top: 236, width: 90, height: 54 }, alphaFloor: 40, tileX: 0.1, height: 44, out: w10 + 'plank_mid', pack: 'w10' },
+  { key: 'sa_plank_l', src: W10P, crop: { left: 922, top: 236, width: 50, height: 54 }, alphaFloor: 40, height: 44, out: w10 + 'plank_l', pack: 'w10' },
+  { key: 'sa_plank_r', src: W10P, crop: { left: 922, top: 236, width: 50, height: 54 }, flop: true, alphaFloor: 40, height: 44, out: w10 + 'plank_r', pack: 'w10' },
+  // Pont de lumière (W10-06, ligne 1) : bout gauche, milieu répétable, bout droit.
+  { key: 'sa_bridge_l', src: W10M, crop: { left: 44, top: 138, width: 264, height: 100 }, alphaFloor: 20, height: 50, out: w10 + 'bridge_l', pack: 'w10' },
+  { key: 'sa_bridge_mid', src: W10M, crop: { left: 380, top: 146, width: 196, height: 84 }, alphaFloor: 20, tileX: 0.1, height: 42, out: w10 + 'bridge_mid', pack: 'w10' },
+  { key: 'sa_bridge_r', src: W10M, crop: { left: 646, top: 138, width: 254, height: 100 }, alphaFloor: 20, height: 50, out: w10 + 'bridge_r', pack: 'w10' },
+  // Pendule (P34, le dessin du milieu) : son support et son pivot, sa boule ; le jeu dessine la tige, de la longueur voulue.
+  { key: 'sa_pend_top', src: W10D, crop: { left: 595, top: 293, width: 115, height: 68 }, alphaFloor: 40, height: 45, out: w10 + 'pend_top', pack: 'w10' },
+  { key: 'sa_pend_ball', src: W10D, crop: { left: 585, top: 444, width: 130, height: 156 }, alphaFloor: 40, height: 117, out: w10 + 'pend_ball', pack: 'w10' },
+  { key: 'sa_portal_frame', src: OB + 'W10-12_portail-sanctuaire_v3.png', height: 360, out: w10 + 'portal_frame', pack: 'w10' },
+  { key: 'sa_bg_sky', src: OB + 'W10-13_parallaxe-couche1-ciel_v3.png', tileX: 0.15, height: 1080, jpg: true, out: w10 + 'bg_sky', pack: 'w10' },
+  { key: 'sa_bg_far', src: OB + 'W10-13_parallaxe-couche2-lointain_v3.png', tileX: 0.12, height: 1080, out: w10 + 'bg_far', pack: 'w10' },
+  { key: 'sa_bg_midfar', src: OB + 'W10-13_parallaxe-couche3-intermediaire_v3.png', alphaFloor: 40, tileX: 0.12, height: 1080, out: w10 + 'bg_midfar', pack: 'w10' },
+  { key: 'sa_bg_midnear', src: OB + 'W10-13_parallaxe-couche4-proche_v3.png', tileX: 0.12, height: 1080, out: w10 + 'bg_midnear', pack: 'w10' },
+);
+
+// Lumaëlle (G10), gardienne du sanctuaire, lot `boss10` : un esprit-lanterne qui flotte, chaque planche calée sur le bas
+// de sa robe, à l'échelle de l'attente (B, 520 px de haut ;
+// la tête-lanterne y fait 180 px de large). Déplacement (C) dessiné à 78 %, avertissement (D) à 125 %, ruban (E) à 90 %,
+// récupération (H, à genoux) à 128 % : chacun ramené à la taille de l'attente. `grid` : un dessin par case, dans l'ordre.
+const lumaelle = (key, src, scale, fps, loop = false, n = 6) => ({
+  key, src: EN + src, out: 'characters/guardians/' + key, cell: [440, 500], grid: [n, 1], anchor: 'feet', groundY: 490,
+  minArea: 20000, alphaFloor: 40, scale, pack: 'boss10', meta: { fps, loop },
+});
+SHEETS.push(
+  lumaelle('luma_idle', 'G10-B_lumaelle_attente_6_v3.png', 0.6, 6, true),
+  lumaelle('luma_walk', 'G10-C_lumaelle_deplacement_8_v3.png', 0.6 / 0.78, 10, true, 8),
+  lumaelle('luma_warn', 'G10-D_lumaelle_avertissement_4_v3.png', 0.6 * 0.8, 6, false, 4),
+  lumaelle('luma_ribbon', 'G10-E_lumaelle_attaque1_6_v3.png', 0.6 * 1.1, 9),
+  lumaelle('luma_lanterns', 'G10-F_lumaelle_attaque2_6_v3.png', 0.6, 8),
+  lumaelle('luma_spin', 'G10-G_lumaelle_attaque3_6_v3.png', 0.6, 9),
+  lumaelle('luma_recover', 'G10-H_lumaelle_recuperation_4_v3.png', 0.6 / 1.28, 5, false, 4),
+  lumaelle('luma_appease', 'G10-I_lumaelle_apaisement_6_v3.png', 0.6, 5),
+);
+IMAGES.push(
+  { key: 'luma_portrait', src: EN + 'G10-J_lumaelle_portrait_v3.png', trim: 40, alphaFloor: 40, height: 420, pack: 'dom', out: 'shared/ui/luma_portrait' },
+  { key: 'bg_arena_w10', src: OB + 'W10-15_arene-lumaelle_v3.png', height: 1080, jpg: true, pack: 'boss10', out: 'worlds/w10/bg_arena' },
+);
+
+// Chapitre 2 du sanctuaire. Miroir errant (EN59) = tourbillon de coton (il dérive, tourne sur lui-même de plus en plus
+// vite, fonce d'une impulsion, se repose) : B un tour complet (profil, trois quarts, face, dos, trois quarts, profil),
+// dessiné 1,75 fois plus grand que A. Lueur égarée (EN60) = étincelle errante (elle tremble, file d'un bout à l'autre de
+// son vol, se repose) : B six temps de fuite.
+SHEETS.push(
+  ...memory('glass', EN + 'EN59-A_miroir-errant_10_v3.png', EN + 'EN59-B_miroir-errant_tour_6_v3.png', [240, 200], 194, 0.6, 0.6 * 267 / 466),
+  ...memory('wisp', EN + 'EN60-A_lueur-egaree_10_v3.png', EN + 'EN60-B_lueur-egaree_fuite_6_v3.png', [200, 170], 164, 0.46, 0.46 * 241 / 270),
+);
+// L'Écho des bois (MG28), mini-gardien du chapitre 2, lot `mini10` : cerf de feutre aux bois en volutes, dans la case du
+// bouquetin de glace (il charge de même d'un mur à l'autre). Attente (B, 656 px de haut bois compris) à 70 % : environ
+// 115 u, sous les corniches à 128 u. Avertissement (D) à la même échelle ; charge (E) dessinée à 62 % de l'attente ;
+// apaisement (I) à l'échelle de l'attente. `grid` : un dessin par case, dans l'ordre.
+const mg28 = (key, file, scale, fps, loop = false, n = 4) => ({
+  key, src: EN + file, out: 'characters/guardians/' + key, cell: [600, 520], grid: [n, 1], anchor: 'feet', groundY: 512,
+  minArea: 20000, alphaFloor: 40, scale, pack: 'mini10', meta: { fps, loop },
+});
+SHEETS.push(
+  mg28('mg28_idle', 'MG28-B_echo-des-bois_attente_4_v3.png', 0.7, 5, true),
+  mg28('mg28_warn', 'MG28-D_echo-des-bois_avertissement_4_v3.png', 0.7, 7),
+  mg28('mg28_charge', 'MG28-E_echo-des-bois_charge_6_v3.png', 0.7 / 0.62, 12, true, 6),
+  mg28('mg28_appease', 'MG28-I_echo-des-bois_apaisement_4_v3.png', 0.7, 4),
+);
+IMAGES.push(
+  { key: 'mg28_portrait', src: EN + 'MG28-J_echo-des-bois_portrait_v3.png', trim: 40, alphaFloor: 40, height: 420, pack: 'dom', out: 'shared/ui/mg28_portrait' },
+);
+
 // ── Pièce secrète (guide § 8.5 et § 12.55) : le refuge des gardiens des lanternes, un seul décor pour tous les mondes (lot
 // `room`, chargé dans les niveaux qui ont une entrée : `level/secretRoom.ts`). Objets de pouvoir des mondes 1 à 5 (ST01)
 // et 6 à 10 (ST02, la bulle détachée de la conque regroupée avec elle) : dans des cases de 200 × 160 comme ceux de la

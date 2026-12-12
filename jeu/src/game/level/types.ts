@@ -23,7 +23,8 @@ export type EntityType =
   | 'sign' | 'hint' | 'decor' | 'animal' | 'water' | 'relay'
   | 'eclatillon' | 'crab' | 'shade' | 'top' | 'slug' | 'mole' | 'hog' | 'crow' | 'squirrel' | 'spider' | 'puppet' | 'beetle' | 'paperbird' | 'windbag' | 'medusa' | 'plume' | 'skyfish' | 'whirl' | 'sheep' | 'kite' | 'gust' | 'socle' | 'tilt' | 'frog' | 'moth' | 'reed' | 'angler' | 'dragonfly' | 'turtle' | 'scorpion' | 'snake' | 'cactus' | 'jerboa' | 'lizard' | 'jar' | 'echo' | 'penguin' | 'snowball' | 'stoat' | 'icicle' | 'pup' | 'flake' | 'ice' | 'gloom' | 'snail' | 'louse' | 'slab' | 'seal' | 'spikes' | 'vine' | 'wind' | 'crate' | 'prism' | 'bridge' | 'crusher' | 'cog' | 'current' | 'warden' | 'power'
   | 'hermit' | 'urchin' | 'puffer' | 'anemone' | 'tide' | 'gull' | 'shrimp'
-  | 'lavasnail' | 'soot' | 'hammer' | 'ant' | 'cauldron' | 'spark' | 'belt';
+  | 'lavasnail' | 'soot' | 'hammer' | 'ant' | 'cauldron' | 'spark' | 'belt'
+  | 'lantern' | 'ashmoth' | 'statue' | 'shroud' | 'glass' | 'wisp';
 
 /** Gardiens de passage (`scenes/Warden.ts`) : hulotte des averses, phalène des fougères (forêt), chauve-souris de quartz,
  *  grande luciole d'ombre (grottes), cerf-volant d'orage, araignée tisseuse (village). */
@@ -60,7 +61,11 @@ export type EntityDef = {
    * l'éclatillon. Forges : escargot de lave (`lavasnail`) comme l'escargot de mousse, boule de suie (`soot`) comme la
    * luciole d'ombre, marteau-pilon (`hammer`) comme l'anémone claqueuse (il frappe sur place), fourmi de cuivre (`ant`)
    * comme le scarabée de cuivre ; au chapitre 2, chaudron sautillant (`cauldron`) comme l'éclatillon, étincelle errante
-   * (`spark`) comme l'oiseau de papier. Tapis de laiton (`belt`) : `x` bord gauche, `y` le dessus du sol où il est posé,
+   * (`spark`) comme l'oiseau de papier. Sanctuaire : lanterne errante (`lantern`) comme le scarabée de cuivre, papillon
+   * de cendre (`ashmoth`) comme la luciole d'ombre, statuette éveillée (`statue`) comme l'éclatillon, voile d'oubli
+   * (`shroud`) comme le hérisson ; au chapitre 2, miroir errant (`glass`, pour ne pas partager le drapeau des miroirs de lune du marais) comme le tourbillon, lueur égarée (`wisp`)
+   * comme l'oiseau de papier. Pendule du sanctuaire : un `crusher` de `kind` 4, `x` son pivot, `y` le dessous du plafond
+   * où il est accroché, `h` la longueur de sa tige (u), `period` son aller et retour (s), `phase` (0 à 1) où il en est au départ. Tapis de laiton (`belt`) : `x` bord gauche, `y` le dessus du sol où il est posé,
    * `w` sa largeur (u) ; il emporte vers la droite (vers la gauche avec `flip`) le panda qui marche dessus. Marée montante (`tide`) : `x` bord gauche du
    * bassin, `w` sa largeur, `y` son fond (le sable de la marée basse), `h` la hauteur de la marée haute au-dessus du fond,
    * `period` son cycle (s), `phase` (0 à 1) où elle en est au départ ; son poteau est posé à gauche du bassin. */
@@ -124,7 +129,7 @@ export type LevelData = {
   entities: EntityDef[];
   spawn: { x: number; y: number };
   /** Monde : forêt, grottes de cristal, village perché, îles-nuages, marais lunaire ou dunes chantantes en parallaxe, ou arène du gardien. */
-  theme: 'forest' | 'caves' | 'village' | 'clouds' | 'marsh' | 'dunes' | 'peaks' | 'lagoon' | 'forge' | 'arena';
+  theme: 'forest' | 'caves' | 'village' | 'clouds' | 'marsh' | 'dunes' | 'peaks' | 'lagoon' | 'forge' | 'sanctuary' | 'arena';
   /** Zones sombres derrière le décor : tunnels et grottes. */
   shades: { x: number; y: number; w: number; h: number }[];
   /** Pièce secrète (guide § 8.5), dans un niveau par monde. */
@@ -132,10 +137,10 @@ export type LevelData = {
   /** Ambiance du chapitre (guide § 8.4), obtenue dans le moteur à partir du décor de jour : `dusk` = crépuscule. */
   mood?: 'dusk';
   /** Arène : le gardien à apaiser (Sylvandre si `kind` est absent). `royalcrab`, `roncemere`, `poupon` : les mini-gardiens du chapitre 2. */
-  boss?: { x: number; minX: number; maxX: number; groundY: number; kind?: 'sylvandre' | 'prismal' | 'brindacier' | 'royalcrab' | 'roncemere' | 'poupon' | 'nimbelis' | 'medusaqueen' | 'selunacre' | 'giantfrog' | 'givrelune' | 'ibex' | 'dunaroc' | 'scarab' | 'coralene' | 'hermitcrab' | 'braseole' | 'golem' };
+  boss?: { x: number; minX: number; maxX: number; groundY: number; kind?: 'sylvandre' | 'prismal' | 'brindacier' | 'royalcrab' | 'roncemere' | 'poupon' | 'nimbelis' | 'medusaqueen' | 'selunacre' | 'giantfrog' | 'givrelune' | 'ibex' | 'dunaroc' | 'scarab' | 'coralene' | 'hermitcrab' | 'braseole' | 'golem' | 'lumaelle' | 'woodecho' };
   /** Arène d'un autre monde que la forêt : son illustration, le décor de son monde, et un sol dessiné si
    *  l'illustration n'en montre pas. */
-  arena?: { bg: string; art: 'forest' | 'caves' | 'village' | 'clouds' | 'marsh' | 'dunes' | 'peaks' | 'lagoon' | 'forge'; ground?: boolean };
+  arena?: { bg: string; art: 'forest' | 'caves' | 'village' | 'clouds' | 'marsh' | 'dunes' | 'peaks' | 'lagoon' | 'forge' | 'sanctuary'; ground?: boolean };
   /** Niveau d'entraînement : la consigne écrite tant que le panda est entre `x0` et `x1` (u). */
   lessons?: Lesson[];
   /** Parcours du robot de contrôle (guide § 10.11), écrit par les tronçons ; le jeu ne le lit jamais. */
