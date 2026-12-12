@@ -110,11 +110,19 @@ export const MUSIC = {
   music_w09_dusk: 'musique/au02_w09_alt_the-other-side.mp3',
   music_boss9: 'musique/au03_w09_creative-destruction.mp3',
   music_mini9: 'musique/au03_w09_alt_girl-in-the-moon.mp3',
+  // Sanctuaire des lanternes, choisies par le joueur le 12 déc. (Nihilore, même licence, même crédit) : « Dilemma » au
+  // chapitre 1, « Despair » au crépuscule ; « Nonexistent » pour Lumaëlle (W10-10), « Morning Bell » pour l'Écho des bois
+  // (W10-20). Boucles prises au milieu (START, CUT).
+  music_w10: 'musique/au02_w10_dilemma.mp3',
+  music_w10_dusk: 'musique/au02_w10_alt_despair.mp3',
+  music_boss10: 'musique/au03_w10_nonexistent.mp3',
+  music_mini10: 'musique/au03_w10_alt_morning-bell.mp3',
 };
 
 /** Musiques coupées avant leur fin (s) : la boîte à musique finit sur 3,3 s de silence, qui s'entendraient à chaque boucle. */
 const CUT = { music_w07: 101.1, music_w08: 96.05, music_w08_dusk: 86.9, music_boss8: 104.05, music_mini8: 101.1,
-  music_w09: 69.2, music_w09_dusk: 109.6, music_boss9: 99.05, music_mini9: 108.85, gust: 1.6 };
+  music_w09: 69.2, music_w09_dusk: 109.6, music_boss9: 99.05, music_mini9: 108.85,
+  music_w10: 85.35, music_w10_dusk: 76.85, music_boss10: 55.4, music_mini10: 84.55, gust: 1.6 };
 /** Sons coupés, fondus sur leur fin (s) : la rafale souffle 1,5 s, le courant d'air en dure 3. */
 const FADE = { gust: 0.45 };
 /**
@@ -123,7 +131,8 @@ const FADE = { gust: 0.45 };
  * à chaque bout évite le claquement du raccord.
  */
 const START = { music_w08: 150, music_w08_dusk: 68.85, music_boss8: 104.5, music_mini8: 71.3,
-  music_w09: 73.9, music_w09_dusk: 80.05, music_boss9: 153.35, music_mini9: 83.4 };
+  music_w09: 73.9, music_w09_dusk: 80.05, music_boss9: 153.35, music_mini9: 83.4,
+  music_w10: 66.4, music_w10_dusk: 62.15, music_boss10: 102.35, music_mini10: 48 };
 
 const ff = (args) => spawnSync('ffmpeg', ['-hide_banner', '-nostdin', ...args], { encoding: 'utf8' });
 

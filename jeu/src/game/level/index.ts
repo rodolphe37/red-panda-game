@@ -71,6 +71,10 @@ import { buildW0901, buildW0902, buildW0903, buildW0904, buildW0905, buildW0906,
 import { buildW0910 } from './w09-10';
 import { buildW0920 } from './w09-20';
 import { buildW0911, buildW0912, buildW0913, buildW0914, buildW0915, buildW0916, buildW0917, buildW0918, buildW0919 } from './w09c2';
+import { buildW1001, buildW1002, buildW1003, buildW1004, buildW1005, buildW1006, buildW1007, buildW1008, buildW1009 } from './w10';
+import { buildW1010 } from './w10-10';
+import { buildW1020 } from './w10-20';
+import { buildW1011, buildW1012, buildW1013, buildW1014, buildW1015, buildW1016, buildW1017, buildW1018, buildW1019 } from './w10c2';
 import { buildW0312, buildW0313, buildW0314, buildW0316, buildW0317, buildW0318 } from './generated/w03';
 import { buildTraining, TRAINING_ID } from './training';
 import { placeLice } from './lice';
@@ -116,6 +120,9 @@ export type LevelInfo = {
   /** Cœur de braise (débloqué en W09-04) : l'onde de la lanterne devient une onde de chaleur rouge-orangé, qui rallume les
    *  forges éteintes (relais) et réveille les geysers dont le jet de vapeur porte le panda. */
   ember?: boolean;
+  /** Mémoire des lanternes (débloquée en W10-03) : l'onde de la lanterne devient blanc doré ; elle rallume les
+   *  lanternes-souvenirs du sanctuaire, qui font paraître leurs ponts de lumière. */
+  memory?: boolean;
   /** Consigne écrite au départ, tant que le panda n'a pas fait dix tuiles (ce que le niveau apporte de nouveau). */
   intro?: string;
   /**
@@ -450,6 +457,44 @@ const CHAIN: LevelInfo[] = [
     intro: 'Tout ce que les forges t\'ont appris, au crépuscule : une balise avant chaque épreuve' },
   { id: 'w09-20', name: 'L\'enclume du golem', world: 9, chapter: 2, slot: 10, build: buildW0920, packs: ['w09', 'mini9'], extra: ['bg_arena_w09'], guardian: true, ember: true,
     intro: 'Quand il lève les poings, monte sur une corniche haute ; essoufflé, il ne fait plus mal : calme-le avec la lanterne' },
+  // Monde 10, le sanctuaire des lanternes perdues (chapitre 1). La mémoire des lanternes est débloquée en W10-03.
+  { id: 'w10-01', name: 'Le seuil du sanctuaire', world: 10, slot: 1, build: buildW1001, packs: ['w10'], link: true, aurora: true,
+    intro: 'La lanterne errante patrouille sur les dalles : saute par-dessus, ou calme-la avec la lanterne' },
+  { id: 'w10-02', name: 'Les ponts de lumière', world: 10, slot: 2, build: buildW1002, packs: ['w10'], link: true, aurora: true,
+    intro: 'Le papillon de cendre traverse à hauteur de tête : baisse-toi quand il passe' },
+  { id: 'w10-03', name: 'La mémoire des lanternes', world: 10, slot: 3, build: buildW1003, packs: ['w10'], link: true, aurora: true, memory: true,
+    intro: 'Mémoire des lanternes : la lanterne rallume désormais les lanternes-souvenirs et leurs ponts de lumière' },
+  { id: 'w10-04', name: 'La salle des souvenirs', world: 10, slot: 4, build: buildW1004, packs: ['w10'], link: true, aurora: true, memory: true,
+    intro: 'Les dalles de mémoire se défont sous ton poids : traverse-les sans t\'arrêter' },
+  { id: 'w10-05', name: 'Les échos de la forêt', world: 10, slot: 5, build: buildW1005, packs: ['w10'], link: true, aurora: true, memory: true,
+    intro: 'Le voile d\'oubli glisse au ras du sol : saute par-dessus ; les habitants de la forêt reviennent' },
+  { id: 'w10-06', name: 'Les échos des grottes', world: 10, slot: 6, build: buildW1006, packs: ['w10'], link: true, aurora: true, memory: true,
+    intro: 'Le pendule balaie le passage : passe quand sa boule est remontée, ou baisse-toi dessous' },
+  { id: 'w10-07', name: 'Les échos du village', world: 10, slot: 7, build: buildW1007, packs: ['w10'], link: true, aurora: true, memory: true,
+    intro: 'Ouvre la porte ronde avec la lanterne : la grande dalle se met en marche' },
+  { id: 'w10-08', name: 'La galerie des contrées', world: 10, slot: 8, build: buildW1008, packs: ['w10'], link: true, aurora: true, memory: true,
+    intro: 'Les dalles fendues de pourpre s\'effondrent : traverse-les d\'une traite' },
+  { id: 'w10-09', name: 'L\'escalier des lueurs', world: 10, slot: 9, build: buildW1009, packs: ['w10'], link: true, aurora: true, memory: true,
+    everyChallenge: true,
+    intro: 'Tout ce que le sanctuaire t\'a appris : une balise avant chaque épreuve' },
+  { id: 'w10-10', name: 'La rencontre de Lumaëlle', world: 10, slot: 10, build: buildW1010, packs: ['w10', 'boss10'], guardian: true, memory: true,
+    intro: 'Esquive ses gestes ; quand Lumaëlle se pose, lasse, rallume une lanterne ancestrale avec la tienne' },
+  // Monde 10, chapitre 2 : le sanctuaire la nuit.
+  { id: 'w10-11', name: 'Les miroirs de la nuit', world: 10, chapter: 2, slot: 1, build: buildW1011, packs: ['w10'], link: true, aurora: true, memory: true,
+    intro: 'Le miroir errant tourne sur lui-même, puis fonce vers toi : saute par-dessus' },
+  { id: 'w10-12', name: 'Les lueurs égarées', world: 10, chapter: 2, slot: 2, build: buildW1012, packs: ['w10'], link: true, aurora: true, memory: true,
+    intro: 'La lueur égarée file d\'un bout à l\'autre de son vol : baisse-toi quand elle passe' },
+  { id: 'w10-13', name: 'Les pendules de minuit', world: 10, chapter: 2, slot: 3, build: buildW1013, packs: ['w10'], link: true, aurora: true, memory: true },
+  { id: 'w10-14', name: 'Les ponts de la nuit', world: 10, chapter: 2, slot: 4, build: buildW1014, packs: ['w10'], link: true, aurora: true, memory: true },
+  { id: 'w10-15', name: 'Les dalles oubliées', world: 10, chapter: 2, slot: 5, build: buildW1015, packs: ['w10'], link: true, aurora: true, memory: true },
+  { id: 'w10-16', name: 'Les échos de la nuit', world: 10, chapter: 2, slot: 6, build: buildW1016, packs: ['w10'], link: true, aurora: true, memory: true },
+  { id: 'w10-17', name: 'Le grand cortège', world: 10, chapter: 2, slot: 7, build: buildW1017, packs: ['w10'], link: true, aurora: true, memory: true },
+  { id: 'w10-18', name: 'Les souvenirs mêlés', world: 10, chapter: 2, slot: 8, build: buildW1018, packs: ['w10'], link: true, aurora: true, memory: true },
+  { id: 'w10-19', name: 'La dernière nuit du sanctuaire', world: 10, chapter: 2, slot: 9, build: buildW1019, packs: ['w10'], link: true, aurora: true, memory: true,
+    everyChallenge: true,
+    intro: 'Tout ce que le sanctuaire t\'a appris, la nuit : une balise avant chaque épreuve' },
+  { id: 'w10-20', name: 'L\'Écho des bois', world: 10, chapter: 2, slot: 10, build: buildW1020, packs: ['w10', 'mini10'], extra: ['bg_arena_w10'], guardian: true, memory: true,
+    intro: 'Quand il gratte le sol, monte sur une corniche haute ; essoufflé, il ne fait plus mal : calme-le avec la lanterne' },
 ];
 
 /** La chaîne des niveaux, balises espacées par une seule règle (`checkpoints.ts`). */
@@ -469,7 +514,6 @@ export const WORLDS = [
   { n: 5, name: 'Marais lunaire', map: 'map_w05' },
   { n: 6, name: 'Dunes chantantes', map: 'map_w06' },
   { n: 7, name: 'Cimes de givre', map: 'map_w07' },
-  // Monde 10 : sa carte (C16) est prête, ses niveaux pas encore.
   { n: 8, name: 'Lagune des coraux', map: 'map_w08' },
   { n: 9, name: 'Forges endormies', map: 'map_w09' },
   { n: 10, name: 'Sanctuaire des lanternes perdues', map: 'map_w10' },

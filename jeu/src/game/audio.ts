@@ -24,7 +24,7 @@ const SFX = {
 } as const;
 export type SfxId = keyof typeof SFX;
 
-const MUSIC = { menu: 0.5, w01: 0.5, w01_dusk: 0.5, w02: 0.5, w02_dusk: 0.5, w03: 0.5, w03_dusk: 0.5, w04: 0.5, w04_dusk: 0.5, w05: 0.5, w05_dusk: 0.5, w06: 0.5, w06_dusk: 0.5, w07: 0.5, w07_dusk: 0.5, w08: 0.5, w08_dusk: 0.5, w09: 0.5, w09_dusk: 0.5, boss: 0.55, boss2: 0.55, boss3: 0.55, boss8: 0.55, mini8: 0.55, boss9: 0.55, mini9: 0.55 } as const;
+const MUSIC = { menu: 0.5, w01: 0.5, w01_dusk: 0.5, w02: 0.5, w02_dusk: 0.5, w03: 0.5, w03_dusk: 0.5, w04: 0.5, w04_dusk: 0.5, w05: 0.5, w05_dusk: 0.5, w06: 0.5, w06_dusk: 0.5, w07: 0.5, w07_dusk: 0.5, w08: 0.5, w08_dusk: 0.5, w09: 0.5, w09_dusk: 0.5, w10: 0.5, w10_dusk: 0.5, boss: 0.55, boss2: 0.55, boss3: 0.55, boss8: 0.55, mini8: 0.55, boss9: 0.55, mini9: 0.55, boss10: 0.55, mini10: 0.55 } as const;
 export type Track = keyof typeof MUSIC;
 
 // ── Réglages du joueur ──
@@ -190,6 +190,8 @@ function levelTrack(id: string): Track {
   if (info?.guardian && world === 8) return (info.chapter ?? 1) >= 2 ? 'mini8' : 'boss8';
   // Les forges aussi : « Creative Destruction » pour Braséole, « Girl in the Moon » pour le golem de lave froide.
   if (info?.guardian && world === 9) return (info.chapter ?? 1) >= 2 ? 'mini9' : 'boss9';
+  // Et le sanctuaire : « Nonexistent » pour Lumaëlle, « Morning Bell » pour l'Écho des bois.
+  if (info?.guardian && world === 10) return (info.chapter ?? 1) >= 2 ? 'mini10' : 'boss10';
   if (info?.guardian) return world === 2 ? 'boss2' : world === 3 ? 'boss3' : 'boss';
   const dusk = (info?.chapter ?? 1) >= 2;
   if (world === 2) return dusk ? 'w02_dusk' : 'w02';
@@ -200,6 +202,7 @@ function levelTrack(id: string): Track {
   if (world === 7) return dusk ? 'w07_dusk' : 'w07';
   if (world === 8) return dusk ? 'w08_dusk' : 'w08';
   if (world === 9) return dusk ? 'w09_dusk' : 'w09';
+  if (world === 10) return dusk ? 'w10_dusk' : 'w10';
   return dusk && world === 1 ? 'w01_dusk' : 'w01';
 }
 

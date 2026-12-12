@@ -50,6 +50,11 @@ const WORLD: Record<number, WorldText> = {
     build: 'Les colonnes de basalte se dressent, la braise rougeoie sous la cendre…',
     music: 'Les enclumes des forges s’accordent…', guardian: 'Braséole', mini: 'le golem de lave froide',
   },
+  10: {
+    title: 'Les lanternes du sanctuaire s’éveillent…', dusk: 'La nuit descend sur le sanctuaire des lanternes perdues…',
+    build: 'Les dalles d’ivoire se posent sur les bassins, les ponts de lumière se souviennent…',
+    music: 'Les lanternes du sanctuaire s’accordent…', guardian: 'Lumaëlle', mini: 'l’Écho des bois',
+  },
 };
 
 export type EntryTexts = { title: string; level: string; images: string; build: string; music: string; ready: string };

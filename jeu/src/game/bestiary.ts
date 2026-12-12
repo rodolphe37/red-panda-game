@@ -195,6 +195,22 @@ export const BESTIARY: readonly BestiaryEntry[] = [
     tip: 'saute la roche qu\'elle crache, écarte-toi de la braise qui tombe, place-toi entre ses geysers ; quand elle se couche, épuisée, rallume une forge avec la lanterne. Trois forges, et elle s\'apaise' },
   { id: 'golem', name: 'Le golem de lave froide', world: 9, chapter: 2, guardian: true, level: 'w09-20', pic: portrait('mg25_portrait', 427, 420),
     tip: 'il lève les poings, frappe le sol et traverse l\'arène : monte sur une corniche haute (resté au sol, saute l\'onde) ; essoufflé, calme-le avec la lanterne, deux fois' },
+  { id: 'lantern', name: 'Lanterne errante', world: 10, chapter: 1, level: 'w10-01', pic: foe('lantern_idle', 4, 300, 225),
+    tip: 'elle patrouille d\'un bout à l\'autre de son chemin en se balançant ; saute par-dessus, ou calme-la avec la lanterne' },
+  { id: 'ashmoth', name: 'Papillon de cendre', world: 10, chapter: 1, level: 'w10-02', pic: foe('ashmoth_idle', 4, 240, 210),
+    tip: 'il traverse son couloir d\'un trait, à hauteur de tête ; accroupis-toi (Bas), ou calme-le avec la lanterne' },
+  { id: 'statue', name: 'Statuette éveillée', world: 10, chapter: 1, level: 'w10-04', pic: foe('statue_idle', 4, 200, 176),
+    tip: 'elle se ramasse quand tu approches, puis bondit vers toi ; écarte-toi, passe après son bond, ou calme-la avec la lanterne' },
+  { id: 'shroud', name: 'Voile d\'oubli', world: 10, chapter: 1, level: 'w10-05', pic: foe('shroud_idle', 4, 220, 180),
+    tip: 'il se ramasse quand tu approches, puis glisse au ras du sol droit devant lui ; saute par-dessus, ou calme-le avec la lanterne' },
+  { id: 'lumaelle', name: 'Lumaëlle', world: 10, chapter: 1, guardian: true, level: 'w10-10', pic: portrait('luma_portrait', 315, 420),
+    tip: 'saute son ruban de lumière, écarte-toi de la lanterne qui tombe, place-toi entre ses colonnes ; quand elle se pose, lasse, rallume une lanterne ancestrale avec la tienne. Trois lueurs rendues, et elle s\'apaise' },
+  { id: 'glass', name: 'Miroir errant', world: 10, chapter: 2, level: 'w10-11', pic: foe('glass_idle', 4, 240, 200),
+    tip: 'il dérive, tourne sur lui-même, puis fonce vers toi ; saute par-dessus quand il fonce, ou calme-le avec la lanterne' },
+  { id: 'wisp', name: 'Lueur égarée', world: 10, chapter: 2, level: 'w10-12', pic: foe('wisp_idle', 4, 200, 170),
+    tip: 'elle file d\'un bout à l\'autre de son vol, à hauteur de tête, puis se pose un moment ; accroupis-toi (Bas) quand elle passe, ou calme-la avec la lanterne' },
+  { id: 'woodecho', name: 'L\'Écho des bois', world: 10, chapter: 2, guardian: true, level: 'w10-20', pic: portrait('mg28_portrait', 342, 420),
+    tip: 'il gratte le sol, puis bondit d\'un mur à l\'autre : monte sur une corniche haute ; essoufflé, calme-le avec la lanterne, deux fois' },
 ];
 
 const BY_ID = new Map(BESTIARY.map(b => [b.id, b]));

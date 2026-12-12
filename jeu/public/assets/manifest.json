@@ -4125,6 +4125,412 @@
       "pack": "mini9",
       "fps": 4,
       "loop": false
+    },
+    "lantern_idle": {
+      "file": "assets/characters/enemies/lantern_idle.webp",
+      "frameWidth": 300,
+      "frameHeight": 225,
+      "frames": 4,
+      "pack": "w10",
+      "fps": 6,
+      "loop": true
+    },
+    "lantern_shelter": {
+      "file": "assets/characters/enemies/lantern_shelter.webp",
+      "frameWidth": 300,
+      "frameHeight": 225,
+      "frames": 4,
+      "pack": "w10",
+      "fps": 8,
+      "loop": false
+    },
+    "lantern_move": {
+      "file": "assets/characters/enemies/lantern_move.webp",
+      "frameWidth": 300,
+      "frameHeight": 225,
+      "frames": 6,
+      "pack": "w10",
+      "fps": 10,
+      "loop": true
+    },
+    "ashmoth_idle": {
+      "file": "assets/characters/enemies/ashmoth_idle.webp",
+      "frameWidth": 240,
+      "frameHeight": 210,
+      "frames": 4,
+      "pack": "w10",
+      "fps": 6,
+      "loop": true
+    },
+    "ashmoth_shelter": {
+      "file": "assets/characters/enemies/ashmoth_shelter.webp",
+      "frameWidth": 240,
+      "frameHeight": 210,
+      "frames": 4,
+      "pack": "w10",
+      "fps": 8,
+      "loop": false
+    },
+    "ashmoth_move": {
+      "file": "assets/characters/enemies/ashmoth_move.webp",
+      "frameWidth": 240,
+      "frameHeight": 210,
+      "frames": 6,
+      "pack": "w10",
+      "fps": 10,
+      "loop": true
+    },
+    "statue_idle": {
+      "file": "assets/characters/enemies/statue_idle.webp",
+      "frameWidth": 200,
+      "frameHeight": 176,
+      "frames": 4,
+      "pack": "w10",
+      "fps": 6,
+      "loop": true
+    },
+    "statue_hop": {
+      "file": "assets/characters/enemies/statue_hop.webp",
+      "frameWidth": 200,
+      "frameHeight": 176,
+      "frames": 4,
+      "pack": "w10",
+      "fps": 10,
+      "loop": false
+    },
+    "statue_shelter": {
+      "file": "assets/characters/enemies/statue_shelter.webp",
+      "frameWidth": 200,
+      "frameHeight": 176,
+      "frames": 4,
+      "pack": "w10",
+      "fps": 8,
+      "loop": false
+    },
+    "sa_big": {
+      "file": "assets/worlds/w10/big.webp",
+      "frameWidth": 480,
+      "frameHeight": 560,
+      "frames": 6,
+      "pack": "w10"
+    },
+    "sa_item": {
+      "file": "assets/worlds/w10/item.webp",
+      "frameWidth": 320,
+      "frameHeight": 320,
+      "frames": 10,
+      "pack": "w10"
+    },
+    "sa_arch": {
+      "file": "assets/worlds/w10/arch.webp",
+      "frameWidth": 360,
+      "frameHeight": 310,
+      "frames": 6,
+      "pack": "w10"
+    },
+    "sa_plat": {
+      "file": "assets/worlds/w10/plat.webp",
+      "frameWidth": 268,
+      "frameHeight": 112,
+      "frames": 3,
+      "pack": "w10"
+    },
+    "sa_fg": {
+      "file": "assets/worlds/w10/fg.webp",
+      "frameWidth": 500,
+      "frameHeight": 450,
+      "frames": 5,
+      "pack": "w10"
+    },
+    "sa_lamp": {
+      "file": "assets/worlds/w10/lamp.webp",
+      "frameWidth": 156,
+      "frameHeight": 174,
+      "frames": 4,
+      "pack": "w10",
+      "fps": 8,
+      "loop": false
+    },
+    "sa_slab": {
+      "file": "assets/worlds/w10/slab.webp",
+      "frameWidth": 192,
+      "frameHeight": 104,
+      "frames": 4,
+      "pack": "w10"
+    },
+    "sa_door": {
+      "file": "assets/worlds/w10/door.webp",
+      "frameWidth": 179,
+      "frameHeight": 174,
+      "frames": 4,
+      "pack": "w10"
+    },
+    "sa_spike": {
+      "file": "assets/worlds/w10/spike.webp",
+      "frameWidth": 240,
+      "frameHeight": 200,
+      "frames": 1,
+      "pack": "w10"
+    },
+    "sa_crumble": {
+      "file": "assets/worlds/w10/crumble.webp",
+      "frameWidth": 228,
+      "frameHeight": 138,
+      "frames": 4,
+      "pack": "w10"
+    },
+    "sa_secret": {
+      "file": "assets/worlds/w10/secret.webp",
+      "frameWidth": 208,
+      "frameHeight": 208,
+      "frames": 3,
+      "pack": "w10"
+    },
+    "sa_breakable": {
+      "file": "assets/worlds/w10/breakable.webp",
+      "frameWidth": 224,
+      "frameHeight": 208,
+      "frames": 9,
+      "pack": "w10"
+    },
+    "sa_lumi_on": {
+      "file": "assets/worlds/w10/lumi_on.webp",
+      "frameWidth": 320,
+      "frameHeight": 160,
+      "frames": 6,
+      "pack": "w10",
+      "fps": 12,
+      "loop": false
+    },
+    "sa_lumi_off": {
+      "file": "assets/worlds/w10/lumi_off.webp",
+      "frameWidth": 320,
+      "frameHeight": 160,
+      "frames": 4,
+      "pack": "w10",
+      "fps": 10,
+      "loop": false
+    },
+    "fx_memory": {
+      "file": "assets/worlds/w10/memory.webp",
+      "frameWidth": 134,
+      "frameHeight": 120,
+      "frames": 6,
+      "pack": "w10",
+      "fps": 14,
+      "loop": false
+    },
+    "fx_memoryline": {
+      "file": "assets/worlds/w10/memoryline.webp",
+      "frameWidth": 134,
+      "frameHeight": 60,
+      "frames": 6,
+      "pack": "w10",
+      "fps": 14,
+      "loop": false
+    },
+    "sa_glows": {
+      "file": "assets/worlds/w10/glows.webp",
+      "frameWidth": 120,
+      "frameHeight": 120,
+      "frames": 10,
+      "pack": "w10"
+    },
+    "sa_ancestral": {
+      "file": "assets/worlds/w10/ancestral.webp",
+      "frameWidth": 200,
+      "frameHeight": 336,
+      "frames": 3,
+      "pack": "w10"
+    },
+    "luma_idle": {
+      "file": "assets/characters/guardians/luma_idle.webp",
+      "frameWidth": 440,
+      "frameHeight": 500,
+      "frames": 6,
+      "pack": "boss10",
+      "fps": 6,
+      "loop": true
+    },
+    "luma_walk": {
+      "file": "assets/characters/guardians/luma_walk.webp",
+      "frameWidth": 440,
+      "frameHeight": 500,
+      "frames": 8,
+      "pack": "boss10",
+      "fps": 10,
+      "loop": true
+    },
+    "luma_warn": {
+      "file": "assets/characters/guardians/luma_warn.webp",
+      "frameWidth": 440,
+      "frameHeight": 500,
+      "frames": 4,
+      "pack": "boss10",
+      "fps": 6,
+      "loop": false
+    },
+    "luma_ribbon": {
+      "file": "assets/characters/guardians/luma_ribbon.webp",
+      "frameWidth": 440,
+      "frameHeight": 500,
+      "frames": 6,
+      "pack": "boss10",
+      "fps": 9,
+      "loop": false
+    },
+    "luma_lanterns": {
+      "file": "assets/characters/guardians/luma_lanterns.webp",
+      "frameWidth": 440,
+      "frameHeight": 500,
+      "frames": 6,
+      "pack": "boss10",
+      "fps": 8,
+      "loop": false
+    },
+    "luma_spin": {
+      "file": "assets/characters/guardians/luma_spin.webp",
+      "frameWidth": 440,
+      "frameHeight": 500,
+      "frames": 6,
+      "pack": "boss10",
+      "fps": 9,
+      "loop": false
+    },
+    "luma_recover": {
+      "file": "assets/characters/guardians/luma_recover.webp",
+      "frameWidth": 440,
+      "frameHeight": 500,
+      "frames": 4,
+      "pack": "boss10",
+      "fps": 5,
+      "loop": false
+    },
+    "luma_appease": {
+      "file": "assets/characters/guardians/luma_appease.webp",
+      "frameWidth": 440,
+      "frameHeight": 500,
+      "frames": 6,
+      "pack": "boss10",
+      "fps": 5,
+      "loop": false
+    },
+    "wisp_idle": {
+      "file": "assets/characters/enemies/wisp_idle.webp",
+      "frameWidth": 200,
+      "frameHeight": 170,
+      "frames": 4,
+      "pack": "w10",
+      "fps": 6,
+      "loop": true
+    },
+    "wisp_shelter": {
+      "file": "assets/characters/enemies/wisp_shelter.webp",
+      "frameWidth": 200,
+      "frameHeight": 170,
+      "frames": 4,
+      "pack": "w10",
+      "fps": 8,
+      "loop": false
+    },
+    "wisp_move": {
+      "file": "assets/characters/enemies/wisp_move.webp",
+      "frameWidth": 200,
+      "frameHeight": 170,
+      "frames": 6,
+      "pack": "w10",
+      "fps": 10,
+      "loop": true
+    },
+    "mg28_idle": {
+      "file": "assets/characters/guardians/mg28_idle.webp",
+      "frameWidth": 600,
+      "frameHeight": 520,
+      "frames": 4,
+      "pack": "mini10",
+      "fps": 5,
+      "loop": true
+    },
+    "mg28_warn": {
+      "file": "assets/characters/guardians/mg28_warn.webp",
+      "frameWidth": 600,
+      "frameHeight": 520,
+      "frames": 4,
+      "pack": "mini10",
+      "fps": 7,
+      "loop": false
+    },
+    "mg28_charge": {
+      "file": "assets/characters/guardians/mg28_charge.webp",
+      "frameWidth": 600,
+      "frameHeight": 520,
+      "frames": 6,
+      "pack": "mini10",
+      "fps": 12,
+      "loop": true
+    },
+    "mg28_appease": {
+      "file": "assets/characters/guardians/mg28_appease.webp",
+      "frameWidth": 600,
+      "frameHeight": 520,
+      "frames": 4,
+      "pack": "mini10",
+      "fps": 4,
+      "loop": false
+    },
+    "shroud_idle": {
+      "file": "assets/characters/enemies/shroud_idle.webp",
+      "frameWidth": 220,
+      "frameHeight": 180,
+      "frames": 4,
+      "pack": "w10",
+      "fps": 6,
+      "loop": true
+    },
+    "shroud_shelter": {
+      "file": "assets/characters/enemies/shroud_shelter.webp",
+      "frameWidth": 220,
+      "frameHeight": 180,
+      "frames": 4,
+      "pack": "w10",
+      "fps": 8,
+      "loop": false
+    },
+    "shroud_move": {
+      "file": "assets/characters/enemies/shroud_move.webp",
+      "frameWidth": 220,
+      "frameHeight": 180,
+      "frames": 6,
+      "pack": "w10",
+      "fps": 10,
+      "loop": true
+    },
+    "glass_idle": {
+      "file": "assets/characters/enemies/glass_idle.webp",
+      "frameWidth": 240,
+      "frameHeight": 200,
+      "frames": 4,
+      "pack": "w10",
+      "fps": 6,
+      "loop": true
+    },
+    "glass_shelter": {
+      "file": "assets/characters/enemies/glass_shelter.webp",
+      "frameWidth": 240,
+      "frameHeight": 200,
+      "frames": 4,
+      "pack": "w10",
+      "fps": 8,
+      "loop": false
+    },
+    "glass_move": {
+      "file": "assets/characters/enemies/glass_move.webp",
+      "frameWidth": 240,
+      "frameHeight": 200,
+      "frames": 6,
+      "pack": "w10",
+      "fps": 10,
+      "loop": true
     }
   },
   "images": {
@@ -5424,6 +5830,144 @@
       "width": 53,
       "height": 23,
       "pack": "w09"
+    },
+    "sa_ground_top": {
+      "file": "assets/worlds/w10/ground_top.webp",
+      "width": 120,
+      "height": 96,
+      "pack": "w10"
+    },
+    "sa_ground_fill": {
+      "file": "assets/worlds/w10/ground_fill.webp",
+      "width": 272,
+      "height": 192,
+      "pack": "w10"
+    },
+    "sa_ground_cap_l": {
+      "file": "assets/worlds/w10/ground_cap_l.webp",
+      "width": 96,
+      "height": 132,
+      "pack": "w10"
+    },
+    "sa_ground_cap_r": {
+      "file": "assets/worlds/w10/ground_cap_r.webp",
+      "width": 96,
+      "height": 132,
+      "pack": "w10"
+    },
+    "sa_ground_side_l": {
+      "file": "assets/worlds/w10/ground_side_l.webp",
+      "width": 48,
+      "height": 144,
+      "pack": "w10"
+    },
+    "sa_ground_side_r": {
+      "file": "assets/worlds/w10/ground_side_r.webp",
+      "width": 48,
+      "height": 144,
+      "pack": "w10"
+    },
+    "sa_ground_under": {
+      "file": "assets/worlds/w10/ground_under.webp",
+      "width": 69,
+      "height": 30,
+      "pack": "w10"
+    },
+    "sa_plank_mid": {
+      "file": "assets/worlds/w10/plank_mid.webp",
+      "width": 66,
+      "height": 44,
+      "pack": "w10"
+    },
+    "sa_plank_l": {
+      "file": "assets/worlds/w10/plank_l.webp",
+      "width": 41,
+      "height": 44,
+      "pack": "w10"
+    },
+    "sa_plank_r": {
+      "file": "assets/worlds/w10/plank_r.webp",
+      "width": 41,
+      "height": 44,
+      "pack": "w10"
+    },
+    "sa_bridge_l": {
+      "file": "assets/worlds/w10/bridge_l.webp",
+      "width": 132,
+      "height": 50,
+      "pack": "w10"
+    },
+    "sa_bridge_mid": {
+      "file": "assets/worlds/w10/bridge_mid.webp",
+      "width": 88,
+      "height": 42,
+      "pack": "w10"
+    },
+    "sa_bridge_r": {
+      "file": "assets/worlds/w10/bridge_r.webp",
+      "width": 127,
+      "height": 50,
+      "pack": "w10"
+    },
+    "sa_portal_frame": {
+      "file": "assets/worlds/w10/portal_frame.webp",
+      "width": 360,
+      "height": 360,
+      "pack": "w10"
+    },
+    "sa_bg_sky": {
+      "file": "assets/worlds/w10/bg_sky.webp",
+      "width": 1631,
+      "height": 1080,
+      "pack": "w10"
+    },
+    "sa_bg_far": {
+      "file": "assets/worlds/w10/bg_far.webp",
+      "width": 1688,
+      "height": 1080,
+      "pack": "w10"
+    },
+    "sa_bg_midfar": {
+      "file": "assets/worlds/w10/bg_midfar.webp",
+      "width": 1688,
+      "height": 1080,
+      "pack": "w10"
+    },
+    "sa_bg_midnear": {
+      "file": "assets/worlds/w10/bg_midnear.webp",
+      "width": 1688,
+      "height": 1080,
+      "pack": "w10"
+    },
+    "luma_portrait": {
+      "file": "assets/shared/ui/luma_portrait.webp",
+      "width": 315,
+      "height": 420,
+      "pack": "dom"
+    },
+    "bg_arena_w10": {
+      "file": "assets/worlds/w10/bg_arena.webp",
+      "width": 1919,
+      "height": 1080,
+      "pack": "boss10"
+    },
+    "mg28_portrait": {
+      "file": "assets/shared/ui/mg28_portrait.webp",
+      "width": 342,
+      "height": 420,
+      "pack": "dom"
+    },
+    "sa_pend_top": {
+      "file": "assets/worlds/w10/pend_top.webp",
+      "width": 76,
+      "height": 45,
+      "pack": "w10"
+    },
+    "sa_pend_ball": {
+      "file": "assets/worlds/w10/pend_ball.webp",
+      "width": 98,
+      "height": 117,
+      "pack": "w10"
     }
   }
 }
