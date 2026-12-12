@@ -240,7 +240,7 @@ button:focus-visible { outline: 3px solid var(--ambre); outline-offset: 2px; }
 @media (prefers-reduced-motion: reduce) { .brand-leaf { animation: none; } }
 
 /* ── Titre de l'accueil ── */
-.game-title { font-size: max(52px, 9cqw); }
+.game-title { font-size: max(64px, 11.5cqw); }
 
 /* ── Accueil : l'illustration A04, le titre dans le ciel, le menu dessous ── */
 .home { position: absolute; inset: 0; background: #16241d center / cover no-repeat; }
@@ -368,7 +368,7 @@ button:focus-visible { outline: 3px solid var(--ambre); outline-offset: 2px; }
 .about > img { border-radius: 12px; box-shadow: 0 2px 5px rgb(0 0 0 / .3); }
 .about > div { display: flex; flex-direction: column; gap: 1px; font-size: 14px; }
 /* Le nom du jeu sur le parchemin : posé sur une plaque du ciel de nuit du site, pour garder ses couleurs. */
-.about-title { align-self: flex-start; font-size: 46px; padding: .1em .32em .16em; margin-bottom: 4px; border-radius: 12px; background: linear-gradient(160deg, #0d1a33, #26306b 58%, #4e3a6c); box-shadow: 0 2px 5px rgb(0 0 0 / .3); }
+.about-title { align-self: flex-start; font-size: 58px; padding: .1em .32em .16em; margin-bottom: 4px; border-radius: 12px; background: linear-gradient(160deg, #0d1a33, #26306b 58%, #4e3a6c); box-shadow: 0 2px 5px rgb(0 0 0 / .3); }
 .about-status { font-weight: 700; }
 .about-status.latest { color: #3f6f22; }
 .about-status.newer, .about-status.updating { color: var(--brun-vif); }
@@ -497,7 +497,7 @@ button:focus-visible { outline: 3px solid var(--ambre); outline-offset: 2px; }
 /* Titre en haut, sur deux lignes : « Nima », puis « & the Lost Lanterns » en plus petit. Décalé à droite pour ne pas toucher les lunettes du panda. */
 .loading-pct { display: inline-block; min-width: 3.2em; text-align: right; color: var(--ambre); font-variant-numeric: tabular-nums; }
 /* Titre posé dans le ciel, à droite du panda : le milieu de l'image A04 est vide, le haut est pris par les feuilles. */
-.loading-title { position: absolute; left: 41cqw; right: 12cqw; top: 15cqh; font-size: max(52px, min(11cqw, 24cqh)); }
+.loading-title { position: absolute; left: 41cqw; right: 12cqw; top: 13cqh; font-size: max(64px, min(13.5cqw, 30cqh)); }
 /* Téléphone debout (image A05 en hauteur) : le titre va dans la trouée de lumière, entre les lanternes du haut et les oreilles du panda. */
 /* Tailles du site sur téléphone debout (h1 : min(28vw, 13svh), sous-titre 0.295em). */
 @media (orientation: portrait) { .loading.full .loading-title { left: 0; right: 0; top: 18.5%; padding: 3vw 2vw; font-size: min(28vw, 13svh); background: radial-gradient(closest-side, rgb(10 20 15 / .42), transparent); } .loading.full .loading-title small { font-size: .295em; } }
