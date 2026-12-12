@@ -127,6 +127,8 @@ export type LevelData = {
   theme: 'forest' | 'caves' | 'village' | 'clouds' | 'marsh' | 'dunes' | 'peaks' | 'lagoon' | 'forge' | 'arena';
   /** Zones sombres derrière le décor : tunnels et grottes. */
   shades: { x: number; y: number; w: number; h: number }[];
+  /** Pièce secrète (guide § 8.5), dans un niveau par monde. */
+  room?: RoomInfo;
   /** Ambiance du chapitre (guide § 8.4), obtenue dans le moteur à partir du décor de jour : `dusk` = crépuscule. */
   mood?: 'dusk';
   /** Arène : le gardien à apaiser (Sylvandre si `kind` est absent). `royalcrab`, `roncemere`, `poupon` : les mini-gardiens du chapitre 2. */
@@ -167,6 +169,28 @@ export type PlanStep = {
   via?: number;
   /** Détour facultatif (fragment) : sauté par le style « fonceur ». */
   opt?: boolean;
+  /** Étape de la visite de la pièce secrète (`level/secretRoom.ts`) : jamais reprise après un retour à la balise. */
+  room?: boolean;
+};
+
+/** Pièce secrète d'un niveau (`level/secretRoom.ts`, guide § 8.5) : l'entrée dans le sol du niveau, la pièce à droite. */
+export type RoomInfo = {
+  world: number;
+  power: PowerId;
+  /** Entrée : colonne du bloc secret, ligne du sol où il est posé (le passage descend dans la ligne d'en dessous). */
+  col: number; row: number;
+  /** Codes d'origine des deux cases du passage, et de la case de son fond, remis quand l'entrée se referme. */
+  under: [number, number];
+  /** Colonnes du niveau : la terre n'est dessinée qu'avant `cut` ; la pièce commence à `col0` (après une cloison). */
+  cut: number; col0: number;
+  /** Dessus du sol de la pièce (u). */
+  floorY: number;
+  /** Plateformes de la pièce (u) : petite, moyenne, grande (ST22). */
+  plats: { x: number; y: number; w: number; size: 's' | 'm' | 'l' }[];
+  /** Arrivée, piédestal (objet), passage de sortie : milieux (u). */
+  arrival: number; pedestal: number; arch: number;
+  /** Refermée (objet déjà pris) : ni passage, ni bloc secret, ni pièce. */
+  closed?: boolean;
 };
 
 /** Bouton qu'une consigne de l'entraînement demande d'utiliser. */

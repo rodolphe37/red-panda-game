@@ -1568,3 +1568,32 @@ IMAGES.push(
   { key: 'mg25_portrait', src: EN + 'MG25-J_golem-lave-froide_portrait_v3.png', trim: 40, alphaFloor: 40, height: 420, pack: 'dom', out: 'shared/ui/mg25_portrait' },
   { key: 'bg_arena_w09', src: OB + 'W09-15_arene-braseole_v3.png', height: 1080, jpg: true, pack: 'boss9', out: 'worlds/w09/bg_arena' },
 );
+
+// ── Pièce secrète (guide § 8.5 et § 12.55) : le refuge des gardiens des lanternes, un seul décor pour tous les mondes (lot
+// `room`, chargé dans les niveaux qui ont une entrée : `level/secretRoom.ts`). Objets de pouvoir des mondes 1 à 5 (ST01)
+// et 6 à 10 (ST02, la bulle détachée de la conque regroupée avec elle) : dans des cases de 200 × 160 comme ceux de la
+// 0.59.0, toujours chargés (l'inventaire les montre). Plaques gravées de l'entrée (ST03), une par monde. Sol (ST21 : bord
+// gauche, milieu qui se répète, bord droit), plateformes de pierre (ST22, la 4e, l'étagère aux bouchons qui dépassent,
+// n'est pas prise), mobilier (ST23) et fond (ST24) : à la taille du jeu (pixels du canevas, 2 par unité).
+const RF = '02-objets-decors-ui/';
+const room = (key, crop, height, extra = {}) => ({ key, src: RF + crop[0], crop: { left: crop[1], top: crop[2], width: crop[3], height: crop[4] }, alphaFloor: 40, height, pack: 'room', out: 'shared/room/' + key.replace(/^room_/, ''), ...extra });
+SHEETS.push(
+  { key: 'power_room1', src: '03-cosmetiques/ST01_objets-pouvoir-mondes-1-5_5_v3.png', out: 'shared/objects/power_room1', cells: [[27, 303, 289, 385], [352, 315, 280, 367], [644, 400, 374, 257], [1033, 308, 270, 376], [1339, 380, 310, 302]], cell: [200, 160], anchor: 'center', alphaFloor: 40, minArea: 6, meta: {} },
+  { key: 'power_room2', src: '03-cosmetiques/ST02_objets-pouvoir-mondes-6-10_5_v3.png', out: 'shared/objects/power_room2', cells: [[76, 293, 230, 353], [332, 331, 338, 297], [695, 285, 252, 340], [1011, 290, 270, 355], [1320, 297, 282, 343]], cell: [200, 160], anchor: 'center', alphaFloor: 40, minArea: 6, meta: {} },
+  { key: 'room_plaque', src: RF + 'ST03_plaques-entree-secrete_10_v3.png', out: 'shared/room/plaque', cells: [[25, 140, 314, 299], [360, 141, 307, 295], [688, 143, 302, 293], [1007, 140, 309, 298], [1335, 144, 311, 292], [24, 497, 314, 306], [356, 497, 311, 306], [683, 499, 308, 302], [1009, 498, 310, 304], [1337, 497, 313, 302]], cell: [128, 128], anchor: 'center', alphaFloor: 40, minArea: 6, pack: 'room', meta: {} },
+);
+IMAGES.push(
+  room('room_floor_l', ['ST21_kit-piece-secrete_6_v3.png', 80, 153, 402, 236], 236),
+  room('room_floor_mid', ['ST21_kit-piece-secrete_6_v3.png', 546, 154, 442, 234], 236),
+  room('room_floor_r', ['ST21_kit-piece-secrete_6_v3.png', 1050, 154, 411, 235], 236),
+  room('room_plat_s', ['ST22_plateformes-piece-secrete_4_v3.png', 70, 379, 171, 164], 98),
+  room('room_plat_m', ['ST22_plateformes-piece-secrete_4_v3.png', 283, 379, 308, 161], 102),
+  room('room_plat_l', ['ST22_plateformes-piece-secrete_4_v3.png', 633, 379, 607, 171], 109),
+  room('room_pedestal', ['ST23_mobilier-piece-secrete_6_v3.png', 40, 593, 199, 135], 101),
+  room('room_arch', ['ST23_mobilier-piece-secrete_6_v3.png', 260, 377, 327, 345], 317),
+  room('room_jars', ['ST23_mobilier-piece-secrete_6_v3.png', 614, 402, 335, 320], 267),
+  room('room_gems', ['ST23_mobilier-piece-secrete_6_v3.png', 970, 511, 275, 211], 158),
+  room('room_garland', ['ST23_mobilier-piece-secrete_6_v3.png', 947, 272, 651, 132], 154),
+  room('room_relief', ['ST23_mobilier-piece-secrete_6_v3.png', 1264, 433, 343, 289], 220),
+  { key: 'room_bg', src: RF + 'ST24_fond-piece-secrete_v3.png', height: 1080, jpg: true, pack: 'room', out: 'shared/room/bg' },
+);

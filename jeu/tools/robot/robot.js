@@ -223,6 +223,11 @@ class Eyes {
   sameFloor(e) { return Math.abs(this.feet - e.def.y) < 70; }
 }
 
+/** Étape de la visite d'une pièce secrète qui se fait dans la pièce (à droite du niveau) : jamais un point de reprise. */
+function roomSide(L, s) {
+  return !!s.room && !!L.level.room && s.x >= L.level.room.cut * 48;
+}
+
 class Robot {
   constructor(opts) {
     this.style = opts.style ?? 'lanterne';
@@ -246,7 +251,7 @@ class Robot {
 
   // ── Endroits où l'on peut s'arrêter sans risque ──
   /** Recule `x` (dans le sens contraire de `dir`) jusqu'à un endroit sûr pour attendre. */
-  safeHold(x, dir) {
+  safeHold(x, dir, back = false) {
     const e = this.eyes;
     for (let n = 0; n < 40; n++) {
       const bad = e.crushers().some(c => Math.abs(c.def.x - x) < 60)
@@ -261,6 +266,9 @@ class Robot {
           return x > a - 40 && x < b + 40;
         })
         || e.support(x) === null || Math.abs((e.support(x) ?? 0) - e.feet) > 8;
+      // Quand on recule, on ne passe pas un trou : on s'arrête à son bord, avec de quoi glisser un peu en s'arrêtant
+      // (de là, on laisse l'ennemi charger dans le vide, puis on saute par-dessus, comme un joueur).
+      if (back && (e.support(x - dir * 30) ?? Infinity) > e.feet + 8) return x;
       if (!bad) return x;
       x -= dir * 16;
     }
@@ -336,13 +344,13 @@ class Robot {
     for (const f of e.foes()) {
       if (f.kind !== 'mole' || !e.sameFloor(f)) continue;
       const d = (f.x - cx) * dir;
-      // Serpent des sables : il sort devant et se jette sur un panda à moins de 170 u ; on reste hors de sa portée jusqu'à
-      // ce qu'il replonge, puis on passe pendant qu'il reste sous le sable.
-      if (f.species === 'snake') {
+      // Serpent des sables, hermine des congères : il sort devant et se jette sur un panda à moins de 170 u ; on reste
+      // hors de sa portée jusqu'à ce qu'il replonge, puis on passe pendant qu'il reste sous le sable (sous la neige).
+      if (f.species === 'snake' || f.species === 'stoat') {
         // Il gratte sous nos pattes ou derrière : on file, son bond ne nous rattrapera pas.
         if (f.mode === 'warn' && d < 30) continue;
         if ((f.mode === 'warn' || f.mode === 'dash') && d > -40 && d < 250 + SPEED * (f.mode === 'warn' ? f.timer : 0)) {
-          this.note = 'le serpent va bondir'; this.holdAt(this.safeHold(f.x - dir * 240, dir)); return 'hold';
+          this.note = f.species === 'snake' ? 'le serpent va bondir' : 'l\'hermine va bondir'; this.holdAt(this.safeHold(f.x - dir * 240, dir)); return 'hold';
         }
         continue;
       }
@@ -638,7 +646,7 @@ class Robot {
     if (f.mode === 'warn' || f.mode === 'dash') {
       const toward = (cx - f.x) * f.dir > 0 ? 1 : 0;
       const end = Math.min(zb, Math.max(za, f.x + f.dir * reach * toward));
-      if ((end - cx) * dir < 78 + half) { this.note = 'recule'; this.holdAt(this.safeHold(end - dir * (84 + half), dir)); return 'hold'; }
+      if ((end - cx) * dir < 78 + half) { this.note = 'recule'; this.holdAt(this.safeHold(end - dir * (84 + half), dir, true)); return 'hold'; }
       this.note = 'attend le coup'; this.keys({});
       return 'hold';
     }
@@ -773,12 +781,20 @@ class Robot {
       // Retour à la balise : on reprend le parcours à la première étape qui la suit.
       this.respawning = false;
       const rx = L.respawnPoint.x;
-      let j = this.plan.findIndex(s => s.x > rx + 8);
+      // La visite de la pièce secrète n'est jamais reprise : elle se fait d'une traite.
+      let j = this.plan.findIndex(s => !roomSide(L, s) && s.x > rx + 8);
       if (j < 0) j = this.plan.length - 1;
       this.i = j; this.sub = 0; this.memo = {};
     }
     if (p.state === 'hurt' || p.state === 'busy') { this.keys({}); if (p.state === 'hurt') { this.air = null; this.sub = 0; } return; }
     if (this.air) { this.fly(); return; }
+
+    // Pièce secrète : pendant le passage (lucioles, écran noir) on ne touche à rien. Une fois dedans, les étapes de l'entrée
+    // sont faites ; revenu dans le niveau par le fond, la visite est finie.
+    const room = L.room;
+    if (room?.busy) { this.keys({}); return; }
+    if (room?.inside) this.visited = true;
+    while (this.plan[this.i]?.room && room && (room.inside ? this.plan[this.i].x < L.level.room.cut * 48 : this.visited)) { this.i++; this.sub = 0; this.memo = {}; }
 
     const st = this.plan[this.i];
     if (!st) { this.walk(L.world.width - 20); return; }
@@ -786,7 +802,15 @@ class Robot {
     const act = (r) => { if (r === 'air') { this.kb.set('jump', true); } return r; };
 
     switch (st.do) {
-      case 'go': if (act(this.walk(st.x)) === 'done') next(); break;
+      case 'go': {
+        // Point de passage dépassé en avançant (un ennemi sauté nous a posés plus loin), sur le sol du point, et la suite
+        // du parcours est encore devant : on continue, comme un joueur, au lieu de revenir dessus.
+        const dir = this.memo.dir ??= Math.sign(st.x - p.centerX) || 1, ahead = this.plan[this.i + 1];
+        const ground = this.eyes.support(st.x, p.bottom - 40);
+        if (p.onGround && (p.centerX - st.x) * dir > 7 && ahead && (ahead.x - st.x) * dir > 0 && ground !== null && Math.abs(ground - p.bottom) < 6) { next(); break; }
+        if (act(this.walk(st.x)) === 'done') next();
+        break;
+      }
       case 'stop':
         if (act(this.walk(st.x)) === 'done') {
           // Bassin à marée : on n'y descend que si la marée basse dure le temps de le traverser et d'en remonter.
@@ -1288,7 +1312,7 @@ export async function run(opts = {}) {
     if (y === null) throw new Error(`pas de sol à ${x} pour partir`);
     p.x = x - p.w / 2; p.y = y - p.h - 1; p.vx = 0; p.vy = 0;
     L.respawnPoint = { x, y };
-    robot.i = Math.max(0, robot.plan.findIndex(s => s.x >= opts.from));
+    robot.i = Math.max(0, robot.plan.findIndex(s => !roomSide(L, s) && s.x >= opts.from));
   }
   // `wait` : le joueur regarde `wait` pas avant de partir. Les ennemis sont alors ailleurs dans leur cycle : un niveau
   // doit se finir quel que soit le moment où l'on part.
@@ -1300,7 +1324,7 @@ export async function run(opts = {}) {
   for (let n = 0; n < max && !L.finished; n++) {
     // `until` : s'arrêter sur une situation précise (pour une capture d'écran de contrôle).
     if (opts.until?.(L)) break;
-    if (opts.to != null && L.player.centerX >= opts.to && L.player.onGround) { reached = true; break; }
+    if (opts.to != null && L.player.centerX >= opts.to && L.player.onGround && !L.room?.inside && !L.room?.busy) { reached = true; break; }
     robot.step();
     if (opts.why && n % 4 === 0) {
       // Les dernières secondes avant un dégât : le panda, ses touches, et ce qui l'entoure.

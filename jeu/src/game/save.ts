@@ -34,7 +34,11 @@ export type SaveData = {
 } & Partial<Record<Flag, boolean>>;
 
 /** Objets à pouvoir, dans l'ordre où on les trouve (catalogue : `game/powers.ts`). */
-export const POWER_IDS = ['jar', 'feather', 'compass', 'lotus', 'goggles', 'scarf'] as const;
+export const POWER_IDS = [
+  'jar', 'feather', 'compass', 'lotus', 'goggles', 'scarf',
+  // Objets des pièces secrètes (guide § 8.5), un par monde : on les trouve dans l'ordre des mondes.
+  'bell', 'pocketprism', 'spring', 'vane', 'pearl', 'hourglass', 'mittens', 'conch', 'hammer',
+] as const;
 export type PowerId = typeof POWER_IDS[number];
 type Save = SaveData;
 

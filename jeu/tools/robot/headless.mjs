@@ -5,11 +5,11 @@
 //   node tools/robot/headless.mjs --tout                 # les 54 niveaux qui ne sont pas des arènes
 //   node tools/robot/headless.mjs w01-03 --vite          # 3 styles, sans retard, un seul départ
 //   options : --styles lanterne,sauteur  --delays 0,3  --waits 0,51  --pages 6  --why (détail des dégâts)
-//             --pouvoirs : chaque partie avec les six pouvoirs allumés (`game/powers.ts`) ; sinon, sans aucun
+//             --pouvoirs : chaque partie avec tous les pouvoirs allumés (`game/powers.ts`) ; sinon, sans aucun
 //   Le bilan dit, pour chaque niveau qui cache un objet à pouvoir, combien de parties l'ont ramassé (détours).
 //
 // Un niveau fait main allongé (`level.segments`) se joue passage par passage : le robot part juste avant chacun et doit
-// en sortir (le reste du niveau n'a pas de parcours écrit). Un niveau en tronçons se joue d'un bout à l'autre.
+// en sortir (le reste du niveau n'a pas de parcours écrit), plus la visite de sa pièce secrète si elle est hors des passages. Un niveau en tronçons se joue d'un bout à l'autre.
 // Une partie réussie : finie, sans dégât ni retour à la balise. Code de sortie 1 s'il y en a une qui ne l'est pas.
 import { chromium } from 'playwright';
 import { createServer } from 'vite';
@@ -68,8 +68,14 @@ const jobs = [];
     const segs = await page.evaluate(async id => {
       const robot = await import('/tools/robot/robot.js');
       await robot.load(id);
-      const L = window.__level;
-      return L.level.plan ? (L.level.segments ?? [null]) : [];
+      const L = window.__level, m = L.level.room;
+      if (!L.level.plan) return [];
+      const segs = L.level.segments ?? [null];
+      // Niveau fait main allongé dont la pièce secrète est hors des passages : sa visite se joue à part, de quatre cases
+      // avant l'entrée à trois cases après.
+      const hole = m ? (m.col + 0.5) * 48 : 0;
+      if (m && segs[0] && !segs.some(sg => hole > sg.x0 && hole < sg.x1)) segs.push({ x0: hole - 4 * 48, x1: hole + 3 * 48 });
+      return segs;
     }, id);
     if (!segs.length) { console.log(`${id} : pas de parcours écrit, rien à jouer`); continue; }
     for (const seg of segs) for (const style of styles) for (const delay of delays) for (const wait of waits) jobs.push({ id, seg, style, delay, wait });

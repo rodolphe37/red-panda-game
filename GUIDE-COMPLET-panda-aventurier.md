@@ -206,7 +206,7 @@ Action signature de vitesse, dans l'esprit des jeux de plateforme rapides, mais 
 
 Les pouvoirs indispensables sont acquis automatiquement, jamais achetés. Aucun pouvoir de combat obligatoire contre un ennemi ordinaire : on évite, attire, désactive ou apaise.
 
-**Objets à pouvoir (jeu 0.59.0) :** six objets cachés, un par niveau, chacun dans un passage secret. Ramassé une fois, l'objet donne pour toujours un pouvoir facultatif, qu'on éteint ou rallume dans l'inventaire (Réglages → Aventure, en tête de l'onglet ; un objet pas encore trouvé y reste une silhouette, avec seulement son monde et son chapitre). Les effets sont dans `jeu/src/game/powers.ts`, la sauvegarde dans le champ `powers`.
+**Objets à pouvoir (jeu 0.59.0) :** six objets cachés, un par niveau, chacun dans un passage secret ; depuis la 0.82.0, neuf de plus, un par monde 1 à 9, sur le piédestal de la pièce secrète (§ 8.5, § 12.55). Ramassé une fois, l'objet donne pour toujours un pouvoir facultatif, qu'on éteint ou rallume dans l'inventaire (Réglages → Aventure, en tête de l'onglet ; un objet pas encore trouvé y reste une silhouette, avec seulement son monde et son chapitre). Les effets sont dans `jeu/src/game/powers.ts`, la sauvegarde dans le champ `powers`.
 
 | Objet | Niveau et cachette | Pouvoir |
 |---|---|---|
@@ -500,11 +500,13 @@ Par monde : 13 niveaux faits main (les 10 du chapitre 1, puis les places 1, 5 et
 
 ---
 
-## 8.5 Après les mondes : pièce secrète et mode duo (prévu)
+## 8.5 Après les mondes : pièce secrète (en jeu dans les mondes 1 à 9) et mode duo (prévu)
 
 **Décidé le 12 décembre 2026.** Les images des deux chantiers ont été générées juste après celles des dix mondes, le même jour (le lapin d'abord, à la demande du joueur, puis la pièce secrète : `prompts-apres-mondes.md`, 29 demandes, § 12.53) ; la mise en jeu vient **une fois tous les mondes et niveaux terminés**, comme le niveau de difficulté (§ 6.3) et la manette (README).
 
 **Pièce secrète (un seul décor pour les dix mondes ; principe donné par le joueur le 12 décembre 2026).** Dans chaque monde, un niveau (chapitre 1 ou 2, hors gardiens) cache, derrière l'un de ses blocs du passage secret (W0x-18 (2), déjà dessinés pour chaque monde ; ce bloc-là est marqué à côté par la petite plaque à lanterne gravée de son monde, ST03), l'entrée de la pièce secrète. Le niveau est **tiré au sort une fois pour toutes par nous** au moment de la mise en place, puis écrit ici : le même pour tous les joueurs, qui peuvent se le partager (choix du joueur ; lequel, peu lui importe). **Le panda ouvre ce bloc avec la lanterne seule**, comme tous les blocs du passage secret (la roulade ne l'ouvre pas : elle reste réservée aux blocs fissurés ; il faut avoir remarqué le bloc et sa plaque, décidé le 12 décembre 2026), puis s'engage dans le passage : **une transition l'emmène du niveau dans la pièce**. La pièce est **un décor à part entière, le même dans les dix mondes** : le refuge des gardiens des lanternes, pierre couleur miel, bois sombre, racines et mousse, avec dix médaillons, dix gemmes et dix fanions qui rappellent les dix mondes (ST21 kit, ST22 plateformes, ST23 mobilier, ST24 fond). On y prend **des lucioles** (posées sur les plateformes) et **l'objet de pouvoir du monde**, posé par le jeu sur le piédestal : seul l'objet change d'un monde à l'autre (dix objets, ST01 et ST02, effets de `prompts-apres-mondes.md` acceptés par le joueur le 12 décembre 2026 ; aucun n'est nécessaire pour finir un niveau, comme les six objets actuels, § 4.4). On ressort par le passage du fond : **une transition ramène le panda exactement à l'endroit du niveau d'où il était parti**, et il continue le niveau (sa position, ses lucioles et l'état du niveau sont gardés). **Une fois l'objet pris, l'entrée se referme** (décidé le 12 décembre 2026) : le bloc redevient un mur qu'on ne peut plus ouvrir, la pièce ne se visite qu'une fois par monde. Les transitions (fondu et tourbillon de lucioles) se font dans le jeu avec les lucioles déjà dessinées : aucune image pour elles. Images validées jamais mises en jeu à regarder aussi : OBJ06 (gemmes, clé, cristal), OBJ03 (coffres), I04 (carte au trésor, pour le carnet), I07 (icônes de pouvoir). Suivi (accepté par le joueur) : l'inventaire (Réglages → Aventure) et le carnet montrent les pièces trouvées ; `check-levels` vérifie une pièce par monde, son objet et un chemin d'entrée ; le robot la visite (détour, comme les objets actuels).
+
+**En jeu depuis la 0.82.0 dans les mondes 1 à 9** (§ 12.55) : niveaux tirés parmi les niveaux 1 à 4 du chapitre 1 de chaque monde (choix du joueur), W01-03, W02-03, W03-03, W04-01, W05-02, W06-04, W07-01, W08-01, W09-02 ; le bloc de l'entrée est posé dans le sol (on tombe dans le passage), la plaque à sa gauche. La pièce du monde 10 se posera avec le monde 10.
 
 **Mode duo avec le lapin.** Second joueur : le lapin de REF07 (R-LAPIN, validé le 10 décembre 2026, `prompts-chatgpt.md` § C.6), avec les mêmes gestes que le panda : 21 planches d'animation (LA01 à LA21, une par planche du panda en jeu, demandées avec la planche validée du panda comme modèle des poses) et un portrait (LA22), **toutes validées le 12 décembre 2026** (`references/07-lapin-duo/`, § 12.53). Le détail du mode (même écran, commandes du second joueur, caméra qui garde les deux, lotus partagés ou non) se décidera à la mise en jeu.
 
@@ -2289,6 +2291,55 @@ Les demandes de `prompts-apres-mondes.md`, faites par Claude dans le Chrome du j
 | `02-objets-decors-ui/ST03_plaques-entree-secrete_10_v3.png` | dix plaques, une par monde, lanterne gravée discrète | ✅ |
 | `02-objets-decors-ui/ST21` à `ST24` | kit (R-REFUGE, R-BLOC-REFUGE), plateformes, mobilier, fond de la pièce secrète | ✅ |
 | `99-ecartes-ne-pas-utiliser/X122_LA02_oreilles-au-bord-halo.png` | oreilles au bord, halo | ❌ |
+
+## 12.55 Pièce secrète en jeu dans les mondes 1 à 9, et des ennemis en plus dans les mondes 4 à 9 (12 décembre 2026, jeu 0.82.0)
+
+Fait dans une copie à part du dépôt (branche `piece-secrete`) pendant que l'autre session faisait le monde 10 (§ 12.54) : rien du monde 10 n'est touché ; la pièce du monde 10 (lanterne-étoile) se posera avec lui.
+
+**Tirage des entrées (décidé par le joueur : parmi les niveaux 1 à 4 du chapitre 1 de chaque monde, une fois pour toutes, le même pour tous les joueurs).** Tirage de graine 20261212, puis, dans le niveau tiré, une place de sol plat vers 40 % du niveau, loin des balises, des épreuves et des ennemis (`jeu/src/game/level/secretRoom.ts`, table `ROOM_SITES`) :
+
+| Monde | Niveau | Colonne de l'entrée | Objet du piédestal |
+|---|---|---|---|
+| 1 | W01-03 « Le ruisseau des feuilles » | 154 | grelot de mousse |
+| 2 | W02-03 « La chambre des prismes » | 170 | prisme de poche |
+| 3 | W03-03 « Le marché suspendu » | 157 | ressort de laiton |
+| 4 | W04-01 « Les îlots de coton » | 155 | girouette de nuage |
+| 5 | W05-02 « Les saules de brume » | 166 | perle de lune |
+| 6 | W06-04 « L'écho des dunes » | 155 | sablier chantant |
+| 7 | W07-01 « Le col des pingouins » | 130 | moufles de givre |
+| 8 | W08-01 « La plage rose » | 144 | conque-souffle |
+| 9 | W09-02 « Les geysers » | 186 | marteau de braise |
+
+**L'entrée.** Un bloc du passage secret du monde (le même que ceux des murs), posé dans le sol ; la petite plaque gravée du monde (ST03) est plantée dans l'herbe à sa gauche. La lanterne seule l'effrite ; dessous, un passage d'une case. Quand il s'ouvre, l'herbe des deux côtés se termine par ses bouts feuillus, qui retombent au-dessus du trou ; au village, où les bouts du plancher sont de grosses poutres trop larges pour un passage d'une case, le plancher est coupé net, dans l'ombre. Le panda tombe dans le passage : douze lucioles tournent autour de lui en se resserrant, l'écran s'assombrit (0,6 s), il réapparaît dans la pièce, l'écran s'éclaire (0,6 s). Le jeu est figé pendant la transition, qui avance au pas de la simulation (le robot joue plus vite que l'horloge).
+
+**La pièce.** Posée à droite du niveau, derrière une cloison pleine de quatre colonnes, vingt colonnes de large (960 u, la largeur de la vue) : le fond ST24 (agrandi sur un écran plus large, sa ligne de sol calée sur celle de la pièce), le sol ST21 (bord gauche, trois morceaux du milieu, bord droit), trois plateformes de pierre ST22 (petite, moyenne, grande), et le mobilier ST23 : bas-relief, gemmes, niche à bocaux, piédestal, passage du fond, guirlande de fanions sous les médaillons. Quatorze lucioles (dont trois dorées) sur les plateformes et le long du sol ; l'objet du monde sur le piédestal. La caméra reste dans la pièce ; la brume et la météo du niveau sont cachées pendant la visite. On ressort par le passage du fond, de la même façon.
+
+**La sortie.** L'objet pris, **l'entrée se referme** derrière le panda (décidé au § 8.5) : il revient exactement à l'endroit du passage, sur le bloc redevenu mur (sans ses veines lumineuses), et la plaque disparaît ; message « Le passage s'est refermé derrière toi ». S'il ressort sans l'objet, il revient au bord du trou, du côté d'où il était venu, et peut y redescendre. Dans les parties suivantes, l'objet déjà trouvé, l'entrée n'existe plus (`closeRoom`) : le sol est plein.
+
+**Les neuf objets** (`jeu/src/game/powers.ts`, planches ST01 et ST02 ; aucun n'est nécessaire pour finir un niveau ; chacun se coupe dans l'inventaire et dit sa phrase la première fois qu'il agit) :
+
+| Objet | Effet |
+|---|---|
+| Grelot de mousse | tinte (et fait briller le panda) quand une luciole, un fragment caché dans un bloc ou l'entrée fermée d'une pièce secrète est à moins de 150 u, au plus toutes les 2,5 s |
+| Prisme de poche | l'onde de la lanterne porte 1,3 fois plus loin |
+| Ressort de laiton | rebonds 1,1 fois plus hauts (fleurs, coquilles, ennemis endormis) |
+| Girouette de nuage | les rafales poussent 0,55 fois moins fort |
+| Perle de lune | les dalles allumées par la lanterne restent 1,6 fois plus longtemps |
+| Sablier chantant | le sable qui s'écoule (dunes) porte 1,8 fois plus longtemps |
+| Moufles de givre | sur la glace, le panda accroche mieux (prise 0,75 au lieu de 0,45, freinage 0,55 au lieu de 0,2) |
+| Conque-souffle | la bulle d'air dure 1,5 fois plus longtemps |
+| Marteau de braise | en retombant d'un saut (plus de 300 u/s) sur un bloc fissuré, le panda le casse |
+
+**Inventaire et carnet.** L'inventaire (Réglages → Aventure) liste les quinze objets ; ceux des pièces disent « Un objet gardé dans la pièce secrète du monde N » tant qu'ils ne sont pas trouvés, puis « Trouvé dans la pièce secrète sous « … » ». Le carnet des rencontres a, sous les créatures de chaque monde, la plaque de sa pièce : silhouette et « cherche la plaque gravée d'une lanterne » avant, le niveau qui la cache après.
+
+**Garde-fous.** `check-levels` vérifie une pièce par monde 1 à 9, dans le niveau tiré, avec son objet sur le piédestal, et son entrée : bloc secret dans le sol à l'air libre, passage creusé sur un fond plein, sol libre des deux côtés, rien du niveau posé au-delà de sa fin. Le robot fait la visite comme un détour (étapes facultatives : lanterne au bord, chute dans le passage, piédestal, passage du fond) ; il n'appuie sur rien pendant les transitions, ne reprend jamais la visite après un retour à la balise, et, dans les niveaux faits main allongés, joue la visite à part quand l'entrée est hors des passages (W03-03).
+
+**Ennemis en plus dans les mondes 4 à 9** (demandé par le joueur : « pas beaucoup d'ennemis dans les niveaux », 2 à 9 par niveau dans ces mondes ; `jeu/src/game/level/foes.ts`). Après l'assemblage, sur les sols plats et calmes entre les épreuves, une ronde courte (trois cases) d'un ennemi qui marche, jusqu'à environ un ennemi toutes les 30 colonnes, six de plus au plus, à douze colonnes au moins de tout autre ennemi. La ronde laisse trois cases de sol libre devant elle, du côté d'où arrive le panda (qui retombe d'un saut ou descend d'une marche face à l'ennemi : il doit pouvoir le laisser charger sans être acculé au trou ou au mur, puis sauter par-dessus), et une case et demie derrière (de quoi retomber de ce saut) ; deux cases de plus devant quand la ronde commence au pied d'une marche (le panda en descend, retombe plus loin et ne peut pas reculer dessus). Seulement des ennemis du monde déjà présentés à ce stade : mouton-nuage (W04 à partir du 11), grenouille, roseau, tortue de vase (W05), scorpion, gerboise, lézard-mirage, cruche (W06), pingouin-luge, phoque de givre (W07), bernard-l'ermite, oursin, crevette (W08), escargot de lave, fourmi de cuivre, chaudron (W09). Jamais près d'une balise (6 colonnes), du portail (9), d'un coffre, d'un objet ou d'un fragment, d'un saut ou d'une attente du robot, d'une plateforme, de ce qui bouge ou se manie, ni de l'entrée d'une pièce secrète. 101 ennemis de plus en tout (un premier essai sans place devant la ronde en posait 178, mais le panda retombait parfois de son saut juste devant l'ennemi, dos au trou) ; le chapitre 1 du monde 4 n'en reçoit pas (aucun ennemi qui marche n'y est encore présenté), ni les niveaux-récapitulatifs (une balise avant chaque épreuve, plus de place).
+
+**Ennemis enfouis.** La taupe de géode (W02), la lueur des profondeurs (W05), le serpent des sables (W06) et l'hermine des congères (W07) partagent une conduite : sous le sol, ils suivaient le panda moins vite que lui et sortaient donc après son passage (signalé pour le serpent, corrigé en 0.80.0, puis pour l'hermine). Maintenant, face à un panda qui vient vers eux (ou arrêté), tous filent sous le sol plus vite que lui (`SNAKE_SPEED`) se poster `SNAKE_POST` u devant, avertissent et sortent là ; dépassés, ils ne le suivent plus qu'à `MOLE_SPEED`. La taupe et la lueur restent dressées puis replongent. L'hermine bondit comme le serpent (table `LEAPERS` : ramassée image 4, départ du bond image 0, en vol allongée image 3 de sa planche B). Consignes et carnet réécrits ; le robot traite l'hermine comme le serpent.
+
+**Robot.** Deux gestes de joueur en plus : un point de passage dépassé en avançant (un ennemi sauté l'a posé plus loin, sur le même sol, la suite du parcours devant) ne le fait plus revenir en arrière ; quand il recule devant un ennemi qui charge, il s'arrête au bord d'un trou, avec de quoi glisser en freinant, au lieu de tomber dedans ou de chercher une place au-delà. Les sessions ne lancent plus deux robots ou tests d'écran en même temps (`runner-game/robot-tour.sh`, verrou `.robot-en-cours`, hors des dépôts).
+
 
 ## Phase 0 — prototype gris
 

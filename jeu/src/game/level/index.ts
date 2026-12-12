@@ -1,4 +1,6 @@
 // Registre des niveaux jouables. L'ordre est celui du déblocage.
+import { addRoom, ROOM_SITES } from './secretRoom';
+import { addFoes } from './foes';
 import type { Pack } from '../assets';
 import type { LevelData } from './types';
 import { EACH_GAP, MIN_GAP, spaceCheckpoints } from './checkpoints';
@@ -455,9 +457,11 @@ const CHAIN: LevelInfo[] = [
 /** La chaîne des niveaux, balises espacées par une seule règle (`checkpoints.ts`). */
 /** Balises espacées (`checkpoints.ts`) ; au village, hors niveaux de gardien, cloportes-tonnelets (`lice.ts`) ; enfin,
  * aucune cabane du décor derrière un objet en bois (`houses.ts`). */
-export const LEVELS: LevelInfo[] = CHAIN.map(l => ({ ...l, build: () => {
+// Puis la pièce secrète du monde, dans le niveau qui en a l'entrée (`secretRoom.ts`) : ses images (lot `room`) en plus ;
+// enfin, dans les mondes 4 à 9, des ennemis en plus sur les sols calmes (`foes.ts`).
+export const LEVELS: LevelInfo[] = CHAIN.map(l => ({ ...l, ...(ROOM_SITES[l.id] ? { packs: [...(l.packs ?? []), 'room' as const] } : {}), build: () => {
   const lv = spaceCheckpoints(l.build(), l.everyChallenge ? EACH_GAP : MIN_GAP);
-  return clearHouses(l.world === 3 && !l.guardian ? placeLice(lv) : lv);
+  return addFoes(addRoom(clearHouses(l.world === 3 && !l.guardian ? placeLice(lv) : lv)));
 } }));
 
 /** Les mondes, dans l'ordre. `map` : image de la carte (C06 à C11, puis C13 à C16). */

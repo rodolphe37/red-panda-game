@@ -94,6 +94,11 @@ export class Weather {
     }
   }
 
+  /** Cachée pendant la visite d'une pièce secrète (elle tombe dans la vue, pas dans le monde). */
+  setVisible(visible: boolean) {
+    for (const f of this.flakes) f.img.setVisible(visible);
+  }
+
   destroy() {
     for (const f of this.flakes) f.img.destroy();
     this.flakes = [];

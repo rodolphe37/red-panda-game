@@ -12,7 +12,9 @@ import { Weather, WEATHER } from '../weather';
 import { emberKnown, markEmberKnown, beltKnown, markBeltKnown, ventKnown, markVentKnown, bubbleKnown, markBubbleKnown, tideKnown, markTideKnown, heatKnown, markHeatKnown, slipKnown, markSlipKnown, auroraKnown, gustKnown, markAuroraKnown, markGustKnown, markMoonKnown, moonKnown, echoKnown, markEchoKnown, markMirrorKnown, mirrorKnown, getSave, glideKnown, markGlideKnown, markShellKnown, markVineKnown, markPushKnown, markSpringKnown, markDropKnown, dropKnown, markPrismKnown, prismKnown, markCrusherKnown, crusherKnown, markTiltKnown, tiltKnown, foeKnown, markFoeKnown, markFoeSeen, jellyKnown, markJellyKnown, linkKnown, markLinkKnown, markTrained, markWindKnown, pushKnown, recordResult, shellKnown, springKnown, vineKnown, windKnown } from '../save';
 import { commands, ENTRY_MIN, hud } from '../store';
 import { entryTexts } from '../loadingText';
-import { JAR_RADIUS, JAR_SPEED, POWER, syncPerks } from '../powers';
+import { BELL_GAP, BELL_NEAR, CONCH_TIME, HAMMER_FALL, HOURGLASS_TIME, JAR_RADIUS, JAR_SPEED, PEARL_TIME, POWER, PRISM_REACH, syncPerks, VANE_PUSH } from '../powers';
+import { closeRoom } from '../level/secretRoom';
+import { SecretRoom } from './SecretRoom';
 import { markPowerFound, markPowerHintSeen, powerFound, powerHintSeen, powerOn } from '../save';
 import type { PowerId } from '../save';
 import { eff, tuning } from '../tuning';
@@ -504,6 +506,8 @@ const FOOT: Record<string, [number, number]> = {
 /** Pointes dangereuses : boîte de contact (u), plus petite que le dessin pour rester juste. */
 const SPIKE_W = 30, SPIKE_H = 34;
 /** Lézard-mirage : un peu transparent, il miroite (son dessin couleur de sable s'effaçait sur le sable à 0,62). */
+/** Largeur (px de l'image) au-delà de laquelle un bord de sol ne borde pas l'entrée d'une pièce secrète. */
+const HOLE_CAP = 200;
 const LIZARD_ALPHA = 0.72, LIZARD_SHIMMER = 0.92;
 /** Dalle de l'écho des dunes : largeur et hauteur du dessus au-dessus du sol (u), durée levée (s). */
 const ECHO_W = 72, ECHO_UP = 64, ECHO_TIME = 6;
@@ -734,13 +738,15 @@ const TOP_SPEED = 86, TOP_PAUSE = 0.45;
  */
 const SLUG_SPEED = 24, SLUG_CRAWL = 1.3, SLUG_WARN = 0.6, SLUG_LUNGE = 0.27, SLUG_LUNGE_SPEED = 225, SLUG_REST = 0.45, SLUG_HIDE = 4.5, SLUG_TOP = 24;
 /**
- * Taupe de géode (EN44, chapitre 2) : sous le sol, seuls ses cristaux dépassent ; elle suit le panda à MOLE_SPEED,
- * moins vite que lui. Arrivée sous lui, elle s'arrête : le monticule tremble MOLE_WARN s (avertissement), puis elle
- * surgit et reste dressée MOLE_UP s : elle ne blesse que dehors. Elle replonge (MOLE_DIG s) et attend MOLE_COOL s.
+ * Taupe de géode (EN44, chapitre 2) : sous le sol, seuls ses cristaux dépassent. Face à un panda qui vient vers elle
+ * (ou arrêté), elle nage plus vite que lui (SNAKE_SPEED) pour se poster SNAKE_POST u devant ; dépassée, elle ne le suit
+ * plus qu'à MOLE_SPEED, moins vite que lui. Postée, elle s'arrête : le monticule tremble MOLE_WARN s (avertissement),
+ * puis elle surgit et reste dressée MOLE_UP s : elle ne blesse que dehors. Elle replonge (MOLE_DIG s) et attend
+ * MOLE_COOL s. La lueur des profondeurs fait de même ; le serpent des sables et l'hermine des congères bondissent en plus.
  */
 const MOLE_SPEED = 140, MOLE_WARN = 0.65, MOLE_UP = 1.2, MOLE_DIG = 0.3, MOLE_COOL = 0.8;
-/** Serpent des sables : la conduite de la lueur des profondeurs (il nage sous le sable, le sable tremble, il sort et se
- *  dresse), mais il nage plus vite que le panda pour sortir devant lui (SNAKE_POST u) quand celui-ci vient vers lui ;
+/** Serpent des sables (et hermine des congères) : la conduite de la taupe (il se poste devant le panda sous le sable,
+ *  le sable tremble, il sort et se dresse) ;
  *  sorti, il reste dressé au moins SNAKE_SHOW s, attend que le panda soit à sa portée (SNAKE_REACH u, au plus
  *  SNAKE_WAIT s, sinon il replonge), avertit
  *  (SNAKE_AIM s, ramassé, il clignote) et se jette sur lui en arc (SNAKE_LEAP s, SNAKE_ARC u de haut, jusqu'à
@@ -749,6 +755,8 @@ const MOLE_SPEED = 140, MOLE_WARN = 0.65, MOLE_UP = 1.2, MOLE_DIG = 0.3, MOLE_CO
 const SNAKE_SPEED = 300, SNAKE_POST = 290, SNAKE_REACH = 170, SNAKE_WAIT = 2, SNAKE_SHOW = 0.6, SNAKE_AIM = 0.5;
 const SNAKE_LEAP = 0.55, SNAKE_ARC = 46, SNAKE_LUNGE = 150, SNAKE_COOL = 1.6;
 const SNAKE_H = [74, 83, 119, 163, 138, 98];
+/** Ennemis enfouis qui bondissent, et leurs images (planche B) : ramassé pour avertir, au départ du bond, en vol. */
+const LEAPERS: Record<string, [number, number, number]> = { snake: [2, 3, 4], stoat: [4, 0, 3] };
 /** Lueur des profondeurs : part du dessin hors de la vase sous le sol (son lumignon), pendant l'avertissement (ses yeux) ;
  *  vitesse à laquelle elle sort ou replonge (part par seconde) ; hauteur du dessin et ligne de ses pieds (px de la case). */
 const ANGLER_LOW = 0.3, ANGLER_WARN = 0.55, ANGLER_RISE = 5, ANGLER_BODY = 150, ANGLER_FOOT = 184;
@@ -874,6 +882,11 @@ export class LevelScene extends Phaser.Scene {
   /** Explications de pouvoir en attente : chacune attend que la bande des messages soit libre (`powerHint`). */
   private hintQueue: PowerId[] = [];
   private powerItems: PowerItem[] = [];
+  /** Pièce secrète du niveau (`SecretRoom.ts`), si son entrée est ouverte ; temps avant le prochain tintement du grelot. */
+  private room: SecretRoom | null = null;
+  /** Bords feuillus de l'herbe autour de l'entrée de la pièce, montrés quand elle s'ouvre. */
+  private roomCaps: Phaser.GameObjects.Image[] = [];
+  private bellGap = 0;
   /** Boussole : aiguille autour du panda ; voile de la lanterne-lotus autour de lui. */
   private needle: Phaser.GameObjects.Graphics | null = null;
   private veil: Phaser.GameObjects.Graphics | null = null;
@@ -1037,7 +1050,10 @@ export class LevelScene extends Phaser.Scene {
   create() {
     ensureAnims(this);
     this.level = this.info.build();
+    // Pièce secrète déjà visitée (objet pris) : l'entrée ne s'ouvre plus.
+    if (this.level.room && powerFound(this.level.room.power)) this.level = closeRoom(this.level);
     this.world = new World(this.level);
+    this.room = null; this.bellGap = 0; this.roomCaps = [];
     this.parallax = []; this.duskGlow = null; this.fireflies = []; this.fragments = []; this.checkpoints = []; this.pulled.clear(); this.powerItems = []; this.hintQueue = [];
     this.flowers = []; this.enemies = []; this.blocks = []; this.grassUnder.clear(); this.exit = null;
     this.gusts = []; this.socles = []; this.glooms = []; this.gustBraced = 0; this.slipFrames = 0; this.auroraRide = 0; this.chests = []; this.movers = []; this.spinners = []; this.linkUses = 0; this.fragiles = []; this.lumis = []; this.echoes = []; this.prisms = []; this.crushers = []; this.relays = []; this.crushPassed.clear(); this.foesPassed.clear(); this.bridges = []; this.prismWakes = 0; this.slabs = []; this.tilts = []; this.weather = null; this.seenFoes = new Set(getSave().seen); this.vines = []; this.crates = []; this.winds = []; this.seals = []; this.levers = []; this.doors = [];
@@ -1075,6 +1091,7 @@ export class LevelScene extends Phaser.Scene {
     this.prev = { x: this.player.x, y: this.player.y };
     syncPerks(this.player.perks, powerOn);
     this.player.shield = powerOn('lotus');
+    if (this.level.room && !this.level.room.closed) this.room = new SecretRoom(this.roomHost(), this.level.room);
 
     this.lanternGlow = this.add.image(0, 0, 'glow').setBlendMode(Phaser.BlendModes.ADD).setDepth(Z.glow).setAlpha(0);
     this.rollGlow = this.add.image(0, 0, 'glow').setBlendMode(Phaser.BlendModes.ADD).setDepth(Z.glow).setTint(0xffc45a).setAlpha(0);
@@ -1146,7 +1163,7 @@ export class LevelScene extends Phaser.Scene {
     this.viewObserver = new ResizeObserver(() => this.applyView());
     if (this.scale.parent instanceof HTMLElement) this.viewObserver.observe(this.scale.parent);
     this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => { this.viewObserver?.disconnect(); this.viewObserver = null; });
-    this.camX = Phaser.Math.Clamp(this.player.centerX - this.viewW / 2, 0, this.world.width - this.viewW);
+    this.camX = this.camClamp(this.player.centerX - this.viewW / 2);
     this.camY = this.world.height - this.viewH;
 
     input.clearPresses();
@@ -1302,7 +1319,18 @@ export class LevelScene extends Phaser.Scene {
     const { cols, rows } = this.world;
     const art = this.art;
     const arena = this.level.theme === 'arena';
-    const isGround = (c: number, r: number) => (!arena || !!this.level.arena?.ground) && c >= 0 && c < cols && r >= 0 && r < rows && this.world.code(c, r) === SOLID;
+    // Pièce secrète : la cloison et la pièce, à droite du niveau, ont leur propre dessin (`SecretRoom.ts`).
+    // Son passage est dessiné en terre pleine : son ombre se pose par-dessus tant qu'il est ouvert. Le sol invisible du fond,
+    // sous le plancher du village, ne se dessine pas.
+    const cut = this.level.room?.cut ?? cols, hole = this.level.room?.closed ? null : this.level.room ?? null;
+    const earth = (c: number, r: number) => {
+      if (hole && c === hole.col) {
+        if (r === hole.row || r === hole.row + 1) return true;
+        if (r === hole.row + 2 && hole.under[1] !== SOLID) return false;
+      }
+      return this.world.code(c, r) === SOLID;
+    };
+    const isGround = (c: number, r: number) => (!arena || !!this.level.arena?.ground) && c >= 0 && c < cut && r >= 0 && r < rows && earth(c, r);
 
     // Terre : rectangles les plus grands possibles, texture alignée sur le monde pour ne pas voir de coupure.
     const done = new Uint8Array(cols * rows);
@@ -1391,12 +1419,14 @@ export class LevelScene extends Phaser.Scene {
     const free = (c: number, r: number) => r >= 0 && (this.world.code(c, r) === EMPTY || this.world.code(c, r) === DOOR);
     const covered = (c: number, r: number) => r >= 0 && (this.world.code(c, r) === BREAKABLE || this.world.code(c, r) === SECRET);
     const GRASS_LIFT = art.lift; // la bande dépasse un peu au-dessus de la ligne de marche
+    // L'entrée d'une pièce secrète coupe la bande : ses deux bords feuillus attendent, cachés, que le passage s'ouvre.
+    const band = (c: number, r: number) => isGround(c, r) && free(c, r - 1) && !(hole && c === hole.col && r === hole.row);
     for (let r = 0; r < rows; r++) {
       let c = 0;
       while (c < cols) {
-        if (!(isGround(c, r) && free(c, r - 1))) { c++; continue; }
+        if (!band(c, r)) { c++; continue; }
         const c0 = c;
-        while (c < cols && isGround(c, r) && free(c, r - 1)) c++;
+        while (c < cols && band(c, r)) c++;
         const x0 = c0 * TILE * RS, x1 = c * TILE * RS, y = (r * TILE - GRASS_LIFT) * RS;
         const inL = art.capL && art.capInset && !this.world.solid(c0 - 1, r) ? art.capInset : 0;
         const inR = art.capR && art.capInset && !this.world.solid(c, r) ? art.capInset : 0;
@@ -1411,6 +1441,9 @@ export class LevelScene extends Phaser.Scene {
           this.add.image(x1 + art.capR[1], y + (art.capR[2] ?? 0), art.capR[0]).setOrigin(0).setScale(1, squash(c - 1)).setDepth(2);
           if (art.capStand) this.world.platforms.push({ x: c * TILE, y: r * TILE, w: art.capStand, style: 'none' });
         }
+        // Bords trop grands pour un passage d'une case (les poutres du village) : le plancher est coupé net, sans eux.
+        if (hole && r === hole.row && c === hole.col && art.capR && this.textures.getFrame(art.capR[0]).width <= HOLE_CAP) this.roomCaps.push(this.add.image(x1 + art.capR[1], y + (art.capR[2] ?? 0), art.capR[0]).setOrigin(0).setDepth(2).setVisible(false));
+        if (hole && r === hole.row && c0 === hole.col + 1 && art.capL && this.textures.getFrame(art.capL[0]).width <= HOLE_CAP) this.roomCaps.push(this.add.image(x0 + art.capL[1], y + (art.capL[2] ?? 0), art.capL[0]).setOrigin(0).setDepth(2).setVisible(false));
       }
       for (let k = 0; k < cols; k++) {
         if (!(isGround(k, r) && covered(k, r - 1))) continue;
@@ -2271,6 +2304,8 @@ export class LevelScene extends Phaser.Scene {
       this.timers = this.timers.filter(tm => tm.t > 0);
       for (const tm of due) tm.run();
     }
+    // Transition de la pièce secrète : le niveau attend.
+    if (this.room?.step(dt)) return;
     this.stepPlatforms(dt);
     // Interrupteurs de l'inventaire (réglages ouverts pendant la pause) : pris en compte au pas suivant.
     syncPerks(p.perks, powerOn);
@@ -2281,6 +2316,7 @@ export class LevelScene extends Phaser.Scene {
     this.stepDrops(dt);
     this.stepCrushers(dt);
     this.stepBelts(dt);
+    this.stepBell(dt);
 
     for (const ev of p.events) {
       switch (ev.type) {
@@ -2297,9 +2333,11 @@ export class LevelScene extends Phaser.Scene {
           sfx('bounce', { rate: 1.3 });
           break;
         case 'spring': this.puff(p.centerX, p.bottom, 10); break;
+        case 'boost': this.powerHint('spring'); break;
         case 'land':
           if (ev.speed > 260) { this.puff(p.centerX, p.bottom, 8); sfx('land_heavy'); }
           else if (ev.speed > 90) sfx('land');
+          if (ev.speed > HAMMER_FALL && powerOn('hammer')) this.hammerLand();
           break;
         case 'roll': sfx('roll'); break;
         case 'pump': this.puff(p.centerX - Math.sign(p.vx) * 12, p.bottom, 4); sfx('roll', { rate: 1.25, vol: 0.55 }); break;
@@ -2604,7 +2642,7 @@ export class LevelScene extends Phaser.Scene {
         foeHint = e.mode === 'warn' ? 'La limace-cristal se ramasse : attends, elle va s\'étirer d\'un coup !'
           : foeTip('slug');
       } else if (e.kind === 'mole' && !foeKnown('mole')) {
-        foeHint = e.mode === 'warn' ? 'Le monticule tremble : écarte-toi, la taupe de géode surgit !'
+        foeHint = e.mode === 'warn' ? 'Le monticule tremble devant toi : arrête-toi, la taupe de géode surgit là !'
           : e.mode === 'dash' ? 'La taupe de géode est sortie : saute par-dessus, ou calme-la avec la lanterne'
           : foeTip('mole');
       }
@@ -2679,6 +2717,7 @@ export class LevelScene extends Phaser.Scene {
     const echoHint = this.info.echo && !echoKnown() && this.echoes.some(e => Math.abs(e.def.x - lcx) < 320 && Math.abs(e.def.y - p.bottom) < 200)
       ? 'Lanterne : l\'écho des dunes fait monter le sable chantant en dalle' : null;
     if (p.slipping && p.onGround && Math.abs(p.vx) > 100 && ++this.slipFrames > 90) markSlipKnown();
+    if (p.slipping && p.perks.mittens) this.powerHint('mittens');
     const slipHint = !slipKnown() && p.ices.some(i => i.x0 - lcx < 260 && i.x1 - lcx > -20 && Math.abs(i.y - p.bottom) < 100)
       ? 'Glace glissante : tu glisses longtemps avant de t\'arrêter, freine tôt et saute sans hésiter' : null;
     const heatHint = this.info.heat && !heatKnown() && this.glooms.some(g => !g.gone && Math.abs(g.def.x - lcx) < 320 && Math.abs(g.def.y - p.bottom) < 200)
@@ -2880,7 +2919,11 @@ export class LevelScene extends Phaser.Scene {
 
     for (const f of this.fragiles) {
       if (f.state === 'idle') {
-        if (p.platform === f.plat && p.onGround) { f.state = 'shake'; f.timer = f.def.kind === 1 ? this.art.fragile?.shake ?? 0.45 : 0.45; f.sprite.setFrame(1); sfx('crack'); }
+        if (p.platform === f.plat && p.onGround) {
+          f.state = 'shake'; f.timer = f.def.kind === 1 ? this.art.fragile?.shake ?? 0.45 : 0.45; f.sprite.setFrame(1); sfx('crack');
+          // Sablier chantant : le sable qui s'écoule (dunes) porte plus longtemps.
+          if (f.def.kind === 1 && this.art.fragile?.sheet === 'du_drain' && powerOn('hourglass')) { f.timer *= HOURGLASS_TIME; this.powerHint('hourglass'); }
+        }
       } else if (f.state === 'shake') {
         f.timer -= dt;
         // Nuage solide : troué dès qu'on s'y pose, presque parti juste avant de céder.
@@ -3621,20 +3664,21 @@ export class LevelScene extends Phaser.Scene {
           }
         }
       } else if (e.kind === 'mole') {
-        // Taupe de géode : sous le sol, elle suit le panda sans pouvoir le rattraper s'il avance. Arrivée sous lui, elle
-        // s'arrête : le monticule tremble (avertissement), puis elle surgit, reste dressée un instant, et replonge.
-        // Le serpent des sables, lui, se poste devant le panda et se jette sur lui (SNAKE_LUNGE).
+        // Taupe de géode : sous le sol, face à un panda qui vient vers elle, elle file se poster devant lui ; dépassée, elle
+        // le suit sans pouvoir le rattraper. Postée, elle s'arrête : le monticule tremble (avertissement), puis elle
+        // surgit, reste dressée un instant, et replonge. Le serpent et l'hermine, sortis, se jettent sur lui.
         e.prevHop = e.hop;
+        const leap = e.species ? LEAPERS[e.species] : undefined;
         const inZone = sameFloor && p.centerX > minX - 30 && p.centerX < maxX + 30;
         if (e.mode === 'move') {
           if (inZone) {
-            // Le serpent ne file se poster devant que face à un panda qui vient vers lui (ou arrêté) ; dépassé, il traîne.
+            // Elle ne file se poster devant que face à un panda qui vient vers elle (ou arrêté) ; dépassée, elle traîne.
             const side = Math.abs(p.vx) > 20 ? Math.sign(p.vx) : p.facing;
-            const snake = e.species === 'snake' && Math.sign(e.x - p.centerX) === side;
-            const lead = snake ? side * SNAKE_POST : 0;
+            const ahead = Math.sign(e.x - p.centerX) === side;
+            const lead = ahead ? side * SNAKE_POST : 0;
             const gap = Phaser.Math.Clamp(p.centerX + lead, minX, maxX) - e.x;
             if (Math.abs(gap) > 10) {
-              const step = Math.min(Math.abs(gap), (snake ? SNAKE_SPEED : MOLE_SPEED) * dt);
+              const step = Math.min(Math.abs(gap), (ahead ? SNAKE_SPEED : MOLE_SPEED) * dt);
               e.dir = Math.sign(gap);
               e.x += e.dir * step;
               e.trail = (e.trail ?? 0) + step;
@@ -3648,46 +3692,46 @@ export class LevelScene extends Phaser.Scene {
           }
         } else if (e.mode === 'warn') {
           if (e.timer <= 0) {
-            e.mode = 'dash'; e.timer = e.species === 'snake' ? SNAKE_WAIT : MOLE_UP; e.up = true;
+            e.mode = 'dash'; e.timer = leap ? SNAKE_WAIT : MOLE_UP; e.up = true;
             e.dir = p.centerX < e.x ? -1 : 1;
-            if (e.species === 'snake') e.phase = 'out';
+            if (leap) e.phase = 'out';
             e.sprite.play(fk(e, 'rise')).chain(fk(e, 'idle'));
             this.puff(e.x, e.def.y, 8);
             if (dist < 520) sfx('thud', { vol: 0.6, rate: 1.3 });
           }
         } else if (e.mode === 'dash') {
           let down = e.timer <= 0;
-          if (e.species === 'snake' && e.phase !== 'leap') {
+          if (leap && e.phase !== 'leap') {
             // Sorti, il regarde le panda ; à sa portée, il se ramasse et avertit, puis bondit sur lui.
             e.dir = p.centerX < e.x ? -1 : 1;
             if (e.phase === 'out' && SNAKE_WAIT - e.timer > SNAKE_SHOW && sameFloor && Math.abs(p.centerX - e.x) < SNAKE_REACH) {
               e.phase = 'aim'; e.timer = SNAKE_AIM; down = false;
               // Arrêter l'animation lancerait celle qui la suit : on vide d'abord la file.
-              e.sprite.anims.chain(); e.sprite.anims.stop(); e.sprite.setTexture('snake_move', 2);
+              e.sprite.anims.chain(); e.sprite.anims.stop(); e.sprite.setTexture(fk(e, 'move'), leap[0]);
               if (dist < 520) sfx('twigs', { vol: 0.6, rate: 1.4 });
             } else if (e.phase === 'aim' && e.timer <= 0) {
               const reach = Phaser.Math.Clamp(Math.abs(p.centerX - e.x), 40, SNAKE_LUNGE);
               e.phase = 'leap'; e.timer = SNAKE_LEAP; down = false;
               e.from = e.x; e.to = Phaser.Math.Clamp(e.x + e.dir * reach, minX, maxX);
-              e.sprite.clearTint().setTexture('snake_move', 3);
+              e.sprite.clearTint().setTexture(fk(e, 'move'), leap[1]);
               this.puff(e.x, e.def.y, 6);
               if (dist < 520) sfx('thud', { vol: 0.5, rate: 1.5 });
             }
-          } else if (e.species === 'snake') {
+          } else if (leap) {
             // Le bond : il file vers le panda en arc, et replonge là où il retombe.
             const k = Phaser.Math.Clamp(1 - e.timer / SNAKE_LEAP, 0, 1);
             e.x = Phaser.Math.Linear(e.from ?? e.x, e.to ?? e.x, k);
             e.hop = Math.sin(Math.PI * k) * SNAKE_ARC;
-            if (k > 0.15 && e.sprite.frame.name !== '4') e.sprite.setTexture('snake_move', 4);
+            if (k > 0.15 && e.sprite.frame.name !== String(leap[2])) e.sprite.setTexture(fk(e, 'move'), leap[2]);
           }
           if (down) {
-            if (e.species === 'snake') { if (e.phase === 'leap') this.puff(e.x, e.def.y, 6); e.hop = 0; e.phase = undefined; }
+            if (leap) { if (e.phase === 'leap') this.puff(e.x, e.def.y, 6); e.hop = 0; e.phase = undefined; }
             e.mode = 'rest'; e.timer = MOLE_DIG; e.up = false; e.sprite.play(fk(e, 'dig'));
           }
         } else if (e.timer <= 0) {
           // Fin de la plongée, ou de l'apaisement : dehors, elle replonge d'abord ; sous le sol, elle repart.
           if (e.mode === 'shelter' && e.up) { e.mode = 'rest'; e.timer = MOLE_DIG; e.up = false; e.sprite.play(fk(e, 'dig')); }
-          else { e.cool = e.species === 'snake' && e.mode === 'rest' ? SNAKE_COOL : MOLE_COOL; e.mode = 'move'; e.sprite.clearTint(); this.moleUnder(e); }
+          else { e.cool = leap && e.mode === 'rest' ? SNAKE_COOL : MOLE_COOL; e.mode = 'move'; e.sprite.clearTint(); this.moleUnder(e); }
         }
         // Lueur des profondeurs : elle sort de la vase, ou y replonge, en un instant ; sous la vase, seul son lumignon
         // dépasse, un peu plus (les yeux) pendant l'avertissement.
@@ -4006,7 +4050,8 @@ export class LevelScene extends Phaser.Scene {
   /** Bulle d'air (lagune, à partir de W08-04) : la lanterne enferme le panda dans une bulle qui flotte sur l'eau. */
   private startBubble() {
     const p = this.player;
-    this.bubbleT = tuning.assisted ? BUBBLE_TIME * 1.5 : BUBBLE_TIME;
+    this.bubbleT = (tuning.assisted ? BUBBLE_TIME * 1.5 : BUBBLE_TIME) * (powerOn('conch') ? CONCH_TIME : 1);
+    if (powerOn('conch')) this.powerHint('conch');
     this.bubbleFloat = 0;
     for (const f of this.floats) f.off = false;
     this.fx('fx_airform', p.centerX, p.bottom - VEIL_LIFT, 0.62, { depth: Z.fx });
@@ -4138,7 +4183,10 @@ export class LevelScene extends Phaser.Scene {
       const inside = p.centerX > x0 && p.centerX < x1 && p.bottom <= g.def.y + 2 && p.bottom > g.def.y - (g.def.h ?? GUST_HIGH);
       // Accroupi au sol, le panda résiste ; debout ou en l'air, le vent le repousse.
       const braced = p.onGround && p.low;
-      if (inside && !braced && !this.finished && this.pendingRespawn <= 0) p.carry(g.dir * GUST_PUSH * dt, 0);
+      if (inside && !braced && !this.finished && this.pendingRespawn <= 0) {
+        p.carry(g.dir * GUST_PUSH * (powerOn('vane') ? VANE_PUSH : 1) * dt, 0);
+        if (powerOn('vane')) this.powerHint('vane');
+      }
       if (inside && braced) this.gustBraced += dt;
       g.fx -= dt;
       // L'avalanche se voit à sa coulée : pas de traits de vent.
@@ -4176,7 +4224,7 @@ export class LevelScene extends Phaser.Scene {
         : e.mode === 'rest' ? 'La grenouille reprend son souffle après son bond : passe maintenant' : foeTip('frog');
       case 'moth': return e.mode === 'warn' ? 'La mite lunaire frémit : baisse-toi, elle va traverser !' : foeTip('moth');
       case 'reed': return foeTip('reed');
-      case 'angler': return e.mode === 'warn' ? 'Le lumignon tremble : écarte-toi, la lueur des profondeurs va surgir !'
+      case 'angler': return e.mode === 'warn' ? 'Le lumignon tremble devant toi : la lueur des profondeurs va surgir là !'
         : e.mode === 'dash' ? 'La lueur des profondeurs est sortie : saute par-dessus, ou calme-la avec la lanterne' : foeTip('angler');
       case 'medusa': return e.mode === 'warn' ? 'La méduse de nuage frémit : elle va descendre, ne reste pas dessous !' : foeTip('medusa');
       case 'plume': return e.mode === 'warn' ? 'La plumette d\'orage se gonfle : accroupis-toi, son souffle va te repousser !'
@@ -4200,8 +4248,9 @@ export class LevelScene extends Phaser.Scene {
         : e.mode === 'rest' ? 'Le pingouin se relève au bout de sa glissade : saute par-dessus maintenant' : foeTip('penguin');
       case 'snowball': return e.mode === 'warn' ? 'La boule de neige tourne plus vite : recule, elle va foncer !'
         : e.mode === 'rest' ? 'La boule de neige reprend son souffle : saute par-dessus maintenant' : foeTip('snowball');
-      case 'stoat': return e.mode === 'warn' ? 'La neige frémit : écarte-toi, l\'hermine va bondir !'
-        : e.mode === 'dash' ? 'L\'hermine est sortie : saute par-dessus, ou calme-la avec la lanterne' : foeTip('stoat');
+      case 'stoat': return e.mode === 'warn' ? 'La neige frémit devant toi : l\'hermine va sortir !'
+        : e.mode === 'dash' && e.phase === 'out' ? 'L\'hermine est sortie : elle bondit si tu t\'approches ; attends qu\'elle replonge, ou calme-la avec la lanterne'
+        : e.mode === 'dash' ? 'Elle se jette sur toi : recule, ou calme-la avec la lanterne' : foeTip('stoat');
       case 'icicle': return e.mode === 'warn' ? 'Le glaçon ailé frissonne : il va piquer, ne reste pas dessous !' : foeTip('icicle');
       case 'pup': return foeTip('pup');
       case 'flake': return e.mode === 'warn' ? 'Le flocon tourne plus vite : baisse-toi, il va traverser !' : foeTip('flake');
@@ -4267,8 +4316,8 @@ export class LevelScene extends Phaser.Scene {
       e.sprite.clearTint().setRotation(0).setScale(FOE_SCALE).play(fk(e, 'shelter'));
     }
     else if (e.kind === 'mole') {
-      // Dehors, elle se couche et s'endort ; sous le sol, ses cristaux s'arrêtent. Le serpent apaisé en plein bond
-      // retombe sur le sable.
+      // Dehors, elle se couche et s'endort ; sous le sol, ses cristaux s'arrêtent. Le serpent (ou l'hermine) apaisé
+      // en plein bond retombe au sol.
       e.sprite.clearTint();
       e.hop = 0; e.phase = undefined;
       if (e.up) e.sprite.play(fk(e, 'shelter')); else this.moleUnder(e);
@@ -4289,7 +4338,8 @@ export class LevelScene extends Phaser.Scene {
   // ───────────────────────── Événements ─────────────────────────
 
   private lanternPulse() {
-    const p = this.player, r = tuning.lanternRadius;
+    const p = this.player, r = tuning.lanternRadius * (powerOn('pocketprism') ? PRISM_REACH : 1);
+    if (powerOn('pocketprism')) this.powerHint('pocketprism');
     const cx = p.centerX, cy = p.y + p.h / 2;
     // Onde visible : un anneau qui s'élargit jusqu'au rayon réel.
     sfx('lantern');
@@ -4357,7 +4407,8 @@ export class LevelScene extends Phaser.Scene {
     for (const sl of this.slabs) {
       if (sl.done || Math.hypot(sl.def.x - cx, sl.def.y - 18 - cy) > r + 30) continue;
       if (!sl.lit) { sl.lit = true; sfx('lumi'); this.sparks.explode(8, sl.def.x * RS, (sl.def.y - 20) * RS); }
-      sl.timer = tuning.assisted ? SLAB_TIME * 1.5 : SLAB_TIME;
+      sl.timer = (tuning.assisted ? SLAB_TIME * 1.5 : SLAB_TIME) * (powerOn('pearl') ? PEARL_TIME : 1);
+      if (powerOn('pearl')) this.powerHint('pearl');
       sl.sprite.setFrame(1); sl.glow.setAlpha(0.55);
     }
     // Écho des dunes : les dalles de sable chantant à portée se lèvent (et restent levées un peu plus longtemps si elles
@@ -4442,6 +4493,41 @@ export class LevelScene extends Phaser.Scene {
     sfx('secret');
     markMoonKnown();
     this.after(0.3, () => { for (let r = g.r0; r <= g.r1; r++) if (this.world.code(g.col, r) === DOOR) this.world.setCode(g.col, r, EMPTY); });
+  }
+
+  /**
+   * Grelot de mousse : il tinte quand le panda passe tout près d'un trésor caché (luciole ou fragment encore enfermé dans un
+   * bloc, ou l'entrée fermée d'une pièce secrète), une fois toutes les BELL_GAP secondes au plus.
+   */
+  private stepBell(dt: number) {
+    this.bellGap -= dt;
+    if (this.bellGap > 0 || !powerOn('bell')) return;
+    const p = this.player, cx = p.centerX, cy = p.y + p.h / 2;
+    const near = (x: number, y: number) => Math.hypot(x - cx, y - cy) < BELL_NEAR;
+    const room = this.level.room;
+    const hidden = this.fragments.some(f => !f.taken && this.insideBlock(f.def) && near(f.def.x, f.def.y))
+      || this.fireflies.some(f => !f.taken && this.insideBlock(f.def) && near(f.def.x, f.def.y))
+      || (!!room && !room.closed && this.world.code(room.col, room.row) === SECRET && near((room.col + 0.5) * TILE, (room.row + 0.5) * TILE));
+    if (!hidden) return;
+    this.bellGap = BELL_GAP;
+    sfx('firefly', { rate: 1.7, vol: 0.8 });
+    this.sparks.explode(6, cx * RS, (p.y - 8) * RS);
+    this.powerHint('bell');
+  }
+
+  /** Marteau de braise : en retombant d'un saut sur un bloc fissuré, le panda le casse. */
+  private hammerLand() {
+    const p = this.player, row = Math.round(p.bottom / TILE);
+    let broke = false;
+    for (let c = Math.floor(p.x / TILE); c <= Math.floor((p.x + p.w - 1) / TILE); c++) {
+      if (this.world.code(c, row) !== BREAKABLE) continue;
+      this.breakBlock(c, row);
+      broke = true;
+    }
+    if (!broke) return;
+    sfx('crack');
+    this.cameras.main.shake(90, 0.003);
+    this.powerHint('hammer');
   }
 
   /** Un passage secret s'ouvre en entier : les blocs voisins s'effritent avec lui. */
@@ -4531,7 +4617,7 @@ export class LevelScene extends Phaser.Scene {
     this.prev = { x: this.player.x, y: this.player.y };
     this.pandaSprite.play('panda_respawn');
     sfx('respawn');
-    this.camX = Phaser.Math.Clamp(this.player.centerX - this.viewW / 2, 0, this.world.width - this.viewW);
+    this.camX = this.camClamp(this.player.centerX - this.viewW / 2);
     this.cameras.main.fadeIn(260, 20, 30, 24);
     hud.set({ vigour: this.vigour, ...this.lotusHud() });
     if (offer) this.offerAssist();
@@ -4599,6 +4685,7 @@ export class LevelScene extends Phaser.Scene {
 
     this.renderPanda(px, py);
     this.updateCamera(px, py, dt);
+    this.room?.render(this.time.now / 1000);
 
     const t = this.time.now / 1000;
     for (const f of this.fireflies) if (!f.taken) f.sprite.y = (f.baseY + Math.sin(t * 2.2 + f.phase) * 4) * RS;
@@ -4988,6 +5075,38 @@ export class LevelScene extends Phaser.Scene {
   }
 
   /** Caméra : zone morte de 20 % de la largeur, avance de 64 u dans le sens du regard, amortissement 0,12 (guide § 10.8). */
+  /** Bord gauche de la vue (u), gardé dans le niveau (sans la pièce secrète qui est à sa droite) ou, pendant la visite, dans la pièce. */
+  private camClamp(x: number) {
+    const [lo, hi] = this.room?.camRange(this.viewW) ?? [0, this.world.width - this.viewW];
+    return Phaser.Math.Clamp(x, lo, Math.max(lo, hi));
+  }
+
+  /** Ce que la pièce secrète demande à la scène. */
+  private roomHost() {
+    return {
+      scene: this as Phaser.Scene, world: this.world, player: this.player,
+      z: { shade: Z.shade, ground: Z.ground, grass: Z.grass, decor: Z.decor, plank: Z.plank, object: Z.object, block: Z.block, top: Z.top },
+      secret: this.art.secret, fill: this.art.fill, shadeTint: this.art.shade,
+      levelLayers: (visible: boolean) => { this.mist?.setVisible(visible); this.weather?.setVisible(visible); },
+      openEdges: (open: boolean) => { for (const c of this.roomCaps) c.setVisible(open); return this.roomCaps.length > 0; },
+      dropGrass: (col: number, row: number) => {
+        const k = row * this.world.cols + col;
+        this.grassUnder.get(k)?.destroy();
+        this.grassUnder.delete(k);
+      },
+      viewW: () => this.viewW,
+      snapCamera: () => {
+        const p = this.player;
+        this.camX = this.camClamp(p.centerX - this.viewW / 2);
+        this.camY = this.room?.inside ? this.world.height - this.viewH : Phaser.Math.Clamp(p.bottom - this.viewH * 0.68, 0, this.world.height - this.viewH);
+        this.lookAhead = 0;
+        this.prev = { x: p.x, y: p.y };
+      },
+      taken: () => !!this.level.room && powerFound(this.level.room.power),
+      notice: (text: string) => hud.set({ notice: text }),
+    };
+  }
+
   private updateCamera(px: number, py: number, dt: number) {
     const p = this.player;
     // Arène rapprochée : la caméra recule quand le gardien s'éloigne du panda, pour les garder tous deux à l'écran, et se
@@ -5032,7 +5151,9 @@ export class LevelScene extends Phaser.Scene {
       this.camY = Phaser.Math.Clamp(this.camY, this.world.height - VIEW_H, this.world.height - this.viewH);
     }
 
-    this.camX = Phaser.Math.Clamp(this.camX, 0, this.world.width - this.viewW);
+    // Pièce secrète : la vue reste dans la pièce, calée sur son sol.
+    if (this.room?.inside) this.camY = this.world.height - this.viewH;
+    this.camX = this.camClamp(this.camX);
     this.camY = Phaser.Math.Clamp(this.camY, 0, this.world.height - this.viewH);
     // Phaser zoome autour du centre de l'écran : on décale le défilement pour que (camX, camY) reste le coin haut-gauche visible.
     // Arrondi au pixel du canevas, pas au pixel du décor : avec le rapprochement des téléphones (× 1,6), un pixel du décor

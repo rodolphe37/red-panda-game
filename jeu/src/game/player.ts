@@ -5,7 +5,7 @@ import { BREAKABLE } from './level/types';
 import type { Platform } from './level/types';
 import { moveBody, type Body, type World } from './physics';
 import { eff, tuning } from './tuning';
-import { FEATHER_FALL, FEATHER_TIME, GOGGLES_PUMP, GOGGLES_ROLL, SCARF_JUMP, type Perks } from './powers';
+import { FEATHER_FALL, FEATHER_TIME, GOGGLES_PUMP, GOGGLES_ROLL, MITTENS_BRAKE, MITTENS_GRIP, SCARF_JUMP, SPRING_BOOST, type Perks } from './powers';
 
 export const STAND_W = 30;
 export const STAND_H = 46;
@@ -46,6 +46,8 @@ export type PlayerEvent =
   | { type: 'shield' }
   | { type: 'spring' }
   | { type: 'land'; speed: number }
+  /** Rebond grandi par le ressort de laiton. */
+  | { type: 'boost' }
   | { type: 'pulse' }
   | { type: 'hurt' }
   | { type: 'fell' }
@@ -106,7 +108,7 @@ export class Player implements Body {
 
   events: PlayerEvent[] = [];
   /** Pouvoirs allumés (objets trouvés, `powers.ts`), recopiés par la scène. */
-  perks: Perks = { feather: false, goggles: false, scarf: false };
+  perks: Perks = { feather: false, goggles: false, scarf: false, spring: false, mittens: false };
   /** Voile de la lanterne-lotus prêt : le prochain choc est absorbé (la scène le rallume aux balises). */
   shield = false;
   /** Second saut du foulard des nuées encore disponible pour ce saut (rendu au sol, sur une liane, sur une fleur). */
@@ -199,7 +201,8 @@ export class Player implements Body {
   }
 
   bounce(speed: number) {
-    this.vy = -speed;
+    this.vy = -speed * (this.perks.spring ? SPRING_BOOST : 1);
+    if (this.perks.spring) this.events.push({ type: 'boost' });
     this.onGround = false;
     this.jumping = false;
     this.gliding = false;
@@ -386,7 +389,7 @@ export class Player implements Body {
         // Glace glissante : l'élan se prend moitié moins vite, et le panda glisse cinq fois plus loin avant de s'arrêter.
         const cx = this.x + this.w / 2, foot = this.y + this.h;
         this.slipping = this.ices.some(i => cx > i.x0 && cx < i.x1 && Math.abs(foot - i.y) < 2);
-        const grip = this.slipping ? 0.45 : 1, brake = this.slipping ? 0.2 : 1;
+        const grip = this.slipping ? (this.perks.mittens ? MITTENS_GRIP : 0.45) : 1, brake = this.slipping ? (this.perks.mittens ? MITTENS_BRAKE : 0.2) : 1;
         if (dir) {
           const turning = this.vx !== 0 && Math.sign(this.vx) !== dir;
           this.vx += dir * (turning ? t.groundDecel * grip : t.groundAccel * grip) * dt;

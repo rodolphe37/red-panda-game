@@ -18,6 +18,9 @@
 // - chaque caisse se pousse : d'un côté au moins, le panda tient sur le sol contre elle (0.71.1, W03-06) ;
 // - aucun coffre, balise, levier ni caisse du village devant une cabane du décor (0.71.1 : bois sur bois, le coffre de
 //   W03-05 et des balises disparaissaient) ;
+// - une pièce secrète par monde 1 à 9 (0.81.0, `level/secretRoom.ts`) : dans le niveau tiré au sort, son entrée est un bloc
+//   secret dans le sol, posé sur un passage d'une case qui tombe sur un fond plein, avec du sol de part et d'autre pour s'y
+//   tenir ; la pièce garde son objet sur le piédestal, et rien du niveau ne dépasse sur la cloison ni dans la pièce ;
 // - chaque arène a son nom et son portrait d'écran de fin (`game/guardians.ts`) : le gardien de son monde au chapitre 1, son
 //   mini-gardien au chapitre 2, et ce portrait existe dans les images (0.76.0 : la fin de W07-10 montrait Sylvandre).
 // Les fichiers TypeScript des niveaux sont chargés par Vite, comme dans le jeu.
@@ -46,6 +49,10 @@ try {
   const { TILE, DOOR } = await vite.ssrLoadModule('/src/game/level/types.ts');
   const { houseHides, HOUSE_FREE } = await vite.ssrLoadModule('/src/game/level/houses.ts');
   const { POWERS } = await vite.ssrLoadModule('/src/game/powers.ts');
+  const { ROOM_SITES } = await vite.ssrLoadModule('/src/game/level/secretRoom.ts');
+  const { SECRET } = await vite.ssrLoadModule('/src/game/level/types.ts');
+  /** Pièces secrètes trouvées : monde → niveaux. */
+  const rooms = new Map();
   const { MIN_GAP, EACH_GAP, EXIT_GAP } = await vite.ssrLoadModule('/src/game/level/checkpoints.ts');
   const { GUARDIANS, MINI_GUARDIANS } = await vite.ssrLoadModule('/src/game/guardians.ts');
   const { readFileSync } = await import('node:fs');
@@ -83,6 +90,20 @@ try {
         if (e.type !== 'firefly' && e.type !== 'gold' && e.type !== 'fragment' && e.type !== 'power') continue;
         const touches = [[0, 0], [R, 0], [-R, 0], [0, R], [0, -R]].some(([dx, dy]) => code(e.x + dx, e.y + dy) === SOLID);
         if (touches) problems.push(`${e.type} ${e.id} touche le sol (colonne ${(e.x / TILE).toFixed(1)}, ligne ${(e.y / TILE).toFixed(2)})`);
+      }
+      if (ROOM_SITES[info.id] && !lv.room) problems.push('pièce secrète tirée au sort pour ce niveau, mais absente');
+      if (lv.room) {
+        const m = lv.room, at = (c, r) => lv.grid[r * lv.cols + c];
+        rooms.set(m.world, [...(rooms.get(m.world) ?? []), info.id]);
+        if (m.power !== ROOM_SITES[info.id]?.power || m.col !== ROOM_SITES[info.id]?.col) problems.push(`pièce secrète : objet ${m.power} colonne ${m.col}, le tirage dit ${ROOM_SITES[info.id]?.power} colonne ${ROOM_SITES[info.id]?.col}`);
+        if (at(m.col, m.row) !== SECRET) problems.push(`pièce secrète : pas de bloc secret à l'entrée (colonne ${m.col})`);
+        if (at(m.col, m.row - 1) !== 0) problems.push(`pièce secrète : l'entrée (colonne ${m.col}) n'est pas à l'air libre`);
+        if (at(m.col, m.row + 1) !== 0 || at(m.col, m.row + 2) !== SOLID) problems.push(`pièce secrète : le passage sous l'entrée n'est pas creusé sur un fond plein`);
+        for (const c of [m.col - 1, m.col + 1]) if (at(c, m.row) !== SOLID || at(c, m.row - 1) !== 0) problems.push(`pièce secrète : pas de sol libre à côté de l'entrée (colonne ${c})`);
+        if (!lv.entities.some(e => e.type === 'power' && e.power === m.power && Math.abs(e.x - m.pedestal) < 2)) problems.push(`pièce secrète : l'objet n'est pas sur le piédestal`);
+        const x0 = m.cut * TILE, past = lv.entities.filter(e => e.x >= x0 && e.x < m.col0 * TILE).concat(lv.entities.filter(e => e.x >= m.col0 * TILE && !e.id.startsWith('room-')));
+        for (const e of past) problems.push(`pièce secrète : ${e.type} ${e.id} posé au-delà du niveau (colonne ${(e.x / TILE).toFixed(1)})`);
+        if (lv.entities.some(e => e.type === 'exit' && e.x >= x0)) problems.push('pièce secrète : le portail est au-delà du niveau');
       }
       for (const e of lv.entities.filter(e => e.target)) {
         const t = lv.entities.find(o => o.id === e.target);
@@ -195,6 +216,12 @@ try {
     if (where.length === 1 && where[0] === p.level) { console.log(`✓ objet à pouvoir ${p.id} dans ${p.level}`); continue; }
     failures++;
     console.error(`✗ objet à pouvoir ${p.id} : attendu une fois dans ${p.level}, trouvé dans ${where.length ? where.join(', ') : 'aucun niveau'}`);
+  }
+  for (let w = 1; w <= 9; w++) {
+    const where = rooms.get(w) ?? [];
+    if (where.length === 1) { console.log(`✓ pièce secrète du monde ${w} dans ${where[0]}`); continue; }
+    failures++;
+    console.error(`✗ monde ${w} : attendu une pièce secrète, trouvée dans ${where.length ? where.join(', ') : 'aucun niveau'}`);
   }
 } finally {
   await vite.close();

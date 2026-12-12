@@ -4,7 +4,7 @@ Jeu de plateforme en 2D à défilement horizontal, en application web installabl
 
 - **Nom de travail :** « Panda aventurier ». C'est encore le nom des dossiers, du paquet npm et des clés de sauvegarde.
 - **Modèle :** gratuit, sans publicité ni achat réel.
-- **État :** en développement, version **0.80.0** du jeu (`jeu/package.json`).
+- **État :** en développement, version **0.82.0** du jeu (`jeu/package.json`).
 
 ---
 
@@ -126,7 +126,7 @@ Avec Claude Code, la configuration `.claude/launch.json` (dossier parent) lance 
 
 **Salles au trésor et mode duo : pas encore faits**, prévus le 12 décembre 2026 (guide § 8.5). Une salle au trésor par monde, cachée derrière un passage discret dans un niveau tiré au sort une fois pour toutes (le même pour tous les joueurs) : beaucoup de lucioles et un objet de pouvoir de plus. Et un mode duo où un second joueur joue le lapin (référence REF07). Leurs images se génèrent **juste après celles des dix mondes** (`prompts-apres-mondes.md`, 35 demandes) ; la mise en jeu vient une fois tous les mondes et niveaux terminés.
 
-**Ce qui est jouable (0.80.0) :** l'écran d'accueil, l'introduction, la carte des mondes (dix cartes) et **180 niveaux sur 200** : les neuf premiers mondes complets (forêt des lucioles, grottes de cristal, village perché, îles-nuages, marais lunaire, dunes chantantes, cimes de givre, lagune des coraux, forges endormies), chacun avec son chapitre 1 (jour, neuf niveaux et l'arène du gardien) et son chapitre 2 (crépuscule, neuf niveaux et l'arène d'un mini-gardien). S'y ajoutent un niveau d'entraînement, la météo de quelques niveaux, le carnet des rencontres, six objets à pouvoir cachés et leur inventaire (Réglages → Aventure), les règles du jeu illustrées, le mode assisté, les sons et les musiques (une par monde et par crépuscule), les réglages, le plein écran, l'installation, le mode hors ligne et la sauvegarde en ligne.
+**Ce qui est jouable (0.80.0) :** l'écran d'accueil, l'introduction, la carte des mondes (dix cartes) et **180 niveaux sur 200** : les neuf premiers mondes complets (forêt des lucioles, grottes de cristal, village perché, îles-nuages, marais lunaire, dunes chantantes, cimes de givre, lagune des coraux, forges endormies), chacun avec son chapitre 1 (jour, neuf niveaux et l'arène du gardien) et son chapitre 2 (crépuscule, neuf niveaux et l'arène d'un mini-gardien). S'y ajoutent un niveau d'entraînement, la météo de quelques niveaux, le carnet des rencontres, quinze objets à pouvoir et leur inventaire (Réglages → Aventure) : six cachés dans des passages secrets, neuf sur le piédestal de la pièce secrète de chaque monde 1 à 9 (une entrée dans le sol, ouverte à la lanterne, qui se referme une fois l'objet pris), les règles du jeu illustrées, le mode assisté, les sons et les musiques (une par monde et par crépuscule), les réglages, le plein écran, l'installation, le mode hors ligne et la sauvegarde en ligne.
 
 ---
 

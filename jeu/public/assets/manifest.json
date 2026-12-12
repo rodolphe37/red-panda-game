@@ -4125,6 +4125,25 @@
       "pack": "mini9",
       "fps": 4,
       "loop": false
+    },
+    "power_room1": {
+      "file": "assets/shared/objects/power_room1.webp",
+      "frameWidth": 200,
+      "frameHeight": 160,
+      "frames": 5
+    },
+    "power_room2": {
+      "file": "assets/shared/objects/power_room2.webp",
+      "frameWidth": 200,
+      "frameHeight": 160,
+      "frames": 5
+    },
+    "room_plaque": {
+      "file": "assets/shared/room/plaque.webp",
+      "frameWidth": 128,
+      "frameHeight": 128,
+      "frames": 10,
+      "pack": "room"
     }
   },
   "images": {
@@ -5424,6 +5443,84 @@
       "width": 53,
       "height": 23,
       "pack": "w09"
+    },
+    "room_floor_l": {
+      "file": "assets/shared/room/floor_l.webp",
+      "width": 402,
+      "height": 236,
+      "pack": "room"
+    },
+    "room_floor_mid": {
+      "file": "assets/shared/room/floor_mid.webp",
+      "width": 446,
+      "height": 236,
+      "pack": "room"
+    },
+    "room_floor_r": {
+      "file": "assets/shared/room/floor_r.webp",
+      "width": 413,
+      "height": 236,
+      "pack": "room"
+    },
+    "room_plat_s": {
+      "file": "assets/shared/room/plat_s.webp",
+      "width": 102,
+      "height": 98,
+      "pack": "room"
+    },
+    "room_plat_m": {
+      "file": "assets/shared/room/plat_m.webp",
+      "width": 195,
+      "height": 102,
+      "pack": "room"
+    },
+    "room_plat_l": {
+      "file": "assets/shared/room/plat_l.webp",
+      "width": 387,
+      "height": 109,
+      "pack": "room"
+    },
+    "room_pedestal": {
+      "file": "assets/shared/room/pedestal.webp",
+      "width": 149,
+      "height": 101,
+      "pack": "room"
+    },
+    "room_arch": {
+      "file": "assets/shared/room/arch.webp",
+      "width": 300,
+      "height": 317,
+      "pack": "room"
+    },
+    "room_jars": {
+      "file": "assets/shared/room/jars.webp",
+      "width": 280,
+      "height": 267,
+      "pack": "room"
+    },
+    "room_gems": {
+      "file": "assets/shared/room/gems.webp",
+      "width": 206,
+      "height": 158,
+      "pack": "room"
+    },
+    "room_garland": {
+      "file": "assets/shared/room/garland.webp",
+      "width": 760,
+      "height": 154,
+      "pack": "room"
+    },
+    "room_relief": {
+      "file": "assets/shared/room/relief.webp",
+      "width": 261,
+      "height": 220,
+      "pack": "room"
+    },
+    "room_bg": {
+      "file": "assets/shared/room/bg.webp",
+      "width": 1919,
+      "height": 1080,
+      "pack": "room"
     }
   }
 }
