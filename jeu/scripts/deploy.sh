@@ -31,7 +31,9 @@ esac
 if [ -z "${PANDA_DEPLOY_PULLED:-}" ]; then
   echo "Déploiement de Nima, $(grep '^PANDA_HOST=' .env | cut -d= -f2) ($(date -u '+%F %T') UTC)"
   if [ -n "$TAG" ]; then
-    git fetch -q --tags origin
+    # Seulement ce tag (forcé) : un « git fetch --tags » échoue dès qu'un vieux tag local diffère de GitHub (v0.41.0 sur
+    # panda-dev, d'avant la réécriture de l'historique), et le déploiement de la 0.86.0 s'est arrêté là.
+    git fetch -q --force origin "+refs/tags/$TAG:refs/tags/$TAG"
     git checkout -q --detach "refs/tags/$TAG"
   else
     git checkout -q main
