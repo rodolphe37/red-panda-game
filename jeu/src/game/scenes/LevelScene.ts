@@ -15,7 +15,7 @@ import { commands, ENTRY_MIN, hud } from '../store';
 import { entryTexts } from '../loadingText';
 import { BELL_GAP, BELL_NEAR, CONCH_TIME, HAMMER_FALL, HOURGLASS_TIME, JAR_RADIUS, JAR_SPEED, PEARL_TIME, POWER, PRISM_REACH, STAR_LOTUS, syncPerks, VANE_PUSH } from '../powers';
 import { closeRoom } from '../level/secretRoom';
-import { SecretRoom } from './SecretRoom';
+import { SecretRoom, visibleBox } from './SecretRoom';
 import { lotusPerLevel, markPowerFound, markPowerHintSeen, powerFound, powerHintSeen, powerOn } from '../save';
 import type { PowerId } from '../save';
 import { eff, tuning } from '../tuning';
@@ -162,6 +162,9 @@ type ThemeArt = {
   portal: { frame: string; glow: number; veil: { tint: number; sx: number; sy: number; lift: number } } | null;
   /** Bloc du passage secret (trois images : normal, indice, ouvert ; le jeu montre l'indice). */
   secret: string;
+  /** Bloc du passage secret posé sur un socle (sanctuaire : une rangée de pierres bleu nuit) : ligne de son image (px de
+   *  la case de 208) où le socle commence ; l'entrée d'une pièce secrète le coupe (il ne se raccorde pas au sol). */
+  secretBase?: number;
   /** Plateformes lumineuses : planches d'allumage et d'extinction (animations du même nom), repère vertical du dessus de
    *  la dalle dans la case, et ligne basse du contour en pointillé (px sous le dessus). */
   lumi: { on: string; off: string; oy: number; ghostH: number };
@@ -494,7 +497,7 @@ const THEMES: Record<ThemeKey, ThemeArt> = {
     breakable: { sheet: 'sa_breakable', frame: 1, size: 162, debris: ['sa_breakable', [3, 4, 5, 6]] },
     water: { top: 'water_top', body: 'water_body', back: 0x141c44, tint: 0x7a86c8 },
     portal: { frame: 'sa_portal_frame', glow: 0xffe2a0, veil: { tint: 0xfff6e0, sx: 0.9, sy: 0.95, lift: 10 } },
-    secret: 'sa_secret',
+    secret: 'sa_secret', secretBase: 171,
     lumi: { on: 'sa_lumi_on', off: 'sa_lumi_off', oy: 56 / 160, ghostH: 34 },
     windTint: 0xfff8ea,
     thorn: { sheet: 'sa_spike', frames: 1, scale: 0.55, oy: 193 / 200, w: 48, h: 22 },
@@ -556,8 +559,6 @@ const FOOT: Record<string, [number, number]> = {
 /** Pointes dangereuses : boîte de contact (u), plus petite que le dessin pour rester juste. */
 const SPIKE_W = 30, SPIKE_H = 34;
 /** Lézard-mirage : un peu transparent, il miroite (son dessin couleur de sable s'effaçait sur le sable à 0,62). */
-/** Largeur (px de l'image) au-delà de laquelle un bord de sol ne borde pas l'entrée d'une pièce secrète. */
-const HOLE_CAP = 200;
 const LIZARD_ALPHA = 0.72, LIZARD_SHIMMER = 0.92;
 /** Dalle de l'écho des dunes : largeur et hauteur du dessus au-dessus du sol (u), durée levée (s). */
 const ECHO_W = 72, ECHO_UP = 64, ECHO_TIME = 6;
@@ -949,8 +950,6 @@ export class LevelScene extends Phaser.Scene {
   private powerItems: PowerItem[] = [];
   /** Pièce secrète du niveau (`SecretRoom.ts`), si son entrée est ouverte ; temps avant le prochain tintement du grelot. */
   private room: SecretRoom | null = null;
-  /** Bords feuillus de l'herbe autour de l'entrée de la pièce, montrés quand elle s'ouvre. */
-  private roomCaps: Phaser.GameObjects.Image[] = [];
   private bellGap = 0;
   /** Boussole : aiguille autour du panda ; voile de la lanterne-lotus autour de lui. */
   private needle: Phaser.GameObjects.Graphics | null = null;
@@ -1118,7 +1117,7 @@ export class LevelScene extends Phaser.Scene {
     // Pièce secrète déjà visitée (objet pris) : l'entrée ne s'ouvre plus.
     if (this.level.room && powerFound(this.level.room.power)) this.level = closeRoom(this.level);
     this.world = new World(this.level);
-    this.room = null; this.bellGap = 0; this.roomCaps = [];
+    this.room = null; this.bellGap = 0;
     this.parallax = []; this.duskGlow = null; this.fireflies = []; this.fragments = []; this.checkpoints = []; this.pulled.clear(); this.openAir = null; this.powerItems = []; this.hintQueue = [];
     this.flowers = []; this.enemies = []; this.blocks = []; this.grassUnder.clear(); this.exit = null;
     this.gusts = []; this.socles = []; this.glooms = []; this.gustBraced = 0; this.slipFrames = 0; this.auroraRide = 0; this.chests = []; this.movers = []; this.spinners = []; this.linkUses = 0; this.fragiles = []; this.lumis = []; this.echoes = []; this.prisms = []; this.crushers = []; this.relays = []; this.crushPassed.clear(); this.foesPassed.clear(); this.bridges = []; this.prismWakes = 0; this.slabs = []; this.tilts = []; this.weather = null; this.seenFoes = new Set(getSave().seen); this.vines = []; this.crates = []; this.winds = []; this.seals = []; this.levers = []; this.doors = [];
@@ -1403,6 +1402,9 @@ export class LevelScene extends Phaser.Scene {
       return this.world.code(c, r) === SOLID;
     };
     const isGround = (c: number, r: number) => (!arena || !!this.level.arena?.ground) && c >= 0 && c < cut && r >= 0 && r < rows && earth(c, r);
+    /** Case du passage de l'entrée (le bloc et la case dessous) : vide dans la grille, mais dessinée en terre. Ni flanc ni
+     *  finition du dessous ne s'y posent (0.83.2 : deux traits sombres le long du passage fermé). */
+    const passage = (c: number, r: number) => !!hole && c === hole.col && (r === hole.row || r === hole.row + 1);
 
     // Terre : rectangles les plus grands possibles, texture alignée sur le monde pour ne pas voir de coupure.
     const done = new Uint8Array(cols * rows);
@@ -1455,15 +1457,15 @@ export class LevelScene extends Phaser.Scene {
       for (let r = 0; r < rows - 1; r++) {
         let c = 0;
         while (c < cols) {
-          if (!(isGround(c, r) && this.world.code(c, r + 1) === EMPTY)) { c++; continue; }
+          if (!(isGround(c, r) && this.world.code(c, r + 1) === EMPTY && !passage(c, r + 1))) { c++; continue; }
           const c0 = c;
-          while (c < cols && isGround(c, r) && this.world.code(c, r + 1) === EMPTY) c++;
+          while (c < cols && isGround(c, r) && this.world.code(c, r + 1) === EMPTY && !passage(c, r + 1)) c++;
           const x0 = c0 * TILE * RS;
           this.add.tileSprite(x0, (r + 1) * TILE * RS - inside, c * TILE * RS - x0, uh, key).setOrigin(0).setTilePosition(x0, 0).setDepth(0.7);
         }
       }
     }
-    const open = (c: number, r: number) => c >= 0 && c < cols && (this.world.code(c, r) === EMPTY || this.world.code(c, r) === DOOR);
+    const open = (c: number, r: number) => c >= 0 && c < cols && !passage(c, r) && (this.world.code(c, r) === EMPTY || this.world.code(c, r) === DOOR);
     for (const side of [-1, 1]) for (let c = 0; c < cols; c++) {
       let r = 0;
       while (r < rows) {
@@ -1491,8 +1493,10 @@ export class LevelScene extends Phaser.Scene {
     const free = (c: number, r: number) => r >= 0 && (this.world.code(c, r) === EMPTY || this.world.code(c, r) === DOOR);
     const covered = (c: number, r: number) => r >= 0 && (this.world.code(c, r) === BREAKABLE || this.world.code(c, r) === SECRET);
     const GRASS_LIFT = art.lift; // la bande dépasse un peu au-dessus de la ligne de marche
-    // L'entrée d'une pièce secrète coupe la bande : ses deux bords feuillus attendent, cachés, que le passage s'ouvre.
-    const band = (c: number, r: number) => isGround(c, r) && free(c, r - 1) && !(hole && c === hole.col && r === hole.row);
+    // L'entrée d'une pièce secrète coupe la bande : sa plaque, puis son bloc ouvert, en tiennent la place (`SecretRoom`).
+    // Le fond de son passage (deux cases sous l'entrée) n'a pas d'herbe : le passage est dessiné en terre (0.83.2 : une
+    // bande d'herbe y paraissait à l'envers au milieu de la terre).
+    const band = (c: number, r: number) => isGround(c, r) && free(c, r - 1) && !(hole && c === hole.col && (r === hole.row || r === hole.row + 2));
     for (let r = 0; r < rows; r++) {
       let c = 0;
       while (c < cols) {
@@ -1513,9 +1517,6 @@ export class LevelScene extends Phaser.Scene {
           this.add.image(x1 + art.capR[1], y + (art.capR[2] ?? 0), art.capR[0]).setOrigin(0).setScale(1, squash(c - 1)).setDepth(2);
           if (art.capStand) this.world.platforms.push({ x: c * TILE, y: r * TILE, w: art.capStand, style: 'none' });
         }
-        // Bords trop grands pour un passage d'une case (les poutres du village) : le plancher est coupé net, sans eux.
-        if (hole && r === hole.row && c === hole.col && art.capR && this.textures.getFrame(art.capR[0]).width <= HOLE_CAP) this.roomCaps.push(this.add.image(x1 + art.capR[1], y + (art.capR[2] ?? 0), art.capR[0]).setOrigin(0).setDepth(2).setVisible(false));
-        if (hole && r === hole.row && c0 === hole.col + 1 && art.capL && this.textures.getFrame(art.capL[0]).width <= HOLE_CAP) this.roomCaps.push(this.add.image(x0 + art.capL[1], y + (art.capL[2] ?? 0), art.capL[0]).setOrigin(0).setDepth(2).setVisible(false));
       }
       for (let k = 0; k < cols; k++) {
         if (!(isGround(k, r) && covered(k, r - 1))) continue;
@@ -1542,6 +1543,8 @@ export class LevelScene extends Phaser.Scene {
       // Passage secret : un bloc du monde aux veines qui luisent, que la lanterne effrite.
       if (code === SECRET) {
         const sprite = this.add.image((c + 0.5) * TILE * RS, (r + 0.5) * TILE * RS - 4, art.secret, 1).setScale((TILE * RS) / 192).setDepth(Z.block);
+        // Entrée d'une pièce secrète : sa plaque en tient lieu (`SecretRoom`) ; le bloc, caché, garde ses débris.
+        if (this.level.room && !this.level.room.closed && c === this.level.room.col && r === this.level.room.row) sprite.setVisible(false);
         this.blocks.push({ col: c, row: r, sprite });
         continue;
       }
@@ -4698,7 +4701,10 @@ export class LevelScene extends Phaser.Scene {
     if (this.world.code(col, row) !== SECRET) return;
     this.fx('fx_secret', (col + 0.5) * TILE, (row + 0.5) * TILE, 0.8);
     sfx('secret');
-    this.breakBlock(col, row, false);
+    // Entrée d'une pièce secrète : elle éclate comme un bloc cassable (débris, souffle, bruit du mur), sa plaque avec.
+    const entry = this.level.room && !this.level.room.closed && col === this.level.room.col && row === this.level.room.row;
+    if (entry) sfx('wall');
+    this.breakBlock(col, row, !!entry);
     this.revealSecret(col - 1, row); this.revealSecret(col + 1, row);
     this.revealSecret(col, row - 1); this.revealSecret(col, row + 1);
   }
@@ -5100,9 +5106,13 @@ export class LevelScene extends Phaser.Scene {
     }
     const needle = this.needle;
     if (!needle) return;
-    // Boussole : le fragment le plus proche pas encore pris, posé ou dans un coffre fermé.
+    // Boussole : le fragment le plus proche pas encore pris, posé ou dans un coffre fermé. Dans la pièce secrète, la
+    // sortie (le passage du fond) : les fragments sont restés dans le niveau, du côté de l'entrée, et la flèche aurait
+    // montré le chemin par où l'on est venu (0.83.2).
     let target: { x: number; y: number } | null = null, best = Infinity;
-    if (powerOn('compass') && !this.finished && !this.info.guardian) {
+    const room = this.room?.inside ? this.level.room : null;
+    if (powerOn('compass') && room) { target = { x: room.arch, y: room.floorY - 40 }; best = Math.hypot(room.arch - px, room.floorY - 40 - cy); }
+    else if (powerOn('compass') && !this.finished && !this.info.guardian) {
       const consider = (x: number, y: number) => { const d = Math.hypot(x - px, y - cy); if (d < best) { best = d; target = { x, y }; } };
       for (const f of this.fragments) if (!f.taken) consider(f.def.x, f.def.y);
       for (const c of this.chests) if (c.def.reward === 'fragment' && c.state === 'closed') consider(c.def.x, c.def.y - 30);
@@ -5250,9 +5260,11 @@ export class LevelScene extends Phaser.Scene {
     return {
       scene: this as Phaser.Scene, world: this.world, player: this.player,
       z: { shade: Z.shade, ground: Z.ground, grass: Z.grass, decor: Z.decor, plank: Z.plank, object: Z.object, block: Z.block, top: Z.top },
-      secret: this.art.secret, fill: this.art.fill, shadeTint: this.art.shade,
+      secret: this.art.secret, secretBase: this.art.secretBase, fill: this.art.fill, shadeTint: this.art.shade,
+      // Bord haut visible de la bande du dessus du sol, posée `lift` u au-dessus de la ligne de marche (voir l'herbe).
+      surfaceTop: -this.art.lift * RS + visibleBox(this, this.art.top).top,
       levelLayers: (visible: boolean) => { this.mist?.setVisible(visible); this.weather?.setVisible(visible); },
-      openEdges: (open: boolean) => { for (const c of this.roomCaps) c.setVisible(open); return this.roomCaps.length > 0; },
+
       dropGrass: (col: number, row: number) => {
         const k = row * this.world.cols + col;
         this.grassUnder.get(k)?.destroy();
