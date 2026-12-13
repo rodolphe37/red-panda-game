@@ -207,7 +207,7 @@ export function MapScreen() {
           </div>
         </section>
       )}
-      <span className="version">v{__APP_VERSION__}</span>
+      <span className="version">v{__APP_VERSION__}{__APP_FLAVOR__ && ` ${__APP_FLAVOR__}`}</span>
     </div>
   );
 }

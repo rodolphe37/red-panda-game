@@ -4,7 +4,7 @@ Jeu de plateforme en 2D à défilement horizontal, en application web installabl
 
 - **Nom de travail :** « Panda aventurier ». C'est encore le nom des dossiers, du paquet npm et des clés de sauvegarde.
 - **Modèle :** gratuit, sans publicité ni achat réel.
-- **État :** en développement, version **0.84.1** du jeu (`jeu/package.json`).
+- **État :** en développement, version **0.85.0** du jeu (`jeu/package.json`).
 
 ---
 
@@ -126,7 +126,7 @@ Avec Claude Code, la configuration `.claude/launch.json` (dossier parent) lance 
 
 **Pièce secrète : en jeu dans les dix mondes** (mondes 1 à 9 depuis la 0.82.0, monde 10 depuis la 0.83.0 ; guide § 8.5, § 12.55, § 12.56) : une entrée dans le sol d'un niveau tiré parmi les niveaux 1 à 4 de chaque monde, une fois pour toutes (le même pour tous les joueurs), ouverte à la lanterne ; dessous, le refuge des gardiens des lanternes et un objet de pouvoir sur son piédestal ; l'objet pris, l'entrée se referme. Celle du monde 10 est en W10-02, au tout début du monde, pour que son objet (la lanterne-étoile : un lotus de plus dans chaque niveau) serve encore. Le **mode duo** (un second joueur joue le lapin, référence REF07) n'est pas encore en jeu ; ses images sont faites (`prompts-apres-mondes.md`).
 
-**Où jouer (0.84.1) :** https://game.nimalanterns.com, ouvert à tous ; site vitrine https://nimalanterns.com (Netlify). La version de développement, avec mot de passe, reste sur https://panda-dev.rodolphe-augusto.fr ; chaque tag met à jour les deux (voir `jeu/README.md`, « Déploiement sur le VPS »).
+**Où jouer (0.85.0) :** https://game.nimalanterns.com, ouvert à tous ; site vitrine https://nimalanterns.com (Netlify). La version de développement, avec mot de passe, reste sur https://panda-dev.rodolphe-augusto.fr (installée, elle s'appelle « Nima DEV » et ses icônes portent un bandeau « DEV », depuis 0.85.0) ; chaque tag met à jour les deux (voir `jeu/README.md`, « Déploiement sur le VPS »).
 
 **Ce qui est jouable (0.83.0) :** l'écran d'accueil, l'introduction, la carte des mondes (dix cartes) et **les 200 niveaux** : les dix mondes complets (forêt des lucioles, grottes de cristal, village perché, îles-nuages, marais lunaire, dunes chantantes, cimes de givre, lagune des coraux, forges endormies, sanctuaire des lanternes perdues), chacun avec son chapitre 1 (jour, neuf niveaux et l'arène du gardien) et son chapitre 2 (crépuscule, neuf niveaux et l'arène d'un mini-gardien). S'y ajoutent un niveau d'entraînement, la météo de quelques niveaux, le carnet des rencontres, seize objets à pouvoir et leur inventaire (Réglages → Aventure) : six cachés dans des passages secrets, dix sur le piédestal de la pièce secrète de chaque monde (une entrée dans le sol, ouverte à la lanterne, qui se referme une fois l'objet pris), les règles du jeu illustrées, le mode assisté, les sons et les musiques (une par monde et par crépuscule), les réglages, le plein écran, l'installation, le mode hors ligne et la sauvegarde en ligne.
 

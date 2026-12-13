@@ -1,6 +1,6 @@
 import react from '@vitejs/plugin-react'
 import { execFileSync } from 'node:child_process'
-import { existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from 'node:fs'
+import { copyFileSync, existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from 'node:fs'
 import { networkInterfaces } from 'node:os'
 import { fileURLToPath } from 'node:url'
 import { defineConfig, type Plugin } from 'vite'
@@ -65,6 +65,30 @@ const serveTestCertificate: Plugin = {
   },
 }
 
+/**
+ * Version de développement (panda-dev) : construite avec APP_FLAVOR=dev (build arg du conteneur, réglé dans son .env),
+ * elle porte un autre nom (« Nima DEV ») et des icônes à bandeau « DEV » (dev-icons/, `node scripts/make-dev-icons.mjs`),
+ * pour la distinguer de la version des joueurs une fois installée. Sans APP_FLAVOR, rien ne change.
+ */
+const flavor = process.env.APP_FLAVOR === 'dev' ? 'dev' : ''
+const DEV_ICONS = ['apple-touch-icon.png', 'pwa-192.png', 'pwa-512.png', 'pwa-maskable-512.png', 'pwa-monochrome-512.png']
+const devFlavor: Plugin = {
+  name: 'dev-flavor',
+  apply: () => flavor === 'dev',
+  transformIndexHtml: html => html
+    .replace('<meta name="apple-mobile-web-app-title" content="Nima" />', '<meta name="apple-mobile-web-app-title" content="Nima DEV" />')
+    .replace('<title>Nima &amp; the Lost Lanterns</title>', '<title>Nima DEV</title>'),
+  // Avant le service worker (closeBundle de vite-plugin-pwa) : il garde les icônes et le manifeste de dev.
+  writeBundle(options) {
+    const out = options.dir!
+    for (const icon of DEV_ICONS) copyFileSync(fileURLToPath(new URL(`./dev-icons/${icon}`, import.meta.url)), `${out}/${icon}`)
+    const manifest = JSON.parse(readFileSync(`${out}/manifest.webmanifest`, 'utf8'))
+    manifest.name = 'Nima & the Lost Lanterns (dev)'
+    manifest.short_name = 'Nima DEV'
+    writeFileSync(`${out}/manifest.webmanifest`, JSON.stringify(manifest, null, 2) + '\n')
+  },
+}
+
 // https://vite.dev/config/
 /** Avertit si un morceau du jeu (hors moteur Phaser) dépasse 500 ko : la limite habituelle, gardée pour notre code. */
 const chunkSizeGuard: Plugin = {
@@ -82,6 +106,7 @@ const chunkSizeGuard: Plugin = {
 export default defineConfig({
   plugins: [
     chunkSizeGuard,
+    devFlavor,
     react(),
     restartOnVersionChange,
     serveTestCertificate,
@@ -107,7 +132,7 @@ export default defineConfig({
       },
     }),
   ],
-  define: { __APP_VERSION__: JSON.stringify(version) },
+  define: { __APP_VERSION__: JSON.stringify(version), __APP_FLAVOR__: JSON.stringify(flavor) },
   build: {
     rolldownOptions: {
       // Phaser (un seul fichier déjà compacté de 1,4 Mo) dans son propre morceau : une mise à jour du jeu ne fait plus

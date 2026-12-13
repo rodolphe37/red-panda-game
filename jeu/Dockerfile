@@ -5,7 +5,9 @@ WORKDIR /game
 COPY package.json package-lock.json ./
 RUN npm ci
 COPY . .
-RUN npm run build
+# APP_FLAVOR=dev : version de développement (panda-dev), nom « Nima DEV » et icônes à bandeau (vite.config.ts).
+ARG APP_FLAVOR=
+RUN APP_FLAVOR="$APP_FLAVOR" npm run build
 
 FROM node:22-alpine
 ENV NODE_ENV=production DATA_DIR=/data STATIC_DIR=/srv/game PORT=8788

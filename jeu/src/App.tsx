@@ -126,7 +126,7 @@ export default function App() {
         </div>
         <p>Chargement… <b className="loading-pct">{Math.round(loading * 100)} %</b></p>
       </div>
-      <span className="version">v{__APP_VERSION__}</span>
+      <span className="version">v{__APP_VERSION__}{__APP_FLAVOR__ && ` ${__APP_FLAVOR__}`}</span>
     </div>
   );
 

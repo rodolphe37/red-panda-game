@@ -2,7 +2,11 @@ services:
   # Un seul conteneur : il construit le jeu et le sert avec le serveur (rappel du jour, sauvegarde en ligne).
   # Sur le VPS, Traefik s'y branche par ses labels (voir README, « Serveur »).
   panda:
-    build: .
+    build:
+      context: .
+      # dev dans le .env de panda-dev : nom et icônes de la version de développement (Dockerfile, vite.config.ts).
+      args:
+        APP_FLAVOR: ${APP_FLAVOR:-}
     restart: unless-stopped
     env_file: .env
     ports:
