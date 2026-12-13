@@ -4,6 +4,7 @@ import { input } from '../input';
 import { isTraining, levelInfo, nextLevel, type LevelInfo } from '../level';
 import { levelMusicUrl, sfx } from '../audio';
 import { BREAKABLE, DOOR, EMPTY, SECRET, SOLID, TILE, type EntityDef, type LevelData, type Platform } from '../level/types';
+import { inOpenAir, openAirMap } from '../level/openAir';
 import { overlaps, World } from '../physics';
 import { LOW_H, Player, type Vine, type Wind } from '../player';
 import type { CaveFoe } from '../save';
@@ -941,6 +942,8 @@ export class LevelScene extends Phaser.Scene {
   private fireflies: Collectible[] = [];
   /** Lucioles attirées par le bocal : elles volent vers le panda. */
   private pulled = new Set<Collectible>();
+  /** Air libre pour le bocal (`level/openAir.ts`), recalculé après chaque bloc cassé (`null` = à recalculer). */
+  private openAir: Uint8Array | null = null;
   /** Explications de pouvoir en attente : chacune attend que la bande des messages soit libre (`powerHint`). */
   private hintQueue: PowerId[] = [];
   private powerItems: PowerItem[] = [];
@@ -1116,7 +1119,7 @@ export class LevelScene extends Phaser.Scene {
     if (this.level.room && powerFound(this.level.room.power)) this.level = closeRoom(this.level);
     this.world = new World(this.level);
     this.room = null; this.bellGap = 0; this.roomCaps = [];
-    this.parallax = []; this.duskGlow = null; this.fireflies = []; this.fragments = []; this.checkpoints = []; this.pulled.clear(); this.powerItems = []; this.hintQueue = [];
+    this.parallax = []; this.duskGlow = null; this.fireflies = []; this.fragments = []; this.checkpoints = []; this.pulled.clear(); this.openAir = null; this.powerItems = []; this.hintQueue = [];
     this.flowers = []; this.enemies = []; this.blocks = []; this.grassUnder.clear(); this.exit = null;
     this.gusts = []; this.socles = []; this.glooms = []; this.gustBraced = 0; this.slipFrames = 0; this.auroraRide = 0; this.chests = []; this.movers = []; this.spinners = []; this.linkUses = 0; this.fragiles = []; this.lumis = []; this.echoes = []; this.prisms = []; this.crushers = []; this.relays = []; this.crushPassed.clear(); this.foesPassed.clear(); this.bridges = []; this.prismWakes = 0; this.slabs = []; this.tilts = []; this.weather = null; this.seenFoes = new Set(getSave().seen); this.vines = []; this.crates = []; this.winds = []; this.seals = []; this.levers = []; this.doors = [];
     this.hasJumped = false; this.glideTime = 0;
@@ -2457,13 +2460,14 @@ export class LevelScene extends Phaser.Scene {
     }
     this.stepObjects(dt, wantInteract);
 
-    // Collectes. Bocal à lucioles : celles qui sont à portée volent vers le panda (pas à travers un bloc qui les cache).
+    // Collectes. Bocal à lucioles : celles qui sont à portée et à l'air libre volent vers le panda (jamais celles d'une
+    // cache encore fermée par un bloc fissuré ou un passage secret : on l'ouvre d'abord).
     if (powerOn('jar')) {
       const cx = p.centerX, cy = p.y + p.h / 2;
       for (const f of this.fireflies) {
         if (f.taken) continue;
         const d = Math.hypot(f.def.x - cx, f.def.y - cy);
-        if (!this.pulled.has(f) && (d > JAR_RADIUS || this.insideBlock(f.def))) continue;
+        if (!this.pulled.has(f) && (d > JAR_RADIUS || this.insideBlock(f.def) || !this.inOpenAir(f.def))) continue;
         this.pulled.add(f);
         this.powerHint('jar');
         const step = Math.min(d, JAR_SPEED * dt);
@@ -4484,6 +4488,13 @@ export class LevelScene extends Phaser.Scene {
     return this.world.solid(Math.floor(def.x / TILE), Math.floor(def.y / TILE));
   }
 
+  /** Vrai si l'objet est à l'air libre (`level/openAir.ts`) : le bocal n'attire pas les lucioles d'une cache fermée. */
+  private inOpenAir(def: EntityDef) {
+    const w = this.world;
+    this.openAir ??= openAirMap(w.grid, w.cols, w.rows, this.level.spawn);
+    return inOpenAir(this.openAir, w.cols, w.rows, def.x, def.y);
+  }
+
   // ───────────────────────── Événements ─────────────────────────
 
   private lanternPulse() {
@@ -4694,6 +4705,7 @@ export class LevelScene extends Phaser.Scene {
 
   private breakBlock(col: number, row: number, boom = true) {
     this.world.setCode(col, row, 0);
+    this.openAir = null;
     this.grassUnder.get(row * this.world.cols + col)?.setVisible(true);
     const i = this.blocks.findIndex(b => b.col === col && b.row === row);
     if (i < 0) return;

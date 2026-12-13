@@ -3,6 +3,8 @@
 // - un niveau qui n'est pas une arène de gardien a un portail ;
 // - aucune luciole, luciole dorée ni aucun fragment ne touche le sol plein (14 u autour de son centre) : un objet à moitié
 //   enterré se voit et trompe le joueur. Ceux cachés dans la terre fissurée ou un passage secret sont voulus ;
+// - aucune luciole (ni luciole dorée) enfermée sans bloc à casser : hors de l'air libre du bocal (`level/openAir.ts`),
+//   elle est dans une cache qu'un bloc fissuré ou un passage secret ferme (0.83.1) ;
 // - chaque objet à pouvoir (`game/powers.ts`) est caché une fois, dans le niveau que le catalogue lui donne, sans
 //   toucher le sol plein, et sa phrase d'explication tient sur la bande des messages (60 signes au plus) (0.59.0) ;
 // - les balises sont espacées (0.67.0, `level/checkpoints.ts`) : au moins MIN_GAP cases entre deux (sauf celle de la
@@ -50,7 +52,8 @@ try {
   const { houseHides, HOUSE_FREE } = await vite.ssrLoadModule('/src/game/level/houses.ts');
   const { POWERS } = await vite.ssrLoadModule('/src/game/powers.ts');
   const { ROOM_SITES } = await vite.ssrLoadModule('/src/game/level/secretRoom.ts');
-  const { SECRET } = await vite.ssrLoadModule('/src/game/level/types.ts');
+  const { SECRET, BREAKABLE } = await vite.ssrLoadModule('/src/game/level/types.ts');
+  const { openAirMap, inOpenAir } = await vite.ssrLoadModule('/src/game/level/openAir.ts');
   /** Pièces secrètes trouvées : monde → niveaux. */
   const rooms = new Map();
   const { MIN_GAP, EACH_GAP, EXIT_GAP } = await vite.ssrLoadModule('/src/game/level/checkpoints.ts');
@@ -90,6 +93,14 @@ try {
         if (e.type !== 'firefly' && e.type !== 'gold' && e.type !== 'fragment' && e.type !== 'power') continue;
         const touches = [[0, 0], [R, 0], [-R, 0], [0, R], [0, -R]].some(([dx, dy]) => code(e.x + dx, e.y + dy) === SOLID);
         if (touches) problems.push(`${e.type} ${e.id} touche le sol (colonne ${(e.x / TILE).toFixed(1)}, ligne ${(e.y / TILE).toFixed(2)})`);
+      }
+      // Bocal (0.83.1, `level/openAir.ts`) : une luciole hors de l'air libre doit être dans une cache qu'un bloc fissuré
+      // ou un passage secret ferme ; une fois tous ces blocs ouverts, elle est à l'air libre (sinon : enfermée pour de bon).
+      const opened = Uint8Array.from(lv.grid, c => (c === BREAKABLE || c === SECRET ? 0 : c));
+      const allOpen = openAirMap(opened, lv.cols, lv.rows, lv.spawn);
+      for (const e of lv.entities) {
+        if ((e.type !== 'firefly' && e.type !== 'gold') || code(e.x, e.y) !== 0) continue;
+        if (!inOpenAir(allOpen, lv.cols, lv.rows, e.x, e.y)) problems.push(`${e.type} ${e.id} enfermée sans bloc à casser (colonne ${(e.x / TILE).toFixed(1)}, ligne ${(e.y / TILE).toFixed(2)})`);
       }
       if (ROOM_SITES[info.id] && !lv.room) problems.push('pièce secrète tirée au sort pour ce niveau, mais absente');
       if (lv.room) {

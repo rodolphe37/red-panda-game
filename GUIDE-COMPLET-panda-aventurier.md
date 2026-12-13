@@ -210,7 +210,7 @@ Les pouvoirs indispensables sont acquis automatiquement, jamais achetés. Aucun 
 
 | Objet | Niveau et cachette | Pouvoir |
 |---|---|---|
-| Bocal à lucioles | W01-04, l'alcôve secrète derrière le mur fissuré | Les lucioles à moins de 120 u volent jusqu'au panda |
+| Bocal à lucioles | W01-04, l'alcôve secrète derrière le mur fissuré | Les lucioles à moins de 120 u volent jusqu'au panda, seulement celles à l'air libre : jamais celles d'une cache encore fermée par un bloc fissuré ou un passage secret (jeu 0.83.1, `jeu/src/game/level/openAir.ts`, contrôlé par `check-levels`) |
 | Plume des brises | W01-11, au-dessus des planches, qu'on n'atteint qu'en planant depuis la plus haute | Plané deux fois plus long, chute en plané 30 % plus lente |
 | Boussole | W02-06, le rocher secret, avant le coffre | Une aiguille dorée montre le fragment (ou le coffre à fragment) le plus proche ; rien dans les arènes |
 | Lanterne-lotus | W02-15, juste derrière le mur fissuré du puits | Un voile rose (rayon 44 u, centré sur le panda dessiné, qu'il englobe entier) absorbe un choc (pas une chute dans le vide), rechargé à chaque balise |
