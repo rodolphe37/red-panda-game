@@ -265,6 +265,12 @@ sur la limite des cases ; `anchor: 'mass'` cale chaque dessin sur son centre de 
 générateur a semé les dessins dans leurs cases : le corps ne saute plus d'une image à l'autre). Hors `cellCut`, chaque
 dessin est pris par ses propres pixels : les pixels pâles à plus de deux pixels de lui ne sont pas gardés.
 
+Les bords des blocs à flancs de pierre (thèmes avec `side` dans `LevelScene.ts`) sont mesurés sur les images par
+`scripts/check-edges.mjs` (dans `npm test`, depuis 0.86.3) : aucun embout ne dépasse du flanc du bloc (rien ne pend
+au-dessus de la lave ou de l'eau), le bout carré de la bande du dessus reste caché sous l'embout, le coin de la terre
+sous sa pierre la plus large, et la tête d'un bloc d'une tuile de large (`capOne`) a la largeur de la tuile. Les forges
+sont faites ; les embouts des mondes 5 à 8 et 10 dépassent encore (liste `PENDING` du script, signalés sans échec).
+
 Options utiles du découpeur : `blackKey` (planche sur fond noir : l'opacité suit la luminosité, couleurs rendues),
 `cellCut` + `feather` (grille découpée case par case, bords fondus, pour les lueurs qui se touchent), `scale` imposé en
 mode grille (deux lignes dessinées à des tailles différentes), `desaturate` (effet passé en blanc que le jeu teinte),

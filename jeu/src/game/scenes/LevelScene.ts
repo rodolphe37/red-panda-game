@@ -123,7 +123,8 @@ type ThemeArt = {
   capL?: [string, number, number?]; capR?: [string, number, number?];
   /**
    * Ligne (pixels de l'image) où finit la terre des extrémités. Sous un bloc d'une seule tuile d'épaisseur, l'extrémité
-   * est tassée en hauteur pour que sa terre finisse avec le bloc, au lieu de déborder en dessous.
+   * est tassée en hauteur pour que sa terre finisse avec le bloc, au lieu de déborder en dessous (son décalage vertical
+   * compris : un embout remonté est tassé d'autant moins).
    */
   capDirt?: number;
   /** Largeur (u) du bout de planche qui dépasse du bloc et sur lequel on peut marcher : ce qu'on voit porte. */
@@ -131,10 +132,19 @@ type ThemeArt = {
   /**
    * Retrait (px du canevas) de la bande du dessus sous chaque embout : elle s'arrête sous la part opaque de l'embout, dont
    * le contour arrondi dessine seul le bout du sol (sinon l'angle carré de la bande dépasse au-dessus de l'embout).
+   * Une paire : retrait à gauche, retrait à droite (les deux embouts n'ont pas la même largeur opaque).
    */
-  capInset?: number;
+  capInset?: number | [number, number];
   /** Hauteur (px du canevas) du haut de la tuile de coin retiré avec `capInset` ; 40 par défaut. */
   capInsetH?: number;
+  /**
+   * Tête d'un bloc d'une seule tuile de large, à l'air libre des deux côtés, à la place des deux embouts (trop larges
+   * pour s'y loger sans se chevaucher) : planche, image, colonne et largeur de la part opaque dans l'image (px), ligne de
+   * son haut, hauteur de ce haut au-dessus de la ligne de marche (px du canevas), et hauteur sous la ligne de marche où
+   * commencent la terre et les flancs du bloc, cachés sous la tête. La tête est mise à la largeur de la tuile : ses flancs
+   * droits tombent pile sur ceux du bloc.
+   */
+  capOne?: { sheet: string; frame: number; x: number; w: number; top: number; lift: number; cut: number };
   /** Plateforme fine : milieu répété ; bords facultatifs [image, décalage x, décalage y] (px). */
   /** Finition du dessous des blocs à l'air libre : image répétée, hauteur, part posée dans le bloc (px du canevas). */
   under?: [string, number, number];
@@ -454,8 +464,13 @@ const THEMES: Record<ThemeKey, ThemeArt> = {
     // Les vides sont de la lave : y tomber, c'est revenir à la balise. Le pourpre ne marque que les dangers.
     layers: [['fo_bg_sky', 0.04, 0xffffff], ['fo_bg_far', 0.12, 0xf8f2ee], ['fo_bg_midfar', 0.3, 0xeee6e0], ['fo_bg_midnear', 0.6, 0xe2d8d0]],
     top: 'fo_ground_top', topH: 96, lift: 9, fill: 'fo_ground_fill',
-    capL: ['fo_ground_cap_l', -10], capR: ['fo_ground_cap_r', -78], capDirt: 160, under: ['fo_ground_under', 38, 12],
-    side: ['fo_ground_side_l', 'fo_ground_side_r'], capInset: 40,
+    // Embouts arrondis rentrés dans la largeur du bloc (0.86.3) : leur pierre la plus large tombe sur le flanc, rien ne
+    // pend au-dessus de la lave ; remontés pour que leur pierre du haut cache le bout carré de la bande de pavés.
+    // `scripts/check-edges.mjs` le contrôle sur les images.
+    capL: ['fo_ground_cap_l', 0, -4], capR: ['fo_ground_cap_r', -96, -12], capDirt: 131, under: ['fo_ground_under', 38, 12],
+    side: ['fo_ground_side_l', 'fo_ground_side_r'], capInset: [63, 57], capInsetH: 82,
+    // Colonne d'une tuile de large : le bloc à deux pavés de la planche W09-02 (flancs droits), en tête.
+    capOne: { sheet: 'fo_plat', frame: 0, x: 79, w: 111, top: 4, lift: 16, cut: 40 },
     plank: { mid: 'fo_plank_mid', l: ['fo_plank_l', -30, 0], r: ['fo_plank_r', -14, 0] },
     edge: '48,26,22', shade: 0x3c2824, farTint: 0xf2e4dc, mist: 0xd2bcb2, mistKey: 'fo_mist',
     breakable: { sheet: 'fo_breakable', frame: 1, size: 162, debris: ['fo_breakable', [3, 4, 5, 6]] },
@@ -1410,15 +1425,20 @@ export class LevelScene extends Phaser.Scene {
     const done = new Uint8Array(cols * rows);
     // Coins du dessus sous un embout (`capInset`) : le haut de la tuile est retiré sur la largeur du retrait, l'embout
     // arrondi dessine seul le coin du sol (sinon le coin carré de la terre dépasse de son contour).
+    const [insetL, insetR] = typeof art.capInset === 'number' ? [art.capInset, art.capInset] : art.capInset ?? [0, 0];
     if (art.capInset) {
-      const inset = art.capInset, cut = art.capInsetH ?? 40, T = TILE * RS;
+      const cut = art.capInsetH ?? 40, T = TILE * RS;
       const open = (c: number, r: number) => r >= 0 && (this.world.code(c, r) === EMPTY || this.world.code(c, r) === DOOR);
       for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
         if (!isGround(c, r) || !open(c, r - 1)) continue;
-        const inL = art.capL && !this.world.solid(c - 1, r) ? inset : 0, inR = art.capR && !this.world.solid(c + 1, r) ? inset : 0;
+        const inL = art.capL && !this.world.solid(c - 1, r) ? insetL : 0, inR = art.capR && !this.world.solid(c + 1, r) ? insetR : 0;
         if (!inL && !inR) continue;
         done[r * cols + c] = 1;
         const x = c * T, y = r * T;
+        if (art.capOne && inL && inR) {
+          this.add.tileSprite(x, y + art.capOne.cut, T, T - art.capOne.cut, art.fill).setOrigin(0).setTilePosition(x, y + art.capOne.cut).setDepth(0);
+          continue;
+        }
         if (T - inL - inR > 0) this.add.tileSprite(x + inL, y, T - inL - inR, cut, art.fill).setOrigin(0).setTilePosition(x + inL, y).setDepth(0);
         this.add.tileSprite(x, y + cut, T, T - cut, art.fill).setOrigin(0).setTilePosition(x, y + cut).setDepth(0);
       }
@@ -1477,7 +1497,8 @@ export class LevelScene extends Phaser.Scene {
           // Rebord de pierres, raccordé d'un bloc à l'autre (le motif suit la hauteur dans le niveau, pas la paroi).
           // Sous un embout (`capInset`), il commence sous le coin retiré de la terre.
           const key = art.side[side < 0 ? 0 : 1], w = this.textures.get(key).getSourceImage().width;
-          const top = r0 * TILE * RS + (art.capInset && open(c, r0 - 1) ? art.capInsetH ?? 40 : 0);
+          const one = art.capOne && !this.world.solid(c - 1, r0) && !this.world.solid(c + 1, r0);
+          const top = r0 * TILE * RS + (art.capInset && open(c, r0 - 1) ? one ? art.capOne!.cut : art.capInsetH ?? 40 : 0);
           this.add.tileSprite(x, top, w, r * TILE * RS - top, key).setOrigin(side < 0 ? 0 : 1, 0)
             .setTilePosition(0, top).setDepth(0.6);
         } else {
@@ -1504,17 +1525,23 @@ export class LevelScene extends Phaser.Scene {
         const c0 = c;
         while (c < cols && band(c, r)) c++;
         const x0 = c0 * TILE * RS, x1 = c * TILE * RS, y = (r * TILE - GRASS_LIFT) * RS;
-        const inL = art.capL && art.capInset && !this.world.solid(c0 - 1, r) ? art.capInset : 0;
-        const inR = art.capR && art.capInset && !this.world.solid(c, r) ? art.capInset : 0;
+        const inL = art.capL && !this.world.solid(c0 - 1, r) ? insetL : 0;
+        const inR = art.capR && !this.world.solid(c, r) ? insetR : 0;
         if (x1 - x0 - inL - inR > 0) this.add.tileSprite(x0 + inL, y, x1 - x0 - inL - inR, art.topH, art.top).setOrigin(0).setTilePosition(x0 + inL, 0).setDepth(1);
         // Bloc d'une tuile d'épaisseur sous ce bord : l'extrémité est tassée à sa hauteur.
-        const squash = (col: number) => art.capDirt && !isGround(col, r + 1) ? ((TILE + GRASS_LIFT) * RS - 2) / art.capDirt : 1;
+        const squash = (col: number, dy = 0) => art.capDirt && !isGround(col, r + 1) ? ((TILE + GRASS_LIFT) * RS - 2 - dy) / art.capDirt : 1;
+        if (art.capOne && inL && inR && c - c0 === 1) {
+          // Bloc d'une tuile de large : sa tête, à la largeur de la tuile.
+          const one = art.capOne, k = TILE * RS / one.w;
+          this.add.image(x0 - one.x * k, r * TILE * RS - one.lift - one.top * k, one.sheet, one.frame).setOrigin(0).setScale(k).setDepth(2);
+          continue;
+        }
         if (art.capL && !this.world.solid(c0 - 1, r)) {
-          this.add.image(x0 + art.capL[1], y + (art.capL[2] ?? 0), art.capL[0]).setOrigin(0).setScale(1, squash(c0)).setDepth(2);
+          this.add.image(x0 + art.capL[1], y + (art.capL[2] ?? 0), art.capL[0]).setOrigin(0).setScale(1, squash(c0, art.capL[2])).setDepth(2);
           if (art.capStand) this.world.platforms.push({ x: c0 * TILE - art.capStand, y: r * TILE, w: art.capStand, style: 'none' });
         }
         if (art.capR && !this.world.solid(c, r)) {
-          this.add.image(x1 + art.capR[1], y + (art.capR[2] ?? 0), art.capR[0]).setOrigin(0).setScale(1, squash(c - 1)).setDepth(2);
+          this.add.image(x1 + art.capR[1], y + (art.capR[2] ?? 0), art.capR[0]).setOrigin(0).setScale(1, squash(c - 1, art.capR[2])).setDepth(2);
           if (art.capStand) this.world.platforms.push({ x: c * TILE, y: r * TILE, w: art.capStand, style: 'none' });
         }
       }
