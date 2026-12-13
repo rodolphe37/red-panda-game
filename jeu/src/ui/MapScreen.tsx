@@ -9,6 +9,7 @@ import { formatTime, uiUrl } from './util';
 import { mapFirstOpen, markMapOpened } from '../game/save';
 import { loadManifest } from '../game/assets';
 import { worldMusicUrls } from '../game/audio';
+import { MAP_BLUR } from './mapBlur';
 
 const base = import.meta.env.BASE_URL;
 
@@ -304,7 +305,12 @@ function MapLoader({ n, name, src }: { n: number; name: string; src: string }) {
   if (!show) return null;
   const run = `${import.meta.env.BASE_URL}assets/characters/panda/panda_run.webp`;
   return (
-    <div className={`map-loading${leaving ? ' leaving' : ''}`} role="status" aria-live="polite">
+    <div
+      className={`map-loading${leaving ? ' leaving' : ''}`} role="status" aria-live="polite"
+      // Fond : la carte du monde, sous un voile sombre qui garde le texte lisible. D'abord sa version minuscule et floutée
+      // (intégrée au code, donc là tout de suite), recouverte par la vraie carte dès qu'elle est arrivée.
+      style={{ backgroundImage: `radial-gradient(ellipse at 50% 46%, rgb(16 24 19 / .7) 0%, rgb(12 18 14 / .8) 60%, rgb(8 12 10 / .9) 100%), url(${src})${MAP_BLUR[n - 1] ? `, url(${MAP_BLUR[n - 1]})` : ''}` }}
+    >
       <small>Monde {n}</small>
       <b>{name}</b>
       <div className="ml-stage" aria-hidden>

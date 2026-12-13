@@ -841,6 +841,8 @@ button:focus-visible { outline: 3px solid var(--ambre); outline-offset: 2px; }
   position: absolute; inset: 0; z-index: 40; display: flex; flex-direction: column; align-items: center; justify-content: center;
   gap: 6px; padding: 16px; text-align: center; color: #fff6e4;
   background: radial-gradient(ellipse at 50% 46%, #35523f 0%, #1d2a24 62%, #141d18 100%);
+  /* Fond donné par MapLoader : voile sombre sur la carte floutée du monde (src/ui/mapBlur.ts), étirée sur tout l'écran. */
+  background-color: #141d18; background-size: cover; background-position: center;
   transition: opacity .38s ease;
 }
 .map-loading.leaving { opacity: 0; pointer-events: none; }
