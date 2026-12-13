@@ -70,9 +70,11 @@ jobs:
     concurrency:
       group: deploy
       cancel-in-progress: false
+    # Chaque tag met à jour les deux copies du VPS : d'abord panda-dev (mot de passe), puis, s'il est en ligne, la
+    # version des joueurs (deploy-game). Si panda-dev échoue, les joueurs gardent leur version.
     steps:
       # La clé ne peut lancer que /opt/panda-dev/jeu/scripts/deploy.sh (commande forcée sur le VPS).
-      - name: Déploiement sur le VPS
+      - name: Déploiement sur le VPS (panda-dev)
         working-directory: .
         env:
           SSH_KEY: ${{ secrets.VPS_SSH_KEY }}
@@ -84,7 +86,7 @@ jobs:
           printf '%s\n' "$KNOWN_HOSTS" > ~/.ssh/known_hosts
           ssh -i ~/.ssh/deploy -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes deploy@164.132.79.143
 
-      # /api/health reste ouvert malgré le mot de passe : il ne dit que l'état et la version du serveur.
+      # /api/health reste ouvert même derrière le mot de passe : il ne dit que l'état et la version du serveur.
       - name: Vérification de la version en ligne
         working-directory: .
         run: |
@@ -99,5 +101,45 @@ jobs:
             echo "Pas encore en ligne, nouvel essai dans 10 s ($i/30)"
             sleep 10
           done
-          echo "::error::Nima v$version n'est pas en ligne après 5 minutes"
+          echo "::error::Nima v$version n'est pas en ligne sur panda-dev.rodolphe-augusto.fr après 5 minutes"
+          exit 1
+
+  deploy-game:
+    needs: deploy
+    if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    concurrency:
+      group: deploy
+      cancel-in-progress: false
+    # Version des joueurs, game.nimalanterns.com : ouverte à tous, sans mot de passe (/opt/nima sur le VPS).
+    steps:
+      # La clé ne peut lancer que /opt/nima/jeu/scripts/deploy.sh (commande forcée sur le VPS).
+      - name: Déploiement sur le VPS (joueurs)
+        working-directory: .
+        env:
+          SSH_KEY: ${{ secrets.VPS_SSH_KEY_GAME }}
+          KNOWN_HOSTS: ${{ secrets.VPS_KNOWN_HOSTS }}
+        run: |
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$SSH_KEY" > ~/.ssh/deploy
+          chmod 600 ~/.ssh/deploy
+          printf '%s\n' "$KNOWN_HOSTS" > ~/.ssh/known_hosts
+          ssh -i ~/.ssh/deploy -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes deploy@164.132.79.143
+
+      # /api/health reste ouvert même derrière le mot de passe : il ne dit que l'état et la version du serveur.
+      - name: Vérification de la version en ligne
+        working-directory: .
+        run: |
+          version="${GITHUB_REF_NAME#v}"
+          for i in $(seq 1 30); do
+            # Pendant le redémarrage du conteneur (et au premier déploiement, le temps du certificat), Traefik répond 404 :
+            # c'est normal, on réessaie sans afficher d'erreur.
+            if curl -fsS -m 10 https://game.nimalanterns.com/api/health 2>/dev/null | grep -qF "\"version\":\"$version\""; then
+              echo "Nima v$version en ligne sur https://game.nimalanterns.com"
+              exit 0
+            fi
+            echo "Pas encore en ligne, nouvel essai dans 10 s ($i/30)"
+            sleep 10
+          done
+          echo "::error::Nima v$version n'est pas en ligne sur game.nimalanterns.com après 5 minutes"
           exit 1

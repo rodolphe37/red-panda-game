@@ -1,6 +1,9 @@
 # Surcouche pour le VPS, où Traefik est déjà en place (réseau externe traefik-public, certificats Let's Encrypt,
 # middleware security-headers@file), comme pour les autres projets. Même principe que Gemmora Blast.
 # Activée par COMPOSE_FILE=docker-compose.yml:docker-compose.vps.yml dans le .env (voir README, « Déploiement »).
+# Deux copies tournent sur le VPS, chacune avec son .env : panda-dev (mot de passe, routeur « panda ») et la version des
+# joueurs game.nimalanterns.com (/opt/nima, routeur « nima », COMPOSE_PROJECT_NAME=nima). PANDA_ROUTER garde leurs
+# routeurs, services et middlewares Traefik distincts.
 services:
   panda:
     # Pas de port publié : Traefik joint le conteneur par le réseau traefik-public.
@@ -17,15 +20,15 @@ services:
     labels:
       - traefik.enable=true
       - traefik.docker.network=traefik-public
-      - traefik.http.routers.panda.rule=Host(`${PANDA_HOST:?indiquez PANDA_HOST dans le .env}`)
-      - traefik.http.routers.panda.entrypoints=websecure
-      - traefik.http.routers.panda.tls.certresolver=letsencrypt
-      - traefik.http.routers.panda.middlewares=security-headers@file,panda-compress
-      - traefik.http.routers.panda.service=panda
+      - traefik.http.routers.${PANDA_ROUTER:-panda}.rule=Host(`${PANDA_HOST:?indiquez PANDA_HOST dans le .env}`)
+      - traefik.http.routers.${PANDA_ROUTER:-panda}.entrypoints=websecure
+      - traefik.http.routers.${PANDA_ROUTER:-panda}.tls.certresolver=letsencrypt
+      - traefik.http.routers.${PANDA_ROUTER:-panda}.middlewares=security-headers@file,${PANDA_ROUTER:-panda}-compress
+      - traefik.http.routers.${PANDA_ROUTER:-panda}.service=${PANDA_ROUTER:-panda}
       # Le code du jeu (texte) voyage compressé ; les images et les sons le sont déjà.
-      - traefik.http.middlewares.panda-compress.compress=true
-      - traefik.http.middlewares.panda-compress.compress.includedcontenttypes=text/html,text/css,text/javascript,application/json,application/manifest+json,image/svg+xml
-      - traefik.http.services.panda.loadbalancer.server.port=8788
+      - traefik.http.middlewares.${PANDA_ROUTER:-panda}-compress.compress=true
+      - traefik.http.middlewares.${PANDA_ROUTER:-panda}-compress.compress.includedcontenttypes=text/html,text/css,text/javascript,application/json,application/manifest+json,image/svg+xml
+      - traefik.http.services.${PANDA_ROUTER:-panda}.loadbalancer.server.port=8788
 
 networks:
   traefik-public:

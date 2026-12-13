@@ -2,7 +2,7 @@
 
 Nom de travail : Panda aventurier (c'est encore le nom des dossiers et du paquet).
 
-Version 0.83.2 · React + Vite (TypeScript) + Phaser 4 · écran d'accueil, introduction, monde 1 « Forêt des lucioles » (carte, ses neuf niveaux et le gardien, puis le chapitre 2 « Crépuscule » : neuf niveaux et le mini-gardien, la Roncemère), monde 2 « Grottes de cristal » (ses neuf niveaux et le gardien Prismal, puis le chapitre 2 « Crépuscule » : neuf niveaux et le mini-gardien, le crabe-géode royal), monde 3 « Village perché » (ses neuf niveaux avec leurs ennemis et pièges à eux, et le gardien Brindacier, le cloporte-tonnelet sur lequel on rebondit, puis le chapitre 2 « Crépuscule » : neuf niveaux et le mini-gardien, le Grand Poupon-poulie), niveaux deux fois plus longs depuis la 0.58.0, six gardiens de passage dans les chapitres 2 (une clairière fermée par un voile, qu'on ouvre en apaisant son gardien), monde 4 « Îles-nuages » (ses neuf premiers niveaux : méduse de nuage, poisson-volant, plumette d'orage, tourbillon de coton, rafales annoncées par leur panneau, nuages solides qui se dissipent, liane élastique, et le souffle des aurores débloqué en W04-04 ; puis la gardienne Nimbélis en W04-10 ; au crépuscule, le chapitre 2 W04-11 à W04-19 avec le mouton-nuage et le cerf-volant vivant, et la grande méduse de nuage, mini-gardienne de W04-20), monde 5 « Marais lunaire » (le chapitre 1 W05-01 à W05-09 : grenouille de nacre, mite lunaire, roseau-veilleur, poisson-lanterne, nénuphars qui dérivent, pontons qui s'enfoncent, miroir de lune et ses pierres-reflets, dalles qu'on ne voit qu'à la lanterne, ombres qui s'effacent sous la lumière de lune ; puis le gardien Sélunacre en W05-10 ; le chapitre 2 au crépuscule, W05-11 à W05-19 : libellule d'argent, tortue de vase ; puis la grenouille de nacre géante en W05-20), monde 6 « Dunes chantantes » (le chapitre 1 W06-01 à W06-09 : scorpion de grès, serpent des sables, cactus-toupie, gerboise, sables mouvants, sols qui s'écoulent, corniches qui glissent, épines, dune-tremplin, tempêtes de sable, et l'écho des dunes débloqué en W06-04 : l'onde de la lanterne fait monter le sable chantant en dalles ; puis le gardien Dunaroc en W06-10 ; le chapitre 2 au crépuscule, W06-11 à W06-19 : lézard-mirage, cruche vivante ; puis le scarabée roule-dune en W06-20), monde 7 « Cimes de givre » (le chapitre 1 W07-01 à W07-09 : pingouin-luge, boule de neige, hermine des congères, glaçon ailé, ponts de neige, glace glissante, pics de glace, avalanches, et la chaleur de la lanterne débloquée en W07-04 : elle fait fondre les murs de glace et dégèle le mécanisme de bronze ; puis la gardienne Givrelune en W07-10 ; le chapitre 2 au crépuscule, W07-11 à W07-19 : phoque de givre, flocon tournoyant ; puis le bouquetin de glace en W07-20), monde 8 « Lagune des coraux » (le chapitre 1 W08-01 à W08-09 : bernard-l'ermite, oursin roulant, anémone claqueuse, poisson-globe, radeaux, bassins à marée, bulles porteuses, rochers à oursins, courant marin, coraux à rallumer, dalles de nacre, et la bulle d'air débloquée en W08-04 : la lanterne enferme le panda dans une bulle qui flotte sur l'eau ; puis la gardienne Corallène en W08-10 ; le chapitre 2 au crépuscule, W08-11 à W08-19 : mouette de corail, crevette sauteuse ; puis le crabe-ermite géant en W08-20), monde 9 « Forges endormies » (W09-01 à W09-09 : escargot de lave, boule de suie, marteau-pilon, fourmi de cuivre, geysers, roches tièdes, coulées de lave, pistons, grilles de vapeur, tapis de laiton, forges à rallumer, et le cœur de braise débloqué en W09-04 : la lanterne réveille les geysers et rallume les forges ; puis la gardienne Braséole en W09-10 ; le chapitre 2 au crépuscule, W09-11 à W09-19 : chaudron sautillant, étincelle errante ; puis le golem de lave froide en W09-20), monde 10 « Sanctuaire des lanternes perdues » (W10-01 à W10-09 : lanterne errante, papillon de cendre, statuette éveillée, voile d'oubli, dalles qui font la navette, dalles de mémoire, pics de cristal, pendules, portes rondes, lanternes ancestrales, échos de la forêt, des grottes et du village, et la mémoire des lanternes débloquée en W10-03 : la lanterne rallume les lanternes-souvenirs, qui font paraître les ponts de lumière ; puis la gardienne Lumaëlle en W10-10 ; le chapitre 2 la nuit, W10-11 à W10-19 : miroir errant, lueur égarée, dalles qui s'effondrent ; puis l'Écho des bois en W10-20), météo dans quelques niveaux (feuilles, pluie, coup de vent, gouttes, pétales, copeaux), sons et musiques (chaque crépuscule a la sienne), fenêtres et boutons habillés, plein écran, fenêtre d'installation, jeu hors ligne, réglages en onglets, carnet des rencontres (ennemis croisés et gardiens apaisés, Réglages → Aventure ou bouton de la carte), seize objets à pouvoir et leur inventaire avec un interrupteur par pouvoir (Réglages → Aventure ; détail au § 4.4 du guide) : six cachés dans des passages secrets, dix sur le piédestal de la pièce secrète de chaque monde (une entrée dans le sol d'un niveau, ouverte à la lanterne, `src/game/level/secretRoom.ts` et `src/game/scenes/SecretRoom.ts`, guide § 8.5, § 12.55, § 12.56), des ennemis en plus dans les mondes 4 à 9 (`src/game/level/foes.ts`), accueil des nouveaux joueurs et niveau d'entraînement sur le modèle de Gemmora Blast, petit serveur (sauvegarde automatique en ligne chiffrée, rappel du jour par notification push), mise à jour automatique (phases 0 à 2 du guide, en partie).
+Version 0.84.0 · React + Vite (TypeScript) + Phaser 4 · écran d'accueil, introduction, monde 1 « Forêt des lucioles » (carte, ses neuf niveaux et le gardien, puis le chapitre 2 « Crépuscule » : neuf niveaux et le mini-gardien, la Roncemère), monde 2 « Grottes de cristal » (ses neuf niveaux et le gardien Prismal, puis le chapitre 2 « Crépuscule » : neuf niveaux et le mini-gardien, le crabe-géode royal), monde 3 « Village perché » (ses neuf niveaux avec leurs ennemis et pièges à eux, et le gardien Brindacier, le cloporte-tonnelet sur lequel on rebondit, puis le chapitre 2 « Crépuscule » : neuf niveaux et le mini-gardien, le Grand Poupon-poulie), niveaux deux fois plus longs depuis la 0.58.0, six gardiens de passage dans les chapitres 2 (une clairière fermée par un voile, qu'on ouvre en apaisant son gardien), monde 4 « Îles-nuages » (ses neuf premiers niveaux : méduse de nuage, poisson-volant, plumette d'orage, tourbillon de coton, rafales annoncées par leur panneau, nuages solides qui se dissipent, liane élastique, et le souffle des aurores débloqué en W04-04 ; puis la gardienne Nimbélis en W04-10 ; au crépuscule, le chapitre 2 W04-11 à W04-19 avec le mouton-nuage et le cerf-volant vivant, et la grande méduse de nuage, mini-gardienne de W04-20), monde 5 « Marais lunaire » (le chapitre 1 W05-01 à W05-09 : grenouille de nacre, mite lunaire, roseau-veilleur, poisson-lanterne, nénuphars qui dérivent, pontons qui s'enfoncent, miroir de lune et ses pierres-reflets, dalles qu'on ne voit qu'à la lanterne, ombres qui s'effacent sous la lumière de lune ; puis le gardien Sélunacre en W05-10 ; le chapitre 2 au crépuscule, W05-11 à W05-19 : libellule d'argent, tortue de vase ; puis la grenouille de nacre géante en W05-20), monde 6 « Dunes chantantes » (le chapitre 1 W06-01 à W06-09 : scorpion de grès, serpent des sables, cactus-toupie, gerboise, sables mouvants, sols qui s'écoulent, corniches qui glissent, épines, dune-tremplin, tempêtes de sable, et l'écho des dunes débloqué en W06-04 : l'onde de la lanterne fait monter le sable chantant en dalles ; puis le gardien Dunaroc en W06-10 ; le chapitre 2 au crépuscule, W06-11 à W06-19 : lézard-mirage, cruche vivante ; puis le scarabée roule-dune en W06-20), monde 7 « Cimes de givre » (le chapitre 1 W07-01 à W07-09 : pingouin-luge, boule de neige, hermine des congères, glaçon ailé, ponts de neige, glace glissante, pics de glace, avalanches, et la chaleur de la lanterne débloquée en W07-04 : elle fait fondre les murs de glace et dégèle le mécanisme de bronze ; puis la gardienne Givrelune en W07-10 ; le chapitre 2 au crépuscule, W07-11 à W07-19 : phoque de givre, flocon tournoyant ; puis le bouquetin de glace en W07-20), monde 8 « Lagune des coraux » (le chapitre 1 W08-01 à W08-09 : bernard-l'ermite, oursin roulant, anémone claqueuse, poisson-globe, radeaux, bassins à marée, bulles porteuses, rochers à oursins, courant marin, coraux à rallumer, dalles de nacre, et la bulle d'air débloquée en W08-04 : la lanterne enferme le panda dans une bulle qui flotte sur l'eau ; puis la gardienne Corallène en W08-10 ; le chapitre 2 au crépuscule, W08-11 à W08-19 : mouette de corail, crevette sauteuse ; puis le crabe-ermite géant en W08-20), monde 9 « Forges endormies » (W09-01 à W09-09 : escargot de lave, boule de suie, marteau-pilon, fourmi de cuivre, geysers, roches tièdes, coulées de lave, pistons, grilles de vapeur, tapis de laiton, forges à rallumer, et le cœur de braise débloqué en W09-04 : la lanterne réveille les geysers et rallume les forges ; puis la gardienne Braséole en W09-10 ; le chapitre 2 au crépuscule, W09-11 à W09-19 : chaudron sautillant, étincelle errante ; puis le golem de lave froide en W09-20), monde 10 « Sanctuaire des lanternes perdues » (W10-01 à W10-09 : lanterne errante, papillon de cendre, statuette éveillée, voile d'oubli, dalles qui font la navette, dalles de mémoire, pics de cristal, pendules, portes rondes, lanternes ancestrales, échos de la forêt, des grottes et du village, et la mémoire des lanternes débloquée en W10-03 : la lanterne rallume les lanternes-souvenirs, qui font paraître les ponts de lumière ; puis la gardienne Lumaëlle en W10-10 ; le chapitre 2 la nuit, W10-11 à W10-19 : miroir errant, lueur égarée, dalles qui s'effondrent ; puis l'Écho des bois en W10-20), météo dans quelques niveaux (feuilles, pluie, coup de vent, gouttes, pétales, copeaux), sons et musiques (chaque crépuscule a la sienne), fenêtres et boutons habillés, plein écran, fenêtre d'installation, jeu hors ligne, réglages en onglets, carnet des rencontres (ennemis croisés et gardiens apaisés, Réglages → Aventure ou bouton de la carte), seize objets à pouvoir et leur inventaire avec un interrupteur par pouvoir (Réglages → Aventure ; détail au § 4.4 du guide) : six cachés dans des passages secrets, dix sur le piédestal de la pièce secrète de chaque monde (une entrée dans le sol d'un niveau, ouverte à la lanterne, `src/game/level/secretRoom.ts` et `src/game/scenes/SecretRoom.ts`, guide § 8.5, § 12.55, § 12.56), des ennemis en plus dans les mondes 4 à 9 (`src/game/level/foes.ts`), accueil des nouveaux joueurs et niveau d'entraînement sur le modèle de Gemmora Blast, petit serveur (sauvegarde automatique en ligne chiffrée, rappel du jour par notification push), mise à jour automatique (phases 0 à 2 du guide, en partie).
 
 ## Lancer
 
@@ -464,10 +464,19 @@ npm run test:server
 
 ## Déploiement sur le VPS
 
-Version de développement privée sur **https://panda-dev.rodolphe-augusto.fr**, comme Gemmora Blast : un seul
-conteneur Docker (`panda`) construit le jeu et le sert avec le serveur (`Dockerfile`), derrière le Traefik partagé
-(réseau `traefik-public`, certificats Let's Encrypt, `security-headers@file`), sans port publié
-(`docker-compose.vps.yml`). Le VPS suit `main` dans `/opt/panda-dev` (racine du dépôt ; le jeu est dans `jeu/`).
+Deux copies du jeu tournent sur le VPS, chacune avec son `.env` et ses données :
+
+| Copie | Adresse | Dossier | Accès | Routeur Traefik |
+|---|---|---|---|---|
+| Développement | **https://panda-dev.rodolphe-augusto.fr** | `/opt/panda-dev` | mot de passe, pas indexée | `panda` (défaut) |
+| Joueurs (depuis 0.84.0) | **https://game.nimalanterns.com** | `/opt/nima` | ouverte à tous, indexable | `nima` (`PANDA_ROUTER`) |
+
+Comme Gemmora Blast, chaque copie est un seul conteneur Docker (`panda`) qui construit le jeu et le sert avec le
+serveur (`Dockerfile`), derrière le Traefik partagé (réseau `traefik-public`, certificats Let's Encrypt,
+`security-headers@file`), sans port publié (`docker-compose.vps.yml`). Les deux suivent `main` (racine du dépôt ; le
+jeu est dans `jeu/`). La copie des joueurs a `COMPOSE_PROJECT_NAME=nima` (sinon, même dossier `jeu`, elle prendrait la
+place du conteneur de panda-dev) et `PANDA_ROUTER=nima` (routeur, service et compression Traefik distincts). Le site
+vitrine, **https://nimalanterns.com**, est sur Netlify (dossier `website/` hors de ce dépôt, site `nima-game`).
 
 Installation (une fois, faite le 9 déc. 2026) :
 
@@ -477,6 +486,9 @@ git clone git@github-red-panda:rodolphe37/red-panda-game.git /opt/panda-dev
 cd /opt/panda-dev/jeu && cp .env.example .env   # ACCESS_PASSWORD, COMPOSE_FILE, PANDA_HOST, PANDA_UID/GID
 mkdir -p data && scripts/deploy.sh
 ```
+
+Copie des joueurs (13 déc. 2026) : même chose dans `/opt/nima`, avec un `.env` sans `ACCESS_PASSWORD` et
+`COMPOSE_PROJECT_NAME=nima`, `PANDA_HOST=game.nimalanterns.com`, `PANDA_ROUTER=nima` (voir `.env.example`).
 
 - **CI** (`.github/workflows/ci.yml`, à la racine du dépôt) : à chaque push et pull request, lint (le moindre avertissement fait échouer), tests (`npm test` :
   règles CSS `scripts/check-css.mjs`, contrôle des niveaux `scripts/check-levels.mjs`, contrôle des écrans
@@ -488,18 +500,25 @@ mkdir -p data && scripts/deploy.sh
   une fenêtre ou un bouton sort de l'écran, si une croix quitte le coin de son cadre, ou si un bouton tactile est
   invisible ou recouvert. `TAILLE=844 npm run test:screens` : une seule taille. Si quelque chose échoue, rien
   n'est déployé.
-- **Déploiement** : à chaque tag `vX.Y.Z`, la CI teste, construit, puis lance `jeu/scripts/deploy.sh` sur le VPS par
-  une clé SSH à commande forcée (secrets `VPS_SSH_KEY` et `VPS_KNOWN_HOSTS`). Le script fait `git pull` et
-  reconstruit le seul conteneur `panda` ; la CI vérifie ensuite que `/api/health` annonce la nouvelle version.
+- **Déploiement** : à chaque tag `vX.Y.Z`, la CI teste, construit, puis met à jour les deux copies l'une après
+  l'autre : `deploy` lance `/opt/panda-dev/jeu/scripts/deploy.sh`, et, une fois panda-dev en ligne dans la nouvelle
+  version, `deploy-game` lance `/opt/nima/jeu/scripts/deploy.sh`. Une clé SSH à commande forcée par copie (secrets
+  `VPS_SSH_KEY` et `VPS_SSH_KEY_GAME`, plus `VPS_KNOWN_HOSTS`). Le script fait `git pull` et reconstruit le conteneur de
+  sa copie ; la CI vérifie ensuite que son `/api/health` annonce la nouvelle version. Si panda-dev échoue, les joueurs
+  gardent leur version.
 - **Mot de passe** : `ACCESS_PASSWORD` dans `/opt/panda-dev/jeu/.env` (et sur le Mac, hors du dépôt, dans
   `runner-game/panda-dev-mot-de-passe.txt`). Le changer : modifier `.env`, puis `docker compose up -d panda`.
-- **Données** : `/opt/panda-dev/jeu/data` (clés VAPID à conserver, abonnements, sauvegardes chiffrées).
+- **Données** : `jeu/data` de chaque copie (clés VAPID à conserver, abonnements, sauvegardes chiffrées), séparées :
+  une sauvegarde faite sur panda-dev ne se retrouve pas chez les joueurs.
 - **Sauvegarde** : `scripts/backup.sh` archive tout `data/`, chiffré avec age (même clé publique que les autres projets
   du VPS ; seule la clé privée du Mac, `~/.config/age/backup-vps.key`, peut le relire), 14 jours dans
   `/opt/backups/panda-dev/`, que le NAS recopie chaque matin et garde 180 jours. Lancé chaque nuit par la crontab de
-  `deploy` : `23 3 * * * /opt/panda-dev/jeu/scripts/backup.sh >> /opt/backups/logs/panda-dev.log 2>&1`. Déchiffrer :
+  `deploy` : `23 3 * * * /opt/panda-dev/jeu/scripts/backup.sh >> /opt/backups/logs/panda-dev.log 2>&1`, et pour les
+  joueurs `25 3 * * * BACKUP_DIR=/opt/backups/nima /opt/nima/jeu/scripts/backup.sh >> /opt/backups/logs/nima.log 2>&1`
+  (dans `/opt/backups/nima/`). Déchiffrer :
   `age -d -i ~/.config/age/backup-vps.key data_AAAA-MM-JJ_HHMMSS.tar.gz.age | tar xzf -`.
-- **Surveillance** : `/opt/healthcheck/check-sites.sh` (dépôt `vps-infra`) teste `/api/health` toutes les 5 minutes.
+- **Surveillance** : `/opt/healthcheck/check-sites.sh` (dépôt `vps-infra`) teste le `/api/health` des deux copies
+  toutes les 5 minutes.
 
 Publier une version (un numéro neuf à chaque fois, jamais un tag réutilisé) : même numéro dans `package.json` et `server/package.json`, commit et push sur `main`, puis
 
@@ -507,7 +526,8 @@ Publier une version (un numéro neuf à chaque fois, jamais un tag réutilisé) 
 git tag -a v0.46.0 -m "Nima v0.46.0" && git push origin v0.46.0
 ```
 
-Redéployer à la main : `ssh -i ~/.ssh/id_ed25519_deploy deploy@164.132.79.143 /opt/panda-dev/jeu/scripts/deploy.sh`.
+Redéployer à la main : `ssh -i ~/.ssh/id_ed25519_deploy deploy@164.132.79.143 /opt/panda-dev/jeu/scripts/deploy.sh`
+(ou `/opt/nima/jeu/scripts/deploy.sh` pour les joueurs).
 
 ## Réglages, accueil et mises à jour
 

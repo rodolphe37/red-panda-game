@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Sauvegarde quotidienne de Nima & the Lost Lanterns (panda-dev) sur le VPS : tout data/ dans une archive chiffrée avec age,
+# Sauvegarde quotidienne de Nima & the Lost Lanterns sur le VPS (une par copie : panda-dev, et les joueurs dans /opt/nima) : tout data/ dans une archive chiffrée avec age,
 # conservée 14 jours dans /opt/backups/panda-dev (récupérée ensuite par le NAS, comme les autres projets).
 #   - backups/         sauvegardes en ligne des joueurs (déjà chiffrées par leur code de récupération)
 #   - vapid.json       clé des rappels (la perdre coupe toutes les notifications)
@@ -10,8 +10,10 @@
 # Déchiffrer (sur le Mac) :
 #   age -d -i ~/.config/age/backup-vps.key data_AAAA-MM-JJ_HHMMSS.tar.gz.age | tar xzf -
 #
-# Crontab de deploy (3 h 23 UTC, après backup-config à 3 h 20 et my-meditation-time à 3 h 21) :
+# Crontab de deploy (3 h 23 UTC, après backup-config à 3 h 20 et my-meditation-time à 3 h 21 ; la version des joueurs,
+# /opt/nima, à 3 h 25 dans son propre dossier) :
 #   23 3 * * * /opt/panda-dev/jeu/scripts/backup.sh >> /opt/backups/logs/panda-dev.log 2>&1
+#   25 3 * * * BACKUP_DIR=/opt/backups/nima /opt/nima/jeu/scripts/backup.sh >> /opt/backups/logs/nima.log 2>&1
 set -euo pipefail
 
 cd "$(dirname "$0")/.."
