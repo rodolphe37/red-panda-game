@@ -15,7 +15,7 @@ export const OPEN_PATHS = new Set([
   '/robots.txt',
   '/api/health',
   '/manifest.webmanifest',
-  '/favicon.svg',
+  '/favicon.png',
   '/apple-touch-icon.png',
   '/pwa-192.png',
   '/pwa-512.png',
@@ -59,7 +59,7 @@ export function loginPage({ next = '/', error = false } = {}) {
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#13231a">
 <title>Nima &amp; the Lost Lanterns</title>
-<link rel="icon" href="/favicon.svg">
+<link rel="icon" type="image/png" href="/favicon.png">
 <style>
   * { box-sizing: border-box; }
   html, body { margin: 0; min-height: 100%; }
