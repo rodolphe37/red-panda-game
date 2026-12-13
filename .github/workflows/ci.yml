@@ -84,7 +84,8 @@ jobs:
           printf '%s\n' "$SSH_KEY" > ~/.ssh/deploy
           chmod 600 ~/.ssh/deploy
           printf '%s\n' "$KNOWN_HOSTS" > ~/.ssh/known_hosts
-          ssh -i ~/.ssh/deploy -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes deploy@164.132.79.143
+          # Le tag passé est lu par deploy.sh (SSH_ORIGINAL_COMMAND) : il déploie exactement cette version.
+          ssh -i ~/.ssh/deploy -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes deploy@164.132.79.143 "$GITHUB_REF_NAME"
 
       # /api/health reste ouvert même derrière le mot de passe : il ne dit que l'état et la version du serveur.
       - name: Vérification de la version en ligne
@@ -124,7 +125,8 @@ jobs:
           printf '%s\n' "$SSH_KEY" > ~/.ssh/deploy
           chmod 600 ~/.ssh/deploy
           printf '%s\n' "$KNOWN_HOSTS" > ~/.ssh/known_hosts
-          ssh -i ~/.ssh/deploy -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes deploy@164.132.79.143
+          # Le tag passé est lu par deploy.sh (SSH_ORIGINAL_COMMAND) : il déploie exactement cette version.
+          ssh -i ~/.ssh/deploy -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes deploy@164.132.79.143 "$GITHUB_REF_NAME"
 
       # /api/health reste ouvert même derrière le mot de passe : il ne dit que l'état et la version du serveur.
       - name: Vérification de la version en ligne
