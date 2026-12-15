@@ -47,7 +47,8 @@ const vite = await createServer({
 });
 let failures = 0;
 try {
-  const { LEVELS, TRAINING } = await vite.ssrLoadModule('/src/game/level/index.ts');
+  const { LEVELS, TRAINING, BONUS_LEVELS, BONUS_WORLD } = await vite.ssrLoadModule('/src/game/level/index.ts');
+  const { BONUS_FOES } = await vite.ssrLoadModule('/src/game/level/bonus.ts');
   const { TILE, DOOR } = await vite.ssrLoadModule('/src/game/level/types.ts');
   const { houseHides, HOUSE_FREE } = await vite.ssrLoadModule('/src/game/level/houses.ts');
   const { POWERS } = await vite.ssrLoadModule('/src/game/powers.ts');
@@ -65,7 +66,7 @@ try {
   const placed = new Map(POWERS.map(p => [p.id, []]));
   /** Parcours relevés : niveau → suites d'épreuves contiguës (coupées par les parties faites main). */
   const routes = new Map();
-  for (const info of [...LEVELS, TRAINING]) {
+  for (const info of [...LEVELS, TRAINING, ...BONUS_LEVELS]) {
     const problems = [];
     let lv;
     try {
@@ -123,12 +124,34 @@ try {
           problems.push(`${e.type} ${e.id} (colonne ${(e.x / TILE).toFixed(1)}) à ${(Math.abs(e.x - t.x) / TILE).toFixed(1)} cases de ${t.type} ${t.id} qu'il commande (${LINK_REACH} au plus)`);
         }
       }
+      if (info.world === BONUS_WORLD) {
+        // Carte bonus (0.91.0) : trois étages, un parcours du robot par étage, des images qui existent, des ennemis
+        // rhabillés aux couleurs du thème.
+        if (lv.floors?.length !== 3) problems.push(`étages : ${lv.floors?.length ?? 0} au lieu de 3`);
+        for (const k of ['haut', 'milieu', 'bas']) if (!lv.routes?.[k]?.length) problems.push(`pas de parcours pour l'étage du ${k}`);
+        for (const e of lv.entities) {
+          if (e.sheet && !known.has(e.sheet)) problems.push(`${e.type} ${e.id} : image ${e.sheet} absente des images`);
+          const pack = e.sheet && (images.sprites?.[e.sheet] ?? images.images?.[e.sheet])?.pack;
+          if (pack && !(info.packs ?? []).includes(pack)) problems.push(`${e.type} ${e.id} : image ${e.sheet} du lot ${pack}, que le niveau ne charge pas`);
+          if (e.look && !BONUS_FOES[e.look]) problems.push(`${e.type} ${e.id} : habit ${e.look} inconnu`);
+        }
+        if (lv.entities.filter(e => e.type === 'exit').length !== 1) problems.push('il faut un seul portail');
+      }
       if (info !== TRAINING && !info.guardian) {
         // Diversité du parcours.
         if (!lv.route?.length) problems.push('parcours en tronçons non relevé (level.route)');
         else {
           const runs = [[]];
-          for (const r of lv.route) if (r.sig.startsWith('#')) runs.push([]); else runs.at(-1).push(r);
+          if (info.world === BONUS_WORLD) {
+            // Carte bonus : chaque étage a son parcours (`haut:`, `milieu:`, `bas:` devant l'épreuve), pris de gauche à droite.
+            const floors = new Map();
+            for (const r of [...lv.route].sort((a, b) => a.x - b.x)) {
+              const k = r.sig.split(':')[0];
+              if (!floors.has(k)) floors.set(k, []);
+              floors.get(k).push(r);
+            }
+            runs.splice(0, 1, ...floors.values());
+          } else for (const r of lv.route) if (r.sig.startsWith('#')) runs.push([]); else runs.at(-1).push(r);
           const all = runs.flat();
           const fam = sig => sig.split('/')[0];
           const at = r => `colonne ${(r.x / TILE).toFixed(0)}`;
@@ -138,7 +161,9 @@ try {
             else seen.set(r.sig, r);
             count.set(fam(r.sig), (count.get(fam(r.sig)) ?? 0) + 1);
           }
-          for (const [f, n] of count) if (n > FAMILY_MAX) problems.push(`tronçon ${f} posé ${n} fois (${FAMILY_MAX} au plus, sous des variantes différentes)`);
+          // Un étage bonus est au moins deux fois plus long qu'un niveau : deux fois plus de poses d'une même famille.
+          const famMax = info.world === BONUS_WORLD ? 2 * FAMILY_MAX : FAMILY_MAX;
+          for (const [f, n] of count) if (n > famMax) problems.push(`tronçon ${f} posé ${n} fois (${famMax} au plus, sous des variantes différentes)`);
           for (const run of runs) {
             for (let i = 1; i < run.length; i++) {
               const a = fam(run[i - 1].sig), b = fam(run[i].sig);
@@ -183,16 +208,22 @@ try {
       }
       if (info !== TRAINING) {
         const col = x => (x / TILE).toFixed(1);
-        const cps = lv.entities.filter(e => e.type === 'checkpoint').map(e => e.x).sort((a, b) => a - b);
-        const wardens = lv.entities.filter(e => e.type === 'warden').map(e => e.x);
-        const exit = lv.entities.find(e => e.type === 'exit')?.x;
-        const gap = info.everyChallenge ? EACH_GAP : MIN_GAP, exitGap = Math.min(EXIT_GAP, gap);
-        let last = lv.spawn.x;
-        for (const x of cps) {
-          const warden = wardens.some(w => w > x && w - x <= 15 * TILE);
-          if (!warden && x - last < gap * TILE) problems.push(`balise en colonne ${col(x)} à ${col(x - last)} cases de la précédente (${gap} au moins)`);
-          if (exit !== undefined && exit > x && exit - x < exitGap * TILE) problems.push(`balise en colonne ${col(x)} à ${col(exit - x)} cases du portail`);
-          last = x;
+        // Carte bonus : les balises de chaque étage, chacun depuis l'entrée ; le portail est à l'étage du milieu.
+        const floorOf = y => lv.floors ? lv.floors.reduce((best, f, k) => Math.abs(y - f) < Math.abs(y - lv.floors[best]) ? k : best, 0) : 0;
+        const exitDef = lv.entities.find(e => e.type === 'exit');
+        for (const floor of lv.floors ? [0, 1, 2] : [0]) {
+          const cps = lv.entities.filter(e => e.type === 'checkpoint' && floorOf(e.y) === floor).map(e => e.x).sort((a, b) => a - b);
+          const wardens = lv.entities.filter(e => e.type === 'warden').map(e => e.x);
+          const exit = exitDef && floorOf(exitDef.y) === floor ? exitDef.x : undefined;
+          const gap = info.everyChallenge ? EACH_GAP : MIN_GAP, exitGap = Math.min(EXIT_GAP, gap);
+          const where = lv.floors ? ` (étage ${['du haut', 'du milieu', 'du bas'][floor]})` : '';
+          let last = lv.spawn.x;
+          for (const x of cps) {
+            const warden = wardens.some(w => w > x && w - x <= 15 * TILE);
+            if (!warden && x - last < gap * TILE) problems.push(`balise en colonne ${col(x)}${where} à ${col(x - last)} cases de la précédente (${gap} au moins)`);
+            if (exit !== undefined && exit > x && exit - x < exitGap * TILE) problems.push(`balise en colonne ${col(x)}${where} à ${col(exit - x)} cases du portail`);
+            last = x;
+          }
         }
       }
     }

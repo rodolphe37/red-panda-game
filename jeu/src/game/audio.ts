@@ -2,7 +2,7 @@
 // par une balise <audio> branchée sur le même graphe, pour que le volume se règle aussi sur iOS.
 // Les fichiers viennent de `npm run audio` (tools/audio/build.mjs). Rien ne joue avant le premier geste du joueur.
 import { useSyncExternalStore } from 'react';
-import { LEVELS, levelInfo } from './level';
+import { BONUS_LEVELS, LEVELS, levelInfo } from './level';
 import { commands, hud } from './store';
 
 const base = `${import.meta.env.BASE_URL}assets/audio/`;
@@ -24,7 +24,9 @@ const SFX = {
 } as const;
 export type SfxId = keyof typeof SFX;
 
-const MUSIC = { menu: 0.5, w01: 0.5, w01_dusk: 0.5, w02: 0.5, w02_dusk: 0.5, w03: 0.5, w03_dusk: 0.5, w04: 0.5, w04_dusk: 0.5, w05: 0.5, w05_dusk: 0.5, w06: 0.5, w06_dusk: 0.5, w07: 0.5, w07_dusk: 0.5, w08: 0.5, w08_dusk: 0.5, w09: 0.5, w09_dusk: 0.5, w10: 0.5, w10_dusk: 0.5, boss: 0.55, boss2: 0.55, boss3: 0.55, boss8: 0.55, mini8: 0.55, boss9: 0.55, mini9: 0.55, boss10: 0.55, mini10: 0.55 } as const;
+const MUSIC = { menu: 0.5, w01: 0.5, w01_dusk: 0.5, w02: 0.5, w02_dusk: 0.5, w03: 0.5, w03_dusk: 0.5, w04: 0.5, w04_dusk: 0.5, w05: 0.5, w05_dusk: 0.5, w06: 0.5, w06_dusk: 0.5, w07: 0.5, w07_dusk: 0.5, w08: 0.5, w08_dusk: 0.5, w09: 0.5, w09_dusk: 0.5, w10: 0.5, w10_dusk: 0.5, boss: 0.55, boss2: 0.55, boss3: 0.55, boss8: 0.55, mini8: 0.55, boss9: 0.55, mini9: 0.55, boss10: 0.55, mini10: 0.55,
+  // Carte bonus : un morceau par niveau, choisi par le joueur le 15 déc. (`levelTrack`).
+  b01: 0.5, b02: 0.5, b03: 0.5, b04: 0.5, b05: 0.5, b06: 0.5, b07: 0.5, b08: 0.5, b09: 0.5, b10: 0.5 } as const;
 export type Track = keyof typeof MUSIC;
 
 // ── Réglages du joueur ──
@@ -186,6 +188,9 @@ export function setMusic(track: Track | null) {
 function levelTrack(id: string): Track {
   const info = levelInfo(id);
   const world = info?.world ?? 1;
+  // Carte bonus : chaque niveau a son morceau (bonus-01 → b01).
+  const bonus = /^bonus-(\d\d)$/.exec(id);
+  if (bonus) return `b${bonus[1]}` as Track;
   // La lagune a les siens : « Haven » pour Corallène, « Crux » pour le crabe-ermite géant.
   if (info?.guardian && world === 8) return (info.chapter ?? 1) >= 2 ? 'mini8' : 'boss8';
   // Les forges aussi : « Creative Destruction » pour Braséole, « Girl in the Moon » pour le golem de lave froide.
@@ -211,7 +216,7 @@ export function levelMusicUrl(id: string): string { return `${base}music/${level
 
 /** Adresses des musiques d'un monde (jour, crépuscule, gardiens) : l'écran de chargement de sa carte les fait venir. */
 export function worldMusicUrls(world: number): string[] {
-  const tracks = new Set(LEVELS.filter(l => l.world === world).map(l => levelTrack(l.id)));
+  const tracks = new Set([...LEVELS, ...BONUS_LEVELS].filter(l => l.world === world).map(l => levelTrack(l.id)));
   return [...tracks].map(t => `${base}music/${t}.m4a`);
 }
 

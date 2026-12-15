@@ -1,6 +1,8 @@
 // Planches à découper pour la tranche verticale W01 (phase 1).
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { BONUS_SHEETS, BONUS_IMAGES } from './config-bonus.mjs';
+import { BONUS_FOE_SHEETS } from './config-bonus-foes.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 export const REF_DIR = path.resolve(here, '../../../references');
@@ -1761,3 +1763,8 @@ IMAGES.push(
   room('room_relief', ['ST23_mobilier-piece-secrete_6_v3.png', 1264, 433, 343, 289], 220),
   { key: 'room_bg', src: RF + 'ST24_fond-piece-secrete_v3.png', height: 1080, jpg: true, pack: 'room', out: 'shared/room/bg' },
 );
+
+// Carte bonus (0.91.0, prompts-bonus.md, guide § 12.64) : décors des dix thèmes dans `config-bonus.mjs`, ennemis dans
+// `config-bonus-foes.mjs` (planches de references/08-bonus/, lot `bNN` de chaque niveau).
+SHEETS.push(...BONUS_SHEETS, ...BONUS_FOE_SHEETS);
+IMAGES.push(...BONUS_IMAGES);

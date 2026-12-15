@@ -1,6 +1,15 @@
 import { DOOR, EMPTY, SOLID, TILE, type EntityDef, type EntityType, type LevelData, type Lesson, type PlanStep, type Platform } from './types';
 
 /** Petit constructeur de niveau en code, en attendant l'éditeur LDtk (guide § 10.1). */
+/** Objets du décor des thèmes bonus (`bNN_item`, `config-bonus.mjs`) : planche et nombre de dessins. */
+const BONUS_ITEMS: Partial<Record<LevelData['theme'], { sheet: string; frames: number }>> = {
+  library: { sheet: 'b01_item', frames: 5 }, kitchen: { sheet: 'b02_item', frames: 1 }, toys: { sheet: 'b03_item', frames: 5 },
+  // Rapides : aucun objet (tous dessinés dans l'eau, `config-bonus.mjs`), mais ni arbre ni buisson des mondes non plus.
+  train: { sheet: 'b04_item', frames: 4 }, rapids: { sheet: '', frames: 0 }, market: { sheet: 'b06_item', frames: 5 },
+  tree: { sheet: 'b07_item', frames: 4 }, observatory: { sheet: 'b08_item', frames: 1 }, theatre: { sheet: 'b09_item', frames: 6 },
+  voyage: { sheet: 'b10_item', frames: 10 },
+};
+
 export class LevelBuilder {
   grid: Uint8Array;
   readonly platforms: Platform[] = [];
@@ -112,6 +121,17 @@ export class LevelBuilder {
       if (r < 0) continue;
       const y = r * TILE;
       const wide = this.surfaceRow(c - 1) === r && this.surfaceRow(c + 1) === r;
+      const bonus = BONUS_ITEMS[this.theme];
+      if (bonus) {
+        // Niveau bonus : les objets du thème (planche d'éléments Bnn-06, ou souvenirs du voyage), posés au sol un peu
+        // partout, derrière le panda ; ni arbre ni buisson des mondes.
+        if (bonus.frames && c >= nextLow && wide) {
+          const x = (c + 0.2 + rnd() * 0.6) * TILE;
+          if (free(x, 80)) this.add('decor', x, y, { sheet: bonus.sheet, frame: Math.floor(rnd() * bonus.frames), layer: 'back', scale: 0.9 + rnd() * 0.2, flip: rnd() < 0.5 });
+          nextLow = c + 5 + rnd() * 6;
+        }
+        continue;
+      }
       if (c >= nextTree && wide && free((c + 0.5) * TILE, 0)) {
         if (this.theme === 'caves') {
           this.decor('cv_pillar', [0, 1, 2, 2][Math.floor(rnd() * 4)], c + rnd(), y, { layer: 'far', scale: 0.8 + rnd() * 0.4, flip: rnd() < 0.5 });

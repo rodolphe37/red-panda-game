@@ -1,5 +1,6 @@
 // Contrat de niveau simplifié (guide § 10.6). Les collisions viennent des données, jamais du dessin.
 import type { PowerId } from '../save';
+import type { BonusFoe } from './bonus';
 
 export const TILE = 48;
 
@@ -88,6 +89,9 @@ export type EntityDef = {
   /** Plateforme mobile : 0 petite, 1 moyenne, 2 grande, 3 suspendue à des cordes, 4 nacelle. `h` (3 et 4) : poulie
    * ou câble `h` u au-dessus du départ ; `phase` (0 à 1) : avance dans l'aller-retour au départ. */
   kind?: number;
+  /** Plateforme mobile d'un niveau bonus (`bonus.ts`) : le monde dont vient son tronçon. Elle a la largeur de celle de
+   * ce monde, pour laquelle l'épreuve a été dessinée ; l'image du niveau est mise à cette largeur. */
+  origin?: Exclude<LevelData['theme'], 'arena' | BonusTheme>;
   /** Décor, panneau, indice, animal : planche et image. */
   sheet?: string;
   frame?: number;
@@ -117,7 +121,13 @@ export type EntityDef = {
   /** Objet à pouvoir (`game/powers.ts`) : lequel. `x`, `y` : centre de l'objet, qui flotte. Caché dans un bloc secret ou
    * fissuré, il n'apparaît (et ne se ramasse) qu'une fois le bloc ouvert. */
   power?: PowerId;
+  /** Carte bonus (`level/bonus.ts`) : l'allure de l'ennemi, un ennemi du thème (EN62 à EN79) qui garde le comportement
+   *  de son type (scarabée de cuivre, oiseau de papier, éclatillon). */
+  look?: BonusFoe;
 };
+
+/** Thèmes de la carte bonus (guide § 12.64). */
+export type BonusTheme = 'library' | 'kitchen' | 'toys' | 'train' | 'rapids' | 'market' | 'tree' | 'observatory' | 'theatre' | 'voyage';
 
 export type LevelData = {
   id: string;
@@ -129,7 +139,7 @@ export type LevelData = {
   entities: EntityDef[];
   spawn: { x: number; y: number };
   /** Monde : forêt, grottes de cristal, village perché, îles-nuages, marais lunaire ou dunes chantantes en parallaxe, ou arène du gardien. */
-  theme: 'forest' | 'caves' | 'village' | 'clouds' | 'marsh' | 'dunes' | 'peaks' | 'lagoon' | 'forge' | 'sanctuary' | 'arena';
+  theme: 'forest' | 'caves' | 'village' | 'clouds' | 'marsh' | 'dunes' | 'peaks' | 'lagoon' | 'forge' | 'sanctuary' | 'arena' | BonusTheme;
   /** Zones sombres derrière le décor : tunnels et grottes. */
   shades: { x: number; y: number; w: number; h: number }[];
   /** Pièce secrète (guide § 8.5), dans un niveau par monde. */
@@ -156,6 +166,10 @@ export type LevelData = {
    * parties faites main d'un niveau allongé y sont marquées `#` suivi de l'identifiant du niveau. Le jeu ne le lit jamais.
    */
   route?: { x: number; sig: string }[];
+  /** Carte bonus : un parcours du robot par étage (`plan` est celui du milieu). Le jeu ne le lit jamais. */
+  routes?: Record<'haut' | 'milieu' | 'bas', PlanStep[]>;
+  /** Carte bonus : hauteur (u) du dessus du sol de chaque étage, du haut vers le bas (caméra, fond du bas, contrôles). */
+  floors?: number[];
 };
 
 /**

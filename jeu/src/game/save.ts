@@ -1,6 +1,6 @@
 // Progression gardée dans le navigateur : niveaux terminés et meilleures distinctions.
 import { isHard, LIVES } from './difficulty';
-import { LEVELS } from './level';
+import { BONUS_LEVELS, LEVELS } from './level';
 import { hud } from './store';
 import { STAR_LOTUS } from './powers';
 import { tuning } from './tuning';
@@ -17,7 +17,11 @@ export type LevelSave = {
 /** Drapeaux « le joueur sait déjà faire ceci » : on ne lui explique plus. */
 const FLAGS = ['intro', 'glide', 'shell', 'vine', 'wind', 'spring', 'push', 'drop', 'prism', 'crusher', 'link', 'trained', 'crab', 'shade', 'top', 'slug', 'mole', 'jelly', 'hog', 'crow', 'squirrel', 'spider', 'puppet', 'beetle', 'paperbird', 'windbag', 'tilt', 'roncebulle', 'branchotin', 'eclatillon', 'medusa', 'plume', 'skyfish', 'whirl', 'gust', 'aurora', 'sheep', 'kite', 'louse', 'frog', 'moth', 'reed', 'angler', 'moon', 'mirror', 'dragonfly', 'turtle', 'scorpion', 'snake', 'cactus', 'jerboa', 'lizard', 'jar', 'echo', 'penguin', 'snowball', 'stoat', 'icicle', 'pup', 'flake', 'heat', 'slip', 'hermit', 'urchin', 'puffer', 'anemone', 'bubble', 'tide', 'gull', 'shrimp', 'lavasnail', 'soot', 'hammer', 'ant', 'cauldron', 'spark', 'ember', 'belt', 'vent', 'lantern', 'ashmoth', 'statue', 'shroud', 'glass', 'wisp', 'memory', 'pendulum',
   // Jeu fini : le passage au mode au-dessus a déjà été proposé depuis Facile, depuis Normal (`difficulty.ts`).
-  'upEasy', 'upNormal'] as const;
+  'upEasy', 'upNormal',
+  // Jeu fini : l'ouverture de la carte bonus a déjà été annoncée (écran de fin, `ui/Overlays.tsx`).
+  'bonusOpen',
+  // Carte bonus : ennemis des thèmes déjà passés deux fois (consigne en jeu).
+  'book', 'mouse', 'pea', 'teapot', 'dustsheep', 'spintop', 'suitcase', 'owl', 'salmon', 'kingfisher', 'umbrellafrog', 'raccoon', 'caterpillar', 'ladybug', 'meteor', 'planet', 'shadowcrow', 'shadowhog'] as const;
 type Flag = typeof FLAGS[number];
 /**
  * Toute la progression : niveaux, drapeaux des explications déjà données, dernier jour joué (pour le rappel du jour).
@@ -123,7 +127,12 @@ export function levelSave(id: string): LevelSave | undefined { return save.level
  */
 export function isUnlocked(id: string): boolean {
   const i = LEVELS.findIndex(l => l.id === id);
-  if (i < 0) return false;
+  if (i < 0) {
+    // Carte bonus : elle s'ouvre quand les 200 niveaux sont finis, puis un niveau après l'autre.
+    const b = BONUS_LEVELS.findIndex(l => l.id === id);
+    if (b < 0 || !(ALL_OPEN || gameFinished())) return false;
+    return ALL_OPEN || b === 0 || !!save.levels[id]?.done || !!save.levels[BONUS_LEVELS[b - 1].id]?.done;
+  }
   if (ALL_OPEN || i === 0 || save.levels[id]?.done) return true;
   return !!save.levels[LEVELS[i - 1].id]?.done;
 }
@@ -149,6 +158,14 @@ export function markModeUpOffered(from: 'easy' | 'normal') {
   const f = from === 'easy' ? 'upEasy' : 'upNormal';
   if (save[f]) return;
   save[f] = true;
+  write();
+}
+
+/** Jeu fini : l'ouverture de la carte bonus n'a pas encore été annoncée. Elle ne l'est qu'une fois. */
+export function bonusToAnnounce(): boolean { return gameFinished() && save.bonusOpen !== true; }
+export function markBonusAnnounced() {
+  if (save.bonusOpen) return;
+  save.bonusOpen = true;
   write();
 }
 
@@ -299,7 +316,9 @@ export type CaveFoe = 'roncebulle' | 'branchotin' | 'eclatillon' | 'crab' | 'sha
   | 'penguin' | 'snowball' | 'stoat' | 'icicle' | 'pup' | 'flake'
   | 'hermit' | 'urchin' | 'puffer' | 'anemone' | 'gull' | 'shrimp'
   | 'lavasnail' | 'soot' | 'hammer' | 'ant' | 'cauldron' | 'spark'
-  | 'lantern' | 'ashmoth' | 'statue' | 'shroud' | 'glass' | 'wisp';
+  | 'lantern' | 'ashmoth' | 'statue' | 'shroud' | 'glass' | 'wisp'
+  // Carte bonus (`level/bonus.ts`, `BonusFoe`).
+  | 'book' | 'mouse' | 'pea' | 'teapot' | 'dustsheep' | 'spintop' | 'suitcase' | 'owl' | 'salmon' | 'kingfisher' | 'umbrellafrog' | 'raccoon' | 'caterpillar' | 'ladybug' | 'meteor' | 'planet' | 'shadowcrow' | 'shadowhog';
 /** Le joueur en a déjà passé deux de cette espèce. */
 export function foeKnown(kind: CaveFoe): boolean { return save[kind] === true; }
 export function markFoeKnown(kind: CaveFoe) {

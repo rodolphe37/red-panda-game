@@ -5,6 +5,7 @@ import { isTraining, levelInfo, nextLevel, type LevelInfo } from '../level';
 import { levelMusicUrl, sfx } from '../audio';
 import { BREAKABLE, DOOR, EMPTY, SECRET, SOLID, TILE, type EntityDef, type LevelData, type Platform } from '../level/types';
 import { inOpenAir, openAirMap } from '../level/openAir';
+import type { BonusFoe } from '../level/bonus';
 import { overlaps, World } from '../physics';
 import { LOW_H, Player, type Vine, type Wind } from '../player';
 import type { CaveFoe } from '../save';
@@ -111,8 +112,13 @@ const Z = { far: -20, shade: -1, water: -0.5, ground: 0, decor: 0.5, grass: 1, p
  * Les planches de chaque monde sortent de la découpe aux mêmes tailles que celles de la forêt.
  */
 type ThemeArt = {
+  /** Panneau des carrefours (planche de 4 : droite, gauche, haut, bas), à la place de celui de la forêt (niveaux bonus). */
+  sign?: string;
   /** Plans du fond : image, vitesse de défilement, teinte. */
   layers: [string, number, number][];
+  /** Niveaux bonus : fond de l'étage du bas (Bnn-16), posé devant les plans du fond ; il paraît à mesure que la caméra
+   *  descend de l'étage du milieu à celui du bas (`floors` du niveau). */
+  deep?: string;
   /** Astre posé une fois, fixe à l'écran, entre le ciel et la couche suivante, en addition (la lune du marais : le ciel
    *  se répète sur un écran large, elle ne doit pas). Position en pixels de l'écran, image à sa taille. */
   moon?: { key: string; x: number; y: number };
@@ -154,7 +160,8 @@ type ThemeArt = {
    * du remplissage, qui ne finit plus en pierres tranchées. Absent : le contour sombre en dégradé (`edge`).
    */
   side?: [string, string];
-  plank: { mid: string; l?: [string, number, number]; r?: [string, number, number] };
+  /** `h` : hauteur du milieu (px du canevas), 54 par défaut. */
+  plank: { mid: string; l?: [string, number, number]; r?: [string, number, number]; h?: number };
   /** Contour sombre des parois, teinte des creux, teinte des décors lointains, teinte de la brume. */
   edge: string; shade: number; farTint: number; mist: number;
   /** Bloc fissuré : planche, image, taille du bloc dans la cellule (px), images des débris. */
@@ -252,6 +259,56 @@ type ThemeArt = {
   dusk?: { layers: number[]; farTint: number; mist: number; arena: number; motes: number[]; glow?: number };
 };
 type ThemeKey = Exclude<LevelData['theme'], 'arena'>;
+/**
+ * Décor d'un thème bonus (guide § 12.64), tiré de son kit (Bnn-01) et de ses fonds (Bnn-13, Bnn-16), découpés par
+ * `tools/slice-sprites/config-bonus.mjs`, qui mesure chaque pièce du kit (`KITS`). La bande du sol et ses deux bouts ont la
+ * hauteur commune des trois pièces ; le corps de la bande fait une tuile, son dessus plat est la ligne de marche (`lift`,
+ * u). Plateforme fine : la grande plateforme du kit, ses bouts calés sur son dessus plat (`plankY`, px). Plateformes
+ * mobiles : pièces 12, 7 et 9 du kit, repère du dessus plat (`oy`) et largeur du dessus (`w`, u). Les mécanismes (blocs,
+ * prismes, ponts, leviers) restent ceux du sanctuaire.
+ */
+const BONUS_KIT: Record<string, { topH: number; lift: number; capR: number; plankH: number; plankR: number; plankY: number; movers: MoverKind[];
+  edge: string; shade: number; mist: number }> = {
+  '01': { topH: 98, lift: 0.5, capR: -120, plankH: 62, plankR: -56, plankY: -2, edge: '70,38,18', shade: 0x4a2c18, mist: 0xf0d8b0,
+    movers: [{ sheet: 'b01_plat', frame: 0, oy: 0.048, w: 43, scale: 1 }, { sheet: 'b01_plat', frame: 1, oy: 0.054, w: 59, scale: 1 }, { sheet: 'b01_plat', frame: 2, oy: 0.054, w: 93, scale: 1 }] },
+  '02': { topH: 96, lift: 0.2, capR: -105, plankH: 54, plankR: -46, plankY: -2, edge: '90,60,30', shade: 0x5a3c22, mist: 0xf4e6c8,
+    movers: [{ sheet: 'b02_plat', frame: 0, oy: 0.068, w: 54, scale: 1 }, { sheet: 'b02_plat', frame: 1, oy: 0.068, w: 43, scale: 1 }, { sheet: 'b02_plat', frame: 2, oy: 0.068, w: 75, scale: 1 }] },
+  '03': { topH: 97, lift: 0.5, capR: -118, plankH: 54, plankR: -57, plankY: -1, edge: '40,50,90', shade: 0x3a3a6a, mist: 0xe8ecf8,
+    movers: [{ sheet: 'b03_plat', frame: 0, oy: 0.057, w: 45, scale: 1 }, { sheet: 'b03_plat', frame: 1, oy: 0.051, w: 28, scale: 1 }, { sheet: 'b03_plat', frame: 2, oy: 0.051, w: 91, scale: 1 }] },
+  '04': { topH: 98, lift: 0.3, capR: -128, plankH: 63, plankR: -58, plankY: -21, edge: '20,32,28', shade: 0x1c2a26, mist: 0xb8c4d8,
+    movers: [{ sheet: 'b04_plat', frame: 0, oy: 0.088, w: 40, scale: 1 }, { sheet: 'b04_plat', frame: 1, oy: 0.150, w: 65, scale: 1 }, { sheet: 'b04_plat', frame: 2, oy: 0.212, w: 95, scale: 1 }] },
+  '05': { topH: 107, lift: 5, capR: -154, plankH: 83, plankR: -84, plankY: -7, edge: '60,50,40', shade: 0x3c3428, mist: 0xe0f4f0,
+    movers: [{ sheet: 'b05_plat', frame: 0, oy: 0.053, w: 71, scale: 1 }, { sheet: 'b05_plat', frame: 1, oy: 0.060, w: 39, scale: 1 }, { sheet: 'b05_plat', frame: 2, oy: 0.100, w: 136, scale: 1 }] },
+  '06': { topH: 97, lift: 0.3, capR: -134, plankH: 79, plankR: -69, plankY: -15, edge: '50,30,20', shade: 0x3a2418, mist: 0xf0dcc0,
+    movers: [{ sheet: 'b06_plat', frame: 0, oy: 0.044, w: 59, scale: 1 }, { sheet: 'b06_plat', frame: 1, oy: 0.164, w: 37, scale: 1 }, { sheet: 'b06_plat', frame: 2, oy: 0.160, w: 119, scale: 1 }] },
+  '07': { topH: 125, lift: 8.2, capR: -177, plankH: 67, plankR: -86, plankY: -13, edge: '60,36,20', shade: 0x3c2414, mist: 0xe8f4d8,
+    movers: [{ sheet: 'b07_plat', frame: 0, oy: 0.153, w: 85, scale: 1 }, { sheet: 'b07_plat', frame: 1, oy: 0.067, w: 62, scale: 1 }, { sheet: 'b07_plat', frame: 2, oy: 0.141, w: 144, scale: 1 }] },
+  '08': { topH: 104, lift: 1.1, capR: -135, plankH: 62, plankR: -65, plankY: -29, edge: '50,56,70', shade: 0x343a4a, mist: 0xe0e8f4,
+    movers: [{ sheet: 'b08_plat', frame: 0, oy: 0.157, w: 42, scale: 1 }, { sheet: 'b08_plat', frame: 1, oy: 0.036, w: 65, scale: 1 }, { sheet: 'b08_plat', frame: 2, oy: 0.227, w: 110, scale: 1 }] },
+  '09': { topH: 98, lift: 0.3, capR: -137, plankH: 78, plankR: -71, plankY: -2, edge: '40,20,16', shade: 0x2a1612, mist: 0xe8dcc8,
+    movers: [{ sheet: 'b09_plat', frame: 0, oy: 0.052, w: 37, scale: 1 }, { sheet: 'b09_plat', frame: 1, oy: 0.047, w: 49, scale: 1 }, { sheet: 'b09_plat', frame: 2, oy: 0.041, w: 111, scale: 1 }] },
+  '10': { topH: 96, lift: 0.2, capR: -125, plankH: 60, plankR: -61, plankY: -24, edge: '90,76,50', shade: 0x5a4c34, mist: 0xfff4dc,
+    movers: [{ sheet: 'b10_plat', frame: 0, oy: 0.062, w: 38, scale: 1 }, { sheet: 'b10_plat', frame: 1, oy: 0.052, w: 43, scale: 1 }, { sheet: 'b10_plat', frame: 2, oy: 0.286, w: 106, scale: 1 }] },
+};
+function bonusArt(n: string): ThemeArt {
+  const k = BONUS_KIT[n], b = `b${n}_`;
+  return {
+    ...THEMES.sanctuary,
+    sign: b + 'sign',
+    layers: [[b + 'bg_far', 0.06, 0xffffff], [b + 'bg_mid', 0.3, 0xffffff]],
+    deep: b + 'bg_deep',
+    top: b + 'ground_top', topH: k.topH, lift: k.lift, fill: b + 'ground_fill',
+    capL: [b + 'ground_cap_l', 0], capR: [b + 'ground_cap_r', k.capR], capDirt: k.topH - 2, capInset: 30,
+    under: undefined, side: undefined,
+    plank: { mid: b + 'plank_mid', l: [b + 'plank_l', 0, k.plankY], r: [b + 'plank_r', k.plankR, k.plankY], h: k.plankH },
+    edge: k.edge, shade: k.shade, farTint: 0xffffff, mist: k.mist,
+    water: { top: 'water_top', body: 'water_body', back: 0x0e5c68 },
+    portal: { frame: 'bx_portal_frame', glow: 0xffe2a0, veil: { tint: 0xfff6e0, sx: 0.9, sy: 0.95, lift: 10 } },
+    movers: k.movers,
+    dusk: undefined,
+  };
+}
+
 const THEMES: Record<ThemeKey, ThemeArt> = {
   forest: {
     // Les plans du fond sont assombris et bleutés pour que l'action reste lisible devant (guide § 8.3).
@@ -540,6 +597,17 @@ const THEMES: Record<ThemeKey, ThemeArt> = {
     // Nuit (chapitre 2) : le ciel s'approfondit en bleu d'encre, les lanternes du lointain s'allument d'ambre.
     dusk: { layers: [0xb8b4e0, 0xa8a8d8, 0x9a9ccc, 0x8c90c0], farTint: 0x9a9cc8, mist: 0xc8c4ec, arena: 0xc8c4e8, motes: [0xffe2a0, 0xffd070, 0xfff4d0], glow: 0xffb040 },
   },
+  // Carte bonus : le décor de chaque thème (`bonusArt`), les mécanismes du sanctuaire.
+  get library(): ThemeArt { return bonusArt('01'); },
+  get kitchen(): ThemeArt { return bonusArt('02'); },
+  get toys(): ThemeArt { return bonusArt('03'); },
+  get train(): ThemeArt { return bonusArt('04'); },
+  get rapids(): ThemeArt { return bonusArt('05'); },
+  get market(): ThemeArt { return bonusArt('06'); },
+  get tree(): ThemeArt { return bonusArt('07'); },
+  get observatory(): ThemeArt { return bonusArt('08'); },
+  get theatre(): ThemeArt { return bonusArt('09'); },
+  get voyage(): ThemeArt { return bonusArt('10'); },
 };
 
 /** Planches posées au sol : position des pieds dans la cellule, et échelle d'affichage par défaut. */
@@ -573,6 +641,8 @@ const FOOT: Record<string, [number, number]> = {
   fo_big: [552 / 560, 0.62], fo_item: [316 / 320, 0.42], fo_arch: [304 / 310, 0.6], fo_fg: [0.5, 1],
   // Sanctuaire des lanternes perdues.
   sa_big: [552 / 560, 0.62], sa_item: [316 / 320, 0.42], sa_arch: [304 / 310, 0.6], sa_fg: [0.5, 1],
+  // Éléments des thèmes bonus : déjà à l'échelle de leur kit (`config-bonus.mjs`), posés par leurs pieds.
+  ...Object.fromEntries(['01', '02', '03', '04', '06', '07', '08', '09', '10'].map(n => [`b${n}_item`, [392 / 400, 1] as [number, number]])),
 };
 /** Pointes dangereuses : boîte de contact (u), plus petite que le dessin pour rester juste. */
 const SPIKE_W = 30, SPIKE_H = 34;
@@ -662,6 +732,8 @@ type Species = 'medusa' | 'plume' | 'skyfish' | 'whirl' | 'sheep' | 'kite' | 'lo
   | 'lantern' | 'ashmoth' | 'statue' | 'shroud' | 'glass' | 'wisp';
 type Enemy = {
   species?: Species;
+  /** Carte bonus : l'allure d'un ennemi du thème (EN62 à EN79, `def.look`), sur le comportement de son `kind`. */
+  look?: BonusFoe;
   kind: 'roncebulle' | 'branchotin' | 'eclatillon' | 'snail' | 'crab' | 'shade' | 'top' | 'slug' | 'mole' | 'hog' | 'crow' | 'squirrel' | 'spider' | 'puppet' | 'beetle' | 'paperbird' | 'windbag'; def: EntityDef; sprite: Phaser.GameObjects.Sprite;
   x: number; prevX: number; dir: number;
   /** Éclatillon : hauteur du bond au-dessus du sol (u), et la même au pas précédent. Luciole d'ombre : hauteur de vol. */
@@ -683,16 +755,31 @@ type Enemy = {
 /** Demi-largeur de la boîte de contact de chaque ennemi (u) : un carré posé sur sa ligne de sol, ou de vol. */
 const FOE_HALF: Record<Enemy['kind'], number> = { roncebulle: 17, snail: 16, branchotin: 15, eclatillon: 15, crab: 17, shade: 14, top: 15, slug: 14, mole: 17, hog: 16, crow: 14, squirrel: 15, spider: 17, puppet: 16, beetle: 16, paperbird: 14, windbag: 16 };
 /** Ennemis dont la consigne est écrite tant que le joueur n'en a pas passé deux (tous sauf l'escargot, qui a la sienne). */
-const HINTED_FOES = ['roncebulle', 'branchotin', 'eclatillon', 'crab', 'shade', 'top', 'slug', 'mole', 'hog', 'crow', 'squirrel', 'spider', 'puppet', 'beetle', 'paperbird', 'windbag', 'medusa', 'plume', 'skyfish', 'whirl', 'sheep', 'kite', 'frog', 'moth', 'reed', 'angler', 'dragonfly', 'scorpion', 'snake', 'cactus', 'jerboa', 'lizard', 'jar', 'penguin', 'snowball', 'stoat', 'icicle', 'pup', 'flake', 'urchin', 'puffer', 'anemone', 'gull', 'shrimp', 'soot', 'hammer', 'ant', 'cauldron', 'spark', 'lantern', 'ashmoth', 'statue', 'shroud', 'glass', 'wisp'] as const;
+const HINTED_FOES = ['roncebulle', 'branchotin', 'eclatillon', 'crab', 'shade', 'top', 'slug', 'mole', 'hog', 'crow', 'squirrel', 'spider', 'puppet', 'beetle', 'paperbird', 'windbag', 'medusa', 'plume', 'skyfish', 'whirl', 'sheep', 'kite', 'frog', 'moth', 'reed', 'angler', 'dragonfly', 'scorpion', 'snake', 'cactus', 'jerboa', 'lizard', 'jar', 'penguin', 'snowball', 'stoat', 'icicle', 'pup', 'flake', 'urchin', 'puffer', 'anemone', 'gull', 'shrimp', 'soot', 'hammer', 'ant', 'cauldron', 'spark', 'lantern', 'ashmoth', 'statue', 'shroud', 'glass', 'wisp',
+  // Carte bonus : les ennemis des thèmes, sous leur nom (`look`).
+  'book', 'mouse', 'pea', 'teapot', 'dustsheep', 'spintop', 'suitcase', 'owl', 'salmon', 'kingfisher', 'umbrellafrog', 'raccoon', 'caterpillar', 'ladybug', 'meteor', 'planet', 'shadowcrow', 'shadowhog'] as const;
 /** Planches des ennemis dont le nom de planche n'est pas celui de l'espèce. */
 const FOE_SHEET: Partial<Record<Enemy['kind'], string>> = { puppet: 'poupon', eclatillon: 'eclat' };
 const isHintedFoe = (k: string): k is CaveFoe => (HINTED_FOES as readonly string[]).includes(k);
 /** L'espèce d'un ennemi : son nom dans le carnet, la sauvegarde et les consignes. */
-const foeId = (e: Enemy) => e.species ?? e.kind;
+const foeId = (e: Enemy) => e.look ?? e.species ?? e.kind;
+/**
+ * Carte bonus : marionnettes d'ombre tenues par une tige sous le corps (`config-bonus-foes.mjs`). `foot` : bas du corps
+ * dans la case (px), à la place du bas de l'image comme repère des pieds ; la tige pend dessous. Ce qui en passerait sous
+ * le sol est caché, comme la tige qui traverse la scène d'un théâtre d'ombres.
+ */
+const LOOK_ROD: Partial<Record<BonusFoe, { foot: number }>> = { shadowhog: { foot: 144 }, shadowcrow: { foot: 164 } };
+/** Marionnette d'ombre : coupe l'image au niveau du sol (`hop` u sous le bas de son corps). `scale` : son échelle. */
+function hideRod(e: Enemy, scale: number) {
+  const rod = e.look && LOOK_ROD[e.look];
+  if (!rod) return;
+  const f = e.sprite.frame;
+  e.sprite.setCrop(0, 0, f.width, Math.min(f.height, rod.foot + 1 + (e.hop * RS) / scale));
+}
 /** Difficile : le plus gros ennemi de chaque monde, dont le coup retire deux pétales (bestiaire, `game/bestiary.ts`). */
 const HEAVY_FOES = new Set(['hog', 'crab', 'puppet', 'kite', 'turtle', 'scorpion', 'snowball', 'puffer', 'ant', 'statue']);
 /** Clé d'une planche ou d'une animation de l'ennemi : `crab_move`, ou `whirl_move` pour le tourbillon de coton. */
-const fk = (e: Enemy, part: string) => (e.species ?? FOE_SHEET[e.kind] ?? e.kind) + '_' + part;
+const fk = (e: Enemy, part: string) => (e.look ?? e.species ?? FOE_SHEET[e.kind] ?? e.kind) + '_' + part;
 const STEPS = ['step1', 'step2', 'step3'] as const;
 type Block = { col: number; row: number; sprite: Phaser.GameObjects.Image; debris?: [string, number[]] };
 /** Objet à pouvoir posé dans le niveau (`game/powers.ts`) ; `glow` : halo qui palpite derrière lui. */
@@ -960,6 +1047,8 @@ export class LevelScene extends Phaser.Scene {
   private sparks!: Phaser.GameObjects.Particles.ParticleEmitter;
   private confetti!: Phaser.GameObjects.Particles.ParticleEmitter;
   private parallax: { sprite: Phaser.GameObjects.TileSprite; factor: number }[] = [];
+  /** Niveau bonus : fond de l'étage du bas (`ThemeArt.deep`) et hauteurs de la caméra où il commence et finit de paraître. */
+  private deep: { sprite: Phaser.GameObjects.TileSprite; from: number; to: number } | null = null;
   private mist: Phaser.GameObjects.TileSprite | null = null;
   /** Lueur du couchant (crépuscule des dunes et de la lagune) : elle s'élargit avec l'écran, comme les plans du décor. */
   private duskGlow: Phaser.GameObjects.Image | null = null;
@@ -1152,7 +1241,7 @@ export class LevelScene extends Phaser.Scene {
     if (this.level.room && powerFound(this.level.room.power)) this.level = closeRoom(this.level);
     this.world = new World(this.level);
     this.room = null; this.bellGap = 0;
-    this.parallax = []; this.duskGlow = null; this.fireflies = []; this.fragments = []; this.checkpoints = []; this.pulled.clear(); this.openAir = null; this.powerItems = []; this.hintQueue = [];
+    this.parallax = []; this.deep = null; this.duskGlow = null; this.fireflies = []; this.fragments = []; this.checkpoints = []; this.pulled.clear(); this.openAir = null; this.powerItems = []; this.hintQueue = [];
     this.hard = isHard() && !isTraining(this.levelId); this.foeSpeed = this.hard ? HARD_SPEED : 1; this.heavyHit = false;
     this.uses.clear(); this.powerHeld.clear(); this.usedUp = [];
     this.flowers = []; this.enemies = []; this.blocks = []; this.grassUnder.clear(); this.exit = null;
@@ -1362,6 +1451,15 @@ export class LevelScene extends Phaser.Scene {
       const sprite = this.add.tileSprite(0, 0, VIEW_W * RS, VIEW_H * RS, key).setOrigin(0).setScrollFactor(0).setDepth(-100 + i).setTint(dusk?.layers[i] ?? tint);
       this.parallax.push({ sprite, factor });
     });
+    const floors = this.level.floors;
+    if (art.deep && floors && floors.length >= 3) {
+      // Fond de l'étage du bas : caché tant que la caméra suit l'étage du milieu, entier quand elle suit celui du bas
+      // (le panda est aux deux tiers de l'écran, comme le veut la caméra).
+      const sprite = this.add.tileSprite(0, 0, VIEW_W * RS, VIEW_H * RS, art.deep).setOrigin(0).setScrollFactor(0)
+        .setDepth(-100 + art.layers.length).setAlpha(0);
+      this.parallax.push({ sprite, factor: 0.3 });
+      this.deep = { sprite, from: floors[1] - this.viewH * 0.68, to: floors[2] - this.viewH * 0.68 };
+    }
     if (dusk?.glow !== undefined) {
       // Lueur du couchant : nulle en haut du ciel, la plus forte vers l'horizon (aux deux tiers de l'écran), derrière les
       // plans du décor (entre le ciel et le premier plan).
@@ -1581,7 +1679,7 @@ export class LevelScene extends Phaser.Scene {
     for (const p of this.level.platforms) {
       if (p.style === 'none') continue;
       const x = p.x * RS, y = (p.y - 5) * RS, w = p.w * RS;
-      this.add.tileSprite(x, y, w, 54, art.plank.mid).setOrigin(0).setDepth(3);
+      this.add.tileSprite(x, y, w, art.plank.h ?? 54, art.plank.mid).setOrigin(0).setDepth(3);
       const { l, r: right } = art.plank;
       if (l) this.add.image(x + l[1], y + l[2], l[0]).setOrigin(0).setDepth(4);
       if (right) this.add.image(x + w + right[1], y + right[2], right[0]).setOrigin(0).setDepth(4);
@@ -1784,10 +1882,12 @@ export class LevelScene extends Phaser.Scene {
           // Grenouille de nacre, gerboise-ressort, crevette sauteuse : le comportement de l'éclatillon (elle se ramasse,
           // puis bondit en arc vers le panda). La gerboise a une case 1,5 fois plus grande, au même repère des pieds.
           // Le chaudron sautillant des forges aussi.
-          const species = def.type === 'frog' || def.type === 'jerboa' || def.type === 'shrimp' || def.type === 'cauldron' || def.type === 'statue' ? def.type : undefined, key = (species ?? 'eclat') + '_idle';
+          // Carte bonus : le sauteur du thème (`look`), dans la case de l'éclatillon.
+          const species = def.type === 'frog' || def.type === 'jerboa' || def.type === 'shrimp' || def.type === 'cauldron' || def.type === 'statue' ? def.type : undefined, look = def.look;
+          const key = (look ?? species ?? 'eclat') + '_idle';
           const sprite = this.add.sprite(x, y, key, 0).setOrigin(0.5, 170 / 176).setScale(ECLAT_SCALE).setDepth(Z.enemy);
           sprite.play({ key, startFrame: Math.floor(Math.random() * 4) });
-          this.enemies.push({ kind: 'eclatillon', species, def, sprite, x: def.x, prevX: def.x, dir: -1, mode: 'move', timer: 0, warned: false, cool: 0, hop: 0, prevHop: 0 });
+          this.enemies.push({ kind: 'eclatillon', species, look, def, sprite, x: def.x, prevX: def.x, dir: -1, mode: 'move', timer: 0, warned: false, cool: 0, hop: 0, prevHop: 0 });
           break;
         }
         case 'whirl':
@@ -1944,14 +2044,18 @@ export class LevelScene extends Phaser.Scene {
           // lézard-mirage, translucide, dans une case 1,5 fois plus grande au même repère des pieds.
           // Le phoque de givre des cimes aussi, dans la case du lézard.
           // La fourmi de cuivre des forges aussi, dans la case du phoque.
-          const species = def.type === 'reed' || def.type === 'lizard' || def.type === 'pup' || def.type === 'ant' || def.type === 'lantern' ? def.type : undefined, sp = species ?? 'beetle';
-          const sprite = this.add.sprite(x, y, sp + '_move', 0).setOrigin(0.5, species === 'reed' ? 204 / 210 : 144 / 150).setScale(FOE_SCALE).setDepth(Z.enemy);
+          // Carte bonus : le marcheur du thème (`look`), dans la case du scarabée ; sa marche se joue sur ses quatre images
+          // d'attente (pas de planche de marche), et la marionnette d'ombre a son repère au bas du corps, pas de sa tige.
+          const species = def.type === 'reed' || def.type === 'lizard' || def.type === 'pup' || def.type === 'ant' || def.type === 'lantern' ? def.type : undefined, look = def.look;
+          const sp = look ?? species ?? 'beetle', rod = look && LOOK_ROD[look];
+          const sprite = this.add.sprite(x, y, sp + (look ? '_idle' : '_move'), 0).setScale(FOE_SCALE).setDepth(Z.enemy);
+          sprite.setOrigin(0.5, rod ? rod.foot / sprite.frame.height : species === 'reed' ? 204 / 210 : 144 / 150);
           if (species === 'lizard') {
             sprite.setAlpha(LIZARD_ALPHA);
             this.tweens.add({ targets: sprite, alpha: LIZARD_SHIMMER, duration: 900, yoyo: true, repeat: -1, ease: 'Sine.easeInOut', delay: (def.x % 7) * 120 });
           }
-          sprite.play({ key: sp + '_walk', startFrame: Math.floor(def.x / 7) % 6 });
-          this.enemies.push({ kind: 'beetle', species, def, sprite, x: def.x, prevX: def.x, dir: def.flip ? 1 : -1, mode: 'move', timer: 0, warned: false, cool: 0, hop: 0, prevHop: 0 });
+          sprite.play({ key: sp + '_walk', startFrame: Math.floor(def.x / 7) % (look ? 4 : 6) });
+          this.enemies.push({ kind: 'beetle', species, look, def, sprite, x: def.x, prevX: def.x, dir: def.flip ? 1 : -1, mode: 'move', timer: 0, warned: false, cool: 0, hop: 0, prevHop: 0 });
           break;
         }
         case 'skyfish':
@@ -1961,10 +2065,13 @@ export class LevelScene extends Phaser.Scene {
           // Oiseau de papier : il part d'un bout de son vol (`maxX`, ou `minX` avec `flip`), en battant des ailes sur place.
           const minX = def.minX ?? def.x - 160, maxX = def.maxX ?? def.x + 160, at = def.flip ? minX : maxX;
           // L'étincelle errante des forges aussi, et la lueur égarée du sanctuaire.
-          const species = def.type === 'skyfish' || def.type === 'spark' || def.type === 'wisp' ? def.type : undefined, sp = species ?? 'paperbird';
-          const sprite = this.add.sprite(at * RS, (def.y - PB_FLY) * RS, sp + '_move', 0).setOrigin(0.5, 164 / 170).setScale(FOE_SCALE).setDepth(Z.enemy);
-          sprite.play({ key: sp + '_fly', startFrame: Math.floor(def.x / 11) % 6 });
-          this.enemies.push({ kind: 'paperbird', species, def, sprite, x: at, prevX: at, dir: def.flip ? 1 : -1, mode: 'rest', timer: PB_TURN, warned: false, cool: 0, hop: PB_FLY, prevHop: PB_FLY });
+          // Carte bonus : le volant du thème (`look`), dans la case de l'oiseau ; son vol se joue sur ses images d'attente.
+          const species = def.type === 'skyfish' || def.type === 'spark' || def.type === 'wisp' ? def.type : undefined, look = def.look;
+          const sp = look ?? species ?? 'paperbird', rod = look && LOOK_ROD[look];
+          const sprite = this.add.sprite(at * RS, (def.y - PB_FLY) * RS, sp + (look ? '_idle' : '_move'), 0).setScale(FOE_SCALE).setDepth(Z.enemy);
+          sprite.setOrigin(0.5, rod ? rod.foot / sprite.frame.height : 164 / 170);
+          sprite.play({ key: sp + '_fly', startFrame: Math.floor(def.x / 11) % (look ? 4 : 6) });
+          this.enemies.push({ kind: 'paperbird', species, look, def, sprite, x: at, prevX: at, dir: def.flip ? 1 : -1, mode: 'rest', timer: PB_TURN, warned: false, cool: 0, hop: PB_FLY, prevHop: PB_FLY });
           break;
         }
         case 'plume':
@@ -2045,14 +2152,17 @@ export class LevelScene extends Phaser.Scene {
         case 'mover': {
           const own = def.kind === 3 ? this.art.hang : def.kind === 4 ? this.art.nacelle : def.kind === 5 ? CART : undefined;
           const k = own ?? ((def.kind !== 3 && this.art.movers?.[def.kind ?? 1]) || MOVER_KINDS[Math.min(def.kind ?? 1, 3)]);
-          const sprite = this.add.image(x, y, k.sheet, k.frame).setOrigin(0.5, k.oy).setScale(k.scale).setDepth(Z.plank);
-          const plat: Platform = { x: def.x - k.w / 2, y: def.y, w: k.w, style: 'none' };
+          // Niveau bonus : la largeur de la plateforme de son monde d'origine (`origin`), l'image mise à cette largeur.
+          const from = own || !def.origin ? undefined : (THEMES[def.origin].movers?.[def.kind ?? 1] ?? MOVER_KINDS[Math.min(def.kind ?? 1, 3)]);
+          const kw = from?.w ?? k.w;
+          const sprite = this.add.image(x, y, k.sheet, k.frame).setOrigin(0.5, k.oy).setScale(k.scale * kw / k.w).setDepth(Z.plank);
+          const plat: Platform = { x: def.x - kw / 2, y: def.y, w: kw, style: 'none' };
           this.world.platforms.push(plat);
           // `phase` (0 à 1) : où en est la plateforme de son aller-retour au départ (horloges réglées en décalé).
           const t0 = (def.phase ?? 0) * (def.period ?? 5), k0 = 0.5 - 0.5 * Math.cos((def.phase ?? 0) * Math.PI * 2);
           const x0 = def.x + (def.dx ?? 0) * k0, y0 = def.y + (def.dy ?? 0) * k0;
-          if (y0 !== def.y || x0 !== def.x) { sprite.setPosition(x0 * RS, y0 * RS); plat.x = x0 - k.w / 2; plat.y = y0; }
-          const m: Mover = { def, plat, sprite, ropes: [], w: k.w, t: t0, x: x0, y: y0, prevX: x0, prevY: y0, asleep: false };
+          if (y0 !== def.y || x0 !== def.x) { sprite.setPosition(x0 * RS, y0 * RS); plat.x = x0 - kw / 2; plat.y = y0; }
+          const m: Mover = { def, plat, sprite, ropes: [], w: kw, t: t0, x: x0, y: y0, prevX: x0, prevY: y0, asleep: false };
           const hanging = def.kind === 3 || def.kind === 4;
           if (def.kind === 5) {
             // Chariot (P11) : il roule sur un rail tracé par le jeu, d'un bout à l'autre de son trajet, et un peu au-delà.
@@ -2317,8 +2427,9 @@ export class LevelScene extends Phaser.Scene {
         }
         case 'sign':
         case 'decor': {
-          const sheet = def.type === 'sign' ? 'sign' : def.sheet ?? 'veg';
-          const [oy, sc] = FOOT[sheet] ?? [1, 1];
+          // Panneau : celui du thème (niveaux bonus) s'il en a un, même ancrage et même échelle que celui de la forêt.
+          const sheet = def.type === 'sign' ? this.art.sign ?? 'sign' : def.sheet ?? 'veg';
+          const [oy, sc] = FOOT[def.type === 'sign' ? 'sign' : sheet] ?? [1, 1];
           const img = this.add.image(x, y + 5, sheet, def.frame ?? 0).setOrigin(0.5, oy).setScale(sc * (def.scale ?? 1)).setFlipX(!!def.flip);
           if (def.layer === 'far') img.setDepth(Z.far).setTint(this.farTint);
           else img.setDepth(def.layer === 'front' ? Z.front : Z.decor);
@@ -2503,9 +2614,10 @@ export class LevelScene extends Phaser.Scene {
     this.chainTimer -= dt;
     if (this.pendingRespawn > 0 || this.finished) { this.stepEnemies(dt * this.foeSpeed); this.fight?.step(dt); for (const w of this.wardens) w.step(dt); return; }
 
-    // Eau : y tomber renvoie à la dernière balise, comme une chute.
+    // Eau : y tomber renvoie à la dernière balise, comme une chute. Un bassin a un fond (`h`) : sur la carte bonus, l'étage
+    // d'en dessous passe sous lui. Ailleurs, l'eau descend jusqu'en bas du niveau.
     for (const w of this.waters) {
-      if (p.bottom > w.def.y + 16 && p.x + p.w > w.def.x && p.x < w.def.x + (w.def.w ?? 0)) {
+      if (p.bottom > w.def.y + 16 && p.y < w.def.y + (w.def.h ?? Infinity) && p.x + p.w > w.def.x && p.x < w.def.x + (w.def.w ?? 0)) {
         this.puff(p.centerX, w.def.y, 10);
         // Forges : de la lave, pas de l'eau.
         this.onFell(this.art.lava ? 'fall' : 'splash');
@@ -2769,6 +2881,8 @@ export class LevelScene extends Phaser.Scene {
       // Forêt et entrée des grottes : les premiers ennemis du jeu, expliqués comme les autres.
       // Cloporte-tonnelet : sa consigne est celle du rebond (`shellHint`, plus haut), comme pour l'escargot.
       if (isShellSpecies(e.species)) continue;
+      // Carte bonus : la consigne de l'ennemi du thème (carnet), pas celle de l'ennemi dont il a le comportement.
+      if (e.look) { if (!foeKnown(e.look)) foeHint = foeTip(e.look); continue; }
       if (e.species) {
         // Îles-nuages et marais : la consigne de l'espèce, pas celle de l'ennemi dont elle a le comportement.
         if (!foeKnown(e.species)) foeHint = this.skyFoeHint(e);
@@ -5062,6 +5176,7 @@ export class LevelScene extends Phaser.Scene {
         if (e.mode !== 'shelter') e.sprite.setFlipX(e.dir < 0);
         if (e.mode === 'warn') e.sprite.setTint(Math.sin(t * 24) > 0 ? 0xffffff : 0xffc890);
         else if (e.mode !== 'shelter') e.sprite.clearTint();
+        hideRod(e, BT_SCALE);
       } else if (e.kind === 'paperbird') {
         // Dessiné tourné vers la droite. Il flotte un peu en vol ; avant de repartir, il bat des ailes plus vite.
         e.sprite.setScale(FOE_SCALE);
@@ -5072,6 +5187,7 @@ export class LevelScene extends Phaser.Scene {
         }
         if (e.mode === 'rest' && e.timer <= PB_WARN) e.sprite.setTint(Math.sin(t * 24) > 0 ? 0xffffff : 0xffc890);
         else if (e.mode !== 'shelter') e.sprite.clearTint();
+        hideRod(e, FOE_SCALE);
       } else if (e.kind === 'branchotin') {
         // Tremblement pendant l'avertissement, tassé quand il est apaisé.
         e.sprite.setFlipX(e.dir < 0).setScale(0.56, e.mode === 'shelter' ? 0.48 : 0.56);
@@ -5450,6 +5566,7 @@ export class LevelScene extends Phaser.Scene {
     // Fond en parallaxe : suit la position arrondie de la caméra, comme le sol, pour ne pas glisser contre lui.
     const shownX = sx / RS + (this.screenW - this.viewW) / 2;
     for (const l of this.parallax) l.sprite.tilePositionX = shownX * RS * l.factor;
+    if (this.deep) this.deep.sprite.setAlpha(Phaser.Math.Clamp((this.camY - this.deep.from) / (this.deep.to - this.deep.from), 0, 1));
   }
 
   private drawDebug() {

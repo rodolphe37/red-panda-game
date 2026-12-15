@@ -1,6 +1,6 @@
 import * as Phaser from 'phaser';
 import type { Manifest } from '../assets';
-import { TRAINING_ID, LEVELS } from '../level';
+import { TRAINING_ID, LEVELS, isBonus } from '../level';
 import { isUnlocked } from '../save';
 import { commands, hud } from '../store';
 import { ensureAnims } from './anims';
@@ -58,7 +58,7 @@ export class BootScene extends Phaser.Scene {
     // En développement : « ?niveau=w01-02 » ouvre directement un niveau.
     if (import.meta.env.DEV) {
       const id = new URLSearchParams(location.search).get('niveau');
-      if (id && (LEVELS.some(l => l.id === id) || id === TRAINING_ID)) { hud.set({ levelId: id }); commands.send('start'); }
+      if (id && (LEVELS.some(l => l.id === id) || isBonus(id) || id === TRAINING_ID)) { hud.set({ levelId: id }); commands.send('start'); }
     }
   }
 }

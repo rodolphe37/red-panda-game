@@ -370,7 +370,7 @@ function AboutTab() {
           <p>Music by Sara Garrard — https://sonatina.itch.io</p>
           <p>Music: Sunset Evening by MakiRose — https://makirose.itch.io/sunset-evening</p>
           <p>Music: Nostalgic Music Box by megumi-ryu (itch.io)</p>
-          <p>Music: “Endless Blue”, “Facticity”, “Haven”, “Crux”, “Hedgehog’s Dilemma”, “The Other Side”, “Creative Destruction”, “Girl in the Moon”, “Dilemma”, “Despair”, “Nonexistent” and “Morning Bell” by Nihilore — https://nihilore.com<br />Licensed under Creative Commons Attribution 4.0 International</p>
+          <p>Music: “Endless Blue”, “Facticity”, “Haven”, “Crux”, “Hedgehog’s Dilemma”, “The Other Side”, “Creative Destruction”, “Girl in the Moon”, “Dilemma”, “Despair”, “Nonexistent”, “Morning Bell”, “Authenticity”, “Laissez-faire”, “Tangled”, “A Different World By Night”, “The Water and the Well”, “Bush Week”, “Shapes Within the Jade”, “Aletheia”, “Whispers Invoke Paranoia” and “Hope For Change” by Nihilore — https://nihilore.com<br />Licensed under Creative Commons Attribution 4.0 International</p>
           <p>Menu Music Loops by SamWritesMusic</p>
           <p>Guardian themes rendered with the TimGM6mb soundfont by Tim Brechbill</p>
           <p><b>Effets sonores</b></p>

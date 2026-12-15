@@ -4631,6 +4631,560 @@
       "pack": "cp",
       "fps": 10,
       "loop": false
+    },
+    "b01_sign": {
+      "file": "assets/bonus/b01/sign.webp",
+      "frameWidth": 216,
+      "frameHeight": 200,
+      "frames": 4,
+      "pack": "b01"
+    },
+    "b02_sign": {
+      "file": "assets/bonus/b02/sign.webp",
+      "frameWidth": 216,
+      "frameHeight": 200,
+      "frames": 4,
+      "pack": "b02"
+    },
+    "b03_sign": {
+      "file": "assets/bonus/b03/sign.webp",
+      "frameWidth": 216,
+      "frameHeight": 200,
+      "frames": 4,
+      "pack": "b03"
+    },
+    "b04_sign": {
+      "file": "assets/bonus/b04/sign.webp",
+      "frameWidth": 216,
+      "frameHeight": 200,
+      "frames": 4,
+      "pack": "b04"
+    },
+    "b05_sign": {
+      "file": "assets/bonus/b05/sign.webp",
+      "frameWidth": 216,
+      "frameHeight": 200,
+      "frames": 4,
+      "pack": "b05"
+    },
+    "b06_sign": {
+      "file": "assets/bonus/b06/sign.webp",
+      "frameWidth": 216,
+      "frameHeight": 200,
+      "frames": 4,
+      "pack": "b06"
+    },
+    "b07_sign": {
+      "file": "assets/bonus/b07/sign.webp",
+      "frameWidth": 216,
+      "frameHeight": 200,
+      "frames": 4,
+      "pack": "b07"
+    },
+    "b08_sign": {
+      "file": "assets/bonus/b08/sign.webp",
+      "frameWidth": 216,
+      "frameHeight": 200,
+      "frames": 4,
+      "pack": "b08"
+    },
+    "b09_sign": {
+      "file": "assets/bonus/b09/sign.webp",
+      "frameWidth": 216,
+      "frameHeight": 200,
+      "frames": 4,
+      "pack": "b09"
+    },
+    "b10_sign": {
+      "file": "assets/bonus/b10/sign.webp",
+      "frameWidth": 216,
+      "frameHeight": 200,
+      "frames": 4,
+      "pack": "b10"
+    },
+    "b01_plat": {
+      "file": "assets/bonus/b01/plat.webp",
+      "frameWidth": 211,
+      "frameHeight": 95,
+      "frames": 3,
+      "pack": "b01"
+    },
+    "b02_plat": {
+      "file": "assets/bonus/b02/plat.webp",
+      "frameWidth": 176,
+      "frameHeight": 72,
+      "frames": 3,
+      "pack": "b02"
+    },
+    "b03_plat": {
+      "file": "assets/bonus/b03/plat.webp",
+      "frameWidth": 215,
+      "frameHeight": 87,
+      "frames": 3,
+      "pack": "b03"
+    },
+    "b04_plat": {
+      "file": "assets/bonus/b04/plat.webp",
+      "frameWidth": 218,
+      "frameHeight": 114,
+      "frames": 3,
+      "pack": "b04"
+    },
+    "b05_plat": {
+      "file": "assets/bonus/b05/plat.webp",
+      "frameWidth": 313,
+      "frameHeight": 100,
+      "frames": 3,
+      "pack": "b05"
+    },
+    "b06_plat": {
+      "file": "assets/bonus/b06/plat.webp",
+      "frameWidth": 260,
+      "frameHeight": 115,
+      "frames": 3,
+      "pack": "b06"
+    },
+    "b07_plat": {
+      "file": "assets/bonus/b07/plat.webp",
+      "frameWidth": 320,
+      "frameHeight": 111,
+      "frames": 3,
+      "pack": "b07"
+    },
+    "b08_plat": {
+      "file": "assets/bonus/b08/plat.webp",
+      "frameWidth": 246,
+      "frameHeight": 140,
+      "frames": 3,
+      "pack": "b08"
+    },
+    "b09_plat": {
+      "file": "assets/bonus/b09/plat.webp",
+      "frameWidth": 267,
+      "frameHeight": 111,
+      "frames": 3,
+      "pack": "b09"
+    },
+    "b10_plat": {
+      "file": "assets/bonus/b10/plat.webp",
+      "frameWidth": 231,
+      "frameHeight": 95,
+      "frames": 3,
+      "pack": "b10"
+    },
+    "b01_item": {
+      "file": "assets/bonus/b01/item.webp",
+      "frameWidth": 400,
+      "frameHeight": 400,
+      "frames": 5,
+      "pack": "b01"
+    },
+    "b02_item": {
+      "file": "assets/bonus/b02/item.webp",
+      "frameWidth": 400,
+      "frameHeight": 400,
+      "frames": 1,
+      "pack": "b02"
+    },
+    "b03_item": {
+      "file": "assets/bonus/b03/item.webp",
+      "frameWidth": 400,
+      "frameHeight": 400,
+      "frames": 5,
+      "pack": "b03"
+    },
+    "b04_item": {
+      "file": "assets/bonus/b04/item.webp",
+      "frameWidth": 400,
+      "frameHeight": 400,
+      "frames": 4,
+      "pack": "b04"
+    },
+    "b06_item": {
+      "file": "assets/bonus/b06/item.webp",
+      "frameWidth": 400,
+      "frameHeight": 400,
+      "frames": 5,
+      "pack": "b06"
+    },
+    "b07_item": {
+      "file": "assets/bonus/b07/item.webp",
+      "frameWidth": 400,
+      "frameHeight": 400,
+      "frames": 4,
+      "pack": "b07"
+    },
+    "b08_item": {
+      "file": "assets/bonus/b08/item.webp",
+      "frameWidth": 400,
+      "frameHeight": 400,
+      "frames": 1,
+      "pack": "b08"
+    },
+    "b09_item": {
+      "file": "assets/bonus/b09/item.webp",
+      "frameWidth": 400,
+      "frameHeight": 400,
+      "frames": 6,
+      "pack": "b09"
+    },
+    "b10_item": {
+      "file": "assets/bonus/b10/item.webp",
+      "frameWidth": 400,
+      "frameHeight": 400,
+      "frames": 10,
+      "pack": "b10"
+    },
+    "book_idle": {
+      "file": "assets/characters/enemies/book_idle.webp",
+      "frameWidth": 260,
+      "frameHeight": 170,
+      "frames": 4,
+      "pack": "b01",
+      "fps": 6,
+      "loop": true
+    },
+    "book_shelter": {
+      "file": "assets/characters/enemies/book_shelter.webp",
+      "frameWidth": 260,
+      "frameHeight": 170,
+      "frames": 4,
+      "pack": "b01",
+      "fps": 8,
+      "loop": false
+    },
+    "mouse_idle": {
+      "file": "assets/characters/enemies/mouse_idle.webp",
+      "frameWidth": 260,
+      "frameHeight": 150,
+      "frames": 4,
+      "pack": "b01",
+      "fps": 6,
+      "loop": true
+    },
+    "mouse_shelter": {
+      "file": "assets/characters/enemies/mouse_shelter.webp",
+      "frameWidth": 260,
+      "frameHeight": 150,
+      "frames": 4,
+      "pack": "b01",
+      "fps": 8,
+      "loop": false
+    },
+    "pea_idle": {
+      "file": "assets/characters/enemies/pea_idle.webp",
+      "frameWidth": 260,
+      "frameHeight": 176,
+      "frames": 4,
+      "pack": "b02",
+      "fps": 6,
+      "loop": true
+    },
+    "pea_shelter": {
+      "file": "assets/characters/enemies/pea_shelter.webp",
+      "frameWidth": 260,
+      "frameHeight": 176,
+      "frames": 4,
+      "pack": "b02",
+      "fps": 8,
+      "loop": false
+    },
+    "pea_hop": {
+      "file": "assets/characters/enemies/pea_hop.webp",
+      "frameWidth": 260,
+      "frameHeight": 176,
+      "frames": 4,
+      "pack": "b02",
+      "fps": 10,
+      "loop": false
+    },
+    "teapot_idle": {
+      "file": "assets/characters/enemies/teapot_idle.webp",
+      "frameWidth": 260,
+      "frameHeight": 150,
+      "frames": 4,
+      "pack": "b02",
+      "fps": 6,
+      "loop": true
+    },
+    "teapot_shelter": {
+      "file": "assets/characters/enemies/teapot_shelter.webp",
+      "frameWidth": 260,
+      "frameHeight": 150,
+      "frames": 4,
+      "pack": "b02",
+      "fps": 8,
+      "loop": false
+    },
+    "dustsheep_idle": {
+      "file": "assets/characters/enemies/dustsheep_idle.webp",
+      "frameWidth": 260,
+      "frameHeight": 150,
+      "frames": 4,
+      "pack": "b03",
+      "fps": 6,
+      "loop": true
+    },
+    "dustsheep_shelter": {
+      "file": "assets/characters/enemies/dustsheep_shelter.webp",
+      "frameWidth": 260,
+      "frameHeight": 150,
+      "frames": 4,
+      "pack": "b03",
+      "fps": 8,
+      "loop": false
+    },
+    "spintop_idle": {
+      "file": "assets/characters/enemies/spintop_idle.webp",
+      "frameWidth": 260,
+      "frameHeight": 150,
+      "frames": 4,
+      "pack": "b03",
+      "fps": 6,
+      "loop": true
+    },
+    "spintop_shelter": {
+      "file": "assets/characters/enemies/spintop_shelter.webp",
+      "frameWidth": 260,
+      "frameHeight": 150,
+      "frames": 4,
+      "pack": "b03",
+      "fps": 8,
+      "loop": false
+    },
+    "suitcase_idle": {
+      "file": "assets/characters/enemies/suitcase_idle.webp",
+      "frameWidth": 260,
+      "frameHeight": 150,
+      "frames": 4,
+      "pack": "b04",
+      "fps": 6,
+      "loop": true
+    },
+    "suitcase_shelter": {
+      "file": "assets/characters/enemies/suitcase_shelter.webp",
+      "frameWidth": 260,
+      "frameHeight": 150,
+      "frames": 4,
+      "pack": "b04",
+      "fps": 8,
+      "loop": false
+    },
+    "owl_idle": {
+      "file": "assets/characters/enemies/owl_idle.webp",
+      "frameWidth": 260,
+      "frameHeight": 170,
+      "frames": 4,
+      "pack": "b04",
+      "fps": 6,
+      "loop": true
+    },
+    "owl_shelter": {
+      "file": "assets/characters/enemies/owl_shelter.webp",
+      "frameWidth": 260,
+      "frameHeight": 170,
+      "frames": 4,
+      "pack": "b04",
+      "fps": 8,
+      "loop": false
+    },
+    "salmon_idle": {
+      "file": "assets/characters/enemies/salmon_idle.webp",
+      "frameWidth": 260,
+      "frameHeight": 176,
+      "frames": 4,
+      "pack": "b05",
+      "fps": 6,
+      "loop": true
+    },
+    "salmon_shelter": {
+      "file": "assets/characters/enemies/salmon_shelter.webp",
+      "frameWidth": 260,
+      "frameHeight": 176,
+      "frames": 4,
+      "pack": "b05",
+      "fps": 8,
+      "loop": false
+    },
+    "salmon_hop": {
+      "file": "assets/characters/enemies/salmon_hop.webp",
+      "frameWidth": 260,
+      "frameHeight": 176,
+      "frames": 4,
+      "pack": "b05",
+      "fps": 10,
+      "loop": false
+    },
+    "kingfisher_idle": {
+      "file": "assets/characters/enemies/kingfisher_idle.webp",
+      "frameWidth": 260,
+      "frameHeight": 170,
+      "frames": 4,
+      "pack": "b05",
+      "fps": 6,
+      "loop": true
+    },
+    "kingfisher_shelter": {
+      "file": "assets/characters/enemies/kingfisher_shelter.webp",
+      "frameWidth": 260,
+      "frameHeight": 170,
+      "frames": 4,
+      "pack": "b05",
+      "fps": 8,
+      "loop": false
+    },
+    "umbrellafrog_idle": {
+      "file": "assets/characters/enemies/umbrellafrog_idle.webp",
+      "frameWidth": 260,
+      "frameHeight": 176,
+      "frames": 4,
+      "pack": "b06",
+      "fps": 6,
+      "loop": true
+    },
+    "umbrellafrog_shelter": {
+      "file": "assets/characters/enemies/umbrellafrog_shelter.webp",
+      "frameWidth": 260,
+      "frameHeight": 176,
+      "frames": 4,
+      "pack": "b06",
+      "fps": 8,
+      "loop": false
+    },
+    "umbrellafrog_hop": {
+      "file": "assets/characters/enemies/umbrellafrog_hop.webp",
+      "frameWidth": 260,
+      "frameHeight": 176,
+      "frames": 4,
+      "pack": "b06",
+      "fps": 10,
+      "loop": false
+    },
+    "raccoon_idle": {
+      "file": "assets/characters/enemies/raccoon_idle.webp",
+      "frameWidth": 260,
+      "frameHeight": 150,
+      "frames": 4,
+      "pack": "b06",
+      "fps": 6,
+      "loop": true
+    },
+    "raccoon_shelter": {
+      "file": "assets/characters/enemies/raccoon_shelter.webp",
+      "frameWidth": 260,
+      "frameHeight": 150,
+      "frames": 4,
+      "pack": "b06",
+      "fps": 8,
+      "loop": false
+    },
+    "caterpillar_idle": {
+      "file": "assets/characters/enemies/caterpillar_idle.webp",
+      "frameWidth": 260,
+      "frameHeight": 150,
+      "frames": 4,
+      "pack": "b07",
+      "fps": 6,
+      "loop": true
+    },
+    "caterpillar_shelter": {
+      "file": "assets/characters/enemies/caterpillar_shelter.webp",
+      "frameWidth": 260,
+      "frameHeight": 150,
+      "frames": 4,
+      "pack": "b07",
+      "fps": 8,
+      "loop": false
+    },
+    "ladybug_idle": {
+      "file": "assets/characters/enemies/ladybug_idle.webp",
+      "frameWidth": 260,
+      "frameHeight": 170,
+      "frames": 4,
+      "pack": "b07",
+      "fps": 6,
+      "loop": true
+    },
+    "ladybug_shelter": {
+      "file": "assets/characters/enemies/ladybug_shelter.webp",
+      "frameWidth": 260,
+      "frameHeight": 170,
+      "frames": 4,
+      "pack": "b07",
+      "fps": 8,
+      "loop": false
+    },
+    "meteor_idle": {
+      "file": "assets/characters/enemies/meteor_idle.webp",
+      "frameWidth": 260,
+      "frameHeight": 150,
+      "frames": 4,
+      "pack": "b08",
+      "fps": 6,
+      "loop": true
+    },
+    "meteor_shelter": {
+      "file": "assets/characters/enemies/meteor_shelter.webp",
+      "frameWidth": 260,
+      "frameHeight": 150,
+      "frames": 4,
+      "pack": "b08",
+      "fps": 8,
+      "loop": false
+    },
+    "planet_idle": {
+      "file": "assets/characters/enemies/planet_idle.webp",
+      "frameWidth": 260,
+      "frameHeight": 170,
+      "frames": 4,
+      "pack": "b08",
+      "fps": 6,
+      "loop": true
+    },
+    "planet_shelter": {
+      "file": "assets/characters/enemies/planet_shelter.webp",
+      "frameWidth": 260,
+      "frameHeight": 170,
+      "frames": 4,
+      "pack": "b08",
+      "fps": 8,
+      "loop": false
+    },
+    "shadowcrow_idle": {
+      "file": "assets/characters/enemies/shadowcrow_idle.webp",
+      "frameWidth": 260,
+      "frameHeight": 198,
+      "frames": 4,
+      "pack": "b09",
+      "fps": 6,
+      "loop": true
+    },
+    "shadowcrow_shelter": {
+      "file": "assets/characters/enemies/shadowcrow_shelter.webp",
+      "frameWidth": 260,
+      "frameHeight": 198,
+      "frames": 4,
+      "pack": "b09",
+      "fps": 8,
+      "loop": false
+    },
+    "shadowhog_idle": {
+      "file": "assets/characters/enemies/shadowhog_idle.webp",
+      "frameWidth": 260,
+      "frameHeight": 170,
+      "frames": 4,
+      "pack": "b09",
+      "fps": 6,
+      "loop": true
+    },
+    "shadowhog_shelter": {
+      "file": "assets/characters/enemies/shadowhog_shelter.webp",
+      "frameWidth": 260,
+      "frameHeight": 170,
+      "frames": 4,
+      "pack": "b09",
+      "fps": 8,
+      "loop": false
     }
   },
   "images": {
@@ -6146,6 +6700,618 @@
       "width": 1919,
       "height": 1080,
       "pack": "room"
+    },
+    "bx_portal_frame": {
+      "file": "assets/bonus/portal_frame.webp",
+      "width": 360,
+      "height": 360,
+      "pack": "bx"
+    },
+    "b01_ground_top": {
+      "file": "assets/bonus/b01/ground_top.webp",
+      "width": 103,
+      "height": 98,
+      "pack": "b01"
+    },
+    "b01_ground_cap_l": {
+      "file": "assets/bonus/b01/ground_cap_l.webp",
+      "width": 121,
+      "height": 98,
+      "pack": "b01"
+    },
+    "b01_ground_cap_r": {
+      "file": "assets/bonus/b01/ground_cap_r.webp",
+      "width": 120,
+      "height": 98,
+      "pack": "b01"
+    },
+    "b01_ground_fill": {
+      "file": "assets/bonus/b01/ground_fill.webp",
+      "width": 119,
+      "height": 111,
+      "pack": "b01"
+    },
+    "b01_plank_l": {
+      "file": "assets/bonus/b01/plank_l.webp",
+      "width": 56,
+      "height": 64,
+      "pack": "b01"
+    },
+    "b01_plank_r": {
+      "file": "assets/bonus/b01/plank_r.webp",
+      "width": 56,
+      "height": 64,
+      "pack": "b01"
+    },
+    "b01_plank_mid": {
+      "file": "assets/bonus/b01/plank_mid.webp",
+      "width": 47,
+      "height": 62,
+      "pack": "b01"
+    },
+    "b01_bg_far": {
+      "file": "assets/bonus/b01/bg_far.webp",
+      "width": 1688,
+      "height": 1080,
+      "pack": "b01"
+    },
+    "b01_bg_mid": {
+      "file": "assets/bonus/b01/bg_mid.webp",
+      "width": 1688,
+      "height": 1080,
+      "pack": "b01"
+    },
+    "b01_bg_deep": {
+      "file": "assets/bonus/b01/bg_deep.webp",
+      "width": 1688,
+      "height": 1080,
+      "pack": "b01"
+    },
+    "b02_ground_top": {
+      "file": "assets/bonus/b02/ground_top.webp",
+      "width": 96,
+      "height": 96,
+      "pack": "b02"
+    },
+    "b02_ground_cap_l": {
+      "file": "assets/bonus/b02/ground_cap_l.webp",
+      "width": 112,
+      "height": 96,
+      "pack": "b02"
+    },
+    "b02_ground_cap_r": {
+      "file": "assets/bonus/b02/ground_cap_r.webp",
+      "width": 105,
+      "height": 96,
+      "pack": "b02"
+    },
+    "b02_ground_fill": {
+      "file": "assets/bonus/b02/ground_fill.webp",
+      "width": 98,
+      "height": 99,
+      "pack": "b02"
+    },
+    "b02_plank_l": {
+      "file": "assets/bonus/b02/plank_l.webp",
+      "width": 46,
+      "height": 56,
+      "pack": "b02"
+    },
+    "b02_plank_r": {
+      "file": "assets/bonus/b02/plank_r.webp",
+      "width": 46,
+      "height": 56,
+      "pack": "b02"
+    },
+    "b02_plank_mid": {
+      "file": "assets/bonus/b02/plank_mid.webp",
+      "width": 38,
+      "height": 54,
+      "pack": "b02"
+    },
+    "b02_bg_far": {
+      "file": "assets/bonus/b02/bg_far.webp",
+      "width": 1688,
+      "height": 1080,
+      "pack": "b02"
+    },
+    "b02_bg_mid": {
+      "file": "assets/bonus/b02/bg_mid.webp",
+      "width": 1688,
+      "height": 1080,
+      "pack": "b02"
+    },
+    "b02_bg_deep": {
+      "file": "assets/bonus/b02/bg_deep.webp",
+      "width": 1688,
+      "height": 1080,
+      "pack": "b02"
+    },
+    "b03_ground_top": {
+      "file": "assets/bonus/b03/ground_top.webp",
+      "width": 95,
+      "height": 97,
+      "pack": "b03"
+    },
+    "b03_ground_cap_l": {
+      "file": "assets/bonus/b03/ground_cap_l.webp",
+      "width": 118,
+      "height": 97,
+      "pack": "b03"
+    },
+    "b03_ground_cap_r": {
+      "file": "assets/bonus/b03/ground_cap_r.webp",
+      "width": 118,
+      "height": 97,
+      "pack": "b03"
+    },
+    "b03_ground_fill": {
+      "file": "assets/bonus/b03/ground_fill.webp",
+      "width": 86,
+      "height": 91,
+      "pack": "b03"
+    },
+    "b03_plank_l": {
+      "file": "assets/bonus/b03/plank_l.webp",
+      "width": 57,
+      "height": 56,
+      "pack": "b03"
+    },
+    "b03_plank_r": {
+      "file": "assets/bonus/b03/plank_r.webp",
+      "width": 57,
+      "height": 56,
+      "pack": "b03"
+    },
+    "b03_plank_mid": {
+      "file": "assets/bonus/b03/plank_mid.webp",
+      "width": 47,
+      "height": 54,
+      "pack": "b03"
+    },
+    "b03_bg_far": {
+      "file": "assets/bonus/b03/bg_far.webp",
+      "width": 1688,
+      "height": 1080,
+      "pack": "b03"
+    },
+    "b03_bg_mid": {
+      "file": "assets/bonus/b03/bg_mid.webp",
+      "width": 1688,
+      "height": 1080,
+      "pack": "b03"
+    },
+    "b03_bg_deep": {
+      "file": "assets/bonus/b03/bg_deep.webp",
+      "width": 1688,
+      "height": 1080,
+      "pack": "b03"
+    },
+    "b04_ground_top": {
+      "file": "assets/bonus/b04/ground_top.webp",
+      "width": 101,
+      "height": 98,
+      "pack": "b04"
+    },
+    "b04_ground_cap_l": {
+      "file": "assets/bonus/b04/ground_cap_l.webp",
+      "width": 131,
+      "height": 98,
+      "pack": "b04"
+    },
+    "b04_ground_cap_r": {
+      "file": "assets/bonus/b04/ground_cap_r.webp",
+      "width": 128,
+      "height": 98,
+      "pack": "b04"
+    },
+    "b04_ground_fill": {
+      "file": "assets/bonus/b04/ground_fill.webp",
+      "width": 105,
+      "height": 99,
+      "pack": "b04"
+    },
+    "b04_plank_l": {
+      "file": "assets/bonus/b04/plank_l.webp",
+      "width": 58,
+      "height": 84,
+      "pack": "b04"
+    },
+    "b04_plank_r": {
+      "file": "assets/bonus/b04/plank_r.webp",
+      "width": 58,
+      "height": 84,
+      "pack": "b04"
+    },
+    "b04_plank_mid": {
+      "file": "assets/bonus/b04/plank_mid.webp",
+      "width": 48,
+      "height": 63,
+      "pack": "b04"
+    },
+    "b04_bg_far": {
+      "file": "assets/bonus/b04/bg_far.webp",
+      "width": 1688,
+      "height": 1080,
+      "pack": "b04"
+    },
+    "b04_bg_mid": {
+      "file": "assets/bonus/b04/bg_mid.webp",
+      "width": 1688,
+      "height": 1080,
+      "pack": "b04"
+    },
+    "b04_bg_deep": {
+      "file": "assets/bonus/b04/bg_deep.webp",
+      "width": 1688,
+      "height": 1080,
+      "pack": "b04"
+    },
+    "b05_ground_top": {
+      "file": "assets/bonus/b05/ground_top.webp",
+      "width": 146,
+      "height": 107,
+      "pack": "b05"
+    },
+    "b05_ground_cap_l": {
+      "file": "assets/bonus/b05/ground_cap_l.webp",
+      "width": 155,
+      "height": 107,
+      "pack": "b05"
+    },
+    "b05_ground_cap_r": {
+      "file": "assets/bonus/b05/ground_cap_r.webp",
+      "width": 154,
+      "height": 107,
+      "pack": "b05"
+    },
+    "b05_ground_fill": {
+      "file": "assets/bonus/b05/ground_fill.webp",
+      "width": 153,
+      "height": 149,
+      "pack": "b05"
+    },
+    "b05_plank_l": {
+      "file": "assets/bonus/b05/plank_l.webp",
+      "width": 84,
+      "height": 90,
+      "pack": "b05"
+    },
+    "b05_plank_r": {
+      "file": "assets/bonus/b05/plank_r.webp",
+      "width": 84,
+      "height": 90,
+      "pack": "b05"
+    },
+    "b05_plank_mid": {
+      "file": "assets/bonus/b05/plank_mid.webp",
+      "width": 71,
+      "height": 83,
+      "pack": "b05"
+    },
+    "b05_bg_far": {
+      "file": "assets/bonus/b05/bg_far.webp",
+      "width": 1688,
+      "height": 1080,
+      "pack": "b05"
+    },
+    "b05_bg_mid": {
+      "file": "assets/bonus/b05/bg_mid.webp",
+      "width": 1688,
+      "height": 1080,
+      "pack": "b05"
+    },
+    "b05_bg_deep": {
+      "file": "assets/bonus/b05/bg_deep.webp",
+      "width": 1688,
+      "height": 1080,
+      "pack": "b05"
+    },
+    "b06_ground_top": {
+      "file": "assets/bonus/b06/ground_top.webp",
+      "width": 105,
+      "height": 97,
+      "pack": "b06"
+    },
+    "b06_ground_cap_l": {
+      "file": "assets/bonus/b06/ground_cap_l.webp",
+      "width": 128,
+      "height": 97,
+      "pack": "b06"
+    },
+    "b06_ground_cap_r": {
+      "file": "assets/bonus/b06/ground_cap_r.webp",
+      "width": 134,
+      "height": 97,
+      "pack": "b06"
+    },
+    "b06_ground_fill": {
+      "file": "assets/bonus/b06/ground_fill.webp",
+      "width": 107,
+      "height": 97,
+      "pack": "b06"
+    },
+    "b06_plank_l": {
+      "file": "assets/bonus/b06/plank_l.webp",
+      "width": 69,
+      "height": 94,
+      "pack": "b06"
+    },
+    "b06_plank_r": {
+      "file": "assets/bonus/b06/plank_r.webp",
+      "width": 69,
+      "height": 94,
+      "pack": "b06"
+    },
+    "b06_plank_mid": {
+      "file": "assets/bonus/b06/plank_mid.webp",
+      "width": 58,
+      "height": 79,
+      "pack": "b06"
+    },
+    "b06_bg_far": {
+      "file": "assets/bonus/b06/bg_far.webp",
+      "width": 1688,
+      "height": 1080,
+      "pack": "b06"
+    },
+    "b06_bg_mid": {
+      "file": "assets/bonus/b06/bg_mid.webp",
+      "width": 1688,
+      "height": 1080,
+      "pack": "b06"
+    },
+    "b06_bg_deep": {
+      "file": "assets/bonus/b06/bg_deep.webp",
+      "width": 1688,
+      "height": 1080,
+      "pack": "b06"
+    },
+    "b07_ground_top": {
+      "file": "assets/bonus/b07/ground_top.webp",
+      "width": 126,
+      "height": 125,
+      "pack": "b07"
+    },
+    "b07_ground_cap_l": {
+      "file": "assets/bonus/b07/ground_cap_l.webp",
+      "width": 174,
+      "height": 125,
+      "pack": "b07"
+    },
+    "b07_ground_cap_r": {
+      "file": "assets/bonus/b07/ground_cap_r.webp",
+      "width": 177,
+      "height": 125,
+      "pack": "b07"
+    },
+    "b07_ground_fill": {
+      "file": "assets/bonus/b07/ground_fill.webp",
+      "width": 163,
+      "height": 157,
+      "pack": "b07"
+    },
+    "b07_plank_l": {
+      "file": "assets/bonus/b07/plank_l.webp",
+      "width": 86,
+      "height": 80,
+      "pack": "b07"
+    },
+    "b07_plank_r": {
+      "file": "assets/bonus/b07/plank_r.webp",
+      "width": 86,
+      "height": 80,
+      "pack": "b07"
+    },
+    "b07_plank_mid": {
+      "file": "assets/bonus/b07/plank_mid.webp",
+      "width": 72,
+      "height": 67,
+      "pack": "b07"
+    },
+    "b07_bg_far": {
+      "file": "assets/bonus/b07/bg_far.webp",
+      "width": 1688,
+      "height": 1080,
+      "pack": "b07"
+    },
+    "b07_bg_mid": {
+      "file": "assets/bonus/b07/bg_mid.webp",
+      "width": 1688,
+      "height": 1080,
+      "pack": "b07"
+    },
+    "b07_bg_deep": {
+      "file": "assets/bonus/b07/bg_deep.webp",
+      "width": 1688,
+      "height": 1080,
+      "pack": "b07"
+    },
+    "b08_ground_top": {
+      "file": "assets/bonus/b08/ground_top.webp",
+      "width": 121,
+      "height": 104,
+      "pack": "b08"
+    },
+    "b08_ground_cap_l": {
+      "file": "assets/bonus/b08/ground_cap_l.webp",
+      "width": 139,
+      "height": 104,
+      "pack": "b08"
+    },
+    "b08_ground_cap_r": {
+      "file": "assets/bonus/b08/ground_cap_r.webp",
+      "width": 135,
+      "height": 104,
+      "pack": "b08"
+    },
+    "b08_ground_fill": {
+      "file": "assets/bonus/b08/ground_fill.webp",
+      "width": 93,
+      "height": 93,
+      "pack": "b08"
+    },
+    "b08_plank_l": {
+      "file": "assets/bonus/b08/plank_l.webp",
+      "width": 65,
+      "height": 91,
+      "pack": "b08"
+    },
+    "b08_plank_r": {
+      "file": "assets/bonus/b08/plank_r.webp",
+      "width": 65,
+      "height": 91,
+      "pack": "b08"
+    },
+    "b08_plank_mid": {
+      "file": "assets/bonus/b08/plank_mid.webp",
+      "width": 54,
+      "height": 62,
+      "pack": "b08"
+    },
+    "b08_bg_far": {
+      "file": "assets/bonus/b08/bg_far.webp",
+      "width": 1688,
+      "height": 1080,
+      "pack": "b08"
+    },
+    "b08_bg_mid": {
+      "file": "assets/bonus/b08/bg_mid.webp",
+      "width": 1688,
+      "height": 1080,
+      "pack": "b08"
+    },
+    "b08_bg_deep": {
+      "file": "assets/bonus/b08/bg_deep.webp",
+      "width": 1688,
+      "height": 1080,
+      "pack": "b08"
+    },
+    "b09_ground_top": {
+      "file": "assets/bonus/b09/ground_top.webp",
+      "width": 128,
+      "height": 98,
+      "pack": "b09"
+    },
+    "b09_ground_cap_l": {
+      "file": "assets/bonus/b09/ground_cap_l.webp",
+      "width": 134,
+      "height": 98,
+      "pack": "b09"
+    },
+    "b09_ground_cap_r": {
+      "file": "assets/bonus/b09/ground_cap_r.webp",
+      "width": 137,
+      "height": 98,
+      "pack": "b09"
+    },
+    "b09_ground_fill": {
+      "file": "assets/bonus/b09/ground_fill.webp",
+      "width": 128,
+      "height": 128,
+      "pack": "b09"
+    },
+    "b09_plank_l": {
+      "file": "assets/bonus/b09/plank_l.webp",
+      "width": 71,
+      "height": 79,
+      "pack": "b09"
+    },
+    "b09_plank_r": {
+      "file": "assets/bonus/b09/plank_r.webp",
+      "width": 71,
+      "height": 79,
+      "pack": "b09"
+    },
+    "b09_plank_mid": {
+      "file": "assets/bonus/b09/plank_mid.webp",
+      "width": 60,
+      "height": 78,
+      "pack": "b09"
+    },
+    "b09_bg_far": {
+      "file": "assets/bonus/b09/bg_far.webp",
+      "width": 1688,
+      "height": 1080,
+      "pack": "b09"
+    },
+    "b09_bg_mid": {
+      "file": "assets/bonus/b09/bg_mid.webp",
+      "width": 1688,
+      "height": 1080,
+      "pack": "b09"
+    },
+    "b09_bg_deep": {
+      "file": "assets/bonus/b09/bg_deep.webp",
+      "width": 1688,
+      "height": 1080,
+      "pack": "b09"
+    },
+    "b10_ground_top": {
+      "file": "assets/bonus/b10/ground_top.webp",
+      "width": 108,
+      "height": 96,
+      "pack": "b10"
+    },
+    "b10_ground_cap_l": {
+      "file": "assets/bonus/b10/ground_cap_l.webp",
+      "width": 125,
+      "height": 96,
+      "pack": "b10"
+    },
+    "b10_ground_cap_r": {
+      "file": "assets/bonus/b10/ground_cap_r.webp",
+      "width": 125,
+      "height": 96,
+      "pack": "b10"
+    },
+    "b10_ground_fill": {
+      "file": "assets/bonus/b10/ground_fill.webp",
+      "width": 94,
+      "height": 89,
+      "pack": "b10"
+    },
+    "b10_plank_l": {
+      "file": "assets/bonus/b10/plank_l.webp",
+      "width": 61,
+      "height": 84,
+      "pack": "b10"
+    },
+    "b10_plank_r": {
+      "file": "assets/bonus/b10/plank_r.webp",
+      "width": 61,
+      "height": 84,
+      "pack": "b10"
+    },
+    "b10_plank_mid": {
+      "file": "assets/bonus/b10/plank_mid.webp",
+      "width": 51,
+      "height": 60,
+      "pack": "b10"
+    },
+    "b10_bg_far": {
+      "file": "assets/bonus/b10/bg_far.webp",
+      "width": 1688,
+      "height": 1080,
+      "pack": "b10"
+    },
+    "b10_bg_mid": {
+      "file": "assets/bonus/b10/bg_mid.webp",
+      "width": 1688,
+      "height": 1080,
+      "pack": "b10"
+    },
+    "b10_bg_deep": {
+      "file": "assets/bonus/b10/bg_deep.webp",
+      "width": 1688,
+      "height": 1080,
+      "pack": "b10"
+    },
+    "map_bonus": {
+      "file": "assets/shared/ui/map_bonus.webp",
+      "width": 1599,
+      "height": 900,
+      "pack": "dom"
     }
   }
 }

@@ -1,9 +1,29 @@
 import type * as Phaser from 'phaser';
+import { BONUS_FOES, type BonusFoe } from '../level/bonus';
 
 const range = (a: number, b: number) => Array.from({ length: b - a + 1 }, (_, i) => a + i);
 
+type Anim = [string, string, number[], number, boolean];
+
+/**
+ * Carte bonus : ennemis des thèmes (EN62 à EN79, `tools/slice-sprites/config-bonus-foes.mjs`), planche A seule. Attente
+ * (0 repos, 1 pied levé / ailes hautes / ramassé, 2 repos, 3 clignement) et apaisement ; la marche (repos, pied levé) et
+ * le vol (repos, ailes hautes, repos, ailes basses) se jouent sur les images d'attente. Le bond du sauteur se pose image
+ * par image (`<look>_hop`), comme celui de l'éclatillon.
+ */
+const BONUS_LOOK_ANIMS: Anim[] = (Object.keys(BONUS_FOES) as BonusFoe[]).flatMap((look): Anim[] => {
+  const move = BONUS_FOES[look].behaviour;
+  return [
+    [look + '_idle', look + '_idle', range(0, 3), 6, true],
+    [look + '_shelter', look + '_shelter', range(0, 3), 8, false],
+    ...(move === 'walk' ? [[look + '_walk', look + '_idle', [0, 1, 2, 1], 7, true] as Anim]
+      : move === 'fly' ? [[look + '_fly', look + '_idle', [0, 1, 0, 2], 10, true] as Anim] : []),
+  ];
+});
+
 /** [clé, planche, images, images par seconde, en boucle]. Les poses pilotées par la physique sont choisies image par image. */
-const ANIMS: [string, string, number[], number, boolean][] = [
+const ANIMS: Anim[] = [
+  ...BONUS_LOOK_ANIMS,
   ['panda_idle', 'panda_idle', range(0, 5), 6, true],
   ['panda_walk', 'panda_walk', range(0, 7), 10, true],
   ['panda_run', 'panda_run', range(0, 7), 14, true],

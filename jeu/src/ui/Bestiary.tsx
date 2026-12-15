@@ -3,7 +3,7 @@
 // d'avance). Liste et règles d'entrée : `game/bestiary.ts`. Puis, sous les créatures du monde, sa pièce secrète
 // (`level/secretRoom.ts`) : sa plaque et le niveau qui la cache une fois trouvée (son objet pris), une silhouette avant.
 import { BESTIARY, inBestiary, type BestiaryEntry } from '../game/bestiary';
-import { levelInfo, WORLDS } from '../game/level';
+import { BONUS_WORLD, levelInfo, WORLDS } from '../game/level';
 import { ROOM_SITES } from '../game/level/secretRoom';
 import { powerFound } from '../game/save';
 import { useHud } from '../game/store';
@@ -39,7 +39,8 @@ function Room({ world }: { world: number }) {
 
 export function Bestiary() {
   useHud(s => s.saveTick);
-  const worlds = WORLDS.filter(w => BESTIARY.some(b => b.world === w.n));
+  // Les dix mondes, puis la carte bonus (onzième carte).
+  const worlds = [...WORLDS, { n: BONUS_WORLD, name: 'Les mondes bonus' }].filter(w => BESTIARY.some(b => b.world === w.n));
   return (
     <div className="bestiary">
       {worlds.map(w => {
@@ -47,7 +48,7 @@ export function Bestiary() {
         const known = list.filter(inBestiary).length;
         return (
           <div key={w.n}>
-            <h3>Monde {w.n} · {w.name} <small>{known} / {list.length}</small></h3>
+            <h3>{w.n === BONUS_WORLD ? 'Carte bonus' : `Monde ${w.n}`} · {w.name} <small>{known} / {list.length}</small></h3>
             <ul className="rules">{list.map(b => <Entry key={b.id} b={b} />)}<Room world={w.n} /></ul>
           </div>
         );

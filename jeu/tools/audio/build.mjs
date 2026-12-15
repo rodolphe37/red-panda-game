@@ -117,12 +117,27 @@ export const MUSIC = {
   music_w10_dusk: 'musique/au02_w10_alt_despair.mp3',
   music_boss10: 'musique/au03_w10_nonexistent.mp3',
   music_mini10: 'musique/au03_w10_alt_morning-bell.mp3',
+  // Carte bonus, choisies par le joueur le 15 déc. (Nihilore, même licence, même crédit), un morceau par niveau :
+  // bibliothèque, cuisine, jouets, train de nuit, rapides, marché flottant, arbre-monde, observatoire, théâtre d'ombres,
+  // voyage de Nima. Boucles prises au milieu (START, CUT).
+  music_b01: 'musique/au02_b01_authenticity.mp3',
+  music_b02: 'musique/au02_b02_laissez-faire.mp3',
+  music_b03: 'musique/au02_b03_tangled.mp3',
+  music_b04: 'musique/au02_b04_a-different-world-by-night.mp3',
+  music_b05: 'musique/au02_b05_the-water-and-the-well.mp3',
+  music_b06: 'musique/au02_b06_bush-week.mp3',
+  music_b07: 'musique/au02_b07_shapes-within-the-jade.mp3',
+  music_b08: 'musique/au02_b08_aletheia.mp3',
+  music_b09: 'musique/au02_b09_whispers-invoke-paranoia.mp3',
+  music_b10: 'musique/au02_b10_hope-for-change.mp3',
 };
 
 /** Musiques coupées avant leur fin (s) : la boîte à musique finit sur 3,3 s de silence, qui s'entendraient à chaque boucle. */
 const CUT = { music_w07: 101.1, music_w08: 96.05, music_w08_dusk: 86.9, music_boss8: 104.05, music_mini8: 101.1,
   music_w09: 69.2, music_w09_dusk: 109.6, music_boss9: 99.05, music_mini9: 108.85,
-  music_w10: 85.35, music_w10_dusk: 76.85, music_boss10: 55.4, music_mini10: 84.55, gust: 1.6 };
+  music_w10: 85.35, music_w10_dusk: 76.85, music_boss10: 55.4, music_mini10: 84.55,
+  music_b01: 76.7, music_b02: 85.6, music_b03: 82.0, music_b04: 94.65, music_b05: 90.55, music_b06: 117.35, music_b07: 121.65, music_b08: 122.2, music_b09: 102.05, music_b10: 72.05,
+  gust: 1.6 };
 /** Sons coupés, fondus sur leur fin (s) : la rafale souffle 1,5 s, le courant d'air en dure 3. */
 const FADE = { gust: 0.45 };
 /**
@@ -132,7 +147,8 @@ const FADE = { gust: 0.45 };
  */
 const START = { music_w08: 150, music_w08_dusk: 68.85, music_boss8: 104.5, music_mini8: 71.3,
   music_w09: 73.9, music_w09_dusk: 80.05, music_boss9: 153.35, music_mini9: 83.4,
-  music_w10: 66.4, music_w10_dusk: 62.15, music_boss10: 102.35, music_mini10: 48 };
+  music_w10: 66.4, music_w10_dusk: 62.15, music_boss10: 102.35, music_mini10: 48,
+  music_b01: 120.45, music_b02: 76.3, music_b03: 63.35, music_b04: 36.05, music_b05: 24.95, music_b06: 29.25, music_b07: 118.75, music_b08: 85.4, music_b09: 98.25, music_b10: 73.75 };
 
 const ff = (args) => spawnSync('ffmpeg', ['-hide_banner', '-nostdin', ...args], { encoding: 'utf8' });
 

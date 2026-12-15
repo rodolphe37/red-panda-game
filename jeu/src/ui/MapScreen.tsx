@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { fullscreenForPlay } from '../game/fullscreen';
-import { CHAPTERS, LEVELS, WORLDS, levelNumber } from '../game/level';
+import { BONUS_LEVELS, BONUS_WORLD, CHAPTERS, LEVELS, WORLDS, levelNumber } from '../game/level';
 import { isUnlocked, levelSave } from '../game/save';
 import { commands, hud, useHud } from '../game/store';
 import { openCarnet } from './settings/openCarnet';
@@ -58,10 +58,20 @@ const W10_SLOTS: [number, number][] = [
   [11.9, 42.4], [22.9, 53.1], [32.6, 39.6], [41.6, 50.4], [50.0, 39.6],
   [58.3, 48.2], [65.3, 37.2], [74.2, 45.6], [79.7, 31.7], [90.6, 20.8],
 ];
+/** Carte bonus (C17) : neuf emplacements le long du sentier, chacun près du repère de son thème, puis la grande place. */
+const BONUS_SLOTS: [number, number][] = [
+  [9.9, 42.0], [19.9, 49.4], [29.2, 39.1], [38.3, 47.8], [46.4, 39.9],
+  [53.6, 46.8], [61.6, 37.4], [69.4, 44.6], [75.4, 37.4], [87.3, 26.0],
+];
 const SLOTS: Record<number, [number, number][]> = {
   1: W01_SLOTS, 2: W02_SLOTS, 3: W03_SLOTS, 4: W04_SLOTS, 5: W05_SLOTS,
-  6: W06_SLOTS, 7: W07_SLOTS, 8: W08_SLOTS, 9: W09_SLOTS, 10: W10_SLOTS,
+  6: W06_SLOTS, 7: W07_SLOTS, 8: W08_SLOTS, 9: W09_SLOTS, 10: W10_SLOTS, [BONUS_WORLD]: BONUS_SLOTS,
 };
+/** Les cartes : les dix mondes, puis la carte bonus (ouverte quand les 200 niveaux sont finis). */
+const MAPS = [...WORLDS, { n: BONUS_WORLD, name: 'Les mondes bonus', map: 'map_bonus' }];
+const MAP_LEVELS = [...LEVELS, ...BONUS_LEVELS];
+/** Ce qu'on lit au-dessus du nom d'une carte. */
+const mapLabel = (n: number) => n === BONUS_WORLD ? 'Carte bonus' : `Monde ${n}`;
 
 /** Carte du monde : choisir un niveau débloqué, voir ses distinctions, jouer. */
 export function MapScreen() {
@@ -72,11 +82,11 @@ export function MapScreen() {
   const [peek, setPeek] = useState<number | null>(null);
   /** Chapitre regardé sans y avoir de niveau ouvert (même règle). */
   const [peekChapter, setPeekChapter] = useState<number | null>(null);
-  const open = LEVELS.filter(l => isUnlocked(l.id));
-  const info = LEVELS.find(l => l.id === selected) ?? LEVELS[0];
+  const open = MAP_LEVELS.filter(l => isUnlocked(l.id));
+  const info = MAP_LEVELS.find(l => l.id === selected) ?? LEVELS[0];
   const save = levelSave(info.id);
-  const world = WORLDS.find(w => w.n === (peek ?? info.world)) ?? WORLDS[0];
-  const inWorld = LEVELS.filter(l => l.world === world.n);
+  const world = MAPS.find(w => w.n === (peek ?? info.world)) ?? MAPS[0];
+  const inWorld = MAP_LEVELS.filter(l => l.world === world.n);
   /** Chapitres du monde qui ont des niveaux : la carte en montre un à la fois, sur les mêmes dix emplacements. */
   const chapters = [...new Set(inWorld.map(l => l.chapter ?? 1))].sort((a, b) => a - b);
   const chapter = info.world !== world.n ? peekChapter ?? 1 : peekChapter ?? info.chapter ?? 1;
@@ -87,8 +97,8 @@ export function MapScreen() {
   /** Le niveau où se placer dans un monde ou un chapitre : le plus avancé des niveaux ouverts qui restent à finir. */
   const entry = (pool: typeof LEVELS) => [...pool].reverse().find(l => isUnlocked(l.id) && !levelSave(l.id)?.done) ?? pool.find(l => isUnlocked(l.id));
   const goWorld = (n: number) => {
-    if (!WORLDS.some(w => w.n === n)) return;
-    const first = entry(LEVELS.filter(l => l.world === n));
+    if (!MAPS.some(w => w.n === n)) return;
+    const first = entry(MAP_LEVELS.filter(l => l.world === n));
     if (first) choose(first.id); else { setPeek(n); setPeekChapter(null); }
   };
   const goChapter = (c: number) => {
@@ -138,7 +148,7 @@ export function MapScreen() {
         </button>
       </div>
       <header className="map-title">
-        <small>Monde {world.n}</small>
+        <small>{mapLabel(world.n)}</small>
         <b>{world.name}</b>
         {chapterNav('in-title')}
       </header>
@@ -148,7 +158,7 @@ export function MapScreen() {
           <Sprite sheet="ui_nav" frames={7} frame={2} />
         </button>
       )}
-      {world.n < WORLDS.length && (
+      {world.n < MAPS[MAPS.length - 1].n && (
         <button className="hud-icon map-world next" onClick={() => goWorld(world.n + 1)} title="Monde suivant" aria-label="Monde suivant">
           <Sprite sheet="ui_nav" frames={7} frame={2} />
         </button>
@@ -191,7 +201,7 @@ export function MapScreen() {
       {here ? (
         <section className="map-card" aria-live="polite">
           <div className="map-card-text">
-            <small>{info.guardian ? ((info.chapter ?? 1) > 1 ? 'Mini-gardien' : 'Gardien') : `Niveau ${levelNumber(info)}`}</small>
+            <small>{info.guardian ? ((info.chapter ?? 1) > 1 ? 'Mini-gardien' : 'Gardien') : info.world === BONUS_WORLD ? `Niveau bonus ${info.slot}` : `Niveau ${levelNumber(info)}`}</small>
             <b>{info.name}</b>
             <span className="map-card-meta">
               <Distinctions got={got} />
@@ -204,7 +214,7 @@ export function MapScreen() {
         <section className="map-card closed" aria-live="polite">
           <div className="map-card-text">
             <small>{info.world === world.n ? 'Chapitre fermé' : 'Monde fermé'}</small>
-            <b>{info.world === world.n ? `Termine le chapitre ${chapter - 1} pour entrer ici` : levels.length ? `Termine le monde ${world.n - 1} pour entrer ici` : 'Ses niveaux arrivent bientôt'}</b>
+            <b>{info.world === world.n ? `Termine le chapitre ${chapter - 1} pour entrer ici` : world.n === BONUS_WORLD ? 'Termine les 200 niveaux pour entrer ici' : levels.length ? `Termine le monde ${world.n - 1} pour entrer ici` : 'Ses niveaux arrivent bientôt'}</b>
           </div>
         </section>
       )}
@@ -222,7 +232,7 @@ type Step = { text: string; urls: string[] };
  *  monde, ses gardiens, sa musique. Les étapes vides (monde sans images à part) sont sautées. */
 async function worldSteps(n: number, map: string): Promise<Step[]> {
   const base = import.meta.env.BASE_URL;
-  const levels = LEVELS.filter(l => l.world === n);
+  const levels = MAP_LEVELS.filter(l => l.world === n);
   const packs = new Set(levels.flatMap(l => l.packs ?? []));
   const extra = new Set(levels.flatMap(l => l.extra ?? []));
   const decor: string[] = [], guardians: string[] = [];
@@ -231,7 +241,7 @@ async function worldSteps(n: number, map: string): Promise<Step[]> {
     for (const [key, a] of [...Object.entries(manifest.sprites), ...Object.entries(manifest.images)]) {
       const pack = a.pack as string | undefined;
       if (!(pack && packs.has(pack as never)) && !extra.has(key)) continue;
-      (pack && /^w\d/.test(pack) ? decor : guardians).push(base + a.file);
+      (pack && /^(w\d|b\d|bx)/.test(pack) ? decor : guardians).push(base + a.file);
     }
   } catch { /* manifeste absent (hors ligne) : la carte seule */ }
   return [
@@ -313,7 +323,7 @@ function MapLoader({ n, name, src }: { n: number; name: string; src: string }) {
       // (intégrée au code, donc là tout de suite), recouverte par la vraie carte dès qu'elle est arrivée.
       style={{ backgroundImage: `radial-gradient(ellipse at 50% 46%, rgb(16 24 19 / .7) 0%, rgb(12 18 14 / .8) 60%, rgb(8 12 10 / .9) 100%), url(${src})${MAP_BLUR[n - 1] ? `, url(${MAP_BLUR[n - 1]})` : ''}` }}
     >
-      <small>Monde {n}</small>
+      <small>{mapLabel(n)}</small>
       <b>{name}</b>
       <div className="ml-stage" aria-hidden>
         <span className="ml-glow" />

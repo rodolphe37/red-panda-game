@@ -142,6 +142,14 @@ class Eyes {
       }
       if (best === null || pl.y < best) best = pl.y;
     }
+    // Eau : on y tombe dès qu'on passe sous sa surface (`LevelScene`, chute dans l'eau) ; un appui plus bas n'en est pas un.
+    // Dans un niveau ordinaire, rien n'est sous l'eau ; sur la carte bonus, l'étage d'en dessous passe sous le bassin.
+    if (best !== null) {
+      for (const wa of this.L.waters ?? []) {
+        const d = wa.def;
+        if (x >= d.x && x <= d.x + (d.w ?? 0) && d.y >= fromY - 6 && best > d.y + 16) return null;
+      }
+    }
     return best;
   }
 
@@ -268,7 +276,8 @@ class Robot {
     this.delayed = !!opts.delay;
     this.L = scene();
     this.eyes = new Eyes(this.L);
-    this.plan = (this.L.level.plan ?? []).filter(s => !(this.style === 'fonceur' && s.opt));
+    // Carte bonus : `route` choisit l'étage (haut, milieu, bas) ; sinon, le parcours du niveau.
+    this.plan = ((opts.route && this.L.level.routes?.[opts.route]) || this.L.level.plan || []).filter(s => !(this.style === 'fonceur' && s.opt));
     this.i = 0; this.sub = 0; this.t = 0; this.note = '';
     this.deaths = 0; this.tap = {}; this.again = null; this.memo = {};
   }
@@ -913,7 +922,8 @@ class Robot {
         break;
       }
       case 'open': {
-        const chest = L.chests.find(c => Math.abs(c.def.x - st.x) < 30);
+        // Le coffre de cet endroit sur l'étage du panda : sur la carte bonus, un autre étage peut en avoir un à la même place.
+        const chest = L.chests.filter(c => Math.abs(c.def.x - st.x) < 30).sort((a, b) => Math.abs(a.def.y - p.bottom) - Math.abs(b.def.y - p.bottom))[0];
         if (!chest || chest.state !== 'closed') { next(); break; }
         if (act(this.walk(st.x, { near: 14 })) === 'done') {
           if (this.holdAt(st.x) && p.onGround) { if (!this.tap.interact) this.press('interact'); }
@@ -1443,7 +1453,7 @@ export async function run(opts = {}) {
   L.paused = false;
   return {
     level: L.level.id, style: robot.style, delay: opts.delay ?? 0, wait: opts.wait ?? 0, ok: opts.to != null ? reached : !!L.finished,
-    ...(opts.from != null ? { from: opts.from, to: opts.to } : {}),
+    ...(opts.from != null ? { from: opts.from, to: opts.to } : {}), ...(opts.route ? { route: opts.route } : {}),
     time: Math.round(L.elapsed * 10) / 10, hurts: L.hurts, deaths: robot.deaths,
     power: (L.powerItems ?? []).filter(it => it.taken).map(it => it.def.power).join(','),
     fragments: L.fragments ? L.fragments.filter(f => f.taken).length + (L.chests ?? []).filter(c => c.def.reward === 'fragment' && c.state !== 'closed').length : 0,
@@ -1478,7 +1488,7 @@ export async function load(id, powers = false, mode = 'normal') {
 }
 
 /** Une ligne par partie, pour lire une campagne d'un coup d'œil. */
-export const line = r => `${r.level}${r.from != null ? ` [${Math.round(r.from / TILE)}→${Math.round(r.to / TILE)}]` : ''} ${r.style} retard ${r.delay}${r.wait ? `, départ après ${r.wait} pas` : ''} : ${r.ok ? 'fini' : 'ÉCHEC'} en ${r.time} s, ${r.hurts} dégât(s), ${r.deaths} retour(s) à la balise, ${r.fragments} fragment(s)`
+export const line = r => `${r.level}${r.route ? ` (${r.route})` : ''}${r.from != null ? ` [${Math.round(r.from / TILE)}→${Math.round(r.to / TILE)}]` : ''} ${r.style} retard ${r.delay}${r.wait ? `, départ après ${r.wait} pas` : ''} : ${r.ok ? 'fini' : 'ÉCHEC'} en ${r.time} s, ${r.hurts} dégât(s), ${r.deaths} retour(s) à la balise, ${r.fragments} fragment(s)`
   + (r.power ? `, objet trouvé : ${r.power}` : '') + (r.stuck ? ` — ${r.stuck}` : '') + (r.hits.length ? ` — touché : ${r.hits.slice(0, 4).join(' ; ')}${r.hits.length > 4 ? ' …' : ''}` : '');
 
 /**

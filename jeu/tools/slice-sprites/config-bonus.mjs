@@ -1,0 +1,104 @@
+// Carte bonus (0.91.0) : décors des dix thèmes (guide § 12.64). Importé par `config.mjs`.
+// Carte bonus (0.91.0, prompts-bonus.md, guide § 12.64) : planches dans references/08-bonus/, une par thème, lot `bNN`
+// chargé par le niveau bonus de ce thème. Panneaux des carrefours (B01-17 à B10-17) : même case et même ligne de sol
+// que le panneau de la forêt (O17) ; 0 droite, 1 gauche, 2 haut, 3 bas.
+const BX = '08-bonus/';
+/** Les dix thèmes : numéro, nom des fichiers des panneaux. */
+const THEMES = [['01', 'bibliotheque'], ['02', 'cuisine'], ['03', 'jouets'], ['04', 'train'], ['05', 'rapides'], ['06', 'marche'],
+  ['07', 'arbre'], ['08', 'observatoire'], ['09', 'theatre'], ['10', 'voyage']];
+
+/**
+ * Kit de terrain de chaque thème (Bnn-01, douze pièces dans l'ordre du prompt) : boîte de chaque pièce dans la planche
+ * ([x0, y0, x1, y1], pixels), et pour chacune [décalage du dessus plat sous le haut de la boîte, largeur du dessus, son
+ * bord gauche dans la boîte] (mesurés sur la planche : première ligne opaque sur 85 % du milieu de la pièce). Pièces :
+ * 1 bout gauche, 2 bande répétable, 3 bout droit, 4 bloc de remplissage, 7 à 12 plateformes.
+ */
+export const KITS = {
+  '01': { kit: 'B01-01_bibliotheque_kit-plateformes_12_chrome-01.png', box: [[61, 245, 281, 424], [326, 245, 553, 423], [596, 246, 813, 423], [856, 212, 1081, 423], [1126, 246, 1359, 400], [1401, 184, 1620, 426], [34, 611, 290, 738], [316, 576, 522, 739], [546, 625, 904, 738], [924, 617, 1213, 726], [1227, 571, 1406, 737], [1445, 586, 1631, 737]], deck: [[2, 169, 49], [2, 221, 3], [2, 168, 4], [2, 216, 6], [1, 221, 7], [100, 212, 3], [2, 217, 38], [52, 161, 37], [2, 342, 10], [11, 229, 33], [3, 128, 26], [1, 157, 15]] },
+  '02': { kit: 'B02-01_cuisine_kit-plateformes_12_chrome-01.png', box: [[42, 226, 286, 437], [313, 226, 564, 437], [592, 226, 820, 437], [852, 211, 1076, 436], [1100, 272, 1368, 412], [1385, 174, 1625, 444], [18, 608, 282, 737], [300, 578, 540, 745], [555, 622, 904, 739], [922, 599, 1119, 744], [1151, 594, 1347, 745], [1369, 621, 1653, 736]], deck: [[2, 178, 66], [1, 245, 5], [2, 172, 2], [1, 217, 5], [2, 252, 11], [105, 228, 12], [2, 187, 74], [26, 141, 50], [2, 329, 10], [3, 146, 25], [3, 143, 26], [2, 239, 24]] },
+  '03': { kit: 'B03-01_chambre-jouets_kit-plateformes_12_chrome-01.png', box: [[53, 239, 299, 441], [328, 239, 565, 441], [595, 238, 840, 440], [884, 242, 1071, 440], [1101, 276, 1353, 379], [1378, 175, 1614, 441], [55, 598, 190, 745], [217, 619, 442, 731], [459, 619, 875, 731], [902, 581, 1085, 755], [1118, 590, 1377, 747], [1409, 592, 1630, 747]], deck: [[1, 210, 34], [1, 229, 4], [2, 212, 3], [1, 181, 3], [1, 229, 11], [148, 224, 12], [1, 117, 16], [2, 200, 15], [1, 383, 17], [2, 132, 25], [1, 243, 8], [2, 190, 15]] },
+  '04': { kit: 'B04-01_train-nuit_kit-plateformes_12_chrome-01.png', box: [[41, 221, 279, 400], [322, 221, 544, 397], [586, 221, 819, 399], [864, 209, 1065, 398], [1106, 272, 1353, 407], [1389, 158, 1624, 396], [32, 577, 283, 751], [297, 572, 551, 752], [562, 603, 931, 752], [958, 560, 1135, 752], [1162, 572, 1376, 751], [1404, 564, 1648, 749]], deck: [[1, 200, 38], [1, 219, 2], [1, 193, 2], [1, 200, 1], [2, 244, 2], [84, 231, 2], [24, 237, 10], [2, 211, 23], [37, 348, 10], [4, 175, 2], [3, 161, 29], [11, 146, 54]] },
+  '05': { kit: 'B05-01_rapides_kit-plateformes_12_chrome-01.png', box: [[29, 264, 258, 423], [290, 264, 551, 421], [582, 264, 809, 422], [837, 202, 1072, 431], [1095, 244, 1381, 400], [1387, 160, 1647, 436], [20, 655, 209, 757], [225, 652, 493, 755], [502, 635, 942, 764], [959, 644, 1174, 771], [1196, 635, 1389, 766], [1414, 672, 1658, 727]], deck: [[11, 170, 58], [15, 258, 2], [11, 167, 2], [2, 234, 1], [3, 277, 6], [173, 257, 2], [3, 117, 41], [26, 245, 10], [9, 406, 23], [1, 186, 18], [3, 116, 45], [2, 211, 16]] },
+  '06': { kit: 'B06-01_kit-plateformes_12_chrome-01.png', box: [[20, 230, 265, 417], [295, 230, 537, 417], [563, 230, 820, 417], [851, 222, 1066, 418], [1095, 241, 1363, 418], [1385, 127, 1652, 417], [19, 586, 225, 785], [244, 613, 427, 782], [442, 601, 916, 780], [941, 630, 1145, 781], [1164, 598, 1355, 778], [1377, 617, 1653, 778]], deck: [[2, 188, 56], [1, 241, 1], [1, 199, 2], [4, 211, 3], [5, 262, 4], [45, 182, 84], [29, 144, 34], [4, 103, 41], [28, 465, 5], [3, 147, 29], [5, 115, 48], [2, 228, 25]] },
+  '07': { kit: 'B07-01_kit-plateformes_12_chrome-01.png', box: [[33, 226, 284, 407], [316, 248, 535, 389], [569, 228, 824, 396], [863, 178, 1108, 414], [1145, 249, 1372, 384], [1399, 141, 1638, 418], [20, 616, 283, 737], [306, 593, 483, 734], [504, 607, 945, 719], [965, 603, 1172, 733], [1197, 597, 1373, 744], [1389, 599, 1651, 742]], deck: [[24, 199, 51], [2, 216, 2], [22, 209, 2], [2, 242, 2], [3, 219, 5], [101, 151, 87], [5, 181, 43], [29, 160, 14], [17, 419, 3], [22, 168, 19], [6, 112, 40], [19, 247, 3]] },
+  '08': { kit: 'B08-01_kit-plateformes_12_chrome-01.png', box: [[38, 254, 289, 443], [319, 256, 582, 433], [609, 257, 852, 443], [889, 258, 1067, 436], [1105, 270, 1365, 418], [1401, 118, 1630, 433], [34, 621, 310, 763], [331, 590, 556, 772], [575, 594, 995, 756], [1013, 560, 1218, 769], [1237, 633, 1426, 763], [1460, 540, 1635, 772]], deck: [[2, 196, 51], [2, 255, 5], [1, 189, 4], [1, 176, 2], [2, 230, 15], [164, 224, 3], [2, 240, 18], [3, 150, 38], [51, 402, 9], [27, 132, 37], [7, 122, 65], [33, 153, 6]] },
+  '09': { kit: 'B09-01_kit-plateformes_12_chrome-01.png', box: [[34, 220, 257, 383], [293, 219, 549, 381], [591, 219, 818, 381], [862, 170, 1086, 393], [1129, 216, 1383, 364], [1426, 146, 1636, 396], [19, 586, 205, 751], [236, 596, 471, 751], [497, 619, 918, 748], [943, 591, 1169, 749], [1189, 591, 1437, 749], [1456, 649, 1654, 753]], deck: [[1, 173, 50], [1, 247, 7], [1, 181, 1], [1, 223, 1], [2, 249, 4], [119, 206, 4], [2, 167, 19], [13, 215, 15], [1, 375, 25], [2, 216, 2], [2, 245, 2], [3, 124, 42]] },
+  '10': { kit: 'B10-01_kit-plateformes_12_chrome-01.png', box: [[20, 227, 278, 426], [310, 227, 578, 426], [609, 227, 867, 426], [899, 233, 1099, 424], [1131, 248, 1377, 397], [1406, 166, 1652, 429], [24, 606, 234, 725], [269, 591, 439, 745], [480, 565, 923, 734], [963, 593, 1206, 745], [1234, 595, 1428, 736], [1460, 572, 1636, 743]], deck: [[2, 187, 70], [1, 261, 4], [2, 189, 2], [2, 197, 2], [1, 222, 13], [135, 225, 20], [2, 179, 16], [2, 130, 20], [48, 440, 2], [2, 211, 17], [1, 164, 18], [4, 156, 10]] },
+};
+
+/**
+ * Échelle d'un kit : le corps de la bande (du dessus plat au bas de la pièce 2) fait une tuile (96 px du canevas), comme
+ * le demande le prompt (« one tile = the height of the ground strip »).
+ */
+export const kitScale = k => 96 / (k.box[1][3] - k.box[1][1] + 1 - k.deck[1][0]);
+/** Haut et bas communs aux trois pièces du sol (bout gauche, bande, bout droit), pour qu'elles se raccordent. */
+const band = k => [Math.min(k.box[0][1], k.box[1][1], k.box[2][1]), Math.max(k.box[0][3], k.box[1][3], k.box[2][3])];
+
+/**
+ * Éléments du décor de chaque thème : planche, poses gardées (ordre de lecture du découpeur). Seuls des objets posés au
+ * sol, jamais une pièce de mécanisme (tremplin, trappe, ascenseur) ni un objet qu'on croirait utilisable (échelle,
+ * levier d'aiguillage), qu'on prendrait pour une épreuve.
+ */
+const ITEMS = {
+  '01': ['B01-06_bibliotheque_elements_12_chrome-01.png', [3, 8, 9, 10, 11]],
+  '02': ['B02-06_cuisine_elements_12_chrome-01.png', [7]],
+  '03': ['B03-06_chambre-jouets_elements_12_chrome-01.png', [6, 7, 8, 10, 11]],
+  '04': ['B04-06_train-nuit_elements_12_chrome-01.png', [1, 2, 6, 7]],
+  // Rapides : aucun. Tous leurs objets sont dessinés dans l'eau (tonneau, rondin, bouée, pagaie) ; sur la berge, ils
+  // flotteraient sur des éclaboussures, et posés sur l'eau on les prendrait pour des appuis.
+  // Marché : ni le panier ni le poteau d'amarrage, qui ont de l'eau à leur pied.
+  '06': ['B06-06_elements_12_chrome-01.png', [2, 8, 9, 10, 11]],
+  '07': ['B07-06_elements_12_chrome-01.png', [8, 9, 10, 11]],
+  '08': ['B08-06_elements_12_chrome-01.png', [0]],
+  '09': ['B09-06_elements_12_chrome-01.png', [0, 3, 9, 10, 11, 12]],
+  '10': ['B10-04_souvenirs_10_chrome-01.png', [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]],
+};
+
+const crop = ([x0, y0, x1, y1], pad = 0) => ({ left: x0 - pad, top: y0 - pad, width: x1 - x0 + 1 + 2 * pad, height: y1 - y0 + 1 + 2 * pad });
+
+export const BONUS_SHEETS = [
+  // Panneaux des carrefours (B01-17 à B10-17) : même case et même ligne de sol que le panneau de la forêt (O17) ; 0 droite,
+  // 1 gauche, 2 haut, 3 bas.
+  ...THEMES.map(([n, nom]) => ({
+    key: `b${n}_sign`, src: BX + `B${n}-17_panneaux-${nom}.png`, out: `bonus/b${n}/sign`, cell: [216, 200], pick: [0, 1, 2, 3],
+    anchor: 'feet', groundY: 196, minArea: 20000, pack: `b${n}`, meta: {},
+  })),
+  // Plateformes mobiles (pièces 12, 7 et 9 du kit : petite, moyenne, grande), alignées par le dessus de la case.
+  ...THEMES.map(([n]) => {
+    const k = KITS[n], s = kitScale(k), pieces = [11, 6, 8];
+    const w = Math.max(...pieces.map(i => k.box[i][2] - k.box[i][0] + 1)), h = Math.max(...pieces.map(i => k.box[i][3] - k.box[i][1] + 1));
+    return {
+      key: `b${n}_plat`, src: BX + k.kit, out: `bonus/b${n}/plat`, cells: pieces.map(i => { const c = crop(k.box[i], 2); return [c.left, c.top, c.width, c.height]; }),
+      cell: [Math.ceil(w * s) + 16, Math.ceil(h * s) + 12], anchor: 'top', topY: 4, alphaFloor: 40, scale: s, pack: `b${n}`, meta: {},
+    };
+  }),
+  // Éléments du décor, posés par leurs pieds, à l'échelle du kit (le prompt des éléments joint le kit pour l'échelle).
+  ...THEMES.filter(([n]) => ITEMS[n]).map(([n]) => ({
+    key: `b${n}_item`, src: BX + ITEMS[n][0], out: `bonus/b${n}/item`, pick: ITEMS[n][1], cell: [400, 400], anchor: 'feet',
+    groundY: 392, minArea: 4000, alphaFloor: 40, scale: kitScale(KITS[n]), pack: `b${n}`, meta: {},
+  })),
+];
+
+/** Images entières de la carte bonus : sol (bande, embouts, remplissage), plateforme fine, fonds, portail. */
+export const BONUS_IMAGES = [
+  { key: 'map_bonus', src: BX + 'C17_carte-bonus_16x9_chrome-02.png', height: 900, jpg: true, pack: 'dom', out: 'shared/ui/map_bonus' },
+  { key: 'bx_portal_frame', src: BX + 'B00-12_portail-bonus_chrome-02.png', alphaFloor: 40, height: 360, out: 'bonus/portal_frame', pack: 'bx' },
+  ...THEMES.flatMap(([n]) => {
+    const k = KITS[n], s = kitScale(k), [t, b] = band(k), H = Math.round((b - t + 1) * s), o = `bonus/b${n}/`, pack = `b${n}`;
+    const [p9, , ] = [k.box[8]], d9 = k.deck[8][0], w9 = p9[2] - p9[0] + 1, end = Math.round(w9 * 0.28);
+    const far = { '10': 'B10-13-1_fond_chrome-01.png' }[n] ?? null;
+    return [
+      { key: `b${n}_ground_top`, src: BX + k.kit, crop: { left: k.box[1][0] + 2, top: t, width: k.box[1][2] - k.box[1][0] - 3, height: b - t + 1 }, alphaFloor: 40, tileX: 0.15, height: H, out: o + 'ground_top', pack },
+      { key: `b${n}_ground_cap_l`, src: BX + k.kit, crop: { left: k.box[0][0] - 2, top: t, width: k.box[0][2] - k.box[0][0] + 3, height: b - t + 1 }, alphaFloor: 40, fadeInner: { side: 'right', width: 0.3 }, height: H, out: o + 'ground_cap_l', pack },
+      { key: `b${n}_ground_cap_r`, src: BX + k.kit, crop: { left: k.box[2][0], top: t, width: k.box[2][2] - k.box[2][0] + 3, height: b - t + 1 }, alphaFloor: 40, fadeInner: { side: 'left', width: 0.3 }, height: H, out: o + 'ground_cap_r', pack },
+      { key: `b${n}_ground_fill`, src: BX + k.kit, crop: crop(k.box[3], -4), tileX: 0.15, tileY: 0.15, height: Math.round((k.box[3][3] - k.box[3][1] - 7) * s), out: o + 'ground_fill', pack },
+      // Plateforme fine : la grande plateforme du kit (pièce 9), ses deux bouts et son milieu répété (pris sous le dessus plat).
+      { key: `b${n}_plank_l`, src: BX + k.kit, crop: { left: p9[0] - 2, top: p9[1] - 2, width: end + 2, height: p9[3] - p9[1] + 5 }, alphaFloor: 40, height: Math.round((p9[3] - p9[1] + 5) * s), out: o + 'plank_l', pack },
+      { key: `b${n}_plank_r`, src: BX + k.kit, crop: { left: p9[2] - end + 1, top: p9[1] - 2, width: end + 2, height: p9[3] - p9[1] + 5 }, alphaFloor: 40, height: Math.round((p9[3] - p9[1] + 5) * s), out: o + 'plank_r', pack },
+      { key: `b${n}_plank_mid`, src: BX + k.kit, crop: { left: p9[0] + Math.round(w9 * 0.36), top: p9[1] + d9, width: Math.round(w9 * 0.28), height: p9[3] - p9[1] + 3 - d9 }, alphaFloor: 40, tileX: 0.15, height: Math.round((p9[3] - p9[1] + 3 - d9) * s), out: o + 'plank_mid', pack },
+      { key: `b${n}_bg_far`, src: BX + (far ?? `B${n}-13-1_` + (n === '01' ? 'bibliotheque_' : n === '02' ? 'cuisine_' : '') + 'fond-lointain_chrome-01.png'), tileX: 0.12, height: 1080, jpg: true, out: o + 'bg_far', pack },
+      { key: `b${n}_bg_mid`, src: BX + `B${n}-13-3_couche-intermediaire_chrome-01.png`, tileX: 0.12, height: 1080, out: o + 'bg_mid', pack },
+      { key: `b${n}_bg_deep`, src: BX + `B${n}-16_fond-etage-bas_chrome-01.png`, tileX: 0.12, height: 1080, jpg: true, out: o + 'bg_deep', pack },
+    ];
+  }),
+];

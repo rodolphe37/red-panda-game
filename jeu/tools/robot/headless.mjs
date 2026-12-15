@@ -7,6 +7,8 @@
 //   options : --styles lanterne,sauteur  --delays 0,3  --waits 0,51  --pages 6  --why (détail des dégâts)
 //             --pouvoirs : chaque partie avec tous les pouvoirs allumés (`game/powers.ts`) ; sinon, sans aucun
 //             --difficile, --facile : le mode de difficulté (`game/difficulty.ts`) ; sinon, Normal
+//             --parcours haut,bas : carte bonus, les étages joués (`level.routes`) ; sinon, les trois
+//             --bonus : les dix niveaux de la carte bonus
 //   Le bilan dit, pour chaque niveau qui cache un objet à pouvoir, combien de parties l'ont ramassé (détours).
 //
 // Un niveau fait main allongé (`level.segments`) se joue passage par passage : le robot part juste avant chacun et doit
@@ -25,9 +27,12 @@ const delays = list('--delays', quick ? '0' : '0,3,11').map(Number);
 const waits = list('--waits', quick ? '0' : '0,24,51,87,126').map(Number);
 const pages = Number(opt('--pages', '6'));
 const why = flag('--why');
+// `--trace 30` : la position du panda tous les 30 pas, affichée pour une partie ratée.
+const trace = Number(opt('--trace', '0'));
 const powers = flag('--pouvoirs');
 const mode = flag('--difficile') ? 'hard' : flag('--facile') ? 'easy' : 'normal';
-const named = argv.filter((a, i) => !a.startsWith('--') && !['--styles', '--delays', '--waits', '--pages'].includes(argv[i - 1]));
+const named = argv.filter((a, i) => !a.startsWith('--') && !['--styles', '--delays', '--waits', '--pages', '--parcours', '--trace'].includes(argv[i - 1]));
+const parcours = opt('--parcours', '') ? list('--parcours', '') : null;
 
 const vite = await createServer({
   server: { port: 5191, strictPort: false, host: '127.0.0.1', hmr: false, watch: null },
@@ -39,7 +44,10 @@ await vite.listen();
 const origin = vite.resolvedUrls.local[0].replace(/\/$/, '');
 
 let ids = named;
-if (flag('--tout') || !ids.length) {
+if (flag('--bonus')) {
+  const { BONUS_LEVELS } = await vite.ssrLoadModule('/src/game/level/index.ts');
+  ids = [...ids, ...BONUS_LEVELS.map(l => l.id)];
+} else if (flag('--tout') || !ids.length) {
   const { LEVELS } = await vite.ssrLoadModule('/src/game/level/index.ts');
   ids = LEVELS.filter(l => !l.guardian).map(l => l.id);
 }
@@ -72,6 +80,8 @@ const jobs = [];
       await robot.load(id, false, mode);
       const L = window.__level, m = L.level.room;
       if (!L.level.plan) return [];
+      // Carte bonus : un parcours par étage, joué d'un bout à l'autre.
+      if (L.level.routes) return Object.keys(L.level.routes).map(route => ({ route }));
       const segs = L.level.segments ?? [null];
       // Niveau fait main allongé dont la pièce secrète est hors des passages : sa visite se joue à part, de quatre cases
       // avant l'entrée à trois cases après.
@@ -80,7 +90,10 @@ const jobs = [];
       return segs;
     }, { id, mode });
     if (!segs.length) { console.log(`${id} : pas de parcours écrit, rien à jouer`); continue; }
-    for (const seg of segs) for (const style of styles) for (const delay of delays) for (const wait of waits) jobs.push({ id, seg, style, delay, wait });
+    for (const seg of segs) {
+      if (seg?.route && parcours && !parcours.includes(seg.route)) continue;
+      for (const style of styles) for (const delay of delays) for (const wait of waits) jobs.push({ id, seg, style, delay, wait });
+    }
   }
   await page.close();
 }
@@ -93,18 +106,20 @@ async function worker() {
   const page = await openPage();
   while (next < jobs.length) {
     const job = jobs[next++];
-    const r = await page.evaluate(async ({ id, seg, style, delay, wait, why, powers, mode }) => {
+    const r = await page.evaluate(async ({ id, seg, style, delay, wait, why, trace, powers, mode }) => {
       const robot = await import('/tools/robot/robot.js');
       await robot.load(id, powers, mode);
-      const res = await robot.run({ style, delay, wait, why, ...(seg ? { from: seg.x0, to: seg.x1 } : {}) });
+      // Un étage de la carte bonus est deux fois plus long qu'un niveau : la partie a plus de temps.
+      const res = await robot.run({ style, delay, wait, why, ...(trace ? { trace } : {}), ...(seg?.route ? { route: seg.route, max: 1500 } : seg ? { from: seg.x0, to: seg.x1 } : {}) });
       return { ...res, text: robot.line(res) };
-    }, { ...job, why, powers, mode });
+    }, { ...job, why, trace, powers, mode });
     results.push(r);
     done++;
     const good = r.ok && !r.hurts && !r.deaths;
     if (!good) {
       console.log(`✗ ${r.text}`);
       if (why && r.why) for (const w of r.why) console.log(w.split('\n').map(l => `      ${l}`).join('\n'));
+      if (r.trace) console.log(r.trace.map(l => `      ${l}`).join('\n'));
     }
     if (done % 25 === 0) console.log(`  … ${done}/${jobs.length} (${Math.round((Date.now() - t0) / 1000)} s)`);
   }

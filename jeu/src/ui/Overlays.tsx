@@ -6,7 +6,7 @@ import { Distinctions, Sprite } from './Sprite';
 import { formatTime, uiUrl } from './util';
 import { levelInfo } from '../game/level';
 import { GUARDIANS, MINI_GUARDIANS } from '../game/guardians';
-import { gameFinished, markModeUpOffered, modeUpOffered } from '../game/save';
+import { bonusToAnnounce, gameFinished, markBonusAnnounced, markModeUpOffered, modeUpOffered } from '../game/save';
 import { mode, MODES, setMode, type Mode } from '../game/difficulty';
 
 const capital = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
@@ -70,6 +70,7 @@ export function Overlays() {
               Le mode assisté est repassé en normal. Pour le garder ou le retrouver : Réglages → Jeu → Difficulté.
             </p>
           )}
+          <BonusOpened />
           <ModeUp />
           {results.next
             ? <button className="primary" autoFocus onClick={() => commands.send('next')}>Niveau suivant</button>
@@ -142,6 +143,19 @@ export function Overlays() {
     );
   }
   return null;
+}
+
+/** Jeu fini (les 200 niveaux) : l'écran de fin annonce, une seule fois, que la carte bonus est ouverte. */
+function BonusOpened() {
+  const [show] = useState(() => bonusToAnnounce());
+  useEffect(() => { if (show) markBonusAnnounced(); }, [show]);
+  if (!show) return null;
+  return (
+    <p className="set-text mode-up">
+      La carte bonus est ouverte ! Dix niveaux à trois étages t’attendent, après le monde 10 : prends la flèche « Monde
+      suivant » de la carte.
+    </p>
+  );
 }
 
 /**

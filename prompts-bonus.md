@@ -1426,3 +1426,207 @@ DO NOT INCLUDE: characters, faces, playable ground, writing, question-mark block
 FINAL CHECK: one single opaque layer, a little darker than Image 1; its left and right edges match seamlessly.
 ```
 
+## Partie 3 — à la mise en jeu (0.91.0)
+
+Demandé par le joueur le 15 décembre 2026 : une signalisation qui montre qu'il y a plusieurs chemins, **dessinée pour chaque niveau** (« il en faut qui coïncide en terme de design avec chaque niveau »). Le jeu pose un panneau devant chaque courant qui monte à l'étage du dessus (flèche vers le haut) et devant chaque trouée qui descend à l'étage du dessous (flèche vers le bas), à l'entrée, à chaque carrefour et à l'arrivée ; les flèches de côté servent au besoin. Une demande par thème, chacune avec le kit de son thème. Au tri : quatre panneaux de même taille sur la même ligne de sol (droite, gauche, haut, bas), vraie transparence, rien de coupé, aucune écriture, ni rose ni violet, gros plan sur les bords ; à découper en `bnn_sign` (4 images, ancrage aux pieds), comme `sign`.
+
+#### 73 · B01-17 — Bibliothèque des géants — panneaux des carrefours · ✅ VALIDÉ
+- **Résultat (15 déc. 2026) :** `B01-17_panneaux-bibliotheque.png` (1672 × 941, vraie transparence), validé en gros plan : chêne miel bordé de cuir rouge, pied de laiton, médaillon au livre. Découpé en `b01_sign` (lot `b01`).
+- **Joindre, dans cet ordre :**
+  1. `R-PANNEAU__O17_panneaux-fleches_4.png` — forme seule : poteau planté, planche taillée en flèche, quatre directions
+  2. `R-BONUS-01__B01-01_kit.png` — le kit B01-01 validé : couleurs, matières et échelle du thème
+- **Format à choisir avant d'envoyer :** paysage 16:9
+- **Au tri, vérifier :** quatre panneaux identiques sauf la flèche (droite, gauche, haut, bas), même taille, même ligne de sol, matières du thème, aucune feuille de la forêt, aucune écriture, vraie transparence.
+
+```text
+STRICT GAME ASSET. This is a production sprite sheet for an original 2D platformer game, not an illustration. Follow the format, the layout, the count and the colours below exactly, and add nothing that is not listed. Each attached image has one role, stated below: use it for that role only; never copy its content, its layout or its background.
+
+FORMAT: landscape 16:9. Exactly FOUR drawings on one single row, the same signpost in four versions, same size, all standing on the same invisible ground line. Between two neighbouring drawings there is a clear empty gap of at least 4 % of the image width, and nothing ever overlaps the next drawing: draw each drawing a little smaller if needed. Leave a margin of at least 6 % of the image size on every side (left, right, top and bottom): nothing touches any edge. REAL transparent background (real alpha channel): never a white, grey or coloured background, never a drawn checkerboard. The space between and around the drawings is 100 % transparent: no haze, no mist, no pale band, no halo, no cast shadow, no specks; each drawing has a clean, crisp outline.
+ATTACHED IMAGES: Image 1 shows the signposts of the forest world of the same game: keep ONLY their general construction (a short post standing on the ground, one thick board cut as an arrow), their size and their four directions; do not copy their leaves, their ivy, their stones or their wood. Image 2 is the validated terrain kit of the giants’ library, a bonus world of the game: use ONLY its colours, its materials, its soft 3D rendering and its scale; draw none of its pieces.
+SUBJECT: the crossroads signpost of the giants’ library: a short post of honey-coloured oak standing on a small brass foot; one thick board of honey-coloured oak cut as an arrow, edged all around with a strip of deep-red leather like a book spine, two small round brass studs; at the centre of the board, one small round carved medallion in relief showing a small open book with cream pages. The four drawings are identical except the direction of the arrow.
+LAYOUT: one row: 1 the arrow points to the right; 2 the arrow points to the left; 3 the arrow points straight up (the board stands upright on the post); 4 the arrow points straight down (the board stands upright on the post, the arrow tip just above the foot of the post).
+STYLE AND COLOURS: soft 3D rendering, light from the top left, the plush cosy style of the game, a giants’ library: warm honey-coloured oak shelves, giant leather book spines in deep red, forest green, navy blue and ochre, cream paper, small brass fittings. Cosy and warm. Never pink, never violet, never purple.
+DO NOT INCLUDE: ivy, leaves of the forest signposts, ground strip, glow, sparkles, anything hanging, writing, question-mark block, brick block, green pipe, power-up mushroom, coins, rings, stars, pink, magenta, salmon, violet, purple, glowing amber, text, letters, numbers, logo.
+FINAL CHECK: four signposts in one row, same size, same ground line, arrows right, left, up, down; transparent background.
+```
+
+#### 74 · B02-17 — Cuisine des géants — panneaux des carrefours · ✅ VALIDÉ
+- **Résultat (15 déc. 2026) :** `B02-17_panneaux-cuisine.png` (1672 × 941, vraie transparence), validé en gros plan : manche de cuillère dans un pot de terre cuite, planche beurre, médaillon à la casserole de cuivre. Découpé en `b02_sign` (lot `b02`).
+- **Joindre, dans cet ordre :**
+  1. `R-PANNEAU__O17_panneaux-fleches_4.png` — forme seule : poteau planté, planche taillée en flèche, quatre directions
+  2. `R-BONUS-02__B02-01_kit.png` — le kit B02-01 validé : couleurs, matières et échelle du thème
+- **Format à choisir avant d'envoyer :** paysage 16:9
+- **Au tri, vérifier :** quatre panneaux identiques sauf la flèche (droite, gauche, haut, bas), même taille, même ligne de sol, matières du thème, aucune feuille de la forêt, aucune écriture, vraie transparence.
+
+```text
+STRICT GAME ASSET. This is a production sprite sheet for an original 2D platformer game, not an illustration. Follow the format, the layout, the count and the colours below exactly, and add nothing that is not listed. Each attached image has one role, stated below: use it for that role only; never copy its content, its layout or its background.
+
+FORMAT: landscape 16:9. Exactly FOUR drawings on one single row, the same signpost in four versions, same size, all standing on the same invisible ground line. Between two neighbouring drawings there is a clear empty gap of at least 4 % of the image width, and nothing ever overlaps the next drawing: draw each drawing a little smaller if needed. Leave a margin of at least 6 % of the image size on every side (left, right, top and bottom): nothing touches any edge. REAL transparent background (real alpha channel): never a white, grey or coloured background, never a drawn checkerboard. The space between and around the drawings is 100 % transparent: no haze, no mist, no pale band, no halo, no cast shadow, no specks; each drawing has a clean, crisp outline.
+ATTACHED IMAGES: Image 1 shows the signposts of the forest world of the same game: keep ONLY their general construction (a short post standing on the ground, one thick board cut as an arrow), their size and their four directions; do not copy their leaves, their ivy, their stones or their wood. Image 2 is the validated terrain kit of the giants’ kitchen, a bonus world of the game: use ONLY its colours, its materials, its soft 3D rendering and its scale; draw none of its pieces.
+SUBJECT: the crossroads signpost of the giants’ kitchen: a short post shaped like the handle of a big wooden spoon, standing in a small round terracotta pot; one thick board cut as an arrow, like a butter-yellow painted wooden chopping board with a soft rounded bevel, two small round copper pegs; at the centre of the board, one small round carved medallion in relief showing a small copper saucepan. The four drawings are identical except the direction of the arrow.
+LAYOUT: one row: 1 the arrow points to the right; 2 the arrow points to the left; 3 the arrow points straight up (the board stands upright on the post); 4 the arrow points straight down (the board stands upright on the post, the arrow tip just above the foot of the post).
+STYLE AND COLOURS: soft 3D rendering, light from the top left, the plush cosy style of the game, a giants’ kitchen: butter-yellow and cream painted wood, pale sage-green cupboards, terracotta floor tiles, warm copper pots, white porcelain with blue stripes, honey oak worktops. Cosy and warm. Never pink, never violet, never purple.
+DO NOT INCLUDE: ivy, leaves of the forest signposts, ground strip, glow, sparkles, anything hanging, writing, question-mark block, brick block, green pipe, power-up mushroom, coins, rings, stars, pink, magenta, salmon, violet, purple, glowing amber, text, letters, numbers, logo.
+FINAL CHECK: four signposts in one row, same size, same ground line, arrows right, left, up, down; transparent background.
+```
+
+#### 75 · B03-17 — Chambre des jouets — panneaux des carrefours · ✅ VALIDÉ
+- **Résultat (15 déc. 2026) :** `B03-17_panneaux-jouets.png` (1672 × 941, vraie transparence), validé en gros plan : pile de cubes (feuille, triangle, lune), planche bleu ciel bordée de rouge, disque jaune. Découpé en `b03_sign` (lot `b03`).
+- **Joindre, dans cet ordre :**
+  1. `R-PANNEAU__O17_panneaux-fleches_4.png` — forme seule : poteau planté, planche taillée en flèche, quatre directions
+  2. `R-BONUS-03__B03-01_kit.png` — le kit B03-01 validé : couleurs, matières et échelle du thème
+- **Format à choisir avant d'envoyer :** paysage 16:9
+- **Au tri, vérifier :** quatre panneaux identiques sauf la flèche (droite, gauche, haut, bas), même taille, même ligne de sol, matières du thème, aucune feuille de la forêt, aucune écriture, vraie transparence.
+
+```text
+STRICT GAME ASSET. This is a production sprite sheet for an original 2D platformer game, not an illustration. Follow the format, the layout, the count and the colours below exactly, and add nothing that is not listed. Each attached image has one role, stated below: use it for that role only; never copy its content, its layout or its background.
+
+FORMAT: landscape 16:9. Exactly FOUR drawings on one single row, the same signpost in four versions, same size, all standing on the same invisible ground line. Between two neighbouring drawings there is a clear empty gap of at least 4 % of the image width, and nothing ever overlaps the next drawing: draw each drawing a little smaller if needed. Leave a margin of at least 6 % of the image size on every side (left, right, top and bottom): nothing touches any edge. REAL transparent background (real alpha channel): never a white, grey or coloured background, never a drawn checkerboard. The space between and around the drawings is 100 % transparent: no haze, no mist, no pale band, no halo, no cast shadow, no specks; each drawing has a clean, crisp outline.
+ATTACHED IMAGES: Image 1 shows the signposts of the forest world of the same game: keep ONLY their general construction (a short post standing on the ground, one thick board cut as an arrow), their size and their four directions; do not copy their leaves, their ivy, their stones or their wood. Image 2 is the validated terrain kit of the giants’ toy room, a bonus world of the game: use ONLY its colours, its materials, its soft 3D rendering and its scale; draw none of its pieces.
+SUBJECT: the crossroads signpost of the giants’ toy room: a short post made of three toy wooden blocks stacked on one another (honey wood, tomato red, sky blue), each block plain or with one painted shape only (a circle, a triangle, a leaf, a half-moon); one thick board of sky-blue painted wood cut as an arrow, with a tomato-red painted border, two small round sunflower-yellow pegs; at the centre of the board, one small round carved medallion in relief showing a painted sunflower-yellow circle. The four drawings are identical except the direction of the arrow.
+LAYOUT: one row: 1 the arrow points to the right; 2 the arrow points to the left; 3 the arrow points straight up (the board stands upright on the post); 4 the arrow points straight down (the board stands upright on the post, the arrow tip just above the foot of the post).
+STYLE AND COLOURS: soft 3D rendering, light from the top left, the plush cosy style of the game, a giant child’s bedroom full of toys: honey-wood floorboards, cream walls, soft toy colours (tomato red, sunflower yellow, sky blue, leaf green, honey wood), a patchwork quilt. Gentle and playful. Never pink, never violet, never purple.
+DO NOT INCLUDE: ivy, leaves of the forest signposts, ground strip, glow, sparkles, anything hanging, writing, question-mark block, brick block, green pipe, power-up mushroom, coins, rings, stars, pink, magenta, salmon, violet, purple, glowing amber, text, letters, numbers, logo.
+FINAL CHECK: four signposts in one row, same size, same ground line, arrows right, left, up, down; transparent background.
+```
+
+#### 76 · B04-17 — Grand train de nuit — panneaux des carrefours · ✅ VALIDÉ
+- **Résultat (15 déc. 2026) :** `B04-17_panneaux-train.png` (1672 × 941, vraie transparence), validé en gros plan : fonte et rivets sur socle de pierre, émail vert bouteille cerclé de laiton, roue de train. Découpé en `b04_sign` (lot `b04`).
+- **Joindre, dans cet ordre :**
+  1. `R-PANNEAU__O17_panneaux-fleches_4.png` — forme seule : poteau planté, planche taillée en flèche, quatre directions
+  2. `R-BONUS-04__B04-01_kit.png` — le kit B04-01 validé : couleurs, matières et échelle du thème
+- **Format à choisir avant d'envoyer :** paysage 16:9
+- **Au tri, vérifier :** quatre panneaux identiques sauf la flèche (droite, gauche, haut, bas), même taille, même ligne de sol, matières du thème, aucune feuille de la forêt, aucune écriture, vraie transparence.
+
+```text
+STRICT GAME ASSET. This is a production sprite sheet for an original 2D platformer game, not an illustration. Follow the format, the layout, the count and the colours below exactly, and add nothing that is not listed. Each attached image has one role, stated below: use it for that role only; never copy its content, its layout or its background.
+
+FORMAT: landscape 16:9. Exactly FOUR drawings on one single row, the same signpost in four versions, same size, all standing on the same invisible ground line. Between two neighbouring drawings there is a clear empty gap of at least 4 % of the image width, and nothing ever overlaps the next drawing: draw each drawing a little smaller if needed. Leave a margin of at least 6 % of the image size on every side (left, right, top and bottom): nothing touches any edge. REAL transparent background (real alpha channel): never a white, grey or coloured background, never a drawn checkerboard. The space between and around the drawings is 100 % transparent: no haze, no mist, no pale band, no halo, no cast shadow, no specks; each drawing has a clean, crisp outline.
+ATTACHED IMAGES: Image 1 shows the signposts of the forest world of the same game: keep ONLY their general construction (a short post standing on the ground, one thick board cut as an arrow), their size and their four directions; do not copy their leaves, their ivy, their stones or their wood. Image 2 is the validated terrain kit of the great night train, a bonus world of the game: use ONLY its colours, its materials, its soft 3D rendering and its scale; draw none of its pieces.
+SUBJECT: the crossroads signpost of the great night train: a short post of soot-grey iron with small brass rivets, standing on a small block of pale grey stone; one thick enamelled board of bottle-green metal cut as an arrow, with a thin polished brass trim all around, two small brass rivets; at the centre of the board, one small round carved medallion in relief showing a small iron train wheel with brass spokes. The four drawings are identical except the direction of the arrow.
+LAYOUT: one row: 1 the arrow points to the right; 2 the arrow points to the left; 3 the arrow points straight up (the board stands upright on the post); 4 the arrow points straight down (the board stands upright on the post, the arrow tip just above the foot of the post).
+STYLE AND COLOURS: soft 3D rendering, light from the top left, the plush cosy style of the game, a great night train: bottle-green and deep wine-red painted wagons with brass trims and rivets, dark walnut wood and cream curtains inside, soot-grey iron wheels and rails, a deep night-blue sky. Every window is dark blue with its cream curtain drawn: no lit window, no glow. Never pink, never violet, never purple.
+DO NOT INCLUDE: ivy, leaves of the forest signposts, ground strip, glow, sparkles, anything hanging, writing, question-mark block, brick block, green pipe, power-up mushroom, coins, rings, stars, pink, magenta, salmon, violet, purple, glowing amber, text, letters, numbers, logo.
+FINAL CHECK: four signposts in one row, same size, same ground line, arrows right, left, up, down; transparent background.
+```
+
+#### 77 · B05-17 — Rapides en radeau — panneaux des carrefours · ✅ VALIDÉ
+- **Résultat (15 déc. 2026) :** `B05-17_panneaux-rapides.png` (1672 × 941, vraie transparence), validé en gros plan : bois flotté lié de corde, galets, mousse et fougère, médaillon à la vague. Découpé en `b05_sign` (lot `b05`).
+- **Joindre, dans cet ordre :**
+  1. `R-PANNEAU__O17_panneaux-fleches_4.png` — forme seule : poteau planté, planche taillée en flèche, quatre directions
+  2. `R-BONUS-05__B05-01_kit.png` — le kit B05-01 validé : couleurs, matières et échelle du thème
+- **Format à choisir avant d'envoyer :** paysage 16:9
+- **Au tri, vérifier :** quatre panneaux identiques sauf la flèche (droite, gauche, haut, bas), même taille, même ligne de sol, matières du thème, aucune feuille de la forêt, aucune écriture, vraie transparence.
+
+```text
+STRICT GAME ASSET. This is a production sprite sheet for an original 2D platformer game, not an illustration. Follow the format, the layout, the count and the colours below exactly, and add nothing that is not listed. Each attached image has one role, stated below: use it for that role only; never copy its content, its layout or its background.
+
+FORMAT: landscape 16:9. Exactly FOUR drawings on one single row, the same signpost in four versions, same size, all standing on the same invisible ground line. Between two neighbouring drawings there is a clear empty gap of at least 4 % of the image width, and nothing ever overlaps the next drawing: draw each drawing a little smaller if needed. Leave a margin of at least 6 % of the image size on every side (left, right, top and bottom): nothing touches any edge. REAL transparent background (real alpha channel): never a white, grey or coloured background, never a drawn checkerboard. The space between and around the drawings is 100 % transparent: no haze, no mist, no pale band, no halo, no cast shadow, no specks; each drawing has a clean, crisp outline.
+ATTACHED IMAGES: Image 1 shows the signposts of the forest world of the same game: keep ONLY their general construction (a short post standing on the ground, one thick board cut as an arrow), their size and their four directions; do not copy their leaves, their ivy, their stones or their wood. Image 2 is the validated terrain kit of the raft rapids, a bonus world of the game: use ONLY its colours, its materials, its soft 3D rendering and its scale; draw none of its pieces.
+SUBJECT: the crossroads signpost of the raft rapids: a short post of pale driftwood standing among a few round grey granite pebbles with a little bright moss; one thick board of pale driftwood cut as an arrow, tied to the post with a short coil of rope, two small wooden pegs; at the centre of the board, one small round carved medallion in relief showing one curling turquoise wave with white foam. The four drawings are identical except the direction of the arrow.
+LAYOUT: one row: 1 the arrow points to the right; 2 the arrow points to the left; 3 the arrow points straight up (the board stands upright on the post); 4 the arrow points straight down (the board stands upright on the post, the arrow tip just above the foot of the post).
+STYLE AND COLOURS: soft 3D rendering, light from the top left, the plush cosy style of the game, a summer mountain river canyon: warm sandstone and grey granite cliffs, bright moss and ferns, turquoise water with soft white foam, pine trees, pale driftwood. Fresh and lively. Never pink, never violet, never purple.
+DO NOT INCLUDE: ivy, leaves of the forest signposts, ground strip, glow, sparkles, anything hanging, writing, question-mark block, brick block, green pipe, power-up mushroom, coins, rings, stars, pink, magenta, salmon, violet, purple, glowing amber, text, letters, numbers, logo.
+FINAL CHECK: four signposts in one row, same size, same ground line, arrows right, left, up, down; transparent background.
+```
+
+#### 78 · B06-17 — Marché flottant de nuit — panneaux des carrefours · ✅ VALIDÉ
+- **Résultat (15 déc. 2026) :** `B06-17_panneaux-marche.png` (1672 × 941, vraie transparence), validé en gros plan : bambous liés, socle de teck, tressage ocre et safran, fruit corail. Découpé en `b06_sign` (lot `b06`).
+- **Joindre, dans cet ordre :**
+  1. `R-PANNEAU__O17_panneaux-fleches_4.png` — forme seule : poteau planté, planche taillée en flèche, quatre directions
+  2. `R-BONUS-06__B06-01_kit.png` — le kit B06-01 validé : couleurs, matières et échelle du thème
+- **Format à choisir avant d'envoyer :** paysage 16:9
+- **Au tri, vérifier :** quatre panneaux identiques sauf la flèche (droite, gauche, haut, bas), même taille, même ligne de sol, matières du thème, aucune feuille de la forêt, aucune écriture, vraie transparence.
+
+```text
+STRICT GAME ASSET. This is a production sprite sheet for an original 2D platformer game, not an illustration. Follow the format, the layout, the count and the colours below exactly, and add nothing that is not listed. Each attached image has one role, stated below: use it for that role only; never copy its content, its layout or its background.
+
+FORMAT: landscape 16:9. Exactly FOUR drawings on one single row, the same signpost in four versions, same size, all standing on the same invisible ground line. Between two neighbouring drawings there is a clear empty gap of at least 4 % of the image width, and nothing ever overlaps the next drawing: draw each drawing a little smaller if needed. Leave a margin of at least 6 % of the image size on every side (left, right, top and bottom): nothing touches any edge. REAL transparent background (real alpha channel): never a white, grey or coloured background, never a drawn checkerboard. The space between and around the drawings is 100 % transparent: no haze, no mist, no pale band, no halo, no cast shadow, no specks; each drawing has a clean, crisp outline.
+ATTACHED IMAGES: Image 1 shows the signposts of the forest world of the same game: keep ONLY their general construction (a short post standing on the ground, one thick board cut as an arrow), their size and their four directions; do not copy their leaves, their ivy, their stones or their wood. Image 2 is the validated terrain kit of the night floating market, a bonus world of the game: use ONLY its colours, its materials, its soft 3D rendering and its scale; draw none of its pieces.
+SUBJECT: the crossroads signpost of the night floating market: a short post of bundled bamboo tied with palm string, standing on a small square base of dark teak; one thick board of dark teak cut as an arrow, its face covered with a woven palm-leaf panel in ochre and saffron, two small round teak pegs; at the centre of the board, one small round carved medallion in relief showing one small round coral-orange fruit with a green leaf. The four drawings are identical except the direction of the arrow.
+LAYOUT: one row: 1 the arrow points to the right; 2 the arrow points to the left; 3 the arrow points straight up (the board stands upright on the post); 4 the arrow points straight down (the board stands upright on the post, the arrow tip just above the foot of the post).
+STYLE AND COLOURS: soft 3D rendering, light from the top left, the plush cosy style of the game, a floating market at night: deep teal and night-blue water, dark teak boats and piers, bundled bamboo, woven palm-leaf awnings in ochre and saffron, round paper lanterns in coral orange, jade green and cream whose paper glows softly from inside in its own colour, baskets of round fruits. Never pink, never violet, never purple.
+DO NOT INCLUDE: ivy, leaves of the forest signposts, ground strip, glow, sparkles, anything hanging, writing, question-mark block, brick block, green pipe, power-up mushroom, coins, rings, stars, pink, magenta, salmon, violet, purple, glowing amber, text, letters, numbers, logo.
+FINAL CHECK: four signposts in one row, same size, same ground line, arrows right, left, up, down; transparent background.
+```
+
+#### 79 · B07-17 — Arbre-monde — panneaux des carrefours · ✅ VALIDÉ
+- **Résultat (15 déc. 2026) :** `B07-17_panneaux-arbre.png` (1672 × 941, vraie transparence), validé en gros plan : branche d'écorce sur un tertre de mousse, fleurs blanches, gouttes de sève, médaillon à la feuille. Découpé en `b07_sign` (lot `b07`).
+- **Joindre, dans cet ordre :**
+  1. `R-PANNEAU__O17_panneaux-fleches_4.png` — forme seule : poteau planté, planche taillée en flèche, quatre directions
+  2. `R-BONUS-07__B07-01_kit.png` — le kit B07-01 validé : couleurs, matières et échelle du thème
+- **Format à choisir avant d'envoyer :** paysage 16:9
+- **Au tri, vérifier :** quatre panneaux identiques sauf la flèche (droite, gauche, haut, bas), même taille, même ligne de sol, matières du thème, aucune feuille de la forêt, aucune écriture, vraie transparence.
+
+```text
+STRICT GAME ASSET. This is a production sprite sheet for an original 2D platformer game, not an illustration. Follow the format, the layout, the count and the colours below exactly, and add nothing that is not listed. Each attached image has one role, stated below: use it for that role only; never copy its content, its layout or its background.
+
+FORMAT: landscape 16:9. Exactly FOUR drawings on one single row, the same signpost in four versions, same size, all standing on the same invisible ground line. Between two neighbouring drawings there is a clear empty gap of at least 4 % of the image width, and nothing ever overlaps the next drawing: draw each drawing a little smaller if needed. Leave a margin of at least 6 % of the image size on every side (left, right, top and bottom): nothing touches any edge. REAL transparent background (real alpha channel): never a white, grey or coloured background, never a drawn checkerboard. The space between and around the drawings is 100 % transparent: no haze, no mist, no pale band, no halo, no cast shadow, no specks; each drawing has a clean, crisp outline.
+ATTACHED IMAGES: Image 1 shows the signposts of the forest world of the same game: keep ONLY their general construction (a short post standing on the ground, one thick board cut as an arrow), their size and their four directions; do not copy their leaves, their ivy, their stones or their wood. Image 2 is the validated terrain kit of the world tree, a bonus world of the game: use ONLY its colours, its materials, its soft 3D rendering and its scale; draw none of its pieces.
+SUBJECT: the crossroads signpost of the world tree: a short sturdy branch of warm brown bark rooted in a small mound of bright moss; one thick board of smooth pale wood cut as an arrow, with warm brown bark along its edges, two small round knots as pegs; at the centre of the board, one small round carved medallion in relief showing one round fresh-green leaf. The four drawings are identical except the direction of the arrow.
+LAYOUT: one row: 1 the arrow points to the right; 2 the arrow points to the left; 3 the arrow points straight up (the board stands upright on the post); 4 the arrow points straight down (the board stands upright on the post, the arrow tip just above the foot of the post).
+STYLE AND COLOURS: soft 3D rendering, light from the top left, the plush cosy style of the game, an immense ancient tree: warm brown bark with deep soft grooves, bright moss, round fresh-green leaves, pale lime-green translucent sap, small white flowers. Fresh and bright. Never pink, never violet, never purple.
+DO NOT INCLUDE: ivy, leaves of the forest signposts, ground strip, glow, sparkles, anything hanging, writing, question-mark block, brick block, green pipe, power-up mushroom, coins, rings, stars, pink, magenta, salmon, violet, purple, glowing amber, text, letters, numbers, logo.
+FINAL CHECK: four signposts in one row, same size, same ground line, arrows right, left, up, down; transparent background.
+```
+
+#### 80 · B08-17 — Observatoire des étoiles filantes — panneaux des carrefours · ✅ VALIDÉ
+- **Résultat (15 déc. 2026) :** `B08-17_panneaux-observatoire.png` (1672 × 941, vraie transparence), validé en gros plan : laiton sur socle de pierre, bois peint en blanc aux coutures de cuivre, comète. Découpé en `b08_sign` (lot `b08`).
+- **Joindre, dans cet ordre :**
+  1. `R-PANNEAU__O17_panneaux-fleches_4.png` — forme seule : poteau planté, planche taillée en flèche, quatre directions
+  2. `R-BONUS-08__B08-01_kit.png` — le kit B08-01 validé : couleurs, matières et échelle du thème
+- **Format à choisir avant d'envoyer :** paysage 16:9
+- **Au tri, vérifier :** quatre panneaux identiques sauf la flèche (droite, gauche, haut, bas), même taille, même ligne de sol, matières du thème, aucune feuille de la forêt, aucune écriture, vraie transparence.
+
+```text
+STRICT GAME ASSET. This is a production sprite sheet for an original 2D platformer game, not an illustration. Follow the format, the layout, the count and the colours below exactly, and add nothing that is not listed. Each attached image has one role, stated below: use it for that role only; never copy its content, its layout or its background.
+
+FORMAT: landscape 16:9. Exactly FOUR drawings on one single row, the same signpost in four versions, same size, all standing on the same invisible ground line. Between two neighbouring drawings there is a clear empty gap of at least 4 % of the image width, and nothing ever overlaps the next drawing: draw each drawing a little smaller if needed. Leave a margin of at least 6 % of the image size on every side (left, right, top and bottom): nothing touches any edge. REAL transparent background (real alpha channel): never a white, grey or coloured background, never a drawn checkerboard. The space between and around the drawings is 100 % transparent: no haze, no mist, no pale band, no halo, no cast shadow, no specks; each drawing has a clean, crisp outline.
+ATTACHED IMAGES: Image 1 shows the signposts of the forest world of the same game: keep ONLY their general construction (a short post standing on the ground, one thick board cut as an arrow), their size and their four directions; do not copy their leaves, their ivy, their stones or their wood. Image 2 is the validated terrain kit of the shooting-star observatory, a bonus world of the game: use ONLY its colours, its materials, its soft 3D rendering and its scale; draw none of its pieces.
+SUBJECT: the crossroads signpost of the shooting-star observatory: a short post of polished brass standing on a small round base of pale grey stone; one thick board of white-painted wood cut as an arrow, with thin copper seams along its edges, two small round copper rivets; at the centre of the board, one small round carved medallion in relief showing a small comet drawn as a round pale head with a short white and pale-blue tail (never a star shape). The four drawings are identical except the direction of the arrow.
+LAYOUT: one row: 1 the arrow points to the right; 2 the arrow points to the left; 3 the arrow points straight up (the board stands upright on the post); 4 the arrow points straight down (the board stands upright on the post, the arrow tip just above the foot of the post).
+STYLE AND COLOURS: soft 3D rendering, light from the top left, the plush cosy style of the game, a hilltop observatory at night: white-painted domes with copper seams, polished brass telescopes and gears, pale grey stone, a deep night-blue sky, small round planets in soft teal, sand, coral orange and pale blue, comets with white and pale-blue tails. Any light in the sky is a tiny round dot, never a five-pointed star shape. Never pink, never violet, never purple.
+DO NOT INCLUDE: ivy, leaves of the forest signposts, ground strip, glow, sparkles, anything hanging, writing, question-mark block, brick block, green pipe, power-up mushroom, coins, rings, stars, pink, magenta, salmon, violet, purple, glowing amber, text, letters, numbers, logo.
+FINAL CHECK: four signposts in one row, same size, same ground line, arrows right, left, up, down; transparent background.
+```
+
+#### 81 · B09-17 — Théâtre d’ombres — panneaux des carrefours · ✅ VALIDÉ
+- **Résultat (15 déc. 2026) :** `B09-17_panneaux-theatre.png` (1672 × 941, vraie transparence), validé en gros plan : noyer sur pied de laiton, carton noir bordé de gris, masque souriant éclairé. Découpé en `b09_sign` (lot `b09`).
+- **Joindre, dans cet ordre :**
+  1. `R-PANNEAU__O17_panneaux-fleches_4.png` — forme seule : poteau planté, planche taillée en flèche, quatre directions
+  2. `R-BONUS-09__B09-01_kit.png` — le kit B09-01 validé : couleurs, matières et échelle du thème
+- **Format à choisir avant d'envoyer :** paysage 16:9
+- **Au tri, vérifier :** quatre panneaux identiques sauf la flèche (droite, gauche, haut, bas), même taille, même ligne de sol, matières du thème, aucune feuille de la forêt, aucune écriture, vraie transparence.
+
+```text
+STRICT GAME ASSET. This is a production sprite sheet for an original 2D platformer game, not an illustration. Follow the format, the layout, the count and the colours below exactly, and add nothing that is not listed. Each attached image has one role, stated below: use it for that role only; never copy its content, its layout or its background.
+
+FORMAT: landscape 16:9. Exactly FOUR drawings on one single row, the same signpost in four versions, same size, all standing on the same invisible ground line. Between two neighbouring drawings there is a clear empty gap of at least 4 % of the image width, and nothing ever overlaps the next drawing: draw each drawing a little smaller if needed. Leave a margin of at least 6 % of the image size on every side (left, right, top and bottom): nothing touches any edge. REAL transparent background (real alpha channel): never a white, grey or coloured background, never a drawn checkerboard. The space between and around the drawings is 100 % transparent: no haze, no mist, no pale band, no halo, no cast shadow, no specks; each drawing has a clean, crisp outline.
+ATTACHED IMAGES: Image 1 shows the signposts of the forest world of the same game: keep ONLY their general construction (a short post standing on the ground, one thick board cut as an arrow), their size and their four directions; do not copy their leaves, their ivy, their stones or their wood. Image 2 is the validated terrain kit of the shadow-puppet theatre, a bonus world of the game: use ONLY its colours, its materials, its soft 3D rendering and its scale; draw none of its pieces.
+SUBJECT: the crossroads signpost of the shadow-puppet theatre: a short post of dark polished walnut standing on a small round brass foot; one thick board cut as an arrow out of matte charcoal-black card, like a shadow puppet, with a fine soft grey outline so that it reads on a dark background, two small brass pins; at the centre of the board, one small round carved medallion in relief showing a small smiling mask cut out of the black card, its two round eye holes and its smile letting through a warm cream light. The four drawings are identical except the direction of the arrow.
+LAYOUT: one row: 1 the arrow points to the right; 2 the arrow points to the left; 3 the arrow points straight up (the board stands upright on the post); 4 the arrow points straight down (the board stands upright on the post, the arrow tip just above the foot of the post).
+STYLE AND COLOURS: soft 3D rendering, light from the top left, the plush cosy style of the game, an old shadow-puppet theatre: a large backlit paper screen glowing warm cream, deep wine-red velvet curtains with gold fringe, dark polished walnut wood, brass, and flat shadow puppets cut out of matte charcoal-black card on thin rods. Warm and mysterious, never scary. Never pink, never violet, never purple.
+DO NOT INCLUDE: ivy, leaves of the forest signposts, ground strip, glow, sparkles, anything hanging, writing, question-mark block, brick block, green pipe, power-up mushroom, coins, rings, stars, pink, magenta, salmon, violet, purple, glowing amber, text, letters, numbers, logo.
+FINAL CHECK: four signposts in one row, same size, same ground line, arrows right, left, up, down; transparent background.
+```
+
+#### 82 · B10-17 — Le voyage de Nima — panneaux des carrefours · ✅ VALIDÉ
+- **Résultat (15 déc. 2026) :** `B10-17_panneaux-voyage.png` (1672 × 941, vraie transparence), validé en gros plan : bois doré pâle dans des pierres ivoire, lanterne de papier éteinte. Découpé en `b10_sign` (lot `b10`).
+- **Note :** le texte est parti deux fois de suite dans le même message (collage), sans effet sur l'image.
+- **Joindre, dans cet ordre :**
+  1. `R-PANNEAU__O17_panneaux-fleches_4.png` — forme seule : poteau planté, planche taillée en flèche, quatre directions
+  2. `R-BONUS-10__B10-01_kit.png` — le kit B10-01 validé : couleurs, matières et échelle du thème
+- **Format à choisir avant d'envoyer :** paysage 16:9
+- **Au tri, vérifier :** quatre panneaux identiques sauf la flèche (droite, gauche, haut, bas), même taille, même ligne de sol, matières du thème, aucune feuille de la forêt, aucune écriture, vraie transparence.
+
+```text
+STRICT GAME ASSET. This is a production sprite sheet for an original 2D platformer game, not an illustration. Follow the format, the layout, the count and the colours below exactly, and add nothing that is not listed. Each attached image has one role, stated below: use it for that role only; never copy its content, its layout or its background.
+
+FORMAT: landscape 16:9. Exactly FOUR drawings on one single row, the same signpost in four versions, same size, all standing on the same invisible ground line. Between two neighbouring drawings there is a clear empty gap of at least 4 % of the image width, and nothing ever overlaps the next drawing: draw each drawing a little smaller if needed. Leave a margin of at least 6 % of the image size on every side (left, right, top and bottom): nothing touches any edge. REAL transparent background (real alpha channel): never a white, grey or coloured background, never a drawn checkerboard. The space between and around the drawings is 100 % transparent: no haze, no mist, no pale band, no halo, no cast shadow, no specks; each drawing has a clean, crisp outline.
+ATTACHED IMAGES: Image 1 shows the signposts of the forest world of the same game: keep ONLY their general construction (a short post standing on the ground, one thick board cut as an arrow), their size and their four directions; do not copy their leaves, their ivy, their stones or their wood. Image 2 is the validated terrain kit of Nima’s journey, a bonus world of the game: use ONLY its colours, its materials, its soft 3D rendering and its scale; draw none of its pieces.
+SUBJECT: the crossroads signpost of Nima’s journey: a short post of pale golden wood standing in a small heap of round ivory stones; one thick board of pale golden wood cut as an arrow, with a soft rounded bevel, two small round pegs of ivory stone; at the centre of the board, one small round carved medallion in relief showing a small open paper lantern, unlit, in soft cream. The four drawings are identical except the direction of the arrow.
+LAYOUT: one row: 1 the arrow points to the right; 2 the arrow points to the left; 3 the arrow points straight up (the board stands upright on the post); 4 the arrow points straight down (the board stands upright on the post, the arrow tip just above the foot of the post).
+STYLE AND COLOURS: soft 3D rendering, light from the top left, the plush cosy style of the game, a dreamlike journey through the ten worlds of the game: a soft path of pale golden wood and ivory stone that links mossy forest, crystal caves, a perched wooden village, cloud islands, a moonlit marsh, singing dunes, frosty peaks, a coral lagoon, sleeping ember forges and an ivory lantern sanctuary. Soft and warm. Never pink, never violet, never purple.
+DO NOT INCLUDE: ivy, leaves of the forest signposts, ground strip, glow, sparkles, anything hanging, writing, question-mark block, brick block, green pipe, power-up mushroom, coins, rings, stars, pink, magenta, salmon, violet, purple, glowing amber, text, letters, numbers, logo.
+FINAL CHECK: four signposts in one row, same size, same ground line, arrows right, left, up, down; transparent background.
+```

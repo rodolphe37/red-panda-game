@@ -7,6 +7,7 @@ import type { Pack } from '../assets';
 import type { LevelData } from './types';
 import { EACH_GAP, MIN_GAP, spaceCheckpoints } from './checkpoints';
 import { clearHouses } from './houses';
+import { BONUS_SPECS, buildBonus } from './bonus';
 import { buildW0101 } from './w01-01';
 import { buildW0102 } from './w01-02';
 import { buildW0103 } from './w01-03';
@@ -544,9 +545,31 @@ export const TRAINING: LevelInfo = { id: TRAINING_ID, name: 'L’entraînement',
 
 export const isTraining = (id: string) => id === TRAINING_ID;
 
-export function levelInfo(id: string): LevelInfo { return isTraining(id) ? TRAINING : LEVELS.find(l => l.id === id) ?? LEVELS[0]; }
+/**
+ * Carte bonus (0.91.0, `bonus.ts`, guide § 12.64) : dix niveaux à trois étages, hors de la chaîne des 200 niveaux (ni
+ * fin du jeu, ni statistiques de la chaîne) ; ils s'ouvrent quand les 200 niveaux sont finis, l'un après l'autre. Le mode
+ * Difficile ne les rallonge pas : deux fois moins de balises et un tiers d'ennemis en plus, posés par `buildBonus`.
+ */
+export const BONUS_WORLD = 11;
+export const BONUS_LEVELS: LevelInfo[] = BONUS_SPECS.map((spec, i) => ({
+  id: spec.id, name: spec.name, world: BONUS_WORLD, slot: i + 1,
+  packs: [...(spec.worlds ? ['w05', 'w06', 'w07', 'w08', 'w09', 'w10'] as const : ['w10'] as const), 'bx', `b${String(i + 1).padStart(2, '0')}` as Pack],
+  build: () => buildBonus(spec, isHard()),
+  // Voyage de Nima : il traverse la lagune, dont il charge les images ; ses nappes d'eau se passent dans la bulle d'air.
+  ...(spec.worlds ? { bubble: true } : {}),
+  intro: 'Trois étages mènent au même portail : monte dans un courant, ou descends par une trouée. Suis les panneaux !',
+}));
+export const isBonus = (id: string) => BONUS_LEVELS.some(l => l.id === id);
 
+export function levelInfo(id: string): LevelInfo {
+  return isTraining(id) ? TRAINING : LEVELS.find(l => l.id === id) ?? BONUS_LEVELS.find(l => l.id === id) ?? LEVELS[0];
+}
+
+/** Le niveau suivant dans la chaîne des 200 niveaux, ou dans la carte bonus. */
 export function nextLevel(id: string): string | null {
-  const i = LEVELS.findIndex(l => l.id === id);
-  return i >= 0 && i + 1 < LEVELS.length ? LEVELS[i + 1].id : null;
+  for (const list of [LEVELS, BONUS_LEVELS]) {
+    const i = list.findIndex(l => l.id === id);
+    if (i >= 0) return i + 1 < list.length ? list[i + 1].id : null;
+  }
+  return null;
 }

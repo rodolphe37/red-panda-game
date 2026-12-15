@@ -617,8 +617,13 @@ Brindacier). Le menu et la carte gardent leur musique. Sons, musique, leurs volu
 
 ## Pas encore fait
 
-**À faire maintenant que les 200 niveaux sont en jeu** (README racine, guide § 15) : le **cœur caché** de chaque monde, la **carte
-bonus**, le **mode duo** avec le lapin (images faites, guide § 8.5), l'**audit des planches** (tous les dessins
+**Carte bonus (0.91.0, guide § 12.64)** : `level/bonus.ts` (dix niveaux à trois étages, `BONUS_LEVELS`, monde 11), décor de
+chaque thème découpé par `tools/slice-sprites/config-bonus.mjs` (mesures des kits) et `config-bonus-foes.mjs` (ennemis
+EN62 à EN79), habillage `bonusArt()` dans `LevelScene.ts`, carte C17 dans `ui/MapScreen.tsx`, contrôles dans
+`scripts/check-levels.mjs`.
+
+**À faire maintenant que les 200 niveaux sont en jeu** (README racine, guide § 15) : le **cœur caché** de chaque monde, les
+mécanismes propres aux thèmes bonus, le **mode duo** avec le lapin (images faites, guide § 8.5), l'**audit des planches** (tous les dessins
 générés doivent servir en jeu).
 
 Plus ancien, pas encore fait : pentes, accrochage, plaques de pression (O12, la caisse pourra s'y poser), boutique,
