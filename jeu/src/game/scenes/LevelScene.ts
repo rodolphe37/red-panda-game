@@ -233,6 +233,12 @@ type ThemeArt = {
   iceWall?: boolean;
   /** Lagune : les courants ascendants sont des colonnes de bulles qu'un coquillage souffle (W08-06), qui portent le panda. */
   bubbles?: boolean;
+  /** Carte bonus : tremplin du thème (cuillère, ressort, auvent, feuille, planètes) à la place de la fleur élastique :
+   *  planche, animation du rebond (sinon il se tasse), repère des pieds, largeur et hauteur où il fait rebondir (u),
+   *  nombre de dessins (planètes : un par tremplin). */
+  bounce?: { sheet: string; anim?: string; oy: number; w: number; h: number; frames?: number };
+  /** Carte bonus : flaque de confiture (cuisine des géants), planche de trois images : bout, milieu répété, bout. */
+  jam?: string;
   /** Lagune : les rafales sont des courants marins (P27) ; la bande d'eau qui file sur la zone, sans panneau. */
   current?: string;
   /** Forges : les socles sont des geysers (W09-06, ligne 1 : 0 un filet de vapeur, 1 à 3 le jet), posés par leur base ;
@@ -306,8 +312,35 @@ function bonusArt(n: string): ThemeArt {
     portal: { frame: 'bx_portal_frame', glow: 0xffe2a0, veil: { tint: 0xfff6e0, sx: 0.9, sy: 0.95, lift: 10 } },
     movers: k.movers,
     dusk: undefined,
+    ...BONUS_MECH[n],
   };
 }
+
+/** Monture d'un thème bonus (`config-bonus.mjs`, `MECH`) : planche, ligne du plancher (part de la case), largeur du plancher (u,
+ *  deux px de l'image par u), animation, sens de la course, rail (u sous le plancher, à l'échelle de l'image). */
+const ride = (sheet: string, oy: number, w: number, anim?: string, face?: boolean, rail?: number): MoverKind => ({ sheet, frame: 0, oy, w, scale: 1, anim, face, rail });
+/** Tremplin d'un thème bonus, posé par ses pieds (case de `h` px, pieds à 4 px du bas). */
+const pad = (sheet: string, cellH: number, w: number, h: number, anim = true, frames?: number) =>
+  ({ sheet, anim: anim ? sheet : undefined, oy: (cellH - 4) / cellH, w, h, frames });
+/**
+ * Mécanismes propres aux thèmes bonus (guide § 12.66) : les plateformes mobiles deviennent pages volantes, wagonnet,
+ * draisine, radeau, barques et marchands-tortues ; les tremplins (`flower`) cuillère, ressort, auvent, feuille qui plie,
+ * planètes ; la planche fragile, la trappe du théâtre ; la confiture de la cuisine.
+ */
+const BONUS_MECH: Record<string, Partial<ThemeArt>> = {
+  '01': { movers: [0, 1, 2].map(() => ride('b01_ride', 44 / 84, 60, 'b01_ride')) },
+  '02': { bounce: pad('b02_bounce', 150, 80, 44), jam: 'b02_jam' },
+  '03': { movers: [0, 1, 2].map(() => ride('b03_ride', 14 / 100, 52, undefined, false, 40)), bounce: pad('b03_bounce', 150, 40, 44) },
+  '04': { movers: [0, 1, 2].map(() => ride('b04_ride', 90 / 168, 78, 'b04_ride', false, 37)) },
+  '05': { movers: [0, 1, 2].map(() => ride('b05_ride', 32 / 110, 73, 'b05_ride')) },
+  '06': {
+    movers: [ride('b06_ride', 29 / 90, 108), ride('b06_ride', 29 / 90, 108), ride('b06_turtle', 46 / 170, 48, 'b06_turtle', true)],
+    bounce: pad('b06_bounce', 110, 70, 44),
+  },
+  '07': { bounce: pad('b07_bounce', 140, 70, 50) },
+  '08': { bounce: pad('b08_bounce', 120, 56, 44, false, 4) },
+  '09': { fragile: { sheet: 'b09_trap', w: 190, scale: 1, ox: 0.5, oy: 4 / 170, shake: 1.2 } },
+};
 
 const THEMES: Record<ThemeKey, ThemeArt> = {
   forest: {
@@ -642,7 +675,9 @@ const FOOT: Record<string, [number, number]> = {
   // Sanctuaire des lanternes perdues.
   sa_big: [552 / 560, 0.62], sa_item: [316 / 320, 0.42], sa_arch: [304 / 310, 0.6], sa_fg: [0.5, 1],
   // Éléments des thèmes bonus : déjà à l'échelle de leur kit (`config-bonus.mjs`), posés par leurs pieds.
-  ...Object.fromEntries(['01', '02', '03', '04', '06', '07', '08', '09', '10'].map(n => [`b${n}_item`, [392 / 400, 1] as [number, number]])),
+  ...Object.fromEntries(['01', '02', '03', '04', '06', '07', '09', '10'].map(n => [`b${n}_item`, [392 / 400, 1] as [number, number]])),
+  // Décors animés des thèmes bonus (`config-bonus.mjs`, `MECH`), posés par leurs pieds, 4 px au-dessus du bas de la case.
+  b08_dome: [176 / 180, 1], b08_comet: [86 / 90, 1], b09_panel: [186 / 190, 1], b10_door: [296 / 300, 1],
 };
 /** Pointes dangereuses : boîte de contact (u), plus petite que le dessin pour rester juste. */
 const SPIKE_W = 30, SPIKE_H = 34;
@@ -656,6 +691,10 @@ type MoverKind = {
   sheet: string; frame: number; oy: number; w: number; scale: number;
   /** Plateforme suspendue : écart des cordes au milieu (px de l'image). Nacelle : ligne de son crochet (px de l'image). */
   ropeX?: number; hook?: number;
+  /** Monture animée d'un thème bonus (draisine, radeau, marchand-tortue…) ; `face` : tournée dans le sens de sa course. */
+  anim?: string; face?: boolean;
+  /** Draisine, wagonnet : ils roulent sur un rail tracé par le jeu, à tant d'u sous leur plancher (à l'échelle de l'image). */
+  rail?: number;
 };
 /** Chariot (P11) : largeur de marche (u), ligne des essieux et du rail sous le dessus de la caisse (u), écart des roues au milieu (u). */
 const CART_W = 84, CART_AXLE = 45, CART_RAIL = 56, CART_WHEEL_X = 27;
@@ -695,7 +734,9 @@ type Checkpoint = { def: EntityDef; sprite: Phaser.GameObjects.Sprite; lit: bool
 export const checkpointKey = (world: number | undefined) => !world || world <= 1 ? 'checkpoint' : 'checkpoint_w' + String(world).padStart(2, '0');
 /** Fleur élastique, ou liane élastique des îles-nuages (`spring`) : largeur où elle fait rebondir (u). */
 /** `hit` : hauteur (u) de la zone où l'on rebondit, au-dessus du pied : la corolle, la liane, ou toute la dune-tremplin. */
-type Flower = { def: EntityDef; sprite: Phaser.GameObjects.Sprite; cooldown: number; w: number; hit: number; spring: boolean };
+type Flower = { def: EntityDef; sprite: Phaser.GameObjects.Sprite; cooldown: number; w: number; hit: number; spring: boolean;
+  /** Tremplin d'un thème bonus : son animation de rebond, ou `null` s'il se tasse seulement (planètes). */
+  bounce?: string | null };
 /**
  * Rafale (P16) : calme, puis le panneau frémit (avertissement), puis le vent souffle sur sa zone et repousse le panda,
  * sauf accroupi au sol. `dir` : sens du vent.
@@ -787,6 +828,8 @@ type PowerItem = { def: EntityDef; sprite: Phaser.GameObjects.Sprite; glow: Phas
 type Chest = { def: EntityDef; sprite: Phaser.GameObjects.Sprite; state: 'closed' | 'opening' | 'open' | 'empty'; timer: number };
 type Mover = {
   def: EntityDef; plat: Platform; sprite: Phaser.GameObjects.Image; ropes: Phaser.GameObjects.Rectangle[];
+  /** Tournée dans le sens de sa course (le marchand-tortue nage tête en avant). */
+  face?: boolean;
   w: number; t: number; x: number; y: number; prevX: number; prevY: number;
   /** Poulie (`def.h` : elle est `h` u au-dessus du départ) ou moufle sur son câble, et les cordes qui y montent. */
   pulley?: Phaser.GameObjects.Sprite; block?: Phaser.GameObjects.Image; lines?: Phaser.GameObjects.Graphics;
@@ -1274,6 +1317,7 @@ export class LevelScene extends Phaser.Scene {
     this.player.vines = this.vines;
     this.player.winds = this.winds;
     this.player.pads = this.flowers.map(f => ({ x: f.def.x, y: f.def.y, w: f.w }));
+    this.player.jams = this.level.entities.filter(e => e.type === 'jam').map(e => ({ x0: e.x - (e.w ?? TILE) / 2, x1: e.x + (e.w ?? TILE) / 2, y: e.y }));
     this.player.ices = this.level.entities.filter(e => e.type === 'ice').map(e => ({ x0: e.x - (e.w ?? TILE) / 2, x1: e.x + (e.w ?? TILE) / 2, y: e.y }));
     this.respawnPoint = { ...this.level.spawn };
     this.player.placeAt(this.level.spawn.x, this.level.spawn.y);
@@ -1750,7 +1794,14 @@ export class LevelScene extends Phaser.Scene {
           break;
         }
         case 'flower': {
-          const sp = def.kind === 1 ? this.art.spring : undefined;
+          const sp = def.kind === 1 ? this.art.spring : undefined, bo = def.kind ? undefined : this.art.bounce;
+          if (bo) {
+            // Carte bonus : le tremplin du thème, posé par ses pieds ; planètes : une des quatre, selon sa place.
+            const frame = bo.frames ? Math.floor(def.x / TILE) % bo.frames : 0;
+            const sprite = this.add.sprite(x, y, bo.sheet, frame).setOrigin(0.5, bo.oy).setDepth(Z.object);
+            this.flowers.push({ def, sprite, cooldown: 0, w: bo.w, hit: bo.h, spring: false, bounce: bo.anim ?? null });
+            break;
+          }
           if (sp) {
             // Liane élastique : tendue au ras du sol entre deux poteaux plantés au bord d'un vide ; les poteaux passent
             // derrière la terre des bords, seuls leurs hauts dépassent.
@@ -1831,6 +1882,17 @@ export class LevelScene extends Phaser.Scene {
           this.add.image(left + w, top, 'pk_ice_r').setOrigin(1, 0).setDepth(z);
           const lw = this.textures.getFrame('pk_ice_l').width, rw = this.textures.getFrame('pk_ice_r').width;
           this.add.tileSprite(left + lw, top, Math.max(2, w - lw - rw), this.textures.getFrame('pk_ice_mid').height, 'pk_ice_mid').setOrigin(0, 0).setDepth(z);
+          break;
+        }
+        case 'jam': {
+          // Confiture (carte bonus, cuisine des géants) : une flaque posée sur le sol, bouts arrondis, milieu répété ; elle
+          // colle aux pattes (`Player.jams`). `x` son milieu, `w` sa largeur, `y` le sol.
+          const jam = this.art.jam ?? 'b02_jam', w = (def.w ?? 3 * TILE) * RS, left = x - w / 2, z = Z.plank - 0.2, foot = y + 4 * RS;
+          const lw = this.textures.getFrame(jam + '_l').width, rw = this.textures.getFrame(jam + '_r').width;
+          const mid = this.textures.getFrame(jam + '_mid');
+          this.add.tileSprite(left + lw - 6, foot, Math.max(2, w - lw - rw + 12), mid.height, jam + '_mid').setOrigin(0, 1).setDepth(z);
+          this.add.image(left, foot, jam + '_l').setOrigin(0, 1).setDepth(z + 0.01);
+          this.add.image(left + w, foot, jam + '_r').setOrigin(1, 1).setDepth(z + 0.01);
           break;
         }
         case 'gloom': {
@@ -2056,13 +2118,13 @@ export class LevelScene extends Phaser.Scene {
           // d'attente (pas de planche de marche), et la marionnette d'ombre a son repère au bas du corps, pas de sa tige.
           const species = def.type === 'reed' || def.type === 'lizard' || def.type === 'pup' || def.type === 'ant' || def.type === 'lantern' ? def.type : undefined, look = def.look;
           const sp = look ?? species ?? 'beetle', rod = look && LOOK_ROD[look];
-          const sprite = this.add.sprite(x, y, sp + (look ? '_idle' : '_move'), 0).setScale(FOE_SCALE).setDepth(Z.enemy);
+          const sprite = this.add.sprite(x, y, sp + '_move', 0).setScale(FOE_SCALE).setDepth(Z.enemy);
           sprite.setOrigin(0.5, rod ? rod.foot / sprite.frame.height : species === 'reed' ? 204 / 210 : 144 / 150);
           if (species === 'lizard') {
             sprite.setAlpha(LIZARD_ALPHA);
             this.tweens.add({ targets: sprite, alpha: LIZARD_SHIMMER, duration: 900, yoyo: true, repeat: -1, ease: 'Sine.easeInOut', delay: (def.x % 7) * 120 });
           }
-          sprite.play({ key: sp + '_walk', startFrame: Math.floor(def.x / 7) % (look ? 4 : 6) });
+          sprite.play({ key: sp + '_walk', startFrame: Math.floor(def.x / 7) % 6 });
           this.enemies.push({ kind: 'beetle', species, look, def, sprite, x: def.x, prevX: def.x, dir: def.flip ? 1 : -1, mode: 'move', timer: 0, warned: false, cool: 0, hop: 0, prevHop: 0 });
           break;
         }
@@ -2076,9 +2138,9 @@ export class LevelScene extends Phaser.Scene {
           // Carte bonus : le volant du thème (`look`), dans la case de l'oiseau ; son vol se joue sur ses images d'attente.
           const species = def.type === 'skyfish' || def.type === 'spark' || def.type === 'wisp' ? def.type : undefined, look = def.look;
           const sp = look ?? species ?? 'paperbird', rod = look && LOOK_ROD[look];
-          const sprite = this.add.sprite(at * RS, (def.y - PB_FLY) * RS, sp + (look ? '_idle' : '_move'), 0).setScale(FOE_SCALE).setDepth(Z.enemy);
+          const sprite = this.add.sprite(at * RS, (def.y - PB_FLY) * RS, sp + '_move', 0).setScale(FOE_SCALE).setDepth(Z.enemy);
           sprite.setOrigin(0.5, rod ? rod.foot / sprite.frame.height : 164 / 170);
-          sprite.play({ key: sp + '_fly', startFrame: Math.floor(def.x / 11) % (look ? 4 : 6) });
+          sprite.play({ key: sp + '_fly', startFrame: Math.floor(def.x / 11) % 6 });
           this.enemies.push({ kind: 'paperbird', species, look, def, sprite, x: at, prevX: at, dir: def.flip ? 1 : -1, mode: 'rest', timer: PB_TURN, warned: false, cool: 0, hop: PB_FLY, prevHop: PB_FLY });
           break;
         }
@@ -2163,15 +2225,29 @@ export class LevelScene extends Phaser.Scene {
           // Niveau bonus : la largeur de la plateforme de son monde d'origine (`origin`), l'image mise à cette largeur.
           const from = own || !def.origin ? undefined : (THEMES[def.origin].movers?.[def.kind ?? 1] ?? MOVER_KINDS[Math.min(def.kind ?? 1, 3)]);
           const kw = from?.w ?? k.w;
-          const sprite = this.add.image(x, y, k.sheet, k.frame).setOrigin(0.5, k.oy).setScale(k.scale * kw / k.w).setDepth(Z.plank);
+          const sprite = (k.anim ? this.add.sprite(x, y, k.sheet, k.frame).play({ key: k.anim, startFrame: Math.floor(Math.random() * 4) })
+            : this.add.image(x, y, k.sheet, k.frame)).setOrigin(0.5, k.oy).setScale(k.scale * kw / k.w).setDepth(Z.plank);
           const plat: Platform = { x: def.x - kw / 2, y: def.y, w: kw, style: 'none' };
           this.world.platforms.push(plat);
           // `phase` (0 à 1) : où en est la plateforme de son aller-retour au départ (horloges réglées en décalé).
           const t0 = (def.phase ?? 0) * (def.period ?? 5), k0 = 0.5 - 0.5 * Math.cos((def.phase ?? 0) * Math.PI * 2);
           const x0 = def.x + (def.dx ?? 0) * k0, y0 = def.y + (def.dy ?? 0) * k0;
           if (y0 !== def.y || x0 !== def.x) { sprite.setPosition(x0 * RS, y0 * RS); plat.x = x0 - kw / 2; plat.y = y0; }
-          const m: Mover = { def, plat, sprite, ropes: [], w: kw, t: t0, x: x0, y: y0, prevX: x0, prevY: y0, asleep: false };
+          const m: Mover = { def, plat, sprite, ropes: [], w: kw, t: t0, x: x0, y: y0, prevX: x0, prevY: y0, asleep: false, face: k.face };
           const hanging = def.kind === 3 || def.kind === 4;
+          if (k.rail && !def.dy) {
+            // Draisine du train de nuit : un rail de fer sur ses traverses, d'un bout à l'autre de son trajet, et au-delà.
+            const ry = (def.y + k.rail * (k.scale * kw / k.w)) * RS, x0 = (Math.min(def.x, def.x + (def.dx ?? 0)) - kw / 2 - 24) * RS;
+            const x1 = (Math.max(def.x, def.x + (def.dx ?? 0)) + kw / 2 + 24) * RS;
+            // Wagonnet de la chambre des jouets : le même tracé en bois clair, comme un circuit de petit train.
+            const toy = k.sheet === 'b03_ride', [beam, dark, tie, rail, shade] = toy ? [0xd8a25a, 0xa8743a, 0xe8b870, 0xf0cc88, 0xb88448]
+              : [0x3a2a20, 0x241812, 0x5a4030, 0x8e98a4, 0x4a525c];
+            const g = this.add.graphics().setDepth(Z.plank - 0.2).fillStyle(beam, 1).fillRect(x0, ry + 2, x1 - x0, 14)
+              .fillStyle(dark, 1).fillRect(x0, ry + 12, x1 - x0, 4);
+            for (let tx = x0 + 16; tx < x1 - 8; tx += 44) g.fillStyle(tie, 1).fillRect(tx - 6, ry - 1, 12, 18);
+            g.fillStyle(rail, 1).fillRect(x0, ry - 3, x1 - x0, 5).fillStyle(shade, 1).fillRect(x0, ry + 1, x1 - x0, 2)
+              .fillStyle(dark, 1).fillCircle(x0, ry + 8, 9).fillCircle(x1, ry + 8, 9);
+          }
           if (def.kind === 5) {
             // Chariot (P11) : il roule sur un rail tracé par le jeu, d'un bout à l'autre de son trajet, et un peu au-delà.
             const ry = (def.y + CART_RAIL) * RS, x0 = (Math.min(def.x, def.x + (def.dx ?? 0)) - CART_W / 2 - 20) * RS;
@@ -2438,7 +2514,16 @@ export class LevelScene extends Phaser.Scene {
           // Panneau : celui du thème (niveaux bonus) s'il en a un, même ancrage et même échelle que celui de la forêt.
           const sheet = def.type === 'sign' ? this.art.sign ?? 'sign' : def.sheet ?? 'veg';
           const [oy, sc] = FOOT[def.type === 'sign' ? 'sign' : sheet] ?? [1, 1];
-          const img = this.add.image(x, y + 5, sheet, def.frame ?? 0).setOrigin(0.5, oy).setScale(sc * (def.scale ?? 1)).setFlipX(!!def.flip);
+          // Décors animés des thèmes bonus (coupole, décor de théâtre) : leur animation, chacun à son moment.
+          const img = (this.anims.exists(sheet) ? this.add.sprite(x, y + 5, sheet, 0).play({ key: sheet, startFrame: Math.floor(Math.random() * 6) })
+            : this.add.image(x, y + 5, sheet, def.frame ?? 0)).setOrigin(0.5, oy).setScale(sc * (def.scale ?? 1)).setFlipX(!!def.flip);
+          if (sheet === 'b08_comet') {
+            // Comète de l'observatoire : elle file dans le ciel, tête en avant, puis s'efface, et repasse.
+            img.setAlpha(0);
+            this.tweens.add({ targets: img, x: img.x - 700 * RS, y: img.y + 160 * RS, duration: 5200, delay: 600 + (def.x % 4000),
+              repeat: -1, repeatDelay: 2600 + (def.x % 3000), onRepeat: () => img.setAlpha(0) });
+            this.tweens.add({ targets: img, alpha: 0.9, duration: 1300, delay: 600 + (def.x % 4000), yoyo: true, hold: 2600, repeat: -1, repeatDelay: 2600 + (def.x % 3000) });
+          }
           if (def.layer === 'far') img.setDepth(Z.far).setTint(this.farTint);
           else img.setDepth(def.layer === 'front' ? Z.front : Z.decor);
           if (sheet === 'vg_gear' || sheet === 'vg_pulley') this.spinners.push({ sprite: img, phase: Math.random() * 4, dir: def.flip ? -1 : 1 });
@@ -2731,7 +2816,12 @@ export class LevelScene extends Phaser.Scene {
         const high = p.springBounce();
         sfx('bounce');
         f.cooldown = 0.25;
-        f.sprite.play(f.spring ? this.art.spring?.sheet ?? 'cl_spring' : 'flower_bounce');
+        if (f.bounce === null) {
+          // Planète : elle se tasse et reprend sa forme.
+          this.tweens.killTweensOf(f.sprite);
+          f.sprite.setScale(1.12, 0.8);
+          this.tweens.add({ targets: f.sprite, scaleX: 1, scaleY: 1, duration: 320, ease: 'Back.easeOut' });
+        } else f.sprite.play(f.bounce ?? (f.spring ? this.art.spring?.sheet ?? 'cl_spring' : 'flower_bounce'));
         this.puff(f.def.x, f.def.y - 20, high ? 12 : 6);
       }
     }
@@ -2831,7 +2921,7 @@ export class LevelScene extends Phaser.Scene {
     if (p.springs > 0) markSpringKnown();
     let springHint: string | null = null;
     if (!springKnown() && this.flowers.some(f => Math.abs(f.def.x - p.centerX) < 220 && Math.abs(f.def.y - p.bottom) < 220)) {
-      springHint = 'Saut en touchant la fleur : le rebond monte bien plus haut';
+      springHint = this.art.bounce ? 'Saut en touchant le tremplin : le rebond monte bien plus haut' : 'Saut en touchant la fleur : le rebond monte bien plus haut';
     }
     // Caisse : comment la pousser, tant que le joueur ne l'a jamais fait.
     const pushHint = !pushKnown() && this.crates.some(c => Math.abs(c.x - p.centerX) < 200 && Math.abs(c.y - p.bottom) < 100)
@@ -3896,6 +3986,8 @@ export class LevelScene extends Phaser.Scene {
           e.x = Phaser.Math.Clamp(e.x + e.dir * ECLAT_HOP_SPEED * dt, minX, maxX);
           const k = 1 - e.timer / ECLAT_HOP_TIME;
           e.hop = 4 * ECLAT_HOP_HEIGHT * k * (1 - k);
+          // Carte bonus : le sauteur d'un thème monte (2), passe le sommet (4) et redescend (5), planche B.
+          if (e.look) e.sprite.setFrame(k < 0.35 ? 2 : k < 0.65 ? 4 : 5);
           if (e.timer <= 0) { e.hop = 0; e.mode = 'rest'; e.timer = ECLAT_REST; e.sprite.setFrame(3); }
         } else if (e.timer <= 0) {
           e.mode = 'move'; e.cool = ECLAT_COOL; e.hop = 0;
@@ -5218,6 +5310,7 @@ export class LevelScene extends Phaser.Scene {
     for (const m of this.movers) {
       const mx = Phaser.Math.Linear(m.prevX, m.x, alpha) * RS, my = Phaser.Math.Linear(m.prevY, m.y, alpha) * RS;
       m.sprite.setPosition(mx, my);
+      if (m.face && m.x !== m.prevX) m.sprite.setFlipX(m.x < m.prevX);
       // Chariot : ses roues tournent sur le rail, d'un angle qui suit la distance parcourue.
       for (const w of m.wheels ?? []) {
         w.setPosition(mx + (w.getData('side') as number) * CART_WHEEL_X * RS, my + CART_AXLE * RS);

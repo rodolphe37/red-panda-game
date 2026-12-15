@@ -42,17 +42,46 @@ const band = k => [Math.min(k.box[0][1], k.box[1][1], k.box[2][1]), Math.max(k.b
 const ITEMS = {
   '01': ['B01-06_bibliotheque_elements_12_chrome-01.png', [3, 8, 9, 10, 11]],
   '02': ['B02-06_cuisine_elements_12_chrome-01.png', [7]],
-  '03': ['B03-06_chambre-jouets_elements_12_chrome-01.png', [6, 7, 8, 10, 11]],
+  // Le wagonnet (6) est la plateforme mobile des jouets (`MECH`), plus un objet posé.
+  '03': ['B03-06_chambre-jouets_elements_12_chrome-01.png', [7, 8, 10, 11]],
   '04': ['B04-06_train-nuit_elements_12_chrome-01.png', [1, 2, 6, 7]],
-  // Rapides : aucun. Tous leurs objets sont dessinés dans l'eau (tonneau, rondin, bouée, pagaie) ; sur la berge, ils
-  // flotteraient sur des éclaboussures, et posés sur l'eau on les prendrait pour des appuis.
+  // Rapides : ceux de B05-06 sont dessinés dans l'eau (on les prendrait pour des appuis) ; ceux de la berge, au sec, sont
+  // une planche à part (B05-18, 0.93.0), sans la caisse (7), qu'on croirait à pousser comme celles du village. Dessinés
+  // plus grands que ceux des autres planches d'éléments : réduits (troisième valeur, facteur de l'échelle du kit).
+  '05': ['B05-18_rapides-berge_8_chrome-01.png', [0, 1, 2, 3, 4, 5, 6], 0.65],
   // Marché : ni le panier ni le poteau d'amarrage, qui ont de l'eau à leur pied.
   '06': ['B06-06_elements_12_chrome-01.png', [2, 8, 9, 10, 11]],
   '07': ['B07-06_elements_12_chrome-01.png', [8, 9, 10, 11]],
-  '08': ['B08-06_elements_12_chrome-01.png', [0]],
-  '09': ['B09-06_elements_12_chrome-01.png', [0, 3, 9, 10, 11, 12]],
+  // Observatoire : la coupole est animée (elle s'ouvre, `MECH`) ; théâtre : le décor tournant aussi.
+  '09': ['B09-06_elements_12_chrome-01.png', [9, 10, 11, 12]],
   '10': ['B10-04_souvenirs_10_chrome-01.png', [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]],
 };
+
+/**
+ * Mécanismes et décors animés des thèmes (guide § 12.66), tirés des planches Bnn-06 et B06-09 : clé, planche, poses
+ * (ordre de lecture) ou cases (`cells`), échelle, case de sortie. `ride` : plateformes mobiles du thème (pages volantes,
+ * wagonnet, draisine, radeau, barque, marchand-tortue) ; `bounce` : tremplins (cuillère, ressort, auvent, feuille qui plie,
+ * planètes) ; `trap` : trappe du théâtre (fermée, fermée qui tremble, ouverte) ;
+ * `dome`, `comet`, `panel`, `door`: décors animés.
+ */
+const MECH = [
+  ['b01_ride', 'B01-06_bibliotheque_elements_12_chrome-01.png', [4, 5, 6, 7], 0.542, [200, 84]],
+  ['b02_bounce', 'B02-06_cuisine_elements_12_chrome-01.png', [0, 1, 2, 3], 0.6, [210, 150]],
+  ['b03_bounce', 'B03-06_chambre-jouets_elements_12_chrome-01.png', [0, 1, 2, 3], 0.4, [110, 150]],
+  ['b03_ride', 'B03-06_chambre-jouets_elements_12_chrome-01.png', [6], 0.475, [170, 100]],
+  ['b04_ride', 'B04-06_train-nuit_elements_12_chrome-01.png', [8, 9, 10, 11], 0.545, [180, 168]],
+  ['b05_ride', 'B05-06_rapides-elements_chrome-01.png', [0, 1, 2, 3], 0.671, [240, 110]],
+  ['b06_ride', 'B06-06_elements_12_chrome-01.png', [0], 0.513, [240, 90]],
+  ['b06_turtle', 'B06-09_marchand-tortue_8_chrome-01.png', [0, 1, 2, 3], 0.45, [170, 170]],
+  ['b06_bounce', 'B06-06_elements_12_chrome-01.png', [4, 5, 6, 7], 0.5, [170, 110]],
+  ['b07_bounce', 'B07-06_elements_12_chrome-01.png', [4, 5, 6, 7], 0.5, [180, 140]],
+  ['b08_bounce', 'B08-06_elements_12_chrome-01.png', [4, 5, 6, 7], 0.4, [140, 120]],
+  ['b08_dome', 'B08-06_elements_12_chrome-01.png', [0, 1, 2, 3], 0.545, [180, 180]],
+  ['b08_comet', 'B08-06_elements_12_chrome-01.png', [8, 9, 10, 11], 0.545, [270, 90]],
+  ['b09_panel', 'B09-06_elements_12_chrome-01.png', [0, 1, 2, 3], 0.593, [190, 190]],
+  ['b09_trap', 'B09-06_elements_12_chrome-01.png', [[36, 506, 322, 62], [36, 506, 322, 62], [390, 506, 322, 128]], 1.186, [400, 170]],
+  ['b10_door', 'B10-06_portes-des-mondes_10_chrome-01.png', [0, 1, 2, 3, 4, 5, 6, 7, 8, 9], 0.964, [340, 300]],
+];
 
 const crop = ([x0, y0, x1, y1], pad = 0) => ({ left: x0 - pad, top: y0 - pad, width: x1 - x0 + 1 + 2 * pad, height: y1 - y0 + 1 + 2 * pad });
 
@@ -75,13 +104,26 @@ export const BONUS_SHEETS = [
   // Éléments du décor, posés par leurs pieds, à l'échelle du kit (le prompt des éléments joint le kit pour l'échelle).
   ...THEMES.filter(([n]) => ITEMS[n]).map(([n]) => ({
     key: `b${n}_item`, src: BX + ITEMS[n][0], out: `bonus/b${n}/item`, pick: ITEMS[n][1], cell: [400, 400], anchor: 'feet',
-    groundY: 392, minArea: 4000, alphaFloor: 40, scale: kitScale(KITS[n]), pack: `b${n}`, meta: {},
+    groundY: 392, minArea: 4000, alphaFloor: 40, scale: Math.round(kitScale(KITS[n]) * (ITEMS[n][2] ?? 1) * 1000) / 1000, pack: `b${n}`, meta: {},
   })),
+  // Mécanismes et décors animés : posés par leurs pieds (la trappe, par le dessus de ses planches).
+  ...MECH.map(([key, src, pick, scale, cell]) => {
+    const n = key.slice(1, 3), cells = Array.isArray(pick[0]);
+    return {
+      key, src: BX + src, out: `bonus/b${n}/${key.slice(4)}`, ...(cells ? { cells: pick, anchor: 'top', topY: 4 } : { pick, anchor: 'feet', groundY: cell[1] - 4 }),
+      cell, minArea: 4000, alphaFloor: 40, scale, pack: `b${n}`, meta: {},
+    };
+  }),
 ];
 
 /** Images entières de la carte bonus : sol (bande, embouts, remplissage), plateforme fine, fonds, portail. */
 export const BONUS_IMAGES = [
   { key: 'map_bonus', src: BX + 'C17_carte-bonus_16x9_chrome-02.png', height: 900, jpg: true, pack: 'dom', out: 'shared/ui/map_bonus' },
+  // Flaque de confiture de la cuisine (B02-06, pièces 5 à 7) : deux bouts, et le milieu pris à l'intérieur de la pièce
+  // du milieu, raccordé pour se répéter.
+  { key: 'b02_jam_l', src: BX + 'B02-06_cuisine_elements_12_chrome-01.png', crop: crop([85, 512, 324, 625], 3), alphaFloor: 40, height: 52, out: 'bonus/b02/jam_l', pack: 'b02' },
+  { key: 'b02_jam_mid', src: BX + 'B02-06_cuisine_elements_12_chrome-01.png', crop: { left: 440, top: 510, width: 200, height: 122 }, alphaFloor: 40, tileX: 0.2, height: 54, out: 'bonus/b02/jam_mid', pack: 'b02' },
+  { key: 'b02_jam_r', src: BX + 'B02-06_cuisine_elements_12_chrome-01.png', crop: crop([756, 508, 995, 629], 3), alphaFloor: 40, height: 55, out: 'bonus/b02/jam_r', pack: 'b02' },
   { key: 'bx_portal_frame', src: BX + 'B00-12_portail-bonus_chrome-02.png', alphaFloor: 40, height: 360, out: 'bonus/portal_frame', pack: 'bx' },
   ...THEMES.flatMap(([n]) => {
     const k = KITS[n], s = kitScale(k), [t, b] = band(k), H = Math.round((b - t + 1) * s), o = `bonus/b${n}/`, pack = `b${n}`;

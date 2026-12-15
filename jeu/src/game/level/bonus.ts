@@ -142,6 +142,43 @@ function fit(ch: Chunk, o: Opts): Fit {
   return res;
 }
 
+/**
+ * Épreuves des mécanismes propres aux thèmes (guide § 12.66), posées entre deux épreuves des tronçons, une fois sur
+ * `MECH_EVERY` : la marche trop haute qu'on franchit d'un rebond sur le tremplin du thème (cuillère, ressort, auvent,
+ * feuille, planète), la confiture qui colle aux pattes, la trappe du théâtre qui cède si l'on s'y attarde. Les montures
+ * (pages, wagonnet, draisine, radeau, barques, marchand-tortue) habillent les plateformes mobiles des tronçons.
+ */
+type Mech = 'bounce' | 'jam' | 'trap';
+const MECHS: Partial<Record<BonusTheme, Mech[]>> = {
+  kitchen: ['bounce', 'jam'], toys: ['bounce'], market: ['bounce'], tree: ['bounce'], observatory: ['bounce'], theatre: ['trap'],
+};
+const MECH_EVERY = 6, MECH_W = 11;
+/** Voyage de Nima : la porte de chaque monde (B10-06), à l'entrée de ses tronçons. */
+const DOORS: Record<string, number> = { forest: 0, caves: 1, village: 2, clouds: 3, marsh: 4, dunes: 5, snow: 6, lagoon: 7, forge: 8, sanctuary: 9 };
+
+/** Une épreuve de mécanisme, de `MECH_W` colonnes, à la colonne `c` du tronçon (sol à la ligne 10). */
+function mechStep(b: LevelBuilder, c: number, m: Mech) {
+  const X = (col: number) => col * TILE, G = 10 * TILE;
+  if (m === 'bounce') {
+    // Marche de trois cases, trop haute pour un saut : le tremplin, deux cases avant, y porte en marchant dessus.
+    b.ground(c, c + MECH_W - 1, 10);
+    b.ground(c + 4, c + 7, 7);
+    b.add('flower', X(c + 2), G);
+    for (let i = 0; i < 4; i++) b.add('firefly', X(c + 4.5 + i), 5.6 * TILE);
+  } else if (m === 'jam') {
+    // Flaque de confiture de cinq cases : on la traverse deux fois moins vite.
+    b.ground(c, c + MECH_W - 1, 10);
+    b.add('jam', X(c + 5.5), G, { w: 5 * TILE });
+    for (let i = 0; i < 3; i++) b.add('firefly', X(c + 4.5 + i), 8.6 * TILE);
+  } else {
+    // Trappe du théâtre au-dessus d'un vide de quatre cases : elle tient le temps de passer, puis s'ouvre.
+    b.ground(c, c + 2, 10);
+    b.ground(c + 7, c + MECH_W - 1, 10);
+    b.add('fragile', X(c + 5), G, { kind: 1 });
+  }
+  b.plan.push({ do: 'go', x: X(c + MECH_W - 0.5) });
+}
+
 /** Tirage reproductible. */
 function rng(seed: number) {
   let s = seed >>> 0;
@@ -207,8 +244,14 @@ export function buildBonus(spec: BonusSpec, hard = false): LevelData {
       b.plan.push({ do: 'go', x: (c + len - 0.5) * TILE });
       c += len;
     };
+    const mechs = mod ? undefined : MECHS[spec.theme];
+    let m = 0;
     while (STRETCH - c >= 12) {
       if (n > 0 && n % REST_EVERY === 0 && STRETCH - c >= REST_W + 12) rest(REST_W);
+      if (mechs && n % MECH_EVERY === REST_EVERY + 1 && STRETCH - c >= MECH_W + 12) {
+        mechStep(b, c, mechs[(k + s + m++) % mechs.length]);
+        c += MECH_W;
+      }
       let done = false;
       for (const { ch } of shuffle([...fams])) {
         if (ch.id === st.last || (st.count.get(ch.id) ?? 0) >= FAMILY_CAP || st.pairs.has(`${st.last}>${ch.id}`)) continue;
@@ -247,6 +290,9 @@ export function buildBonus(spec: BonusSpec, hard = false): LevelData {
     if (c < STRETCH) rest(STRETCH - c);
     // Le décor des mondes posé par les tronçons part ; celui du thème (ou du monde traversé) est tiré ici.
     for (let i = b.entities.length - 1; i >= 0; i--) if (DROP.has(b.entities[i].type)) b.entities.splice(i, 1);
+    // Voyage : la porte du monde traversé, à l'entrée du tronçon ; observatoire : deux comètes qui filent dans le ciel.
+    if (mod && DOORS[mod] != null) b.add('decor', 1.6 * TILE, 10 * TILE, { sheet: 'b10_door', frame: DOORS[mod], layer: 'back' });
+    if (spec.theme === 'observatory') for (const f of [0.35, 0.8]) b.add('decor', STRETCH * f * TILE, 5 * TILE, { sheet: 'b08_comet', frame: (k + s) % 4, layer: 'back' });
     b.dress(spec.seed + 1009 * k + 31 * s);
     return out;
   };

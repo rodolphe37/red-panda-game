@@ -31,6 +31,8 @@ const WIND_RISE = 250, WIND_PULL = 2200, WIND_SOFT = 900, WIND_EASE = 90;
 const CLIMB_SPEED = 120, CLIMB_REACH = 30;
 /** Fleur : délai pour appuyer sur Saut après l'avoir touchée et partir quand même en rebond appuyé (s). */
 const SPRING_LATE = 0.2;
+/** Confiture (carte bonus) : part de la vitesse de course et de l'élan du saut qui reste quand on a les pattes dedans. */
+const JAM_SPEED = 0.5, JAM_JUMP = 0.8;
 /** Retombée en boule : part de la vitesse de chute rendue vers l'avant. */
 const ROLL_LAND_GAIN = 0.35;
 /**
@@ -130,6 +132,10 @@ export class Player implements Body {
   ices: { x0: number; x1: number; y: number }[] = [];
   /** Le panda se tient sur une plaque de glace : il prend son élan et s'arrête plus lentement. */
   slipping = false;
+  /** Flaques de confiture de la cuisine des géants (carte bonus) : bords et ligne de marche. Le niveau les remplit. */
+  jams: { x0: number; x1: number; y: number }[] = [];
+  /** Le panda a les pattes dans la confiture : il avance deux fois moins vite et saute moins haut. */
+  sticky = false;
   /** Courant où se trouve le panda en l'air ; `windRide` : temps passé à y monter en plané (s). */
   wind: Wind | null = null;
   windRide = 0;
@@ -403,11 +409,13 @@ export class Player implements Body {
         // Glace glissante : l'élan se prend moitié moins vite, et le panda glisse cinq fois plus loin avant de s'arrêter.
         const cx = this.x + this.w / 2, foot = this.y + this.h;
         this.slipping = this.ices.some(i => cx > i.x0 && cx < i.x1 && Math.abs(foot - i.y) < 2);
+        this.sticky = this.jams.some(i => cx > i.x0 && cx < i.x1 && Math.abs(foot - i.y) < 2);
         const grip = this.slipping ? (this.perks.mittens ? MITTENS_GRIP : 0.45) : 1, brake = this.slipping ? (this.perks.mittens ? MITTENS_BRAKE : 0.2) : 1;
         if (dir) {
           const turning = this.vx !== 0 && Math.sign(this.vx) !== dir;
           this.vx += dir * (turning ? t.groundDecel * grip : t.groundAccel * grip) * dt;
-          this.vx = clamp(this.vx, -t.maxSpeed, t.maxSpeed);
+          const top = this.sticky ? t.maxSpeed * JAM_SPEED : t.maxSpeed;
+          this.vx = clamp(this.vx, -top, top);
         } else this.vx = approach(this.vx, 0, t.groundDecel * brake * dt);
       } else if (dir) {
         this.vx = approach(this.vx, dir * Math.max(t.maxSpeed, Math.abs(this.vx)), t.airAccel * dt);
@@ -446,7 +454,7 @@ export class Player implements Body {
         this.doJump(t.rollJumpSpeed);
       } else if (this.setLow(false)) {
         this.setState('normal');
-        this.doJump(t.jumpSpeed);
+        this.doJump(t.jumpSpeed * (this.sticky && this.onGround ? JAM_JUMP : 1));
       }
     } else if (this.perks.scarf && this.airJump && jumpPressed && !this.onGround && this.coyote <= 0 && this.state === 'normal'
       && this.springLate <= 0 && this.dropTime <= 0 && this.vy > -SCARF_JUMP) {

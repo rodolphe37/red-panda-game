@@ -2,11 +2,14 @@ import { DOOR, EMPTY, SOLID, TILE, type EntityDef, type EntityType, type LevelDa
 
 /** Petit constructeur de niveau en code, en attendant l'éditeur LDtk (guide § 10.1). */
 /** Objets du décor des thèmes bonus (`bNN_item`, `config-bonus.mjs`) : planche et nombre de dessins. */
-const BONUS_ITEMS: Partial<Record<LevelData['theme'], { sheet: string; frames: number }>> = {
-  library: { sheet: 'b01_item', frames: 5 }, kitchen: { sheet: 'b02_item', frames: 1 }, toys: { sheet: 'b03_item', frames: 5 },
-  // Rapides : aucun objet (tous dessinés dans l'eau, `config-bonus.mjs`), mais ni arbre ni buisson des mondes non plus.
-  train: { sheet: 'b04_item', frames: 4 }, rapids: { sheet: '', frames: 0 }, market: { sheet: 'b06_item', frames: 5 },
-  tree: { sheet: 'b07_item', frames: 4 }, observatory: { sheet: 'b08_item', frames: 1 }, theatre: { sheet: 'b09_item', frames: 6 },
+/** `alt` : un objet sur `every` est pris dans cette autre planche (décor animé : décor tournant du théâtre). */
+const BONUS_ITEMS: Partial<Record<LevelData['theme'], { sheet: string; frames: number; alt?: { sheet: string; every: number } }>> = {
+  library: { sheet: 'b01_item', frames: 5 }, kitchen: { sheet: 'b02_item', frames: 1 }, toys: { sheet: 'b03_item', frames: 4 },
+  // Rapides : les objets de la berge, au sec (B05-18, `config-bonus.mjs`).
+  train: { sheet: 'b04_item', frames: 4 }, rapids: { sheet: 'b05_item', frames: 7 }, market: { sheet: 'b06_item', frames: 5 },
+  // Observatoire : la coupole, qui s'ouvre sur sa lunette (animée).
+  tree: { sheet: 'b07_item', frames: 4 }, observatory: { sheet: 'b08_dome', frames: 1 },
+  theatre: { sheet: 'b09_item', frames: 4, alt: { sheet: 'b09_panel', every: 3 } },
   voyage: { sheet: 'b10_item', frames: 10 },
 };
 
@@ -115,7 +118,7 @@ export class LevelBuilder {
     const relays = this.entities.filter(e => e.type === 'relay' || e.type === 'gull');
     const free = (x: number, margin: number) => !busy.some(e => Math.abs(e.x - x) < margin)
       && !basins.some(e => x > e.x - 30 && x < e.x + (e.w ?? 0) + 30);
-    let nextTree = 2 + rnd() * 3, nextLow = 1 + rnd() * 2;
+    let nextTree = 2 + rnd() * 3, nextLow = 1 + rnd() * 2, placed = 0;
     for (let c = 0; c < this.cols; c++) {
       const r = this.surfaceRow(c);
       if (r < 0) continue;
@@ -127,7 +130,8 @@ export class LevelBuilder {
         // partout, derrière le panda ; ni arbre ni buisson des mondes.
         if (bonus.frames && c >= nextLow && wide) {
           const x = (c + 0.2 + rnd() * 0.6) * TILE;
-          if (free(x, 80)) this.add('decor', x, y, { sheet: bonus.sheet, frame: Math.floor(rnd() * bonus.frames), layer: 'back', scale: 0.9 + rnd() * 0.2, flip: rnd() < 0.5 });
+          const frame = Math.floor(rnd() * bonus.frames), sheet = bonus.alt && ++placed % bonus.alt.every === 0 ? bonus.alt.sheet : bonus.sheet;
+          if (free(x, 80)) this.add('decor', x, y, { sheet, frame: sheet === bonus.sheet ? frame : 0, layer: 'back', scale: 0.9 + rnd() * 0.2, flip: rnd() < 0.5 });
           nextLow = c + 5 + rnd() * 6;
         }
         continue;

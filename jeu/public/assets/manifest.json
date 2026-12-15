@@ -4790,7 +4790,7 @@
       "file": "assets/bonus/b03/item.webp",
       "frameWidth": 400,
       "frameHeight": 400,
-      "frames": 5,
+      "frames": 4,
       "pack": "b03"
     },
     "b04_item": {
@@ -4814,18 +4814,11 @@
       "frames": 4,
       "pack": "b07"
     },
-    "b08_item": {
-      "file": "assets/bonus/b08/item.webp",
-      "frameWidth": 400,
-      "frameHeight": 400,
-      "frames": 1,
-      "pack": "b08"
-    },
     "b09_item": {
       "file": "assets/bonus/b09/item.webp",
       "frameWidth": 400,
       "frameHeight": 400,
-      "frames": 6,
+      "frames": 4,
       "pack": "b09"
     },
     "b10_item": {
@@ -4893,7 +4886,7 @@
       "file": "assets/characters/enemies/pea_hop.webp",
       "frameWidth": 260,
       "frameHeight": 176,
-      "frames": 4,
+      "frames": 6,
       "pack": "b02",
       "fps": 10,
       "loop": false
@@ -5010,7 +5003,7 @@
       "file": "assets/characters/enemies/salmon_hop.webp",
       "frameWidth": 260,
       "frameHeight": 176,
-      "frames": 4,
+      "frames": 6,
       "pack": "b05",
       "fps": 10,
       "loop": false
@@ -5055,7 +5048,7 @@
       "file": "assets/characters/enemies/umbrellafrog_hop.webp",
       "frameWidth": 260,
       "frameHeight": 176,
-      "frames": 4,
+      "frames": 6,
       "pack": "b06",
       "fps": 10,
       "loop": false
@@ -5153,7 +5146,7 @@
     "shadowcrow_idle": {
       "file": "assets/characters/enemies/shadowcrow_idle.webp",
       "frameWidth": 260,
-      "frameHeight": 198,
+      "frameHeight": 206,
       "frames": 4,
       "pack": "b09",
       "fps": 6,
@@ -5162,7 +5155,7 @@
     "shadowcrow_shelter": {
       "file": "assets/characters/enemies/shadowcrow_shelter.webp",
       "frameWidth": 260,
-      "frameHeight": 198,
+      "frameHeight": 206,
       "frames": 4,
       "pack": "b09",
       "fps": 8,
@@ -5185,6 +5178,260 @@
       "pack": "b09",
       "fps": 8,
       "loop": false
+    },
+    "b01_ride": {
+      "file": "assets/bonus/b01/ride.webp",
+      "frameWidth": 200,
+      "frameHeight": 84,
+      "frames": 4,
+      "pack": "b01"
+    },
+    "b02_bounce": {
+      "file": "assets/bonus/b02/bounce.webp",
+      "frameWidth": 210,
+      "frameHeight": 150,
+      "frames": 4,
+      "pack": "b02"
+    },
+    "b03_bounce": {
+      "file": "assets/bonus/b03/bounce.webp",
+      "frameWidth": 110,
+      "frameHeight": 150,
+      "frames": 4,
+      "pack": "b03"
+    },
+    "b03_ride": {
+      "file": "assets/bonus/b03/ride.webp",
+      "frameWidth": 170,
+      "frameHeight": 100,
+      "frames": 1,
+      "pack": "b03"
+    },
+    "b04_ride": {
+      "file": "assets/bonus/b04/ride.webp",
+      "frameWidth": 180,
+      "frameHeight": 168,
+      "frames": 4,
+      "pack": "b04"
+    },
+    "b05_ride": {
+      "file": "assets/bonus/b05/ride.webp",
+      "frameWidth": 240,
+      "frameHeight": 110,
+      "frames": 4,
+      "pack": "b05"
+    },
+    "b06_ride": {
+      "file": "assets/bonus/b06/ride.webp",
+      "frameWidth": 240,
+      "frameHeight": 90,
+      "frames": 1,
+      "pack": "b06"
+    },
+    "b06_turtle": {
+      "file": "assets/bonus/b06/turtle.webp",
+      "frameWidth": 170,
+      "frameHeight": 170,
+      "frames": 4,
+      "pack": "b06"
+    },
+    "b06_bounce": {
+      "file": "assets/bonus/b06/bounce.webp",
+      "frameWidth": 170,
+      "frameHeight": 110,
+      "frames": 4,
+      "pack": "b06"
+    },
+    "b07_bounce": {
+      "file": "assets/bonus/b07/bounce.webp",
+      "frameWidth": 180,
+      "frameHeight": 140,
+      "frames": 4,
+      "pack": "b07"
+    },
+    "b08_bounce": {
+      "file": "assets/bonus/b08/bounce.webp",
+      "frameWidth": 140,
+      "frameHeight": 120,
+      "frames": 4,
+      "pack": "b08"
+    },
+    "b08_dome": {
+      "file": "assets/bonus/b08/dome.webp",
+      "frameWidth": 180,
+      "frameHeight": 180,
+      "frames": 4,
+      "pack": "b08"
+    },
+    "b08_comet": {
+      "file": "assets/bonus/b08/comet.webp",
+      "frameWidth": 270,
+      "frameHeight": 90,
+      "frames": 4,
+      "pack": "b08"
+    },
+    "b09_panel": {
+      "file": "assets/bonus/b09/panel.webp",
+      "frameWidth": 190,
+      "frameHeight": 190,
+      "frames": 4,
+      "pack": "b09"
+    },
+    "b09_trap": {
+      "file": "assets/bonus/b09/trap.webp",
+      "frameWidth": 400,
+      "frameHeight": 170,
+      "frames": 3,
+      "pack": "b09"
+    },
+    "b10_door": {
+      "file": "assets/bonus/b10/door.webp",
+      "frameWidth": 340,
+      "frameHeight": 300,
+      "frames": 10,
+      "pack": "b10"
+    },
+    "book_move": {
+      "file": "assets/characters/enemies/book_move.webp",
+      "frameWidth": 260,
+      "frameHeight": 170,
+      "frames": 6,
+      "pack": "b01",
+      "fps": 10,
+      "loop": true
+    },
+    "mouse_move": {
+      "file": "assets/characters/enemies/mouse_move.webp",
+      "frameWidth": 260,
+      "frameHeight": 150,
+      "frames": 6,
+      "pack": "b01",
+      "fps": 10,
+      "loop": true
+    },
+    "teapot_move": {
+      "file": "assets/characters/enemies/teapot_move.webp",
+      "frameWidth": 260,
+      "frameHeight": 150,
+      "frames": 6,
+      "pack": "b02",
+      "fps": 10,
+      "loop": true
+    },
+    "dustsheep_move": {
+      "file": "assets/characters/enemies/dustsheep_move.webp",
+      "frameWidth": 260,
+      "frameHeight": 150,
+      "frames": 6,
+      "pack": "b03",
+      "fps": 10,
+      "loop": true
+    },
+    "spintop_move": {
+      "file": "assets/characters/enemies/spintop_move.webp",
+      "frameWidth": 260,
+      "frameHeight": 150,
+      "frames": 6,
+      "pack": "b03",
+      "fps": 10,
+      "loop": true
+    },
+    "suitcase_move": {
+      "file": "assets/characters/enemies/suitcase_move.webp",
+      "frameWidth": 260,
+      "frameHeight": 150,
+      "frames": 6,
+      "pack": "b04",
+      "fps": 10,
+      "loop": true
+    },
+    "owl_move": {
+      "file": "assets/characters/enemies/owl_move.webp",
+      "frameWidth": 260,
+      "frameHeight": 170,
+      "frames": 6,
+      "pack": "b04",
+      "fps": 10,
+      "loop": true
+    },
+    "kingfisher_move": {
+      "file": "assets/characters/enemies/kingfisher_move.webp",
+      "frameWidth": 260,
+      "frameHeight": 170,
+      "frames": 6,
+      "pack": "b05",
+      "fps": 10,
+      "loop": true
+    },
+    "raccoon_move": {
+      "file": "assets/characters/enemies/raccoon_move.webp",
+      "frameWidth": 260,
+      "frameHeight": 150,
+      "frames": 6,
+      "pack": "b06",
+      "fps": 10,
+      "loop": true
+    },
+    "caterpillar_move": {
+      "file": "assets/characters/enemies/caterpillar_move.webp",
+      "frameWidth": 260,
+      "frameHeight": 150,
+      "frames": 6,
+      "pack": "b07",
+      "fps": 10,
+      "loop": true
+    },
+    "ladybug_move": {
+      "file": "assets/characters/enemies/ladybug_move.webp",
+      "frameWidth": 260,
+      "frameHeight": 170,
+      "frames": 6,
+      "pack": "b07",
+      "fps": 10,
+      "loop": true
+    },
+    "meteor_move": {
+      "file": "assets/characters/enemies/meteor_move.webp",
+      "frameWidth": 260,
+      "frameHeight": 150,
+      "frames": 6,
+      "pack": "b08",
+      "fps": 10,
+      "loop": true
+    },
+    "planet_move": {
+      "file": "assets/characters/enemies/planet_move.webp",
+      "frameWidth": 260,
+      "frameHeight": 170,
+      "frames": 6,
+      "pack": "b08",
+      "fps": 10,
+      "loop": true
+    },
+    "shadowcrow_move": {
+      "file": "assets/characters/enemies/shadowcrow_move.webp",
+      "frameWidth": 260,
+      "frameHeight": 206,
+      "frames": 6,
+      "pack": "b09",
+      "fps": 10,
+      "loop": true
+    },
+    "shadowhog_move": {
+      "file": "assets/characters/enemies/shadowhog_move.webp",
+      "frameWidth": 260,
+      "frameHeight": 170,
+      "frames": 6,
+      "pack": "b09",
+      "fps": 10,
+      "loop": true
+    },
+    "b05_item": {
+      "file": "assets/bonus/b05/item.webp",
+      "frameWidth": 400,
+      "frameHeight": 400,
+      "frames": 7,
+      "pack": "b05"
     }
   },
   "images": {
@@ -7317,6 +7564,24 @@
       "file": "assets/shared/objects/heart.webp",
       "width": 129,
       "height": 112
+    },
+    "b02_jam_l": {
+      "file": "assets/bonus/b02/jam_l.webp",
+      "width": 107,
+      "height": 52,
+      "pack": "b02"
+    },
+    "b02_jam_mid": {
+      "file": "assets/bonus/b02/jam_mid.webp",
+      "width": 71,
+      "height": 54,
+      "pack": "b02"
+    },
+    "b02_jam_r": {
+      "file": "assets/bonus/b02/jam_r.webp",
+      "width": 106,
+      "height": 55,
+      "pack": "b02"
     }
   }
 }

@@ -622,12 +622,15 @@ chaque thème découpé par `tools/slice-sprites/config-bonus.mjs` (mesures des 
 EN62 à EN79), habillage `bonusArt()` dans `LevelScene.ts`, carte C17 dans `ui/MapScreen.tsx`, contrôles dans
 `scripts/check-levels.mjs`.
 
+**Mécanismes des thèmes bonus (0.93.0, guide § 12.66)** : `BONUS_MECH` et `bonusArt()` dans `LevelScene.ts` (montures,
+tremplins, cas `jam`, décors animés), épreuves `mechStep` dans `level/bonus.ts`, confiture dans `Player.ts` (`jams`),
+découpe `MECH` de `config-bonus.mjs`, planches B des ennemis dans `config-bonus-foes.mjs` (`_move`, `_hop`).
+
 **Cœur caché (0.92.0, guide § 12.65)** : `level/heart.ts` (`HEART_SITES`, un niveau par monde, escalier de trois planches et
 panneau fléché, posé en dernier dans `level/index.ts`), `hearts` et `lotusPerLevel(world)` dans `save.ts`, image `heart` découpée
 d'OBJ06, contrôle dans `scripts/check-levels.mjs`.
 
-**À faire maintenant que les 200 niveaux sont en jeu** (README racine, guide § 15) : les
-mécanismes propres aux thèmes bonus, le **mode duo** avec le lapin (images faites, guide § 8.5), l'**audit des planches** (tous les dessins
+**À faire maintenant que les 200 niveaux sont en jeu** (README racine, guide § 15) : le **mode duo** avec le lapin (images faites, guide § 8.5), l'**audit des planches** (tous les dessins
 générés doivent servir en jeu).
 
 Plus ancien, pas encore fait : pentes, accrochage, plaques de pression (O12, la caisse pourra s'y poser), boutique,

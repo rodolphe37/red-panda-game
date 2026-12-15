@@ -1630,3 +1630,348 @@ STYLE AND COLOURS: soft 3D rendering, light from the top left, the plush cosy st
 DO NOT INCLUDE: ivy, leaves of the forest signposts, ground strip, glow, sparkles, anything hanging, writing, question-mark block, brick block, green pipe, power-up mushroom, coins, rings, stars, pink, magenta, salmon, violet, purple, glowing amber, text, letters, numbers, logo.
 FINAL CHECK: four signposts in one row, same size, same ground line, arrows right, left, up, down; transparent background.
 ```
+
+## Partie 4 — planches B des ennemis et décor des rapides (0.93.0)
+
+Les comportements sont fixés dans le jeu (§ 12.64) : marcheur, volant ou sauteur. Chaque planche B donne six dessins du mouvement, de profil vers la droite, d'après la vue de profil seule de la planche A validée (découpée au tri, `R-<NOM>__ENxx-A_<nom>_profil-seul.png`). Même méthode qu'aux parties 1 à 3 : une conversation par demande, références jointes dans l'ordre, prompt collé tel quel.
+
+#### 83 · EN62-B — Livre battant, planche B · ✅ VALIDÉ
+- **Résultat :** `assets-15-12/bonus/EN62-B_livre-battant_6_chrome-02.png` — chrome-01 écartée (couvertures presque immobiles)
+- **Joindre, dans cet ordre :**
+  1. `R-LIVRE-BATTANT__EN62-A_livre-battant_profil-seul.png` — vue de profil seule de EN62-A validée
+- **Format à choisir avant d'envoyer :** paysage très large 3:1
+- **Au tri, vérifier :** 6 dessins de profil vers la droite à la même hauteur, battements nettement différents ; même personnage que la planche A, sourire fermé, aucun rose.
+
+```text
+STRICT GAME ASSET. This is a production sprite sheet for an original 2D platformer game, not an illustration. Follow the format, the layout, the count and the colours below exactly, and add nothing that is not listed. Each attached image has one role, stated below: use it for that role only; never copy its content, its layout or its background.
+
+FORMAT: very wide landscape 3:1. One single row of exactly SIX drawings, same size. Between two neighbouring drawings there is a clear empty gap of at least 3 % of the image width, and nothing ever overlaps the next drawing: draw each drawing a little smaller if needed. Leave a margin of at least 5 % of the image size on every side (left, right, top and bottom): nothing touches any edge. REAL transparent background (real alpha channel): never a white, grey or coloured background, never a drawn checkerboard. The space between and around the drawings is 100 % transparent: no haze, no mist, no pale band, no halo, no cast shadow, no specks; each drawing has a clean, crisp outline.
+ATTACHED IMAGES: Image 1 is the validated side view of this character: keep its shape, colours, proportions and rendering exactly. Make a NEW image; do not edit Image 1 and do not reuse its layout.
+CHARACTER: the Flapping Book, a harmless little enemy of the giants’ library, a bonus world of the game: a small sad living book made of matte felted wool: a closed book with a deep-red felt cover and cream felt pages, which flies by gently flapping its two covers like wings; on its front cover, two big round dark eyes with white highlights, soft ochre eyebrows and a small closed smile drawn as a thin dark line; a short green felt ribbon bookmark sticks out of its bottom like a little tail. It has no teeth, no sharp points and no writing. Its look is gentle and funny, never scary.
+LAYOUT: all six in strict side view facing right, flying by flapping its two covers like wings, all six centred at the same height in their cells (never placed along a wave or an arc: the game moves it); each drawing has a clearly different position of the covers: 1 covers spread up high; 2 covers half up; 3 covers level, open flat; 4 covers down low; 5 covers half down; 6 covers half up again. Its pages stay together. Eyes open in all six, never frowning, mouth closed.
+DO NOT INCLUDE: ground, stars, sparkles, glow outside its body, motion lines, symbols, sharp points, teeth, open mouth, tongue, three-quarter view, front view, back view, a second character, resemblance to any Nintendo or Sega enemy, pink, magenta, salmon, violet, purple, glowing amber, text, letters, numbers, logo.
+FINAL CHECK: six drawings in one row, all in strict side view facing right, the same character as Image 1; no pink anywhere; transparent background.
+```
+
+#### 84 · EN63-B — Souris bouquineuse, planche B · ✅ VALIDÉ
+- **Résultat :** `assets-15-12/bonus/EN63-B_souris-bouquineuse_6_chrome-01.png`
+- **Joindre, dans cet ordre :**
+  1. `R-SOURIS-BOUQUINEUSE__EN63-A_souris-bouquineuse_profil-seul.png` — vue de profil seule de EN63-A validée
+- **Format à choisir avant d'envoyer :** paysage très large 3:1
+- **Au tri, vérifier :** 6 dessins de profil vers la droite sur la même ligne de sol, pas nettement différents ; même personnage que la planche A, sourire fermé, aucun rose.
+
+```text
+STRICT GAME ASSET. This is a production sprite sheet for an original 2D platformer game, not an illustration. Follow the format, the layout, the count and the colours below exactly, and add nothing that is not listed. Each attached image has one role, stated below: use it for that role only; never copy its content, its layout or its background.
+
+FORMAT: very wide landscape 3:1. One single row of exactly SIX drawings, same size. Between two neighbouring drawings there is a clear empty gap of at least 3 % of the image width, and nothing ever overlaps the next drawing: draw each drawing a little smaller if needed. Leave a margin of at least 5 % of the image size on every side (left, right, top and bottom): nothing touches any edge. REAL transparent background (real alpha channel): never a white, grey or coloured background, never a drawn checkerboard. The space between and around the drawings is 100 % transparent: no haze, no mist, no pale band, no halo, no cast shadow, no specks; each drawing has a clean, crisp outline.
+ATTACHED IMAGES: Image 1 is the validated side view of this character: keep its shape, colours, proportions and rendering exactly. Make a NEW image; do not edit Image 1 and do not reuse its layout.
+CHARACTER: the Bookworm Mouse, a harmless little enemy of the giants’ library, a bonus world of the game: a small shy mouse made of matte felted wool: soft grey-brown felt, round ears, a long thin tail, round brass reading glasses on its nose, carrying a tiny rolled cream page under one arm; two big round dark eyes behind the glasses with white highlights, soft eyebrows and a small closed smile drawn as a thin dark line. It walks on its hind legs. It has no teeth, no claws and no sharp points. Its look is gentle and funny, never scary.
+LAYOUT: all six in strict side view facing right, a quick little walk to the right, all six standing on the same invisible ground line, each drawing a clearly different step: 1 near foot forward, far foot back; 2 feet passing each other, body a little higher; 3 far foot forward, near foot back; 4 near foot forward again; 5 feet passing, body a little higher; 6 far foot forward. Its tail swings gently behind it, the rolled page stays under its arm, its glasses stay on its nose. Eyes open in all six, never frowning, mouth closed.
+DO NOT INCLUDE: ground, stars, sparkles, glow outside its body, motion lines, symbols, sharp points, teeth, open mouth, tongue, three-quarter view, front view, back view, a second character, resemblance to any Nintendo or Sega enemy, pink, magenta, salmon, violet, purple, glowing amber, text, letters, numbers, logo.
+FINAL CHECK: six drawings in one row, all in strict side view facing right, the same character as Image 1; no pink anywhere; transparent background.
+```
+
+#### 85 · EN64-B — Petit pois sauteur, planche B · ✅ VALIDÉ
+- **Résultat :** `assets-15-12/bonus/EN64-B_petit-pois-sauteur_6_chrome-01.png` — dessins posés en arc, recalés sur leurs pieds à la découpe
+- **Joindre, dans cet ordre :**
+  1. `R-PETIT-POIS-SAUTEUR__EN64-A_petit-pois-sauteur_profil-seul.png` — vue de profil seule de EN64-A validée
+- **Format à choisir avant d'envoyer :** paysage très large 3:1
+- **Au tri, vérifier :** 6 dessins de profil vers la droite à la même hauteur, ramassé → détendu → rond → ramassé ; même personnage que la planche A, sourire fermé, aucun rose.
+
+```text
+STRICT GAME ASSET. This is a production sprite sheet for an original 2D platformer game, not an illustration. Follow the format, the layout, the count and the colours below exactly, and add nothing that is not listed. Each attached image has one role, stated below: use it for that role only; never copy its content, its layout or its background.
+
+FORMAT: very wide landscape 3:1. One single row of exactly SIX drawings, same size. Between two neighbouring drawings there is a clear empty gap of at least 3 % of the image width, and nothing ever overlaps the next drawing: draw each drawing a little smaller if needed. Leave a margin of at least 5 % of the image size on every side (left, right, top and bottom): nothing touches any edge. REAL transparent background (real alpha channel): never a white, grey or coloured background, never a drawn checkerboard. The space between and around the drawings is 100 % transparent: no haze, no mist, no pale band, no halo, no cast shadow, no specks; each drawing has a clean, crisp outline.
+ATTACHED IMAGES: Image 1 is the validated side view of this character: keep its shape, colours, proportions and rendering exactly. Make a NEW image; do not edit Image 1 and do not reuse its layout.
+CHARACTER: the Bouncing Pea, a harmless little enemy of the giants’ kitchen, a bonus world of the game: a small round living green pea made of matte felted wool, bright fresh green, perfectly round, with a tiny curled green stalk on its top like a little hair; two big round dark eyes with white highlights, soft eyebrows and a small closed smile drawn as a thin dark line; two tiny round green felt feet. It moves by bouncing. It has no teeth and no sharp points. Its look is gentle and funny, never scary.
+LAYOUT: all six in strict side view facing right, one hop, all six centred at the same height in their cells (never placed along a wave or an arc: the game moves it): 1 squashed low and wide, ready to jump; 2 springing up, stretched tall and thin; 3 rising, a little stretched, its stalk swept back; 4 at the top, perfectly round; 5 coming down, a little stretched, its stalk standing up; 6 landing, squashed low and wide. Eyes open in all six, never frowning, mouth closed.
+DO NOT INCLUDE: ground, stars, sparkles, glow outside its body, motion lines, symbols, sharp points, teeth, open mouth, tongue, three-quarter view, front view, back view, a second character, resemblance to any Nintendo or Sega enemy, pink, magenta, salmon, violet, purple, glowing amber, text, letters, numbers, logo.
+FINAL CHECK: six drawings in one row, all in strict side view facing right, the same character as Image 1; no pink anywhere; transparent background.
+```
+
+#### 86 · EN65-B — Théière trottinante, planche B · ✅ VALIDÉ
+- **Résultat :** `assets-15-12/bonus/EN65-B_theiere-trottinante_6_chrome-01.png` — pas peu marqués, gardée
+- **Joindre, dans cet ordre :**
+  1. `R-THEIERE-TROTTINANTE__EN65-A_theiere-trottinante_profil-seul.png` — vue de profil seule de EN65-A validée
+- **Format à choisir avant d'envoyer :** paysage très large 3:1
+- **Au tri, vérifier :** 6 dessins de profil vers la droite sur la même ligne de sol, pas nettement différents ; même personnage que la planche A, sourire fermé, aucun rose.
+
+```text
+STRICT GAME ASSET. This is a production sprite sheet for an original 2D platformer game, not an illustration. Follow the format, the layout, the count and the colours below exactly, and add nothing that is not listed. Each attached image has one role, stated below: use it for that role only; never copy its content, its layout or its background.
+
+FORMAT: very wide landscape 3:1. One single row of exactly SIX drawings, same size. Between two neighbouring drawings there is a clear empty gap of at least 3 % of the image width, and nothing ever overlaps the next drawing: draw each drawing a little smaller if needed. Leave a margin of at least 5 % of the image size on every side (left, right, top and bottom): nothing touches any edge. REAL transparent background (real alpha channel): never a white, grey or coloured background, never a drawn checkerboard. The space between and around the drawings is 100 % transparent: no haze, no mist, no pale band, no halo, no cast shadow, no specks; each drawing has a clean, crisp outline.
+ATTACHED IMAGES: Image 1 is the validated side view of this character: keep its shape, colours, proportions and rendering exactly. Make a NEW image; do not edit Image 1 and do not reuse its layout.
+CHARACTER: the Trotting Teapot, a harmless little enemy of the giants’ kitchen, a bonus world of the game: a small round living teapot made of matte felted wool: white felt with two thin blue stripes, a short curved spout in front, a round handle at its back, its round lid sitting on top like a little hat with a small knob; on its belly, two big round dark eyes with white highlights, soft blue eyebrows and a small closed smile drawn as a thin dark line; two tiny round blue felt feet. No steam, no liquid. It has no teeth and no sharp points. Its look is gentle and funny, never scary.
+LAYOUT: all six in strict side view facing right, a trotting walk to the right on its two small round feet exactly as in Image 1, all six standing on the same invisible ground line: 1 near foot forward; 2 feet together, body a little higher, its lid lifting a little; 3 far foot forward; 4 near foot forward again, lid back down; 5 feet together, body a little higher, lid lifting a little; 6 far foot forward. Its spout and handle keep their place. Eyes open in all six, never frowning, mouth closed.
+DO NOT INCLUDE: ground, stars, sparkles, glow outside its body, motion lines, symbols, sharp points, teeth, open mouth, tongue, three-quarter view, front view, back view, a second character, resemblance to any Nintendo or Sega enemy, pink, magenta, salmon, violet, purple, glowing amber, text, letters, numbers, logo.
+FINAL CHECK: six drawings in one row, all in strict side view facing right, the same character as Image 1; no pink anywhere; transparent background.
+```
+
+#### 87 · EN66-B — Mouton de poussière, planche B · ✅ VALIDÉ
+- **Résultat :** `assets-15-12/bonus/EN66-B_mouton-de-poussiere_6_chrome-01.png`
+- **Joindre, dans cet ordre :**
+  1. `R-MOUTON-DE-POUSSIERE__EN66-A_mouton-de-poussiere_profil-seul.png` — vue de profil seule de EN66-A validée
+- **Format à choisir avant d'envoyer :** paysage très large 3:1
+- **Au tri, vérifier :** 6 dessins de profil vers la droite sur la même ligne de sol, pas nettement différents ; même personnage que la planche A, sourire fermé, aucun rose.
+
+```text
+STRICT GAME ASSET. This is a production sprite sheet for an original 2D platformer game, not an illustration. Follow the format, the layout, the count and the colours below exactly, and add nothing that is not listed. Each attached image has one role, stated below: use it for that role only; never copy its content, its layout or its background.
+
+FORMAT: very wide landscape 3:1. One single row of exactly SIX drawings, same size. Between two neighbouring drawings there is a clear empty gap of at least 3 % of the image width, and nothing ever overlaps the next drawing: draw each drawing a little smaller if needed. Leave a margin of at least 5 % of the image size on every side (left, right, top and bottom): nothing touches any edge. REAL transparent background (real alpha channel): never a white, grey or coloured background, never a drawn checkerboard. The space between and around the drawings is 100 % transparent: no haze, no mist, no pale band, no halo, no cast shadow, no specks; each drawing has a clean, crisp outline.
+ATTACHED IMAGES: Image 1 is the validated side view of this character: keep its shape, colours, proportions and rendering exactly. Make a NEW image; do not edit Image 1 and do not reuse its layout.
+CHARACTER: the Dust Bunny, a harmless little enemy of the toy bedroom, a bonus world of the game: a small round living ball of grey dust made of very soft fluffy felted wool, light grey with a few darker grey wisps, round and puffy like a dandelion seed head but soft (no spikes, every wisp rounded); two big round dark eyes with white highlights, soft eyebrows and a small closed smile drawn as a thin dark line. It drifts just above the floor. It has no teeth and no sharp points. Its look is gentle and funny, never scary.
+LAYOUT: all six in strict side view facing right, it moves to the right by rolling and bouncing softly, all six standing on the same invisible ground line, its wisps swaying: 1 round, resting on the ground; 2 squashed a little, wider; 3 round again, its wisps swept back; 4 leaning forward, its wisps swept back; 5 squashed a little, wider; 6 round, its wisps settling. It never leaves the ground. Its face stays on its front. Eyes open in all six, never frowning, mouth closed.
+DO NOT INCLUDE: ground, stars, sparkles, glow outside its body, motion lines, symbols, sharp points, teeth, open mouth, tongue, three-quarter view, front view, back view, a second character, resemblance to any Nintendo or Sega enemy, pink, magenta, salmon, violet, purple, glowing amber, text, letters, numbers, logo.
+FINAL CHECK: six drawings in one row, all in strict side view facing right, the same character as Image 1; no pink anywhere; transparent background.
+```
+
+#### 88 · EN67-B — Toupie à rubans, planche B · ✅ VALIDÉ
+- **Résultat :** `assets-15-12/bonus/EN67-B_toupie-a-rubans_6_chrome-01.png`
+- **Joindre, dans cet ordre :**
+  1. `R-TOUPIE-A-RUBANS__EN67-A_toupie-a-rubans_profil-seul.png` — vue de profil seule de EN67-A validée
+- **Format à choisir avant d'envoyer :** paysage très large 3:1
+- **Au tri, vérifier :** 6 dessins de profil vers la droite sur la même ligne de sol, pas nettement différents ; même personnage que la planche A, sourire fermé, aucun rose.
+
+```text
+STRICT GAME ASSET. This is a production sprite sheet for an original 2D platformer game, not an illustration. Follow the format, the layout, the count and the colours below exactly, and add nothing that is not listed. Each attached image has one role, stated below: use it for that role only; never copy its content, its layout or its background.
+
+FORMAT: very wide landscape 3:1. One single row of exactly SIX drawings, same size. Between two neighbouring drawings there is a clear empty gap of at least 3 % of the image width, and nothing ever overlaps the next drawing: draw each drawing a little smaller if needed. Leave a margin of at least 5 % of the image size on every side (left, right, top and bottom): nothing touches any edge. REAL transparent background (real alpha channel): never a white, grey or coloured background, never a drawn checkerboard. The space between and around the drawings is 100 % transparent: no haze, no mist, no pale band, no halo, no cast shadow, no specks; each drawing has a clean, crisp outline.
+ATTACHED IMAGES: Image 1 is the validated side view of this character: keep its shape, colours, proportions and rendering exactly. Make a NEW image; do not edit Image 1 and do not reuse its layout.
+CHARACTER: the Ribbon Top, a harmless little enemy of the toy bedroom, a bonus world of the game: a small living spinning top made of matte felted wool: a round wooden body painted with soft red and yellow bands, a short round wooden knob on its top, a rounded blunt foot at its bottom, two short soft blue felt ribbons tied around its middle; on its body, two big round dark eyes with white highlights, soft eyebrows and a small closed smile drawn as a thin dark line. It spins on its foot. It has no teeth and no sharp points. Its look is gentle and funny, never scary.
+LAYOUT: all six in strict side view facing right, it spins on its foot and glides to the right, all six standing on the same invisible ground line: its red and yellow bands and its knob turned a little more in each drawing, as if seen spinning; its two blue ribbons fly out behind it, at a clearly different height in each drawing; it tilts gently: 1 upright; 2 tilted forward a little; 3 upright; 4 tilted back a little; 5 upright; 6 tilted forward a little. Its face stays on its front side. Eyes open in all six, never frowning, mouth closed.
+DO NOT INCLUDE: ground, stars, sparkles, glow outside its body, motion lines, symbols, sharp points, teeth, open mouth, tongue, three-quarter view, front view, back view, a second character, resemblance to any Nintendo or Sega enemy, pink, magenta, salmon, violet, purple, glowing amber, text, letters, numbers, logo.
+FINAL CHECK: six drawings in one row, all in strict side view facing right, the same character as Image 1; no pink anywhere; transparent background.
+```
+
+#### 89 · EN68-B — Valise trotteuse, planche B · ✅ VALIDÉ
+- **Résultat :** `assets-15-12/bonus/EN68-B_valise-trotteuse_6_chrome-01.png` — pieds peu marqués, gardée
+- **Joindre, dans cet ordre :**
+  1. `R-VALISE-TROTTEUSE__EN68-A_valise-trotteuse_profil-seul.png` — vue de profil seule de EN68-A validée
+- **Format à choisir avant d'envoyer :** paysage très large 3:1
+- **Au tri, vérifier :** 6 dessins de profil vers la droite sur la même ligne de sol, pas nettement différents ; même personnage que la planche A, sourire fermé, aucun rose.
+
+```text
+STRICT GAME ASSET. This is a production sprite sheet for an original 2D platformer game, not an illustration. Follow the format, the layout, the count and the colours below exactly, and add nothing that is not listed. Each attached image has one role, stated below: use it for that role only; never copy its content, its layout or its background.
+
+FORMAT: very wide landscape 3:1. One single row of exactly SIX drawings, same size. Between two neighbouring drawings there is a clear empty gap of at least 3 % of the image width, and nothing ever overlaps the next drawing: draw each drawing a little smaller if needed. Leave a margin of at least 5 % of the image size on every side (left, right, top and bottom): nothing touches any edge. REAL transparent background (real alpha channel): never a white, grey or coloured background, never a drawn checkerboard. The space between and around the drawings is 100 % transparent: no haze, no mist, no pale band, no halo, no cast shadow, no specks; each drawing has a clean, crisp outline.
+ATTACHED IMAGES: Image 1 is the validated side view of this character: keep its shape, colours, proportions and rendering exactly. Make a NEW image; do not edit Image 1 and do not reuse its layout.
+CHARACTER: the Trotting Suitcase, a harmless little enemy of the great night train, a bonus world of the game: a small living suitcase made of matte felted wool: soft brown leather-like felt with two brass corner caps, a round brass clasp and a short handle on top like a little hat; on its front, two big round dark eyes with white highlights, soft eyebrows and a small closed smile drawn as a thin dark line; four tiny round dark felt feet. It walks. It has no teeth and no sharp points. Its look is gentle and funny, never scary.
+LAYOUT: all six in strict side view facing right, a trotting walk to the right on its two little round feet exactly as in Image 1, all six standing on the same invisible ground line: 1 near foot forward; 2 feet together, body a little higher, its handle tipping back; 3 far foot forward; 4 near foot forward again; 5 feet together, body a little higher; 6 far foot forward. Eyes open in all six, never frowning, mouth closed.
+DO NOT INCLUDE: ground, stars, sparkles, glow outside its body, motion lines, symbols, sharp points, teeth, open mouth, tongue, three-quarter view, front view, back view, a second character, resemblance to any Nintendo or Sega enemy, pink, magenta, salmon, violet, purple, glowing amber, text, letters, numbers, logo.
+FINAL CHECK: six drawings in one row, all in strict side view facing right, the same character as Image 1; no pink anywhere; transparent background.
+```
+
+#### 90 · EN69-B — Chouette contrôleuse, planche B · ✅ VALIDÉ
+- **Résultat :** `assets-15-12/bonus/EN69-B_chouette-controleuse_6_chrome-01.png`
+- **Joindre, dans cet ordre :**
+  1. `R-CHOUETTE-CONTROLEUSE__EN69-A_chouette-controleuse_profil-seul.png` — vue de profil seule de EN69-A validée
+- **Format à choisir avant d'envoyer :** paysage très large 3:1
+- **Au tri, vérifier :** 6 dessins de profil vers la droite à la même hauteur, battements nettement différents ; même personnage que la planche A, sourire fermé, aucun rose.
+
+```text
+STRICT GAME ASSET. This is a production sprite sheet for an original 2D platformer game, not an illustration. Follow the format, the layout, the count and the colours below exactly, and add nothing that is not listed. Each attached image has one role, stated below: use it for that role only; never copy its content, its layout or its background.
+
+FORMAT: very wide landscape 3:1. One single row of exactly SIX drawings, same size. Between two neighbouring drawings there is a clear empty gap of at least 3 % of the image width, and nothing ever overlaps the next drawing: draw each drawing a little smaller if needed. Leave a margin of at least 5 % of the image size on every side (left, right, top and bottom): nothing touches any edge. REAL transparent background (real alpha channel): never a white, grey or coloured background, never a drawn checkerboard. The space between and around the drawings is 100 % transparent: no haze, no mist, no pale band, no halo, no cast shadow, no specks; each drawing has a clean, crisp outline.
+ATTACHED IMAGES: Image 1 is the validated side view of this character: keep its shape, colours, proportions and rendering exactly. Make a NEW image; do not edit Image 1 and do not reuse its layout.
+CHARACTER: the Conductor Owl, a harmless little enemy of the great night train, a bonus world of the game: a small round owl made of matte felted wool: soft grey-brown feathers, a cream belly, a tiny round navy-blue conductor’s cap with a small plain brass badge (no writing), short round wings; two big round dark eyes with white highlights, soft eyebrows and a small closed smile drawn as a thin dark line under a tiny rounded beak. It flies. It has no teeth, no talons and no sharp points. Its look is gentle and funny, never scary.
+LAYOUT: all six in strict side view facing right, flying by flapping its short round wings, all six centred at the same height in their cells (never placed along a wave or an arc: the game moves it): 1 wings up high; 2 wings half up; 3 wings level; 4 wings down low; 5 wings half down; 6 wings half up again. Its cap stays on its head. Eyes open in all six, never frowning, mouth closed.
+DO NOT INCLUDE: ground, stars, sparkles, glow outside its body, motion lines, symbols, sharp points, teeth, open mouth, tongue, three-quarter view, front view, back view, a second character, resemblance to any Nintendo or Sega enemy, pink, magenta, salmon, violet, purple, glowing amber, text, letters, numbers, logo.
+FINAL CHECK: six drawings in one row, all in strict side view facing right, the same character as Image 1; no pink anywhere; transparent background.
+```
+
+#### 91 · EN70-B — Saumon sauteur, planche B · ✅ VALIDÉ
+- **Résultat :** `assets-15-12/bonus/EN70-B_saumon-sauteur_6_chrome-01.png` — dessins posés en arc, recalés à la découpe
+- **Joindre, dans cet ordre :**
+  1. `R-SAUMON-SAUTEUR__EN70-A_saumon-sauteur_profil-seul.png` — vue de profil seule de EN70-A validée
+- **Format à choisir avant d'envoyer :** paysage très large 3:1
+- **Au tri, vérifier :** 6 dessins de profil vers la droite à la même hauteur, ramassé → détendu → rond → ramassé ; même personnage que la planche A, sourire fermé, aucun rose.
+
+```text
+STRICT GAME ASSET. This is a production sprite sheet for an original 2D platformer game, not an illustration. Follow the format, the layout, the count and the colours below exactly, and add nothing that is not listed. Each attached image has one role, stated below: use it for that role only; never copy its content, its layout or its background.
+
+FORMAT: very wide landscape 3:1. One single row of exactly SIX drawings, same size. Between two neighbouring drawings there is a clear empty gap of at least 3 % of the image width, and nothing ever overlaps the next drawing: draw each drawing a little smaller if needed. Leave a margin of at least 5 % of the image size on every side (left, right, top and bottom): nothing touches any edge. REAL transparent background (real alpha channel): never a white, grey or coloured background, never a drawn checkerboard. The space between and around the drawings is 100 % transparent: no haze, no mist, no pale band, no halo, no cast shadow, no specks; each drawing has a clean, crisp outline.
+ATTACHED IMAGES: Image 1 is the validated side view of this character: keep its shape, colours, proportions and rendering exactly. Make a NEW image; do not edit Image 1 and do not reuse its layout.
+CHARACTER: the Leaping Salmon, a harmless little enemy of the raft rapids, a bonus world of the game: a small round salmon made of matte felted wool: soft coral-orange and silver-grey felt, a rounded body, a soft round tail fin and small round fins; two big round dark eyes with white highlights, soft eyebrows and a small closed smile drawn as a thin dark line. It leaps out of the water. It has no teeth and no sharp points. Its look is gentle and funny, never scary.
+LAYOUT: all six in strict side view facing right, one leap, all six centred at the same height in their cells (never placed along a wave or an arc: the game moves it): 1 its body curved like a C, tail low, ready to leap; 2 springing up, body straight, tail flicking down; 3 rising, body curved up, head high; 4 at the top, body straight and level; 5 coming down, head low, body curved down; 6 landing, curved like a C again. No water drawn. Eyes open in all six, never frowning, mouth closed.
+DO NOT INCLUDE: ground, stars, sparkles, glow outside its body, motion lines, symbols, sharp points, teeth, open mouth, tongue, three-quarter view, front view, back view, a second character, resemblance to any Nintendo or Sega enemy, pink, magenta, salmon, violet, purple, glowing amber, text, letters, numbers, logo.
+FINAL CHECK: six drawings in one row, all in strict side view facing right, the same character as Image 1; no pink anywhere; transparent background.
+```
+
+#### 92 · EN71-B — Martin-pêcheur, planche B · ✅ VALIDÉ
+- **Résultat :** `assets-15-12/bonus/EN71-B_martin-pecheur_6_chrome-01.png`
+- **Joindre, dans cet ordre :**
+  1. `R-MARTIN-PECHEUR__EN71-A_martin-pecheur_profil-seul.png` — vue de profil seule de EN71-A validée
+- **Format à choisir avant d'envoyer :** paysage très large 3:1
+- **Au tri, vérifier :** 6 dessins de profil vers la droite à la même hauteur, battements nettement différents ; même personnage que la planche A, sourire fermé, aucun rose.
+
+```text
+STRICT GAME ASSET. This is a production sprite sheet for an original 2D platformer game, not an illustration. Follow the format, the layout, the count and the colours below exactly, and add nothing that is not listed. Each attached image has one role, stated below: use it for that role only; never copy its content, its layout or its background.
+
+FORMAT: very wide landscape 3:1. One single row of exactly SIX drawings, same size. Between two neighbouring drawings there is a clear empty gap of at least 3 % of the image width, and nothing ever overlaps the next drawing: draw each drawing a little smaller if needed. Leave a margin of at least 5 % of the image size on every side (left, right, top and bottom): nothing touches any edge. REAL transparent background (real alpha channel): never a white, grey or coloured background, never a drawn checkerboard. The space between and around the drawings is 100 % transparent: no haze, no mist, no pale band, no halo, no cast shadow, no specks; each drawing has a clean, crisp outline.
+ATTACHED IMAGES: Image 1 is the validated side view of this character: keep its shape, colours, proportions and rendering exactly. Make a NEW image; do not edit Image 1 and do not reuse its layout.
+CHARACTER: the Kingfisher, a harmless little enemy of the raft rapids, a bonus world of the game: a small round kingfisher made of matte felted wool: a bright turquoise-blue back, a warm orange belly, a white throat, a short rounded beak (blunt tip), short round wings; two big round dark eyes with white highlights, soft eyebrows and a small closed smile drawn as a thin dark line under its beak. It flies and dives. It has no teeth, no talons and no sharp points. Its look is gentle and funny, never scary.
+LAYOUT: all six in strict side view facing right, flying by flapping its short round wings, all six centred at the same height in their cells (never placed along a wave or an arc: the game moves it): 1 wings up high; 2 wings half up; 3 wings level; 4 wings down low; 5 wings half down; 6 wings half up again. Its beak stays rounded and blunt. Eyes open in all six, never frowning, mouth closed.
+DO NOT INCLUDE: ground, stars, sparkles, glow outside its body, motion lines, symbols, sharp points, teeth, open mouth, tongue, three-quarter view, front view, back view, a second character, resemblance to any Nintendo or Sega enemy, pink, magenta, salmon, violet, purple, glowing amber, text, letters, numbers, logo.
+FINAL CHECK: six drawings in one row, all in strict side view facing right, the same character as Image 1; no pink anywhere; transparent background.
+```
+
+#### 93 · EN72-B — Grenouille à ombrelle, planche B · ✅ VALIDÉ
+- **Résultat :** `assets-15-12/bonus/EN72-B_grenouille-a-ombrelle_6_chrome-02.png` — chrome-01 écartée (dessins 5 et 6 collés)
+- **Joindre, dans cet ordre :**
+  1. `R-GRENOUILLE-A-OMBRELLE__EN72-A_grenouille-a-ombrelle_profil-seul.png` — vue de profil seule de EN72-A validée
+- **Format à choisir avant d'envoyer :** paysage très large 3:1
+- **Au tri, vérifier :** 6 dessins de profil vers la droite à la même hauteur, ramassé → détendu → rond → ramassé ; même personnage que la planche A, sourire fermé, aucun rose.
+
+```text
+STRICT GAME ASSET. This is a production sprite sheet for an original 2D platformer game, not an illustration. Follow the format, the layout, the count and the colours below exactly, and add nothing that is not listed. Each attached image has one role, stated below: use it for that role only; never copy its content, its layout or its background.
+
+FORMAT: very wide landscape 3:1. One single row of exactly SIX drawings, same size. Between two neighbouring drawings there is a clear empty gap of at least 3 % of the image width, and nothing ever overlaps the next drawing: draw each drawing a little smaller if needed. Leave a margin of at least 5 % of the image size on every side (left, right, top and bottom): nothing touches any edge. REAL transparent background (real alpha channel): never a white, grey or coloured background, never a drawn checkerboard. The space between and around the drawings is 100 % transparent: no haze, no mist, no pale band, no halo, no cast shadow, no specks; each drawing has a clean, crisp outline.
+ATTACHED IMAGES: Image 1 is the validated side view of this character: keep its shape, colours, proportions and rendering exactly. Make a NEW image; do not edit Image 1 and do not reuse its layout.
+CHARACTER: the Parasol Frog, a harmless little enemy of the floating night market, a bonus world of the game: a small round frog made of matte felted wool: soft jade-green felt with a cream belly, holding a small round saffron paper parasol above its head with one hand; two big round dark eyes with white highlights on top of its head, soft eyebrows and a small closed smile drawn as a thin dark line. It hops. It has no teeth, no tongue and no sharp points. Its look is gentle and funny, never scary.
+LAYOUT: all six in strict side view facing right, one hop, holding its parasol above its head in every drawing, all six centred at the same height in their cells (never placed along a wave or an arc: the game moves it): 1 crouched low, ready to jump; 2 pushing off, legs stretching; 3 rising, legs stretched back, parasol tilting back; 4 at the top, legs tucked; 5 coming down, legs reaching forward, parasol tilting forward; 6 landing, crouched low. Eyes open in all six, never frowning, mouth closed.
+DO NOT INCLUDE: ground, stars, sparkles, glow outside its body, motion lines, symbols, sharp points, teeth, open mouth, tongue, three-quarter view, front view, back view, a second character, resemblance to any Nintendo or Sega enemy, pink, magenta, salmon, violet, purple, glowing amber, text, letters, numbers, logo.
+FINAL CHECK: six drawings in one row, all in strict side view facing right, the same character as Image 1; no pink anywhere; transparent background.
+```
+
+#### 94 · EN73-B — Raton chapardeur, planche B · ✅ VALIDÉ
+- **Résultat :** `assets-15-12/bonus/EN73-B_raton-chapardeur_6_chrome-01.png`
+- **Joindre, dans cet ordre :**
+  1. `R-RATON-CHAPARDEUR__EN73-A_raton-chapardeur_profil-seul.png` — vue de profil seule de EN73-A validée
+- **Format à choisir avant d'envoyer :** paysage très large 3:1
+- **Au tri, vérifier :** 6 dessins de profil vers la droite sur la même ligne de sol, pas nettement différents ; même personnage que la planche A, sourire fermé, aucun rose.
+
+```text
+STRICT GAME ASSET. This is a production sprite sheet for an original 2D platformer game, not an illustration. Follow the format, the layout, the count and the colours below exactly, and add nothing that is not listed. Each attached image has one role, stated below: use it for that role only; never copy its content, its layout or its background.
+
+FORMAT: very wide landscape 3:1. One single row of exactly SIX drawings, same size. Between two neighbouring drawings there is a clear empty gap of at least 3 % of the image width, and nothing ever overlaps the next drawing: draw each drawing a little smaller if needed. Leave a margin of at least 5 % of the image size on every side (left, right, top and bottom): nothing touches any edge. REAL transparent background (real alpha channel): never a white, grey or coloured background, never a drawn checkerboard. The space between and around the drawings is 100 % transparent: no haze, no mist, no pale band, no halo, no cast shadow, no specks; each drawing has a clean, crisp outline.
+ATTACHED IMAGES: Image 1 is the validated side view of this character: keep its shape, colours, proportions and rendering exactly. Make a NEW image; do not edit Image 1 and do not reuse its layout.
+CHARACTER: the Snatching Raccoon, a harmless little enemy of the floating night market, a bonus world of the game: a small round raccoon made of matte felted wool: soft grey felt, a darker grey mask around its eyes, a fluffy ringed tail in grey and cream, carrying a small round orange fruit in both hands; two big round dark eyes with white highlights, soft eyebrows and a small closed smile drawn as a thin dark line. It walks on its hind legs. It has no teeth, no claws and no sharp points. Its look is gentle and funny, never scary.
+LAYOUT: all six in strict side view facing right, it walks upright on its two back feet exactly as in Image 1, holding its orange fruit in both hands in every drawing, all six standing on the same invisible ground line: 1 near foot forward; 2 feet passing, body a little higher; 3 far foot forward; 4 near foot forward again; 5 feet passing, body a little higher; 6 far foot forward. Its ringed tail swings gently behind it. Eyes open in all six, never frowning, mouth closed.
+DO NOT INCLUDE: ground, stars, sparkles, glow outside its body, motion lines, symbols, sharp points, teeth, open mouth, tongue, three-quarter view, front view, back view, a second character, resemblance to any Nintendo or Sega enemy, pink, magenta, salmon, violet, purple, glowing amber, text, letters, numbers, logo.
+FINAL CHECK: six drawings in one row, all in strict side view facing right, the same character as Image 1; no pink anywhere; transparent background.
+```
+
+#### 95 · EN74-B — Chenille arpenteuse, planche B · ✅ VALIDÉ
+- **Résultat :** `assets-15-12/bonus/EN74-B_chenille-arpenteuse_6_chrome-01.png`
+- **Joindre, dans cet ordre :**
+  1. `R-CHENILLE-ARPENTEUSE__EN74-A_chenille-arpenteuse_profil-seul.png` — vue de profil seule de EN74-A validée
+- **Format à choisir avant d'envoyer :** paysage très large 3:1
+- **Au tri, vérifier :** 6 dessins de profil vers la droite sur la même ligne de sol, pas nettement différents ; même personnage que la planche A, sourire fermé, aucun rose.
+
+```text
+STRICT GAME ASSET. This is a production sprite sheet for an original 2D platformer game, not an illustration. Follow the format, the layout, the count and the colours below exactly, and add nothing that is not listed. Each attached image has one role, stated below: use it for that role only; never copy its content, its layout or its background.
+
+FORMAT: very wide landscape 3:1. One single row of exactly SIX drawings, same size. Between two neighbouring drawings there is a clear empty gap of at least 3 % of the image width, and nothing ever overlaps the next drawing: draw each drawing a little smaller if needed. Leave a margin of at least 5 % of the image size on every side (left, right, top and bottom): nothing touches any edge. REAL transparent background (real alpha channel): never a white, grey or coloured background, never a drawn checkerboard. The space between and around the drawings is 100 % transparent: no haze, no mist, no pale band, no halo, no cast shadow, no specks; each drawing has a clean, crisp outline.
+ATTACHED IMAGES: Image 1 is the validated side view of this character: keep its shape, colours, proportions and rendering exactly. Make a NEW image; do not edit Image 1 and do not reuse its layout.
+CHARACTER: the Inchworm, a harmless little enemy of the world tree, a bonus world of the game: a small round inchworm made of matte felted wool: a soft fresh-green body of five round segments, a cream belly, two tiny soft antennae with round tips; two big round dark eyes with white highlights, soft eyebrows and a small closed smile drawn as a thin dark line. It walks by arching its body. It has no teeth and no sharp points. Its look is gentle and funny, never scary.
+LAYOUT: all six in strict side view facing right, it inches forward to the right like an inchworm, all six standing on the same invisible ground line: 1 lying flat; 2 its middle segments rising into a small arch, its back end pulled forward; 3 a high arch, its head reaching forward; 4 its head set down further ahead, the arch still high; 5 the arch lowering as its body stretches; 6 lying flat again. Its head stays upright at the front. Eyes open in all six, never frowning, mouth closed.
+DO NOT INCLUDE: ground, stars, sparkles, glow outside its body, motion lines, symbols, sharp points, teeth, open mouth, tongue, three-quarter view, front view, back view, a second character, resemblance to any Nintendo or Sega enemy, pink, magenta, salmon, violet, purple, glowing amber, text, letters, numbers, logo.
+FINAL CHECK: six drawings in one row, all in strict side view facing right, the same character as Image 1; no pink anywhere; transparent background.
+```
+
+#### 96 · EN75-B — Coccinelle volante, planche B · ✅ VALIDÉ
+- **Résultat :** `assets-15-12/bonus/EN75-B_coccinelle-volante_6_chrome-01.png`
+- **Joindre, dans cet ordre :**
+  1. `R-COCCINELLE-VOLANTE__EN75-A_coccinelle-volante_profil-seul.png` — vue de profil seule de EN75-A validée
+- **Format à choisir avant d'envoyer :** paysage très large 3:1
+- **Au tri, vérifier :** 6 dessins de profil vers la droite à la même hauteur, battements nettement différents ; même personnage que la planche A, sourire fermé, aucun rose.
+
+```text
+STRICT GAME ASSET. This is a production sprite sheet for an original 2D platformer game, not an illustration. Follow the format, the layout, the count and the colours below exactly, and add nothing that is not listed. Each attached image has one role, stated below: use it for that role only; never copy its content, its layout or its background.
+
+FORMAT: very wide landscape 3:1. One single row of exactly SIX drawings, same size. Between two neighbouring drawings there is a clear empty gap of at least 3 % of the image width, and nothing ever overlaps the next drawing: draw each drawing a little smaller if needed. Leave a margin of at least 5 % of the image size on every side (left, right, top and bottom): nothing touches any edge. REAL transparent background (real alpha channel): never a white, grey or coloured background, never a drawn checkerboard. The space between and around the drawings is 100 % transparent: no haze, no mist, no pale band, no halo, no cast shadow, no specks; each drawing has a clean, crisp outline.
+ATTACHED IMAGES: Image 1 is the validated side view of this character: keep its shape, colours, proportions and rendering exactly. Make a NEW image; do not edit Image 1 and do not reuse its layout.
+CHARACTER: the Flying Ladybird, a harmless little enemy of the world tree, a bonus world of the game: a small round ladybird made of matte felted wool: a round tomato-red back with six round black spots, a black head, two tiny soft antennae with round tips, two small transparent-looking pale wings drawn opaque in pale grey; two big round white eyes with dark pupils and highlights, soft eyebrows and a small closed smile drawn as a thin light line. It flies. It has no teeth and no sharp points. Its look is gentle and funny, never scary.
+LAYOUT: all six in strict side view facing right, flying, its two pale wings beating at a clearly different angle in each drawing, all six centred at the same height in their cells (never placed along a wave or an arc: the game moves it): 1 wings up high; 2 wings half up; 3 wings level; 4 wings down low; 5 wings half down; 6 wings half up again. Its red back and its six spots keep their place. Eyes open in all six, never frowning, mouth closed.
+DO NOT INCLUDE: ground, stars, sparkles, glow outside its body, motion lines, symbols, sharp points, teeth, open mouth, tongue, three-quarter view, front view, back view, a second character, resemblance to any Nintendo or Sega enemy, pink, magenta, salmon, violet, purple, glowing amber, text, letters, numbers, logo.
+FINAL CHECK: six drawings in one row, all in strict side view facing right, the same character as Image 1; no pink anywhere; transparent background.
+```
+
+#### 97 · EN76-B — Météorite roulante, planche B · ✅ VALIDÉ
+- **Résultat :** `assets-15-12/bonus/EN76-B_meteorite-roulante_6_chrome-01.png` — voile très faible autour des dessins (alpha sous 64), enlevé à la découpe (seuil 40) ; chrome-02 écartée (halos)
+- **Joindre, dans cet ordre :**
+  1. `R-METEORITE-ROULANTE__EN76-A_meteorite-roulante_profil-seul.png` — vue de profil seule de EN76-A validée
+- **Format à choisir avant d'envoyer :** paysage très large 3:1
+- **Au tri, vérifier :** 6 dessins de profil vers la droite sur la même ligne de sol, pas nettement différents ; même personnage que la planche A, sourire fermé, aucun rose.
+
+```text
+STRICT GAME ASSET. This is a production sprite sheet for an original 2D platformer game, not an illustration. Follow the format, the layout, the count and the colours below exactly, and add nothing that is not listed. Each attached image has one role, stated below: use it for that role only; never copy its content, its layout or its background.
+
+FORMAT: very wide landscape 3:1. One single row of exactly SIX drawings, same size. Between two neighbouring drawings there is a clear empty gap of at least 3 % of the image width, and nothing ever overlaps the next drawing: draw each drawing a little smaller if needed. Leave a margin of at least 5 % of the image size on every side (left, right, top and bottom): nothing touches any edge. REAL transparent background (real alpha channel): never a white, grey or coloured background, never a drawn checkerboard. The space between and around the drawings is 100 % transparent: no haze, no mist, no pale band, no halo, no cast shadow, no specks; each drawing has a clean, crisp outline.
+ATTACHED IMAGES: Image 1 is the validated side view of this character: keep its shape, colours, proportions and rendering exactly. Make a NEW image; do not edit Image 1 and do not reuse its layout.
+CHARACTER: the Rolling Meteorite, a harmless little enemy of the shooting-star observatory, a bonus world of the game: a small round living rock made of matte felted wool: soft grey felt with a few darker round craters and a thin soft band of pale blue around it like a little scarf; two big round dark eyes with white highlights, soft eyebrows and a small closed smile drawn as a thin dark line. It rolls. No fire, no glow. It has no teeth and no sharp points. Its look is gentle and funny, never scary.
+LAYOUT: all six in strict side view facing right, it rolls to the right like a ball, all six standing on the same invisible ground line: the WHOLE rock turns as one solid ball, like a wheel, clockwise, by 60 degrees from one drawing to the next: its biggest crater at 12 o’clock on drawing 1, then 2, 4, 6, 8 and 10 o’clock on drawing 6; its face, its craters and its pale blue scarf turn together with it. Same size and same round outline in all six. Eyes open, never frowning, mouth closed.
+DO NOT INCLUDE: ground, stars, sparkles, glow outside its body, motion lines, symbols, sharp points, teeth, open mouth, tongue, three-quarter view, front view, back view, a second character, resemblance to any Nintendo or Sega enemy, pink, magenta, salmon, violet, purple, glowing amber, text, letters, numbers, logo.
+FINAL CHECK: six drawings in one row, all in strict side view facing right, the same character as Image 1; no pink anywhere; transparent background.
+```
+
+#### 98 · EN77-B — Planète-bulle, planche B · ✅ VALIDÉ
+- **Résultat :** `assets-15-12/bonus/EN77-B_planete-bulle_6_chrome-01.png`
+- **Joindre, dans cet ordre :**
+  1. `R-PLANETE-BULLE__EN77-A_planete-bulle_profil-seul.png` — vue de profil seule de EN77-A validée
+- **Format à choisir avant d'envoyer :** paysage très large 3:1
+- **Au tri, vérifier :** 6 dessins de profil vers la droite à la même hauteur, battements nettement différents ; même personnage que la planche A, sourire fermé, aucun rose.
+
+```text
+STRICT GAME ASSET. This is a production sprite sheet for an original 2D platformer game, not an illustration. Follow the format, the layout, the count and the colours below exactly, and add nothing that is not listed. Each attached image has one role, stated below: use it for that role only; never copy its content, its layout or its background.
+
+FORMAT: very wide landscape 3:1. One single row of exactly SIX drawings, same size. Between two neighbouring drawings there is a clear empty gap of at least 3 % of the image width, and nothing ever overlaps the next drawing: draw each drawing a little smaller if needed. Leave a margin of at least 5 % of the image size on every side (left, right, top and bottom): nothing touches any edge. REAL transparent background (real alpha channel): never a white, grey or coloured background, never a drawn checkerboard. The space between and around the drawings is 100 % transparent: no haze, no mist, no pale band, no halo, no cast shadow, no specks; each drawing has a clean, crisp outline.
+ATTACHED IMAGES: Image 1 is the validated side view of this character: keep its shape, colours, proportions and rendering exactly. Make a NEW image; do not edit Image 1 and do not reuse its layout.
+CHARACTER: the Bubble Planet, a harmless little enemy of the shooting-star observatory, a bonus world of the game: a small round living planet made of matte felted wool: soft teal felt with pale sand-coloured stripes, a thin pale ring around it tilted like a little hat brim; two big round dark eyes with white highlights, soft eyebrows and a small closed smile drawn as a thin dark line. It floats. It has no teeth and no sharp points. Its look is gentle and funny, never scary.
+LAYOUT: all six in strict side view facing right, floating and turning slowly on itself, all six centred at the same height in their cells (never placed along a wave or an arc: the game moves it): its sand-coloured stripes shifted a little more to the left in each drawing, as if it spins; its ring tilts gently: 1 ring level; 2 ring tilted forward a little; 3 tilted forward more; 4 level; 5 tilted back a little; 6 tilted back more. Its face stays on its front. Eyes open in all six, never frowning, mouth closed.
+DO NOT INCLUDE: ground, stars, sparkles, glow outside its body, motion lines, symbols, sharp points, teeth, open mouth, tongue, three-quarter view, front view, back view, a second character, resemblance to any Nintendo or Sega enemy, pink, magenta, salmon, violet, purple, glowing amber, text, letters, numbers, logo.
+FINAL CHECK: six drawings in one row, all in strict side view facing right, the same character as Image 1; no pink anywhere; transparent background.
+```
+
+#### 99 · EN78-B — Corbeau d’ombre, planche B · ✅ VALIDÉ
+- **Résultat :** `assets-15-12/bonus/EN78-B_corbeau-d-ombre_6_chrome-02.png` — deux variantes dans la réponse, la 2e gardée (contour plus net) ; tige plus longue que sur A (79 px contre 54), posée par son bout (`config-bonus-foes.mjs`)
+- **Joindre, dans cet ordre :**
+  1. `R-CORBEAU-D-OMBRE__EN78-A_corbeau-d-ombre_profil-seul.png` — vue de profil seule de EN78-A validée
+- **Format à choisir avant d'envoyer :** paysage très large 3:1
+- **Au tri, vérifier :** 6 dessins de profil vers la droite à la même hauteur, battements nettement différents ; même personnage que la planche A, sourire fermé, aucun rose.
+
+```text
+STRICT GAME ASSET. This is a production sprite sheet for an original 2D platformer game, not an illustration. Follow the format, the layout, the count and the colours below exactly, and add nothing that is not listed. Each attached image has one role, stated below: use it for that role only; never copy its content, its layout or its background.
+
+FORMAT: very wide landscape 3:1. One single row of exactly SIX drawings, same size. Between two neighbouring drawings there is a clear empty gap of at least 3 % of the image width, and nothing ever overlaps the next drawing: draw each drawing a little smaller if needed. Leave a margin of at least 5 % of the image size on every side (left, right, top and bottom): nothing touches any edge. REAL transparent background (real alpha channel): never a white, grey or coloured background, never a drawn checkerboard. The space between and around the drawings is 100 % transparent: no haze, no mist, no pale band, no halo, no cast shadow, no specks; each drawing has a clean, crisp outline.
+ATTACHED IMAGES: Image 1 is the validated side view of this character: keep its shape, colours, proportions and rendering exactly. Make a NEW image; do not edit Image 1 and do not reuse its layout.
+CHARACTER: the Shadow Crow, a harmless little enemy of the shadow theatre, a bonus world of the game: a small shadow-puppet crow: a flat cut-out of matte charcoal-black card, a round soft body, round articulated wings joined by small brass pins, a short rounded beak (blunt), held from below by one thin dark rod; its eyes are two round holes cut in the card showing a warm cream light, with a small curved slit for a closed smile. It flies. It has no teeth, no talons and no sharp points. Its look is gentle and funny, never scary. It is flat and matte black, seen from the side like a shadow puppet, with a thin soft grey rim light so that its outline reads on a dark background.
+LAYOUT: all six in strict side view facing right, flying like a shadow puppet, its card wings moving on their brass pins, all six centred at the same height in their cells (never placed along a wave or an arc: the game moves it): 1 wings up high; 2 wings half up; 3 wings level; 4 wings down low; 5 wings half down; 6 wings half up again. The thin dark rod stays straight under its body, the same length in all six. Its eye holes stay open. Never frowning.
+DO NOT INCLUDE: ground, stars, sparkles, glow outside its body, motion lines, symbols, sharp points, teeth, open mouth, tongue, three-quarter view, front view, back view, a second character, resemblance to any Nintendo or Sega enemy, pink, magenta, salmon, violet, purple, glowing amber, text, letters, numbers, logo.
+FINAL CHECK: six drawings in one row, all in strict side view facing right, the same character as Image 1; no pink anywhere; transparent background.
+```
+
+#### 100 · EN79-B — Hérisson d’ombre, planche B · ✅ VALIDÉ
+- **Résultat :** `assets-15-12/bonus/EN79-B_herisson-d-ombre_6_chrome-01.png`
+- **Joindre, dans cet ordre :**
+  1. `R-HERISSON-D-OMBRE__EN79-A_herisson-d-ombre_profil-seul.png` — vue de profil seule de EN79-A validée
+- **Format à choisir avant d'envoyer :** paysage très large 3:1
+- **Au tri, vérifier :** 6 dessins de profil vers la droite sur la même ligne de sol, pas nettement différents ; même personnage que la planche A, sourire fermé, aucun rose.
+
+```text
+STRICT GAME ASSET. This is a production sprite sheet for an original 2D platformer game, not an illustration. Follow the format, the layout, the count and the colours below exactly, and add nothing that is not listed. Each attached image has one role, stated below: use it for that role only; never copy its content, its layout or its background.
+
+FORMAT: very wide landscape 3:1. One single row of exactly SIX drawings, same size. Between two neighbouring drawings there is a clear empty gap of at least 3 % of the image width, and nothing ever overlaps the next drawing: draw each drawing a little smaller if needed. Leave a margin of at least 5 % of the image size on every side (left, right, top and bottom): nothing touches any edge. REAL transparent background (real alpha channel): never a white, grey or coloured background, never a drawn checkerboard. The space between and around the drawings is 100 % transparent: no haze, no mist, no pale band, no halo, no cast shadow, no specks; each drawing has a clean, crisp outline.
+ATTACHED IMAGES: Image 1 is the validated side view of this character: keep its shape, colours, proportions and rendering exactly. Make a NEW image; do not edit Image 1 and do not reuse its layout.
+CHARACTER: the Shadow Hedgehog, a harmless little enemy of the shadow theatre, a bonus world of the game: a small shadow-puppet hedgehog: a flat cut-out of matte charcoal-black card, a round body whose back is edged with soft rounded scallops (no spikes, no points), small round feet joined by brass pins, held from below by one thin dark rod; its eye is a round hole cut in the card showing a warm cream light, with a small curved slit for a closed smile. It walks. It has no teeth and no sharp points. Its look is gentle and funny, never scary. It is flat and matte black, seen from the side like a shadow puppet, with a thin soft grey rim light so that its outline reads on a dark background.
+LAYOUT: all six in strict side view facing right, walking like a shadow puppet, all six standing on the same invisible ground line: its small round card feet swing on their brass pins, at a clearly different angle in each drawing: 1 near feet forward; 2 feet together, body a little higher; 3 far feet forward; 4 near feet forward again; 5 feet together, body a little higher; 6 far feet forward. The thin dark rod stays straight under its body, the same length in all six. Its eye holes stay open. Never frowning.
+DO NOT INCLUDE: ground, stars, sparkles, glow outside its body, motion lines, symbols, sharp points, teeth, open mouth, tongue, three-quarter view, front view, back view, a second character, resemblance to any Nintendo or Sega enemy, pink, magenta, salmon, violet, purple, glowing amber, text, letters, numbers, logo.
+FINAL CHECK: six drawings in one row, all in strict side view facing right, the same character as Image 1; no pink anywhere; transparent background.
+```
+
+#### 101 · B05-18 — Rapides en radeau — objets de la berge, au sec · ✅ VALIDÉ
+- **Résultat :** `assets-15-12/bonus/B05-18_rapides-berge_8_chrome-01.png` — sept gardés, sans la caisse (8), qu’on croirait à pousser ; réduits à 0,65 de l’échelle du kit
+- **Joindre, dans cet ordre :**
+  1. `R-BONUS-05__B05-01_kit.png` — le kit B05-01 validé : couleurs, matières et échelle du thème
+- **Format à choisir avant d'envoyer :** paysage 3:2
+- **Au tri, vérifier :** huit objets posés au sec sur la même ligne de sol, sans eau, sans éclaboussure ni écume ; rien qu'on prendrait pour un appui ou un mécanisme.
+
+```text
+STRICT GAME ASSET. This is a production sprite sheet for an original 2D platformer game, not an illustration. Follow the format, the layout, the count and the colours below exactly, and add nothing that is not listed. Each attached image has one role, stated below: use it for that role only; never copy its content, its layout or its background.
+
+FORMAT: landscape 3:2. Exactly EIGHT separate objects on two rows of four, same scale. Between two neighbouring objects there is a clear empty gap of at least 3 % of the image width, and nothing ever overlaps the next object: draw each object a little smaller if needed. Leave a margin of at least 5 % of the image size on every side (left, right, top and bottom): nothing touches any edge. REAL transparent background (real alpha channel): never a white, grey or coloured background, never a drawn checkerboard. The space between and around the objects is 100 % transparent: no haze, no mist, no pale band, no halo, no cast shadow, no specks; each object has a clean, crisp outline.
+ATTACHED IMAGES: Image 1 is the terrain kit of this world (a riverbank of the raft rapids): copy ONLY its rendering (soft felted 3D wool, rounded shapes, light from the top left), its colour palette and its scale; draw none of its pieces.
+OBJECTS: small decorative objects left on the dry riverbank of the raft rapids, each one standing on its own on the same invisible ground line, seen from the side: Row 1: 1 a round wooden barrel standing upright on its end, with two dark iron hoops; 2 a thick coil of rope lying on the ground; 3 two wooden oars leaning against each other, crossed; 4 a wicker fish trap lying on its side. Row 2: 5 a round mossy boulder with a small fern at its foot; 6 a small stack of three pale driftwood logs; 7 a short wooden post with a red-and-white life ring hanging on it; 8 a small wooden crate with a closed lid.
+DO NOT INCLUDE: water, splashes, foam, droplets, waves, puddles, anything wet, ground, grass strip, characters, animals, signs, text, letters, numbers, logo, ladders, levers, pink, magenta, violet, purple.
+FINAL CHECK: eight separate dry objects on two rows of four, all standing on the same invisible ground line, no water anywhere; transparent background.
+```

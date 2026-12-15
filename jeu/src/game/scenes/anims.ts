@@ -6,24 +6,39 @@ const range = (a: number, b: number) => Array.from({ length: b - a + 1 }, (_, i)
 type Anim = [string, string, number[], number, boolean];
 
 /**
- * Carte bonus : ennemis des thèmes (EN62 à EN79, `tools/slice-sprites/config-bonus-foes.mjs`), planche A seule. Attente
- * (0 repos, 1 pied levé / ailes hautes / ramassé, 2 repos, 3 clignement) et apaisement ; la marche (repos, pied levé) et
- * le vol (repos, ailes hautes, repos, ailes basses) se jouent sur les images d'attente. Le bond du sauteur se pose image
- * par image (`<look>_hop`), comme celui de l'éclatillon.
+ * Carte bonus : ennemis des thèmes (EN62 à EN79, `tools/slice-sprites/config-bonus-foes.mjs`). Planche A : attente et
+ * apaisement. Planche B (0.93.0) : la marche ou le vol, six images en boucle (`<look>_move`) ; le bond du sauteur se pose
+ * image par image (`<look>_hop`), comme celui de l'éclatillon.
  */
 const BONUS_LOOK_ANIMS: Anim[] = (Object.keys(BONUS_FOES) as BonusFoe[]).flatMap((look): Anim[] => {
   const move = BONUS_FOES[look].behaviour;
   return [
     [look + '_idle', look + '_idle', range(0, 3), 6, true],
     [look + '_shelter', look + '_shelter', range(0, 3), 8, false],
-    ...(move === 'walk' ? [[look + '_walk', look + '_idle', [0, 1, 2, 1], 7, true] as Anim]
-      : move === 'fly' ? [[look + '_fly', look + '_idle', [0, 1, 0, 2], 10, true] as Anim] : []),
+    ...(move === 'walk' ? [[look + '_walk', look + '_move', range(0, 5), 9, true] as Anim]
+      : move === 'fly' ? [[look + '_fly', look + '_move', range(0, 5), 10, true] as Anim] : []),
   ];
 });
+
+/**
+ * Carte bonus : mécanismes et décors animés des thèmes (`config-bonus.mjs`, `MECH`). Montures : pages qui ondulent,
+ * draisine qu'on pompe, radeau qui tangue, marchand-tortue qui nage. Tremplins : un rebond (il se tasse, se détend, revient).
+ * Coupole qui s'ouvre sur sa lunette et se referme ; décor de théâtre qui pivote sur son axe.
+ */
+const BONUS_MECH_ANIMS: Anim[] = [
+  ['b01_ride', 'b01_ride', range(0, 3), 4, true],
+  ['b04_ride', 'b04_ride', range(0, 3), 5, true],
+  ['b05_ride', 'b05_ride', range(0, 3), 4, true],
+  ['b06_turtle', 'b06_turtle', range(0, 3), 5, true],
+  ...['b02', 'b03', 'b06', 'b07'].map((n): Anim => [`${n}_bounce`, `${n}_bounce`, [1, 2, 3, 0], 12, false]),
+  ['b08_dome', 'b08_dome', [0, 0, 0, 1, 2, 3, 3, 3, 3, 2, 1], 2, true],
+  ['b09_panel', 'b09_panel', [0, 0, 0, 1, 2, 3, 3, 3, 2, 1], 3, true],
+];
 
 /** [clé, planche, images, images par seconde, en boucle]. Les poses pilotées par la physique sont choisies image par image. */
 const ANIMS: Anim[] = [
   ...BONUS_LOOK_ANIMS,
+  ...BONUS_MECH_ANIMS,
   ['panda_idle', 'panda_idle', range(0, 5), 6, true],
   ['panda_walk', 'panda_walk', range(0, 7), 10, true],
   ['panda_run', 'panda_run', range(0, 7), 14, true],
