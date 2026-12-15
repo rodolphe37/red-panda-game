@@ -10,6 +10,7 @@
 // 4. chaque croix de fermeture est posée sur le coin haut droit de son cadre, son centre dedans (0.55.1 : la croix de la
 //    fenêtre d'installation était sortie du cadre) ;
 // 5. dans un niveau, les boutons tactiles sont visibles et rien ne les recouvre, y compris quand l'un d'eux bat.
+// Et les dix niveaux bonus n'affichent aucune image manquante (0.93.1).
 // Et l'accueil des nouveaux joueurs se déroule étape par étape, rappel du jour compris (`?rappel` fait comme si les
 // notifications étaient possibles : pas de service worker en développement).
 // Le serveur de sauvegarde est simulé dans le navigateur : ses fenêtres s'ouvrent sans lui.
@@ -455,6 +456,30 @@ async function runScreens(size, context) {
     await walks('pause, « Carte » puis « Jouer »');
     if (errors.length) failures.push({ where: 'animations après la pause', problems: errors.map(e => `erreur JavaScript : ${e}`) });
     await page.close();
+  }
+
+  // Carte bonus : aucune image manquante (0.93.1 : la balise du monde 11, `checkpoint_w11`, n'existait pas ; Phaser posait
+  // son carré noir barré de vert à la place de chaque relais). Chaque niveau bonus est ouvert et tout ce qu'il affiche est
+  // passé en revue : aucun objet n'a la texture manquante de Phaser. Une seule taille suffit.
+  if (size === SIZES[0]) {
+    for (let n = 1; n <= 10; n++) {
+      const id = 'bonus-' + String(n).padStart(2, '0');
+      const { page, errors } = await open(context, { path: `/?niveau=${id}&tout=1` });
+      await page.waitForFunction(() => window.__level?.player, null, { timeout: 120_000 });
+      const missing = await page.evaluate(() => {
+        const out = new Map();
+        const visit = o => {
+          const key = o.texture?.key;
+          if (key === '__MISSING' || (key && !o.scene.textures.exists(key))) out.set(o.type + ' ' + (o.name || key), (out.get(o.type + ' ' + (o.name || key)) ?? 0) + 1);
+          for (const c of o.list ?? []) visit(c);
+        };
+        for (const o of window.__level.children.list) visit(o);
+        return [...out].map(([k, v]) => `${k} ×${v}`);
+      });
+      const problems = [...missing.map(m => `image manquante : ${m}`), ...errors.map(e => `erreur JavaScript : ${e}`)];
+      if (problems.length) failures.push({ where: `carte bonus · ${id}`, problems });
+      await page.close();
+    }
   }
 
   // L'entraînement : la main qui montre le bouton.

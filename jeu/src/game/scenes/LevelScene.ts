@@ -144,6 +144,9 @@ type ThemeArt = {
   capInset?: number | [number, number];
   /** Hauteur (px du canevas) du haut de la tuile de coin retiré avec `capInset` ; 40 par défaut. */
   capInsetH?: number;
+  /** Flanc du bloc rentré (px du canevas, gauche et droite) sous le haut retiré avec `capInset` : le remplissage s'arrête
+   *  au contour de l'embout au lieu de dépasser de quelques px à côté de lui (carte bonus, sans flanc de pierre). */
+  bodyInset?: [number, number];
   /**
    * Tête d'un bloc d'une seule tuile de large, à l'air libre des deux côtés, à la place des deux embouts (trop larges
    * pour s'y loger sans se chevaucher) : planche, image, colonne et largeur de la part opaque dans l'image (px), ligne de
@@ -162,7 +165,8 @@ type ThemeArt = {
   side?: [string, string];
   /** `h` : hauteur du milieu (px du canevas), 54 par défaut. */
   plank: { mid: string; l?: [string, number, number]; r?: [string, number, number]; h?: number };
-  /** Contour sombre des parois, teinte des creux, teinte des décors lointains, teinte de la brume. */
+  /** Contour sombre des parois (vide : aucun, carte bonus, dont les blocs ont leurs bords dessinés), teinte des creux,
+   *  teinte des décors lointains, teinte de la brume. */
   edge: string; shade: number; farTint: number; mist: number;
   /** Bloc fissuré : planche, image, taille du bloc dans la cellule (px), images des débris. */
   breakable: { sheet: string; frame: number; size: number; debris: [string, number[]] };
@@ -273,27 +277,27 @@ type ThemeKey = Exclude<LevelData['theme'], 'arena'>;
  * mobiles : pièces 12, 7 et 9 du kit, repère du dessus plat (`oy`) et largeur du dessus (`w`, u). Les mécanismes (blocs,
  * prismes, ponts, leviers) restent ceux du sanctuaire.
  */
-const BONUS_KIT: Record<string, { topH: number; lift: number; capR: number; plankH: number; plankR: number; plankY: number; movers: MoverKind[];
-  edge: string; shade: number; mist: number }> = {
-  '01': { topH: 98, lift: 0.5, capR: -120, plankH: 62, plankR: -56, plankY: -2, edge: '70,38,18', shade: 0x4a2c18, mist: 0xf0d8b0,
+const BONUS_KIT: Record<string, { topH: number; lift: number; capR: number; inset: [number, number]; cut: number; body: [number, number]; plankH: number; plankR: number; plankY: number; movers: MoverKind[];
+  shade: number; mist: number }> = {
+  '01': { topH: 98, lift: 0.5, capR: -120, inset: [45, 44], cut: 37, body: [3, 3], plankH: 62, plankR: -56, plankY: -2, shade: 0x4a2c18, mist: 0xf0d8b0,
     movers: [{ sheet: 'b01_plat', frame: 0, oy: 0.048, w: 43, scale: 1 }, { sheet: 'b01_plat', frame: 1, oy: 0.054, w: 59, scale: 1 }, { sheet: 'b01_plat', frame: 2, oy: 0.054, w: 93, scale: 1 }] },
-  '02': { topH: 96, lift: 0.2, capR: -105, plankH: 54, plankR: -46, plankY: -2, edge: '90,60,30', shade: 0x5a3c22, mist: 0xf4e6c8,
+  '02': { topH: 96, lift: 0.2, capR: -105, inset: [42, 37], cut: 35, body: [3, 3], plankH: 54, plankR: -46, plankY: -2, shade: 0x5a3c22, mist: 0xf4e6c8,
     movers: [{ sheet: 'b02_plat', frame: 0, oy: 0.068, w: 54, scale: 1 }, { sheet: 'b02_plat', frame: 1, oy: 0.068, w: 43, scale: 1 }, { sheet: 'b02_plat', frame: 2, oy: 0.068, w: 75, scale: 1 }] },
-  '03': { topH: 97, lift: 0.5, capR: -118, plankH: 54, plankR: -57, plankY: -1, edge: '40,50,90', shade: 0x3a3a6a, mist: 0xe8ecf8,
+  '03': { topH: 97, lift: 0.5, capR: -118, inset: [29, 27], cut: 25, body: [3, 3], plankH: 54, plankR: -57, plankY: -1, shade: 0x3a3a6a, mist: 0xe8ecf8,
     movers: [{ sheet: 'b03_plat', frame: 0, oy: 0.057, w: 45, scale: 1 }, { sheet: 'b03_plat', frame: 1, oy: 0.051, w: 28, scale: 1 }, { sheet: 'b03_plat', frame: 2, oy: 0.051, w: 91, scale: 1 }] },
-  '04': { topH: 98, lift: 0.3, capR: -128, plankH: 63, plankR: -58, plankY: -21, edge: '20,32,28', shade: 0x1c2a26, mist: 0xb8c4d8,
+  '04': { topH: 98, lift: 0.3, capR: -128, inset: [33, 34], cut: 28, body: [1, 1], plankH: 63, plankR: -58, plankY: -21, shade: 0x1c2a26, mist: 0xb8c4d8,
     movers: [{ sheet: 'b04_plat', frame: 0, oy: 0.088, w: 40, scale: 1 }, { sheet: 'b04_plat', frame: 1, oy: 0.150, w: 65, scale: 1 }, { sheet: 'b04_plat', frame: 2, oy: 0.212, w: 95, scale: 1 }] },
-  '05': { topH: 107, lift: 5, capR: -154, plankH: 83, plankR: -84, plankY: -7, edge: '60,50,40', shade: 0x3c3428, mist: 0xe0f4f0,
+  '05': { topH: 107, lift: 5, capR: -154, inset: [89, 62], cut: 43, body: [3, 2], plankH: 83, plankR: -84, plankY: -7, shade: 0x3c3428, mist: 0xe0f4f0,
     movers: [{ sheet: 'b05_plat', frame: 0, oy: 0.053, w: 71, scale: 1 }, { sheet: 'b05_plat', frame: 1, oy: 0.060, w: 39, scale: 1 }, { sheet: 'b05_plat', frame: 2, oy: 0.100, w: 136, scale: 1 }] },
-  '06': { topH: 97, lift: 0.3, capR: -134, plankH: 79, plankR: -69, plankY: -15, edge: '50,30,20', shade: 0x3a2418, mist: 0xf0dcc0,
+  '06': { topH: 97, lift: 0.3, capR: -134, inset: [42, 42], cut: 39, body: [5, 5], plankH: 79, plankR: -69, plankY: -15, shade: 0x3a2418, mist: 0xf0dcc0,
     movers: [{ sheet: 'b06_plat', frame: 0, oy: 0.044, w: 59, scale: 1 }, { sheet: 'b06_plat', frame: 1, oy: 0.164, w: 37, scale: 1 }, { sheet: 'b06_plat', frame: 2, oy: 0.160, w: 119, scale: 1 }] },
-  '07': { topH: 125, lift: 8.2, capR: -177, plankH: 67, plankR: -86, plankY: -13, edge: '60,36,20', shade: 0x3c2414, mist: 0xe8f4d8,
+  '07': { topH: 125, lift: 8.2, capR: -177, inset: [45, 46], cut: 51, body: [7, 11], plankH: 67, plankR: -86, plankY: -13, shade: 0x3c2414, mist: 0xe8f4d8,
     movers: [{ sheet: 'b07_plat', frame: 0, oy: 0.153, w: 85, scale: 1 }, { sheet: 'b07_plat', frame: 1, oy: 0.067, w: 62, scale: 1 }, { sheet: 'b07_plat', frame: 2, oy: 0.141, w: 144, scale: 1 }] },
-  '08': { topH: 104, lift: 1.1, capR: -135, plankH: 62, plankR: -65, plankY: -29, edge: '50,56,70', shade: 0x343a4a, mist: 0xe0e8f4,
+  '08': { topH: 104, lift: 1.1, capR: -135, inset: [38, 45], cut: 34, body: [5, 4], plankH: 62, plankR: -65, plankY: -29, shade: 0x343a4a, mist: 0xe0e8f4,
     movers: [{ sheet: 'b08_plat', frame: 0, oy: 0.157, w: 42, scale: 1 }, { sheet: 'b08_plat', frame: 1, oy: 0.036, w: 65, scale: 1 }, { sheet: 'b08_plat', frame: 2, oy: 0.227, w: 110, scale: 1 }] },
-  '09': { topH: 98, lift: 0.3, capR: -137, plankH: 78, plankR: -71, plankY: -2, edge: '40,20,16', shade: 0x2a1612, mist: 0xe8dcc8,
+  '09': { topH: 98, lift: 0.3, capR: -137, inset: [54, 59], cut: 43, body: [2, 5], plankH: 78, plankR: -71, plankY: -2, shade: 0x2a1612, mist: 0xe8dcc8,
     movers: [{ sheet: 'b09_plat', frame: 0, oy: 0.052, w: 37, scale: 1 }, { sheet: 'b09_plat', frame: 1, oy: 0.047, w: 49, scale: 1 }, { sheet: 'b09_plat', frame: 2, oy: 0.041, w: 111, scale: 1 }] },
-  '10': { topH: 96, lift: 0.2, capR: -125, plankH: 60, plankR: -61, plankY: -24, edge: '90,76,50', shade: 0x5a4c34, mist: 0xfff4dc,
+  '10': { topH: 96, lift: 0.2, capR: -125, inset: [45, 43], cut: 48, body: [3, 3], plankH: 60, plankR: -61, plankY: -24, shade: 0x5a4c34, mist: 0xfff4dc,
     movers: [{ sheet: 'b10_plat', frame: 0, oy: 0.062, w: 38, scale: 1 }, { sheet: 'b10_plat', frame: 1, oy: 0.052, w: 43, scale: 1 }, { sheet: 'b10_plat', frame: 2, oy: 0.286, w: 106, scale: 1 }] },
 };
 function bonusArt(n: string): ThemeArt {
@@ -304,10 +308,18 @@ function bonusArt(n: string): ThemeArt {
     layers: [[b + 'bg_far', 0.06, 0xffffff], [b + 'bg_mid', 0.3, 0xffffff]],
     deep: b + 'bg_deep',
     top: b + 'ground_top', topH: k.topH, lift: k.lift, fill: b + 'ground_fill',
-    capL: [b + 'ground_cap_l', 0], capR: [b + 'ground_cap_r', k.capR], capDirt: k.topH - 2, capInset: 30,
+    // Retrait des bouts de la bande et du coin du sol (`inset`, gauche et droite) : le bout de la bande tombe là où l'embout
+    // la couvre entièrement (quelle que soit la place de son motif), le coin du sol sous la part arrondie. Le sol reprend
+    // (`cut`, px sous le haut du bloc) là où l'embout est le plus large, son flanc rentré (`body`) au contour de l'embout
+    // sous cette ligne. Mesurés sur les images, contrôlés par `scripts/check-edges.mjs` (0.93.1 : la bande et le coin du
+    // sol dépassaient de l'embout arrondi).
+    capL: [b + 'ground_cap_l', 0], capR: [b + 'ground_cap_r', k.capR], capDirt: k.topH - 2, capInset: k.inset, capInsetH: k.cut,
+    bodyInset: k.body,
     under: undefined, side: undefined,
     plank: { mid: b + 'plank_mid', l: [b + 'plank_l', 0, k.plankY], r: [b + 'plank_r', k.plankR, k.plankY], h: k.plankH },
-    edge: k.edge, shade: k.shade, farTint: 0xffffff, mist: k.mist,
+    // Pas de contour sombre sur les flancs : les embouts et le remplissage des kits bonus ont leurs bords dessinés, et le
+    // dégradé y faisait une ombre noire le long des blocs (remarque du joueur, 0.93.1).
+    edge: '', shade: k.shade, farTint: 0xffffff, mist: k.mist,
     water: { top: 'water_top', body: 'water_body', back: 0x0e5c68 },
     portal: { frame: 'bx_portal_frame', glow: 0xffe2a0, veil: { tint: 0xfff6e0, sx: 0.9, sy: 0.95, lift: 10 } },
     movers: k.movers,
@@ -730,8 +742,9 @@ const LUMI_W = 104;
 
 type Collectible = { def: EntityDef; sprite: Phaser.GameObjects.Sprite; taken: boolean; value: number; baseY: number; phase: number };
 type Checkpoint = { def: EntityDef; sprite: Phaser.GameObjects.Sprite; lit: boolean };
-/** Planche de la balise d'un monde : l'O05 de la forêt pour le monde 1 et l'entraînement, sinon celle du monde (0.87.0). */
-export const checkpointKey = (world: number | undefined) => !world || world <= 1 ? 'checkpoint' : 'checkpoint_w' + String(world).padStart(2, '0');
+/** Planche de la balise d'un monde : celle du monde (0.87.0) ; l'O05 de la forêt pour le monde 1, l'entraînement et la carte
+ *  bonus (monde 11 : ses planches n'ont pas de balise, `checkpoint_w11` n'existe pas). */
+export const checkpointKey = (world: number | undefined) => !world || world <= 1 || world > 10 ? 'checkpoint' : 'checkpoint_w' + String(world).padStart(2, '0');
 /** Fleur élastique, ou liane élastique des îles-nuages (`spring`) : largeur où elle fait rebondir (u). */
 /** `hit` : hauteur (u) de la zone où l'on rebondit, au-dessus du pied : la corolle, la liane, ou toute la dune-tremplin. */
 type Flower = { def: EntityDef; sprite: Phaser.GameObjects.Sprite; cooldown: number; w: number; hit: number; spring: boolean;
@@ -1592,6 +1605,12 @@ export class LevelScene extends Phaser.Scene {
     // Coins du dessus sous un embout (`capInset`) : le haut de la tuile est retiré sur la largeur du retrait, l'embout
     // arrondi dessine seul le coin du sol (sinon le coin carré de la terre dépasse de son contour).
     const [insetL, insetR] = typeof art.capInset === 'number' ? [art.capInset, art.capInset] : art.capInset ?? [0, 0];
+    /** Retrait du flanc d'une case de terre (`bodyInset`), à gauche et à droite, là où elle touche le vide. */
+    const sideInset = (c: number, r: number): [number, number] => {
+      if (!art.bodyInset) return [0, 0];
+      const air = (k: number) => !passage(k, r) && (this.world.code(k, r) === EMPTY || this.world.code(k, r) === DOOR);
+      return [air(c - 1) ? art.bodyInset[0] : 0, air(c + 1) ? art.bodyInset[1] : 0];
+    };
     if (art.capInset) {
       const cut = art.capInsetH ?? 40, T = TILE * RS;
       const open = (c: number, r: number) => r >= 0 && (this.world.code(c, r) === EMPTY || this.world.code(c, r) === DOOR);
@@ -1606,7 +1625,19 @@ export class LevelScene extends Phaser.Scene {
           continue;
         }
         if (T - inL - inR > 0) this.add.tileSprite(x + inL, y, T - inL - inR, cut, art.fill).setOrigin(0).setTilePosition(x + inL, y).setDepth(0);
-        this.add.tileSprite(x, y + cut, T, T - cut, art.fill).setOrigin(0).setTilePosition(x, y + cut).setDepth(0);
+        const [bl, br] = sideInset(c, r);
+        this.add.tileSprite(x + bl, y + cut, T - bl - br, T - cut, art.fill).setOrigin(0).setTilePosition(x + bl, y + cut).setDepth(0);
+      }
+    }
+    // Flancs rentrés (`bodyInset`) : chaque case du bord du bloc a sa propre tuile, plus étroite du côté ouvert.
+    if (art.bodyInset) {
+      const T = TILE * RS;
+      for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
+        if (!isGround(c, r) || done[r * cols + c]) continue;
+        const [bl, br] = sideInset(c, r);
+        if (!bl && !br) continue;
+        done[r * cols + c] = 1;
+        this.add.tileSprite(c * T + bl, r * T, T - bl - br, T, art.fill).setOrigin(0).setTilePosition(c * T + bl, r * T).setDepth(0);
       }
     }
     for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
@@ -1626,7 +1657,7 @@ export class LevelScene extends Phaser.Scene {
     // Flancs : chaque paroi verticale à l'air libre reçoit un contour sombre et une ombre douce,
     // comme le bord du bloc de terre de la planche TL01, pour que le bloc ne finisse pas en coupe nette.
     const edgeKey = 'wall_edge_' + art.edge;
-    if (!this.textures.exists(edgeKey)) {
+    if (art.edge && !this.textures.exists(edgeKey)) {
       const e = this.textures.createCanvas(edgeKey, 28, 4)!;
       const g = e.context.createLinearGradient(0, 0, 28, 0);
       g.addColorStop(0, `rgba(${art.edge},0.95)`);
@@ -1667,7 +1698,7 @@ export class LevelScene extends Phaser.Scene {
           const top = r0 * TILE * RS + (art.capInset && open(c, r0 - 1) ? one ? art.capOne!.cut : art.capInsetH ?? 40 : 0);
           this.add.tileSprite(x, top, w, r * TILE * RS - top, key).setOrigin(side < 0 ? 0 : 1, 0)
             .setTilePosition(0, top).setDepth(0.6);
-        } else {
+        } else if (art.edge) {
           this.add.image(x, r0 * TILE * RS, edgeKey).setOrigin(side < 0 ? 0 : 1, 0).setFlipX(side > 0)
             .setDisplaySize(28, (r - r0) * TILE * RS).setDepth(0.6);
         }

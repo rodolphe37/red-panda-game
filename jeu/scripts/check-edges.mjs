@@ -9,6 +9,11 @@
 // - sous un bloc d'une tuile d'épaisseur, l'embout tassé (`capDirt`) finit avec le bloc ;
 // - la tête d'un bloc d'une tuile de large (`capOne`) a la largeur de la tuile, et cache le haut de sa terre.
 // Les thèmes de la liste PENDING ont encore des embouts qui dépassent (à reprendre) : ils sont signalés, sans échec.
+// Carte bonus (0.93.1, `BONUS_KIT` et `bonusArt`) : ses dix kits n'ont pas de flanc de pierre, mais des embouts arrondis
+// en haut et en bas ; mêmes contrôles (la bande et le coin du sol ne dépassent pas de l'embout), le bloc mince en moins
+// (l'embout tassé couvre toute la tuile). Leur bande et leurs embouts ont un bord adouci différent sur leurs deux lignes
+// du haut et du bas (moins d'une ligne de pixel à l'écran) : pour eux, un pixel de la bande ne compte que hors de
+// l'embout (alpha de l'embout sous SEEN), et ces lignes de bord ne comptent pas.
 import sharp from 'sharp';
 import fs from 'node:fs';
 
@@ -53,17 +58,32 @@ const num = s => (s === undefined ? 0 : Number(s));
 
 const failures = [], notes = [];
 let checked = 0;
+/** Thèmes à contrôler : ceux à flancs de pierre de `THEMES`, puis les dix kits de la carte bonus. */
+const specs = [];
 for (const [name, body] of Object.entries(themes)) {
   if (!/\bside: \[/.test(body)) continue;
   const capL = body.match(/capL: \['(\w+)', (-?\d+)(?:, (-?\d+))?\]/), capR = body.match(/capR: \['(\w+)', (-?\d+)(?:, (-?\d+))?\]/);
   const top = body.match(/\btop: '(\w+)', topH: \d+, lift: (\d+)/);
   const insetM = body.match(/capInset: (?:(\d+)|\[(\d+), (\d+)\])/);
   if (!capL || !capR || !top || !insetM) { failures.push(`${name} : embouts, bande ou retrait introuvables`); continue; }
-  const [insetL, insetR] = insetM[1] ? [+insetM[1], +insetM[1]] : [+insetM[2], +insetM[3]];
-  const cut = num(body.match(/capInsetH: (\d+)/)?.[1] ?? 40), dirt = body.match(/capDirt: (\d+)/)?.[1];
-  const lift = 2 * +top[2]; // la bande et les embouts partent de `lift` u au-dessus du haut du bloc
-  const L = { im: await image(capL[1]), dx: +capL[2], dy: num(capL[3]) }, R = { im: await image(capR[1]), dx: +capR[2], dy: num(capR[3]) };
-  const band = await image(top[1]);
+  specs.push({
+    name, body, capL: [capL[1], +capL[2], num(capL[3])], capR: [capR[1], +capR[2], num(capR[3])], top: top[1], lift: 2 * +top[2],
+    inset: insetM[1] ? [+insetM[1], +insetM[1]] : [+insetM[2], +insetM[3]], cut: num(body.match(/capInsetH: (\d+)/)?.[1] ?? 40),
+    dirt: body.match(/capDirt: (\d+)/)?.[1],
+  });
+}
+const kitStart = src.indexOf('const BONUS_KIT');
+if (kitStart < 0) failures.push('table BONUS_KIT introuvable dans LevelScene.ts');
+for (const m of src.slice(kitStart).matchAll(/^ {2}'(\d\d)': \{ topH: \d+, lift: ([\d.]+), capR: (-?\d+), inset: \[(\d+), (\d+)\], cut: (\d+),/gm)) {
+  const b = `b${m[1]}_`;
+  specs.push({ name: `bonus ${m[1]}`, body: '', soft: true, capL: [b + 'ground_cap_l', 0, 0], capR: [b + 'ground_cap_r', +m[3], 0], top: b + 'ground_top', lift: Math.round(2 * +m[2]), inset: [+m[4], +m[5]], cut: +m[6] });
+}
+const bonusChecked = specs.filter(t => t.name.startsWith('bonus')).length;
+if (bonusChecked !== 10) failures.push(`carte bonus : ${bonusChecked} kits lus dans BONUS_KIT au lieu de 10`);
+for (const { name, body, capL, capR, top, lift, inset, cut, dirt, soft } of specs) {
+  const [insetL, insetR] = inset;
+  const L = { im: await image(capL[0]), dx: capL[1], dy: capL[2] }, R = { im: await image(capR[0]), dx: capR[1], dy: capR[2] };
+  const band = await image(top);
   const out = [];
   // Contour extérieur de chaque embout, ligne par ligne, dans le repère du flanc (x : px vers l'extérieur du bloc).
   const outer = (cap, side) => {
@@ -85,12 +105,12 @@ for (const [name, body] of Object.entries(themes)) {
     let leak = 0;
     for (let phase = 0; phase < band.w; phase++) {
       let n = 0;
-      for (let y = 0; y < band.h; y++) for (let k = 0; k < 8; k++) {
+      for (let y = soft ? 2 : 0; y < band.h - (soft ? 2 : 0); y++) for (let k = 0; k < 8; k++) {
         const b = band.a(((phase + (side === 'L' ? k : -k)) % band.w + band.w) % band.w, y);
         if (b <= SEEN) continue;
         const x = side === 'L' ? inset + k : -inset - 1 - k; // depuis le flanc, vers l'intérieur
         const c = cap.im.a(x - cap.dx, y - cap.dy);
-        if ((1 - c / 255) * b > 25) n++;
+        if (soft ? c <= SEEN : (1 - c / 255) * b > 25) n++;
       }
       leak = Math.max(leak, n);
     }
@@ -132,4 +152,4 @@ if (failures.length) {
   console.error(`Bords des blocs : ${failures.length} problème(s)\n` + failures.map(f => '  - ' + f).join('\n'));
   process.exit(1);
 }
-console.log(`Bords des blocs : ${checked} thèmes à flancs contrôlés, ${Object.keys(PENDING).length} à reprendre.`);
+console.log(`Bords des blocs : ${checked - bonusChecked} thèmes à flancs et ${bonusChecked} kits bonus contrôlés, ${Object.keys(PENDING).length} à reprendre.`);
