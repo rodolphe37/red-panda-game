@@ -43,6 +43,13 @@ export const SHEETS = [
   { key: 'firefly', src: OB + 'O01-O02_lucioles_12_v2.png', out: 'shared/objects/firefly', cell: [128, 128], anchor: 'center', meta: { fps: 10, loop: true } },
   { key: 'fragment', src: OB + 'O03_fragments-lumiere_18_v2.png', out: 'shared/objects/fragment', cell: [128, 128], anchor: 'center', meta: { fps: 10, loop: true } },
   { key: 'checkpoint', src: OB + 'O05_balise-checkpoint_9_v2.png', out: 'shared/objects/checkpoint', cell: [192, 256], anchor: 'feet', groundY: 252, meta: { fps: 10, loop: false } },
+  // Balise de chaque monde (0.87.0, prompts-relais.md) : même grille et mêmes états que l'O05, lot « cp » chargé par le
+  // niveau de son monde (`checkpointKey`). La forêt garde l'O05.
+  // La lagune (lanterne qui dépasse loin à droite du socle) est un peu réduite pour tenir dans sa case sans rien rogner.
+  ...[['02', 'grottes'], ['03', 'village'], ['04', 'nuages'], ['05', 'marais'], ['06', 'dunes'], ['07', 'cimes'], ['08', 'lagune', 0.96], ['09', 'forges'], ['10', 'sanctuaire']].map(([n, nom, mul]) => ({
+    key: 'checkpoint_w' + n, src: OB + `O05-W${n}_balise-${nom}_v1.png`, out: `worlds/w${n}/checkpoint`,
+    cell: [192, 256], anchor: 'feet', groundY: 252, pack: 'cp', meta: { fps: 10, loop: false }, ...(mul ? { scaleMul: mul } : {}),
+  })),
   { key: 'portal_loop', src: OB + 'O06_portail-ouverture-boucle_12_v2_cadre-integre.png', out: 'shared/objects/portal_loop', cell: [320, 320], grid: [4, 3], minArea: 2000, anchor: 'feet', groundY: 316, meta: { fps: 10, loop: true } },
   { key: 'breakable', src: OB + 'TL06_terre-cassable_v2.png', out: 'worlds/w01/breakable', cell: [192, 192], anchor: 'center', minArea: 2000, meta: {} },
   { key: 'flower', src: OB + 'P05_fleur-elastique_6_v2_traits-a-retirer.png', out: 'worlds/w01/flower', cell: [192, 192], anchor: 'feet', groundY: 188, meta: { fps: 16, loop: false } },

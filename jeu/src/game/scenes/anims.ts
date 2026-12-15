@@ -20,8 +20,11 @@ const ANIMS: [string, string, number[], number, boolean][] = [
   ['firefly_fly', 'firefly', range(0, 5), 10, true],
   ['gold_fly', 'firefly', range(6, 11), 10, true],
   ['fragment_spin', 'fragment', range(0, 5), 8, true],
-  ['checkpoint_light', 'checkpoint', [1, 2, 3], 8, false],
-  ['checkpoint_lit', 'checkpoint', range(3, 8), 9, true],
+  // Balise de chaque monde (0.87.0) : même planche à 9 images que l'O05 de la forêt, l'animation porte le nom de la planche.
+  ...['checkpoint', ...['02', '03', '04', '05', '06', '07', '08', '09', '10'].map(n => 'checkpoint_w' + n)].flatMap(k => [
+    [k + '_light', k, [1, 2, 3], 8, false],
+    [k + '_lit', k, range(3, 8), 9, true],
+  ] as [string, string, number[], number, boolean][]),
   ['portal_open', 'portal_loop', [0, 1, 2], 6, false],
   ['portal_idle', 'portal_loop', range(3, 11), 9, true],
   ['veil_open', 'fx_veil', range(0, 3), 8, false],

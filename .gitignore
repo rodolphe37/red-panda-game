@@ -13,6 +13,7 @@ dist/
 /new-planches/
 /references/
 /prompts-reference.zip
+/assets-15-12/
 
 # Packs de sons d'origine : lourds, et leurs licences n'autorisent pas à les redistribuer tels quels.
 # (Seulement le dossier de la racine : les sons du jeu, jeu/public/assets/audio, sont versionnés tant que le dépôt est privé.)

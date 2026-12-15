@@ -618,6 +618,8 @@ const LUMI_W = 104;
 
 type Collectible = { def: EntityDef; sprite: Phaser.GameObjects.Sprite; taken: boolean; value: number; baseY: number; phase: number };
 type Checkpoint = { def: EntityDef; sprite: Phaser.GameObjects.Sprite; lit: boolean };
+/** Planche de la balise d'un monde : l'O05 de la forêt pour le monde 1 et l'entraînement, sinon celle du monde (0.87.0). */
+export const checkpointKey = (world: number | undefined) => !world || world <= 1 ? 'checkpoint' : 'checkpoint_w' + String(world).padStart(2, '0');
 /** Fleur élastique, ou liane élastique des îles-nuages (`spring`) : largeur où elle fait rebondir (u). */
 /** `hit` : hauteur (u) de la zone où l'on rebondit, au-dessus du pied : la corolle, la liane, ou toute la dune-tremplin. */
 type Flower = { def: EntityDef; sprite: Phaser.GameObjects.Sprite; cooldown: number; w: number; hit: number; spring: boolean };
@@ -1104,7 +1106,9 @@ export class LevelScene extends Phaser.Scene {
     let queued = 0;
     // Les lots du niveau, et les images isolées d'un autre lot (`extra` : le fond d'arène d'un autre gardien).
     const packs = this.info.packs ?? [], extra = this.info.extra ?? [];
-    const wanted = (key: string, pack?: string) => (!!pack && (packs as string[]).includes(pack)) || extra.includes(key);
+    // La balise du monde (lot « cp », 0.87.0) : chargée avec n'importe quel niveau de son monde, arènes et passages compris.
+    const cp = checkpointKey(this.info.world);
+    const wanted = (key: string, pack?: string) => (!!pack && (packs as string[]).includes(pack)) || extra.includes(key) || key === cp;
     for (const [key, s] of Object.entries(manifest.sprites)) {
       if (!wanted(key, s.pack) || this.textures.exists(key)) continue;
       this.load.spritesheet(key, base + s.file, { frameWidth: s.frameWidth, frameHeight: s.frameHeight });
@@ -1615,7 +1619,7 @@ export class LevelScene extends Phaser.Scene {
           break;
         }
         case 'checkpoint': {
-          const sprite = this.add.sprite(x, y, 'checkpoint', 0).setOrigin(0.42, 252 / 256).setScale(0.86).setDepth(5);
+          const sprite = this.add.sprite(x, y, checkpointKey(this.info.world), 0).setOrigin(0.42, 252 / 256).setScale(0.86).setDepth(5);
           this.checkpoints.push({ def, sprite, lit: false });
           break;
         }
@@ -2549,7 +2553,8 @@ export class LevelScene extends Phaser.Scene {
       sfx('checkpoint');
       if (powerOn('lotus')) p.shield = true;
       this.respawnPoint = { x: c.def.x - 20, y: c.def.y };
-      c.sprite.play('checkpoint_light').chain('checkpoint_lit');
+      const cp = c.sprite.texture.key;
+      c.sprite.play(cp + '_light').chain(cp + '_lit');
       this.sparks.explode(14, (c.def.x + 22) * RS, (c.def.y - 80) * RS);
     }
 

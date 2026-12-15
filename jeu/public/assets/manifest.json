@@ -4550,6 +4550,87 @@
       "frameHeight": 128,
       "frames": 10,
       "pack": "room"
+    },
+    "checkpoint_w02": {
+      "file": "assets/worlds/w02/checkpoint.webp",
+      "frameWidth": 192,
+      "frameHeight": 256,
+      "frames": 9,
+      "pack": "cp",
+      "fps": 10,
+      "loop": false
+    },
+    "checkpoint_w03": {
+      "file": "assets/worlds/w03/checkpoint.webp",
+      "frameWidth": 192,
+      "frameHeight": 256,
+      "frames": 9,
+      "pack": "cp",
+      "fps": 10,
+      "loop": false
+    },
+    "checkpoint_w04": {
+      "file": "assets/worlds/w04/checkpoint.webp",
+      "frameWidth": 192,
+      "frameHeight": 256,
+      "frames": 9,
+      "pack": "cp",
+      "fps": 10,
+      "loop": false
+    },
+    "checkpoint_w05": {
+      "file": "assets/worlds/w05/checkpoint.webp",
+      "frameWidth": 192,
+      "frameHeight": 256,
+      "frames": 9,
+      "pack": "cp",
+      "fps": 10,
+      "loop": false
+    },
+    "checkpoint_w06": {
+      "file": "assets/worlds/w06/checkpoint.webp",
+      "frameWidth": 192,
+      "frameHeight": 256,
+      "frames": 9,
+      "pack": "cp",
+      "fps": 10,
+      "loop": false
+    },
+    "checkpoint_w07": {
+      "file": "assets/worlds/w07/checkpoint.webp",
+      "frameWidth": 192,
+      "frameHeight": 256,
+      "frames": 9,
+      "pack": "cp",
+      "fps": 10,
+      "loop": false
+    },
+    "checkpoint_w08": {
+      "file": "assets/worlds/w08/checkpoint.webp",
+      "frameWidth": 192,
+      "frameHeight": 256,
+      "frames": 9,
+      "pack": "cp",
+      "fps": 10,
+      "loop": false
+    },
+    "checkpoint_w09": {
+      "file": "assets/worlds/w09/checkpoint.webp",
+      "frameWidth": 192,
+      "frameHeight": 256,
+      "frames": 9,
+      "pack": "cp",
+      "fps": 10,
+      "loop": false
+    },
+    "checkpoint_w10": {
+      "file": "assets/worlds/w10/checkpoint.webp",
+      "frameWidth": 192,
+      "frameHeight": 256,
+      "frames": 9,
+      "pack": "cp",
+      "fps": 10,
+      "loop": false
     }
   },
   "images": {
