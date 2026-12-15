@@ -82,11 +82,16 @@ try {
     const { page, context } = await open('/?niveau=w01-01&tout', { guideSeen: true });
     await page.waitForFunction(() => window.__level?.player && window.__level.elapsed > 1 && !window.__level.paused);
     const x = () => page.evaluate(() => window.__level.player.x);
+    // Temps de jeu, pas temps réel : sur la CI lente, 0,7 s d'horloge ne font parfois que quelques images.
+    const play = async s => {
+      const t0 = await page.evaluate(() => window.__level.elapsed);
+      await page.waitForFunction(end => window.__level.elapsed >= end, t0 + s, { timeout: 20_000 }).catch(() => {});
+    };
     let x0 = await x();
-    await stick(page, 1); await wait(700); await stick(page, 0); await wait(200);
+    await stick(page, 1); await play(0.7); await stick(page, 0); await wait(200);
     ok(await x() - x0 > 60, 'le stick fait marcher le panda');
     x0 = await x();
-    await button(page, RIGHT, true); await wait(700); await button(page, RIGHT, false); await wait(200);
+    await button(page, RIGHT, true); await play(0.7); await button(page, RIGHT, false); await wait(200);
     ok(await x() - x0 > 60, 'la croix fait marcher le panda');
     await wait(600);
     await button(page, A, true); await wait(120);

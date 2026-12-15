@@ -1819,7 +1819,12 @@ ligne.
     l'ancien et restait « bloqué » au départ).
 
 Contrôle : tout le jeu en Difficile, 1 986 parties, 5 avec un dégât (47 au passage d'avant) ; ces 5 niveaux rejoués après les
-dernières corrections du robot (roncebulle, toupie).
+dernières corrections du robot (roncebulle, toupie). Ensuite, sur les mondes 1, 2, 3, 6, 7 et 9 en Normal : 408 parties,
+aucun dégât.
+
+**Jeu 0.90.3 :** dans `check-gamepad.mjs`, le stick et la croix sont tenus 0,7 s de **temps de jeu** (`__level.elapsed`),
+plus 0,7 s d'horloge : sur la CI lente du tag v0.90.2, ces 0,7 s ne faisaient que quelques images et le panda n'avançait
+pas de 60 px.
 
 ## 12.60 Manette sur ordinateur (15 décembre 2026, jeu 0.89.0)
 
