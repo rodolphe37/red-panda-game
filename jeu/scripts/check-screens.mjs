@@ -166,11 +166,14 @@ async function device(size) {
 }
 
 /** Une page neuve, avec une progression donnée (posée avant le premier script de la page, une seule fois). */
-async function open(context, { path = '/', save = { levels: {}, intro: true, trained: true }, welcome = 'done', install = true, holdEntry = false } = {}) {
+async function open(context, { path = '/', save = { levels: {}, intro: true, trained: true }, welcome = 'done', install = true, holdEntry = false, holdMap = false } = {}) {
   const page = await context.newPage();
   // `holdEntry` : la carte d'entrée du niveau reste affichée jusqu'à `window.__holdEntry = false` (jeu en développement).
   // Sans cela, sur la machine de la CI, la page peut être si lente que la carte (3 s) est passée avant qu'on la cherche.
   if (holdEntry) await page.addInitScript(() => { window.__holdEntry = true; });
+  // `holdMap` : l'écran de chargement de la carte reste affiché jusqu'à `window.__holdMapLoading = false` (0.87.1 : sur la
+  // CI lente, il pouvait être passé avant que le contrôle le cherche).
+  if (holdMap) await page.addInitScript(() => { window.__holdMapLoading = true; });
   await page.addInitScript(([saveKey, save, welcomeKey, welcome, installKey, install]) => {
     if (sessionStorage.getItem('__screens')) return;
     sessionStorage.setItem('__screens', '1');
@@ -234,7 +237,7 @@ async function runScreens(size, context) {
   // Accueil, histoire, carte, réglages, carnet, fenêtres de sauvegarde.
   {
     // `?rappel` : la rubrique « Rappel du jour » de l'onglet Jeu montre ses commandes.
-    const { page, errors } = await open(context, { path: '/?rappel' });
+    const { page, errors } = await open(context, { path: '/?rappel', holdMap: true });
     await check(page, size, 'écran d\'accueil');
     await click(page, 'Histoire');
     await check(page, size, 'histoire');
@@ -244,6 +247,7 @@ async function runScreens(size, context) {
     // Première ouverture de la carte du monde : l'écran de chargement animé (le panda court), puis la carte.
     await page.waitForSelector('.map-loading');
     await check(page, size, 'chargement de la carte');
+    await page.evaluate(() => { window.__holdMapLoading = false; });
     await page.waitForFunction(() => !document.querySelector('.map-loading'), null, { timeout: 60_000 });
     await check(page, size, 'carte');
 

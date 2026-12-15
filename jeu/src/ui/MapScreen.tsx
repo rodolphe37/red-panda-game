@@ -262,7 +262,9 @@ function MapLoader({ n, name, src }: { n: number; name: string; src: string }) {
       const shown = Math.min(real, (performance.now() - t0) / MAP_MIN);
       for (const m of marks) if (shown >= m.at) text = m.text;
       setView({ pct: Math.round(shown * 100), text: shown >= 1 ? 'Tout est prêt : bonne route !' : text });
-      if (shown >= 1) {
+      // Contrôle des écrans (jeu en développement) : l'écran reste là jusqu'à `window.__holdMapLoading = false`, le temps de
+      // le vérifier, quelle que soit la lenteur de la machine.
+      if (shown >= 1 && !(import.meta.env.DEV && (window as { __holdMapLoading?: boolean }).__holdMapLoading)) {
         window.clearInterval(tick);
         window.setTimeout(() => { if (alive) setLeaving(true); }, 500);
         window.setTimeout(() => { if (alive) setShow(false); }, 900);
