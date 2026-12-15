@@ -256,15 +256,17 @@ export class RoyalCrabFight {
     if (this.state !== 'recover') return;
     const prism = this.prisms.find(k => !k.lit && Math.hypot(k.def.x - cx, k.def.y - 40 - cy) <= r + 30);
     if (!prism) return;
-    prism.lit = true;
+    // Difficile : deux ondes pour chacun ; la première le laisse à demi éveillé (`halfSoothe`, `difficulty.ts`).
+    const half = this.host.halfSoothe(prism);
+    if (!half) prism.lit = true;
     sfx('lumi', { rate: 0.8 + 0.12 * this.phase });
     sfx('appease', { vol: 0.7 });
-    prism.sprite.play('prism_wake');
-    this.phase++;
+    if (!half) prism.sprite.play('prism_wake');
+    if (!half) this.phase++;
     this.waves = [];
     this.host.sparks(prism.def.x, prism.def.y - 40, 22);
     this.host.fx('fx_calm', this.x, this.ground - 60, 1.2);
-    this.host.onProgress(this.phase, this.prisms.length);
+    this.host.onProgress(this.phase + (half ? 0.5 : 0), this.prisms.length);
     this.go('hit');
   }
 

@@ -391,14 +391,16 @@ export class BrindacierFight {
     if (this.state !== 'recover') return;
     const cog = this.cogs.find(k => !k.lit && Math.hypot(k.def.x - cx, k.def.y - cy) <= r + 30);
     if (!cog) return;
-    cog.lit = true;
-    cog.sprite.clearTint();
+    // Difficile : deux ondes pour chacun ; la première le laisse à demi éveillé (`halfSoothe`, `difficulty.ts`).
+    const half = this.host.halfSoothe(cog);
+    if (!half) cog.lit = true;
+    if (!half) cog.sprite.clearTint();
     sfx('lumi', { rate: 0.8 + 0.12 * this.phase });
     sfx('lever', { vol: 0.7 });
-    this.phase++;
+    if (!half) this.phase++;
     this.host.sparks(cog.def.x, cog.def.y, 22);
     this.host.fx('fx_calm', this.x, this.ground - 70, 1.3);
-    this.host.onProgress(this.phase, this.cogs.length);
+    this.host.onProgress(this.phase + (half ? 0.5 : 0), this.cogs.length);
     this.go('hit');
   }
 

@@ -6,6 +6,7 @@
 //   node tools/robot/headless.mjs w01-03 --vite          # 3 styles, sans retard, un seul départ
 //   options : --styles lanterne,sauteur  --delays 0,3  --waits 0,51  --pages 6  --why (détail des dégâts)
 //             --pouvoirs : chaque partie avec tous les pouvoirs allumés (`game/powers.ts`) ; sinon, sans aucun
+//             --difficile, --facile : le mode de difficulté (`game/difficulty.ts`) ; sinon, Normal
 //   Le bilan dit, pour chaque niveau qui cache un objet à pouvoir, combien de parties l'ont ramassé (détours).
 //
 // Un niveau fait main allongé (`level.segments`) se joue passage par passage : le robot part juste avant chacun et doit
@@ -25,6 +26,7 @@ const waits = list('--waits', quick ? '0' : '0,24,51,87,126').map(Number);
 const pages = Number(opt('--pages', '6'));
 const why = flag('--why');
 const powers = flag('--pouvoirs');
+const mode = flag('--difficile') ? 'hard' : flag('--facile') ? 'easy' : 'normal';
 const named = argv.filter((a, i) => !a.startsWith('--') && !['--styles', '--delays', '--waits', '--pages'].includes(argv[i - 1]));
 
 const vite = await createServer({
@@ -65,9 +67,9 @@ const jobs = [];
 {
   const page = await openPage();
   for (const id of ids) {
-    const segs = await page.evaluate(async id => {
+    const segs = await page.evaluate(async ({ id, mode }) => {
       const robot = await import('/tools/robot/robot.js');
-      await robot.load(id);
+      await robot.load(id, false, mode);
       const L = window.__level, m = L.level.room;
       if (!L.level.plan) return [];
       const segs = L.level.segments ?? [null];
@@ -76,13 +78,13 @@ const jobs = [];
       const hole = m ? (m.col + 0.5) * 48 : 0;
       if (m && segs[0] && !segs.some(sg => hole > sg.x0 && hole < sg.x1)) segs.push({ x0: hole - 4 * 48, x1: hole + 3 * 48 });
       return segs;
-    }, id);
+    }, { id, mode });
     if (!segs.length) { console.log(`${id} : pas de parcours écrit, rien à jouer`); continue; }
     for (const seg of segs) for (const style of styles) for (const delay of delays) for (const wait of waits) jobs.push({ id, seg, style, delay, wait });
   }
   await page.close();
 }
-console.log(`${jobs.length} parties sur ${ids.length} niveau(x), ${pages} pages, ${powers ? 'tous les pouvoirs allumés' : 'sans aucun pouvoir'}\n`);
+console.log(`${jobs.length} parties sur ${ids.length} niveau(x), ${pages} pages, ${powers ? 'tous les pouvoirs allumés' : 'sans aucun pouvoir'}, mode ${{ easy: 'Facile', normal: 'Normal', hard: 'Difficile' }[mode]}\n`);
 
 const results = [];
 let next = 0, done = 0;
@@ -91,12 +93,12 @@ async function worker() {
   const page = await openPage();
   while (next < jobs.length) {
     const job = jobs[next++];
-    const r = await page.evaluate(async ({ id, seg, style, delay, wait, why, powers }) => {
+    const r = await page.evaluate(async ({ id, seg, style, delay, wait, why, powers, mode }) => {
       const robot = await import('/tools/robot/robot.js');
-      await robot.load(id, powers);
+      await robot.load(id, powers, mode);
       const res = await robot.run({ style, delay, wait, why, ...(seg ? { from: seg.x0, to: seg.x1 } : {}) });
       return { ...res, text: robot.line(res) };
-    }, { ...job, why, powers });
+    }, { ...job, why, powers, mode });
     results.push(r);
     done++;
     const good = r.ok && !r.hurts && !r.deaths;

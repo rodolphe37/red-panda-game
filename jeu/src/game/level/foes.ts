@@ -3,7 +3,8 @@
 // l'assemblage, une ronde courte d'un ennemi qui marche est posée sur ces sols, jusqu'à environ un ennemi toutes les
 // TARGET colonnes. Seulement des ennemis du monde déjà rencontrés à ce stade (jamais avant le niveau qui les présente),
 // loin des balises, du portail, des sauts, des attentes et de tout ce qui bouge ou se manie, et loin des autres ennemis.
-// Le robot (`tools/robot/robot.js`) les franchit comme ceux des tronçons, sans étape écrite. Le monde 10 n'est pas touché.
+// Le robot (`tools/robot/robot.js`) les franchit comme ceux des tronçons, sans étape écrite. Le monde 10 n'est pas touché
+// (sauf en mode Difficile, comme les mondes 1 à 3 : un tiers d'ennemis en plus partout).
 import { EMPTY, SOLID, TILE, type EntityDef, type EntityType, type LevelData } from './types';
 
 /** Une colonne d'ennemi en moyenne toutes les TARGET colonnes ; au plus MAX_ADD de plus par niveau. */
@@ -21,8 +22,12 @@ const HALF = 1.5, EDGE_IN = 3, EDGE_OUT = 1.5;
  *  pas reculer dessus devant un ennemi qui charge. */
 const STEP_IN = 2;
 
-/** Ennemis qui marchent, par monde, avec le niveau qui les présente. */
+/** Ennemis qui marchent, par monde, avec le niveau qui les présente. Mondes 1 à 3 et 10 : en mode Difficile seulement. */
 const WALKERS: Record<number, [EntityType, number][]> = {
+  1: [['roncebulle', 1], ['branchotin', 2], ['snail', 3]],
+  2: [['crab', 2], ['slug', 11]],
+  3: [['beetle', 1]],
+  10: [['lantern', 1]],
   4: [['sheep', 11]],
   5: [['frog', 1], ['reed', 2], ['turtle', 12]],
   6: [['scorpion', 1], ['jerboa', 4], ['lizard', 11], ['jar', 12]],
@@ -43,10 +48,17 @@ const HARMLESS = new Set<EntityType>(['decor', 'animal', 'firefly', 'gold', 'hin
 /** Marge (colonnes) autour des repères qu'une ronde laisse libres (l'eau remplit des trous, déjà hors du sol plat). */
 const KEEP: Partial<Record<EntityType, number>> = { checkpoint: 6, exit: 9, chest: 4, power: 4, fragment: 3, water: 0 };
 
-export function addFoes(lv: LevelData): LevelData {
-  const m = /^w0([4-9])-(\d\d)$/.exec(lv.id);
+/**
+ * Mode Difficile (`difficulty.ts`) : un tiers d'ennemis en plus, dans tous les mondes, après ceux du mode Normal ; même
+ * règle de place, un écart minimal plus court (`HARD_SPREAD`).
+ */
+const HARD_MORE = 1 / 3, HARD_SPREAD = 8;
+
+export function addFoes(lv: LevelData, hard = false): LevelData {
+  const m = /^w(\d\d)-(\d\d)$/.exec(lv.id);
   if (!m || lv.theme === 'arena' || lv.boss) return lv;
   const world = Number(m[1]), num = Number(m[2]);
+  if (!hard && (world < 4 || world > 9)) return lv;
   const kinds = WALKERS[world].filter(([, from]) => num >= from).map(([t]) => t);
   if (!kinds.length) return lv;
   const cols = lv.room?.cut ?? lv.cols, G = 10;
@@ -85,18 +97,23 @@ export function addFoes(lv: LevelData): LevelData {
     for (let k = 0; len >= need + step && k * SPREAD + need + step <= len; k++) spots.push((c0 + k * SPREAD + step + EDGE_IN + HALF) * TILE);
   }
 
-  const want = Math.min(MAX_ADD, Math.round(cols / TARGET) - foes.length);
+  const normal = world >= 4 && world <= 9 ? Math.min(MAX_ADD, Math.round(cols / TARGET) - foes.length) : 0;
   const added: EntityDef[] = [];
-  for (let i = 0; i < want; i++) {
-    // La place la plus éloignée de tout ennemi.
-    let best = -1, far = 0;
-    for (const x of spots) {
-      const d = Math.min(...[...foes, ...added.map(a => a.x)].map(f => Math.abs(f - x)), Infinity);
-      if (d > far) { far = d; best = x; }
+  const place = (want: number, spread: number) => {
+    for (let i = 0; i < want; i++) {
+      // La place la plus éloignée de tout ennemi.
+      let best = -1, far = 0;
+      for (const x of spots) {
+        const d = Math.min(...[...foes, ...added.map(a => a.x)].map(f => Math.abs(f - x)), Infinity);
+        if (d > far) { far = d; best = x; }
+      }
+      if (best < 0 || far < spread * TILE) break;
+      const k = added.length;
+      const type = kinds[(k + num) % kinds.length];
+      added.push({ id: `extra-${k}`, type, x: best, y: G * TILE, minX: best - HALF * TILE, maxX: best + HALF * TILE });
     }
-    if (best < 0 || far < SPREAD * TILE) break;
-    const type = kinds[(i + num) % kinds.length];
-    added.push({ id: `extra-${i}`, type, x: best, y: G * TILE, minX: best - HALF * TILE, maxX: best + HALF * TILE });
-  }
+  };
+  place(normal, SPREAD);
+  if (hard) place(Math.ceil((foes.length + added.length) * HARD_MORE), HARD_SPREAD);
   return added.length ? { ...lv, entities: [...lv.entities, ...added] } : lv;
 }

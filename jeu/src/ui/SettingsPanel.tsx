@@ -6,8 +6,8 @@ import { computeStats } from '../game/stats';
 import { GameTitle } from './GameTitle';
 import { hud, useHud } from '../game/store';
 import { startTraining } from '../game/training';
-import { saveTuning, tuning } from '../game/tuning';
 import { forgetTempAssist } from '../game/assist';
+import { MODES, mode, setMode, type Mode } from '../game/difficulty';
 import { reopenWelcome } from '../game/welcome';
 import { useFullscreen } from '../game/fullscreen';
 import { usePwaInstall } from '../game/install';
@@ -148,22 +148,27 @@ function SoundTab() {
 
 // ── Jeu ──
 
-/** Mode assisté (guide § 6.3) : un choix du joueur, gardé avec les réglages de la physique. */
-function AssistSection() {
-  const [on, setOn] = useState(tuning.assisted);
-  const change = (v: boolean) => {
+/** Mode de difficulté (guide § 6.3, `game/difficulty.ts`) : un choix du joueur, à tout moment. */
+function ModeSection() {
+  const [m, setM] = useState<Mode>(mode());
+  const screen = useHud(s => s.screen);
+  const change = (v: Mode) => {
     forgetTempAssist();
-    tuning.assisted = v; saveTuning(); setOn(v);
-    // En plein niveau : le compteur de lotus apparaît ou disparaît tout de suite.
-    hud.set({ lotusMax: v ? 0 : lotusPerLevel() });
+    setMode(v); setM(mode());
+    // En plein niveau : le compteur de lotus suit tout de suite (Facile n'en a pas) ; le reste au prochain départ.
+    hud.set({ lotusMax: v === 'easy' ? 0 : lotusPerLevel() });
   };
+  const cur = MODES.find(x => x.id === m)!;
   return (
     <Section title="Difficulté">
-      <div className="checks">
-        <Toggle label="Mode assisté" on={on} onChange={change}
-          hint="Sauts plus tolérants, plané plus long, gardiens plus lents, roulade qui casse plus tôt ; et pas de limite de lotus : on repart toujours de la dernière balise." />
+      <div className="row mode-choice" role="radiogroup" aria-label="Mode de difficulté">
+        {MODES.map(x => (
+          <button key={x.id} type="button" role="radio" aria-checked={x.id === m} className={`small${x.id === m ? ' on' : ''}`}
+            onClick={() => change(x.id)}>{x.name}</button>
+        ))}
       </div>
-      <p className="set-text">Sans le mode assisté, chaque niveau donne {tuning.lives} lotus de 3 pétales ; le dernier perdu, le niveau recommence depuis le début.</p>
+      <p className="set-text">{cur.text}</p>
+      {screen === 'game' && <p className="set-text">Le niveau en cours garde son parcours et ses ennemis : le nouveau mode les change au prochain départ.</p>}
     </Section>
   );
 }
@@ -197,7 +202,7 @@ function GameTab({ toast, onTuning }: { toast: (text: string) => void; onTuning:
       </Section>
       <DisplaySection />
       <ReminderSection toast={toast} />
-      <AssistSection />
+      <ModeSection />
       <Section title="Règles du jeu">
         <Rules />
       </Section>

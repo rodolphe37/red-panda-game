@@ -188,11 +188,13 @@ export class MedusaQueenFight {
   onPulse(cx: number, cy: number, r: number) {
     if (this.state !== 'tired') return;
     if (Math.hypot(this.x - cx, this.y - cy) > r + 60) return;
-    this.phase++;
+    // Difficile : deux apaisements par phase (`halfSoothe`, `difficulty.ts`).
+    const half = this.host.halfSoothe(this.phase);
+    if (!half) this.phase++;
     sfx('appease', { vol: 0.7, rate: 1.1 });
     this.host.sparks(this.x, this.y, 22);
     this.host.fx('fx_calm', this.x, this.y, 1.2);
-    this.host.onProgress(this.phase, this.total);
+    this.host.onProgress(this.phase + (half ? 0.5 : 0), this.total);
     this.go('hit');
   }
 

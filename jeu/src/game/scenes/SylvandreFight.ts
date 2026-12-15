@@ -29,6 +29,9 @@ export type FightHost = {
   puff(x: number, y: number, n: number): void;
   onProgress(lit: number, total: number): void;
   onAppeased(): void;
+  /** Difficile (`difficulty.ts`) : vrai à la première onde sur `key` (objet de l'arène ou numéro de phase), qui ne compte
+   *  que pour moitié ; faux sinon, et toujours dans les autres modes. */
+  halfSoothe(key: unknown): boolean;
 };
 
 /** Enchaînements par phase quand le panda est au sol. */
@@ -240,13 +243,15 @@ export class SylvandreFight {
     if (this.state !== 'recover') return;
     const relay = this.relays.find(k => !k.lit && Math.hypot(k.def.x - cx, k.def.y - 40 - cy) <= r + 30);
     if (!relay) return;
-    relay.lit = true;
+    // Difficile : deux ondes pour chacun ; la première le laisse à demi éveillé (`halfSoothe`, `difficulty.ts`).
+    const half = this.host.halfSoothe(relay);
+    if (!half) relay.lit = true;
     sfx('appease');
-    relay.sprite.setFrame(2);
-    this.phase++;
+    relay.sprite.setFrame(half ? 1 : 2);
+    if (!half) this.phase++;
     this.host.sparks(relay.def.x, relay.def.y - 32, 22);
     this.host.fx('fx_calm', this.x, this.ground - 90, 1.3);
-    this.host.onProgress(this.phase, this.relays.length);
+    this.host.onProgress(this.phase + (half ? 0.5 : 0), this.relays.length);
     this.go('hit');
   }
 

@@ -182,11 +182,13 @@ export class PouponFight {
   onPulse(cx: number, cy: number, r: number) {
     if (this.state !== 'tangled') return;
     if (Math.hypot(this.x - cx, this.ground - 50 - cy) > r + 50) return;
-    this.phase++;
+    // Difficile : deux apaisements par phase (`halfSoothe`, `difficulty.ts`).
+    const half = this.host.halfSoothe(this.phase);
+    if (!half) this.phase++;
     sfx('appease', { vol: 0.7 });
     this.host.sparks(this.x, this.ground - 60, 22);
     this.host.fx('fx_calm', this.x, this.ground - 70, 1.2);
-    this.host.onProgress(this.phase, this.total);
+    this.host.onProgress(this.phase + (half ? 0.5 : 0), this.total);
     this.go('hit');
   }
 

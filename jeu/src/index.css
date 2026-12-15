@@ -414,6 +414,14 @@ button:focus-visible { outline: 3px solid var(--ambre); outline-offset: 2px; }
 .rcard-warn { font-weight: 700; }
 .rcard-date { font-size: 12px; opacity: .75; }
 .rcard-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+/* Mode de difficulté (Réglages → Jeu) : trois boutons, celui du mode en cours allumé. */
+.mode-choice { flex-wrap: nowrap; }
+.card .mode-choice button.small { flex: 1 1 0; }
+/* Jeu fini : proposition du mode au-dessus (`ui/Overlays.tsx`). */
+.mode-up { display: flex; flex-direction: column; gap: 8px; margin: 4px 0 10px; }
+.mode-up .set-text, .set-text.mode-up { margin: 0; text-align: center; }
+.card .mode-choice button.small:not(.on) { filter: saturate(.35) brightness(1.08); opacity: .82; }
+.card .mode-choice button.small.on { box-shadow: 0 0 0 3px var(--ambre); }
 .rcard-actions > * { flex: 1 1 96px; }
 /* « Enregistrer la carte » sur sa propre ligne, sous « Copier » et « Imprimer » : deux rangées au lieu de trois. */
 .rcard-actions > .rcard-save { order: 1; flex-basis: 100%; }

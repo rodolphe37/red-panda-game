@@ -292,16 +292,18 @@ export class SelunacreFight {
     if (this.state !== 'recover') return;
     const lantern = this.lanterns.find(k => !k.lit && Math.hypot(k.def.x - cx, k.def.y - 40 - cy) <= r + 30);
     if (!lantern) return;
-    lantern.lit = true;
-    lantern.sprite.setFrame(2);
+    // Difficile : deux ondes pour chacun ; la première le laisse à demi éveillé (`halfSoothe`, `difficulty.ts`).
+    const half = this.host.halfSoothe(lantern);
+    if (!half) lantern.lit = true;
+    lantern.sprite.setFrame(half ? 1 : 2);
     sfx('lumi', { rate: 0.8 + 0.1 * this.phase });
     sfx('appease', { vol: 0.7 });
-    this.phase++;
+    if (!half) this.phase++;
     this.waves = [];
     this.mists = [];
     this.host.sparks(lantern.def.x, lantern.def.y - 50, 22);
     this.host.fx('fx_calm', this.x, this.ground - 70, 1.3);
-    this.host.onProgress(this.phase, this.lanterns.length);
+    this.host.onProgress(this.phase + (half ? 0.5 : 0), this.lanterns.length);
     this.go('hit');
   }
 

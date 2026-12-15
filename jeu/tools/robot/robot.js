@@ -1346,8 +1346,11 @@ export async function run(opts = {}) {
   // en est sorti, posé au sol. Le parcours reprend à la première étape du passage.
   if (opts.from != null) {
     const p = L.player, x = opts.from - 1.5 * TILE;
-    const y = robot.eyes.support(x, 9 * TILE);
+    let y = robot.eyes.support(x, 9 * TILE);
     if (y === null) throw new Error(`pas de sol à ${x} pour partir`);
+    // Un sol à la ligne 8 (raccord plus haut, passages du mode Difficile, `level/hard.ts`) : le panda part dessus, pas dedans.
+    const col = Math.floor(x / TILE);
+    if (y === 9 * TILE && L.world.solid(col, 8) && !L.world.solid(col, 7)) y = 8 * TILE;
     p.x = x - p.w / 2; p.y = y - p.h - 1; p.vx = 0; p.vy = 0;
     L.respawnPoint = { x, y };
     robot.i = Math.max(0, robot.plan.findIndex(s => !roomSide(L, s) && s.x >= opts.from));
@@ -1404,12 +1407,16 @@ export async function run(opts = {}) {
 
 /**
  * Relance le niveau `id` et attend qu'il soit prêt. Sans aucun objet à pouvoir (`game/powers.ts`), ou avec tous les
- * pouvoirs allumés si `powers` : la progression de la page est remise ainsi avant chaque partie.
+ * pouvoirs allumés si `powers` : la progression de la page est remise ainsi avant chaque partie. `mode` : `easy`, `normal`
+ * ou `hard` (`game/difficulty.ts`).
  */
-export async function load(id, powers = false) {
+export async function load(id, powers = false, mode = 'normal') {
   // Au premier chargement de la page, le niveau de l'adresse (`?niveau=`) met quelques secondes à s'afficher.
   for (let n = 0; n < 600 && !scene(); n++) await sleep(50);
   (await import('/src/game/save.ts')).setAllPowersForRobot(powers);
+  // Mode de difficulté (`game/difficulty.ts`) : Facile, Normal ou Difficile, sans rien garder dans la page.
+  const { tuning } = await import('/src/game/tuning.ts');
+  tuning.assisted = mode === 'easy'; tuning.hard = mode === 'hard';
   const game = scene().game;
   game.scene.start('level', { id });
   for (let n = 0; n < 400; n++) {

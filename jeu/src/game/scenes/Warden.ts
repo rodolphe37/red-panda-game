@@ -69,6 +69,8 @@ export type WardenHost = {
   puff(x: number, y: number, n: number): void;
   /** Le gardien est apaisé : le voile de la colonne `col` (lignes `r0` à `r1`) s'ouvre. */
   release(col: number, r0: number, r1: number): void;
+  /** Apaisements pour le calmer : 1, ou 2 en Difficile (`game/difficulty.ts`). */
+  soothes: number;
 };
 
 export class Warden {
@@ -89,6 +91,8 @@ export class Warden {
   /** Bond : départ. Charge : sens. */
   private from = 0;
   private dir = 1;
+  /** Apaisements déjà reçus (Difficile : il en faut deux ; acquis même après un retour à la balise). */
+  private soothed = 0;
   /** Attaques esquivées : la consigne reste écrite les deux premières fois. */
   private dodged = 0;
   private hurtThis = false;
@@ -293,6 +297,8 @@ export class Warden {
     sfx('appease', { vol: 0.7 });
     this.host.sparks(this.x, this.g - 50, 18);
     this.host.fx('fx_calm', this.x, this.g - 60, 1);
+    // Difficile : à demi apaisé, il se relève pour une nouvelle série d'attaques.
+    if (++this.soothed < this.host.soothes) { this.left = SERIES; this.go('back'); return; }
     this.go('hit');
   }
 

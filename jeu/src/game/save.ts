@@ -1,4 +1,5 @@
 // Progression gardée dans le navigateur : niveaux terminés et meilleures distinctions.
+import { isHard, LIVES } from './difficulty';
 import { LEVELS } from './level';
 import { hud } from './store';
 import { STAR_LOTUS } from './powers';
@@ -14,7 +15,9 @@ export type LevelSave = {
   bestFireflies: number;
 };
 /** Drapeaux « le joueur sait déjà faire ceci » : on ne lui explique plus. */
-const FLAGS = ['intro', 'glide', 'shell', 'vine', 'wind', 'spring', 'push', 'drop', 'prism', 'crusher', 'link', 'trained', 'crab', 'shade', 'top', 'slug', 'mole', 'jelly', 'hog', 'crow', 'squirrel', 'spider', 'puppet', 'beetle', 'paperbird', 'windbag', 'tilt', 'roncebulle', 'branchotin', 'eclatillon', 'medusa', 'plume', 'skyfish', 'whirl', 'gust', 'aurora', 'sheep', 'kite', 'louse', 'frog', 'moth', 'reed', 'angler', 'moon', 'mirror', 'dragonfly', 'turtle', 'scorpion', 'snake', 'cactus', 'jerboa', 'lizard', 'jar', 'echo', 'penguin', 'snowball', 'stoat', 'icicle', 'pup', 'flake', 'heat', 'slip', 'hermit', 'urchin', 'puffer', 'anemone', 'bubble', 'tide', 'gull', 'shrimp', 'lavasnail', 'soot', 'hammer', 'ant', 'cauldron', 'spark', 'ember', 'belt', 'vent', 'lantern', 'ashmoth', 'statue', 'shroud', 'glass', 'wisp', 'memory', 'pendulum'] as const;
+const FLAGS = ['intro', 'glide', 'shell', 'vine', 'wind', 'spring', 'push', 'drop', 'prism', 'crusher', 'link', 'trained', 'crab', 'shade', 'top', 'slug', 'mole', 'jelly', 'hog', 'crow', 'squirrel', 'spider', 'puppet', 'beetle', 'paperbird', 'windbag', 'tilt', 'roncebulle', 'branchotin', 'eclatillon', 'medusa', 'plume', 'skyfish', 'whirl', 'gust', 'aurora', 'sheep', 'kite', 'louse', 'frog', 'moth', 'reed', 'angler', 'moon', 'mirror', 'dragonfly', 'turtle', 'scorpion', 'snake', 'cactus', 'jerboa', 'lizard', 'jar', 'echo', 'penguin', 'snowball', 'stoat', 'icicle', 'pup', 'flake', 'heat', 'slip', 'hermit', 'urchin', 'puffer', 'anemone', 'bubble', 'tide', 'gull', 'shrimp', 'lavasnail', 'soot', 'hammer', 'ant', 'cauldron', 'spark', 'ember', 'belt', 'vent', 'lantern', 'ashmoth', 'statue', 'shroud', 'glass', 'wisp', 'memory', 'pendulum',
+  // Jeu fini : le passage au mode au-dessus a déjà été proposé depuis Facile, depuis Normal (`difficulty.ts`).
+  'upEasy', 'upNormal'] as const;
 type Flag = typeof FLAGS[number];
 /**
  * Toute la progression : niveaux, drapeaux des explications déjà données, dernier jour joué (pour le rappel du jour).
@@ -134,6 +137,18 @@ export function recordResult(id: string, r: { time: number; fireflies: number; f
     bestTime: old?.done ? Math.min(old.bestTime, r.time) : r.time,
     bestFireflies: Math.max(old?.bestFireflies ?? 0, r.fireflies),
   };
+  write();
+}
+
+/** Les 200 niveaux sont finis. */
+export function gameFinished(): boolean { return LEVELS.every(l => save.levels[l.id]?.done); }
+
+/** Jeu fini : le passage de `from` au mode au-dessus a déjà été proposé (une fois par mode). */
+export function modeUpOffered(from: 'easy' | 'normal'): boolean { return save[from === 'easy' ? 'upEasy' : 'upNormal'] === true; }
+export function markModeUpOffered(from: 'easy' | 'normal') {
+  const f = from === 'easy' ? 'upEasy' : 'upNormal';
+  if (save[f]) return;
+  save[f] = true;
   write();
 }
 
@@ -305,7 +320,8 @@ export function powerFound(id: PowerId): boolean { return save.powers?.[id] !== 
 /** Pouvoir trouvé et allumé dans l'inventaire. */
 export function powerOn(id: PowerId): boolean { return save.powers?.[id] === true; }
 /** Lotus d'un niveau : le réglage, plus celui de la lanterne-étoile (pièce secrète du monde 10) si elle est allumée. */
-export function lotusPerLevel(): number { return tuning.lives + (powerOn('star') ? STAR_LOTUS : 0); }
+/** Difficile : un seul lotus (`difficulty.ts`) ; la lanterne-étoile en ajoute un dans tous les modes. */
+export function lotusPerLevel(): number { return (isHard() ? LIVES.hard : tuning.lives) + (powerOn('star') ? STAR_LOTUS : 0); }
 /** Objet ramassé dans un niveau : gardé aussitôt, pouvoir allumé. Rend faux s'il l'était déjà. */
 export function markPowerFound(id: PowerId): boolean {
   if (powerFound(id)) return false;

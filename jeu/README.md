@@ -114,8 +114,12 @@ La carte débloque les niveaux dans cet ordre ; ses flèches passent d'un monde 
 dans le navigateur ; « Effacer la progression de la carte » est dans le panneau de réglage (T).
 Dans un niveau, le grand lotus a 3 pétales (un par coup) ; à côté, 2 petits lotus (5 jusqu'à la 0.79 ; 3 avec la lanterne-étoile de
 la pièce secrète du monde 10, `lotusPerLevel` dans `src/game/save.ts`) : un lotus est perdu quand ses
-pétales le sont, et l'on repart de la dernière balise ; le dernier perdu, le niveau recommence depuis le début. Le mode
-assisté (Réglages → Jeu → Difficulté) retire cette limite et rend le jeu plus tolérant (guide § 4.5 et § 6.3). Après 10
+pétales le sont, et l'on repart de la dernière balise ; le dernier perdu, le niveau recommence depuis le début.
+Réglages → Jeu → Difficulté (0.88.0, `src/game/difficulty.ts`, guide § 12.59) : **Facile** (le mode assisté : plus tolérant, sans
+limite de lotus), **Normal**, **Difficile** (parcours doublés par `src/game/level/hard.ts`, deux fois moins de balises, un
+tiers d'ennemis en plus et plus rapides, les plus gros enlèvent deux pétales, gardiens deux fois plus longs à apaiser, un
+seul lotus, objets à pouvoir limités à 10 utilisations par niveau). Les 200 niveaux finis, l'écran de fin propose le mode
+au-dessus. Le robot joue un mode avec `--facile` ou `--difficile`. Après 10
 lotus perdus sur un même niveau, le jeu le propose pour ce niveau seulement (`src/game/assist.ts`) ; le niveau fini, il
 repasse en normal. Réglages → Jeu montre aussi les règles du jeu, illustrées (`src/ui/Rules.tsx`).
 
@@ -613,8 +617,8 @@ Brindacier). Le menu et la carte gardent leur musique. Sons, musique, leurs volu
 
 ## Pas encore fait
 
-**À faire maintenant que les 200 niveaux sont en jeu** (README racine, guide § 15) : le **niveau de difficulté** Facile / Normal / Difficile
-(guide § 6.3), le **mode duo** avec le lapin (images faites, guide § 8.5), la **manette**, l'**audit des planches** (tous les dessins
+**À faire maintenant que les 200 niveaux sont en jeu** (README racine, guide § 15) : le **cœur caché** de chaque monde, la **carte
+bonus**, le **mode duo** avec le lapin (images faites, guide § 8.5), la **manette**, l'**audit des planches** (tous les dessins
 générés doivent servir en jeu).
 
 Plus ancien, pas encore fait : pentes, accrochage, plaques de pression (O12, la caisse pourra s'y poser), boutique,

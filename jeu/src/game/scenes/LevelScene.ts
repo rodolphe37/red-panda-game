@@ -19,6 +19,7 @@ import { SecretRoom, visibleBox } from './SecretRoom';
 import { lotusPerLevel, markPowerFound, markPowerHintSeen, powerFound, powerHintSeen, powerOn } from '../save';
 import type { PowerId } from '../save';
 import { eff, tuning } from '../tuning';
+import { HARD_SOOTHE, HARD_SPEED, isHard, POWER_USES } from '../difficulty';
 import { acceptAssist, clearStuck, declineAssist, endTempAssist, lotusLost, shouldOfferAssist, tempAssistLevel } from '../assist';
 import { readScreenProblem } from '../../ui/rotate';
 import { ensureAnims } from './anims';
@@ -684,6 +685,8 @@ const FOE_SHEET: Partial<Record<Enemy['kind'], string>> = { puppet: 'poupon', ec
 const isHintedFoe = (k: string): k is CaveFoe => (HINTED_FOES as readonly string[]).includes(k);
 /** L'espèce d'un ennemi : son nom dans le carnet, la sauvegarde et les consignes. */
 const foeId = (e: Enemy) => e.species ?? e.kind;
+/** Difficile : le plus gros ennemi de chaque monde, dont le coup retire deux pétales (bestiaire, `game/bestiary.ts`). */
+const HEAVY_FOES = new Set(['hog', 'crab', 'puppet', 'kite', 'turtle', 'scorpion', 'snowball', 'puffer', 'ant', 'statue']);
 /** Clé d'une planche ou d'une animation de l'ennemi : `crab_move`, ou `whirl_move` pour le tourbillon de coton. */
 const fk = (e: Enemy, part: string) => (e.species ?? FOE_SHEET[e.kind] ?? e.kind) + '_' + part;
 const STEPS = ['step1', 'step2', 'step3'] as const;
@@ -975,6 +978,14 @@ export class LevelScene extends Phaser.Scene {
   private checkpoints: Checkpoint[] = [];
   private flowers: Flower[] = [];
   private enemies: Enemy[] = [];
+  /** Mode Difficile (`difficulty.ts`), lu au départ du niveau : ennemis plus rapides, coups des gros ennemis doublés. */
+  private hard = false;
+  private foeSpeed = 1;
+  private heavyHit = false;
+  /** Difficile : utilisations restantes de chaque objet à pouvoir dans ce niveau, effets en cours, pouvoirs épuisés à dire. */
+  private uses = new Map<PowerId, number>();
+  private powerHeld = new Set<PowerId>();
+  private usedUp: PowerId[] = [];
   private stepDist = 30;
   private stepCount = 0;
   private chain = 0;
@@ -1138,6 +1149,8 @@ export class LevelScene extends Phaser.Scene {
     this.world = new World(this.level);
     this.room = null; this.bellGap = 0;
     this.parallax = []; this.duskGlow = null; this.fireflies = []; this.fragments = []; this.checkpoints = []; this.pulled.clear(); this.openAir = null; this.powerItems = []; this.hintQueue = [];
+    this.hard = isHard() && !isTraining(this.levelId); this.foeSpeed = this.hard ? HARD_SPEED : 1; this.heavyHit = false;
+    this.uses.clear(); this.powerHeld.clear(); this.usedUp = [];
     this.flowers = []; this.enemies = []; this.blocks = []; this.grassUnder.clear(); this.exit = null;
     this.gusts = []; this.socles = []; this.glooms = []; this.gustBraced = 0; this.slipFrames = 0; this.auroraRide = 0; this.chests = []; this.movers = []; this.spinners = []; this.linkUses = 0; this.fragiles = []; this.lumis = []; this.echoes = []; this.prisms = []; this.crushers = []; this.relays = []; this.crushPassed.clear(); this.foesPassed.clear(); this.bridges = []; this.prismWakes = 0; this.slabs = []; this.tilts = []; this.weather = null; this.seenFoes = new Set(getSave().seen); this.vines = []; this.crates = []; this.winds = []; this.seals = []; this.levers = []; this.doors = [];
     this.hasJumped = false; this.glideTime = 0;
@@ -1172,8 +1185,8 @@ export class LevelScene extends Phaser.Scene {
     this.respawnPoint = { ...this.level.spawn };
     this.player.placeAt(this.level.spawn.x, this.level.spawn.y);
     this.prev = { x: this.player.x, y: this.player.y };
-    syncPerks(this.player.perks, powerOn);
-    this.player.shield = powerOn('lotus');
+    syncPerks(this.player.perks, this.pw);
+    this.player.shield = this.pw('lotus');
     if (this.level.room && !this.level.room.closed) this.room = new SecretRoom(this.roomHost(), this.level.room);
 
     this.lanternGlow = this.add.image(0, 0, 'glow').setBlendMode(Phaser.BlendModes.ADD).setDepth(Z.glow).setAlpha(0);
@@ -1211,12 +1224,15 @@ export class LevelScene extends Phaser.Scene {
     if (this.level.boss) {
       const kind = this.level.boss.kind ?? 'sylvandre';
       const name = kind === 'prismal' ? 'Prismal' : kind === 'brindacier' ? 'Brindacier' : kind === 'nimbelis' ? 'Nimbélis' : kind === 'royalcrab' ? 'Crabe-géode royal' : kind === 'roncemere' ? 'Roncemère' : kind === 'poupon' ? 'Grand Poupon-poulie' : kind === 'medusaqueen' ? 'Grande méduse de nuage' : kind === 'selunacre' ? 'Sélunacre' : kind === 'giantfrog' ? 'Grenouille de nacre géante' : kind === 'dunaroc' ? 'Dunaroc' : kind === 'scarab' ? 'Scarabée roule-dune' : kind === 'givrelune' ? 'Givrelune' : kind === 'coralene' ? 'Corallène' : kind === 'ibex' ? 'Bouquetin de glace' : kind === 'hermitcrab' ? 'Crabe-ermite géant' : kind === 'braseole' ? 'Braséole' : kind === 'golem' ? 'Golem de lave froide' : kind === 'lumaelle' ? 'Lumaëlle' : kind === 'woodecho' ? 'Écho des bois' : 'Sylvandre';
+      const halves = new Set<unknown>();
       const host = {
         fx: (key: string, x: number, y: number, scale?: number) => { this.fx(key, x, y, scale); },
         sparks: (x: number, y: number, n: number) => this.sparks.explode(n, x * RS, y * RS),
         puff: (x: number, y: number, n: number) => this.puff(x, y, n),
-        onProgress: (lit: number, total: number) => hud.set({ boss: { name, lit, total } }),
+        // Difficile : deux apaisements pour chacun ; la jauge compte les demis.
+        onProgress: (lit: number, total: number) => hud.set({ boss: { name, lit: this.hard ? lit * HARD_SOOTHE : lit, total: this.hard ? total * HARD_SOOTHE : total } }),
         onAppeased: () => this.win(),
+        halfSoothe: (key: unknown) => { if (!this.hard || halves.has(key)) return false; halves.add(key); return true; },
       };
       this.fight = kind === 'royalcrab' ? new RoyalCrabFight(this, this.level, this.player, host)
         : kind === 'roncemere' ? new RoncemereFight(this, this.level, this.player, host)
@@ -2276,6 +2292,8 @@ export class LevelScene extends Phaser.Scene {
             release: (col: number, r0: number, r1: number) => {
               this.after(0.3, () => { for (let r = r0; r <= r1; r++) if (this.world.code(col, r) === DOOR) this.world.setCode(col, r, EMPTY); });
             },
+            // Difficile : deux apaisements, comme les gardiens des arènes.
+            soothes: this.hard ? HARD_SOOTHE : 1,
           };
           this.wardens.push(new Warden(this, def, host, Z.enemy));
           break;
@@ -2422,9 +2440,13 @@ export class LevelScene extends Phaser.Scene {
     if (this.room?.step(dt)) return;
     this.stepPlatforms(dt);
     // Interrupteurs de l'inventaire (réglages ouverts pendant la pause) : pris en compte au pas suivant.
-    syncPerks(p.perks, powerOn);
-    if (!powerOn('lotus')) p.shield = false;
+    syncPerks(p.perks, this.pw);
+    if (!this.pw('lotus')) p.shield = false;
     p.step(dt);
+    // Difficile : une plongée en plané, une roulade, une glissade sur la glace comptent chacune pour une utilisation.
+    this.hold('feather', p.gliding && p.perks.feather);
+    this.hold('goggles', p.state === 'roll' && p.perks.goggles);
+    this.hold('mittens', p.slipping && p.perks.mittens);
     this.stepBubble(dt);
     this.stepCrates(dt);
     this.stepDrops(dt);
@@ -2436,22 +2458,24 @@ export class LevelScene extends Phaser.Scene {
       switch (ev.type) {
         case 'jump': this.puff(p.centerX, p.bottom, 5); sfx('jump'); if (p.perks.scarf) this.powerHint('scarf'); break;
         case 'airjump':
+          this.spend('scarf');
           // Foulard des nuées : une bouffée de poussière sous les pieds.
           this.puff(p.centerX, p.bottom, 12);
           sfx('jump', { rate: 1.18 });
           break;
         case 'shield':
+          this.spend('lotus');
           // Le voile éclate à la place d'un pétale : ce n'est pas un dégât.
           this.sparks.explode(16, p.centerX * RS, (p.bottom - VEIL_LIFT) * RS);
           if (this.veil) this.tweens.add({ targets: this.veil, scale: 1.5, alpha: 0, duration: 280, ease: 'Quad.easeOut' });
           sfx('bounce', { rate: 1.3 });
           break;
         case 'spring': this.puff(p.centerX, p.bottom, 10); break;
-        case 'boost': this.powerHint('spring'); break;
+        case 'boost': this.spend('spring'); this.powerHint('spring'); break;
         case 'land':
           if (ev.speed > 260) { this.puff(p.centerX, p.bottom, 8); sfx('land_heavy'); }
           else if (ev.speed > 90) sfx('land');
-          if (ev.speed > HAMMER_FALL && powerOn('hammer')) this.hammerLand();
+          if (ev.speed > HAMMER_FALL && this.pw('hammer')) this.hammerLand();
           break;
         case 'roll': sfx('roll'); break;
         case 'pump': this.puff(p.centerX - Math.sign(p.vx) * 12, p.bottom, 4); sfx('roll', { rate: 1.25, vol: 0.55 }); break;
@@ -2472,7 +2496,7 @@ export class LevelScene extends Phaser.Scene {
       if (this.stepDist >= 44) { this.stepDist = 0; sfx(STEPS[this.stepCount++ % 3], { rate: 0.92 + Math.random() * 0.16 }); }
     } else this.stepDist = 30;
     this.chainTimer -= dt;
-    if (this.pendingRespawn > 0 || this.finished) { this.stepEnemies(dt); this.fight?.step(dt); for (const w of this.wardens) w.step(dt); return; }
+    if (this.pendingRespawn > 0 || this.finished) { this.stepEnemies(dt * this.foeSpeed); this.fight?.step(dt); for (const w of this.wardens) w.step(dt); return; }
 
     // Eau : y tomber renvoie à la dernière balise, comme une chute.
     for (const w of this.waters) {
@@ -2496,19 +2520,22 @@ export class LevelScene extends Phaser.Scene {
 
     // Collectes. Bocal à lucioles : celles qui sont à portée et à l'air libre volent vers le panda (jamais celles d'une
     // cache encore fermée par un bloc fissuré ou un passage secret : on l'ouvre d'abord).
-    if (powerOn('jar')) {
+    let pulling = false;
+    if (this.pw('jar')) {
       const cx = p.centerX, cy = p.y + p.h / 2;
       for (const f of this.fireflies) {
         if (f.taken) continue;
         const d = Math.hypot(f.def.x - cx, f.def.y - cy);
         if (!this.pulled.has(f) && (d > JAR_RADIUS || this.insideBlock(f.def) || !this.inOpenAir(f.def))) continue;
         this.pulled.add(f);
+        pulling = true;
         this.powerHint('jar');
         const step = Math.min(d, JAR_SPEED * dt);
         if (d > 0.01) { f.def.x += ((cx - f.def.x) / d) * step; f.def.y += ((cy - f.def.y) / d) * step; }
         f.baseY = f.def.y;
       }
     }
+    this.hold('jar', pulling);
     for (const it of this.powerItems) {
       if (it.taken || this.insideBlock(it.def) || !overlaps(p.x, p.y, p.w, p.h, it.def.x - 20, it.def.y - 22, 40, 44)) continue;
       it.taken = true;
@@ -2551,7 +2578,7 @@ export class LevelScene extends Phaser.Scene {
       if (c.lit || Math.abs(p.centerX - c.def.x) > 26 || Math.abs(p.bottom - c.def.y) > 70) continue;
       c.lit = true;
       sfx('checkpoint');
-      if (powerOn('lotus')) p.shield = true;
+      if (this.pw('lotus')) p.shield = true;
       this.respawnPoint = { x: c.def.x - 20, y: c.def.y };
       const cp = c.sprite.texture.key;
       c.sprite.play(cp + '_light').chain(cp + '_lit');
@@ -2575,7 +2602,7 @@ export class LevelScene extends Phaser.Scene {
 
     this.stepGusts(dt);
     this.stepSocles(dt);
-    this.stepEnemies(dt);
+    this.stepEnemies(dt * this.foeSpeed);
     this.fight?.step(dt);
     for (const w of this.wardens) w.step(dt);
 
@@ -3043,7 +3070,7 @@ export class LevelScene extends Phaser.Scene {
         if (p.platform === f.plat && p.onGround) {
           f.state = 'shake'; f.timer = this.fragArt(f.def)?.shake ?? 0.45; f.sprite.setFrame(1); sfx('crack');
           // Sablier chantant : le sable qui s'écoule (dunes) porte plus longtemps.
-          if (this.fragArt(f.def)?.sheet === 'du_drain' && powerOn('hourglass')) { f.timer *= HOURGLASS_TIME; this.powerHint('hourglass'); }
+          if (this.fragArt(f.def)?.sheet === 'du_drain' && this.pw('hourglass')) { f.timer *= HOURGLASS_TIME; this.spend('hourglass'); this.powerHint('hourglass'); }
         }
       } else if (f.state === 'shake') {
         f.timer -= dt;
@@ -4171,7 +4198,11 @@ export class LevelScene extends Phaser.Scene {
       }
       if (e.mode !== 'shelter' && overlaps(p.x, p.y, p.w, p.h, e.x - half, e.def.y - e.hop - half * 2 - 2, half * 2, half * 2)) {
         if (p.state === 'roll' && Math.abs(p.vx) >= tuning.rollShelterSpeed) this.shelter(e);
-        else p.hurt(e.x);
+        else {
+          // Difficile : les plus gros ennemis de chaque monde retirent deux pétales (pas à travers le voile de la lanterne-lotus).
+          const shielded = p.shield;
+          if (p.hurt(e.x) && !shielded && this.hard && HEAVY_FOES.has(foeId(e))) this.heavyHit = true;
+        }
       }
     }
     // Pointes : un contact blesse, sans jamais tuer d'un coup (même règle que les ennemis).
@@ -4229,8 +4260,8 @@ export class LevelScene extends Phaser.Scene {
   /** Bulle d'air (lagune, à partir de W08-04) : la lanterne enferme le panda dans une bulle qui flotte sur l'eau. */
   private startBubble() {
     const p = this.player;
-    this.bubbleT = (tuning.assisted ? BUBBLE_TIME * 1.5 : BUBBLE_TIME) * (powerOn('conch') ? CONCH_TIME : 1);
-    if (powerOn('conch')) this.powerHint('conch');
+    this.bubbleT = (tuning.assisted ? BUBBLE_TIME * 1.5 : BUBBLE_TIME) * (this.pw('conch') ? CONCH_TIME : 1);
+    if (this.pw('conch')) { this.spend('conch'); this.powerHint('conch'); }
     this.bubbleFloat = 0;
     for (const f of this.floats) f.off = false;
     this.fx('fx_airform', p.centerX, p.bottom - VEIL_LIFT, 0.62, { depth: Z.fx });
@@ -4296,6 +4327,7 @@ export class LevelScene extends Phaser.Scene {
   /** Rafales : leur cycle, la poussée sur le panda, les traits de vent. */
   private stepGusts(dt: number) {
     const p = this.player;
+    let gusted = false;
     for (const g of this.gusts) {
       const near = Math.abs(g.def.x - p.centerX) < 600;
       g.timer -= dt;
@@ -4363,8 +4395,9 @@ export class LevelScene extends Phaser.Scene {
       // Accroupi au sol, le panda résiste ; debout ou en l'air, le vent le repousse.
       const braced = p.onGround && p.low;
       if (inside && !braced && !this.finished && this.pendingRespawn <= 0) {
-        p.carry(g.dir * GUST_PUSH * (powerOn('vane') ? VANE_PUSH : 1) * dt, 0);
-        if (powerOn('vane')) this.powerHint('vane');
+        p.carry(g.dir * GUST_PUSH * (this.pw('vane') ? VANE_PUSH : 1) * dt, 0);
+        gusted = true;
+        if (this.pw('vane')) this.powerHint('vane');
       }
       if (inside && braced) this.gustBraced += dt;
       g.fx -= dt;
@@ -4378,6 +4411,7 @@ export class LevelScene extends Phaser.Scene {
         this.tweens.add({ targets: line, x: line.x + g.dir * (x1 - x0) * 0.7 * RS, alpha: 0, duration: 520, ease: 'Sine.easeOut', onComplete: () => line.destroy() });
       }
     }
+    this.hold('vane', gusted);
   }
 
   /** Courants d'aurore éveillés : ils s'essoufflent (clignent la dernière seconde) puis se rendorment. */
@@ -4533,8 +4567,8 @@ export class LevelScene extends Phaser.Scene {
   // ───────────────────────── Événements ─────────────────────────
 
   private lanternPulse() {
-    const p = this.player, r = tuning.lanternRadius * (powerOn('pocketprism') ? PRISM_REACH : 1);
-    if (powerOn('pocketprism')) this.powerHint('pocketprism');
+    const p = this.player, r = tuning.lanternRadius * (this.pw('pocketprism') ? PRISM_REACH : 1);
+    if (this.pw('pocketprism')) { this.spend('pocketprism'); this.powerHint('pocketprism'); }
     const cx = p.centerX, cy = p.y + p.h / 2;
     // Onde visible : un anneau qui s'élargit jusqu'au rayon réel.
     sfx('lantern');
@@ -4602,13 +4636,15 @@ export class LevelScene extends Phaser.Scene {
       l.timer = tuning.assisted ? 9 : 6;
     }
     // Dalles : la feuille s'allume quelques secondes. Sceaux libres : ils s'éveillent et ouvrent leur herse.
+    let pearled = false;
     for (const sl of this.slabs) {
       if (sl.done || Math.hypot(sl.def.x - cx, sl.def.y - 18 - cy) > r + 30) continue;
       if (!sl.lit) { sl.lit = true; sfx('lumi'); this.sparks.explode(8, sl.def.x * RS, (sl.def.y - 20) * RS); }
-      sl.timer = (tuning.assisted ? SLAB_TIME * 1.5 : SLAB_TIME) * (powerOn('pearl') ? PEARL_TIME : 1);
-      if (powerOn('pearl')) this.powerHint('pearl');
+      sl.timer = (tuning.assisted ? SLAB_TIME * 1.5 : SLAB_TIME) * (this.pw('pearl') ? PEARL_TIME : 1);
+      if (this.pw('pearl')) { pearled = true; this.powerHint('pearl'); }
       sl.sprite.setFrame(1); sl.glow.setAlpha(0.55);
     }
+    if (pearled) this.spend('pearl');
     // Écho des dunes : les dalles de sable chantant à portée se lèvent (et restent levées un peu plus longtemps si elles
     // l'étaient déjà).
     if (echo) {
@@ -4699,7 +4735,7 @@ export class LevelScene extends Phaser.Scene {
    */
   private stepBell(dt: number) {
     this.bellGap -= dt;
-    if (this.bellGap > 0 || !powerOn('bell')) return;
+    if (this.bellGap > 0 || !this.pw('bell')) return;
     const p = this.player, cx = p.centerX, cy = p.y + p.h / 2;
     const near = (x: number, y: number) => Math.hypot(x - cx, y - cy) < BELL_NEAR;
     const room = this.level.room;
@@ -4708,6 +4744,7 @@ export class LevelScene extends Phaser.Scene {
       || (!!room && !room.closed && this.world.code(room.col, room.row) === SECRET && near((room.col + 0.5) * TILE, (room.row + 0.5) * TILE));
     if (!hidden) return;
     this.bellGap = BELL_GAP;
+    this.spend('bell');
     sfx('firefly', { rate: 1.7, vol: 0.8 });
     this.sparks.explode(6, cx * RS, (p.y - 8) * RS);
     this.powerHint('bell');
@@ -4723,6 +4760,7 @@ export class LevelScene extends Phaser.Scene {
       broke = true;
     }
     if (!broke) return;
+    this.spend('hammer');
     sfx('crack');
     this.cameras.main.shake(90, 0.003);
     this.powerHint('hammer');
@@ -4762,7 +4800,8 @@ export class LevelScene extends Phaser.Scene {
   }
 
   private onHurt() {
-    this.vigour--;
+    this.vigour -= this.heavyHit ? 2 : 1;
+    this.heavyHit = false;
     this.hurts++;
     sfx('hurt');
     this.cameras.main.shake(140, 0.004);
@@ -4815,7 +4854,7 @@ export class LevelScene extends Phaser.Scene {
     this.popBubble(true);
     this.player.respawnAt(this.respawnPoint.x, this.respawnPoint.y);
     this.player.glideCharges = this.info.glides ?? Infinity; // les planés sont rendus à chaque réapparition
-    this.player.shield = powerOn('lotus'); // la balise rallume le voile de la lanterne-lotus
+    this.player.shield = this.pw('lotus'); // la balise rallume le voile de la lanterne-lotus
     this.prev = { x: this.player.x, y: this.player.y };
     this.pandaSprite.play('panda_respawn');
     sfx('respawn');
@@ -5108,9 +5147,28 @@ export class LevelScene extends Phaser.Scene {
     if (tuning.showHitboxes) this.drawDebug();
   }
 
+  /** Pouvoir allumé, et en Difficile pas encore usé dans ce niveau (ou en cours d'utilisation : un plané commencé finit). */
+  private pw = (id: PowerId) => powerOn(id) && (!this.hard || this.powerHeld.has(id) || (this.uses.get(id) ?? POWER_USES) > 0);
+
+  /** Difficile : une utilisation de plus ; la dernière dite au joueur. */
+  private spend(id: PowerId) {
+    if (!this.hard || !powerOn(id)) return;
+    const left = Math.max(0, (this.uses.get(id) ?? POWER_USES) - 1);
+    this.uses.set(id, left);
+    if (left === 0) this.usedUp.push(id);
+  }
+
+  /** Effet qui dure (plané, roulade, glissade, rafale, aiguille, lucioles attirées) : une utilisation à chaque début. */
+  private hold(id: PowerId, active: boolean) {
+    if (!active) { this.powerHeld.delete(id); return; }
+    if (this.powerHeld.has(id) || !this.pw(id)) return;
+    this.spend(id);
+    this.powerHeld.add(id);
+  }
+
   /** Le pouvoir agit pour la première fois : sa phrase d'explication sera montrée dès que la bande des messages est libre. */
   private powerHint(id: PowerId) {
-    if (!powerOn(id) || powerHintSeen(id) || this.hintQueue.includes(id)) return;
+    if (!this.pw(id) || powerHintSeen(id) || this.hintQueue.includes(id)) return;
     this.hintQueue.push(id);
   }
 
@@ -5124,6 +5182,10 @@ export class LevelScene extends Phaser.Scene {
       const id = this.hintQueue.shift()!;
       markPowerHintSeen(id);
       hud.set({ notice: POWER[id].hint });
+    }
+    else if (this.usedUp.length && !hud.get().notice && !this.finished) {
+      const id = this.usedUp.shift()!;
+      hud.set({ notice: `${POWER[id].name} : plus d’effet jusqu’à la fin du niveau` });
     }
     if (this.bubbleFx?.visible) {
       // Bulle d'air : elle suit le panda et palpite ; elle clignote sa dernière seconde.
@@ -5143,13 +5205,16 @@ export class LevelScene extends Phaser.Scene {
     // montré le chemin par où l'on est venu (0.83.2).
     let target: { x: number; y: number } | null = null, best = Infinity;
     const room = this.room?.inside ? this.level.room : null;
-    if (powerOn('compass') && room) { target = { x: room.arch, y: room.floorY - 40 }; best = Math.hypot(room.arch - px, room.floorY - 40 - cy); }
-    else if (powerOn('compass') && !this.finished && !this.info.guardian) {
+    if (this.pw('compass') && room) { target = { x: room.arch, y: room.floorY - 40 }; best = Math.hypot(room.arch - px, room.floorY - 40 - cy); }
+    else if (this.pw('compass') && !this.finished && !this.info.guardian) {
       const consider = (x: number, y: number) => { const d = Math.hypot(x - px, y - cy); if (d < best) { best = d; target = { x, y }; } };
       for (const f of this.fragments) if (!f.taken) consider(f.def.x, f.def.y);
       for (const c of this.chests) if (c.def.reward === 'fragment' && c.state === 'closed') consider(c.def.x, c.def.y - 30);
     }
-    if (!target || best < 70) { needle.setVisible(false); return; }
+    if (!target || best < 70) { needle.setVisible(false); this.hold('compass', false); return; }
+    // Difficile : chaque fois que l'aiguille paraît compte pour une utilisation.
+    this.hold('compass', true);
+    if (!this.pw('compass')) { needle.setVisible(false); return; }
     this.powerHint('compass');
     const { x: tx, y: ty } = target as { x: number; y: number };
     const a = Math.atan2(ty - cy, tx - px), r = (VEIL_R + 8) * RS;

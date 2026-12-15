@@ -6,6 +6,8 @@ import { Distinctions, Sprite } from './Sprite';
 import { formatTime, uiUrl } from './util';
 import { levelInfo } from '../game/level';
 import { GUARDIANS, MINI_GUARDIANS } from '../game/guardians';
+import { gameFinished, markModeUpOffered, modeUpOffered } from '../game/save';
+import { mode, MODES, setMode, type Mode } from '../game/difficulty';
 
 const capital = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 
@@ -68,6 +70,7 @@ export function Overlays() {
               Le mode assisté est repassé en normal. Pour le garder ou le retrouver : Réglages → Jeu → Difficulté.
             </p>
           )}
+          <ModeUp />
           {results.next
             ? <button className="primary" autoFocus onClick={() => commands.send('next')}>Niveau suivant</button>
             : <button className="primary" autoFocus onClick={() => commands.send('map')}>Retour à la carte</button>}
@@ -139,6 +142,30 @@ export function Overlays() {
     );
   }
   return null;
+}
+
+/**
+ * Jeu fini (les 200 niveaux) en Facile ou en Normal : une fois par mode, l'écran de fin propose le mode au-dessus. Le
+ * joueur peut aussi changer de mode à tout moment dans Réglages → Jeu.
+ */
+function ModeUp() {
+  const [from] = useState<Mode>(() => mode());
+  const [offer] = useState(() => from !== 'hard' && gameFinished() && !modeUpOffered(from));
+  const [taken, setTaken] = useState(false);
+  useEffect(() => { if (offer && from !== 'hard') markModeUpOffered(from); }, [offer, from]);
+  if (!offer || from === 'hard') return null;
+  const up: Mode = from === 'easy' ? 'normal' : 'hard';
+  const name = MODES.find(m => m.id === up)!.name;
+  if (taken) return <p className="set-text mode-up">Mode {name} choisi : il vaut dès le prochain niveau lancé.</p>;
+  return (
+    <div className="mode-up">
+      <p className="set-text">
+        Tu as fini tout le jeu, bravo ! Envie d’un nouveau défi ? Le mode {name} t’attend. Tu pourras changer de mode à tout
+        moment : Réglages → Jeu.
+      </p>
+      <button onClick={() => { setMode(up); setTaken(true); }}>Passer en mode {name}</button>
+    </div>
+  );
 }
 
 /**

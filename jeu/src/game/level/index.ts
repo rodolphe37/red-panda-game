@@ -1,6 +1,8 @@
 // Registre des niveaux jouables. L'ordre est celui du déblocage.
+import { HARD_GAP, isHard } from '../difficulty';
 import { addRoom, ROOM_SITES } from './secretRoom';
 import { addFoes } from './foes';
+import { doubleRoute } from './hard';
 import type { Pack } from '../assets';
 import type { LevelData } from './types';
 import { EACH_GAP, MIN_GAP, spaceCheckpoints } from './checkpoints';
@@ -505,8 +507,13 @@ const CHAIN: LevelInfo[] = [
 // Puis la pièce secrète du monde, dans le niveau qui en a l'entrée (`secretRoom.ts`) : ses images (lot `room`) en plus ;
 // enfin, dans les mondes 4 à 9, des ennemis en plus sur les sols calmes (`foes.ts`).
 export const LEVELS: LevelInfo[] = CHAIN.map(l => ({ ...l, ...(ROOM_SITES[l.id] ? { packs: [...(l.packs ?? []), 'room' as const] } : {}), build: () => {
-  const lv = spaceCheckpoints(l.build(), l.everyChallenge ? EACH_GAP : MIN_GAP);
-  return addFoes(addRoom(clearHouses(l.world === 3 && !l.guardian ? placeLice(lv) : lv)));
+  // Mode Difficile (`difficulty.ts`) : balises deux fois plus espacées, un tiers d'ennemis en plus.
+  // Difficile (`game/difficulty.ts`) : parcours deux fois plus long (`level/hard.ts`), deux fois moins de balises.
+  const hard = isHard() && !l.guardian;
+  const base = l.build();
+  const long = hard && !base.boss ? doubleRoute(base, l.world) : { lv: base, col: (c: number) => c };
+  const lv = spaceCheckpoints(long.lv, (l.everyChallenge ? EACH_GAP : MIN_GAP) * (hard ? HARD_GAP : 1));
+  return addFoes(addRoom(clearHouses(l.world === 3 && !l.guardian ? placeLice(lv) : lv), long.col), hard);
 } }));
 
 /** Les mondes, dans l'ordre. `map` : image de la carte (C06 à C11, puis C13 à C16). */

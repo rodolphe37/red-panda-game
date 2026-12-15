@@ -50,10 +50,11 @@ function floorRow(lv: LevelData, col: number): number {
  * Ajoute la pièce au niveau : bloc secret dans le sol, passage d'une case en dessous (son fond est plein : au village, sous
  * le plancher, c'est un sol invisible que le panda n'atteint pas, la transition part avant) ; la pièce à droite du niveau ; la visite dans le parcours du robot (détour facultatif).
  */
-export function addRoom(lv: LevelData): LevelData {
+export function addRoom(lv: LevelData, mapCol = (c: number) => c): LevelData {
   const site = ROOM_SITES[lv.id];
   if (!site) return lv;
-  const { col } = site;
+  // Difficile : le parcours doublé (`level/hard.ts`) a déplacé la colonne écrite pour le niveau d'origine.
+  const col = mapCol(site.col);
   const row = floorRow(lv, col);
   if (row < 0) throw new Error(`pièce secrète : pas de sol dans la colonne ${col}`);
   const cut = lv.cols, col0 = cut + ROOM_GAP, cols = col0 + ROOM_COLS, rows = lv.rows;

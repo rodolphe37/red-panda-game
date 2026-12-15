@@ -402,14 +402,16 @@ export class NimbelisFight {
     if (this.state !== 'recover') return;
     const cur = this.currents.find(k => !k.still && Math.hypot(k.def.x - cx, k.def.y - cy) <= r + 34);
     if (!cur) return;
-    cur.still = true;
-    cur.calm.setVisible(true).play('fx_aurora');
+    // Difficile : deux ondes pour chacun ; la première le laisse à demi éveillé (`halfSoothe`, `difficulty.ts`).
+    const half = this.host.halfSoothe(cur);
+    if (!half) cur.still = true;
+    if (!half) cur.calm.setVisible(true).play('fx_aurora');
     sfx('lumi', { rate: 0.8 + 0.12 * this.phase });
     sfx('appease', { rate: 1.4, vol: 0.5 });
-    this.phase++;
+    if (!half) this.phase++;
     this.host.sparks(cur.def.x, cur.def.y, 22);
     this.host.fx('fx_calm', this.x, this.y, 1.4);
-    this.host.onProgress(this.phase, this.currents.length);
+    this.host.onProgress(this.phase + (half ? 0.5 : 0), this.currents.length);
     this.go('hit');
   }
 

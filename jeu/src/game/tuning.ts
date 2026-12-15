@@ -40,6 +40,8 @@ export const DEFAULT_TUNING = {
   glideUnlocked: true,
   showHitboxes: false,
   assisted: false,
+  // Mode Difficile (`difficulty.ts`, 0.88.0) ; Facile est `assisted`.
+  hard: false,
 };
 
 export type Tuning = typeof DEFAULT_TUNING;
@@ -78,10 +80,10 @@ export function saveTuning() {
   localStorage.setItem(STORAGE_KEY, JSON.stringify(diff));
 }
 
-/** Remet la physique d'origine ; le mode assisté, choix du joueur dans Réglages → Jeu, reste tel quel. */
+/** Remet la physique d'origine ; le mode de difficulté, choix du joueur dans Réglages → Jeu, reste tel quel. */
 export function resetTuning() {
-  const assisted = tuning.assisted;
-  Object.assign(tuning, DEFAULT_TUNING, { assisted });
+  const { assisted, hard } = tuning;
+  Object.assign(tuning, DEFAULT_TUNING, { assisted, hard });
   localStorage.removeItem(STORAGE_KEY);
 }
 
