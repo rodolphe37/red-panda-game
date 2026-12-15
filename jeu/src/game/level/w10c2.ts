@@ -1,11 +1,11 @@
 // Monde 10, chapitre 2 : le sanctuaire des lanternes perdues, la nuit (W10-11 à W10-19). Chaque niveau est assemblé à la
 // main à partir des tronçons du sanctuaire (`chunks/sanctuary.ts`) : une balise entre deux épreuves, chaque nouveauté
-// d'abord seule, puis mêlée à ce que le chapitre 1 a appris (la mémoire des lanternes est acquise depuis W10-03). Les
-// habitants des autres contrées reviennent encore en souvenir. W10-20 (l'Écho des bois, `w10-20.ts`) est l'arène du
+// d'abord seule, puis mêlée à ce que le chapitre 1 a appris (la mémoire des lanternes est acquise depuis W10-03). Seuls
+// les habitants du sanctuaire y vivent (0.86.6 : W10-16 rappelait ceux des autres contrées). W10-20 (l'Écho des bois, `w10-20.ts`) est l'arène du
 // mini-gardien.
 //
 //   W10-11 miroir errant · W10-12 lueur égarée · W10-13 pendules, miroirs · W10-14 ponts de lumière, lueurs
-//   W10-15 dalles de mémoire, dalles qui s'effondrent · W10-16 lanternes ancestrales, portes rondes, échos
+//   W10-15 dalles de mémoire, dalles qui s'effondrent · W10-16 lanternes ancestrales, portes rondes
 //   W10-17 tout le bestiaire du sanctuaire · W10-18 et W10-19 : tout, de plus en plus serré
 //
 // Une douzaine d'habitants au moins par niveau. Chaque niveau a sa galerie sous les dalles et sa cachette du rideau ;
@@ -16,9 +16,6 @@ import {
   lueurs, lumieres, miroirPendule, miroirs, miroirSouvenirs, papillonEffondrees, papillons, penduleVoile, pendules, pics,
   ponts, portes, souvenance, souvenirs, statuettePont, statuettes, statuetteSouvenirs, voileAncestrales, voiles,
 } from './chunks/sanctuary';
-import { corbeaux, herissons } from './chunks/forest';
-import { ombres, taupes } from './chunks/caves';
-import { araignees, ecureuils } from './chunks/village';
 import { level } from './w10';
 
 const SANCTUARY = 'sanctuary' as const;
@@ -58,10 +55,10 @@ export const buildW1015 = () => assemble('w10-15', 'Les dalles oubliées', 41015
   [effondrees, { frag: true }], [lanternes, { n: 2 }], [souvenirs, { foe: 'lantern' }], [voiles, { n: 2 }],
 ]), 'dusk', SANCTUARY);
 
-/** W10-16 « Les échos de la nuit » : les lanternes ancestrales, les portes rondes, et les habitants des contrées. */
-export const buildW1016 = () => assemble('w10-16', 'Les échos de la nuit', 41016, level([
-  [ancestrales, { frag: true }], [herissons, { n: 2 }], [taupes, { n: 2 }], [voileAncestrales], [ecureuils, { n: 2 }],
-  [cachette], [portes], [corbeaux, { n: 2 }], [ombres], [grotte, { plain: true }], [araignees],
+/** W10-16 « Les portes de la nuit » : les lanternes ancestrales, les portes rondes, et tout le peuple de la nuit. */
+export const buildW1016 = () => assemble('w10-16', 'Les portes de la nuit', 41016, level([
+  [ancestrales, { frag: true }], [statuettes, { n: 3 }], [lueurPics], [voileAncestrales], [miroirSouvenirs],
+  [cachette], [portes], [papillons, { n: 2 }], [lanternes, { n: 2 }], [grotte, { plain: true }], [miroirPendule],
   [portes, { frag: true }], [miroirs, { n: 2 }], [lueurs, { n: 2 }],
 ]), 'dusk', SANCTUARY);
 

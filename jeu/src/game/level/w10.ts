@@ -1,14 +1,14 @@
 // Monde 10, chapitre 1 : le sanctuaire des lanternes perdues (W10-01 à W10-09). Chaque niveau est assemblé à la main à
 // partir des tronçons du sanctuaire (`chunks/sanctuary.ts`) : une balise entre deux épreuves (espacées ensuite par
-// `checkpoints.ts`), chaque nouveauté d'abord seule, puis mêlée aux autres. Les trois niveaux des échos (W10-05 à
-// W10-07) rappellent les habitants de la forêt, des grottes et du village (`chunks/forest.ts`, `caves.ts`,
-// `village.ts`, dont les images sont toujours chargées), sur la pierre du sanctuaire. W10-10 (la rencontre de Lumaëlle,
+// `checkpoints.ts`), chaque nouveauté d'abord seule, puis mêlée aux autres. Seuls les habitants du sanctuaire y vivent
+// (0.86.6 : W10-05 à W10-07 rappelaient ceux de la forêt, des grottes et du village ; le joueur veut au monde 10 ses
+// propres ennemis, comme chaque monde). W10-10 (la rencontre de Lumaëlle,
 // `w10-10.ts`) est l'arène de la gardienne.
 //
 //   W10-01 lanterne errante, dalles, pics · W10-02 papillon de cendre, plateformes lumineuses
 //   W10-03 mémoire des lanternes (ponts de lumière) · W10-04 statuette éveillée, dalles de mémoire
-//   W10-05 échos de la forêt, voile d'oubli · W10-06 échos des grottes, pendules
-//   W10-07 échos du village, portes rondes, lanternes ancestrales · W10-08 dalles qui s'effondrent, tout le bestiaire
+//   W10-05 voile d'oubli · W10-06 pendules · W10-07 portes rondes, lanternes ancestrales
+//   W10-08 dalles qui s'effondrent, tout le bestiaire
 //   W10-09 : tout, une balise avant chaque épreuve
 //
 // Le sanctuaire est le plus peuplé des mondes : une douzaine d'habitants au moins par niveau, comme au village.
@@ -21,9 +21,6 @@ import {
   lanternesPics, lumieres, papillonEffondrees, papillonPics, papillons, penduleVoile, pendules, pics, ponts, portes,
   sortie, souvenance, souvenirs, statuettePont, statuettes, statuetteSouvenirs, voiles,
 } from './chunks/sanctuary';
-import { branchotins, corbeaux, escargots, garde as gardeForet, herissonButte, herissons, roncebulles } from './chunks/forest';
-import { eclats, limaceTaupe, ombres, taupes, toupies } from './chunks/caves';
-import { araignees, ecureuils, oiseaux, scarabees } from './chunks/village';
 import type { Chunk, Opts } from './chunks/kit';
 
 const SANCTUARY = 'sanctuary' as const;
@@ -64,25 +61,25 @@ export const buildW1004 = () => assemble('w10-04', 'La salle des souvenirs', 410
   [souvenirs, { foe: 'lantern' }], [papillonPics], [souvenance, { frag: true }], [statuettes, { n: 3 }],
 ]), undefined, SANCTUARY);
 
-/** W10-05 « Les échos de la forêt » : le voile d'oubli, et les habitants de la forêt revenus en souvenir. */
-export const buildW1005 = () => assemble('w10-05', 'Les échos de la forêt', 41005, level([
-  [voiles], [herissons, { n: 2 }], [bassins, { frag: true }], [corbeaux, { n: 2 }], [pics, { foe: 'shroud' }], [grotte],
-  [escargots], [branchotins, { n: 2 }], [ponts, { foe: 'shroud' }], [cachette, { plain: true }], [gardeForet],
-  [roncebulles], [herissonButte], [dalles, { frag: true, foe: 'shroud' }], [voiles, { n: 3 }],
+/** W10-05 « Le voile d'oubli » : le voile d'oubli, seul puis parmi les habitants du sanctuaire. */
+export const buildW1005 = () => assemble('w10-05', 'Le voile d\'oubli', 41005, level([
+  [voiles], [statuettes, { n: 2 }], [bassins, { frag: true }], [papillons, { n: 2 }], [pics, { foe: 'shroud' }], [grotte],
+  [lanternes], [statuettes, { n: 2 }], [ponts, { foe: 'shroud' }], [cachette, { plain: true }], [statuettePont],
+  [papillonPics], [lanterneDalle], [dalles, { frag: true, foe: 'shroud' }], [voiles, { n: 3 }],
 ]), undefined, SANCTUARY);
 
-/** W10-06 « Les échos des grottes » : les pendules, et les habitants des grottes revenus en souvenir. */
-export const buildW1006 = () => assemble('w10-06', 'Les échos des grottes', 41006, level([
-  [pendules], [taupes], [eclats], [ponts, { frag: true }], [ombres], [pendules, { n: 2, foe: 'statue' }], [cachette],
-  [toupies, { n: 2 }], [penduleVoile], [limaceTaupe], [grotte, { plain: true }], [statuettes, { n: 2 }],
-  [bassins, { frag: true, foe: 'shroud' }], [taupes, { n: 2 }],
+/** W10-06 « La salle des pendules » : les pendules, seuls puis gardés par les habitants du sanctuaire. */
+export const buildW1006 = () => assemble('w10-06', 'La salle des pendules', 41006, level([
+  [pendules], [statuettes], [papillons], [ponts, { frag: true }], [lanternes], [pendules, { n: 2, foe: 'statue' }], [cachette],
+  [voiles, { n: 2 }], [penduleVoile], [statuetteSouvenirs], [grotte, { plain: true }], [statuettes, { n: 2 }],
+  [bassins, { frag: true, foe: 'shroud' }], [lanternesPics],
 ]), undefined, SANCTUARY);
 
-/** W10-07 « Les échos du village » : les portes rondes, les lanternes ancestrales, et les habitants du village. */
-export const buildW1007 = () => assemble('w10-07', 'Les échos du village', 41007, level([
-  [portes, { frag: true }], [scarabees, { n: 2 }], [ecureuils], [ancestrales, { foe: 'shroud' }], [oiseaux, { n: 2 }],
-  [grotte], [araignees], [portes, { foe: 'statue' }], [ecureuils, { n: 2 }], [cachette, { plain: true }], [scarabees],
-  [ancestrales, { frag: true }], [voiles, { n: 2 }], [oiseaux],
+/** W10-07 « Les portes rondes » : les portes rondes, les lanternes ancestrales, et les habitants du sanctuaire. */
+export const buildW1007 = () => assemble('w10-07', 'Les portes rondes', 41007, level([
+  [portes, { frag: true }], [statuettes, { n: 2 }], [papillons], [ancestrales, { foe: 'shroud' }], [lanternes, { n: 2 }],
+  [grotte], [papillonPics], [portes, { foe: 'statue' }], [statuettePont], [cachette, { plain: true }], [lanternesPics],
+  [ancestrales, { frag: true }], [voiles, { n: 2 }], [papillons, { n: 2 }],
 ]), undefined, SANCTUARY);
 
 /** W10-08 « La galerie des contrées » : les dalles qui s'effondrent, et tout le bestiaire du sanctuaire. */
