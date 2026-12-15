@@ -319,6 +319,12 @@ function splice(lv: LevelData, col: number, parts: [Chunk, Opts][], seed: number
     for (let r = row - 6; r < row; r++) if (at(c, r) !== EMPTY) fail(`colonne ${c} encombrée à la ligne ${r}`);
   }
   for (const p of lv.platforms) if (p.x < X && p.x + p.w > X) fail('une plateforme passe par-dessus');
+  // Un saut (ou toute étape du parcours) qui part avant la coupure et retombe après : le passage s'ouvrirait sous lui, et ce
+  // qu'il franchit (des pointes posées pile sur la coupure) glisserait loin de lui (W02-12 en mode Difficile, 0.88.0).
+  for (const st of lv.plan ?? []) {
+    const far = Math.max(st.x, st.to ?? st.x, st.t ?? st.x, st.via ?? st.x);
+    if (st.x < X && far >= X) fail(`l'étape ${st.do} de ${Math.round(st.x)} à ${Math.round(far)} passe par la coupure`);
+  }
   for (const s of lv.shades) if (s.x < X && s.x + s.w > X) fail('une zone sombre passe par-dessus');
   // Un levier, un relais (ou la roue qui tourne avec) et ce qu'ils commandent restent du même côté : séparés, le levier
   // restait au début du niveau et sa plateforme 75 cases plus loin (W03-02 et W03-09, de la 0.58.0 à la 0.67.0).

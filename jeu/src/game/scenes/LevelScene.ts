@@ -665,6 +665,8 @@ type Enemy = {
   /** Éclatillon : hauteur du bond au-dessus du sol (u), et la même au pas précédent. Luciole d'ombre : hauteur de vol. */
   hop: number; prevHop: number;
   mode: 'move' | 'warn' | 'dash' | 'rest' | 'shelter'; timer: number; warned: boolean; cool: number;
+  /** Mode à l'image d'avant (avertissement allongé en mode Difficile, voir `stepEnemies`). */
+  lastMode?: Enemy['mode'];
   /** Taupe de géode : sortie du sol (elle ne blesse que dehors) ; distance faite sous le sol depuis le dernier nuage de poussière. */
   up?: boolean; trail?: number;
   /** Corbeau-brindilles : départ et point visé de son piqué ; `calm` : apaisé en vol, il se tassera une fois sur sa souche. */
@@ -2485,6 +2487,7 @@ export class LevelScene extends Phaser.Scene {
           this.fx('fx_slide', p.centerX - p.facing * 26, p.bottom + 2, 0.55, { flip: p.facing < 0, originY: 1 });
           break;
         case 'pulse': this.lanternPulse(); break;
+        case 'double': if (this.info.bubble && !this.fight) this.startBubble(); break;
         case 'hurt': this.onHurt(); break;
         case 'fell': this.onFell(); break;
         case 'break': this.breakBlock(ev.col, ev.row); sfx('wall'); break;
@@ -2873,7 +2876,7 @@ export class LevelScene extends Phaser.Scene {
     // Lagune : la bulle d'air devant une nappe d'eau trop large pour un saut ; la marée devant son bassin.
     const wide = this.waters.find(w => (w.def.w ?? 0) >= 4 * TILE && w.def.x - lcx < 260 && w.def.x + (w.def.w ?? 0) - lcx > -20 && Math.abs(w.def.y - p.bottom) < 120);
     const bubbleHint = !this.info.bubble || bubbleKnown() || !wide ? null : this.bubbleT > 0
-      ? 'Dans la bulle, marche sur l\'eau jusqu\'à l\'autre rive avant qu\'elle n\'éclate' : 'Lanterne : une bulle d\'air t\'enferme, elle flotte sur l\'eau quelques secondes';
+      ? 'Dans la bulle, marche sur l\'eau jusqu\'à l\'autre rive avant qu\'elle n\'éclate' : 'Lanterne deux fois de suite : une bulle d\'air t\'enferme, elle flotte sur l\'eau quelques secondes';
     const tide = tideKnown() ? undefined : this.tides.find(td => td.def.x - lcx < 300 && td.def.x + (td.def.w ?? 0) - lcx > -20 && Math.abs(td.def.y - p.bottom) < 160);
     const tideHint = !tide ? null : tide.level > 4 ? 'La marée monte : attends qu\'elle redescende, le poteau montre où en est l\'eau'
       : 'Marée basse : traverse le bassin maintenant, l\'eau remonte vite le long du poteau';
@@ -3679,6 +3682,10 @@ export class LevelScene extends Phaser.Scene {
   private stepEnemies(dt: number) {
     const p = this.player;
     for (const e of this.enemies) {
+      // Mode Difficile : les ennemis vont plus vite (`dt` multiplié par `foeSpeed`), mais leur avertissement garde sa
+      // durée (guide § 8.3 : jamais moins de 0,6 s) : entré en 'warn' à l'image d'avant, son temps est allongé d'autant.
+      if (e.mode === 'warn' && e.lastMode !== 'warn') e.timer *= this.foeSpeed;
+      e.lastMode = e.mode;
       e.timer = Math.max(0, e.timer - dt);
       e.cool = Math.max(0, e.cool - dt);
       const dist = Math.abs(p.centerX - e.x);
@@ -4257,7 +4264,8 @@ export class LevelScene extends Phaser.Scene {
     }
   }
 
-  /** Bulle d'air (lagune, à partir de W08-04) : la lanterne enferme le panda dans une bulle qui flotte sur l'eau. */
+  /** Bulle d'air (lagune, à partir de W08-04) : deux appuis rapprochés sur la lanterne enferment le panda dans une bulle qui
+   *  flotte sur l'eau (un seul appui : l'onde de la lanterne, sans bulle). */
   private startBubble() {
     const p = this.player;
     this.bubbleT = (tuning.assisted ? BUBBLE_TIME * 1.5 : BUBBLE_TIME) * (this.pw('conch') ? CONCH_TIME : 1);
@@ -4696,8 +4704,6 @@ export class LevelScene extends Phaser.Scene {
       h.timer = 4;
       h.sprite.setFrame((h.def.frame ?? 0) + 3);
     }
-    // Bulle d'air (lagune, à partir de W08-04) : la lanterne enferme le panda dans une bulle.
-    if (this.info.bubble && !this.fight) this.startBubble();
     this.fight?.onPulse(cx, cy, r);
     for (const w of this.wardens) w.onPulse(cx, cy, r);
   }

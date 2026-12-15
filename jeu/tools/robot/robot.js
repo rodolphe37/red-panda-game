@@ -261,7 +261,7 @@ class Robot {
     this.eyes = new Eyes(this.L);
     this.plan = (this.L.level.plan ?? []).filter(s => !(this.style === 'fonceur' && s.opt));
     this.i = 0; this.sub = 0; this.t = 0; this.note = '';
-    this.deaths = 0; this.tap = {}; this.memo = {};
+    this.deaths = 0; this.tap = {}; this.again = null; this.memo = {};
   }
   get p() { return this.L.player; }
 
@@ -271,6 +271,8 @@ class Robot {
   }
   /** Appui bref (lanterne, coffre). */
   press(name) { this.tap[name] = 3; }
+  /** Double appui bref sur la lanterne (bulle d'air de la lagune) : un second appui quelques pas après le premier. */
+  pressTwice(name) { this.tap[name] = 3; this.again = { name, in: 4 }; }
   lanternReady() { return this.p.lanternCooldown <= 0.001; }
 
   // ── Endroits où l'on peut s'arrêter sans risque ──
@@ -868,7 +870,8 @@ class Robot {
           this.holdAt(this.safeHold(Math.abs(st.x - p.centerX) < 12 ? p.centerX : st.x - dir * 30, dir));
           break;
         }
-        if (act(this.walk(st.x, { near: 10 })) === 'done') { this.press('lantern'); next(); }
+        // Lagune : la bulle d'air sort sur deux appuis rapprochés ; une onde seule n'en fait pas.
+        if (act(this.walk(st.x, { near: 10 })) === 'done') { if (L.info.bubble) this.pressTwice('lantern'); else this.press('lantern'); next(); }
         break;
       }
       case 'open': {
@@ -1039,6 +1042,7 @@ class Robot {
     for (const name of ['lantern', 'interact']) {
       if (this.tap[name] > 0) { this.kb.set(name, this.tap[name] > 1); this.tap[name]--; }
     }
+    if (this.again && !this.tap[this.again.name] && --this.again.in <= 0) { this.press(this.again.name); this.again = null; }
     this.kb.flush();
     this.L.stepSim(DT);
     this.t += DT;
@@ -1358,7 +1362,7 @@ export async function run(opts = {}) {
   // `wait` : le joueur regarde `wait` pas avant de partir. Les ennemis sont alors ailleurs dans leur cycle : un niveau
   // doit se finir quel que soit le moment où l'on part.
   for (let n = 0; n < (opts.wait ?? 0); n++) L.stepSim(DT);
-  let lastI = -1, lastX = 0, since = 0, stuck = null, hurts = 0;
+  let lastI = -1, lastX = 0, lastWarden = 0, since = 0, stuck = null, hurts = 0;
   const restarts = L.lotusRestarts ?? 0;
   const trace = [], hits = [], ring = [], why = [];
   let reached = false;
@@ -1386,7 +1390,10 @@ export async function run(opts = {}) {
     else if (n % 600 === 0) await sleep(0);
     if (L.hurts !== hurts && opts.why) why.push(ring.join('\n'));
     if (L.hurts !== hurts) { hurts = L.hurts; hits.push(`${(n * DT).toFixed(1)}s x${Math.round(L.player.centerX)} étape ${robot.i} « ${robot.note} »`); }
-    if (robot.i !== lastI || Math.abs(L.player.centerX - lastX) > 60) { lastI = robot.i; lastX = L.player.centerX; since = 0; } else since++;
+    // Un gardien de passage qui avance dans ses séries (une attaque de moins, un apaisement de plus) : la partie avance aussi
+    // (mode Difficile : deux séries, le combat dure deux fois plus longtemps sans que le panda bouge).
+    const wardenStep = (L.wardens ?? []).reduce((n, w) => n + (w.soothed ?? 0) * 10 + (w.left ?? 0), 0);
+    if (robot.i !== lastI || Math.abs(L.player.centerX - lastX) > 60 || wardenStep !== lastWarden) { lastI = robot.i; lastX = L.player.centerX; lastWarden = wardenStep; since = 0; } else since++;
     if (opts.trace && n % opts.trace === 0) trace.push(`${(n * DT).toFixed(1)}s i${robot.i} x${Math.round(L.player.centerX)} y${Math.round(L.player.bottom)} ${robot.note}`);
     // Le dernier lotus perdu, le niveau recommence depuis le début : la partie est perdue.
     if ((L.lotusRestarts ?? 0) !== restarts) { stuck = `plus de lotus : le niveau a recommencé (étape ${robot.i})`; break; }

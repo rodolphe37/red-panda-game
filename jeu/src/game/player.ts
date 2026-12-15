@@ -49,12 +49,17 @@ export type PlayerEvent =
   /** Rebond grandi par le ressort de laiton. */
   | { type: 'boost' }
   | { type: 'pulse' }
+  /** Deux appuis rapprochés sur la lanterne (`DOUBLE_PRESS`) : la bulle d'air de la lagune. */
+  | { type: 'double' }
   | { type: 'hurt' }
   | { type: 'fell' }
   | { type: 'break'; col: number; row: number }
   | { type: 'slide' }
   | { type: 'roll' }
   | { type: 'pump' };
+
+/** Deux appuis sur la lanterne à moins de DOUBLE_PRESS s l'un de l'autre comptent comme un double appui. */
+export const DOUBLE_PRESS = 0.45;
 
 export class Player implements Body {
   x = 0; y = 0; w = STAND_W; h = STAND_H;
@@ -101,6 +106,8 @@ export class Player implements Body {
   /** Temps restants d'animations ponctuelles, lus par le rendu. */
   landTime = 0;
   pulseTime = 0;
+  /** Temps depuis le dernier appui sur la lanterne (deux appuis rapprochés : `double`). */
+  sinceLantern = Infinity;
   /** Progression 0 → 1 de la glissade, pour choisir la pose. */
   slideProgress = 0;
   /** Angle de la boule, en radians. */
@@ -266,6 +273,7 @@ export class Player implements Body {
     this.dropTime = Math.max(0, this.dropTime - dt);
     this.landTime = Math.max(0, this.landTime - dt);
     this.pulseTime = Math.max(0, this.pulseTime - dt);
+    this.sinceLantern += dt;
     this.jumpBuffer = Math.max(0, this.jumpBuffer - dt);
 
     const left = input.held('left'), right = input.held('right');
@@ -375,6 +383,12 @@ export class Player implements Body {
       }
     }
 
+    // Lanterne : deux appuis rapprochés (même pendant la recharge) font la bulle d'air de la lagune (0.90.0, demandé par le
+    // joueur : à chaque onde, la bulle sortait même quand la lanterne servait à autre chose).
+    if (wantsPulse && (this.state === 'normal' || this.state === 'crouch')) {
+      if (this.sinceLantern < DOUBLE_PRESS) { this.events.push({ type: 'double' }); this.sinceLantern = Infinity; }
+      else this.sinceLantern = 0;
+    }
     // Lanterne : impulsion de proximité.
     if (wantsPulse && this.lanternCooldown <= 0 && (this.state === 'normal' || this.state === 'crouch')) {
       this.lanternCooldown = t.lanternCooldown;

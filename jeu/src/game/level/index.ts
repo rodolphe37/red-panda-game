@@ -118,7 +118,7 @@ export type LevelInfo = {
   /** Chaleur de la lanterne (débloquée en W07-04) : l'onde de la lanterne réchauffe, fait fondre les murs de glace et dégèle
    *  les mécanismes de bronze. */
   heat?: boolean;
-  /** Bulle d'air (débloquée en W08-04) : l'onde de la lanterne enferme le panda dans une bulle qui flotte sur l'eau
+  /** Bulle d'air (débloquée en W08-04) : deux appuis rapprochés sur la lanterne enferment le panda dans une bulle qui flotte sur l'eau
    *  quelques secondes ; il traverse une nappe d'eau trop large pour un saut, ou monte avec la marée. */
   bubble?: boolean;
   /** Cœur de braise (débloqué en W09-04) : l'onde de la lanterne devient une onde de chaleur rouge-orangé, qui rallume les
@@ -394,7 +394,7 @@ const CHAIN: LevelInfo[] = [
   { id: 'w08-03', name: 'Les bulles porteuses', world: 8, slot: 3, build: buildW0803, packs: ['w08'], link: true, aurora: true,
     intro: 'Saute dans la colonne de bulles du coquillage : elle te porte jusqu\'en haut du récif' },
   { id: 'w08-04', name: 'La bulle d\'air', world: 8, slot: 4, build: buildW0804, packs: ['w08'], link: true, aurora: true, bubble: true,
-    intro: 'Bulle d\'air : la lanterne t\'enferme désormais dans une bulle qui flotte sur l\'eau quelques secondes' },
+    intro: 'Bulle d\'air : la lanterne deux fois de suite t\'enferme désormais dans une bulle qui flotte sur l\'eau quelques secondes' },
   { id: 'w08-05', name: 'Les courants', world: 8, slot: 5, build: buildW0805, packs: ['w08'], link: true, aurora: true, bubble: true,
     intro: 'Quand l\'eau se trouble, accroupis-toi (Bas) : le courant marin ne te pousse plus' },
   { id: 'w08-06', name: 'Le récif aux arches', world: 8, slot: 6, build: buildW0806, packs: ['w08'], link: true, aurora: true, bubble: true,
