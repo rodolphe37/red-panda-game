@@ -622,7 +622,11 @@ chaque thème découpé par `tools/slice-sprites/config-bonus.mjs` (mesures des 
 EN62 à EN79), habillage `bonusArt()` dans `LevelScene.ts`, carte C17 dans `ui/MapScreen.tsx`, contrôles dans
 `scripts/check-levels.mjs`.
 
-**À faire maintenant que les 200 niveaux sont en jeu** (README racine, guide § 15) : le **cœur caché** de chaque monde, les
+**Cœur caché (0.92.0, guide § 12.65)** : `level/heart.ts` (`HEART_SITES`, un niveau par monde, escalier de trois planches et
+panneau fléché, posé en dernier dans `level/index.ts`), `hearts` et `lotusPerLevel(world)` dans `save.ts`, image `heart` découpée
+d'OBJ06, contrôle dans `scripts/check-levels.mjs`.
+
+**À faire maintenant que les 200 niveaux sont en jeu** (README racine, guide § 15) : les
 mécanismes propres aux thèmes bonus, le **mode duo** avec le lapin (images faites, guide § 8.5), l'**audit des planches** (tous les dessins
 générés doivent servir en jeu).
 

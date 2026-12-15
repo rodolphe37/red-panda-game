@@ -7312,6 +7312,11 @@
       "width": 1599,
       "height": 900,
       "pack": "dom"
+    },
+    "heart": {
+      "file": "assets/shared/objects/heart.webp",
+      "width": 129,
+      "height": 112
     }
   }
 }

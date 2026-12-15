@@ -47,6 +47,10 @@ export function Rules() {
         lotus est perdu et le panda repart de la dernière balise. Le dernier perdu, le niveau recommence depuis le début.
         En mode assisté, pas de limite.
       </Rule>
+      <Rule pic={<Pic file="shared/objects/heart" style={{ aspectRatio: '129 / 112' }} />} title="Les cœurs cachés.">
+        Un par monde, en haut d’un escalier de planches à l’écart du chemin ; un panneau fléché vers le haut le signale.
+        Trouvé, il donne un lotus de plus dans tous les niveaux de son monde.
+      </Rule>
       <Rule pic={<Pic file="shared/objects/checkpoint" frames={9} frame={8} style={{ aspectRatio: '192 / 256' }} />} title="Les balises.">
         Le panda les allume en passant : c’est de là qu’il repart après un lotus perdu ou une chute.
       </Rule>

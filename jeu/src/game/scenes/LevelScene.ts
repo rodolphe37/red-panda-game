@@ -17,7 +17,7 @@ import { entryTexts } from '../loadingText';
 import { BELL_GAP, BELL_NEAR, CONCH_TIME, HAMMER_FALL, HOURGLASS_TIME, JAR_RADIUS, JAR_SPEED, PEARL_TIME, POWER, PRISM_REACH, STAR_LOTUS, syncPerks, VANE_PUSH } from '../powers';
 import { closeRoom } from '../level/secretRoom';
 import { SecretRoom, visibleBox } from './SecretRoom';
-import { lotusPerLevel, markPowerFound, markPowerHintSeen, powerFound, powerHintSeen, powerOn } from '../save';
+import { heartFound, lotusPerLevel, markHeartFound, markPowerFound, markPowerHintSeen, powerFound, powerHintSeen, powerOn } from '../save';
 import type { PowerId } from '../save';
 import { eff, tuning } from '../tuning';
 import { HARD_SOOTHE, HARD_SPEED, isHard, POWER_USES } from '../difficulty';
@@ -1255,7 +1255,7 @@ export class LevelScene extends Phaser.Scene {
     this.timers = [];
     this.art = THEMES[this.level.theme === 'arena' ? this.level.arena?.art ?? 'forest' : this.level.theme];
     this.farTint = (this.level.mood === 'dusk' ? this.art.dusk?.farTint : undefined) ?? this.art.farTint;
-    this.acc = 0; this.vigour = 3; this.lotus = lotusPerLevel(); this.collected = 0; this.bonusTotal = 0; this.hurts = 0; this.elapsed = 0;
+    this.acc = 0; this.vigour = 3; this.lotus = lotusPerLevel(this.info.world); this.collected = 0; this.bonusTotal = 0; this.hurts = 0; this.elapsed = 0;
     this.paused = false; this.finished = false; this.perfect = false; this.pendingRespawn = 0; this.lookAhead = 0;
     // La pause fige TOUTES les animations du jeu (gestionnaire commun à toutes les scènes). « Recommencer » ou « Carte »
     // depuis la pause, ou un niveau perdu pendant l'offre du mode assisté, ne passaient pas par la reprise : le niveau
@@ -1429,7 +1429,7 @@ export class LevelScene extends Phaser.Scene {
     else {
       this.anims.resumeAll(); input.clearPresses();
       // La lanterne-étoile éteinte dans l'inventaire pendant la pause : son lotus s'en va (jamais le dernier).
-      this.lotus = Math.max(1, Math.min(this.lotus, lotusPerLevel())); hud.set(this.lotusHud());
+      this.lotus = Math.max(1, Math.min(this.lotus, lotusPerLevel(this.info.world))); hud.set(this.lotusHud());
     }
   }
 
@@ -1733,6 +1733,14 @@ export class LevelScene extends Phaser.Scene {
           if (!entry || powerFound(entry.id)) break;
           const glow = this.add.image(x, y, 'glow').setBlendMode(Phaser.BlendModes.ADD).setTint(0xffd98a).setAlpha(0.55).setScale(0.62).setDepth(Z.object);
           const sprite = this.add.sprite(x, y, entry.sheet, entry.frame).setScale(0.62).setDepth(Z.item);
+          this.powerItems.push({ def, sprite, glow, taken: false, phase: Math.random() * 6.28 });
+          break;
+        }
+        case 'heart': {
+          // Cœur caché du monde (`level/heart.ts`) : déjà trouvé, il ne revient pas.
+          if (heartFound(this.info.world)) break;
+          const glow = this.add.image(x, y, 'glow').setBlendMode(Phaser.BlendModes.ADD).setTint(0xff9a9a).setAlpha(0.55).setScale(0.7).setDepth(Z.object);
+          const sprite = this.add.sprite(x, y, 'heart').setScale(0.52).setDepth(Z.item);
           this.powerItems.push({ def, sprite, glow, taken: false, phase: Math.random() * 6.28 });
           break;
         }
@@ -2656,11 +2664,22 @@ export class LevelScene extends Phaser.Scene {
     for (const it of this.powerItems) {
       if (it.taken || this.insideBlock(it.def) || !overlaps(p.x, p.y, p.w, p.h, it.def.x - 20, it.def.y - 22, 40, 44)) continue;
       it.taken = true;
+      if (it.def.type === 'heart') {
+        // Cœur caché : un lotus de plus dans tout ce monde, compté dès maintenant.
+        if (!this.finished && !isTraining(this.levelId)) markHeartFound(this.info.world);
+        if (!tuning.assisted) { this.lotus = Math.min(this.lotus + 1, lotusPerLevel(this.info.world)); hud.set(this.lotusHud()); }
+        sfx('fragment');
+        this.sparks.explode(30, it.sprite.x, it.sprite.y);
+        this.tweens.add({ targets: it.glow, alpha: 0, scale: 0.9, duration: 420, onComplete: () => it.glow.destroy() });
+        this.collectFx(it.sprite, true);
+        hud.set({ notice: 'Cœur caché trouvé : un lotus de plus dans ce monde' });
+        continue;
+      }
       const entry = POWER[it.def.power!];
       if (!this.finished && !isTraining(this.levelId)) markPowerFound(entry.id);
       if (entry.id === 'lotus') p.shield = true;
       // Lanterne-étoile : son lotus compte dès ce niveau.
-      if (entry.id === 'star' && powerOn('star')) { this.lotus = Math.min(this.lotus + STAR_LOTUS, lotusPerLevel()); hud.set(this.lotusHud()); }
+      if (entry.id === 'star' && powerOn('star')) { this.lotus = Math.min(this.lotus + STAR_LOTUS, lotusPerLevel(this.info.world)); hud.set(this.lotusHud()); }
       sfx('fragment');
       this.sparks.explode(26, it.sprite.x, it.sprite.y);
       this.fx('fx_chest', it.def.x, it.def.y + 10, 0.7, { depth: Z.fx });
@@ -4950,7 +4969,7 @@ export class LevelScene extends Phaser.Scene {
   }
 
   /** Lotus pour le HUD ; en mode assisté, pas de compteur : le retour à la balise est sans limite. */
-  private lotusHud() { return { lotus: Math.max(0, this.lotus), lotusMax: tuning.assisted ? 0 : lotusPerLevel() }; }
+  private lotusHud() { return { lotus: Math.max(0, this.lotus), lotusMax: tuning.assisted ? 0 : lotusPerLevel(this.info.world) }; }
 
   /**
    * Retour à la dernière balise. À 0 pétale, un lotus est perdu et la vigueur restaurée (guide § 4.5) ; le dernier

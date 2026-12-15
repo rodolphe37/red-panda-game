@@ -1768,3 +1768,7 @@ IMAGES.push(
 // `config-bonus-foes.mjs` (planches de references/08-bonus/, lot `bNN` de chaque niveau).
 SHEETS.push(...BONUS_SHEETS, ...BONUS_FOE_SHEETS);
 IMAGES.push(...BONUS_IMAGES);
+
+// Cœur caché (0.92.0, choisi par le joueur le 15 décembre 2026) : le cœur rouge cerclé d'or d'OBJ06, sans ailes (la
+// version ailée garde un halo peint ; le jeu pose sa propre lueur). Un par monde, `level/heart.ts`.
+IMAGES.push({ key: 'heart', src: OB + 'OBJ06_bonus-tresors_16_v2_coeurs-etoile-chrono-interdits.png', crop: { left: 1281, top: 445, width: 233, height: 202 }, height: 112, out: 'shared/objects/heart' });

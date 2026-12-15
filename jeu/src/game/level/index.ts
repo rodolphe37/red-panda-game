@@ -2,6 +2,7 @@
 import { HARD_GAP, isHard } from '../difficulty';
 import { addRoom, ROOM_SITES } from './secretRoom';
 import { addFoes } from './foes';
+import { addHeart } from './heart';
 import { doubleRoute } from './hard';
 import type { Pack } from '../assets';
 import type { LevelData } from './types';
@@ -514,7 +515,8 @@ export const LEVELS: LevelInfo[] = CHAIN.map(l => ({ ...l, ...(ROOM_SITES[l.id] 
   const base = l.build();
   const long = hard && !base.boss ? doubleRoute(base, l.world) : { lv: base, col: (c: number) => c };
   const lv = spaceCheckpoints(long.lv, (l.everyChallenge ? EACH_GAP : MIN_GAP) * (hard ? HARD_GAP : 1));
-  return addFoes(addRoom(clearHouses(l.world === 3 && !l.guardian ? placeLice(lv) : lv), long.col), hard);
+  // Enfin, le cœur caché du monde (`heart.ts`), une fois tout le reste posé.
+  return addHeart(addFoes(addRoom(clearHouses(l.world === 3 && !l.guardian ? placeLice(lv) : lv), long.col), hard), long.col, hard && !base.boss);
 } }));
 
 /** Les mondes, dans l'ordre. `map` : image de la carte (C06 à C11, puis C13 à C16). */

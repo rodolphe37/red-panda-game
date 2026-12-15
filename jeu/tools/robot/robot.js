@@ -1455,7 +1455,7 @@ export async function run(opts = {}) {
     level: L.level.id, style: robot.style, delay: opts.delay ?? 0, wait: opts.wait ?? 0, ok: opts.to != null ? reached : !!L.finished,
     ...(opts.from != null ? { from: opts.from, to: opts.to } : {}), ...(opts.route ? { route: opts.route } : {}),
     time: Math.round(L.elapsed * 10) / 10, hurts: L.hurts, deaths: robot.deaths,
-    power: (L.powerItems ?? []).filter(it => it.taken).map(it => it.def.power).join(','),
+    power: (L.powerItems ?? []).filter(it => it.taken).map(it => it.def.type === 'heart' ? 'cœur' : it.def.power).join(','),
     fragments: L.fragments ? L.fragments.filter(f => f.taken).length + (L.chests ?? []).filter(c => c.def.reward === 'fragment' && c.state !== 'closed').length : 0,
     stuck, hits, ...(opts.trace ? { trace } : {}), ...(opts.why ? { why } : {}),
   };

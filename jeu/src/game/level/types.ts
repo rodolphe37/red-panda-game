@@ -22,7 +22,7 @@ export type EntityType =
   | 'firefly' | 'gold' | 'fragment' | 'checkpoint' | 'flower' | 'roncebulle' | 'exit'
   | 'branchotin' | 'chest' | 'mover' | 'fragile' | 'lumi' | 'lever' | 'door'
   | 'sign' | 'hint' | 'decor' | 'animal' | 'water' | 'relay'
-  | 'eclatillon' | 'crab' | 'shade' | 'top' | 'slug' | 'mole' | 'hog' | 'crow' | 'squirrel' | 'spider' | 'puppet' | 'beetle' | 'paperbird' | 'windbag' | 'medusa' | 'plume' | 'skyfish' | 'whirl' | 'sheep' | 'kite' | 'gust' | 'socle' | 'tilt' | 'frog' | 'moth' | 'reed' | 'angler' | 'dragonfly' | 'turtle' | 'scorpion' | 'snake' | 'cactus' | 'jerboa' | 'lizard' | 'jar' | 'echo' | 'penguin' | 'snowball' | 'stoat' | 'icicle' | 'pup' | 'flake' | 'ice' | 'gloom' | 'snail' | 'louse' | 'slab' | 'seal' | 'spikes' | 'vine' | 'wind' | 'crate' | 'prism' | 'bridge' | 'crusher' | 'cog' | 'current' | 'warden' | 'power'
+  | 'eclatillon' | 'crab' | 'shade' | 'top' | 'slug' | 'mole' | 'hog' | 'crow' | 'squirrel' | 'spider' | 'puppet' | 'beetle' | 'paperbird' | 'windbag' | 'medusa' | 'plume' | 'skyfish' | 'whirl' | 'sheep' | 'kite' | 'gust' | 'socle' | 'tilt' | 'frog' | 'moth' | 'reed' | 'angler' | 'dragonfly' | 'turtle' | 'scorpion' | 'snake' | 'cactus' | 'jerboa' | 'lizard' | 'jar' | 'echo' | 'penguin' | 'snowball' | 'stoat' | 'icicle' | 'pup' | 'flake' | 'ice' | 'gloom' | 'snail' | 'louse' | 'slab' | 'seal' | 'spikes' | 'vine' | 'wind' | 'crate' | 'prism' | 'bridge' | 'crusher' | 'cog' | 'current' | 'warden' | 'power' | 'heart'
   | 'hermit' | 'urchin' | 'puffer' | 'anemone' | 'tide' | 'gull' | 'shrimp'
   | 'lavasnail' | 'soot' | 'hammer' | 'ant' | 'cauldron' | 'spark' | 'belt'
   | 'lantern' | 'ashmoth' | 'statue' | 'shroud' | 'glass' | 'wisp';

@@ -40,6 +40,8 @@ export type SaveData = {
   powers?: Partial<Record<PowerId, boolean>>;
   /** Pouvoirs dont la phrase d'explication a déjà été montrée en jeu, la première fois qu'ils ont agi. */
   powerHints?: PowerId[];
+  /** Mondes dont le cœur caché a été trouvé (`level/heart.ts`) : un lotus de plus dans les niveaux de ce monde. */
+  hearts?: number[];
 } & Partial<Record<Flag, boolean>>;
 
 /** Objets à pouvoir, dans l'ordre où on les trouve (catalogue : `game/powers.ts`). */
@@ -338,9 +340,21 @@ export function markFoeSeen(kind: string) {
 export function powerFound(id: PowerId): boolean { return save.powers?.[id] !== undefined; }
 /** Pouvoir trouvé et allumé dans l'inventaire. */
 export function powerOn(id: PowerId): boolean { return save.powers?.[id] === true; }
-/** Lotus d'un niveau : le réglage, plus celui de la lanterne-étoile (pièce secrète du monde 10) si elle est allumée. */
-/** Difficile : un seul lotus (`difficulty.ts`) ; la lanterne-étoile en ajoute un dans tous les modes. */
-export function lotusPerLevel(): number { return (isHard() ? LIVES.hard : tuning.lives) + (powerOn('star') ? STAR_LOTUS : 0); }
+/** Lotus d'un niveau : le réglage, plus celui de la lanterne-étoile (pièce secrète du monde 10) si elle est allumée, plus
+ * celui du cœur caché du monde `world` s'il a été trouvé (`level/heart.ts` ; dans son monde seulement). */
+/** Difficile : un seul lotus (`difficulty.ts`) ; la lanterne-étoile et le cœur en ajoutent un dans tous les modes. */
+export function lotusPerLevel(world?: number): number {
+  return (isHard() ? LIVES.hard : tuning.lives) + (powerOn('star') ? STAR_LOTUS : 0) + (world != null && heartFound(world) ? 1 : 0);
+}
+/** Le cœur caché du monde a été trouvé. */
+export function heartFound(world: number): boolean { return !!save.hearts?.includes(world); }
+/** Cœur caché ramassé : gardé aussitôt. Rend faux s'il l'était déjà. */
+export function markHeartFound(world: number): boolean {
+  if (heartFound(world)) return false;
+  save.hearts = [...(save.hearts ?? []), world].sort((a, b) => a - b);
+  write();
+  return true;
+}
 /** Objet ramassé dans un niveau : gardé aussitôt, pouvoir allumé. Rend faux s'il l'était déjà. */
 export function markPowerFound(id: PowerId): boolean {
   if (powerFound(id)) return false;
@@ -370,6 +384,8 @@ export function markPowerHintSeen(id: PowerId) {
 export function setAllPowersForRobot(all: boolean) {
   if (all) save.powers = Object.fromEntries(POWER_IDS.map(id => [id, true]));
   else delete save.powers;
+  // Le cœur caché revient à chaque partie : le robot fait le détour et le reprend.
+  delete save.hearts;
   write();
 }
 

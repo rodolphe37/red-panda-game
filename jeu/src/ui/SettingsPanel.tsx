@@ -8,6 +8,7 @@ import { hud, useHud } from '../game/store';
 import { startTraining } from '../game/training';
 import { forgetTempAssist } from '../game/assist';
 import { MODES, mode, setMode, type Mode } from '../game/difficulty';
+import { levelInfo } from '../game/level';
 import { padEnabled, setPadEnabled } from '../game/gamepad';
 import { PadGuide } from './PadGuide';
 import { reopenWelcome } from '../game/welcome';
@@ -158,7 +159,7 @@ function ModeSection() {
     forgetTempAssist();
     setMode(v); setM(mode());
     // En plein niveau : le compteur de lotus suit tout de suite (Facile n'en a pas) ; le reste au prochain départ.
-    hud.set({ lotusMax: v === 'easy' ? 0 : lotusPerLevel() });
+    hud.set({ lotusMax: v === 'easy' ? 0 : lotusPerLevel(levelInfo(hud.get().levelId)?.world) });
   };
   const cur = MODES.find(x => x.id === m)!;
   return (

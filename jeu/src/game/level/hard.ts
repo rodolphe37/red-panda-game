@@ -16,6 +16,7 @@ import * as snow from './chunks/snow';
 import * as lagoon from './chunks/lagoon';
 import * as forge from './chunks/forge';
 import * as sanctuary from './chunks/sanctuary';
+import { HEART_SITES } from './heart';
 import { TILE, type LevelData } from './types';
 
 /** Longueur du parcours en Difficile, en multiple de celle du mode Normal. */
@@ -72,6 +73,7 @@ function crowded(lv: LevelData, x0: number, x1: number): boolean {
 
 export function doubleRoute(lv: LevelData, world: number): Doubled {
   const cuts: [number, number][] = [];
+  const heart = HEART_SITES[lv.id];
   const col = (c: number) => cuts.reduce((x, [at, w]) => (x >= at ? x + w : x), c);
   const used = new Set((lv.route ?? []).map(r => r.sig));
   // Les épreuves du niveau, une fois chacune, dans leur ordre d'apparition.
@@ -110,6 +112,8 @@ export function doubleRoute(lv: LevelData, world: number): Doubled {
         // Ni au ras d'un ennemi : on arrive sur le passage en sortant de sa ronde (le départ du robot, 1,5 case avant le
         // passage, tomberait dedans), et le saut qui le passe retomberait au bord du nouveau tronçon.
         if (nearFoe(out, at * TILE)) continue;
+        // Ni sur la place de l'escalier du cœur caché (`heart.ts`) : son sol doit rester tel quel.
+        if (heart && at > col(heart.col - 3) && at <= col(heart.col + 12)) continue;
         try {
           const next = lengthen(out, [[at, [part]]], 9001 + k * 13);
           if (crowded(next, at * TILE, (at + w) * TILE)) continue;

@@ -57,6 +57,9 @@ try {
   const { openAirMap, inOpenAir } = await vite.ssrLoadModule('/src/game/level/openAir.ts');
   /** Pièces secrètes trouvées : monde → niveaux. */
   const rooms = new Map();
+  /** Cœurs cachés (`level/heart.ts`) : monde → niveaux qui en cachent un. */
+  const { HEART_SITES } = await vite.ssrLoadModule('/src/game/level/heart.ts');
+  const hearts = new Map();
   const { MIN_GAP, EACH_GAP, EXIT_GAP } = await vite.ssrLoadModule('/src/game/level/checkpoints.ts');
   const { GUARDIANS, MINI_GUARDIANS } = await vite.ssrLoadModule('/src/game/guardians.ts');
   const { readFileSync } = await import('node:fs');
@@ -104,6 +107,17 @@ try {
         if (!inOpenAir(allOpen, lv.cols, lv.rows, e.x, e.y)) problems.push(`${e.type} ${e.id} enfermée sans bloc à casser (colonne ${(e.x / TILE).toFixed(1)}, ligne ${(e.y / TILE).toFixed(2)})`);
       }
       if (ROOM_SITES[info.id] && !lv.room) problems.push('pièce secrète tirée au sort pour ce niveau, mais absente');
+      for (const h of lv.entities.filter(e => e.type === 'heart')) {
+        hearts.set(info.world, [...(hearts.get(info.world) ?? []), info.id]);
+        if (HEART_SITES[info.id]?.world !== info.world) problems.push(`cœur caché hors de la liste (${info.id})`);
+        // Le cœur flotte en plein air, au-dessus de la dernière planche de son escalier, et rien de plein ne la traverse.
+        const top = lv.platforms.find(p => Math.abs(p.x + p.w / 2 - h.x) < 4 && p.y > h.y && p.y - h.y < 60);
+        if (!top) problems.push('cœur caché : pas de planche sous lui');
+        const solidAt = (x, y) => lv.grid[Math.floor(y / TILE) * lv.cols + Math.floor(x / TILE)] !== 0;
+        for (const p of lv.platforms.filter(p => p.x > h.x - 8 * TILE && p.x < h.x && p.y > h.y && p.y - h.y < 240)) {
+          for (let x = p.x; x <= p.x + p.w; x += 12) for (let y = p.y - 100; y < p.y; y += 12) if (solidAt(x, y)) { problems.push(`cœur caché : du plein au-dessus de la planche ${Math.round(p.x / TILE)}`); x = 1e9; break; }
+        }
+      }
       if (lv.room) {
         const m = lv.room, at = (c, r) => lv.grid[r * lv.cols + c];
         rooms.set(m.world, [...(rooms.get(m.world) ?? []), info.id]);
@@ -264,6 +278,12 @@ try {
     if (where.length === 1) { console.log(`✓ pièce secrète du monde ${w} dans ${where[0]}`); continue; }
     failures++;
     console.error(`✗ monde ${w} : attendu une pièce secrète, trouvée dans ${where.length ? where.join(', ') : 'aucun niveau'}`);
+  }
+  for (let w = 1; w <= 10; w++) {
+    const where = hearts.get(w) ?? [];
+    if (where.length === 1) { console.log(`✓ cœur caché du monde ${w} dans ${where[0]}`); continue; }
+    failures++;
+    console.error(`✗ monde ${w} : attendu un cœur caché, trouvé dans ${where.length ? where.join(', ') : 'aucun niveau'}`);
   }
 } finally {
   await vite.close();
