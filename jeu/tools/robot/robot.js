@@ -32,6 +32,13 @@ const TIDE = [3.4, 1.2, 2.2, 1.4];
 const tideCalm = t => { const c = TIDE.reduce((a, b) => a + b), u = ((t % c) + c) % c; return u < TIDE[0] ? TIDE[0] - u : u > c - 0.15 ? TIDE[0] + c - u : 0; };
 
 const scene = () => window.__level;
+/** Un ennemi vu en secondes vraies : `timer` et `cool` divisés par `fs` (même objet à chaque appel, pour les comparaisons). */
+const REAL = new WeakMap();
+function realTime(e, fs) {
+  let v = REAL.get(e);
+  if (!v) { v = new Proxy(e, { get: (t, k) => (k === 'timer' || k === 'cool' ? t[k] / fs : t[k]) }); REAL.set(e, v); }
+  return v;
+}
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 
 function mulberry32(a) {
@@ -242,7 +249,9 @@ class Eyes {
   crushReach(c) { return c.def.kind === 4 ? 96 : 40; }
   /** Stalactites encore accrochées (ou qui tremblent). */
   drops() { return this.L.spikes.filter(s => s.drop && s.drop.mode !== 'gone'); }
-  foes() { return this.L.enemies; }
+  // Mode Difficile : les minuteries des ennemis s'écoulent `foeSpeed` fois plus vite ; le robot les lit en secondes vraies
+  // (comme un joueur voit l'écureuil retomber plus tôt).
+  foes() { const fs = this.L.foeSpeed ?? 1; return fs === 1 ? this.L.enemies : this.L.enemies.map(e => realTime(e, fs)); }
   zone(e) { return [e.def.minX ?? e.def.x - 96, e.def.maxX ?? e.def.x + 96]; }
   sameFloor(e) { return Math.abs(this.feet - e.def.y) < 70; }
 }
@@ -382,7 +391,9 @@ class Robot {
         // Il gratte sous nos pattes ou derrière : on file, son bond ne nous rattrapera pas.
         if (f.mode === 'warn' && d < 30) continue;
         if ((f.mode === 'warn' || f.mode === 'dash') && d > -40 && d < 250 + SPEED * (f.mode === 'warn' ? f.timer : 0)) {
-          this.note = f.species === 'snake' ? 'le serpent va bondir' : 'l\'hermine va bondir'; this.holdAt(this.safeHold(f.x - dir * 240, dir)); return 'hold';
+          // Déjà hors de sa portée : on s'arrête là. Reculer jusqu'au bord de sa ronde ramènerait sur une autre, derrière
+          // (W07-14 en Difficile : deux hermines à deux cases, la seconde se poste plus vite devant).
+          this.note = f.species === 'snake' ? 'le serpent va bondir' : 'l\'hermine va bondir'; this.holdAt(d > 200 ? cx : this.safeHold(f.x - dir * 240, dir)); return 'hold';
         }
         continue;
       }
@@ -431,7 +442,9 @@ class Robot {
         : e.crusherSafe(c, tin, tout, e.feet - 46);
       if (!clear) {
         this.note = 'pilon';
-        if ((hold - cx) * dir > 12) { this.keys({ left: dir < 0, right: dir > 0 }); return 'go'; }
+        // Encore loin de l'endroit où l'attendre : on y marche, mais en lisant l'appui devant (on peut être sur un
+        // radeau qui n'a pas encore touché la rive).
+        if ((hold - cx) * dir > 12) break;
         this.holdAt(hold);
         return 'hold';
       }
@@ -578,11 +591,14 @@ class Robot {
       if (this.style === 'lanterne' && f.mode !== 'dash' && d <= 95 && d > -20 && this.lanternReady()) { this.press('lantern'); this.note = 'lanterne'; }
       if (f.mode === 'dash') {
         // Il reste plus haut que le panda jusqu'à 9 % de la fin du vol.
-        const high = f.timer - 0.09, cross = (Math.max(0, d) + 36) / SPEED + lag + 0.08;
-        if (d < 0 || (f.hop > 30 && cross < high)) return null;
+        const high = f.timer - 0.09 / (scene().foeSpeed ?? 1), cross = (Math.max(0, d) + 36) / SPEED + lag + 0.08;
+        // Parti de deux pas, on arrive sous lui quand il est déjà haut : on peut filer dès qu'il décolle (en Difficile,
+        // son vol est plus court ; attendre qu'il soit à 30 u laissait trop peu de temps).
+        if (d < 0 || ((f.hop > 30 || d > 40) && cross < high)) return null;
         this.note = 'attend le prochain bond'; this.holdAt(this.safeHold(f.x - dir * 66, dir)); return 'hold';
       }
-      if (f.mode === 'move' && f.cool > 1.1 && d > 20) return this.jumpOver(f, dir);
+      // Assis, il le reste 1,4 s (1,08 s en Difficile) : le saut par-dessus dure 0,72 s.
+      if (f.mode === 'move' && f.cool > ((scene().foeSpeed ?? 1) > 1 ? 0.85 : 1.1) && d > 20) return this.jumpOver(f, dir);
       if (d < -10) return null;
       if (d < 120) { this.note = 'attend que l\'écureuil bondisse'; this.holdAt(this.safeHold(f.x - dir * 66, dir)); return 'hold'; }
       return null;
@@ -697,7 +713,8 @@ class Robot {
       this.note = 'appâte'; this.holdAt(this.waitSpot(f, dir, bait));
       return 'hold';
     }
-    const safe = (f.mode === 'rest' ? f.timer + (f.kind === 'crab' ? 1.1 : 0.8) : f.cool) + 0.6;
+    // Après son repos, il reste encore 1,1 s (crabe) ou 0,8 s sans frapper : en temps du jeu, plus court en Difficile.
+    const safe = (f.mode === 'rest' ? f.timer + (f.kind === 'crab' ? 1.1 : 0.8) / (scene().foeSpeed ?? 1) : f.cool) + 0.6;
     if (safe > Math.max(0, d - 79) / SPEED + 0.6) return this.jumpOver(f, dir);
     this.note = 'attend'; this.holdAt(this.safeHold(f.x - dir * 240, dir));
     return 'hold';
@@ -706,27 +723,43 @@ class Robot {
   /** Où sera l'ennemi dans `t` secondes (la toupie fait demi-tour au bout de son trajet, après une pause). */
   foeAt(f, t) {
     const [za, zb] = this.eyes.zone(f);
+    // Mode Difficile : le temps des ennemis passe `foeSpeed` fois plus vite (leurs minuteries aussi : on les ramène en
+    // secondes vraies).
+    const fs = scene().foeSpeed ?? 1, timer = f.timer; // déjà en secondes vraies (`foes`)
     if (f.kind === 'top') {
-      if (f.mode === 'move') return Math.min(zb, Math.max(za, f.x + f.dir * 86 * t));
-      return t > f.timer ? f.x + f.dir * 86 * (t - f.timer) : f.x;
+      // Au bout de son trajet, elle se pose 0,45 s (temps du jeu) puis repart dans l'autre sens : un saut lancé juste avant
+      // qu'elle n'y arrive retombait sur elle (W02-06 en Difficile, où sa pause ne dure que 0,35 s).
+      const v = 86 * fs;
+      if (f.mode === 'move') {
+        const end = f.dir > 0 ? zb : za, run = Math.abs(end - f.x) / v;
+        if (t <= run) return f.x + f.dir * v * t;
+        return end - f.dir * v * Math.max(0, t - run - 0.45 / fs);
+      }
+      return t > timer ? f.x + f.dir * v * (t - timer) : f.x;
     }
     if (PATROL[f.kind]) {
       // Au bout de son chemin il fait demi-tour (le scarabée après une pause) ; il s'arrête un instant en voyant le panda.
-      const v = PATROL[f.kind];
+      const v = PATROL[f.kind] * fs;
       let x = f.x, dirf = f.dir, tt = t;
-      if (f.mode === 'warn' || f.mode === 'rest') tt = Math.max(0, t - f.timer);
+      if (f.mode === 'warn' || f.mode === 'rest') tt = Math.max(0, t - timer);
       if (f.mode === 'shelter') return f.x;
       for (let k = 0; k < 4 && tt > 0; k++) {
         const end = dirf > 0 ? zb : za, run = Math.abs(end - x) / v;
         if (tt <= run) { x += dirf * v * tt; break; }
-        x = end; tt -= run + (f.kind === 'beetle' ? 0.75 : 0); dirf = -dirf;
+        x = end; tt -= run + (f.kind === 'beetle' ? 0.75 / fs : 0); dirf = -dirf;
       }
       return x;
+    }
+    // Branchotin : entre deux charges, il marche (48 u/s) ; au repos, il repart à la fin de son repos.
+    if (f.kind === 'branchotin' && (f.mode === 'move' || f.mode === 'rest')) {
+      // Au bout de son chemin, il fait demi-tour (au repos contre un bout, il repart de l'autre côté).
+      const tt = f.mode === 'rest' ? Math.max(0, t - timer) : t, x = f.x + f.dir * 48 * fs * tt;
+      return x < za ? 2 * za - x : x > zb ? 2 * zb - x : x;
     }
     // La limace rampe, se ramasse, s'étire, se repose : entre deux coups, elle n'avance que de quelques unités.
     // Au bout de sa zone elle fait demi-tour et revient.
     if (f.kind === 'slug' && (f.mode === 'move' || f.mode === 'rest')) {
-      const x = f.x + f.dir * 24 * (f.mode === 'move' ? Math.min(t, f.timer) : Math.max(0, t - f.timer));
+      const x = f.x + f.dir * 24 * fs * (f.mode === 'move' ? Math.min(t, timer) : Math.max(0, t - timer));
       return x < za ? 2 * za - x : x > zb ? 2 * zb - x : x;
     }
     return f.x;
@@ -759,13 +792,18 @@ class Robot {
     if (d1 > far) {
       // Trop loin encore. Une toupie qui s'éloigne ne se rattrape pas d'un saut : on la suit de loin, elle reviendra. De même
       // pour celle qui se repose au bout de son trajet, déjà tournée dans notre sens : elle va repartir devant nous.
-      const away = (f.kind === 'top' || PATROL[f.kind]) && (f.mode === 'move' || f.mode === 'rest') && f.dir === dir;
+      // Une roncebulle qui avertit au bout de son chemin, tournée vers nous, y fait demi-tour en repartant : elle aussi
+      // s'éloignera (W01-04, W01-08 en Difficile : le robot courait sur elle pendant qu'elle avertissait).
+      const drift = (this.foeAt(f, 0.65) - this.foeAt(f, 0)) * dir;
+      const away = (f.kind === 'top' || PATROL[f.kind]) && (((f.mode === 'move' || f.mode === 'rest') && f.dir === dir) || (f.mode === 'warn' && drift > 0));
       if (away && at(0) < 150) return wait(this.waitSpot(f, dir), 'suit la toupie');
       return null;
     }
     if (d0 < 34 + half) return wait(this.waitSpot(f, dir, 130), 'trop près');
     // Où retomber : derrière lui, mais pas sous un cristal-pilon.
-    const fx = this.foeAt(f, 0.65 + lag);
+    // Le panda retombe vers 0,72 s, et n'est plus assez haut dès 0,65 s : on regarde où sera l'ennemi un peu après (une
+    // toupie qui repart dans notre sens nous rattrapait à la retombée, W02-05 et W02-06 en Difficile).
+    const fx = this.foeAt(f, 0.75 + lag);
     let land = cx + p.vx * lag + dir * (run ? 158 : 132), short = false;
     for (const c of e.crushers()) {
       const ahead = (c.def.x - land) * dir, reach = e.crushReach(c);
@@ -1342,7 +1380,8 @@ export async function run(opts = {}) {
   if (!L) throw new Error('Aucun niveau affiché');
   const kind = L.level.boss?.kind;
   const robot = kind === 'roncemere' || kind === 'scarab' || kind === 'ibex' || kind === 'hermitcrab' || kind === 'golem' || kind === 'woodecho' ? new RoncemereRobot(opts) : kind === 'poupon' ? new PouponRobot(opts) : kind === 'medusaqueen' ? new MedusaQueenRobot(opts) : kind === 'selunacre' || kind === 'dunaroc' || kind === 'givrelune' || kind === 'coralene' || kind === 'braseole' || kind === 'lumaelle' ? new SelunacreRobot(opts) : kind === 'giantfrog' ? new GiantFrogRobot(opts) : L.level.boss ? new ArenaRobot(opts) : new Robot(opts);
-  const max = (opts.max ?? 420) / DT;
+  // Mode Difficile : parcours deux fois plus longs, deux fois plus de temps.
+  const max = (opts.max ?? (L.hard ? 840 : 420)) / DT;
   // Le jeu en pause : seul le robot fait avancer la simulation, pas à pas, comme le ferait la boucle du jeu.
   L.paused = true;
   // `from`, `to` (u) : un passage seul d'un niveau fait main allongé (`level.segments`). Le panda part posé juste avant
@@ -1425,11 +1464,15 @@ export async function load(id, powers = false, mode = 'normal') {
   const { tuning } = await import('/src/game/tuning.ts');
   tuning.assisted = mode === 'easy'; tuning.hard = mode === 'hard';
   const game = scene().game;
+  // La scène est la même d'une partie à l'autre : on attend son nouveau panda. Sinon, le même niveau rejoué, la partie
+  // pouvait partir sur l'ancien, juste avant que la scène ne le remplace au départ (le robot restait alors « bloqué »
+  // au départ avec une étape déjà avancée : campagnes en Difficile, au hasard).
+  const old = scene().player;
   game.scene.start('level', { id });
   for (let n = 0; n < 400; n++) {
     await sleep(50);
     const L = scene();
-    if (L && L.level && L.level.id === id && L.player && L.elapsed < 0.5 && L.sys.isActive() && !L.finished && L.enemies) return;
+    if (L && L.level && L.level.id === id && L.player && L.player !== old && L.elapsed < 0.5 && L.sys.isActive() && !L.finished && L.enemies) return;
   }
   throw new Error(`Le niveau ${id} ne démarre pas`);
 }

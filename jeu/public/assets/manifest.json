@@ -5117,7 +5117,7 @@
     },
     "cl_ground_top": {
       "file": "assets/worlds/w04/ground_top.webp",
-      "width": 101,
+      "width": 76,
       "height": 96,
       "pack": "w04"
     },
@@ -5130,13 +5130,13 @@
     "cl_ground_cap_l": {
       "file": "assets/worlds/w04/ground_cap_l.webp",
       "width": 120,
-      "height": 180,
+      "height": 139,
       "pack": "w04"
     },
     "cl_ground_cap_r": {
       "file": "assets/worlds/w04/ground_cap_r.webp",
       "width": 120,
-      "height": 180,
+      "height": 139,
       "pack": "w04"
     },
     "cl_ground_under": {

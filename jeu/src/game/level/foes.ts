@@ -83,6 +83,9 @@ export function addFoes(lv: LevelData, hard = false): LevelData {
   // Un saut, une attente, la lanterne : le robot y fait autre chose que marcher. Un trou se saute de son bord.
   for (const s of lv.plan ?? []) if (s.do !== 'go') block(s.x - TILE, s.x + 2 * TILE);
   if (lv.room) block(lv.room.col * TILE - 6 * TILE, lv.room.col * TILE + 7 * TILE);
+  // Début d'un passage (`segments`) : le robot y entre comme à une balise ; un ennemi posé là le cueille à son arrivée
+  // (mode Difficile, chapitre 1 des mondes 1 à 3, où les niveaux faits main sont allongés de passages).
+  for (const s of lv.segments ?? []) block(s.x0 - 4 * TILE, s.x0 + 8 * TILE);
 
   // Places possibles : le milieu de chaque suite de colonnes libres assez longue pour la ronde et ses marges.
   const spots: number[] = [];
@@ -99,11 +102,17 @@ export function addFoes(lv: LevelData, hard = false): LevelData {
 
   const normal = world >= 4 && world <= 9 ? Math.min(MAX_ADD, Math.round(cols / TARGET) - foes.length) : 0;
   const added: EntityDef[] = [];
-  const place = (want: number, spread: number) => {
+  // Mode Difficile : pas de ronde sur un point où le parcours s'arrête (`go`) : il faudrait s'y poser au milieu d'elle
+  // (W08-04 : un oursin ajouté autour du dernier pas avant deux sauts, le robot sautait d'un côté à l'autre sans fin ;
+  // W08-07 : un bernard-l'ermite). Les niveaux du mode Normal ne changent pas.
+  const stops = (lv.plan ?? []).filter(s => s.do === 'go').map(s => s.x);
+  const onStop = (x: number) => stops.some(g => Math.abs(g - x) < (HALF + 2) * TILE);
+  const place = (want: number, spread: number, hardOnly = false) => {
     for (let i = 0; i < want; i++) {
       // La place la plus éloignée de tout ennemi.
       let best = -1, far = 0;
       for (const x of spots) {
+        if (hardOnly && onStop(x)) continue;
         const d = Math.min(...[...foes, ...added.map(a => a.x)].map(f => Math.abs(f - x)), Infinity);
         if (d > far) { far = d; best = x; }
       }
@@ -113,7 +122,7 @@ export function addFoes(lv: LevelData, hard = false): LevelData {
       added.push({ id: `extra-${k}`, type, x: best, y: G * TILE, minX: best - HALF * TILE, maxX: best + HALF * TILE });
     }
   };
-  place(normal, SPREAD);
-  if (hard) place(Math.ceil((foes.length + added.length) * HARD_MORE), HARD_SPREAD);
+  place(normal, SPREAD, hard);
+  if (hard) place(Math.ceil((foes.length + added.length) * HARD_MORE), HARD_SPREAD, true);
   return added.length ? { ...lv, entities: [...lv.entities, ...added] } : lv;
 }

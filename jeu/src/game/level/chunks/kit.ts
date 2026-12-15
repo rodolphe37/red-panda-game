@@ -321,9 +321,17 @@ function splice(lv: LevelData, col: number, parts: [Chunk, Opts][], seed: number
   for (const p of lv.platforms) if (p.x < X && p.x + p.w > X) fail('une plateforme passe par-dessus');
   // Un saut (ou toute étape du parcours) qui part avant la coupure et retombe après : le passage s'ouvrirait sous lui, et ce
   // qu'il franchit (des pointes posées pile sur la coupure) glisserait loin de lui (W02-12 en mode Difficile, 0.88.0).
+  // Dans les deux sens : un détour facultatif peut repartir en arrière par les hauteurs (W04-01 : une montée vers un
+  // coffre), et ses étapes suivantes restent sur ce chemin d'en haut jusqu'au retour : elles comptent aussi.
+  let prev: { end: number; opt: boolean } | null = null;
   for (const st of lv.plan ?? []) {
-    const far = Math.max(st.x, st.to ?? st.x, st.t ?? st.x, st.via ?? st.x);
-    if (st.x < X && far >= X) fail(`l'étape ${st.do} de ${Math.round(st.x)} à ${Math.round(far)} passe par la coupure`);
+    // La pièce secrète est ailleurs (après le portail) : ses étapes ne passent pas sur le parcours.
+    if (st.room) { prev = null; continue; }
+    const xs = [st.x, st.to ?? st.x, st.t ?? st.x, st.via ?? st.x];
+    if (st.opt && prev?.opt) xs.push(prev.end);
+    const lo = Math.min(...xs), hi = Math.max(...xs);
+    if (lo < X && hi >= X) fail(`l'étape ${st.do} de ${Math.round(lo)} à ${Math.round(hi)} passe par la coupure`);
+    prev = { end: st.to ?? st.x, opt: !!st.opt };
   }
   for (const s of lv.shades) if (s.x < X && s.x + s.w > X) fail('une zone sombre passe par-dessus');
   // Un levier, un relais (ou la roue qui tourne avec) et ce qu'ils commandent restent du même côté : séparés, le levier
@@ -373,6 +381,17 @@ function splice(lv: LevelData, col: number, parts: [Chunk, Opts][], seed: number
   const dr = row - 10, DY = dr * TILE;
   // Plus bas, les dernières lignes du passage sortent du niveau : une salle creusée sous le sol n'y aurait plus de fond.
   if (dr > 0 && b.shades.some(s => s.y + s.h > (lv.rows - dr) * TILE)) fail(`le sol y est ${dr} ligne(s) plus bas : une salle sous le sol sortirait du niveau`);
+  // De même pour tout ce qui est sous le sol (W01-08 en Difficile : une cave sans zone sombre, son coffre posé sur un fond
+  // qui disparaissait) : les lignes perdues doivent être pareilles à la dernière gardée, et rien n'y est posé.
+  if (dr > 0) {
+    const keep = lv.rows - 1 - dr;
+    for (let r = keep + 1; r < lv.rows; r++) for (let x = 0; x < W; x++) {
+      if (b.grid[r * W + x] !== b.grid[keep * W + x]) fail(`le sol y est ${dr} ligne(s) plus bas : le fond du passage sortirait du niveau`);
+    }
+    // L'eau et les courants montent du bas du niveau : ils sont recalés plus bas (ci-dessous).
+    const lost = b.entities.find(e => e.type !== 'water' && e.type !== 'wind' && e.y >= (lv.rows - dr) * TILE);
+    if (lost) fail(`le sol y est ${dr} ligne(s) plus bas : ${lost.id} (${lost.type}, y = ${lost.y}) sortirait du niveau`);
+  }
   const src = (r: number) => Math.min(lv.rows - 1, Math.max(0, r - dr));
 
   // 3. La grille : la gauche, le passage, la droite.

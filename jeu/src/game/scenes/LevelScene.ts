@@ -317,7 +317,9 @@ const THEMES: Record<ThemeKey, ThemeArt> = {
     // du monde (W04-18, W04-07) : pierre crème, joints et fissures ambre, dalle nacrée entre deux nuages.
     layers: [['cl_bg_sky', 0.04, 0xffffff], ['cl_bg_far', 0.12, 0xf4f2ff], ['cl_bg_midfar', 0.3, 0xe8e6f6], ['cl_bg_midnear', 0.6, 0xd4d2e8]],
     top: 'cl_ground_top', topH: 96, lift: 11, fill: 'cl_ground_fill',
-    capL: ['cl_ground_cap_l', -15], capR: ['cl_ground_cap_r', -104], capDirt: 170, under: ['cl_ground_under', 41, 14],
+    // Embouts (0.90.2) : le bord herbu dépasse du flanc d'environ 18 px, ses nuages du dessus entiers ; la roche arrondie
+    // et le nuage du dessous de la planche ne sont pas repris (on aurait dit une île posée devant une colonne).
+    capL: ['cl_ground_cap_l', -23, -21], capR: ['cl_ground_cap_r', -97, -21], under: ['cl_ground_under', 41, 14],
     plank: { mid: 'cl_plank_mid', l: ['cl_plank_l', -32, 0], r: ['cl_plank_r', -1, 0] },
     edge: '70,62,110', shade: 0x7c7aa6, farTint: 0xdcdaf0, mist: 0xffffff,
     breakable: { sheet: 'cl_breakable', frame: 1, size: 178, debris: ['cl_breakable', [4, 5, 6, 9]] },
@@ -3685,6 +3687,9 @@ export class LevelScene extends Phaser.Scene {
       // Mode Difficile : les ennemis vont plus vite (`dt` multiplié par `foeSpeed`), mais leur avertissement garde sa
       // durée (guide § 8.3 : jamais moins de 0,6 s) : entré en 'warn' à l'image d'avant, son temps est allongé d'autant.
       if (e.mode === 'warn' && e.lastMode !== 'warn') e.timer *= this.foeSpeed;
+      // Le piqué des oiseaux (corbeau, cerf-volant, libellule, mouette) garde lui aussi sa durée : plus rapide, il
+      // rattraperait en remontant le panda qui file sans s'arrêter, comme le conseille sa consigne.
+      if (e.kind === 'crow' && e.mode === 'dash' && e.lastMode !== 'dash') e.timer *= this.foeSpeed;
       e.lastMode = e.mode;
       e.timer = Math.max(0, e.timer - dt);
       e.cool = Math.max(0, e.cool - dt);
@@ -4006,7 +4011,7 @@ export class LevelScene extends Phaser.Scene {
             e.sprite.play(fk(e, 'dive'));
           }
         } else if (e.mode === 'dash') {
-          const k = 1 - e.timer / CROW_DIVE, from = e.from ?? home, to = e.to ?? home;
+          const k = 1 - e.timer / (CROW_DIVE * this.foeSpeed), from = e.from ?? home, to = e.to ?? home;
           e.x = Phaser.Math.Clamp(from + 2 * (to - from) * k, minX, maxX);
           e.hop = CROW_LOW + (CROW_PERCH - CROW_LOW) * (1 - 2 * k) ** 2;
           if (k > 0.5 && e.sprite.anims.currentAnim?.key !== fk(e, 'rise')) e.sprite.play(fk(e, 'rise'));

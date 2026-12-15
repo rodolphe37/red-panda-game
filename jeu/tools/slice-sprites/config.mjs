@@ -62,7 +62,7 @@ export const SHEETS = [
 const TL01 = OB + 'TL01_terrain-W01_6_v2_voile-faible.png';
 const TL02 = OB + 'TL02_plateformes-fines_6_v2.png';
 export const IMAGES = [
-  { key: 'ground_top', src: TL01, crop: { left: 25, top: 196, width: 503, height: 160 }, alphaFloor: 150, tileX: 0.18, height: 120, out: 'worlds/w01/ground_top' },
+  { key: 'ground_top', src: TL01, crop: { left: 25, top: 196, width: 503, height: 160 }, alphaFloor: 150, fadeBottom: 0.2, tileX: 0.18, height: 120, out: 'worlds/w01/ground_top' },
   { key: 'ground_fill', src: TL01, crop: { left: 612, top: 114, width: 346, height: 338 }, tileX: 0.2, tileY: 0.2, height: 192, out: 'worlds/w01/ground_fill' },
   { key: 'ground_cap_l', src: TL01, crop: { left: 1062, top: 168, width: 190, height: 266 }, alphaFloor: 70, fadeInner: { side: 'right', width: 0.5 }, height: 200, out: 'worlds/w01/ground_cap_l' },
   { key: 'ground_cap_r', src: TL01, crop: { left: 300, top: 608, width: 192, height: 266 }, alphaFloor: 70, fadeInner: { side: 'left', width: 0.46 }, height: 200, out: 'worlds/w01/ground_cap_r' },
@@ -223,7 +223,7 @@ SHEETS.push(
 
 IMAGES.push(
   { key: 'vplat', src: OB + 'P01-P02_plateformes-mobiles_7_v2.png', crop: { left: 161, top: 391, width: 493, height: 399 }, height: 240, out: 'worlds/w01/vplat' },
-  { key: 'water_top', src: OB + 'TL05_eau_8_v2.png', crop: { left: 39, top: 155, width: 500, height: 85 }, tileX: 0.15, height: 44, out: 'worlds/w01/water_top' },
+  { key: 'water_top', src: OB + 'TL05_eau_8_v2.png', crop: { left: 39, top: 155, width: 500, height: 85 }, fadeBottom: 0.27, tileX: 0.15, height: 44, out: 'worlds/w01/water_top' },
   { key: 'water_body', src: OB + 'TL05_eau_8_v2.png', crop: { left: 70, top: 470, width: 620, height: 120 }, tileX: 0.15, tileY: 0.2, height: 96, out: 'worlds/w01/water_body' },
   { key: 'mist', src: OB + 'TL08_brume_3-calques_v2.png', crop: { left: 5, top: 247, width: 2163, height: 166 }, tileX: 0.1, height: 150, out: 'worlds/w01/mist' },
   // Fumée de cendre des forges (monde 9) : la même brume, grise, que le thème teinte de cendre chaude.
@@ -300,7 +300,7 @@ const enemy = (name, a, b, cell, scaleA, scaleB, fps, extra = {}, extraB = {}) =
 
 IMAGES.push(
   // Grottes : bande de sol à liseré turquoise, bloc veiné, extrémités arrondies de la bande.
-  { key: 'cv_ground_top', src: W2T, crop: { left: 142, top: 296, width: 440, height: 196 }, alphaFloor: 70, tileX: 0.18, height: 120, out: w2 + 'ground_top' },
+  { key: 'cv_ground_top', src: W2T, crop: { left: 142, top: 296, width: 440, height: 196 }, alphaFloor: 70, fadeBottom: 0.2, tileX: 0.18, height: 120, out: w2 + 'ground_top' },
   // Dessous des blocs suspendus : le bas bosselé de la bande de sol, à la même échelle qu'elle.
   { key: 'cv_ground_under', src: W2T, crop: { left: 142, top: 420, width: 440, height: 72 }, alphaFloor: 70, tileX: 0.18, height: 44, out: w2 + 'ground_under' },
   { key: 'cv_ground_fill', src: W2T, crop: { left: 733, top: 219, width: 285, height: 270 }, tileX: 0.2, tileY: 0.2, height: 192, out: w2 + 'ground_fill' },
@@ -310,14 +310,14 @@ IMAGES.push(
   { key: 'cv_plank_mid', src: W2P, crop: { left: 650, top: 221, width: 180, height: 117 }, alphaFloor: 70, tileX: 0.15, height: 54, out: w2 + 'plank_mid' },
   { key: 'cv_plank_l', src: W2P, crop: { left: 530, top: 221, width: 120, height: 117 }, alphaFloor: 70, height: 54, out: w2 + 'plank_l' },
   { key: 'cv_plank_r', src: W2P, crop: { left: 830, top: 221, width: 92, height: 117 }, alphaFloor: 70, height: 54, out: w2 + 'plank_r' },
-  { key: 'cv_water_top', src: W2E, crop: { left: 1630, top: 556, width: 520, height: 56 }, tileX: 0.15, height: 44, out: w2 + 'water_top' },
+  { key: 'cv_water_top', src: W2E, crop: { left: 1630, top: 556, width: 520, height: 56 }, fadeBottom: 0.27, tileX: 0.15, height: 44, out: w2 + 'water_top' },
   { key: 'cv_water_body', src: W2E, crop: { left: 1630, top: 596, width: 520, height: 52 }, tileX: 0.15, tileY: 0.2, height: 96, out: w2 + 'water_body' },
   { key: 'cv_bg_sky', src: OB + 'W02-13_couche1-sky_v2.png', tileX: 0.15, height: 1080, jpg: true, out: w2 + 'bg_sky' },
   { key: 'cv_bg_far', src: OB + 'W02-13_couche2-far_v2.png', tileX: 0.12, height: 1080, out: w2 + 'bg_far' },
   { key: 'cv_bg_midfar', src: OB + 'W02-13_couche3-mid-far_v2.png', tileX: 0.12, height: 1080, out: w2 + 'bg_midfar' },
   { key: 'cv_portal_frame', src: OB + 'W02-12_portail-cristallin_cadre_v2.png', height: 360, out: w2 + 'portal_frame' },
   // Village : plancher sur poutres, mur de pierre, planches fines sur consoles.
-  { key: 'vg_ground_top', src: W3T, crop: { left: 420, top: 68, width: 320, height: 104 }, tileX: 0.08, height: 96, out: w3 + 'ground_top' },
+  { key: 'vg_ground_top', src: W3T, crop: { left: 420, top: 68, width: 320, height: 104 }, fadeBottom: 0.2, tileX: 0.08, height: 96, out: w3 + 'ground_top' },
   { key: 'vg_ground_fill', src: W3T, crop: { left: 855, top: 170, width: 160, height: 125 }, tileX: 0.2, tileY: 0.2, height: 150, out: w3 + 'ground_fill' },
   // Embouts de passerelle : bout de planche arrondi, poteau et jambe de force. Même échelle que la bande (96 / 104).
   { key: 'vg_ground_cap_l', src: W3T, crop: { left: 22, top: 58, width: 344, height: 266 }, alphaFloor: 70, height: 246, out: w3 + 'ground_cap_l' },
@@ -696,10 +696,10 @@ SHEETS.push(
 IMAGES.push(
   // Sol des îles : herbe tendre sur roche crème. Bande et bloc pris dans la bande répétable et le bloc de remplissage, à
   // l'échelle 0,6 ; les embouts sont les extrémités arrondies de la ligne 1, au bord intérieur fondu.
-  { key: 'cl_ground_top', src: W4T, crop: { left: 832, top: 95, width: 198, height: 160 }, alphaFloor: 40, tileX: 0.15, height: 96, out: w4 + 'ground_top', pack: 'w04' },
+  { key: 'cl_ground_top', src: W4T, crop: { left: 880, top: 95, width: 150, height: 160 }, alphaFloor: 40, fadeBottom: 0.25, tileX: 0.15, height: 96, out: w4 + 'ground_top', pack: 'w04' },
   { key: 'cl_ground_fill', src: W4T, crop: { left: 110, top: 560, width: 320, height: 320 }, tileX: 0.2, tileY: 0.2, height: 192, out: w4 + 'ground_fill', pack: 'w04' },
-  { key: 'cl_ground_cap_l', src: W4T, crop: { left: 40, top: 95, width: 200, height: 300 }, alphaFloor: 40, fadeInner: { side: 'right', width: 0.3 }, height: 180, out: w4 + 'ground_cap_l', pack: 'w04' },
-  { key: 'cl_ground_cap_r', src: W4T, crop: { left: 1296, top: 95, width: 200, height: 300 }, alphaFloor: 40, fadeInner: { side: 'left', width: 0.3 }, height: 180, out: w4 + 'ground_cap_r', pack: 'w04' },
+  { key: 'cl_ground_cap_l', src: W4T, crop: { left: 40, top: 60, width: 200, height: 232 }, alphaFloor: 40, fadeInner: { side: 'right', width: 0.3 }, fadeBottom: 0.15, height: 139, out: w4 + 'ground_cap_l', pack: 'w04' },
+  { key: 'cl_ground_cap_r', src: W4T, crop: { left: 1296, top: 60, width: 200, height: 232 }, alphaFloor: 40, fadeInner: { side: 'left', width: 0.3 }, fadeBottom: 0.15, height: 139, out: w4 + 'ground_cap_r', pack: 'w04' },
   { key: 'cl_ground_under', src: W4T, crop: { left: 500, top: 320, width: 520, height: 68 }, alphaFloor: 40, tileX: 0.15, height: 41, out: w4 + 'ground_under', pack: 'w04' },
   // Plateforme fine : le nuage solide de W04-02, coupé en trois (bouts arrondis, milieu répété).
   { key: 'cl_plank_mid', src: W4P, crop: { left: 1010, top: 205, width: 150, height: 145 }, alphaFloor: 40, tileX: 0.2, height: 54, out: w4 + 'plank_mid', pack: 'w04' },
@@ -866,7 +866,7 @@ SHEETS.push(
 IMAGES.push(
   // Sol du marais : mousse refroidie sur vase sombre et galets. Bande prise dans la bande répétable (sans la touffe ni les
   // perles du milieu), à l'échelle 0,6 ; les embouts sont les extrémités arrondies de la ligne 1, au bord intérieur fondu.
-  { key: 'mr_ground_top', src: W5T, crop: { left: 525, top: 150, width: 175, height: 160 }, alphaFloor: 40, recolor: MOSS, tileX: 0.15, height: 96, out: w5 + 'ground_top', pack: 'w05' },
+  { key: 'mr_ground_top', src: W5T, crop: { left: 525, top: 150, width: 175, height: 160 }, alphaFloor: 40, recolor: MOSS, fadeBottom: 0.2, tileX: 0.15, height: 96, out: w5 + 'ground_top', pack: 'w05' },
   { key: 'mr_ground_fill', src: W5T, crop: { left: 92, top: 597, width: 356, height: 324 }, recolor: MOSS, tileX: 0.2, tileY: 0.2, height: 192, out: w5 + 'ground_fill', pack: 'w05' },
   { key: 'mr_ground_cap_l', src: W5T, crop: { left: 27, top: 150, width: 190, height: 280 }, alphaFloor: 40, recolor: MOSS, fadeInner: { side: 'right', width: 0.3 }, height: 168, out: w5 + 'ground_cap_l', pack: 'w05' },
   { key: 'mr_ground_cap_r', src: W5T, crop: { left: 1318, top: 150, width: 190, height: 280 }, alphaFloor: 40, recolor: MOSS, fadeInner: { side: 'left', width: 0.3 }, height: 168, out: w5 + 'ground_cap_r', pack: 'w05' },
@@ -1034,7 +1034,7 @@ IMAGES.push(
   // à l'échelle 0,59 ; les embouts sont les bouts arrondis des pièces gauche et droite (coupés avant leur tuile
   // turquoise), au bord intérieur fondu ; les
   // flancs, le rebord du bloc carré (dessin 4), répété sur la hauteur de chaque paroi à l'air libre.
-  { key: 'du_ground_top', src: W6T, crop: { left: 640, top: 156, width: 150, height: 162 }, alphaFloor: 40, tileX: 0.15, height: 96, out: w6 + 'ground_top', pack: 'w06' },
+  { key: 'du_ground_top', src: W6T, crop: { left: 640, top: 156, width: 150, height: 162 }, alphaFloor: 40, fadeBottom: 0.2, tileX: 0.15, height: 96, out: w6 + 'ground_top', pack: 'w06' },
   { key: 'du_ground_fill', src: W6T, crop: { left: 95, top: 535, width: 340, height: 320 }, tileX: 0.2, tileY: 0.2, height: 192, out: w6 + 'ground_fill', pack: 'w06' },
   { key: 'du_ground_cap_l', src: W6T, crop: { left: 28, top: 156, width: 140, height: 200 }, alphaFloor: 40, fadeInner: { side: 'right', width: 0.3 }, height: 119, out: w6 + 'ground_cap_l', pack: 'w06' },
   { key: 'du_ground_cap_r', src: W6T, crop: { left: 1380, top: 156, width: 128, height: 200 }, alphaFloor: 40, fadeInner: { side: 'left', width: 0.3 }, height: 119, out: w6 + 'ground_cap_r', pack: 'w06' },
@@ -1049,7 +1049,7 @@ IMAGES.push(
   { key: 'du_plank_r', src: W6P, crop: { left: 851, top: 190, width: 54, height: 123 }, alphaFloor: 40, height: 54, out: w6 + 'plank_r', pack: 'w06' },
   // Sables mouvants, l'eau des dunes : surface prise dans la bande de rides de la dalle de sable chantant (W06-06, dessin
   // 10), corps dans le sable damé de la dalle levée (dessin 12).
-  { key: 'du_quick_top', src: W6M, crop: { left: 70, top: 1090, width: 300, height: 62 }, alphaFloor: 40, tileX: 0.2, height: 44, out: w6 + 'quick_top', pack: 'w06' },
+  { key: 'du_quick_top', src: W6M, crop: { left: 70, top: 1090, width: 300, height: 62 }, alphaFloor: 40, fadeBottom: 0.27, tileX: 0.2, height: 44, out: w6 + 'quick_top', pack: 'w06' },
   { key: 'du_quick_body', src: W6M, crop: { left: 960, top: 1000, width: 170, height: 90 }, tileX: 0.2, tileY: 0.2, height: 128, out: w6 + 'quick_body', pack: 'w06' },
   { key: 'du_portal_frame', src: OB + 'W06-12_portail-dunes_v3.png', height: 360, out: w6 + 'portal_frame', pack: 'w06' },
   { key: 'du_bg_sky', src: OB + 'W06-13_couche1-ciel_v3.png', heal: SUN, tileX: 0.15, height: 1080, jpg: true, out: w6 + 'bg_sky', pack: 'w06' },
@@ -1373,7 +1373,7 @@ IMAGES.push(
   { key: 'lg_plank_l', src: W8P, crop: { left: 268, top: 244, width: 64, height: 100 }, alphaFloor: 40, height: 50, out: w8 + 'plank_l', pack: 'w08' },
   { key: 'lg_plank_r', src: W8P, crop: { left: 268, top: 244, width: 64, height: 100 }, flop: true, alphaFloor: 40, height: 50, out: w8 + 'plank_r', pack: 'w08' },
   // Eau de la lagune (W08-06, ligne 3, dessin 9) : la crête de la vague et le corps aux reflets, répétables.
-  { key: 'lg_water_top', src: W8M, crop: { left: 44, top: 706, width: 262, height: 58 }, alphaFloor: 40, tileX: 0.12, height: 44, out: w8 + 'water_top', pack: 'w08' },
+  { key: 'lg_water_top', src: W8M, crop: { left: 44, top: 706, width: 262, height: 58 }, alphaFloor: 40, fadeBottom: 0.27, tileX: 0.12, height: 44, out: w8 + 'water_top', pack: 'w08' },
   { key: 'lg_water_body', src: W8M, crop: { left: 60, top: 768, width: 230, height: 38 }, tileX: 0.2, tileY: 0.3, height: 64, out: w8 + 'water_body', pack: 'w08' },
   // Courant marin (P27, ligne 1, dessin 1) : bande turquoise aux traînées en flèches, répétée sur la zone du courant ; le
   // jeu la fait défiler. Marée montante (P29, ligne 3, dessin 8) : crête pourpre, répétée sur la largeur de la marée.
@@ -1514,7 +1514,7 @@ IMAGES.push(
   { key: 'fo_plank_l', src: W9P, crop: { left: 876, top: 204, width: 48, height: 48 }, alphaFloor: 40, height: 44, out: w9 + 'plank_l', pack: 'w09' },
   { key: 'fo_plank_r', src: W9P, crop: { left: 876, top: 204, width: 48, height: 48 }, flop: true, alphaFloor: 40, height: 44, out: w9 + 'plank_r', pack: 'w09' },
   // Lave des vides (W09-06, ligne 2, dessin 1, la roche en fusion) : sa croûte du dessus et le cœur rougeoyant, répétables.
-  { key: 'fo_lava_top', src: W9M, crop: { left: 60, top: 489, width: 220, height: 40 }, alphaFloor: 40, tileX: 0.15, height: 44, out: w9 + 'lava_top', pack: 'w09' },
+  { key: 'fo_lava_top', src: W9M, crop: { left: 60, top: 489, width: 220, height: 40 }, alphaFloor: 40, fadeBottom: 0.27, tileX: 0.15, height: 44, out: w9 + 'lava_top', pack: 'w09' },
   { key: 'fo_lava_body', src: W9M, crop: { left: 70, top: 522, width: 200, height: 70 }, tileX: 0.2, tileY: 0.3, height: 64, out: w9 + 'lava_body', pack: 'w09' },
   // Tapis de laiton (W09-06, ligne 4) : ses deux bouts à rouleau et sa bande, qui se raccorde et que le jeu fait défiler.
   { key: 'fo_belt_l', src: W9M, crop: { left: 51, top: 1031, width: 120, height: 148 }, alphaFloor: 40, height: 60, out: w9 + 'belt_l', pack: 'w09' },

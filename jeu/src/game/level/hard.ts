@@ -46,6 +46,30 @@ function optsOf(parts: string[]): Opts | null {
  *  d'avance, `secretRoom.ts`). */
 export type Doubled = { lv: LevelData; col: (c: number) => number };
 
+/** Objets qui blessent ou qui bougent (tout sauf le décor, les lucioles, les panneaux et les repères). */
+const CALM = new Set(['decor', 'animal', 'firefly', 'gold', 'hint', 'sign', 'flower', 'checkpoint', 'exit', 'chest', 'power', 'fragment', 'water', 'wind']);
+/** Un ennemi ou un piège à moins de FOE_GAP cases de la coupure `x`, avec sa ronde. */
+const FOE_GAP = 5;
+function nearFoe(lv: LevelData, x: number): boolean {
+  return lv.entities.some(e => !CALM.has(e.type)
+    && Math.min(e.x, e.minX ?? e.x) - FOE_GAP * TILE < x && Math.max(e.x, e.maxX ?? e.x) + FOE_GAP * TILE > x);
+}
+
+/** Zone d'un ennemi ou d'un piège : sa ronde, ou sa place. */
+const zoneOf = (e: LevelData['entities'][number]): [number, number] => [Math.min(e.x, e.minX ?? e.x), Math.max(e.x, e.maxX ?? e.x)];
+/**
+ * Le passage posé de `x0` à `x1` serre-t-il deux ennemis l'un contre l'autre à un de ses raccords (W07-14 : une hermine du
+ * niveau et une du passage, à deux cases : on ne pouvait reculer devant l'une sans tomber sur l'autre) ?
+ */
+function crowded(lv: LevelData, x0: number, x1: number): boolean {
+  const z = lv.entities.filter(e => !CALM.has(e.type)).map(e => ({ z: zoneOf(e), inside: e.x >= x0 && e.x < x1 }));
+  for (const a of z) for (const b of z) {
+    if (a.inside || !b.inside) continue;
+    if (Math.max(b.z[0] - a.z[1], a.z[0] - b.z[1]) < FOE_GAP * TILE) return true;
+  }
+  return false;
+}
+
 export function doubleRoute(lv: LevelData, world: number): Doubled {
   const cuts: [number, number][] = [];
   const col = (c: number) => cuts.reduce((x, [at, w]) => (x >= at ? x + w : x), c);
@@ -83,8 +107,13 @@ export function doubleRoute(lv: LevelData, world: number): Doubled {
         if (at < EDGE || at > out.cols - EDGE) continue;
         // Ni juste avant un passage existant : son départ, 1,5 case avant lui, tomberait dans le nouveau.
         if ((out.segments ?? []).some(sg => at * TILE <= sg.x0 && sg.x0 - at * TILE < 3 * TILE)) continue;
+        // Ni au ras d'un ennemi : on arrive sur le passage en sortant de sa ronde (le départ du robot, 1,5 case avant le
+        // passage, tomberait dedans), et le saut qui le passe retomberait au bord du nouveau tronçon.
+        if (nearFoe(out, at * TILE)) continue;
         try {
-          out = lengthen(out, [[at, [part]]], 9001 + k * 13);
+          const next = lengthen(out, [[at, [part]]], 9001 + k * 13);
+          if (crowded(next, at * TILE, (at + w) * TILE)) continue;
+          out = next;
           cuts.push([at, w]);
           placed = true;
           break;
