@@ -17,6 +17,17 @@ export function isIosSafari(): boolean {
   return isIOS() && /safari/i.test(ua) && !/crios|fxios|edgios|opios/i.test(ua);
 }
 
+/**
+ * Navigateur intégré d'une application (Facebook, Messenger, Instagram) : une vue web sans plein écran ni installation,
+ * qui ne couche pas l'écran. Le jeu demande alors de l'ouvrir dans le vrai navigateur.
+ */
+export function inAppBrowser(): 'Facebook' | 'Instagram' | null {
+  const ua = navigator.userAgent;
+  if (/Instagram/i.test(ua)) return 'Instagram';
+  if (/FBAN|FBAV|FB_IAB|FBIOS|Messenger/i.test(ua)) return 'Facebook';
+  return null;
+}
+
 /** Écran tactile (téléphone, tablette). */
 export const isTouch = () => window.matchMedia('(pointer: coarse)').matches;
 

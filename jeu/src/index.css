@@ -717,6 +717,9 @@ button:focus-visible { outline: 3px solid var(--ambre); outline-offset: 2px; }
 .rotate-hint { background-size: cover; background-position: center; }
 .rotate-hint strong { color: var(--ambre); font-size: 1.5rem; font-weight: 700; line-height: 1.15; }
 .rotate-hint p { max-width: 34ch; margin: 0; color: rgb(255 255 255 / .88); font-size: .98rem; line-height: 1.35; text-wrap: balance; }
+.rotate-hint .install-cta { margin-top: 12px; }
+.rotate-hint p.rotate-hint-app { margin-top: 14px; padding: 10px 14px; border-radius: 12px; background: rgb(0 0 0 / .35); color: #fff; }
+.rotate-hint p.rotate-hint-help { margin-top: 10px; font-size: .86rem; color: rgb(255 255 255 / .72); }
 .rotate-hint-icon { width: auto; height: min(132px, 30dvh); margin-bottom: 8px; filter: drop-shadow(0 8px 16px rgb(0 0 0 / .35)); }
 /* Le téléphone se couche puis se redresse ; la fenêtre respire en largeur. */
 .rotate-hint-icon.phone { animation: rotate-hint-turn 2.8s ease-in-out infinite; }

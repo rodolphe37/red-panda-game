@@ -150,6 +150,11 @@ async function device(size) {
     viewport: { width: size.width, height: size.height }, deviceScaleFactor: 1,
     isMobile: size.phone, hasTouch: size.phone, locale: 'fr-FR',
   });
+  // Les attentes mesurent la mise en page, pas la vitesse : deux pages en rendu logiciel, sur une machine déjà occupée
+  // (la CI, ou un poste où tournent l'aperçu et le robot), mettaient parfois plus de 30 s (le délai de Playwright) à
+  // montrer un écran, et le parcours de l'ordinateur échouait sans rien de cassé (0.86.6). Un écran vraiment absent
+  // échoue toujours, au bout de 90 s.
+  context.setDefaultTimeout(90_000);
   // Serveur de sauvegarde simulé : il répond présent et accepte les envois.
   await context.route('**/api/**', route => {
     const url = new URL(route.request().url());
@@ -212,7 +217,7 @@ async function check(page, size, label) {
 /** Laisse l'écran se poser : un court délai (rendu React, sons), puis la fin de toutes les animations CSS qui ne bouclent pas. */
 async function settle(page, ms = 400) {
   await page.waitForTimeout(ms);
-  await page.waitForFunction(() => document.getAnimations().every(a => a.playState !== 'running' || a.effect?.getComputedTiming().iterations === Infinity), null, { timeout: 10_000 });
+  await page.waitForFunction(() => document.getAnimations().every(a => a.playState !== 'running' || a.effect?.getComputedTiming().iterations === Infinity), null, { timeout: 30_000 });
 }
 const button = (page, name) => page.getByRole('button', { name, exact: true });
 async function click(page, name) {
@@ -239,7 +244,7 @@ async function runScreens(size, context) {
     // Première ouverture de la carte du monde : l'écran de chargement animé (le panda court), puis la carte.
     await page.waitForSelector('.map-loading');
     await check(page, size, 'chargement de la carte');
-    await page.waitForFunction(() => !document.querySelector('.map-loading'), null, { timeout: 20_000 });
+    await page.waitForFunction(() => !document.querySelector('.map-loading'), null, { timeout: 60_000 });
     await check(page, size, 'carte');
 
     await click(page, 'Réglages');
@@ -387,13 +392,13 @@ async function runScreens(size, context) {
     await settle(page);
     await check(page, size, 'pause');
     await click(page, 'Reprendre');
-    await page.waitForFunction(() => !document.querySelector('.overlay'), null, { timeout: 10_000 });
+    await page.waitForFunction(() => !document.querySelector('.overlay'), null, { timeout: 30_000 });
     await settle(page, 600);
     // L'écran de fin vient 1,9 s après la victoire (minuterie Phaser). Le rendu logiciel du navigateur sans tête tombe à
     // quelques images par seconde avec les confettis, et Phaser plafonne alors chaque image à 16 ms : on avance son horloge
     // de 2,5 s d'un coup. C'est la mise en page de l'écran qu'on vérifie ici, pas sa minuterie.
     await page.evaluate(() => { const L = window.__level; if (!L) throw new Error(`plus de niveau après la pause (écran : ${document.querySelector('.stage')?.innerText.slice(0, 60)})`); L.win(); L.time.preUpdate(L.time.now, 0); L.time.update(L.time.now, 2500); });
-    await page.waitForSelector('.overlay .card', { timeout: 20_000 }).catch(async e => {
+    await page.waitForSelector('.overlay .card', { timeout: 60_000 }).catch(async e => {
       const state = await page.evaluate(() => ({ paused: window.__level.scene.isPaused(), finished: window.__level.finished, now: window.__level.time.now }));
       throw new Error(`${e.message.split('\n')[0]} ; état du niveau : ${JSON.stringify(state)}`);
     });
@@ -440,7 +445,7 @@ async function runScreens(size, context) {
     await page.keyboard.press('Escape');
     await click(page, 'Carte');
     await page.waitForSelector('.map');
-    await page.waitForFunction(() => !document.querySelector('.map-loading'), null, { timeout: 20_000 });
+    await page.waitForFunction(() => !document.querySelector('.map-loading'), null, { timeout: 60_000 });
     await click(page, 'Jouer');
     await level();
     await walks('pause, « Carte » puis « Jouer »');
@@ -457,6 +462,12 @@ async function runScreens(size, context) {
     await page.close();
   }
 }
+
+/** Ligne de ce script où le parcours s'est arrêté : une attente qui expire ne dit pas laquelle. */
+const where = e => {
+  const line = e.stack?.split('\n').find(l => l.includes('check-screens.mjs'))?.match(/:(\d+):\d+\)?$/)?.[1];
+  return line ? ` (check-screens.mjs, ligne ${line})` : '';
+};
 
 const started = Date.now();
 try {
@@ -475,7 +486,7 @@ try {
   const worker = async () => {
     for (let size = queue.shift(); size; size = queue.shift()) {
       const before = failures.filter(f => f.where.startsWith(size.name)).length;
-      await runSize(size).catch(e => failures.push({ where: `${size.name} · parcours`, problems: [e.message.split('\n')[0]] }));
+      await runSize(size).catch(e => failures.push({ where: `${size.name} · parcours`, problems: [`${e.message.split('\n')[0]}${where(e)}`] }));
       const after = failures.filter(f => f.where.startsWith(size.name)).length;
       console.log(`${after === before ? '✓' : '✗'} ${size.name} (${size.width} × ${size.height})`);
     }

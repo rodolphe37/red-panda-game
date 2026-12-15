@@ -51,6 +51,25 @@ export async function exitFullscreen() {
 
 export const toggleFullscreen = () => (isFullscreen() ? exitFullscreen() : enterFullscreen());
 
+/**
+ * Le navigateur sait-il coucher l'écran lui-même (Android : plein écran puis verrou en paysage) ? Utile quand l'écran ne
+ * tourne pas quand on couche le téléphone : rotation automatique coupée, jeu ouvert dans un onglet et pas installé (le
+ * jeu installé, lui, s'ouvre en paysage grâce au manifeste). Safari sur iPhone ne le permet pas.
+ */
+export const canForceLandscape = () =>
+  supported && typeof (window.screen.orientation as LockableOrientation | undefined)?.lock === 'function';
+
+/** Au toucher du bouton « Mettre en paysage » du panneau « Tourne ton téléphone ». */
+export async function forceLandscape() {
+  try {
+    if (!isFullscreen()) {
+      if (root.requestFullscreen) await root.requestFullscreen({ navigationUI: 'hide' });
+      else await root.webkitRequestFullscreen?.();
+    }
+    await (window.screen.orientation as LockableOrientation | undefined)?.lock?.('landscape');
+  } catch { /* refusé : le panneau le voit, l'écran reste debout */ }
+}
+
 /** Au toucher de « Jouer » sur un téléphone ou une tablette : le jeu prend tout l'écran, s'il ne l'a pas déjà. */
 export function fullscreenForPlay() {
   if (isTouch() && !coversScreen()) void enterFullscreen();
