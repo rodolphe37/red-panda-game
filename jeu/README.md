@@ -618,7 +618,7 @@ Brindacier). Le menu et la carte gardent leur musique. Sons, musique, leurs volu
 ## Pas encore fait
 
 **À faire maintenant que les 200 niveaux sont en jeu** (README racine, guide § 15) : le **cœur caché** de chaque monde, la **carte
-bonus**, le **mode duo** avec le lapin (images faites, guide § 8.5), la **manette**, l'**audit des planches** (tous les dessins
+bonus**, le **mode duo** avec le lapin (images faites, guide § 8.5), l'**audit des planches** (tous les dessins
 générés doivent servir en jeu).
 
 Plus ancien, pas encore fait : pentes, accrochage, plaques de pression (O12, la caisse pourra s'y poser), boutique,

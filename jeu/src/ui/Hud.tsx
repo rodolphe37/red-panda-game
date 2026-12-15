@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import { commands, hud, useHud } from '../game/store';
 import { Sprite } from './Sprite';
+import { PAD_LABEL } from '../game/gamepad';
 
 const base = import.meta.env.BASE_URL;
 /** Image du bouton tactile (planche `ui_pad`) qui fait l'action de chaque touche affichée dans la consigne. */
@@ -57,6 +58,7 @@ export function Hud() {
   const boss = useHud(s => s.boss);
   const prompt = useHud(s => s.prompt);
   const promptKey = useHud(s => s.promptKey);
+  const pad = useHud(s => s.gamepad);
   const ready = lantern >= 1;
 
   return (
@@ -116,7 +118,8 @@ export function Hud() {
 
       {prompt && (
         <div className="prompt" role="status">
-          {promptKey && <kbd>{promptKey}</kbd>}
+          {/* Manette : le nom de son bouton (A, B, X), dans une pastille ronde. */}
+          {promptKey && <kbd className={pad ? 'pad-key' : undefined}>{pad ? PAD_LABEL[promptKey] : promptKey}</kbd>}
           {/* Écran tactile : pas de touche à lire, on montre le bouton à presser. */}
           {promptKey && <Sprite sheet="ui_pad" frames={7} frame={PAD_FRAME[promptKey]} className="prompt-pad" />}
           {/* Espaces insécables avant ; : ! ? : une ligne de la consigne ne commence jamais par l'un d'eux. */}

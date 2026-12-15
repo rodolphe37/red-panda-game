@@ -9,6 +9,7 @@ import { createGame } from './game/createGame';
 import { commands, hud, useHud } from './game/store';
 import { Card } from './ui/Card';
 import { ConflictDialog } from './ui/ConflictDialog';
+import { PadDetected } from './ui/PadGuide';
 import { HomeScreen } from './ui/HomeScreen';
 import { Hud } from './ui/Hud';
 import { IntroScreen } from './ui/IntroScreen';
@@ -163,6 +164,8 @@ export default function App() {
       {shape && loadingScreen}
       {problem && <RotateHint problem={problem} />}
       {tuningOpen && <TuningPanel onClose={() => setTuningOpen(false)} />}
+      {/* Première manette branchée : son guide illustré, une fois (`ui/PadGuide.tsx`). */}
+      <PadDetected />
       <UpdateBanner safe={screen !== 'game'} />
     </div>
   );

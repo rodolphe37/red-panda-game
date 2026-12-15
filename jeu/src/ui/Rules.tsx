@@ -1,6 +1,7 @@
 // Règles du jeu (Réglages → Jeu) : ce que montre le HUD et ce qui compte dans un niveau, chaque règle avec son image.
 import type { CSSProperties, ReactNode } from 'react';
 import { lotusPerLevel } from '../game/save';
+import { PadGuide } from './PadGuide';
 
 const base = import.meta.env.BASE_URL;
 
@@ -85,6 +86,12 @@ export function Rules() {
         Trois par niveau : le terminer, trouver ses 3 fragments, et le défi de le finir sans un dégât. Pour un gardien :
         l’apaiser, au plus un dégât, et sans dégât.
       </Rule>
+      {/* La manette (0.89.0) : son guide illustré, pour tous, qu'une manette soit branchée ou non. */}
+      <li className="rules-pad">
+        <span><b>À la manette.</b> Sur ordinateur, une manette branchée (Xbox, PlayStation, Switch Pro…) se joue
+          d’elle-même ; on peut la couper dans Réglages → Jeu → Manette.</span>
+        <PadGuide />
+      </li>
     </ul>
   );
 }

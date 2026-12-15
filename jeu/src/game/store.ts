@@ -44,6 +44,12 @@ export type HudState = {
   lotusMax: number;
   /** Message bref au début d'un niveau (« plus de lotus, le niveau recommence »). */
   notice: string | null;
+  /** La manette est la dernière chose touchée (`game/gamepad.ts`) : les consignes nomment ses boutons. */
+  gamepad: boolean;
+  /** Nom de la manette branchée, ou `null`. */
+  padName: string | null;
+  /** Le guide illustré de la manette est ouvert (première manette branchée). */
+  padGuide: boolean;
   /** Le joueur bloque sur ce niveau : le jeu, en pause, propose le mode assisté pour ce niveau. */
   assistOffer: boolean;
   fireflies: number;
@@ -70,7 +76,7 @@ export type HudState = {
 
 let state: HudState = {
   loading: 0, ready: false, screen: 'home', settings: false, levelId: 'w01-01', levelName: '', packLoading: false, packProgress: 0, packFetch: false, entrySteps: [], entryAt: 0, wide: false,
-  vigour: 3, lotus: tuning.lives, lotusMax: 0, notice: null, assistOffer: false, fireflies: 0, firefliesTotal: 0, fragments: [false, false, false],
+  vigour: 3, lotus: tuning.lives, lotusMax: 0, notice: null, gamepad: false, padName: null, padGuide: false, assistOffer: false, fireflies: 0, firefliesTotal: 0, fragments: [false, false, false],
   lanternReady: 1, glides: 0, glidesMax: 0, prompt: null, promptKey: 'F', tutoKey: null, boss: null, paused: false, results: null, saveTick: 0, debug: '',
 };
 const listeners = new Set<() => void>();

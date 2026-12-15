@@ -8,6 +8,8 @@ import { hud, useHud } from '../game/store';
 import { startTraining } from '../game/training';
 import { forgetTempAssist } from '../game/assist';
 import { MODES, mode, setMode, type Mode } from '../game/difficulty';
+import { padEnabled, setPadEnabled } from '../game/gamepad';
+import { PadGuide } from './PadGuide';
 import { reopenWelcome } from '../game/welcome';
 import { useFullscreen } from '../game/fullscreen';
 import { usePwaInstall } from '../game/install';
@@ -174,6 +176,25 @@ function ModeSection() {
 }
 
 /**
+ * « Manette » (0.89.0) : jouer à la manette ou non, la manette branchée et son guide illustré. Sur un appareil tactile sans
+ * manette branchée, la rubrique n'est pas montrée.
+ */
+function PadSection() {
+  const name = useHud(s => s.padName);
+  const [on, setOn] = useState(padEnabled);
+  const touch = typeof matchMedia === 'function' && matchMedia('(pointer: coarse)').matches;
+  if (touch && !name) return null;
+  return (
+    <Section title="Manette">
+      <Toggle label="Jouer à la manette" hint="Xbox, PlayStation, Switch Pro et la plupart des manettes USB ou Bluetooth."
+        on={on} onChange={v => { setPadEnabled(v); setOn(v); }} />
+      <p className="set-text">{name ? `Manette branchée : ${name}.` : 'Aucune manette branchée : appuie sur un de ses boutons pour qu’elle se montre.'}</p>
+      {on && <PadGuide />}
+    </Section>
+  );
+}
+
+/**
  * « Affichage » : la case Plein écran et l'installation du jeu, là où elles servent. Dans le jeu installé, il n'y a ni l'une
  * ni l'autre : la rubrique n'est pas montrée (elle restait vide jusqu'à la 0.66.4).
  */
@@ -203,6 +224,7 @@ function GameTab({ toast, onTuning }: { toast: (text: string) => void; onTuning:
       <DisplaySection />
       <ReminderSection toast={toast} />
       <ModeSection />
+      <PadSection />
       <Section title="Règles du jeu">
         <Rules />
       </Section>

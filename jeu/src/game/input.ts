@@ -1,4 +1,4 @@
-// Entrées unifiées : clavier (codes physiques, donc AZERTY et QWERTY) et boutons tactiles.
+// Entrées unifiées : clavier (codes physiques, donc AZERTY et QWERTY), boutons tactiles et manette (`gamepad.ts`).
 
 export type Action = 'left' | 'right' | 'up' | 'down' | 'jump' | 'lantern' | 'interact' | 'pause';
 
@@ -16,6 +16,7 @@ const KEYMAP: Record<string, Action> = {
 class Input {
   private keys = new Set<string>();
   private touch = new Set<Action>();
+  private pad = new Set<Action>();
   /** Appuis non encore consommés par la simulation. */
   private pressed = new Map<Action, number>();
 
@@ -35,7 +36,7 @@ class Input {
     });
     window.addEventListener('keyup', e => { if (e.key === 'Meta') this.keys.clear(); else this.keys.delete(e.code); });
     // La page perd la main (autre fenêtre, autre application, écran verrouillé) : plus rien n'est tenu.
-    const releaseAll = () => { this.keys.clear(); this.touch.clear(); };
+    const releaseAll = () => { this.keys.clear(); this.touch.clear(); this.pad.clear(); };
     window.addEventListener('blur', releaseAll);
     window.addEventListener('pagehide', releaseAll);
     document.addEventListener('visibilitychange', () => { if (document.visibilityState !== 'visible') releaseAll(); });
@@ -49,8 +50,17 @@ class Input {
     if (down) this.touch.add(a); else this.touch.delete(a);
   }
 
+  /** Manette : `press` quand le bouton vient de s'enfoncer. */
+  setPad(a: Action, down: boolean, press = false) {
+    if (press) this.press(a);
+    if (down) this.pad.add(a); else this.pad.delete(a);
+  }
+
+  /** La manette quitte le jeu (menu, pause, débranchée) : plus rien n'est tenu par elle. */
+  releasePad() { this.pad.clear(); }
+
   held(a: Action): boolean {
-    if (this.touch.has(a)) return true;
+    if (this.touch.has(a) || this.pad.has(a)) return true;
     for (const code of this.keys) if (KEYMAP[code] === a) return true;
     return false;
   }
