@@ -52,8 +52,9 @@ const ITEMS = {
   // Marché : ni le panier ni le poteau d'amarrage, qui ont de l'eau à leur pied.
   '06': ['B06-06_elements_12_chrome-01.png', [2, 8, 9, 10, 11]],
   '07': ['B07-06_elements_12_chrome-01.png', [8, 9, 10, 11]],
-  // Observatoire : la coupole est animée (elle s'ouvre, `MECH`) ; théâtre : le décor tournant aussi.
-  '09': ['B09-06_elements_12_chrome-01.png', [9, 10, 11, 12]],
+  // Observatoire : la coupole est animée (elle s'ouvre, `MECH`) ; théâtre : le décor tournant aussi, et le rideau noué
+  // (12) n'est pas posé : seul au sol, il pend de nulle part et passait devant le panda (0.93.2, vu par le joueur).
+  '09': ['B09-06_elements_12_chrome-01.png', [9, 10, 11]],
   '10': ['B10-04_souvenirs_10_chrome-01.png', [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]],
 };
 
@@ -115,6 +116,26 @@ export const BONUS_SHEETS = [
     };
   }),
 ];
+
+// Passages et bulles de sève (0.93.2), en cases mesurées sur les planches (`anchor: 'grid'` : la case est l'image entière,
+// les morceaux se raccordent bord à bord).
+// - Tunnel du train (B04-06, 5 et 6) : entrées coupées droit aux colonnes 266 et 484, qui ont les mêmes bandes (or 381–385,
+//   fer vert 391–403, pierre 404–451, noir 452–683) ; le raccord est cette colonne, étirée. Échelle : l'intérieur (232 px)
+//   fait trois cases (288 px), la voûte (74 px) une.
+// - Tuyau de la cuisine (B02-06, 9, 10 et 12) : bout gauche, droit, bout droit, 291 px chacun, coupés droit (même bord de
+//   761 à 968) ; échelle : les trois bout à bout font quatorze cases, l'intérieur (802 à 926) deux.
+// - Bulle de sève (B07-06, ligne 1) : petite, moyenne, pleine, éclatée en gouttes ; centrées par leur masse.
+BONUS_SHEETS.push(
+  { key: 'b04_tunnel', src: BX + 'B04-06_train-nuit_elements_12_chrome-01.png', out: 'bonus/b04/tunnel', cells: [[45, 374, 222, 316], [484, 374, 222, 316]],
+    cell: [276, 392], anchor: 'grid', scale: 1.241, alphaFloor: 40, pack: 'b04', meta: {} },
+  { key: 'b04_tunnel_mid', src: BX + 'B04-06_train-nuit_elements_12_chrome-01.png', out: 'bonus/b04/tunnel_mid', cells: [[266, 374, 1, 316]],
+    cell: [1, 392], anchor: 'grid', scale: 1.241, alphaFloor: 40, pack: 'b04', meta: {} },
+  { key: 'b02_pipe', src: BX + 'B02-06_cuisine_elements_12_chrome-01.png', out: 'bonus/b02/pipe', cells: [[44, 745, 291, 244], [396, 745, 291, 244], [1111, 745, 291, 244]],
+    cell: [448, 376], anchor: 'grid', scale: 1.5395, alphaFloor: 40, pack: 'b02', meta: {} },
+  { key: 'b07_sap', src: BX + 'B07-06_elements_12_chrome-01.png', out: 'bonus/b07/sap',
+    cells: [[171, 215, 105, 84], [479, 140, 183, 165], [773, 84, 256, 253], [1138, 124, 196, 179]], cell: [150, 150], anchor: 'mass', scale: 0.54, alphaFloor: 40,
+    pack: 'b07', meta: {} },
+);
 
 /** Images entières de la carte bonus : sol (bande, embouts, remplissage), plateforme fine, fonds, portail. */
 export const BONUS_IMAGES = [

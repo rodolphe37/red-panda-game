@@ -243,6 +243,9 @@ type ThemeArt = {
   bounce?: { sheet: string; anim?: string; oy: number; w: number; h: number; frames?: number };
   /** Carte bonus : flaque de confiture (cuisine des géants), planche de trois images : bout, milieu répété, bout. */
   jam?: string;
+  /** Carte bonus, arbre-monde : les courants ascendants sont des bulles de sève qui montent (B07-06, ligne 1 : petite,
+   *  moyenne, pleine, éclatée) ; le panda qui y plane monte dans une bulle, qui éclate quand il en sort. */
+  sap?: string;
   /** Lagune : les rafales sont des courants marins (P27) ; la bande d'eau qui file sur la zone, sans panneau. */
   current?: string;
   /** Forges : les socles sont des geysers (W09-06, ligne 1 : 0 un filet de vapeur, 1 à 3 le jet), posés par leur base ;
@@ -349,7 +352,7 @@ const BONUS_MECH: Record<string, Partial<ThemeArt>> = {
     movers: [ride('b06_ride', 29 / 90, 108), ride('b06_ride', 29 / 90, 108), ride('b06_turtle', 46 / 170, 48, 'b06_turtle', true)],
     bounce: pad('b06_bounce', 110, 70, 44),
   },
-  '07': { bounce: pad('b07_bounce', 140, 70, 50) },
+  '07': { bounce: pad('b07_bounce', 140, 70, 50), sap: 'b07_sap' },
   '08': { bounce: pad('b08_bounce', 120, 56, 44, false, 4) },
   '09': { fragile: { sheet: 'b09_trap', w: 190, scale: 1, ox: 0.5, oy: 4 / 170, shake: 1.2 } },
 };
@@ -693,6 +696,13 @@ const FOOT: Record<string, [number, number]> = {
 };
 /** Pointes dangereuses : boîte de contact (u), plus petite que le dessin pour rester juste. */
 const SPIKE_W = 30, SPIKE_H = 34;
+/** Tunnel du train et tuyau de la cuisine (`config-bonus.mjs`) : px de l'image entre son haut et le sol du passage ;
+ *  somme des couleurs sous laquelle un px de l'entrée du tunnel est son intérieur sombre. */
+const TUNNEL_FLOOR = 385, PIPE_FLOOR = 279, TUNNEL_DARK = 230;
+/** Bulle de sève autour du panda : échelle de la bulle pleine (B07-06, dessin 3). */
+const SAP_BUBBLE = 1.2;
+/** Bulle de sève : décalage (px) sous le milieu de la case du panda, où est le milieu de son dessin en plané. */
+const SAP_DY = 12;
 /** Lézard-mirage : un peu transparent, il miroite (son dessin couleur de sable s'effaçait sur le sable à 0,62). */
 const LIZARD_ALPHA = 0.72, LIZARD_SHIMMER = 0.92;
 /** Dalle de l'écho des dunes : largeur et hauteur du dessus au-dessus du sol (u), durée levée (s). */
@@ -1201,6 +1211,8 @@ export class LevelScene extends Phaser.Scene {
   private floats: Platform[] = [];
   /** Bulle d'air : temps qui lui reste (s), temps passé à flotter sur l'eau, son dessin autour du panda. */
   private bubbleT = 0;
+  /** Arbre-monde : la bulle de sève où monte le panda, derrière et devant lui (`stepSap`). */
+  private sapBubble?: [Phaser.GameObjects.Sprite, Phaser.GameObjects.Sprite];
   private bubbleFloat = 0;
   private bubbleFx: Phaser.GameObjects.Sprite | null = null;
   private exit: { def: EntityDef; sprite: Phaser.GameObjects.Sprite; open: boolean; glow?: Phaser.GameObjects.Image; veil?: Phaser.GameObjects.Sprite } | null = null;
@@ -1301,7 +1313,7 @@ export class LevelScene extends Phaser.Scene {
     this.hard = isHard() && !isTraining(this.levelId); this.foeSpeed = this.hard ? HARD_SPEED : 1; this.heavyHit = false;
     this.uses.clear(); this.powerHeld.clear(); this.usedUp = [];
     this.flowers = []; this.enemies = []; this.blocks = []; this.grassUnder.clear(); this.exit = null;
-    this.gusts = []; this.socles = []; this.glooms = []; this.gustBraced = 0; this.slipFrames = 0; this.auroraRide = 0; this.chests = []; this.movers = []; this.spinners = []; this.linkUses = 0; this.fragiles = []; this.lumis = []; this.echoes = []; this.prisms = []; this.crushers = []; this.relays = []; this.crushPassed.clear(); this.foesPassed.clear(); this.bridges = []; this.prismWakes = 0; this.slabs = []; this.tilts = []; this.weather = null; this.seenFoes = new Set(getSave().seen); this.vines = []; this.crates = []; this.winds = []; this.seals = []; this.levers = []; this.doors = [];
+    this.gusts = []; this.socles = []; this.glooms = []; this.gustBraced = 0; this.slipFrames = 0; this.auroraRide = 0; this.chests = []; this.movers = []; this.spinners = []; this.linkUses = 0; this.fragiles = []; this.lumis = []; this.echoes = []; this.prisms = []; this.crushers = []; this.relays = []; this.crushPassed.clear(); this.foesPassed.clear(); this.bridges = []; this.prismWakes = 0; this.slabs = []; this.tilts = []; this.weather = null; this.seenFoes = new Set(getSave().seen); this.vines = []; this.crates = []; this.winds = []; this.sapBubble = undefined; this.seals = []; this.levers = []; this.doors = [];
     this.hasJumped = false; this.glideTime = 0;
     this.tutoHand = this.level.lessons ? this.add.image(0, 0, 'tuto_hand').setOrigin(0.17, 0.08).setScale(64 * RS / 210).setDepth(Z.top).setVisible(false) : null;
     this.belts = []; this.beltRide = 0;
@@ -1915,6 +1927,28 @@ export class LevelScene extends Phaser.Scene {
           this.add.tileSprite(left + lw, top, Math.max(2, w - lw - rw), this.textures.getFrame('pk_ice_mid').height, 'pk_ice_mid').setOrigin(0, 0).setDepth(z);
           break;
         }
+        case 'tunnel': {
+          // Tunnel du train (B04-06, entrées 5 et 6, et leur raccord étiré) : l'intérieur sombre derrière le panda ; le cadre
+          // de pierre devant lui, pour qu'il entre vraiment dans le noir. `x` son bord gauche, `w` sa largeur, `y` le sol.
+          const left = def.x * RS, right = (def.x + (def.w ?? 9 * TILE)) * RS, top = y - TUNNEL_FLOOR;
+          const fw = this.textures.getFrame('b04_tunnel', 0).width, fh = this.textures.getFrame('b04_tunnel', 0).height;
+          this.add.image(left + fw - 1, top, 'b04_tunnel_mid').setOrigin(0, 0).setDisplaySize(right - left - 2 * fw + 2, fh).setDepth(Z.decor - 0.01);
+          this.add.image(left, top, 'b04_tunnel', 0).setOrigin(0, 0).setDepth(Z.decor);
+          this.add.image(right, top, 'b04_tunnel', 1).setOrigin(1, 0).setDepth(Z.decor);
+          this.add.image(left, top, this.frameOnly('b04_tunnel', 0, [fw - 6, fh * 0.6], TUNNEL_FLOOR)).setOrigin(0, 0).setDepth(Z.top);
+          this.add.image(right, top, this.frameOnly('b04_tunnel', 1, [6, fh * 0.6], TUNNEL_FLOOR)).setOrigin(1, 0).setDepth(Z.top);
+          break;
+        }
+        case 'pipe': {
+          // Tuyau de cuivre de la cuisine (B02-06, 9, 10 et 12) : bout, morceaux droits, bout ; ouvert sur le devant, il passe
+          // derrière le panda et derrière le sol, son plancher au ras du sol ; le meuble de cuisine (terre du kit) le couvre.
+          const left = def.x * RS, top = y - PIPE_FLOOR, fw = this.textures.getFrame('b02_pipe', 0).width;
+          const straight = Math.max(0, Math.round(((def.w ?? 14 * TILE) * RS - 2 * fw) / fw));
+          for (let i = 0; i <= straight + 1; i++) {
+            this.add.image(left + i * fw, top, 'b02_pipe', i === 0 ? 0 : i > straight ? 2 : 1).setOrigin(0, 0).setDepth(Z.water + 0.2);
+          }
+          break;
+        }
         case 'jam': {
           // Confiture (carte bonus, cuisine des géants) : une flaque posée sur le sol, bouts arrondis, milieu répété ; elle
           // colle aux pattes (`Player.jams`). `x` son milieu, `w` sa largeur, `y` le sol.
@@ -2362,6 +2396,7 @@ export class LevelScene extends Phaser.Scene {
           const w = def.w ?? 96, h = def.h ?? 320, top = def.y - h;
           this.winds.push({ x0: def.x - w / 2, x1: def.x + w / 2, top, bottom: def.y, ...(this.art.bubbles || this.art.geyser ? { carry: true } : {}) });
           if (this.art.bubbles) { this.bubbleColumn(x, def.y, top, w); break; }
+          if (this.art.sap) { this.sapColumn(this.art.sap, x, def.y, top, w); break; }
           if (this.art.geyser) {
             // Forges, avant le cœur de braise : un geyser toujours en éruption, dont le jet de vapeur porte le panda.
             const ga = this.art.geyser;
@@ -4486,6 +4521,83 @@ export class LevelScene extends Phaser.Scene {
    * Bulles porteuses de la lagune (W08-06) : un coquillage ouvert, au pied de la colonne, souffle des bulles qui montent en
    * se balançant et éclatent en haut ; une colonne d'eau claire, à peine visible, dit où elles portent.
    */
+  /**
+   * Cadre d'un passage (entrée du tunnel) : l'image sans son intérieur sombre (rempli depuis `seed`, px de l'image) ni ce
+   * qui passe sous `cutY` (sous le sol) ; posé devant le panda, qui passe derrière la pierre et devant le noir.
+   */
+  private frameOnly(key: string, frame: number, seed: [number, number], cutY: number): string {
+    const out = `${key}_front${frame}`;
+    if (this.textures.exists(out)) return out;
+    const f = this.textures.getFrame(key, frame), w = f.cutWidth, h = f.cutHeight;
+    const tex = this.textures.createCanvas(out, w, h)!;
+    tex.context.drawImage(f.source.image as CanvasImageSource, f.cutX, f.cutY, w, h, 0, 0, w, h);
+    const img = tex.context.getImageData(0, 0, w, h), d = img.data;
+    const dark = (i: number) => d[i * 4 + 3] > 0 && d[i * 4] + d[i * 4 + 1] + d[i * 4 + 2] < TUNNEL_DARK;
+    const stack = [Math.round(seed[1]) * w + Math.round(seed[0])];
+    while (stack.length) {
+      const i = stack.pop()!;
+      if (!dark(i)) continue;
+      d[i * 4 + 3] = 0;
+      const x = i % w;
+      if (x > 0) stack.push(i - 1);
+      if (x < w - 1) stack.push(i + 1);
+      if (i >= w) stack.push(i - w);
+      if (i < w * (h - 1)) stack.push(i + w);
+    }
+    for (let i = Math.max(0, Math.round(cutY)) * w; i < w * h; i++) d[i * 4 + 3] = 0;
+    tex.context.putImageData(img, 0, 0);
+    tex.refresh();
+    return out;
+  }
+
+  /** Arbre-monde : colonne de bulles de sève (petites, moyennes, pleines) qui montent et éclatent en gouttes en haut. */
+  private sapColumn(sheet: string, x: number, bottom: number, top: number, w: number) {
+    const glow = this.add.image(x, (bottom - (bottom - top) / 2) * RS, 'glow').setTint(0xd6f27a).setBlendMode(Phaser.BlendModes.ADD)
+      .setDisplaySize(w * RS * 1.2, (bottom - top) * RS).setAlpha(0.2).setDepth(Z.plank + 0.5);
+    this.tweens.add({ targets: glow, alpha: 0.32, duration: 1300, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' });
+    const n = Math.max(10, Math.round((bottom - top) / 20)), dur = ((bottom - top) / 120) * 1000;
+    for (let i = 0; i < n; i++) {
+      const frame = i % 3, size = [1, 0.62, 0.44][frame] * (0.85 + ((i * 7) % 5) * 0.06);
+      const dx = (((i * 37) % 100) / 100 - 0.5) * w * 0.5 * RS;
+      const b = this.add.sprite(x, bottom * RS, sheet, frame).setScale(size).setAlpha(0).setDepth(Z.plank + 0.6);
+      // Liseré sombre derrière chaque bulle : verte sur un feuillage vert clair, elle se perdait (audit 0.93.2).
+      const rim = this.add.sprite(x, bottom * RS, sheet, frame).setScale(size * 1.1).setAlpha(0).setTint(0x3d5a12).setDepth(Z.plank + 0.55);
+      this.tweens.addCounter({
+        from: 0, to: 1, duration: dur * (0.9 + frame * 0.08), delay: (i / n) * dur, repeat: -1,
+        onUpdate: tw => {
+          const k = tw.getValue() ?? 0;
+          // En haut, la bulle éclate en gouttes (dessin 4) et s'efface.
+          const a = Math.min(1, k / 0.08, (1 - k) / 0.07);
+          b.setFrame(k > 0.93 ? 3 : frame);
+          b.setPosition(x + dx + Math.sin(k * 9 + i) * 5 * RS, (bottom - 24 - (bottom - 24 - top) * k) * RS);
+          b.setAlpha(0.92 * a);
+          rim.setFrame(b.frame.name).setPosition(b.x, b.y).setAlpha(0.45 * a);
+        },
+      });
+    }
+  }
+
+  /**
+   * Arbre-monde : le panda qui plane dans un courant de sève monte dans une bulle pleine ; elle éclate quand il en sort.
+   * La bulle passe derrière lui, un voile léger de la même bulle devant (le reflet) : on le voit bien, dedans.
+   */
+  private stepSap() {
+    const p = this.player, sheet = this.art.sap!;
+    if (p.wind && p.gliding && p.state === 'normal') {
+      this.sapBubble ??= [this.add.sprite(0, 0, sheet, 2).setDepth(Z.panda - 0.5).setAlpha(0.8),
+        this.add.sprite(0, 0, sheet, 2).setDepth(Z.panda + 0.5).setAlpha(0.3)];
+      // Centrée sur le dessin du panda (en plané, il est plus haut que sa boîte de collision), assez grande pour l'entourer.
+      const box = this.pandaSprite.getBounds(), k = SAP_BUBBLE * (1 + 0.04 * Math.sin(this.time.now / 160));
+      for (const b of this.sapBubble) b.setPosition(box.centerX, box.centerY + SAP_DY).setScale(k);
+    } else if (this.sapBubble) {
+      const [back, front] = this.sapBubble;
+      this.sapBubble = undefined;
+      front.destroy();
+      back.setFrame(3).setAlpha(0.9);
+      this.tweens.add({ targets: back, alpha: 0, scale: SAP_BUBBLE * 1.25, duration: 260, onComplete: () => back.destroy() });
+    }
+  }
+
   private bubbleColumn(x: number, bottom: number, top: number, w: number) {
     this.add.sprite(x, bottom * RS + 6, 'lg_shell', 3).setOrigin(0.5, 169 / 174).setScale(0.55).setDepth(Z.object);
     const glow = this.add.image(x, (bottom - (bottom - top) / 2) * RS, 'glow').setTint(0xbff8f0).setBlendMode(Phaser.BlendModes.ADD)
@@ -5192,6 +5304,8 @@ export class LevelScene extends Phaser.Scene {
     const py = Phaser.Math.Linear(this.prev.y, p.y, alpha) + p.h;
 
     this.renderPanda(px, py);
+    // La bulle de sève suit le dessin du panda une fois posé : sans retard d'une image (bien visible quand le jeu ralentit).
+    if (this.art.sap) this.stepSap();
     this.updateCamera(px, py, dt);
     this.room?.render(this.time.now / 1000);
 

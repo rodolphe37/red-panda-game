@@ -12,6 +12,9 @@ const ALLOWED = {
   chest: 'D', mushroom: 'G', vg_mech: 'G', mg07_swing: 'D', plume_idle: 'D', skyfish_move: 'G', // complets, pile au bord
   // Coupé dans l'image d'origine (G03-E : les griffes de l'image 2 touchent le bas de la planche générée) : à regénérer.
   brind_dive: 'B',
+  // Morceaux qui se raccordent bord à bord (0.93.2) : tunnel du train (deux bouts et milieu étiré), tuyau de la cuisine
+  // (bouts et droit) ; leur bas passe derrière la bande du sol, leurs côtés touchent le morceau voisin.
+  b04_tunnel: 'GHBD', b04_tunnel_mid: 'GHBD', b02_pipe: 'GHBD',
 };
 
 const m = JSON.parse(fs.readFileSync('public/assets/manifest.json', 'utf8'));

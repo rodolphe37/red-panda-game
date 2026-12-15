@@ -13,6 +13,8 @@ export const BREAKABLE = 7;
 export const SECRET = 8;
 /** Porte fermée : mur tant que son levier n'est pas actionné. */
 export const DOOR = 9;
+/** Case pleine dessinée par son objet, pas par la terre du monde (voûte du tunnel du train, carte bonus). */
+export const BUILT = 10;
 
 export type PlatformStyle = 'plank' | 'none';
 /** Plateforme traversable. `off` : provisoirement absente (fragile tombée, lumineuse éteinte). */
@@ -25,7 +27,8 @@ export type EntityType =
   | 'eclatillon' | 'crab' | 'shade' | 'top' | 'slug' | 'mole' | 'hog' | 'crow' | 'squirrel' | 'spider' | 'puppet' | 'beetle' | 'paperbird' | 'windbag' | 'medusa' | 'plume' | 'skyfish' | 'whirl' | 'sheep' | 'kite' | 'gust' | 'socle' | 'tilt' | 'frog' | 'moth' | 'reed' | 'angler' | 'dragonfly' | 'turtle' | 'scorpion' | 'snake' | 'cactus' | 'jerboa' | 'lizard' | 'jar' | 'echo' | 'penguin' | 'snowball' | 'stoat' | 'icicle' | 'pup' | 'flake' | 'ice' | 'gloom' | 'snail' | 'louse' | 'slab' | 'seal' | 'spikes' | 'vine' | 'wind' | 'crate' | 'prism' | 'bridge' | 'crusher' | 'cog' | 'current' | 'warden' | 'power' | 'heart'
   | 'hermit' | 'urchin' | 'puffer' | 'anemone' | 'tide' | 'gull' | 'shrimp'
   | 'lavasnail' | 'soot' | 'hammer' | 'ant' | 'cauldron' | 'spark' | 'belt'
-  | 'lantern' | 'ashmoth' | 'statue' | 'shroud' | 'glass' | 'wisp';
+  | 'lantern' | 'ashmoth' | 'statue' | 'shroud' | 'glass' | 'wisp'
+  | 'tunnel' | 'pipe';
 
 /** Gardiens de passage (`scenes/Warden.ts`) : hulotte des averses, phalène des fougères (forêt), chauve-souris de quartz,
  *  grande luciole d'ombre (grottes), cerf-volant d'orage, araignée tisseuse (village). */

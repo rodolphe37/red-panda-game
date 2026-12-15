@@ -4818,7 +4818,7 @@
       "file": "assets/bonus/b09/item.webp",
       "frameWidth": 400,
       "frameHeight": 400,
-      "frames": 4,
+      "frames": 3,
       "pack": "b09"
     },
     "b10_item": {
@@ -5432,6 +5432,34 @@
       "frameHeight": 400,
       "frames": 7,
       "pack": "b05"
+    },
+    "b04_tunnel": {
+      "file": "assets/bonus/b04/tunnel.webp",
+      "frameWidth": 276,
+      "frameHeight": 392,
+      "frames": 2,
+      "pack": "b04"
+    },
+    "b04_tunnel_mid": {
+      "file": "assets/bonus/b04/tunnel_mid.webp",
+      "frameWidth": 1,
+      "frameHeight": 392,
+      "frames": 1,
+      "pack": "b04"
+    },
+    "b02_pipe": {
+      "file": "assets/bonus/b02/pipe.webp",
+      "frameWidth": 448,
+      "frameHeight": 376,
+      "frames": 3,
+      "pack": "b02"
+    },
+    "b07_sap": {
+      "file": "assets/bonus/b07/sap.webp",
+      "frameWidth": 150,
+      "frameHeight": 150,
+      "frames": 4,
+      "pack": "b07"
     }
   },
   "images": {

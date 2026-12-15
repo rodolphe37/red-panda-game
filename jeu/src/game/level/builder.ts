@@ -9,7 +9,7 @@ const BONUS_ITEMS: Partial<Record<LevelData['theme'], { sheet: string; frames: n
   train: { sheet: 'b04_item', frames: 4 }, rapids: { sheet: 'b05_item', frames: 7 }, market: { sheet: 'b06_item', frames: 5 },
   // Observatoire : la coupole, qui s'ouvre sur sa lunette (animée).
   tree: { sheet: 'b07_item', frames: 4 }, observatory: { sheet: 'b08_dome', frames: 1 },
-  theatre: { sheet: 'b09_item', frames: 4, alt: { sheet: 'b09_panel', every: 3 } },
+  theatre: { sheet: 'b09_item', frames: 3, alt: { sheet: 'b09_panel', every: 3 } },
   voyage: { sheet: 'b10_item', frames: 10 },
 };
 
@@ -93,6 +93,20 @@ export class LevelBuilder {
   }
 
   /** Hauteur du sol libre d'une colonne (première tuile pleine sous au moins trois tuiles vides), ou −1. */
+  /** Vrai si le sol est plat (même ligne de dessus, trois cases libres au-dessus) de `x - half` à `x + half` (u). */
+  flatAt(x: number, half: number): boolean {
+    const r = this.surfaceRow(Math.floor(x / TILE));
+    if (r < 0) return false;
+    for (let c = Math.floor((x - half) / TILE); c <= Math.floor((x + half) / TILE); c++) if (c < 0 || c >= this.cols || this.surfaceRow(c) !== r) return false;
+    return true;
+  }
+
+  /** Hauteur (u) du dessus du sol à `x` (le sol le plus haut, trois cases libres au-dessus), 10 cases si aucun. */
+  surfaceY(x: number): number {
+    const r = this.surfaceRow(Math.floor(x / TILE));
+    return (r < 0 ? 10 : r) * TILE;
+  }
+
   private surfaceRow(col: number): number {
     for (let r = 3; r < this.rows; r++) {
       if (this.grid[r * this.cols + col] !== SOLID) continue;
@@ -116,7 +130,10 @@ export class LevelBuilder {
     // Corail à rallumer (lagune) : aucun grand corail du décor derrière lui, qui se confondrait avec lui. De même derrière
     // la mouette de corail et son pilier de coquilles.
     const relays = this.entities.filter(e => e.type === 'relay' || e.type === 'gull');
+    // Tunnel du train, tuyau de la cuisine : rien n'est posé au sol dans leur passage (on y passe, dans le noir ou le cuivre).
+    const passages = this.entities.filter(e => e.type === 'tunnel' || e.type === 'pipe');
     const free = (x: number, margin: number) => !busy.some(e => Math.abs(e.x - x) < margin)
+      && !passages.some(e => x > e.x - 60 && x < e.x + (e.w ?? 0) + 60)
       && !basins.some(e => x > e.x - 30 && x < e.x + (e.w ?? 0) + 30);
     let nextTree = 2 + rnd() * 3, nextLow = 1 + rnd() * 2, placed = 0;
     for (let c = 0; c < this.cols; c++) {

@@ -24,7 +24,10 @@
 //   secret dans le sol, posé sur un passage d'une case qui tombe sur un fond plein, avec du sol de part et d'autre pour s'y
 //   tenir ; la pièce garde son objet sur le piédestal, et rien du niveau ne dépasse sur la cloison ni dans la pièce ;
 // - chaque arène a son nom et son portrait d'écran de fin (`game/guardians.ts`) : le gardien de son monde au chapitre 1, son
-//   mini-gardien au chapitre 2, et ce portrait existe dans les images (0.76.0 : la fin de W07-10 montrait Sylvandre).
+//   mini-gardien au chapitre 2, et ce portrait existe dans les images (0.76.0 : la fin de W07-10 montrait Sylvandre) ;
+// - carte bonus : chaque objet posé (décor du thème, panneau, balise) tient sur du sol plein sur toute la largeur de son
+//   pied, mesurée sur son image, au ras du dessus, sans rien de plein à hauteur de ses pieds ; aucun ne flotte au bord
+//   d'une trouée ni ne s'enfonce dans une marche (0.93.2).
 // Les fichiers TypeScript des niveaux sont chargés par Vite, comme dans le jeu.
 import { createServer } from 'vite';
 
@@ -65,6 +68,37 @@ try {
   const { readFileSync } = await import('node:fs');
   const images = JSON.parse(readFileSync('public/assets/manifest.json', 'utf8'));
   const known = new Set(Object.values(images).flatMap(v => (v && typeof v === 'object' ? Object.keys(v) : [])));
+  /**
+   * Pied d'un dessin posé (carte bonus) : colonnes opaques de ses 8 lignes les plus basses, en px depuis le milieu de la
+   * case (où le jeu le pose), mesurées sur l'image découpée. Mis en cache par planche et dessin.
+   */
+  const sharp = (await import('sharp')).default;
+  /** Échelle d'affichage de chaque planche de décor (`FOOT` de `scenes/LevelScene.ts`, lu dans le texte : le module charge
+   *  Phaser, qui ne se charge pas ici). */
+  const footScale = new Map();
+  {
+    const src = readFileSync('src/game/scenes/LevelScene.ts', 'utf8');
+    const body = src.slice(src.indexOf('const FOOT'), src.indexOf('\n};', src.indexOf('const FOOT')));
+    for (const m of body.matchAll(/(\w+): \[[\d.\s/]+, ([\d.]+)\]/g)) footScale.set(m[1], Number(m[2]));
+    const bonusItems = body.match(/\[([^\]]*)\]\.map\(n => \[`b\$\{n\}_item`/);
+    for (const n of bonusItems ? bonusItems[1].match(/\d\d/g) : []) footScale.set(`b${n}_item`, 1);
+  }
+  const feet = new Map();
+  const footOf = async (sheet, frame) => {
+    const key = `${sheet}:${frame}`;
+    if (feet.has(key)) return feet.get(key);
+    const sp = images.sprites[sheet];
+    const { data, info } = await sharp('public/' + sp.file).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
+    const perRow = Math.floor(info.width / sp.frameWidth), fx = (frame % perRow) * sp.frameWidth, fy = Math.floor(frame / perRow) * sp.frameHeight;
+    const A = (x, y) => data[((fy + y) * info.width + fx + x) * 4 + 3];
+    let bottom = -1;
+    for (let y = sp.frameHeight - 1; y >= 0 && bottom < 0; y--) for (let x = 0; x < sp.frameWidth; x++) if (A(x, y) > 128) { bottom = y; break; }
+    let l = Infinity, r = -Infinity;
+    for (let y = Math.max(0, bottom - 7); y <= bottom; y++) for (let x = 0; x < sp.frameWidth; x++) if (A(x, y) > 128) { l = Math.min(l, x); r = Math.max(r, x); }
+    const out = [l - sp.frameWidth / 2, r + 1 - sp.frameWidth / 2];
+    feet.set(key, out);
+    return out;
+  };
   /** Objets à pouvoir trouvés dans les niveaux : identifiant → niveaux qui le cachent. */
   const placed = new Map(POWERS.map(p => [p.id, []]));
   /** Parcours relevés : niveau → suites d'épreuves contiguës (coupées par les parties faites main). */
@@ -148,8 +182,27 @@ try {
           const pack = e.sheet && (images.sprites?.[e.sheet] ?? images.images?.[e.sheet])?.pack;
           if (pack && !(info.packs ?? []).includes(pack)) problems.push(`${e.type} ${e.id} : image ${e.sheet} du lot ${pack}, que le niveau ne charge pas`);
           if (e.look && !BONUS_FOES[e.look]) problems.push(`${e.type} ${e.id} : habit ${e.look} inconnu`);
+          const frames = e.sheet && images.sprites?.[e.sheet]?.frames;
+          if (frames && (e.frame ?? 0) >= frames) problems.push(`${e.type} ${e.id} : dessin ${e.frame} de ${e.sheet}, qui n'en a que ${frames}`);
         }
         if (lv.entities.filter(e => e.type === 'exit').length !== 1) problems.push('il faut un seul portail');
+        // Objets posés : le pied sur du sol plein, au ras du dessus (tolérance : 4 u de part et d'autre, l'ombre adoucie). Les
+        // comètes de l'observatoire filent dans le ciel.
+        const code = (c, r) => (c < 0 || c >= lv.cols || r < 0 || r >= lv.rows ? 0 : lv.grid[r * lv.cols + c]);
+        for (const e of lv.entities) {
+          const sheet = e.type === 'sign' ? `b${info.packs.find(p => /^b\d\d$/.test(p)).slice(1)}_sign` : e.type === 'decor' && e.layer === 'back' && e.sheet !== 'b08_comet' ? e.sheet : null;
+          if (!sheet && e.type !== 'checkpoint') continue;
+          const row = Math.round(e.y / TILE);
+          if (Math.abs(e.y - row * TILE) > 1) { problems.push(`${e.type} ${e.id} (${sheet ?? ''}) : pieds à ${e.y.toFixed(1)} u, hors du dessus d'une case`); continue; }
+          let [l, r] = sheet && images.sprites[sheet] ? await footOf(sheet, e.frame ?? 0) : [-24, 24];
+          const k = (footScale.get(e.type === 'sign' ? 'sign' : sheet) ?? 1) * (e.scale ?? 1) / 2;
+          if (e.flip) [l, r] = [-r, -l];
+          const x0 = e.x + l * k + 4, x1 = e.x + r * k - 4;
+          for (let c = Math.floor(x0 / TILE); c <= Math.floor(x1 / TILE); c++) {
+            if (!code(c, row)) { problems.push(`${e.type} ${e.id} (${sheet ?? 'balise'}, colonne ${(e.x / TILE).toFixed(1)}) : son pied passe au-dessus du vide (colonne ${c})`); break; }
+            if (code(c, row - 1)) { problems.push(`${e.type} ${e.id} (${sheet ?? 'balise'}, colonne ${(e.x / TILE).toFixed(1)}) : son pied rentre dans une case pleine (colonne ${c})`); break; }
+          }
+        }
       }
       if (info !== TRAINING && !info.guardian) {
         // Diversité du parcours.

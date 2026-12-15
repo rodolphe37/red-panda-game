@@ -17,7 +17,7 @@ import * as snow from './chunks/snow';
 import * as lagoon from './chunks/lagoon';
 import * as forge from './chunks/forge';
 import * as sanctuary from './chunks/sanctuary';
-import { EMPTY, SOLID, TILE, type BonusTheme, type EntityDef, type EntityType, type LevelData, type PlanStep } from './types';
+import { BUILT, EMPTY, SOLID, TILE, type BonusTheme, type EntityDef, type EntityType, type LevelData, type PlanStep } from './types';
 
 /** Lignes d'un étage ; trois étages. */
 export const BAND = 11;
@@ -145,38 +145,69 @@ function fit(ch: Chunk, o: Opts): Fit {
 /**
  * Épreuves des mécanismes propres aux thèmes (guide § 12.66), posées entre deux épreuves des tronçons, une fois sur
  * `MECH_EVERY` : la marche trop haute qu'on franchit d'un rebond sur le tremplin du thème (cuillère, ressort, auvent,
- * feuille, planète), la confiture qui colle aux pattes, la trappe du théâtre qui cède si l'on s'y attarde. Les montures
- * (pages, wagonnet, draisine, radeau, barques, marchand-tortue) habillent les plateformes mobiles des tronçons.
+ * feuille, planète), la confiture qui colle aux pattes, la trappe du théâtre qui cède si l'on s'y attarde, le tuyau de
+ * cuivre sous le meuble de la cuisine, le tunnel du train (0.93.2). Les montures (pages, wagonnet, draisine, radeau,
+ * barques, marchand-tortue) habillent les plateformes mobiles des tronçons.
  */
-type Mech = 'bounce' | 'jam' | 'trap';
+type Mech = 'bounce' | 'jam' | 'trap' | 'pipe' | 'tunnel';
 const MECHS: Partial<Record<BonusTheme, Mech[]>> = {
-  kitchen: ['bounce', 'jam'], toys: ['bounce'], market: ['bounce'], tree: ['bounce'], observatory: ['bounce'], theatre: ['trap'],
+  kitchen: ['bounce', 'jam', 'pipe'], toys: ['bounce'], train: ['tunnel'], market: ['bounce'], tree: ['bounce'], observatory: ['bounce'],
+  theatre: ['trap'],
 };
-const MECH_EVERY = 6, MECH_W = 11;
+const MECH_EVERY = 6;
+/** Largeur (cases) de chaque épreuve : le tuyau, à l'échelle de son meuble, en demande quatorze et demie. */
+const MECH_W: Record<Mech, number> = { bounce: 11, jam: 11, trap: 11, tunnel: 11, pipe: 15 };
 /** Voyage de Nima : la porte de chaque monde (B10-06), à l'entrée de ses tronçons. */
+/** Demi-largeur (u) du pied d'une porte des mondes, et de celui du plus large décor des mondes (`check-levels`). */
+const DOOR_HALF = 76, WORLD_DECOR_HALF = 64;
 const DOORS: Record<string, number> = { forest: 0, caves: 1, village: 2, clouds: 3, marsh: 4, dunes: 5, snow: 6, lagoon: 7, forge: 8, sanctuary: 9 };
 
-/** Une épreuve de mécanisme, de `MECH_W` colonnes, à la colonne `c` du tronçon (sol à la ligne 10). */
+/** Une épreuve de mécanisme, de `MECH_W[m]` colonnes, à la colonne `c` du tronçon (sol à la ligne 10). */
 function mechStep(b: LevelBuilder, c: number, m: Mech) {
   const X = (col: number) => col * TILE, G = 10 * TILE;
   if (m === 'bounce') {
     // Marche de trois cases, trop haute pour un saut : le tremplin, deux cases avant, y porte en marchant dessus.
-    b.ground(c, c + MECH_W - 1, 10);
+    b.ground(c, c + MECH_W[m] - 1, 10);
     b.ground(c + 4, c + 7, 7);
     b.add('flower', X(c + 2), G);
     for (let i = 0; i < 4; i++) b.add('firefly', X(c + 4.5 + i), 5.6 * TILE);
   } else if (m === 'jam') {
     // Flaque de confiture de cinq cases : on la traverse deux fois moins vite.
-    b.ground(c, c + MECH_W - 1, 10);
+    b.ground(c, c + MECH_W[m] - 1, 10);
     b.add('jam', X(c + 5.5), G, { w: 5 * TILE });
     for (let i = 0; i < 3; i++) b.add('firefly', X(c + 4.5 + i), 8.6 * TILE);
+  } else if (m === 'tunnel') {
+    // Tunnel du train (B04-06, entrées 5 et 6) : une voûte de pierre sur neuf cases, haute de trois ; on la traverse dans
+    // le noir, des lucioles au milieu. Sa voûte (ligne 6) est pleine, dessinée par le tunnel (`BUILT`), pas en wagon.
+    b.ground(c, c + MECH_W[m] - 1, 10);
+    b.block(c + 1, c + 9, 6, 6, BUILT);
+    b.add('tunnel', X(c + 1), G, { w: 9 * TILE });
+    for (let i = 0; i < 4; i++) b.add('firefly', X(c + 3.5 + i), G - 0.9 * TILE);
+  } else if (m === 'pipe') {
+    // Tuyau de cuivre sous le meuble (B02-06, 9, 10 et 12), ouvert sur le devant : on passe dedans, sous le meuble (ligne 7,
+    // neuf cases), dans un couloir haut de deux cases ; ou l'on saute sur le meuble.
+    b.ground(c, c + MECH_W[m] - 1, 10);
+    b.block(c + 3, c + 11, 7, 7);
+    b.add('pipe', X(c + 0.5), G, { w: 14 * TILE });
+    for (let i = 0; i < 4; i++) b.add('firefly', X(c + 5.5 + i), G - 0.9 * TILE);
   } else {
     // Trappe du théâtre au-dessus d'un vide de quatre cases : elle tient le temps de passer, puis s'ouvre.
     b.ground(c, c + 2, 10);
-    b.ground(c + 7, c + MECH_W - 1, 10);
+    b.ground(c + 7, c + MECH_W[m] - 1, 10);
     b.add('fragile', X(c + 5), G, { kind: 1 });
   }
-  b.plan.push({ do: 'go', x: X(c + MECH_W - 0.5) });
+  b.plan.push({ do: 'go', x: X(c + MECH_W[m] - 0.5) });
+}
+
+/**
+ * Voyage : le décor des mondes traversés (plantes, cristaux, objets) est plus large que celui des thèmes ; celui qui n'a pas
+ * un sol plat sous tout son pied (bord d'une trouée, d'une marche, de l'eau) part (0.93.2, contrôlé par `check-levels`).
+ */
+function keepFlat(b: LevelBuilder) {
+  for (let i = b.entities.length - 1; i >= 0; i--) {
+    const e = b.entities[i];
+    if (e.type === 'decor' && e.layer === 'back' && e.sheet !== 'b10_door' && !b.flatAt(e.x, WORLD_DECOR_HALF)) b.entities.splice(i, 1);
+  }
 }
 
 /** Tirage reproductible. */
@@ -248,9 +279,11 @@ export function buildBonus(spec: BonusSpec, hard = false): LevelData {
     let m = 0;
     while (STRETCH - c >= 12) {
       if (n > 0 && n % REST_EVERY === 0 && STRETCH - c >= REST_W + 12) rest(REST_W);
-      if (mechs && n % MECH_EVERY === REST_EVERY + 1 && STRETCH - c >= MECH_W + 12) {
-        mechStep(b, c, mechs[(k + s + m++) % mechs.length]);
-        c += MECH_W;
+      const mech = mechs?.[(k + s + m) % mechs.length];
+      if (mech && n % MECH_EVERY === REST_EVERY + 1 && STRETCH - c >= MECH_W[mech] + 12) {
+        m++;
+        mechStep(b, c, mech);
+        c += MECH_W[mech];
       }
       let done = false;
       for (const { ch } of shuffle([...fams])) {
@@ -291,9 +324,16 @@ export function buildBonus(spec: BonusSpec, hard = false): LevelData {
     // Le décor des mondes posé par les tronçons part ; celui du thème (ou du monde traversé) est tiré ici.
     for (let i = b.entities.length - 1; i >= 0; i--) if (DROP.has(b.entities[i].type)) b.entities.splice(i, 1);
     // Voyage : la porte du monde traversé, à l'entrée du tronçon ; observatoire : deux comètes qui filent dans le ciel.
-    if (mod && DOORS[mod] != null) b.add('decor', 1.6 * TILE, 10 * TILE, { sheet: 'b10_door', frame: DOORS[mod], layer: 'back' });
+    // La porte (B10-06, environ trois cases de large) cherche un sol plat sous tout son pied, au début du tronçon (0.93.2 :
+    // posée à 1,6 case quel que soit le sol, elle entrait dans une marche ou passait au-dessus de l'eau).
+    if (mod && DOORS[mod] != null) {
+      let at = 1.6;
+      while (at < 12 && !b.flatAt(at * TILE, DOOR_HALF)) at += 0.5;
+      b.add('decor', at * TILE, b.surfaceY(at * TILE), { sheet: 'b10_door', frame: DOORS[mod], layer: 'back' });
+    }
     if (spec.theme === 'observatory') for (const f of [0.35, 0.8]) b.add('decor', STRETCH * f * TILE, 5 * TILE, { sheet: 'b08_comet', frame: (k + s) % 4, layer: 'back' });
     b.dress(spec.seed + 1009 * k + 31 * s);
+    if (mod) keepFlat(b);
     return out;
   };
 
@@ -356,7 +396,9 @@ export function buildBonus(spec: BonusSpec, hard = false): LevelData {
     hole(mid, c + 17); hole(mid, c + 23);
     wind(0, c + 6); wind(1, c + 18);
     sign(0, c + 10, false); sign(1, c + 3.3, true); sign(1, c + 21, false); sign(2, c + 15.3, true);
-    for (const r of rests) r.push(c + CROSS_W - REST_W - 1);
+    // Repos du carrefour (balise, ou ennemi de plus en Difficile), sur un sol plein de chaque étage : à l'étage du milieu,
+    // avant ses trouées (17–18, 23–24) ; 0.93.2 : il tombait sur la trouée qui descend, la balise flottait dans le vide.
+    rests[0].push(c + CROSS_W - REST_W - 1); rests[1].push(c + 8); rests[2].push(c + CROSS_W - REST_W - 1);
     routes.haut.push(jump(c + 4.2, c + 7.8), jump(c + 11.2, c + 14.8), go(c + CROSS_W - 0.5));
     routes.milieu.push(jump(c + 16.2, c + 19.8), jump(c + 22.2, c + 25.8), go(c + CROSS_W - 0.5));
     routes.bas.push(go(c + CROSS_W - 0.5));
@@ -376,6 +418,7 @@ export function buildBonus(spec: BonusSpec, hard = false): LevelData {
   routes.bas.push(rise(1, c + 16.4, c + 19, c + 22.5), go(exitCol));
   for (const r of rests) r.push(c + 2);
   frames.forEach((b, k) => b.dress(spec.seed + 7 * k));
+  if (spec.worlds) frames.forEach(keepFlat);
 
   // ── Le niveau : les trois étages l'un sous l'autre. ──
   const rows = BONUS_ROWS;
