@@ -1,7 +1,8 @@
 // Modes de difficulté (0.88.0, cahier des charges du joueur, 15 décembre 2026, guide § 6.3).
 //  - Facile : le mode assisté, tel qu'il était (sauts tolérants, plané long, gardiens lents, lotus illimités).
 //  - Normal : le jeu tel qu'il est (2 lotus par niveau).
-//  - Difficile : 1 lotus ; balises deux fois moins nombreuses ; un tiers d'ennemis en plus, plus rapides ; les plus gros
+//  - Difficile : 1 lotus ; balises deux fois moins nombreuses ; à peu près deux fois plus d'ennemis par colonne, toutes les
+//    espèces du monde dans chaque niveau (0.93.3, `level/foes.ts`), plus rapides ; les plus gros
 //    retirent deux pétales ; gardiens à apaiser deux fois plus ; objets à pouvoir comptés ; parcours deux fois plus longs.
 // Le mode se garde avec les réglages (`tuning.ts`) : Facile est `assisted`, Difficile est `hard`. Le coup de pouce
 // (`assist.ts`) prête le mode assisté pour un niveau : il passe alors avant Difficile.

@@ -233,8 +233,10 @@ const DECOR: Record<string, Exclude<LevelData['theme'], 'arena' | BonusTheme>> =
 
 /** Largeurs : entrée, carrefour, arrivée ; longueur d'un tronçon de parcours entre deux carrefours. */
 export const START_W = 26, CROSS_W = 28, END_W = 34, STRETCH = 196, STRETCHES = 4;
-/** Petit repos entre deux épreuves (une balise ou, en Difficile, un ennemi de plus) : tous les `REST_EVERY` tronçons. */
-const REST_W = 6, REST_EVERY = 3;
+/** Petit repos entre deux épreuves (une balise ou, en Difficile, un ennemi de plus) : tous les `REST_EVERY` tronçons ;
+ *  en Difficile, de `HARD_REST_W` cases, tous les `HARD_REST_EVERY` (0.93.3 : de la place pour deux fois plus d'ennemis ;
+ *  sur six cases, la ronde d'un ennemi tombait toujours trop près du point où le parcours s'arrête). */
+const REST_W = 6, REST_EVERY = 3, HARD_REST_W = 10, HARD_REST_EVERY = 1;
 /** Demi-ronde (en cases) d'un ennemi ajouté en Difficile, comme HALF dans foes.ts. */
 const HARD_HALF = 1.5;
 /** Poses d'une même famille d'épreuves sur un étage, au plus : deux fois la limite d'un niveau (un étage est au moins deux
@@ -254,6 +256,7 @@ export function buildBonus(spec: BonusSpec, hard = false): LevelData {
   const shuffle = <T>(a: T[]) => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
   const used = new Set<string>();
   const shared = { frags: 0 };
+  const RW = hard ? HARD_REST_W : REST_W;
   const behaviourOk = (f: Set<Behaviour>) => !spec.foes || [...f].every(x => spec.foes![x]?.length);
 
   /** Un tronçon de parcours de l'étage `k` : des épreuves jamais posées deux fois dans le niveau, et un repos toutes les
@@ -271,14 +274,14 @@ export function buildBonus(spec: BonusSpec, hard = false): LevelData {
     let c = 0, n = 0, wantFrag = frag;
     const rest = (len: number) => {
       b.ground(c, c + len - 1, 10);
-      if (len >= REST_W) out.rests.push(c);
+      if (len >= RW) out.rests.push(c);
       b.plan.push({ do: 'go', x: (c + len - 0.5) * TILE });
       c += len;
     };
     const mechs = mod ? undefined : MECHS[spec.theme];
     let m = 0;
     while (STRETCH - c >= 12) {
-      if (n > 0 && n % REST_EVERY === 0 && STRETCH - c >= REST_W + 12) rest(REST_W);
+      if (n > 0 && n % (hard ? HARD_REST_EVERY : REST_EVERY) === 0 && STRETCH - c >= RW + 12) rest(RW);
       const mech = mechs?.[(k + s + m) % mechs.length];
       if (mech && n % MECH_EVERY === REST_EVERY + 1 && STRETCH - c >= MECH_W[mech] + 12) {
         m++;
@@ -477,32 +480,51 @@ export function buildBonus(spec: BonusSpec, hard = false): LevelData {
       last = col;
     }
   });
-  // ── Difficile : un tiers d'ennemis en plus sur chaque étage, aux repos sans balise. ──
+  // ── Difficile (revu en 0.93.3, demandé par le joueur : deux fois plus d'ennemis, toutes les espèces) : un repos de
+  // `HARD_REST_W` cases après chaque épreuve ; sur chaque étage, deux fois plus d'ennemis que le même étage en Normal, les
+  // nouveaux aux repos sans balise, tant qu'il en reste ; chaque espèce du thème
+  // (`spec.foes`, tous comportements) au moins une fois par étage, puis la moins présente. Voyage de Nima : les espèces
+  // déjà sur l'étage (celles des mondes traversés). ──
   if (hard) {
+    // Le même niveau en mode Normal : son nombre d'ennemis par étage, à doubler.
+    const normal = buildBonus(spec, false);
+    const foesOn = (lv: { entities: EntityDef[] }, k: number) => {
+      const y = Y(k);
+      return lv.entities.filter(e => e.y > y - (BAND - 3) * TILE && e.y <= y + 4 * TILE && (BEHAVIOUR[e.type] || e.look)).length;
+    };
+    const kinds: { beh: Behaviour; look?: BonusFoe; type: EntityType }[] = spec.foes
+      ? (Object.entries(spec.foes) as [Behaviour, BonusFoe[]][]).flatMap(([beh, list]) => list.map(look => ({ beh, look, type: BASE[beh] })))
+      : [];
     rests.forEach((list, k) => {
       const y = Y(k), here = (e: EntityDef) => e.y > y - (BAND - 3) * TILE && e.y <= y + 4 * TILE;
-      const n = entities.filter(e => here(e) && (BEHAVIOUR[e.type] || e.look)).length;
-      // Comme `place(…, hardOnly)` de foes.ts : une ronde courte, loin des points où le panda touche
-      // le sol en suivant le parcours de l'étage (arrêt, appel ou réception d'un saut).
+      const foes = entities.filter(e => here(e) && (BEHAVIOUR[e.type] || e.look));
+      const pool = kinds.length ? kinds
+        : [...new Set(foes.map(e => e.type))].map(type => ({ beh: BEHAVIOUR[type]!, look: undefined, type }));
+      if (!pool.length) pool.push({ beh: 'walk', look: undefined, type: 'beetle' });
+      const keyOf = (e: { look?: string; type: EntityType }) => e.look ?? e.type;
+      const count = new Map<string, number>(pool.map(p => [keyOf(p), 0]));
+      for (const e of foes) if (count.has(keyOf(e))) count.set(keyOf(e), count.get(keyOf(e))! + 1);
+      // Comme `foes.ts` : une ronde courte, loin des points où le panda touche le sol en suivant le parcours de l'étage
+      // (arrêt, appel ou réception d'un saut).
       const marks = routes[ROUTES[k]].flatMap(p => [p.x, p.to, p.via, p.t].filter((v): v is number => v != null));
       const spot = (r: number) => {
-        for (let c = r + 3; c >= r + 0.6 + HARD_HALF; c -= 0.25) {
-          for (const x of c === r + 3 ? [c] : [c, 2 * (r + 3) - c]) {
-            if (x + HARD_HALF > r + REST_W - 0.6) continue;
+        const mid = r + RW / 2;
+        for (let c = mid; c >= r + 0.6 + HARD_HALF; c -= 0.25) {
+          for (const x of c === mid ? [c] : [c, 2 * mid - c]) {
+            if (x + HARD_HALF > r + RW - 0.6) continue;
             if (marks.every(m => Math.abs(m - X(x)) >= (HARD_HALF + 2) * TILE)) return x;
           }
         }
         return null;
       };
-      const free = list.filter(r => r > START_W && r + REST_W < exitCol - 8 && !kept[k].includes(r)).sort((a, b) => a - b)
+      const free = list.filter(r => r > START_W && r + RW < exitCol - 8 && !kept[k].includes(r)).sort((a, b) => a - b)
         .map(r => spot(r)).filter((c): c is number => c != null);
-      const want = Math.min(free.length, Math.ceil(n / 3));
-      const beh: Behaviour = !spec.foes || spec.foes.walk?.length ? 'walk' : 'hop';
+      const want = Math.min(free.length, Math.max(2 * foesOn(normal, k) - foes.length, pool.length));
       for (let i = 0; i < want; i++) {
         const c = free[Math.floor(((i + 0.5) * free.length) / want)];
-        const look = lookFor(beh);
-        const type: EntityType = look ? BASE[beh] : spec.worlds ? 'beetle' : BASE[beh];
-        entities.push({ id: newId(type), type, x: X(c), y, minX: X(c - HARD_HALF), maxX: X(c + HARD_HALF), ...(look ? { look } : {}) });
+        const kind = [...pool].sort((a, b) => count.get(keyOf(a))! - count.get(keyOf(b))!)[0];
+        count.set(keyOf(kind), count.get(keyOf(kind))! + 1);
+        entities.push({ id: newId(kind.type), type: kind.type, x: X(c), y, minX: X(c - HARD_HALF), maxX: X(c + HARD_HALF), ...(kind.look ? { look: kind.look } : {}) });
       }
     });
   }

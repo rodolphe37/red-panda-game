@@ -28,6 +28,8 @@ export const HEART_SITES: Record<string, { world: number; col: number }> = {
 
 /** Cases occupées par l'escalier, à partir de son pied `c` : planches à c+0,5, c+3,5 et c+6,5 (deux cases chacune). */
 const SPAN: [number, number] = [-2, 10];
+/** Écart (cases) entre l'escalier et un ennemi qui souffle, en Difficile (0.93.3, W04-15). */
+const BLOW_CLEAR = 5;
 /** Hauteur (u) des trois planches au-dessus du sol, et du cœur au-dessus de la dernière : assez bas pour que le cœur
  * ne passe pas sous les boutons du haut de l’écran (le saut monte à 97 u). */
 const STEPS = [72, 140, 206], HEART_UP = 40;
@@ -64,7 +66,9 @@ export function heartMisfit(lv: LevelData, c: number, spareExtra = false): strin
     // Eau sous le sol (bassin plus bas dans le niveau) : sans effet ici.
     if (e.type === 'water' && e.y >= G) continue;
     const a = Math.min(e.x, e.minX ?? e.x), b = Math.max(e.x + (e.type === 'water' ? e.w ?? 0 : 0), e.maxX ?? e.x);
-    if (a < x1 + TILE && b > x0 - TILE) return `${e.id} (${e.type}) y est`;
+    // Difficile : un ennemi qui souffle (plume, ballotin) repousse le panda dans l'escalier ; il reste à `BLOW_CLEAR` cases.
+    const m = spareExtra && (e.type === 'plume' || e.type === 'windbag') ? BLOW_CLEAR * TILE : TILE;
+    if (a < x1 + m && b > x0 - m) return `${e.id} (${e.type}) y est`;
   }
   if (lv.room && Math.abs(lv.room.col - c) < 16) return 'trop près de la pièce secrète';
   if (c * TILE < lv.spawn.x + 6 * TILE) return 'trop près du départ';

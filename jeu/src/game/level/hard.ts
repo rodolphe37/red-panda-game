@@ -2,10 +2,15 @@
  * Parcours du mode Difficile (0.88.0, `game/difficulty.ts`) : le niveau est deux fois plus long. Des épreuves du même
  * monde, prises parmi celles que le niveau pose déjà (le joueur y connaît tout), dans d'autres variantes quand il en reste,
  * sont glissées sur des sols plats répartis le long du niveau (`lengthen`, `chunks/kit.ts`, mêmes règles de raccord que
- * les passages du chapitre 1). Ni fragment, ni portail, ni objet à pouvoir n'y sont posés : ceux du niveau restent les
+ * les passages du chapitre 1, plus une : jamais entre deux appuis proches, `splitsAids`). Depuis la 0.93.3, d'abord le
+ * tronçon le plus simple de chaque espèce d'ennemi du monde absente du niveau (`speciesChunk`), puis les épreuves du
+ * niveau, puis les tronçons des autres espèces du monde : tous les ennemis du monde dans chaque niveau, demandé par le
+ * joueur (`foes.ts` comble ce qui manquerait encore). Ni fragment, ni portail, ni objet à pouvoir n'y sont posés : ceux du niveau restent les
  * siens. Les arènes de gardien et les niveaux d'apprentissage ne changent pas (`level/index.ts`).
  */
-import { lengthen, resolve, signature, type Chunk, type Opts } from './chunks/kit';
+import { lengthen, resolve, Section, signature, type Chunk, type Opts } from './chunks/kit';
+import { LevelBuilder } from './builder';
+import { HARD_KINDS } from './foes';
 import * as forest from './chunks/forest';
 import * as caves from './chunks/caves';
 import * as village from './chunks/village';
@@ -26,8 +31,38 @@ const EDGE = 14;
 
 const isChunk = (v: unknown): v is Chunk => !!v && typeof v === 'object' && 'fiche' in v && 'build' in v && 'id' in v;
 const BY_ID = new Map<string, Chunk>();
+/** Tous les tronçons, ceux de même nom compris (`branchotins` de la forêt et du village). */
+const ALL: Chunk[] = [];
 for (const m of [forest, caves, village, clouds, marsh, dunes, snow, lagoon, forge, sanctuary]) {
-  for (const v of Object.values(m)) if (isChunk(v) && !BY_ID.has(v.id)) BY_ID.set(v.id, v);
+  for (const v of Object.values(m)) if (isChunk(v)) { if (!BY_ID.has(v.id)) BY_ID.set(v.id, v); if (!ALL.includes(v)) ALL.push(v); }
+}
+
+/** Ce qui n'est pas une épreuve dans un tronçon. */
+const SCENERY = new Set(['decor', 'animal', 'firefly', 'gold', 'hint', 'sign', 'checkpoint']);
+const SPECIES = new Map<number, Map<string, Chunk>>();
+/**
+ * Tronçon le plus simple du monde qui présente l'espèce `type` (le moins d'autres épreuves, puis le plus court), essayé
+ * dans sa première variante.
+ */
+function speciesChunk(world: number, type: string): Chunk | undefined {
+  let by = SPECIES.get(world);
+  if (!by) {
+    by = new Map();
+    const best = new Map<string, [number, number]>();
+    for (const ch of ALL) {
+      if (ch.fiche.calm || !ch.fiche.worlds.includes(world) || ch.fiche.in !== 10 || ch.fiche.out !== 10) continue;
+      const b = new LevelBuilder('essai', '', ch.width({ v: 0 }), 14);
+      try { ch.build(new Section(b, 0, { frags: 0 }), { v: 0 }); } catch { continue; }
+      const types = new Set(b.entities.map(e => e.type).filter(t => !SCENERY.has(t)));
+      for (const t of types) {
+        const score: [number, number] = [types.size, ch.width({ v: 0 })];
+        const old = best.get(t);
+        if (!old || score[0] < old[0] || (score[0] === old[0] && score[1] < old[1])) { best.set(t, score); by.set(t, ch); }
+      }
+    }
+    SPECIES.set(world, by);
+  }
+  return by.get(type);
 }
 
 /** Réglages lus dans une signature (`signature`, `chunks/kit.ts`) ; `null` pour une clairière de gardien. */
@@ -88,6 +123,23 @@ export function doubleRoute(lv: LevelData, world: number): Doubled {
     seen.add(signature(ch, o));
     pool.push([ch, o]);
   }
+  // Les espèces du monde (deux ennemis par tronçon quand il le permet) : celles absentes du niveau d'abord, puis les autres ;
+  // en alternance avec les épreuves du niveau.
+  const present = new Set<string>(lv.entities.map(e => e.type));
+  const kinds = (HARD_KINDS[world] ?? []).map(([t]) => t);
+  const species: [Chunk, Opts][] = [];
+  for (const t of [...kinds.filter(t => !present.has(t)), ...kinds.filter(t => present.has(t))]) {
+    const ch = speciesChunk(world, t);
+    if (ch && !species.some(([c]) => c === ch)) species.push([ch, { n: 2 }]);
+  }
+  // Trois tronçons d'espèces pour une épreuve du niveau : en Difficile, à peu près deux fois plus d'ennemis par colonne
+  // qu'en Normal (demandé par le joueur le 16 déc. : on ne sentait pas la différence).
+  const own = pool.splice(0);
+  for (let i = 0, j = 0; i < own.length || j < species.length; i++) {
+    for (let k = 0; k < 3 && species.length; k++) pool.push(species[j++ % species.length]);
+    if (own[i]) pool.push(own[i]);
+    if (i >= own.length && j >= species.length) break;
+  }
   if (!pool.length) return { lv, col };
 
   const want = lv.cols * (HARD_LENGTH - 1);
@@ -115,7 +167,7 @@ export function doubleRoute(lv: LevelData, world: number): Doubled {
         // Ni sur la place de l'escalier du cœur caché (`heart.ts`) : son sol doit rester tel quel.
         if (heart && at > col(heart.col - 3) && at <= col(heart.col + 12)) continue;
         try {
-          const next = lengthen(out, [[at, [part]]], 9001 + k * 13);
+          const next = lengthen(out, [[at, [part]]], 9001 + k * 13, true);
           if (crowded(next, at * TILE, (at + w) * TILE)) continue;
           out = next;
           cuts.push([at, w]);

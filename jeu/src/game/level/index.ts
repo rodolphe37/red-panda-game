@@ -507,16 +507,16 @@ const CHAIN: LevelInfo[] = [
 /** Balises espacées (`checkpoints.ts`) ; au village, hors niveaux de gardien, cloportes-tonnelets (`lice.ts`) ; enfin,
  * aucune cabane du décor derrière un objet en bois (`houses.ts`). */
 // Puis la pièce secrète du monde, dans le niveau qui en a l'entrée (`secretRoom.ts`) : ses images (lot `room`) en plus ;
-// enfin, dans les mondes 4 à 9, des ennemis en plus sur les sols calmes (`foes.ts`).
+// enfin, dans les mondes 4 à 9, des ennemis en plus sur les sols calmes (`foes.ts`) ; en Difficile, dans tous les mondes, toutes
+// les espèces du monde et deux fois plus d'ennemis par colonne (0.93.3).
 export const LEVELS: LevelInfo[] = CHAIN.map(l => ({ ...l, ...(ROOM_SITES[l.id] ? { packs: [...(l.packs ?? []), 'room' as const] } : {}), build: () => {
-  // Mode Difficile (`difficulty.ts`) : balises deux fois plus espacées, un tiers d'ennemis en plus.
   // Difficile (`game/difficulty.ts`) : parcours deux fois plus long (`level/hard.ts`), deux fois moins de balises.
   const hard = isHard() && !l.guardian;
   const base = l.build();
   const long = hard && !base.boss ? doubleRoute(base, l.world) : { lv: base, col: (c: number) => c };
   const lv = spaceCheckpoints(long.lv, (l.everyChallenge ? EACH_GAP : MIN_GAP) * (hard ? HARD_GAP : 1));
   // Enfin, le cœur caché du monde (`heart.ts`), une fois tout le reste posé.
-  return addHeart(addFoes(addRoom(clearHouses(l.world === 3 && !l.guardian ? placeLice(lv) : lv), long.col), hard), long.col, hard && !base.boss);
+  return addHeart(addFoes(addRoom(clearHouses(l.world === 3 && !l.guardian ? placeLice(lv, hard) : lv), long.col), hard, long.col), long.col, hard && !base.boss);
 } }));
 
 /** Les mondes, dans l'ordre. `map` : image de la carte (C06 à C11, puis C13 à C16). */

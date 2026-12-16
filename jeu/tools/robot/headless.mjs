@@ -139,13 +139,18 @@ for (const r of results) {
   const b = by.get(k) ?? { n: 0, ok: 0, clean: 0, times: [], frags: 0, power: 0 };
   b.n++; if (r.ok) b.ok++; if (r.ok && !r.hurts && !r.deaths) b.clean++; b.times.push(r.time);
   if (r.power) b.power++;
+  // Fragments : le meilleur de chaque parcours joué (étage de la carte bonus, passage, ou niveau entier), additionnés.
+  const part = r.route ?? (r.from != null ? `p${Math.round(r.from)}` : '');
+  b.best ??= new Map();
+  b.best.set(part, Math.max(b.best.get(part) ?? 0, r.fragments ?? 0));
   by.set(k, b);
 }
 console.log('');
 let bad = 0;
 for (const [id, b] of by) {
   const lo = Math.min(...b.times), hi = Math.max(...b.times);
-  console.log(`${b.clean === b.n ? '✓' : '✗'} ${id} : ${b.ok}/${b.n} finies, ${b.clean}/${b.n} sans dégât, ${lo} à ${hi} s${b.power ? `, objet à pouvoir ramassé ${b.power} fois` : ''}`);
+  const frags = [...b.best.values()].reduce((a, v) => a + v, 0);
+  console.log(`${b.clean === b.n ? '✓' : '✗'} ${id} : ${b.ok}/${b.n} finies, ${b.clean}/${b.n} sans dégât, ${lo} à ${hi} s, ${frags} fragment(s) au mieux${b.power ? `, objet à pouvoir ramassé ${b.power} fois` : ''}`);
   bad += b.n - b.clean;
 }
 console.log(`\n${results.length} parties, ${bad} avec un dégât, un retour à la balise ou pas finies (${Math.round((Date.now() - t0) / 1000)} s).`);

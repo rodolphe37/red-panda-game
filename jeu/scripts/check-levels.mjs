@@ -338,6 +338,72 @@ try {
     failures++;
     console.error(`✗ monde ${w} : attendu un cœur caché, trouvé dans ${where.length ? where.join(', ') : 'aucun niveau'}`);
   }
+
+  // Mode Difficile (0.93.3, demandé par le joueur le 16 déc.) : chaque niveau hors arène, construit en Difficile,
+  //  - a toutes les espèces d'ennemis de son monde (`HARD_KINDS`, `level/foes.ts`) ;
+  //  - garde, entre deux appuis proches du mode Normal (moins de HARD_LINK cases d'écart : plateformes, objets en l'air,
+  //    îlots mobiles, plateformes fragiles ou lumineuses, fleurs-tremplins…, fragments, objets à pouvoir, coffres perchés),
+  //    le même écart : aucun passage glissé entre eux (W01-01, jusqu'à la 0.93.2 : la marche du milieu de l'escalier du
+  //    fragment 1 partait 55 colonnes plus loin, le fragment ne s'attrapait plus).
+  {
+    const { tuning } = await vite.ssrLoadModule('/src/game/tuning.ts');
+    const { HARD_KINDS } = await vite.ssrLoadModule('/src/game/level/foes.ts');
+    const HARD_LINK = 6;
+    const AIDS = new Set(['mover', 'fragile', 'lumi', 'flower', 'vine', 'bridge', 'tilt', 'socle', 'crate']);
+    const NOT_AIDS = new Set(['decor', 'animal', 'firefly', 'gold', 'hint', 'sign', 'checkpoint', 'exit', 'water', 'wind', 'current']);
+    const saved = { hard: tuning.hard, assisted: tuning.assisted };
+    const build = (l, hard) => { tuning.hard = hard; tuning.assisted = false; return l.build(); };
+    let hardBad = 0, hardCount = 0;
+    try {
+      for (const l of LEVELS) {
+        if (l.guardian) continue;
+        const n = build(l, false), h = build(l, true);
+        hardCount++;
+        const missing = (HARD_KINDS[l.world] ?? []).map(([t]) => t).filter(t => !h.entities.some(e => e.type === t));
+        if (missing.length) { hardBad++; console.error(`✗ ${l.id} (Difficile) : il manque ${missing.join(', ')}`); }
+        // Appuis du mode Normal, hors de la pièce secrète (après le portail) et de l'escalier du cœur caché, posés après
+        // le parcours doublé : les plateformes d'origine, dans leur ordre, puis les objets, par identifiant.
+        const cut = n.room ? n.room.cut * TILE : Infinity;
+        const floorY = e => {
+          const c = Math.floor(e.x / TILE);
+          for (let r = Math.max(0, Math.ceil(e.y / TILE)); r < n.rows; r++) if (n.grid[r * n.cols + c] === SOLID) return r * TILE;
+          return Infinity;
+        };
+        const K = n.platforms.length - (HEART_SITES[l.id] ? 3 : 0) - n.platforms.filter(p => p.x >= cut).length;
+        const aids = n.platforms.slice(0, K).map((p, i) => ({ what: `plateforme (colonne ${Math.floor(p.x / TILE)})`, lo: p.x, hi: p.x + p.w, d: h.platforms[i].x - p.x }));
+        for (const e of n.entities) {
+          if (NOT_AIDS.has(e.type) || e.x >= cut || e.id.startsWith('heart') || e.id.startsWith('extra-')) continue;
+          if (!AIDS.has(e.type) && e.y > floorY(e) - TILE / 2) continue;
+          const q = h.entities.find(o => o.id === e.id);
+          const lo = Math.min(e.x, e.minX ?? e.x, e.type === 'mover' ? e.x + Math.min(0, e.dx ?? 0) : e.x);
+          const hi = Math.max(e.x, e.maxX ?? e.x, e.type === 'mover' ? e.x + Math.max(0, e.dx ?? 0) : e.x) + (e.w ?? 0);
+          aids.push({ what: `${e.id} (colonne ${Math.floor(e.x / TILE)})`, lo, hi, d: q ? q.x - e.x : NaN });
+        }
+        const split = [];
+        for (const a of aids) for (const b of aids) {
+          if (a === b || b.lo < a.lo || b.lo - a.hi >= HARD_LINK * TILE) continue;
+          if (!(Math.abs(a.d - b.d) < 1)) split.push(`${a.what} et ${b.what} écartés de ${Math.round((b.d - a.d) / TILE)} cases`);
+        }
+        if (split.length) { hardBad++; console.error(`✗ ${l.id} (Difficile) : ${split.slice(0, 3).join(' ; ')}${split.length > 3 ? ` (${split.length} en tout)` : ''}`); }
+      }
+      // Carte bonus en Difficile (0.93.3) : chaque espèce du thème (`spec.foes`) sur chacun des trois étages.
+      const { BONUS_SPECS } = await vite.ssrLoadModule('/src/game/level/bonus.ts');
+      for (const l of BONUS_LEVELS) {
+        const spec = BONUS_SPECS.find(s => s.id === l.id);
+        if (!spec?.foes) continue;
+        const h = build(l, true);
+        const looks = Object.values(spec.foes).flat();
+        h.floors.forEach((y, k) => {
+          const here = new Set(h.entities.filter(e => e.look && e.y > y - 8 * TILE && e.y <= y + 4 * TILE).map(e => e.look));
+          const missing = looks.filter(x => !here.has(x));
+          if (missing.length) { hardBad++; console.error(`✗ ${l.id} (Difficile), étage ${k + 1} : il manque ${missing.join(', ')}`); }
+        });
+        hardCount++;
+      }
+    } finally { Object.assign(tuning, saved); }
+    failures += hardBad;
+    if (!hardBad) console.log(`✓ Difficile : ${hardCount} niveaux (carte bonus comprise), toutes les espèces de leur monde ou de leur thème dans chacun, aucun appui écarté de son voisin`);
+  }
 } finally {
   await vite.close();
 }

@@ -26,7 +26,7 @@ const BOUNCE_LOW = 100, BOUNCE_HIGH = 230;
 
 type Spot = { c0: number; c1: number; row: number; edge: number; score: number };
 
-export function placeLice(lv: LevelData): LevelData {
+export function placeLice(lv: LevelData, hard = false): LevelData {
   const at = (c: number, r: number) => (r < 0 ? EMPTY : lv.grid[r * lv.cols + c]);
   // Sol libre de chaque colonne : une tuile pleine sous au moins trois tuiles vides.
   const surface = (c: number) => {
@@ -65,6 +65,8 @@ export function placeLice(lv: LevelData): LevelData {
     const mid = (sp.c0 + sp.c1 + 1) / 2 * TILE, y = sp.row * TILE;
     if (mid - lv.spawn.x < FROM_SPAWN * TILE || exitX - mid < FROM_EXIT * TILE || mid < lv.spawn.x) return false;
     if (jumps.some(x => Math.abs(x - mid) < FROM_PLAN * TILE)) return false;
+    // Pas à l'entrée d'un passage (`segments`) : le robot y part comme d'une balise, la ronde l'y toucherait (0.93.3).
+    if (hard && (lv.segments ?? []).some(s => mid > s.x0 - 4 * TILE && mid < s.x0 + 8 * TILE)) return false;
     return !busy.some(e => {
       const reach = (e.type === 'checkpoint' ? CP_CLEAR : CLEAR) * TILE;
       const lo = (e.minX ?? e.x) - reach, hi = (e.maxX ?? e.x) + reach;

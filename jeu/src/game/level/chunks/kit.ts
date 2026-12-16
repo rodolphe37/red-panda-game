@@ -292,19 +292,57 @@ export function assemble(
  * ne doit pas avoir, de l'autre côté, un plancher d'où l'on plonge vers lui (plus haut que `PERCH_FROM` u sous lui).
  */
 const CUT_REACH = 12, PERCH = 100, PERCH_FROM = 60;
+/**
+ * Coupure entre deux appuis (0.93.3, mode Difficile seulement : `lengthen(…, strict)` depuis `level/hard.ts`) : pas de
+ * coupure entre deux appuis à moins de `LINK` colonnes l'un de l'autre, un de chaque côté. Un appui : une plateforme, un
+ * objet posé en l'air, de quoi monter (îlot mobile, plateforme fragile ou lumineuse, fleur-tremplin, liane…), ou un sol
+ * plus haut que le raccord (deux sols seuls ne comptent pas : le passage les relie). Sinon le passage écarte ce qui se
+ * franchit d'un saut à l'autre : en Difficile, W01-01 perdait la marche du milieu de l'escalier du fragment 1, partie
+ * 55 colonnes plus loin, seule au-dessus du sol et trop haute pour un saut. Les coupures du mode Normal, écrites à la main
+ * en 0.58.0 et jouées depuis, ne changent pas.
+ */
+const LINK = 6;
+/** Ce qui sert d'appui pour monter, quelle que soit sa hauteur. */
+const AIDS = new Set<EntityType>(['mover', 'fragile', 'lumi', 'flower', 'vine', 'bridge', 'tilt', 'socle', 'crate']);
+/** Ce qui n'est jamais un appui (décor, lucioles, panneaux, repères, eau et courants, vérifiés à part). */
+const NOT_AIDS = new Set<EntityType>(['decor', 'animal', 'firefly', 'gold', 'hint', 'sign', 'checkpoint', 'exit', 'water', 'wind', 'current']);
 
-export function lengthen(lv: LevelData, inserts: [number, [Chunk, Opts?][]][], seed: number): LevelData {
+/** Raison pour laquelle la coupure en `X` (raccord à la ligne `row`) sépare deux appuis proches, ou null. */
+export function splitsAids(lv: LevelData, X: number, row: number): string | null {
+  type Aid = { lo: number; hi: number; what: string; ground?: boolean };
+  const aids: Aid[] = [];
+  for (const p of lv.platforms) aids.push({ lo: p.x, hi: p.x + p.w, what: `une plateforme (colonne ${Math.floor(p.x / TILE)})` });
+  for (const e of lv.entities) {
+    if (NOT_AIDS.has(e.type) || (!AIDS.has(e.type) && e.y >= row * TILE - TILE / 2)) continue;
+    const lo = Math.min(e.x, e.minX ?? e.x, e.type === 'mover' ? e.x + Math.min(0, e.dx ?? 0) : e.x);
+    const hi = Math.max(e.x, e.maxX ?? e.x, e.type === 'mover' ? e.x + Math.max(0, e.dx ?? 0) : e.x) + (e.w ?? 0);
+    aids.push({ lo, hi, what: e.id });
+  }
+  const col = Math.round(X / TILE);
+  for (let c = Math.max(0, col - LINK); c < Math.min(lv.cols, col + LINK); c++) {
+    for (let r = 1; r < row; r++) {
+      if (lv.grid[r * lv.cols + c] === SOLID && lv.grid[(r - 1) * lv.cols + c] === EMPTY) { aids.push({ lo: c * TILE, hi: (c + 1) * TILE, what: `le sol de la colonne ${c}`, ground: true }); break; }
+    }
+  }
+  const left = aids.filter(a => a.hi <= X), right = aids.filter(a => a.lo >= X);
+  for (const l of left) for (const r of right) {
+    if (r.lo - l.hi < LINK * TILE && !(l.ground && r.ground)) return `${l.what} et ${r.what}, de part et d'autre, s'atteignent l'un de l'autre`;
+  }
+  return null;
+}
+
+export function lengthen(lv: LevelData, inserts: [number, [Chunk, Opts?][]][], seed: number, strict = false): LevelData {
   // De droite à gauche : les colonnes d'origine des passages suivants restent justes.
   // Les variantes se tirent de gauche à droite, sur tout le niveau : aucune ne revient d'un passage à l'autre.
   const used = new Set<string>();
   const placed = [...inserts].sort((a, b) => a[0] - b[0]).map(([col, parts]) => [col, resolve(lv.id, parts, used)] as [number, [Chunk, Opts][]]);
   const sorted = placed.sort((a, b) => b[0] - a[0]);
   let out: LevelData = { ...lv, route: lv.route ?? [{ x: 0, sig: `#${lv.id}` }] };
-  sorted.forEach(([col, parts], k) => { out = splice(out, col, parts, seed + 7 * k); });
+  sorted.forEach(([col, parts], k) => { out = splice(out, col, parts, seed + 7 * k, strict); });
   return out;
 }
 
-function splice(lv: LevelData, col: number, parts: [Chunk, Opts][], seed: number): LevelData {
+function splice(lv: LevelData, col: number, parts: [Chunk, Opts][], seed: number, strict: boolean): LevelData {
   const W = parts.reduce((n, [ch, o]) => n + ch.width(o), 0);
   const X = col * TILE, DX = W * TILE;
   const fail = (why: string) => { throw new Error(`${lv.id} : passage à la colonne ${col} impossible, ${why}`); };
@@ -334,6 +372,8 @@ function splice(lv: LevelData, col: number, parts: [Chunk, Opts][], seed: number
     prev = { end: st.to ?? st.x, opt: !!st.opt };
   }
   for (const s of lv.shades) if (s.x < X && s.x + s.w > X) fail('une zone sombre passe par-dessus');
+  const split = strict ? splitsAids(lv, X, row) : null;
+  if (split) fail(split);
   // Un levier, un relais (ou la roue qui tourne avec) et ce qu'ils commandent restent du même côté : séparés, le levier
   // restait au début du niveau et sa plateforme 75 cases plus loin (W03-02 et W03-09, de la 0.58.0 à la 0.67.0).
   for (const e of lv.entities) {
