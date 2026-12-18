@@ -1,7 +1,7 @@
 {
   "name": "panda-aventurier-server",
   "private": true,
-  "version": "0.96.2",
+  "version": "0.96.3",
   "type": "module",
   "engines": {
     "node": ">=22"
