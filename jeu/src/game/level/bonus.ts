@@ -6,6 +6,7 @@
 // EN79), avec le comportement de l'ennemi d'origine. Des carrefours relient les étages : une trouée pour descendre, un
 // courant ascendant pour monter. Le robot de contrôle a un parcours par étage (`routes`).
 import { LevelBuilder } from './builder';
+import { clearDecor } from './decorClear';
 import { Section, signature, type Chunk, type Opts } from './chunks/kit';
 import * as forest from './chunks/forest';
 import * as caves from './chunks/caves';
@@ -156,6 +157,13 @@ const MECHS: Partial<Record<BonusTheme, Mech[]>> = {
 };
 const MECH_EVERY = 6;
 /** Largeur (cases) de chaque épreuve : le tuyau, à l'échelle de son meuble, en demande quatorze et demie. */
+/** Sous une monture à rail, l'eau du bassin est plus basse d'autant (u) : sous le rail et sa poutre, quelle que soit sa taille. */
+const RAIL_DROP = 84;
+/**
+ * Marché : sous un marchand-tortue (monture 2), l'eau du bassin est plus basse d'autant (u). Le toit de son étal, qu'on
+ * foule, reste au ras des berges comme toute monture ; la tortue nage dessous, carapace et tête hors de l'eau.
+ */
+export const TURTLE_DROP = 56;
 const MECH_W: Record<Mech, number> = { bounce: 11, jam: 11, trap: 11, tunnel: 11, pipe: 15 };
 /** Voyage de Nima : la porte de chaque monde (B10-06), à l'entrée de ses tronçons. */
 /** Demi-largeur (u) du pied d'une porte des mondes, et de celui du plus large décor des mondes (`check-levels`). */
@@ -451,6 +459,15 @@ export function buildBonus(spec: BonusSpec, hard = false): LevelData {
         ...e, id: newId(type), type, x: e.x + dx, y: e.y + dy,
         ...(e.minX != null ? { minX: e.minX + dx } : {}), ...(e.maxX != null ? { maxX: e.maxX + dx } : {}), ...(look ? { look } : {}),
       };
+      // Thèmes à rail (wagonnet des jouets, draisine du train de nuit, 0.96.1) : sous une monture qui roule, l'eau du
+      // bassin descend sous son rail (`RAIL_DROP`) ; le rail franchit le bassin comme un pont, au lieu de passer sous l'eau.
+      const rail = spec.theme === 'toys' || spec.theme === 'train';
+      if (e.type === 'water' && (rail || spec.theme === 'market') && b.entities.some(m => m.type === 'mover' && (rail ? (m.kind ?? 1) <= 2 : m.kind === 2)
+        && !!m.dx && !m.dy && Math.abs(m.y - e.y) <= TILE && Math.min(m.x, m.x + m.dx) < e.x + (e.w ?? TILE) && Math.max(m.x, m.x + m.dx) > e.x)) {
+        const drop = rail ? RAIL_DROP : TURTLE_DROP;
+        d.y += drop;
+        if (d.h != null) d.h -= drop;
+      }
       if (e.type === 'water' && k < 2) {
         // L'eau d'un étage du haut ou du milieu a un fond : la dernière ligne de l'étage, sous le bassin.
         const last = 13 + off(k), w0 = Math.round(d.x / TILE), w1 = w0 + Math.round((e.w ?? TILE) / TILE) - 1;
@@ -529,6 +546,9 @@ export function buildBonus(spec: BonusSpec, hard = false): LevelData {
     });
   }
   entities.push({ id: newId('exit'), type: 'exit', x: X(exitCol), y: Y(1) });
+  // Relais, courants et arche sont posés après le décor des tronçons : chaque décor qui en touche un est décalé au plus
+  // près sur son sol (0.96.1, `decorClear.ts`).
+  clearDecor({ cols: W, rows, grid, platforms, entities });
 
   return {
     id: spec.id, name: spec.name, cols: W, rows, grid, platforms, entities,

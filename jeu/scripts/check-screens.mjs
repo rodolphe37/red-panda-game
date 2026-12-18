@@ -528,7 +528,98 @@ async function runScreens(size, context) {
       const relais = await page.evaluate(() => window.__level.checkpoints.map(c => ({ key: c.sprite.texture.key, foot: c.sprite.originX * c.sprite.frame.width - (c.sprite.frame.width - 192) / 2 })));
       const badCp = [...new Set(relais.filter(r => r.key !== wantCp).map(r => r.key))];
       const badFoot = relais.filter(r => Math.abs(r.foot - 0.42 * 192) > 0.01).length;
+      // Posé au sol (0.96.1) : décors, panneaux, coffres, relais, tremplins et portail des niveaux bonus sont posés par leur
+      // pied (`stand`, LevelScene.ts). Le pied de chacun est remesuré ici sur son image (dernière ligne où trois points au
+      // moins sont opaques) : il est de 0 à 6 px sous le dessus d'une case pleine ou d'une plateforme (derrière le bord du
+      // sol, ou dans son herbe), jamais au-dessus (objet qui flotte) ni plus bas (objet enfoncé). Avant : 5 px enfoncés
+      // derrière les sols au dessus plat, 3 px au-dessus de l'herbe des rapides.
+      const posed = await page.evaluate(() => {
+        const L = window.__level, T = 96, cache = new Map(), bad = [];
+        const foot = (key, frame) => {
+          const id = key + '#' + frame;
+          if (cache.has(id)) return cache.get(id);
+          const f = L.textures.getFrame(key, frame), w = f.cutWidth, h = f.cutHeight;
+          const c = document.createElement('canvas'); c.width = w; c.height = h;
+          const g = c.getContext('2d', { willReadFrequently: true });
+          g.drawImage(f.source.image, f.cutX, f.cutY, w, h, 0, 0, w, h);
+          const d = g.getImageData(0, 0, w, h).data;
+          let row = h - 1;
+          for (; row > 0; row--) { let n = 0; for (let x = 0; x < w && n < 3; x++) if (d[(row * w + x) * 4 + 3] >= 128) n++; if (n >= 3) break; }
+          cache.set(id, row); return row;
+        };
+        const kinds = new Map();
+        let n = 0;
+        for (const o of L.children.list) {
+          if (o.name !== 'posé') continue;
+          n++;
+          const key = o.texture.key, rows = o.getData('feet').map(f => foot(key, f)), h = o.frame.realHeight;
+          const y = o.y + (Math.max(...rows) + 1 - o.originY * h) * Math.abs(o.scaleY), col = Math.floor(o.x / T);
+          let best = Infinity;
+          for (let r = Math.floor(y / T) - 1; r <= Math.floor(y / T) + 1; r++)
+            if (L.world.solid(col, r) && !L.world.solid(col, r - 1) && Math.abs(y - r * T) < Math.abs(best)) best = y - r * T;
+          for (const p of L.world.platforms) if (o.x / 2 >= p.x && o.x / 2 <= p.x + p.w && Math.abs(y - p.y * 2) < Math.abs(best)) best = y - p.y * 2;
+          kinds.set(key, (kinds.get(key) ?? 0) + 1);
+          // Le coffre, dessiné en perspective, est posé 3 px plus bas que les autres (`stand(…, 3)`) : dans les rapides, où
+          // l'herbe dépasse de 4 px (`sink`), son pied est à 7 px.
+          const max = Math.max(6, (L.art.sink ?? 1) + (key === 'chest' ? 3 : 0) + 1);
+          if (!(best >= -0.01 && best <= max + 0.01)) bad.push(`${key} (image ${o.frame.name}) en x = ${Math.round(o.x / 2)} u : pied à ${Number.isFinite(best) ? best.toFixed(1) + ' px du sol' : 'aucun sol'}`);
+        }
+        const tracked = [...L.checkpoints.map(c => c.sprite), ...L.chests.map(c => c.sprite), L.exit?.sprite].filter(Boolean);
+        return { n, bad, kinds: [...kinds.keys()], loose: tracked.filter(o => o.name !== 'posé').map(o => o.texture.key) };
+      });
+      // Roues (0.96.1) : le wagonnet des jouets et la draisine du train ont des roues qui tournent de l'angle de la distance
+      // parcourue (rayon `spinR`), et s'arrêtent avec eux.
+      const wheels = n === 3 || n === 4 ? await page.evaluate(async () => {
+        const L = window.__level, ms = L.movers.filter(m => m.spin);
+        if (!ms.length) return ['aucune monture à roues'];
+        const snap = () => ms.map(m => ({ x: m.spin[0].img.x, rot: m.spin[0].img.rotation }));
+        // Les montures attendent aux bouts de leur trajet, et la carte d'entrée du niveau les retient au départ : la mesure
+        // est reprise (jusqu'à 15 s) tant qu'aucune n'a avancé.
+        const out = [];
+        let moved = 0;
+        for (let k = 0; k < 60 && !moved; k++) {
+          const a = snap();
+          await new Promise(r => setTimeout(r, 250));
+          const b = snap();
+          ms.forEach((m, i) => {
+            const dx = b[i].x - a[i].x, want = dx / m.spinR, got = Math.atan2(Math.sin(b[i].rot - a[i].rot - want), Math.cos(b[i].rot - a[i].rot - want));
+            if (Math.abs(dx) > 2) moved++;
+            if (Math.abs(got) > 0.05) out.push(`monture ${i} : avancée de ${dx.toFixed(1)} px, roues tournées de ${(b[i].rot - a[i].rot).toFixed(2)} rad au lieu de ${want.toFixed(2)}`);
+          });
+        }
+        if (!moved) out.push('aucune monture à roues en mouvement pendant la mesure (15 s)');
+        return [...new Set(out)].slice(0, 4);
+      }) : [];
+      // Marchand-tortue (0.96.1) : à sa taille (pas étiré à la largeur de la plateforme d'origine), devant l'eau, le toit
+      // de l'étal au ras des berges ; aux deux bouts de son trajet, son dessin tient entre les berges, au-dessus de l'eau
+      // de son bassin, plus basse de `TURTLE_DROP` (bonus.ts).
+      const turtleDrop = +(readFileSync('src/game/level/bonus.ts', 'utf8').match(/TURTLE_DROP = (\d+)/)?.[1] ?? NaN);
+      const turtles = n === 6 ? await page.evaluate(drop => {
+        const L = window.__level, T = 48, out = [];
+        const kind = L.art.movers?.find(k => k.solo), solo = kind?.solo, ms = L.movers.filter(m => m.sprite.texture.key === 'b06_turtle');
+        if (!solo) return ['la tortue n\'a plus de taille propre (MoverKind.solo)'];
+        if (ms.length < 5) out.push(`${ms.length} tortues dans le niveau, 5 attendues au moins`);
+        for (const m of ms) {
+          const at = `tortue @${Math.round(m.def.x)}`;
+          if (Math.abs(Math.abs(m.sprite.scaleX) - kind.scale) > 0.001 || Math.abs(m.w - kind.w) > 0.01) out.push(`${at} : étirée (échelle ${m.sprite.scaleX.toFixed(2)}, toit de ${m.w} u)`);
+          const water = L.waters.find(w => w.def.x <= m.def.x && w.def.x + (w.def.w ?? T) >= m.def.x && Math.abs(w.def.y - (m.def.y + drop + 10)) <= 2);
+          if (!water) { out.push(`${at} : pas d'eau ${drop + 10} u sous son toit`); continue; }
+          if (m.sprite.depth <= water.top.depth) out.push(`${at} : dessinée derrière l'eau`);
+          const row = Math.floor(m.def.y / T);
+          if (!L.world.solid(Math.floor((water.def.x - 1) / T), row)) out.push(`${at} : son toit n'est pas au ras de la berge`);
+          for (const x of [m.def.x, m.def.x + (m.def.dx ?? 0)])
+            for (const e of [x - solo.half + 1, x + solo.half - 1])
+              if (L.world.solid(Math.floor(e / T), row) || e < water.def.x || e > water.def.x + (water.def.w ?? T)) out.push(`${at} : au bout de son trajet (x = ${Math.round(x)}), son dessin entre dans la berge`);
+        }
+        return [...new Set(out)].slice(0, 5);
+      }, turtleDrop) : [];
+      const wantPosed = ['chest', wantCp, 'bx_portal_frame', `b${String(n).padStart(2, '0')}_sign`];
       const problems = [...missing.map(m => `image manquante : ${m}`), ...errors.map(e => `erreur JavaScript : ${e}`),
+        ...(posed.n >= 40 ? [] : [`${posed.n} objets posés par leur pied, 40 attendus au moins`]),
+        ...wantPosed.filter(k => !posed.kinds.includes(k)).map(k => `« ${k} » n'est pas posé par son pied`),
+        ...posed.loose.map(k => `« ${k} » : un relais, un coffre ou le portail n'est pas posé par son pied`),
+        ...posed.bad.slice(0, 6), ...(posed.bad.length > 6 ? [`… et ${posed.bad.length - 6} autres objets mal posés`] : []),
+        ...wheels.map(w => `roues : ${w}`), ...turtles,
         ...(relais.length ? [] : ['aucun relais dans le niveau']),
         ...(sprites[wantCp] ? [] : [`la planche « ${wantCp} » manque au manifeste`]),
         ...badCp.map(k => `relais dessiné avec « ${k} » au lieu de « ${wantCp} »`),

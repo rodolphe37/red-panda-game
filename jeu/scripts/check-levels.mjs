@@ -27,7 +27,9 @@
 //   mini-gardien au chapitre 2, et ce portrait existe dans les images (0.76.0 : la fin de W07-10 montrait Sylvandre) ;
 // - carte bonus : chaque objet posé (décor du thème, panneau, balise) tient sur du sol plein sur toute la largeur de son
 //   pied, mesurée sur son image, au ras du dessus, sans rien de plein à hauteur de ses pieds ; aucun ne flotte au bord
-//   d'une trouée ni ne s'enfonce dans une marche (0.93.2).
+//   d'une trouée ni ne s'enfonce dans une marche (0.93.2) ; aucun décor au sol ne touche un relais, un coffre, un
+//   panneau, une colonne de vent, l'arche de sortie ni une plateforme, ni n'est coincé sous un bloc, en Normal comme en
+//   Difficile (0.96.1, `level/decorClear.ts`).
 // Les fichiers TypeScript des niveaux sont chargés par Vite, comme dans le jeu.
 import { createServer } from 'vite';
 
@@ -54,6 +56,7 @@ try {
   const { BONUS_FOES } = await vite.ssrLoadModule('/src/game/level/bonus.ts');
   const { TILE, DOOR } = await vite.ssrLoadModule('/src/game/level/types.ts');
   const { houseHides, HOUSE_FREE } = await vite.ssrLoadModule('/src/game/level/houses.ts');
+  const { decorClashes } = await vite.ssrLoadModule('/src/game/level/decorClear.ts');
   const { POWERS } = await vite.ssrLoadModule('/src/game/powers.ts');
   const { ROOM_SITES } = await vite.ssrLoadModule('/src/game/level/secretRoom.ts');
   const { SECRET, BREAKABLE } = await vite.ssrLoadModule('/src/game/level/types.ts');
@@ -186,6 +189,9 @@ try {
           if (frames && (e.frame ?? 0) >= frames) problems.push(`${e.type} ${e.id} : dessin ${e.frame} de ${e.sheet}, qui n'en a que ${frames}`);
         }
         if (lv.entities.filter(e => e.type === 'exit').length !== 1) problems.push('il faut un seul portail');
+        // Aucun décor au sol ne touche un relais, un coffre, un panneau, une colonne de vent, l'arche de sortie ni une
+        // plateforme, et aucun n'est coincé sous un bloc (0.96.1 : relais, courants et arche sont posés après le décor).
+        for (const { decor, why } of decorClashes(lv).slice(0, 5)) problems.push(`décor ${decor.id} (${decor.sheet} en colonne ${(decor.x / TILE).toFixed(1)}) touche ${why}`);
         // Objets posés : le pied sur du sol plein, au ras du dessus (tolérance : 4 u de part et d'autre, l'ombre adoucie). Les
         // comètes de l'observatoire filent dans le ciel.
         const code = (c, r) => (c < 0 || c >= lv.cols || r < 0 || r >= lv.rows ? 0 : lv.grid[r * lv.cols + c]);
@@ -390,8 +396,10 @@ try {
       const { BONUS_SPECS } = await vite.ssrLoadModule('/src/game/level/bonus.ts');
       for (const l of BONUS_LEVELS) {
         const spec = BONUS_SPECS.find(s => s.id === l.id);
-        if (!spec?.foes) continue;
         const h = build(l, true);
+        const clash = decorClashes(h);
+        if (clash.length) { hardBad++; console.error(`✗ ${l.id} (Difficile) : ${clash.length} décor(s) touchent un objet de jeu, dont ${clash[0].decor.sheet} en colonne ${(clash[0].decor.x / TILE).toFixed(1)} (${clash[0].why})`); }
+        if (!spec?.foes) { hardCount++; continue; }
         const looks = Object.values(spec.foes).flat();
         h.floors.forEach((y, k) => {
           const here = new Set(h.entities.filter(e => e.look && e.y > y - 8 * TILE && e.y <= y + 4 * TILE).map(e => e.look));

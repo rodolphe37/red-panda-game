@@ -2,6 +2,8 @@
 // Carte bonus (0.91.0, prompts-bonus.md, guide § 12.64) : planches dans references/08-bonus/, une par thème, lot `bNN`
 // chargé par le niveau bonus de ce thème. Panneaux des carrefours (B01-17 à B10-17) : même case et même ligne de sol
 // que le panneau de la forêt (O17) ; 0 droite, 1 gauche, 2 haut, 3 bas.
+import { buildTunnel } from './tunnel.mjs';
+
 const BX = '08-bonus/';
 /** Les dix thèmes : numéro, nom des fichiers des panneaux. */
 const THEMES = [['01', 'bibliotheque'], ['02', 'cuisine'], ['03', 'jouets'], ['04', 'train'], ['05', 'rapides'], ['06', 'marche'],
@@ -30,6 +32,14 @@ export const KITS = {
  * Échelle d'un kit : le corps de la bande (du dessus plat au bas de la pièce 2) fait une tuile (96 px du canevas), comme
  * le demande le prompt (« one tile = the height of the ground strip »).
  */
+/**
+ * Défaut de dessin d'un embout droit, recouvert par le même détail d'une pièce jumelle (`patch` de slice.mjs). Cuisine : le
+ * cadre du dernier tiroir a une encoche à son coin haut droit (planche B02-01) ; le coin droit du cadre du tiroir de la
+ * pièce du milieu, au dessin identique 234 px plus à gauche (son bouton est loin du coin), la remplace (0.96.1, remarque du tour des niveaux bonus).
+ */
+const CAP_R_PATCH = {
+  '02': [{ from: [502, 324, 36, 40], dx: 234, dy: 0, feather: [6, 2, 2, 5], tone: [364, 380] }],
+};
 export const kitScale = k => 96 / (k.box[1][3] - k.box[1][1] + 1 - k.deck[1][0]);
 /** Haut et bas communs aux trois pièces du sol (bout gauche, bande, bout droit), pour qu'elles se raccordent. */
 const band = k => [Math.min(k.box[0][1], k.box[1][1], k.box[2][1]), Math.max(k.box[0][3], k.box[1][3], k.box[2][3])];
@@ -73,7 +83,13 @@ const MECH = [
   ['b04_ride', 'B04-06_train-nuit_elements_12_chrome-01.png', [8, 9, 10, 11], 0.545, [180, 168]],
   ['b05_ride', 'B05-06_rapides-elements_chrome-01.png', [0, 1, 2, 3], 0.671, [240, 110]],
   ['b06_ride', 'B06-06_elements_12_chrome-01.png', [0], 0.513, [240, 90]],
-  ['b06_turtle', 'B06-09_marchand-tortue_8_chrome-01.png', [0, 1, 2, 3], 0.45, [170, 170]],
+  // Marchand-tortue : on marche sur le toit de son étal. Les quatre poses de nage sont calées par ce toit (le haut du
+  // dessin, centré sur lui), pas par les nageoires : calées par le bas, le toit montait et descendait de 20 px d'une image
+  // à l'autre sous les pattes du panda (0.96.1). Découpé deux fois plus fin qu'avant, il est affiché à 0,75, devant
+  // l'eau : la ligne d'eau passe au bas de la carapace (rangée 197), et ce qui est dessous (ventre, nageoires) se voit à
+  // travers l'eau (`veil`, couleur de l'eau du marché).
+  ['b06_turtle', 'B06-09_marchand-tortue_8_chrome-01.png', [0, 1, 2, 3], 0.9, [400, 310],
+    { anchor: 'top', alignX: 'top', topY: 4, veil: { row: 188, span: 22, alpha: 0.5, tint: [16, 150, 162], mix: 0.5 } }],
   ['b06_bounce', 'B06-06_elements_12_chrome-01.png', [4, 5, 6, 7], 0.5, [170, 110]],
   ['b07_bounce', 'B07-06_elements_12_chrome-01.png', [4, 5, 6, 7], 0.5, [180, 140]],
   ['b08_bounce', 'B08-06_elements_12_chrome-01.png', [4, 5, 6, 7], 0.4, [140, 120]],
@@ -83,6 +99,65 @@ const MECH = [
   ['b09_trap', 'B09-06_elements_12_chrome-01.png', [[36, 506, 322, 62], [36, 506, 322, 62], [390, 506, 322, 128]], 1.186, [400, 170]],
   ['b10_door', 'B10-06_portes-des-mondes_10_chrome-01.png', [0, 1, 2, 3, 4, 5, 6, 7, 8, 9], 0.964, [340, 300]],
 ];
+
+/**
+ * Finition du sol (0.96.1). `fade` : part du bas de la bande fondue dans le remplissage quand le bloc continue dessous
+ * (thèmes dont la bande et le remplissage sont de la même matière : sans cela, une ligne droite les sépare) ; `capFade` :
+ * de même pour les embouts. Absent : la bande est une pièce à part (étagère, plan de travail, toit de wagon, scène), son
+ * bas est dessiné, il reste entier. Un bloc d'une seule tuile d'épaisseur garde toujours la bande et les embouts entiers.
+ */
+export const FINISH = {
+  '05': { fade: 0.3 },
+  // Marché : le bas de la bande est une ligne d'eau (un ponton), retirée quand des bambous continuent dessous.
+  '06': { fade: { clear: 0.2, span: 0.14 } },
+  // Arbre : les coulées de sève qui pendent sous la bande sont retirées avec son bord (celles de l'écorce restent).
+  '07': { fade: { clear: 0.24, span: 0.2 } },
+  '10': { fade: 0.22 },
+};
+/** Largeur (px de la planche) du bord du bloc de remplissage repris en flanc. */
+const SIDE_W = 40;
+/**
+ * Remplissage en grille (0.96.1) : là où le bloc de remplissage du kit est un quadrillage (carreaux de la cuisine, cubes
+ * des jouets), le fondu du raccord répétable bavait d'une pièce sur l'autre et les blocs finissaient au milieu d'un
+ * carreau. Le motif y est repris à sa période mesurée sur la planche et mis à une part entière de la tuile (96 px) : tout
+ * bord de bloc tombe sur un joint. `fill`, `sideL`, `sideR` remplacent les réglages communs de ces trois images.
+ */
+const K2 = 'B02-01_cuisine_kit-plateformes_12_chrome-01.png', K3 = 'B03-01_chambre-jouets_kit-plateformes_12_chrome-01.png';
+/** Remplissage en panneau : le bloc de remplissage du kit entier (ses bords dessinés compris), un par tuile, posé sur la
+ *  couleur de son joint ; flancs : ses deux bords, fondus vers l'intérieur. `box` : [gauche, haut, largeur, hauteur]. */
+const panel = ([left, top, width, height], under, edge = 30) => ({
+  fill: { crop: { left, top, width, height }, alphaFloor: 40, under, size: [96, 96] },
+  sideL: { crop: { left, top, width: edge, height }, alphaFloor: 40, under, fadeInner: { side: 'right', width: 0.6 }, size: [Math.round(edge * 96 / width), 96] },
+  sideR: { crop: { left: left + width - edge, top, width: edge, height }, alphaFloor: 40, under, fadeInner: { side: 'left', width: 0.6 }, size: [Math.round(edge * 96 / width), 96] },
+});
+const GRID = {
+  // Bibliothèque : trois livres couchés entiers par tuile (le fondu en faisait des rubans sans bout, aux couleurs mêlées
+  // d'une rangée à l'autre) ; observatoire : le panneau de pierres à clou doré ; voyage : le panneau de pavés à médaillon.
+  // Bande de la bibliothèque : ses quatre livres entiers (un joint tous les 32 px, donc à chaque bord de tuile), embouts
+  // de deux livres coupés sur un joint.
+  '01': { ...panel([856, 219, 226, 204], '#1c1008'), top: { left: 328, width: 225, under: '#1c1008', w: 128, heal: { cols: 6, rows: 0.3, blend: 14 } }, capL: { left: 59, width: 123, w: 64 }, capR: { left: 709, width: 104, w: 64 } },
+  '08': panel([889, 258, 179, 179], '#7a7068'),
+  '10': panel([899, 233, 201, 192], '#9a7c50'),
+  // Cuisine : carreaux de 112 px (joints à x = 964, y = 321), pris de centre à centre, le joint ramené au bord ; deux
+  // carreaux par tuile. Flancs : le bord arrondi du bloc, mêmes lignes.
+  '02': {
+    fill: { crop: { left: 908, top: 265, width: 124, height: 124 }, tileX: 12, tileY: 12, roll: [0.5, 0.5], size: [48, 48] },
+    sideL: { crop: { left: 852, top: 265, width: 22, height: 124 }, alphaFloor: 40, fadeInner: { side: 'right', width: 0.5 }, tileY: 12, roll: [0, 0.5], size: [9, 48] },
+    sideR: { crop: { left: 1055, top: 265, width: 22, height: 124 }, alphaFloor: 40, fadeInner: { side: 'left', width: 0.5 }, tileY: 12, roll: [0, 0.5], size: [9, 48] },
+  },
+  // Jouets : le bloc entier (deux cubes sur deux), trois cubes par tuile, à la taille de ceux de la bande. Flancs : la
+  // colonne de cubes du bord, entière, large d'un cube moins le retrait du flanc (3 px).
+  '03': {
+    fill: { crop: { left: 884, top: 242, width: 187, height: 199 }, under: '#2a2418', size: [64, 64] },
+    sideL: { crop: { left: 884, top: 242, width: 94, height: 199 }, under: '#2a2418', size: [29, 64] },
+    sideR: { crop: { left: 977, top: 242, width: 94, height: 199 }, under: '#2a2418', size: [29, 64] },
+    // Bande : la pièce entière (trois cubes), sans fondu, à la largeur de la tuile ; embouts : les deux colonnes de cubes
+    // du bout, coupées sur un joint (un fondu mêlait leurs cubes à ceux de la bande, vus en double).
+    top: { left: 329, width: 236, under: '#2a2418', w: 96 },
+    capL: { left: 56, width: 166, w: 64 },
+    capR: { left: 673, width: 165, w: 64 },
+  },
+};
 
 const crop = ([x0, y0, x1, y1], pad = 0) => ({ left: x0 - pad, top: y0 - pad, width: x1 - x0 + 1 + 2 * pad, height: y1 - y0 + 1 + 2 * pad });
 
@@ -117,30 +192,34 @@ export const BONUS_SHEETS = [
     groundY: 392, minArea: 4000, alphaFloor: 40, scale: Math.round(kitScale(KITS[n]) * (ITEMS[n][2] ?? 1) * 1000) / 1000, pack: `b${n}`, meta: {},
   })),
   // Mécanismes et décors animés : posés par leurs pieds (la trappe, par le dessus de ses planches).
-  ...MECH.map(([key, src, pick, scale, cell]) => {
+  ...MECH.map(([key, src, pick, scale, cell, own]) => {
     const n = key.slice(1, 3), cells = Array.isArray(pick[0]);
     return {
       key, src: BX + src, out: `bonus/b${n}/${key.slice(4)}`, ...(cells ? { cells: pick, anchor: 'top', topY: 4 } : { pick, anchor: 'feet', groundY: cell[1] - 4 }),
-      cell, minArea: 4000, alphaFloor: 40, scale, pack: `b${n}`, meta: {},
+      cell, minArea: 4000, alphaFloor: 40, scale, pack: `b${n}`, meta: {}, ...own,
     };
   }),
 ];
 
 // Passages et bulles de sève (0.93.2), en cases mesurées sur les planches (`anchor: 'grid'` : la case est l'image entière,
 // les morceaux se raccordent bord à bord).
-// - Tunnel du train (B04-06, 5 et 6) : entrées coupées droit aux colonnes 266 et 484, qui ont les mêmes bandes (or 381–385,
-//   fer vert 391–403, pierre 404–451, noir 452–683) ; le raccord est cette colonne, étirée. Échelle : l'intérieur (232 px)
-//   fait trois cases (288 px), la voûte (74 px) une.
+// - Tunnel du train (B04-06, 5 et 6) : assemblé en une image par `tunnel.mjs` (`BONUS_IMAGES`, 0.96.1). Échelle :
+//   l'intérieur (232 px) fait trois cases (288 px), la voûte (74 px) une.
 // - Tuyau de la cuisine (B02-06, 9, 10 et 12) : bout gauche, droit, bout droit, 291 px chacun, coupés droit (même bord de
 //   761 à 968) ; échelle : les trois bout à bout font quatorze cases, l'intérieur (802 à 926) deux.
 // - Bulle de sève (B07-06, ligne 1) : petite, moyenne, pleine, éclatée en gouttes ; centrées par leur masse.
 BONUS_SHEETS.push(
-  { key: 'b04_tunnel', src: BX + 'B04-06_train-nuit_elements_12_chrome-01.png', out: 'bonus/b04/tunnel', cells: [[45, 374, 222, 316], [484, 374, 222, 316]],
-    cell: [276, 392], anchor: 'grid', scale: 1.241, alphaFloor: 40, pack: 'b04', meta: {} },
-  { key: 'b04_tunnel_mid', src: BX + 'B04-06_train-nuit_elements_12_chrome-01.png', out: 'bonus/b04/tunnel_mid', cells: [[266, 374, 1, 316]],
-    cell: [1, 392], anchor: 'grid', scale: 1.241, alphaFloor: 40, pack: 'b04', meta: {} },
   { key: 'b02_pipe', src: BX + 'B02-06_cuisine_elements_12_chrome-01.png', out: 'bonus/b02/pipe', cells: [[44, 745, 291, 244], [396, 745, 291, 244], [1111, 745, 291, 244]],
-    cell: [448, 376], anchor: 'grid', scale: 1.5395, alphaFloor: 40, pack: 'b02', meta: {} },
+    cell: [448, 376], anchor: 'grid', scale: 1.5395, alphaFloor: 40, pack: 'b02', meta: {},
+    // Le meuble posé sur le tuyau (une tuile d'épaisseur, son dessous à 192 px du plancher du tuyau : rangée 87 de l'image)
+    // a des bouts arrondis : le dessus riveté du tuyau, fait pour être couvert, se voyait en aplat de cuivre derrière ses
+    // coins. Il est retiré au-dessus de la rangée 84 (trois rangées restent sous le meuble, son rebord), entre les deux
+    // anneaux : leur contour, relevé rangée par rangée sur l'image (l'ombre de l'anneau sur le dessus), reste entier.
+    cut: [
+      { frame: 0, below: 84, side: 'right', soft: 2, curve: [[20, 195.5], [23, 196.5], [27, 201.5], [32, 205.5], [37, 209.5], [42, 212], [47, 215.5], [52, 219.5], [57, 221.5], [62, 223.5], [67, 226.5], [72, 228.5], [77, 231.5], [82, 233.5], [87, 235.5]] },
+      { frame: 1, below: 84, side: 'all' },
+      { frame: 2, below: 84, side: 'left', soft: 2, curve: [[20, 251.5], [23, 250.5], [27, 246.5], [32, 241.5], [37, 237], [42, 234.5], [47, 230.5], [52, 228.5], [57, 224.5], [62, 222.5], [67, 220.5], [72, 218.5], [77, 214.5], [82, 212.5], [87, 210.5]] },
+    ] },
   { key: 'b07_sap', src: BX + 'B07-06_elements_12_chrome-01.png', out: 'bonus/b07/sap',
     cells: [[171, 215, 105, 84], [479, 140, 183, 165], [773, 84, 256, 253], [1138, 124, 196, 179]], cell: [150, 150], anchor: 'mass', scale: 0.54, alphaFloor: 40,
     pack: 'b07', meta: {} },
@@ -151,19 +230,47 @@ export const BONUS_IMAGES = [
   { key: 'map_bonus', src: BX + 'C17_carte-bonus_16x9_chrome-02.png', height: 900, jpg: true, pack: 'dom', out: 'shared/ui/map_bonus' },
   // Flaque de confiture de la cuisine (B02-06, pièces 5 à 7) : deux bouts, et le milieu pris à l'intérieur de la pièce
   // du milieu, raccordé pour se répéter.
-  { key: 'b02_jam_l', src: BX + 'B02-06_cuisine_elements_12_chrome-01.png', crop: crop([85, 512, 324, 625], 3), alphaFloor: 40, height: 52, out: 'bonus/b02/jam_l', pack: 'b02' },
-  { key: 'b02_jam_mid', src: BX + 'B02-06_cuisine_elements_12_chrome-01.png', crop: { left: 440, top: 510, width: 200, height: 122 }, alphaFloor: 40, tileX: 0.2, height: 54, out: 'bonus/b02/jam_mid', pack: 'b02' },
-  { key: 'b02_jam_r', src: BX + 'B02-06_cuisine_elements_12_chrome-01.png', crop: crop([756, 508, 995, 629], 3), alphaFloor: 40, height: 55, out: 'bonus/b02/jam_r', pack: 'b02' },
+  // Confiture (0.96.1) : les trois morceaux de la planche sont dessinés pour se suivre ; mêmes lignes et même échelle pour
+  // les trois (ils étaient mis à 52, 54 et 55 px de haut, chacun calé sur son propre bas : une marche à chaque raccord),
+  // bords coupés nets amenés au profil commun (`joint` : le bord gauche du milieu est 8 px plus bas que les autres sur la
+  // planche), le milieu rendu répétable, les bouts fondus sur lui.
+  { key: 'b02_jam_l', src: BX + 'B02-06_cuisine_elements_12_chrome-01.png', crop: { left: 82, top: 506, width: 241, height: 126 }, alphaFloor: 40, joint: [{ side: 'right', span: 40, top: 8, bottom: 117 }], fadeInner: { side: 'right', width: 0.14 }, height: 55, out: 'bonus/b02/jam_l', pack: 'b02' },
+  { key: 'b02_jam_mid', src: BX + 'B02-06_cuisine_elements_12_chrome-01.png', crop: { left: 407, top: 506, width: 271, height: 126 }, alphaFloor: 40, joint: [{ side: 'left', span: 60, top: 8, bottom: 117 }, { side: 'right', span: 40, top: 8, bottom: 117 }], tileX: 0.2, height: 55, out: 'bonus/b02/jam_mid', pack: 'b02' },
+  { key: 'b02_jam_r', src: BX + 'B02-06_cuisine_elements_12_chrome-01.png', crop: { left: 758, top: 506, width: 240, height: 126 }, alphaFloor: 40, joint: [{ side: 'left', span: 40, top: 8, bottom: 117 }], fadeInner: { side: 'left', width: 0.14 }, height: 55, out: 'bonus/b02/jam_r', pack: 'b02' },
+  // Tunnel du train (`tunnel.mjs`) : l'image entière de neuf cases, et son cadre seul, posé devant le panda.
+  { key: 'b04_tunnel_back', build: load => buildTunnel(load), size: [864, 392], out: 'bonus/b04/tunnel_back', pack: 'b04' },
+  { key: 'b04_tunnel_front', build: load => buildTunnel(load, { front: true }), size: [864, 392], out: 'bonus/b04/tunnel_front', pack: 'b04' },
   { key: 'bx_portal_frame', src: BX + 'B00-12_portail-bonus_chrome-02.png', alphaFloor: 40, height: 360, out: 'bonus/portal_frame', pack: 'bx' },
   ...THEMES.flatMap(([n]) => {
     const k = KITS[n], s = kitScale(k), [t, b] = band(k), H = Math.round((b - t + 1) * s), o = `bonus/b${n}/`, pack = `b${n}`;
     const [p9, , ] = [k.box[8]], d9 = k.deck[8][0], w9 = p9[2] - p9[0] + 1, end = Math.round(w9 * 0.28);
     const far = { '10': 'B10-13-1_fond_chrome-01.png' }[n] ?? null;
+    // Remplissage : à l'échelle du kit, comme la bande (0.96.1 : le raccord répétable lui retire 15 % de sa hauteur, et
+    // l'image était remise à sa hauteur d'avant, donc agrandie de 18 % ; ses pierres paraissaient plus grosses que celles
+    // de la bande posée dessus).
+    const fillSrcH = k.box[3][3] - k.box[3][1] - 7, fillH = Math.round((fillSrcH - Math.round(fillSrcH * 0.15)) * s);
+    const fin = FINISH[n] ?? {}, grid = GRID[n];
     return [
+      ...(grid?.top ? [
+        { key: `b${n}_ground_top`, src: BX + k.kit, crop: { left: grid.top.left, top: t, width: grid.top.width, height: b - t + 1 }, alphaFloor: 40, healEdges: grid.top.heal, under: grid.top.under, underInside: true, size: [grid.top.w, H], out: o + 'ground_top', pack },
+        { key: `b${n}_ground_cap_l`, src: BX + k.kit, crop: { left: grid.capL.left, top: t, width: grid.capL.width, height: b - t + 1 }, alphaFloor: 40, size: [grid.capL.w, H], out: o + 'ground_cap_l', pack },
+        { key: `b${n}_ground_cap_r`, src: BX + k.kit, crop: { left: grid.capR.left, top: t, width: grid.capR.width, height: b - t + 1 }, alphaFloor: 40, size: [grid.capR.w, H], out: o + 'ground_cap_r', pack },
+      ] : [
       { key: `b${n}_ground_top`, src: BX + k.kit, crop: { left: k.box[1][0] + 2, top: t, width: k.box[1][2] - k.box[1][0] - 3, height: b - t + 1 }, alphaFloor: 40, tileX: 0.15, height: H, out: o + 'ground_top', pack },
       { key: `b${n}_ground_cap_l`, src: BX + k.kit, crop: { left: k.box[0][0] - 2, top: t, width: k.box[0][2] - k.box[0][0] + 3, height: b - t + 1 }, alphaFloor: 40, fadeInner: { side: 'right', width: 0.3 }, height: H, out: o + 'ground_cap_l', pack },
-      { key: `b${n}_ground_cap_r`, src: BX + k.kit, crop: { left: k.box[2][0], top: t, width: k.box[2][2] - k.box[2][0] + 3, height: b - t + 1 }, alphaFloor: 40, fadeInner: { side: 'left', width: 0.3 }, height: H, out: o + 'ground_cap_r', pack },
-      { key: `b${n}_ground_fill`, src: BX + k.kit, crop: crop(k.box[3], -4), tileX: 0.15, tileY: 0.15, height: Math.round((k.box[3][3] - k.box[3][1] - 7) * s), out: o + 'ground_fill', pack },
+      { key: `b${n}_ground_cap_r`, src: BX + k.kit, crop: { left: k.box[2][0], top: t, width: k.box[2][2] - k.box[2][0] + 3, height: b - t + 1 }, alphaFloor: 40, fadeInner: { side: 'left', width: 0.3 }, height: H, out: o + 'ground_cap_r', pack, ...(CAP_R_PATCH[n] ? { patch: CAP_R_PATCH[n] } : {}) },
+      ]),
+      { key: `b${n}_ground_fill`, src: BX + k.kit, ...(grid?.fill ?? { crop: crop(k.box[3], -4), tileX: 0.15, tileY: 0.15, height: fillH }), out: o + 'ground_fill', pack },
+      // Flancs des blocs (0.96.1) : les deux bords dessinés du bloc de remplissage (pièce 4), répétés en hauteur comme lui
+      // (mêmes lignes, même raccord, même hauteur : leurs motifs tombent en face), fondus vers l'intérieur.
+      { key: `b${n}_ground_side_l`, src: BX + k.kit, ...(grid?.sideL ?? { crop: { left: k.box[3][0], top: k.box[3][1] + 4, width: SIDE_W, height: fillSrcH }, alphaFloor: 40, fadeInner: { side: 'right', width: 0.5 }, tileY: 0.15, height: fillH }), out: o + 'ground_side_l', pack },
+      { key: `b${n}_ground_side_r`, src: BX + k.kit, ...(grid?.sideR ?? { crop: { left: k.box[3][2] - SIDE_W + 1, top: k.box[3][1] + 4, width: SIDE_W, height: fillSrcH }, alphaFloor: 40, fadeInner: { side: 'left', width: 0.5 }, tileY: 0.15, height: fillH }), out: o + 'ground_side_r', pack },
+      // Bande et embouts d'un bloc qui continue dessous (`FINISH`) : leur bas fondu dans le remplissage.
+      ...(fin.fade ? [
+        { key: `b${n}_ground_top_deep`, src: BX + k.kit, crop: { left: k.box[1][0] + 2, top: t, width: k.box[1][2] - k.box[1][0] - 3, height: b - t + 1 }, alphaFloor: 40, fadeBottom: fin.fade, tileX: 0.15, height: H, out: o + 'ground_top_deep', pack },
+        { key: `b${n}_ground_cap_l_deep`, src: BX + k.kit, crop: { left: k.box[0][0] - 2, top: t, width: k.box[0][2] - k.box[0][0] + 3, height: b - t + 1 }, alphaFloor: 40, fadeInner: { side: 'right', width: 0.3 }, fadeBottom: fin.capFade ?? fin.fade, height: H, out: o + 'ground_cap_l_deep', pack },
+        { key: `b${n}_ground_cap_r_deep`, src: BX + k.kit, crop: { left: k.box[2][0], top: t, width: k.box[2][2] - k.box[2][0] + 3, height: b - t + 1 }, alphaFloor: 40, fadeInner: { side: 'left', width: 0.3 }, fadeBottom: fin.capFade ?? fin.fade, height: H, out: o + 'ground_cap_r_deep', pack },
+      ] : []),
       // Plateforme fine : la grande plateforme du kit (pièce 9), ses deux bouts et son milieu répété (pris sous le dessus plat).
       { key: `b${n}_plank_l`, src: BX + k.kit, crop: { left: p9[0] - 2, top: p9[1] - 2, width: end + 2, height: p9[3] - p9[1] + 5 }, alphaFloor: 40, height: Math.round((p9[3] - p9[1] + 5) * s), out: o + 'plank_l', pack },
       { key: `b${n}_plank_r`, src: BX + k.kit, crop: { left: p9[2] - end + 1, top: p9[1] - 2, width: end + 2, height: p9[3] - p9[1] + 5 }, alphaFloor: 40, height: Math.round((p9[3] - p9[1] + 5) * s), out: o + 'plank_r', pack },

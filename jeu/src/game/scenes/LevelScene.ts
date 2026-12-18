@@ -124,7 +124,17 @@ type ThemeArt = {
   moon?: { key: string; x: number; y: number };
   /** Bande du dessus du sol : image, hauteur, dépassement au-dessus de la ligne de marche (u). */
   top: string; topH: number; lift: number;
+  /** Carte bonus (0.96.1) : ce qui est posé au sol l'est par son pied mesuré sur l'image (`footRow`), `sink` px sous la
+   *  ligne de marche (derrière le bord du dessus). Absent : les réglages à la main de chaque planche (`FOOT`). */
+  sink?: number;
   fill: string;
+  /** Bande et embouts d'un bloc qui continue sous sa première tuile (carte bonus, 0.96.1) : leur bas est fondu dans le
+   *  remplissage, sans ligne de coupe. Un bloc d'une seule tuile d'épaisseur garde la bande et les embouts entiers, dont le
+   *  bas dessiné finit le bloc. Absent : la même image partout. */
+  topDeep?: string; capLDeep?: string; capRDeep?: string;
+  /** La bande tient toute la hauteur de la tuile, sans trou : un bloc d'une tuile d'épaisseur est dessiné par elle et ses
+   *  embouts seuls, sans remplissage ni flanc derrière (0.96.1 : la brique dépassait aux coins arrondis des embouts). */
+  bandWhole?: boolean;
   /** Extrémités de la bande, avec leur décalage par rapport au bord du sol (px). */
   /** Embouts de sol : image, décalage horizontal, décalage vertical (px du canevas). */
   capL?: [string, number, number?]; capR?: [string, number, number?];
@@ -280,27 +290,32 @@ type ThemeKey = Exclude<LevelData['theme'], 'arena'>;
  * mobiles : pièces 12, 7 et 9 du kit, repère du dessus plat (`oy`) et largeur du dessus (`w`, u). Les mécanismes (blocs,
  * prismes, ponts, leviers) restent ceux du sanctuaire.
  */
-const BONUS_KIT: Record<string, { topH: number; lift: number; capR: number; inset: [number, number]; cut: number; body: [number, number]; plankH: number; plankR: number; plankY: number; movers: MoverKind[];
-  shade: number; mist: number }> = {
-  '01': { topH: 98, lift: 0.5, capR: -120, inset: [45, 44], cut: 37, body: [3, 3], plankH: 62, plankR: -56, plankY: -2, shade: 0x4a2c18, mist: 0xf0d8b0,
+const BONUS_KIT: Record<string, { sink?: number; topH: number; lift: number; capR: number; inset: [number, number]; cut: number; body: [number, number]; plankH: number; plankR: number; plankY: number; movers: MoverKind[];
+  shade: number; mist: number;
+  /** Bande et embouts au bas fondu quand le bloc continue dessous (`FINISH` de `config-bonus.mjs`, contrôlé par `check-edges`). */
+  deep?: boolean;
+  /** Motif en grille (`GRID` de `config-bonus.mjs`), pas de ses joints en px : l'embout, coupé sur un joint, finit là où
+   *  la bande commence (bout à bout, sans fondu ni recouvrement) ; `inset` vaut sa largeur. */
+  butt?: number; whole?: boolean }> = {
+  '01': { topH: 98, lift: 0.5, capR: -64, inset: [64, 64], cut: 37, body: [3, 3], plankH: 62, plankR: -56, plankY: -2, shade: 0x4a2c18, mist: 0xf0d8b0, butt: 32, whole: true,
     movers: [{ sheet: 'b01_plat', frame: 0, oy: 0.048, w: 43, scale: 1 }, { sheet: 'b01_plat', frame: 1, oy: 0.054, w: 59, scale: 1 }, { sheet: 'b01_plat', frame: 2, oy: 0.054, w: 93, scale: 1 }] },
-  '02': { topH: 96, lift: 0.2, capR: -105, inset: [42, 37], cut: 35, body: [3, 3], plankH: 54, plankR: -46, plankY: -2, shade: 0x5a3c22, mist: 0xf4e6c8,
+  '02': { topH: 96, lift: 0.2, capR: -105, inset: [42, 37], cut: 35, body: [3, 3], plankH: 54, plankR: -46, plankY: -2, shade: 0x5a3c22, mist: 0xf4e6c8, whole: true,
     movers: [{ sheet: 'b02_plat', frame: 0, oy: 0.068, w: 54, scale: 1 }, { sheet: 'b02_plat', frame: 1, oy: 0.068, w: 43, scale: 1 }, { sheet: 'b02_plat', frame: 2, oy: 0.068, w: 75, scale: 1 }] },
-  '03': { topH: 97, lift: 0.5, capR: -118, inset: [29, 27], cut: 25, body: [3, 3], plankH: 54, plankR: -57, plankY: -1, shade: 0x3a3a6a, mist: 0xe8ecf8,
+  '03': { topH: 97, lift: 0.5, capR: -64, inset: [64, 64], cut: 25, body: [3, 3], plankH: 54, plankR: -57, plankY: -1, shade: 0x3a3a6a, mist: 0xe8ecf8, butt: 32, whole: true,
     movers: [{ sheet: 'b03_plat', frame: 0, oy: 0.057, w: 45, scale: 1 }, { sheet: 'b03_plat', frame: 1, oy: 0.051, w: 28, scale: 1 }, { sheet: 'b03_plat', frame: 2, oy: 0.051, w: 91, scale: 1 }] },
   '04': { topH: 98, lift: 0.3, capR: -128, inset: [33, 34], cut: 28, body: [1, 1], plankH: 63, plankR: -58, plankY: -21, shade: 0x1c2a26, mist: 0xb8c4d8,
     movers: [{ sheet: 'b04_plat', frame: 0, oy: 0.088, w: 40, scale: 1 }, { sheet: 'b04_plat', frame: 1, oy: 0.150, w: 65, scale: 1 }, { sheet: 'b04_plat', frame: 2, oy: 0.212, w: 95, scale: 1 }] },
-  '05': { topH: 107, lift: 5, capR: -154, inset: [89, 62], cut: 43, body: [3, 2], plankH: 83, plankR: -84, plankY: -7, shade: 0x3c3428, mist: 0xe0f4f0,
+  '05': { topH: 107, lift: 5, capR: -154, inset: [89, 62], cut: 43, body: [3, 2], plankH: 83, plankR: -84, plankY: -7, shade: 0x3c3428, mist: 0xe0f4f0, deep: true, sink: 4,
     movers: [{ sheet: 'b05_plat', frame: 0, oy: 0.053, w: 71, scale: 1 }, { sheet: 'b05_plat', frame: 1, oy: 0.060, w: 39, scale: 1 }, { sheet: 'b05_plat', frame: 2, oy: 0.100, w: 136, scale: 1 }] },
-  '06': { topH: 97, lift: 0.3, capR: -134, inset: [42, 42], cut: 39, body: [5, 5], plankH: 79, plankR: -69, plankY: -15, shade: 0x3a2418, mist: 0xf0dcc0,
+  '06': { topH: 97, lift: 0.3, capR: -134, inset: [42, 42], cut: 39, body: [5, 5], plankH: 79, plankR: -69, plankY: -15, shade: 0x3a2418, mist: 0xf0dcc0, deep: true,
     movers: [{ sheet: 'b06_plat', frame: 0, oy: 0.044, w: 59, scale: 1 }, { sheet: 'b06_plat', frame: 1, oy: 0.164, w: 37, scale: 1 }, { sheet: 'b06_plat', frame: 2, oy: 0.160, w: 119, scale: 1 }] },
-  '07': { topH: 125, lift: 8.2, capR: -177, inset: [45, 46], cut: 51, body: [7, 11], plankH: 67, plankR: -86, plankY: -13, shade: 0x3c2414, mist: 0xe8f4d8,
+  '07': { topH: 125, lift: 8.2, capR: -177, inset: [45, 46], cut: 51, body: [7, 11], plankH: 67, plankR: -86, plankY: -13, shade: 0x3c2414, mist: 0xe8f4d8, deep: true,
     movers: [{ sheet: 'b07_plat', frame: 0, oy: 0.153, w: 85, scale: 1 }, { sheet: 'b07_plat', frame: 1, oy: 0.067, w: 62, scale: 1 }, { sheet: 'b07_plat', frame: 2, oy: 0.141, w: 144, scale: 1 }] },
   '08': { topH: 104, lift: 1.1, capR: -135, inset: [38, 45], cut: 34, body: [5, 4], plankH: 62, plankR: -65, plankY: -29, shade: 0x343a4a, mist: 0xe0e8f4,
     movers: [{ sheet: 'b08_plat', frame: 0, oy: 0.157, w: 42, scale: 1 }, { sheet: 'b08_plat', frame: 1, oy: 0.036, w: 65, scale: 1 }, { sheet: 'b08_plat', frame: 2, oy: 0.227, w: 110, scale: 1 }] },
   '09': { topH: 98, lift: 0.3, capR: -137, inset: [54, 59], cut: 43, body: [2, 5], plankH: 78, plankR: -71, plankY: -2, shade: 0x2a1612, mist: 0xe8dcc8,
     movers: [{ sheet: 'b09_plat', frame: 0, oy: 0.052, w: 37, scale: 1 }, { sheet: 'b09_plat', frame: 1, oy: 0.047, w: 49, scale: 1 }, { sheet: 'b09_plat', frame: 2, oy: 0.041, w: 111, scale: 1 }] },
-  '10': { topH: 96, lift: 0.2, capR: -125, inset: [45, 43], cut: 48, body: [3, 3], plankH: 60, plankR: -61, plankY: -24, shade: 0x5a4c34, mist: 0xfff4dc,
+  '10': { topH: 96, lift: 0.2, capR: -125, inset: [45, 43], cut: 48, body: [3, 3], plankH: 60, plankR: -61, plankY: -24, shade: 0x5a4c34, mist: 0xfff4dc, deep: true,
     movers: [{ sheet: 'b10_plat', frame: 0, oy: 0.062, w: 38, scale: 1 }, { sheet: 'b10_plat', frame: 1, oy: 0.052, w: 43, scale: 1 }, { sheet: 'b10_plat', frame: 2, oy: 0.286, w: 106, scale: 1 }] },
 };
 function bonusArt(n: string): ThemeArt {
@@ -311,6 +326,7 @@ function bonusArt(n: string): ThemeArt {
     layers: [[b + 'bg_far', 0.06, 0xffffff], [b + 'bg_mid', 0.3, 0xffffff]],
     deep: b + 'bg_deep',
     top: b + 'ground_top', topH: k.topH, lift: k.lift, fill: b + 'ground_fill',
+    sink: k.sink ?? 1,
     // Retrait des bouts de la bande et du coin du sol (`inset`, gauche et droite) : le bout de la bande tombe là où l'embout
     // la couvre entièrement (quelle que soit la place de son motif), le coin du sol sous la part arrondie. Le sol reprend
     // (`cut`, px sous le haut du bloc) là où l'embout est le plus large, son flanc rentré (`body`) au contour de l'embout
@@ -318,7 +334,10 @@ function bonusArt(n: string): ThemeArt {
     // sol dépassaient de l'embout arrondi).
     capL: [b + 'ground_cap_l', 0], capR: [b + 'ground_cap_r', k.capR], capDirt: k.topH - 2, capInset: k.inset, capInsetH: k.cut,
     bodyInset: k.body,
-    under: undefined, side: undefined,
+    ...(k.deep ? { topDeep: b + 'ground_top_deep', capLDeep: b + 'ground_cap_l_deep', capRDeep: b + 'ground_cap_r_deep' } : {}),
+    bandWhole: k.whole,
+    // Flancs (0.96.1) : les bords dessinés du bloc de remplissage du kit, répétés en hauteur (`config-bonus.mjs`).
+    under: undefined, side: [b + 'ground_side_l', b + 'ground_side_r'],
     plank: { mid: b + 'plank_mid', l: [b + 'plank_l', 0, k.plankY], r: [b + 'plank_r', k.plankR, k.plankY], h: k.plankH },
     // Pas de contour sombre sur les flancs : les embouts et le remplissage des kits bonus ont leurs bords dessinés, et le
     // dégradé y faisait une ombre noire le long des blocs (remarque du joueur, 0.93.1).
@@ -345,11 +364,11 @@ const pad = (sheet: string, cellH: number, w: number, h: number, anim = true, fr
 const BONUS_MECH: Record<string, Partial<ThemeArt>> = {
   '01': { movers: [0, 1, 2].map(() => ride('b01_ride', 44 / 84, 60, 'b01_ride')) },
   '02': { bounce: pad('b02_bounce', 150, 80, 44), jam: 'b02_jam' },
-  '03': { movers: [0, 1, 2].map(() => ride('b03_ride', 14 / 100, 52, undefined, false, 40)), bounce: pad('b03_bounce', 150, 40, 44) },
-  '04': { movers: [0, 1, 2].map(() => ride('b04_ride', 90 / 168, 78, 'b04_ride', false, 37)) },
+  '03': { movers: [0, 1, 2].map(() => ({ ...ride('b03_ride', 14 / 100, 52, undefined, false, 40), wheels: { r: 19.5, at: [[54.5, 76], [112.5, 76]] as [number, number][] } })), bounce: pad('b03_bounce', 150, 40, 44) },
+  '04': { movers: [0, 1, 2].map(() => ({ ...ride('b04_ride', 90 / 168, 78, 'b04_ride', false, 37), wheels: { r: 24.8, at: [[51, 138.75], [127.5, 138.75]] as [number, number][], dx: [0, -0.5, 1.25, 0.5] } })) },
   '05': { movers: [0, 1, 2].map(() => ride('b05_ride', 32 / 110, 73, 'b05_ride')) },
   '06': {
-    movers: [ride('b06_ride', 29 / 90, 108), ride('b06_ride', 29 / 90, 108), ride('b06_turtle', 46 / 170, 48, 'b06_turtle', true)],
+    movers: [ride('b06_ride', 29 / 90, 108), ride('b06_ride', 29 / 90, 108), { sheet: 'b06_turtle', frame: 0, oy: 21 / 310, w: 63, scale: 0.75, anim: 'b06_turtle', face: true, solo: { half: 66 } }],
     bounce: pad('b06_bounce', 110, 70, 44),
   },
   '07': { bounce: pad('b07_bounce', 140, 70, 50), sap: 'b07_sap' },
@@ -694,11 +713,31 @@ const FOOT: Record<string, [number, number]> = {
   // Décors animés des thèmes bonus (`config-bonus.mjs`, `MECH`), posés par leurs pieds, 4 px au-dessus du bas de la case.
   b08_dome: [176 / 180, 1], b08_comet: [86 / 90, 1], b09_panel: [186 / 190, 1], b10_door: [296 / 300, 1],
 };
+/** Pied d'une image (0.96.1) : sa dernière ligne où trois points au moins sont opaques (une ombre légère, un bord adouci
+ *  ne comptent pas). Sert à poser sur le sol des thèmes bonus, au pixel, ce qui doit y être posé. */
+const FEET = new Map<string, number>();
+export function footRow(scene: Phaser.Scene, key: string, frame?: string | number): number {
+  const id = `${key}#${frame ?? ''}`, known = FEET.get(id);
+  if (known !== undefined) return known;
+  const f = scene.textures.getFrame(key, frame), w = f.cutWidth, h = f.cutHeight;
+  const canvas = document.createElement('canvas');
+  canvas.width = w; canvas.height = h;
+  const ctx = canvas.getContext('2d', { willReadFrequently: true })!;
+  ctx.drawImage(f.source.image as CanvasImageSource, f.cutX, f.cutY, w, h, 0, 0, w, h);
+  const a = ctx.getImageData(0, 0, w, h).data;
+  let row = h - 1;
+  for (; row > 0; row--) {
+    let n = 0;
+    for (let x = 0; x < w && n < 3; x++) if (a[(row * w + x) * 4 + 3] >= 128) n++;
+    if (n >= 3) break;
+  }
+  FEET.set(id, row);
+  return row;
+}
 /** Pointes dangereuses : boîte de contact (u), plus petite que le dessin pour rester juste. */
 const SPIKE_W = 30, SPIKE_H = 34;
-/** Tunnel du train et tuyau de la cuisine (`config-bonus.mjs`) : px de l'image entre son haut et le sol du passage ;
- *  somme des couleurs sous laquelle un px de l'entrée du tunnel est son intérieur sombre. */
-const TUNNEL_FLOOR = 385, PIPE_FLOOR = 279, TUNNEL_DARK = 230;
+/** Tunnel du train et tuyau de la cuisine (`config-bonus.mjs`) : px de l'image entre son haut et le sol du passage. */
+const TUNNEL_FLOOR = 385, PIPE_FLOOR = 279;
 /** Bulle de sève autour du panda : échelle de la bulle pleine (B07-06, dessin 3). */
 const SAP_BUBBLE = 1.2;
 /** Bulle de sève : décalage (px) sous le milieu de la case du panda, où est le milieu de son dessin en plané. */
@@ -717,6 +756,23 @@ type MoverKind = {
   anim?: string; face?: boolean;
   /** Draisine, wagonnet : ils roulent sur un rail tracé par le jeu, à tant d'u sous leur plancher (à l'échelle de l'image). */
   rail?: number;
+  /**
+   * Roues (0.96.1) : rayon et centres dans la première image de la planche (px), mesurés sur elle. Le jeu découpe chaque
+   * roue en disque et la pose sur la sienne : elle tourne d'un angle qui suit la distance parcourue, et s'arrête avec la
+   * monture. `dx` : décalage de chaque image de l'animation (px), pour que les roues dessinées restent sous les disques
+   * (les poses du levier ne sont pas calées au pixel sur la planche).
+   */
+  wheels?: { r: number; at: [number, number][]; dx?: number[] };
+  /**
+   * Monture gardée à sa taille (marchand-tortue, 0.96.1). Les autres montures d'un niveau bonus sont mises à la largeur de
+   * la plateforme du monde d'origine ; la tortue, dont on foule le toit de l'étal (63 u), y était étirée jusqu'à 3,5 fois :
+   * corps sous l'écran, tête dans le ponton. Elle garde sa taille. Son toit reste au ras des berges, comme toute monture ;
+   * l'eau de son bassin est plus basse (`TURTLE_DROP`, `bonus.ts`) : elle lui arrive au bas de la carapace, et, dessinée
+   * devant l'eau, son ventre et ses nageoires, rendus translucides par le découpeur, se voient à travers elle. Son trajet
+   * est recalé pour que le dessin (`half` u de chaque côté du milieu) aille d'une berge à l'autre sans y entrer, à la
+   * même vitesse.
+   */
+  solo?: { half: number };
 };
 /** Chariot (P11) : largeur de marche (u), ligne des essieux et du rail sous le dessus de la caisse (u), écart des roues au milieu (u). */
 const CART_W = 84, CART_AXLE = 45, CART_RAIL = 56, CART_WHEEL_X = 27;
@@ -803,6 +859,8 @@ type Species = 'medusa' | 'plume' | 'skyfish' | 'whirl' | 'sheep' | 'kite' | 'lo
   | 'lantern' | 'ashmoth' | 'statue' | 'shroud' | 'glass' | 'wisp';
 type Enemy = {
   species?: Species;
+  /** Agrandissement de son dessin (`FOE_GROW`), lu une fois par `growOf`. */
+  grow?: number;
   /** Carte bonus : l'allure d'un ennemi du thème (EN62 à EN79, `def.look`), sur le comportement de son `kind`. */
   look?: BonusFoe;
   kind: 'roncebulle' | 'branchotin' | 'eclatillon' | 'snail' | 'crab' | 'shade' | 'top' | 'slug' | 'mole' | 'hog' | 'crow' | 'squirrel' | 'spider' | 'puppet' | 'beetle' | 'paperbird' | 'windbag'; def: EntityDef; sprite: Phaser.GameObjects.Sprite;
@@ -834,6 +892,29 @@ const FOE_SHEET: Partial<Record<Enemy['kind'], string>> = { puppet: 'poupon', ec
 const isHintedFoe = (k: string): k is CaveFoe => (HINTED_FOES as readonly string[]).includes(k);
 /** L'espèce d'un ennemi : son nom dans le carnet, la sauvegarde et les consignes. */
 const foeId = (e: Enemy) => e.look ?? e.species ?? e.kind;
+/**
+ * Taille des ennemis harmonisée sur celle des mondes 1 à 5 (0.96.1, demandé par le joueur : ceux du monde 10 et de la carte
+ * bonus étaient « beaucoup trop petits »). Les planches des mondes 6 à 10 et de la carte bonus ont été dessinées de plus
+ * en plus petit dans leur case : 44 × 38 u en moyenne pour un ennemi des mondes 1 à 3, 31 × 30 pour ceux du monde 10 et de
+ * la carte bonus, parfois plus étroits que leur zone de contact (32 u). Chaque espèce trop petite est agrandie à
+ * l'affichage, depuis ses pieds, pour que son dessin ait la surface médiane des mondes 1 à 5 (côté moyen de 40 u), sans
+ * dépasser 1,5 ni 52 u de long ; les coquilles sur lesquelles on rebondit restent sous 34 u de haut. Les zones de contact
+ * (`FOE_HALF`) ne changent pas. Mesuré sur les images (`bestiaryBoxes.ts`), contrôlé par `scripts/check-foe-size.mjs`.
+ */
+const FOE_GROW: Partial<Record<string, number>> = {
+  // Dunes, cimes, lagune, forges.
+  snake: 1.1, cactus: 1.15, lizard: 1.25, jar: 1.1,
+  penguin: 1.15, icicle: 1.2, snowball: 1.15, pup: 1.2,
+  hermit: 1.15, urchin: 1.25, puffer: 1.1, shrimp: 1.3,
+  lavasnail: 1.15, soot: 1.2, hammer: 1.2, ant: 1.25, cauldron: 1.25, spark: 1.45,
+  // Sanctuaire.
+  lantern: 1.5, ashmoth: 1.25, statue: 1.5, shroud: 1.25, glass: 1.3, wisp: 1.35,
+  // Carte bonus.
+  book: 1.5, mouse: 1.3, pea: 1.4, teapot: 1.15, dustsheep: 1.35, spintop: 1.25, suitcase: 1.4, owl: 1.45, salmon: 1.3,
+  kingfisher: 1.35, umbrellafrog: 1.25, raccoon: 1.25, caterpillar: 1.15, ladybug: 1.45, meteor: 1.35, planet: 1.45,
+  shadowcrow: 1.15, shadowhog: 1.2,
+};
+const growOf = (e: Enemy) => (e.grow ??= FOE_GROW[foeId(e)] ?? 1);
 /**
  * Carte bonus : marionnettes d'ombre tenues par une tige sous le corps (`config-bonus-foes.mjs`). `foot` : bas du corps
  * dans la case (px), à la place du bas de l'image comme repère des pieds ; la tige pend dessous. Ce qui en passerait sous
@@ -867,6 +948,9 @@ type Mover = {
   asleep: boolean;
   /** Chariot (P11) : ses deux roues, qui tournent quand il roule. */
   wheels?: Phaser.GameObjects.Image[];
+  /** Draisine, wagonnet (`MoverKind.wheels`) : leurs roues découpées, leur place par rapport à l'image (px du canevas), leur
+   *  rayon (px du canevas) et le décalage de chaque image de l'animation. */
+  spin?: { img: Phaser.GameObjects.Image; ox: number; oy: number }[]; spinR?: number; frameDx?: number[];
 };
 /** Roues dentées et poulies du décor : elles tournent. */
 type Spinner = { sprite: Phaser.GameObjects.Image; phase: number; dir: number;
@@ -1631,11 +1715,15 @@ export class LevelScene extends Phaser.Scene {
       const air = (k: number) => !passage(k, r) && (this.world.code(k, r) === EMPTY || this.world.code(k, r) === DOOR);
       return [air(c - 1) ? art.bodyInset[0] : 0, air(c + 1) ? art.bodyInset[1] : 0];
     };
+    // Bloc d'une tuile d'épaisseur d'un kit dont la bande tient toute la tuile (`bandWhole`) : ni remplissage ni flanc.
+    const thin = (c: number, r: number) => !!art.bandWhole && isGround(c, r) && !isGround(c, r + 1) && !passage(c, r)
+      && r > 0 && (this.world.code(c, r - 1) === EMPTY || this.world.code(c, r - 1) === DOOR);
+    if (art.bandWhole) for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) if (thin(c, r)) done[r * cols + c] = 1;
     if (art.capInset) {
       const cut = art.capInsetH ?? 40, T = TILE * RS;
       const open = (c: number, r: number) => r >= 0 && (this.world.code(c, r) === EMPTY || this.world.code(c, r) === DOOR);
       for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
-        if (!isGround(c, r) || !open(c, r - 1)) continue;
+        if (!isGround(c, r) || !open(c, r - 1) || done[r * cols + c]) continue;
         const inL = art.capL && !this.world.solid(c - 1, r) ? insetL : 0, inR = art.capR && !this.world.solid(c + 1, r) ? insetR : 0;
         if (!inL && !inR) continue;
         done[r * cols + c] = 1;
@@ -1706,10 +1794,11 @@ export class LevelScene extends Phaser.Scene {
     for (const side of [-1, 1]) for (let c = 0; c < cols; c++) {
       let r = 0;
       while (r < rows) {
-        if (!(isGround(c, r) && open(c + side, r))) { r++; continue; }
+        if (!(isGround(c, r) && open(c + side, r) && !thin(c, r))) { r++; continue; }
         const r0 = r;
-        while (r < rows && isGround(c, r) && open(c + side, r)) r++;
-        const x = (side < 0 ? c : c + 1) * TILE * RS;
+        while (r < rows && isGround(c, r) && open(c + side, r) && !thin(c, r)) r++;
+        // Flanc rentré (`bodyInset`) : le rebord suit le bord du remplissage.
+        const x = (side < 0 ? c : c + 1) * TILE * RS - side * (art.bodyInset?.[side < 0 ? 0 : 1] ?? 0);
         if (art.side) {
           // Rebord de pierres, raccordé d'un bloc à l'autre (le motif suit la hauteur dans le niveau, pas la paroi).
           // Sous un embout (`capInset`), il commence sous le coin retiré de la terre.
@@ -1744,7 +1833,20 @@ export class LevelScene extends Phaser.Scene {
         const x0 = c0 * TILE * RS, x1 = c * TILE * RS, y = (r * TILE - GRASS_LIFT) * RS;
         const inL = art.capL && !this.world.solid(c0 - 1, r) ? insetL : 0;
         const inR = art.capR && !this.world.solid(c, r) ? insetR : 0;
-        if (x1 - x0 - inL - inR > 0) this.add.tileSprite(x0 + inL, y, x1 - x0 - inL - inR, art.topH, art.top).setOrigin(0).setTilePosition(x0 + inL, 0).setDepth(1);
+        if (!art.topDeep) {
+          if (x1 - x0 - inL - inR > 0) this.add.tileSprite(x0 + inL, y, x1 - x0 - inL - inR, art.topH, art.top).setOrigin(0).setTilePosition(x0 + inL, 0).setDepth(1);
+        } else {
+          // Bande au bas fondu là où le bloc continue dessous, entière sur un bloc d'une tuile d'épaisseur : un morceau par
+          // suite de colonnes de même épaisseur, le motif aligné sur le monde d'un morceau à l'autre.
+          for (let a = c0; a < c;) {
+            const deep = isGround(a, r + 1);
+            let b = a + 1;
+            while (b < c && isGround(b, r + 1) === deep) b++;
+            const xa = a * TILE * RS + (a === c0 ? inL : 0), xb = b * TILE * RS - (b === c ? inR : 0);
+            if (xb - xa > 0) this.add.tileSprite(xa, y, xb - xa, art.topH, deep ? art.topDeep : art.top).setOrigin(0).setTilePosition(xa, 0).setDepth(1);
+            a = b;
+          }
+        }
         // Bloc d'une tuile d'épaisseur sous ce bord : l'extrémité est tassée à sa hauteur.
         const squash = (col: number, dy = 0) => art.capDirt && !isGround(col, r + 1) ? ((TILE + GRASS_LIFT) * RS - 2 - dy) / art.capDirt : 1;
         if (art.capOne && inL && inR && c - c0 === 1) {
@@ -1754,11 +1856,11 @@ export class LevelScene extends Phaser.Scene {
           continue;
         }
         if (art.capL && !this.world.solid(c0 - 1, r)) {
-          this.add.image(x0 + art.capL[1], y + (art.capL[2] ?? 0), art.capL[0]).setOrigin(0).setScale(1, squash(c0, art.capL[2])).setDepth(2);
+          this.add.image(x0 + art.capL[1], y + (art.capL[2] ?? 0), art.capLDeep && isGround(c0, r + 1) ? art.capLDeep : art.capL[0]).setOrigin(0).setScale(1, squash(c0, art.capL[2])).setDepth(2);
           if (art.capStand) this.world.platforms.push({ x: c0 * TILE - art.capStand, y: r * TILE, w: art.capStand, style: 'none' });
         }
         if (art.capR && !this.world.solid(c, r)) {
-          this.add.image(x1 + art.capR[1], y + (art.capR[2] ?? 0), art.capR[0]).setOrigin(0).setScale(1, squash(c - 1, art.capR[2])).setDepth(2);
+          this.add.image(x1 + art.capR[1], y + (art.capR[2] ?? 0), art.capRDeep && isGround(c - 1, r + 1) ? art.capRDeep : art.capR[0]).setOrigin(0).setScale(1, squash(c - 1, art.capR[2])).setDepth(2);
           if (art.capStand) this.world.platforms.push({ x: c * TILE, y: r * TILE, w: art.capStand, style: 'none' });
         }
       }
@@ -1841,7 +1943,7 @@ export class LevelScene extends Phaser.Scene {
         }
         case 'checkpoint': {
           const key = checkpointKey(this.info.world, this.info.slot);
-          const sprite = this.add.sprite(x, y, key, 0).setOrigin(cpOriginX(this.textures.getFrame(key, 0).width), 252 / 256).setScale(0.86).setDepth(5);
+          const sprite = this.stand(this.add.sprite(x, y, key, 0).setOrigin(cpOriginX(this.textures.getFrame(key, 0).width), 252 / 256).setScale(0.86).setDepth(5), y);
           this.checkpoints.push({ def, sprite, lit: false });
           break;
         }
@@ -1850,7 +1952,7 @@ export class LevelScene extends Phaser.Scene {
           if (bo) {
             // Carte bonus : le tremplin du thème, posé par ses pieds ; planètes : une des quatre, selon sa place.
             const frame = bo.frames ? Math.floor(def.x / TILE) % bo.frames : 0;
-            const sprite = this.add.sprite(x, y, bo.sheet, frame).setOrigin(0.5, bo.oy).setDepth(Z.object);
+            const sprite = this.stand(this.add.sprite(x, y, bo.sheet, frame).setOrigin(0.5, bo.oy).setDepth(Z.object), y);
             this.flowers.push({ def, sprite, cooldown: 0, w: bo.w, hit: bo.h, spring: false, bounce: bo.anim ?? null });
             break;
           }
@@ -1937,15 +2039,12 @@ export class LevelScene extends Phaser.Scene {
           break;
         }
         case 'tunnel': {
-          // Tunnel du train (B04-06, entrées 5 et 6, et leur raccord étiré) : l'intérieur sombre derrière le panda ; le cadre
-          // de pierre devant lui, pour qu'il entre vraiment dans le noir. `x` son bord gauche, `w` sa largeur, `y` le sol.
-          const left = def.x * RS, right = (def.x + (def.w ?? 9 * TILE)) * RS, top = y - TUNNEL_FLOOR;
-          const fw = this.textures.getFrame('b04_tunnel', 0).width, fh = this.textures.getFrame('b04_tunnel', 0).height;
-          this.add.image(left + fw - 1, top, 'b04_tunnel_mid').setOrigin(0, 0).setDisplaySize(right - left - 2 * fw + 2, fh).setDepth(Z.decor - 0.01);
-          this.add.image(left, top, 'b04_tunnel', 0).setOrigin(0, 0).setDepth(Z.decor);
-          this.add.image(right, top, 'b04_tunnel', 1).setOrigin(1, 0).setDepth(Z.decor);
-          this.add.image(left, top, this.frameOnly('b04_tunnel', 0, [fw - 6, fh * 0.6], TUNNEL_FLOOR)).setOrigin(0, 0).setDepth(Z.top);
-          this.add.image(right, top, this.frameOnly('b04_tunnel', 1, [6, fh * 0.6], TUNNEL_FLOOR)).setOrigin(1, 0).setDepth(Z.top);
+          // Tunnel du train (B04-06, assemblé par `tools/slice-sprites/tunnel.mjs`) : l'image entière derrière le panda, son
+          // cadre de pierre seul devant lui et devant sa bulle, pour qu'il entre vraiment dans le noir. `x` son bord gauche,
+          // `y` le sol ; neuf cases de large (la largeur de l'image).
+          const left = def.x * RS, top = y - TUNNEL_FLOOR;
+          this.add.image(left, top, 'b04_tunnel_back').setOrigin(0, 0).setDepth(Z.decor);
+          this.add.image(left, top, 'b04_tunnel_front').setOrigin(0, 0).setDepth(Z.top);
           break;
         }
         case 'pipe': {
@@ -1964,7 +2063,10 @@ export class LevelScene extends Phaser.Scene {
           const jam = this.art.jam ?? 'b02_jam', w = (def.w ?? 3 * TILE) * RS, left = x - w / 2, z = Z.plank - 0.2, foot = y + 4 * RS;
           const lw = this.textures.getFrame(jam + '_l').width, rw = this.textures.getFrame(jam + '_r').width;
           const mid = this.textures.getFrame(jam + '_mid');
-          this.add.tileSprite(left + lw - 6, foot, Math.max(2, w - lw - rw + 12), mid.height, jam + '_mid').setOrigin(0, 1).setDepth(z);
+          // Les bouts s'estompent vers l'intérieur sur 14 % de leur largeur : le milieu passe dessous sur toute cette zone,
+          // et les trois morceaux ont le même profil à leur raccord (option `joint` du découpeur).
+          const ov = Math.round(Math.max(lw, rw) * 0.14) + 4;
+          this.add.tileSprite(left + lw - ov, foot, Math.max(2, w - lw - rw + 2 * ov), mid.height, jam + '_mid').setOrigin(0, 1).setDepth(z);
           this.add.image(left, foot, jam + '_l').setOrigin(0, 1).setDepth(z + 0.01);
           this.add.image(left + w, foot, jam + '_r').setOrigin(1, 1).setDepth(z + 0.01);
           break;
@@ -2000,7 +2102,8 @@ export class LevelScene extends Phaser.Scene {
             // Le voile s'ajoute à la lumière (mélange additif) : en mélange normal, il paraît terne sur le fond clair du village.
             const glow = this.add.image(x, y - 62 * RS, 'glow').setScale(0.72, 0.98).setTint(portal.glow)
               .setBlendMode(Phaser.BlendModes.ADD).setAlpha(0).setDepth(0.85);
-            const sprite = this.add.sprite(x, y + 6 * RS, portal.frame).setOrigin(0.5, 1).setScale(0.78).setDepth(0.9);
+            // Carte bonus : les piliers posés sur le sol au dessus plat (ils y étaient coupés de 8 px) ; le voile ne bouge pas.
+            const sprite = this.stand(this.add.sprite(x, y + 6 * RS, portal.frame).setOrigin(0.5, 1).setScale(0.78).setDepth(0.9), y);
             const v = portal.veil;
             const veil = this.add.sprite(x, y + 6 * RS - v.lift, 'fx_veil', 0).setOrigin(0.5, 227 / 256).setScale(v.sx, v.sy)
               .setTint(v.tint).setBlendMode(Phaser.BlendModes.ADD).setAlpha(0.9).setVisible(false).setDepth(0.87);
@@ -2288,7 +2391,7 @@ export class LevelScene extends Phaser.Scene {
           break;
         }
         case 'chest': {
-          const sprite = this.add.sprite(x, y + 4, 'chest', 0).setOrigin(0.5, 196 / 200).setScale(0.5).setDepth(Z.object);
+          const sprite = this.stand(this.add.sprite(x, y + 4, 'chest', 0).setOrigin(0.5, 196 / 200).setScale(0.5).setDepth(Z.object), y, undefined, 3);
           this.chests.push({ def, sprite, state: 'closed', timer: 0 });
           if (def.reward !== 'fragment') this.bonusTotal += 10;
           break;
@@ -2298,21 +2401,43 @@ export class LevelScene extends Phaser.Scene {
           const k = own ?? ((def.kind !== 3 && this.art.movers?.[def.kind ?? 1]) || MOVER_KINDS[Math.min(def.kind ?? 1, 3)]);
           // Niveau bonus : la largeur de la plateforme de son monde d'origine (`origin`), l'image mise à cette largeur.
           const from = own || !def.origin ? undefined : (THEMES[def.origin].movers?.[def.kind ?? 1] ?? MOVER_KINDS[Math.min(def.kind ?? 1, 3)]);
-          const kw = from?.w ?? k.w;
+          // Monture gardée à sa taille (`solo`) : mêmes bouts de trajet pour le dessin, même vitesse.
+          let mv = def;
+          if (k.solo && from && def.dx && !def.dy) {
+            let lo = Math.min(def.x, def.x + def.dx) - from.w / 2 + k.solo.half, hi = Math.max(def.x, def.x + def.dx) + from.w / 2 - k.solo.half;
+            // Une plateforme d'origine peut mordre d'un rien sur la berge : le dessin, lui, s'arrête à son bord.
+            const row = Math.floor(def.y / TILE), cl = Math.floor((lo - k.solo.half) / TILE), cr = Math.floor((hi + k.solo.half) / TILE);
+            if (this.world.solid(cl, row)) lo = (cl + 1) * TILE + k.solo.half;
+            if (this.world.solid(cr, row)) hi = cr * TILE - k.solo.half;
+            if (hi - lo >= TILE) mv = { ...def, x: def.dx > 0 ? lo : hi, dx: Math.sign(def.dx) * (hi - lo), period: (def.period ?? 5) * (hi - lo) / Math.abs(def.dx) };
+          }
+          const solo = mv !== def;
+          const kw = solo ? k.w : from?.w ?? k.w;
+          const x = mv.x * RS, y = mv.y * RS;
           const sprite = (k.anim ? this.add.sprite(x, y, k.sheet, k.frame).play({ key: k.anim, startFrame: Math.floor(Math.random() * 4) })
             : this.add.image(x, y, k.sheet, k.frame)).setOrigin(0.5, k.oy).setScale(k.scale * kw / k.w).setDepth(Z.plank);
-          const plat: Platform = { x: def.x - kw / 2, y: def.y, w: kw, style: 'none' };
+          const plat: Platform = { x: mv.x - kw / 2, y: mv.y, w: kw, style: 'none' };
           this.world.platforms.push(plat);
           // `phase` (0 à 1) : où en est la plateforme de son aller-retour au départ (horloges réglées en décalé).
-          const t0 = (def.phase ?? 0) * (def.period ?? 5), k0 = 0.5 - 0.5 * Math.cos((def.phase ?? 0) * Math.PI * 2);
-          const x0 = def.x + (def.dx ?? 0) * k0, y0 = def.y + (def.dy ?? 0) * k0;
-          if (y0 !== def.y || x0 !== def.x) { sprite.setPosition(x0 * RS, y0 * RS); plat.x = x0 - kw / 2; plat.y = y0; }
-          const m: Mover = { def, plat, sprite, ropes: [], w: kw, t: t0, x: x0, y: y0, prevX: x0, prevY: y0, asleep: false, face: k.face };
-          const hanging = def.kind === 3 || def.kind === 4;
-          if (k.rail && !def.dy) {
+          const t0 = (mv.phase ?? 0) * (mv.period ?? 5), k0 = 0.5 - 0.5 * Math.cos((mv.phase ?? 0) * Math.PI * 2);
+          const x0 = mv.x + (mv.dx ?? 0) * k0, y0 = mv.y + (mv.dy ?? 0) * k0;
+          if (y0 !== mv.y || x0 !== mv.x) { sprite.setPosition(x0 * RS, y0 * RS); plat.x = x0 - kw / 2; plat.y = y0; }
+          const m: Mover = { def: mv, plat, sprite, ropes: [], w: kw, t: t0, x: x0, y: y0, prevX: x0, prevY: y0, asleep: false, face: k.face };
+          const hanging = mv.kind === 3 || mv.kind === 4;
+          if (k.wheels) {
+            // Roues qui tournent : un disque découpé de chaque roue dessinée, posé sur elle.
+            const f = this.textures.getFrame(k.sheet, 0), sc = k.scale * kw / k.w;
+            m.spin = k.wheels.at.map(([cx, cy], i) => ({
+              img: this.add.image(x, y, this.wheelDisc(k.sheet, i, cx, cy, k.wheels!.r)).setScale(sc).setDepth(Z.plank + 0.05),
+              ox: (cx - f.width / 2) * sc, oy: (cy - k.oy * f.height) * sc,
+            }));
+            m.spinR = k.wheels.r * sc;
+            m.frameDx = k.wheels.dx?.map(d => d * sc);
+          }
+          if (k.rail && !mv.dy) {
             // Draisine du train de nuit : un rail de fer sur ses traverses, d'un bout à l'autre de son trajet, et au-delà.
-            const ry = (def.y + k.rail * (k.scale * kw / k.w)) * RS, x0 = (Math.min(def.x, def.x + (def.dx ?? 0)) - kw / 2 - 24) * RS;
-            const x1 = (Math.max(def.x, def.x + (def.dx ?? 0)) + kw / 2 + 24) * RS;
+            const ry = (mv.y + k.rail * (k.scale * kw / k.w)) * RS, x0 = (Math.min(mv.x, mv.x + (mv.dx ?? 0)) - kw / 2 - 24) * RS;
+            const x1 = (Math.max(mv.x, mv.x + (mv.dx ?? 0)) + kw / 2 + 24) * RS;
             // Wagonnet de la chambre des jouets : le même tracé en bois clair, comme un circuit de petit train.
             const toy = k.sheet === 'b03_ride', [beam, dark, tie, rail, shade] = toy ? [0xd8a25a, 0xa8743a, 0xe8b870, 0xf0cc88, 0xb88448]
               : [0x3a2a20, 0x241812, 0x5a4030, 0x8e98a4, 0x4a525c];
@@ -2322,10 +2447,10 @@ export class LevelScene extends Phaser.Scene {
             g.fillStyle(rail, 1).fillRect(x0, ry - 3, x1 - x0, 5).fillStyle(shade, 1).fillRect(x0, ry + 1, x1 - x0, 2)
               .fillStyle(dark, 1).fillCircle(x0, ry + 8, 9).fillCircle(x1, ry + 8, 9);
           }
-          if (def.kind === 5) {
+          if (mv.kind === 5) {
             // Chariot (P11) : il roule sur un rail tracé par le jeu, d'un bout à l'autre de son trajet, et un peu au-delà.
-            const ry = (def.y + CART_RAIL) * RS, x0 = (Math.min(def.x, def.x + (def.dx ?? 0)) - CART_W / 2 - 20) * RS;
-            const x1 = (Math.max(def.x, def.x + (def.dx ?? 0)) + CART_W / 2 + 20) * RS;
+            const ry = (mv.y + CART_RAIL) * RS, x0 = (Math.min(mv.x, mv.x + (mv.dx ?? 0)) - CART_W / 2 - 20) * RS;
+            const x1 = (Math.max(mv.x, mv.x + (mv.dx ?? 0)) + CART_W / 2 + 20) * RS;
             // Une poutre de bois sous un rail de laiton, et des traverses tous les 40 u.
             const g = this.add.graphics().setDepth(Z.plank - 0.2).fillStyle(0x6e4a2a, 1).fillRect(x0, ry + 2, x1 - x0, 18)
               .fillStyle(0x4f341d, 1).fillRect(x0, ry + 16, x1 - x0, 4);
@@ -2333,12 +2458,12 @@ export class LevelScene extends Phaser.Scene {
             g.fillStyle(0xd9b36a, 1).fillRect(x0, ry - 4, x1 - x0, 6).fillStyle(0x4f341d, 1).fillCircle(x0, ry + 9, 11).fillCircle(x1, ry + 9, 11);
             m.wheels = [-1, 1].map(sd => this.add.image(x0, ry, 'vg_cart_wheel').setScale(1).setDepth(Z.plank + 0.05).setData('side', sd));
           }
-          if (hanging && def.h !== undefined) {
+          if (hanging && mv.h !== undefined) {
             // Cordes tendues vers une poulie accrochée `h` u plus haut ; nacelle qui roule : moufle sur un câble.
             m.lines = this.add.graphics().setDepth(Z.plank - 0.1);
-            const ay = (def.y - def.h) * RS;
-            if (def.kind === 4 && def.dx) {
-              const x0 = Math.min(def.x, def.x + def.dx) * RS - 90, x1 = Math.max(def.x, def.x + def.dx) * RS + 90;
+            const ay = (mv.y - mv.h) * RS;
+            if (mv.kind === 4 && mv.dx) {
+              const x0 = Math.min(mv.x, mv.x + mv.dx) * RS - 90, x1 = Math.max(mv.x, mv.x + mv.dx) * RS + 90;
               this.add.graphics().setDepth(Z.plank - 0.2).lineStyle(6, 0x6e4a2a, 1).lineBetween(x0, ay, x1, ay)
                 .fillStyle(0x8a5a30, 1).fillCircle(x0, ay, 9).fillCircle(x1, ay, 9);
               m.block = this.add.image(x, ay, 'vg_mech', 3).setOrigin(0.5, 0.06).setScale(0.42).setDepth(Z.plank - 0.05);
@@ -2592,6 +2717,9 @@ export class LevelScene extends Phaser.Scene {
           // Décors animés des thèmes bonus (coupole, décor de théâtre) : leur animation, chacun à son moment.
           const img = (this.anims.exists(sheet) ? this.add.sprite(x, y + 5, sheet, 0).play({ key: sheet, startFrame: Math.floor(Math.random() * 6) })
             : this.add.image(x, y + 5, sheet, def.frame ?? 0)).setOrigin(0.5, oy).setScale(sc * (def.scale ?? 1)).setFlipX(!!def.flip);
+          // Carte bonus : posé par son pied (les réglages `FOOT` l'enfonçaient de 5 px derrière un sol au dessus plat, ou
+          // le laissaient 3 px au-dessus, 0.96.1). Ce qui pend ou flotte (repère ailleurs qu'en bas) garde son réglage.
+          if (oy >= 0.9 && sheet !== 'b08_comet') this.stand(img, y, this.anims.get(sheet)?.frames.map(f => f.frame.name));
           if (sheet === 'b08_comet') {
             // Comète de l'observatoire : elle file dans le ciel, tête en avant, puis s'efface, et repasse.
             img.setAlpha(0);
@@ -4040,7 +4168,7 @@ export class LevelScene extends Phaser.Scene {
             p.bounce(tuning.flowerBounce * 0.86);
             sfx('bounce');
             if (isShellSpecies(e.species)) markFoeKnown(e.species); else markShellKnown();
-            this.tweens.add({ targets: e.sprite, scaleY: SNAIL_SCALE * 0.78, duration: 70, yoyo: true });
+            this.tweens.add({ targets: e.sprite, scaleY: SNAIL_SCALE * growOf(e) * 0.78, duration: 70, yoyo: true });
             e.timer = Math.max(e.timer, 1.2);
           }
         }
@@ -4177,7 +4305,7 @@ export class LevelScene extends Phaser.Scene {
             p.bounce(tuning.flowerBounce * 0.86);
             sfx('bounce');
             markJellyKnown();
-            this.tweens.add({ targets: e.sprite, scaleY: FOE_SCALE * 0.72, duration: 70, yoyo: true });
+            this.tweens.add({ targets: e.sprite, scaleY: FOE_SCALE * growOf(e) * 0.72, duration: 70, yoyo: true });
             e.timer = Math.max(e.timer, 1.2);
           }
         }
@@ -4530,31 +4658,30 @@ export class LevelScene extends Phaser.Scene {
    * Bulles porteuses de la lagune (W08-06) : un coquillage ouvert, au pied de la colonne, souffle des bulles qui montent en
    * se balançant et éclatent en haut ; une colonne d'eau claire, à peine visible, dit où elles portent.
    */
-  /**
-   * Cadre d'un passage (entrée du tunnel) : l'image sans son intérieur sombre (rempli depuis `seed`, px de l'image) ni ce
-   * qui passe sous `cutY` (sous le sol) ; posé devant le panda, qui passe derrière la pierre et devant le noir.
-   */
-  private frameOnly(key: string, frame: number, seed: [number, number], cutY: number): string {
-    const out = `${key}_front${frame}`;
+  /** Carte bonus : pose une image sur le sol par son pied mesuré (`footRow`), à `sink` px sous la ligne de marche `y` (px).
+   *  Une image animée est posée par le plus bas de ses pieds (`frames` : les images de son animation). Ailleurs : rien. */
+  private stand<T extends Phaser.GameObjects.Image>(img: T, y: number, frames?: (string | number)[], extra = 0): T {
+    const sink = this.art.sink;
+    if (sink == null) return img;
+    const key = img.texture.key, foot = Math.max(...(frames ?? [img.frame.name]).map(f => footRow(this, key, f)));
+    img.setOrigin(img.originX, (foot + 1) / img.frame.realHeight);
+    img.y = y + sink + extra;
+    // Repère pour le contrôle des écrans (`check-screens.mjs`) : il remesure le pied de chaque image ainsi posée.
+    img.setName('posé').setData('feet', frames ?? [img.frame.name]);
+    return img;
+  }
+
+  /** Roue d'une monture (`MoverKind.wheels`) : le disque de centre (cx, cy) et de rayon `r` de la première image de la
+   *  planche, en texture à part (son centre au milieu), pour la faire tourner sur la roue dessinée. */
+  private wheelDisc(sheet: string, i: number, cx: number, cy: number, r: number): string {
+    const out = `${sheet}_wheel${i}`;
     if (this.textures.exists(out)) return out;
-    const f = this.textures.getFrame(key, frame), w = f.cutWidth, h = f.cutHeight;
-    const tex = this.textures.createCanvas(out, w, h)!;
-    tex.context.drawImage(f.source.image as CanvasImageSource, f.cutX, f.cutY, w, h, 0, 0, w, h);
-    const img = tex.context.getImageData(0, 0, w, h), d = img.data;
-    const dark = (i: number) => d[i * 4 + 3] > 0 && d[i * 4] + d[i * 4 + 1] + d[i * 4 + 2] < TUNNEL_DARK;
-    const stack = [Math.round(seed[1]) * w + Math.round(seed[0])];
-    while (stack.length) {
-      const i = stack.pop()!;
-      if (!dark(i)) continue;
-      d[i * 4 + 3] = 0;
-      const x = i % w;
-      if (x > 0) stack.push(i - 1);
-      if (x < w - 1) stack.push(i + 1);
-      if (i >= w) stack.push(i - w);
-      if (i < w * (h - 1)) stack.push(i + w);
-    }
-    for (let i = Math.max(0, Math.round(cutY)) * w; i < w * h; i++) d[i * 4 + 3] = 0;
-    tex.context.putImageData(img, 0, 0);
+    const f = this.textures.getFrame(sheet, 0), half = Math.ceil(r) + 1, size = half * 2;
+    const tex = this.textures.createCanvas(out, size, size)!, c = tex.context;
+    c.drawImage(f.source.image as CanvasImageSource, f.cutX + cx - half, f.cutY + cy - half, size, size, 0, 0, size, size);
+    c.globalCompositeOperation = 'destination-in';
+    c.beginPath(); c.arc(half, half, r, 0, Math.PI * 2); c.fill();
+    c.globalCompositeOperation = 'source-over';
     tex.refresh();
     return out;
   }
@@ -4923,9 +5050,9 @@ export class LevelScene extends Phaser.Scene {
     else if (e.kind === 'roncebulle') e.sprite.play('roncebulle_shelter');
     else if (e.kind === 'eclatillon') { e.hop = 0; e.sprite.play(fk(e, 'shelter')); }
     else if (e.kind === 'crab' || e.kind === 'shade' || e.kind === 'top') { e.sprite.anims.timeScale = 1; e.sprite.clearTint().play(fk(e, 'shelter')); }
-    else if (e.kind === 'slug') { e.sprite.anims.timeScale = 1; e.sprite.clearTint().setScale(FOE_SCALE).play('slug_shelter'); }
+    else if (e.kind === 'slug') { e.sprite.anims.timeScale = 1; e.sprite.clearTint().setScale(FOE_SCALE * growOf(e)).play('slug_shelter'); }
     else if (e.kind === 'hog' || e.kind === 'crow' || e.kind === 'squirrel' || e.kind === 'spider' || e.kind === 'puppet' || e.kind === 'beetle' || e.kind === 'paperbird' || e.kind === 'windbag') {
-      e.sprite.clearTint().setRotation(0).setScale(FOE_SCALE).play(fk(e, 'shelter'));
+      e.sprite.clearTint().setRotation(0).setScale(FOE_SCALE * growOf(e)).play(fk(e, 'shelter'));
     }
     else if (e.kind === 'mole') {
       // Dehors, elle se couche et s'endort ; sous le sol, ses cristaux s'arrêtent. Le serpent (ou l'hermine) apaisé
@@ -5335,42 +5462,43 @@ export class LevelScene extends Phaser.Scene {
       f.sprite.y = (f.baseY + Math.sin(t * 1.6 + f.phase) * 3) * RS;
     }
     for (const e of this.enemies) {
-      const ex = Phaser.Math.Linear(e.prevX, e.x, alpha);
+      const ex = Phaser.Math.Linear(e.prevX, e.x, alpha), g = growOf(e);
       e.sprite.setPosition(ex * RS, (e.def.y - Phaser.Math.Linear(e.prevHop, e.hop, alpha)) * RS);
       if (e.kind === 'eclatillon') {
         // Dessiné tourné vers la droite. Pendant l'avertissement, il tremble et ses élytres s'éclairent.
-        e.sprite.setFlipX(e.dir < 0).setScale(ECLAT_SCALE);
+        e.sprite.setFlipX(e.dir < 0).setScale(ECLAT_SCALE * g);
         if (e.mode === 'warn') { e.sprite.x += Math.sin(t * 60) * 2; e.sprite.setTint(Math.sin(t * 24) > 0 ? 0xffffff : 0xbff6ff); }
         else if (e.mode !== 'shelter') e.sprite.clearTint();
       } else if (e.kind === 'snail') {
+        if (g !== 1 && !this.tweens.isTweening(e.sprite)) e.sprite.setScale(SNAIL_SCALE * g);
         // Petit sursaut pendant la surprise ; la coquille ne se retourne pas quand il est caché.
         if (e.mode !== 'shelter') e.sprite.setFlipX(e.dir < 0);
         if (e.mode === 'warn') e.sprite.y -= Math.max(0, Math.sin((0.75 - e.timer) * 14)) * 5;
       } else if (e.kind === 'crab') {
         // Dessiné tourné vers la droite. Pendant l'avertissement il tremble, la géode de sa carapace s'éclaire.
-        e.sprite.setFlipX(e.dir < 0).setScale(FOE_SCALE);
+        e.sprite.setFlipX(e.dir < 0).setScale(FOE_SCALE * g);
         if (e.mode === 'warn') { e.sprite.x += Math.sin(t * 60) * 2; e.sprite.setTint(Math.sin(t * 24) > 0 ? 0xffffff : 0xffb8f0); }
         else if (e.mode !== 'shelter') e.sprite.clearTint();
       } else if (e.kind === 'shade') {
         // Elle flotte en se balançant ; pendant l'avertissement elle s'assombrit par à-coups et frémit.
-        e.sprite.setFlipX(e.dir < 0).setScale(FOE_SCALE);
+        e.sprite.setFlipX(e.dir < 0).setScale(FOE_SCALE * g);
         if (e.mode !== 'dash') e.sprite.y += Math.sin(t * 2.6 + e.def.x) * 3 * RS;
         if (e.mode === 'warn') { e.sprite.x += Math.sin(t * 60) * 2; e.sprite.setTint(Math.sin(t * 24) > 0 ? 0xffffff : 0x8a78c8); }
         else if (e.mode !== 'shelter') e.sprite.clearTint();
       } else if (e.kind === 'top') {
-        e.sprite.setFlipX(e.dir < 0).setScale(FOE_SCALE);
+        e.sprite.setFlipX(e.dir < 0).setScale(FOE_SCALE * g);
       } else if (e.kind === 'slug') {
         // Dessinée tournée vers la droite. Elle se ramasse pendant l'avertissement (plus courte, plus haute, ses cristaux
         // rosissent), puis s'étire pendant le coup. Endormie, elle ne se retourne pas.
         if (e.mode !== 'shelter') {
           const squash = e.mode === 'warn' ? 0.84 : e.mode === 'dash' ? 1.2 : 1;
-          e.sprite.setFlipX(e.dir < 0).setScale(FOE_SCALE * squash, FOE_SCALE * (e.mode === 'warn' ? 1.16 : e.mode === 'dash' ? 0.88 : 1));
+          e.sprite.setFlipX(e.dir < 0).setScale(FOE_SCALE * g * squash, FOE_SCALE * g * (e.mode === 'warn' ? 1.16 : e.mode === 'dash' ? 0.88 : 1));
         }
         if (e.mode === 'warn') { e.sprite.x += Math.sin(t * 60) * 2; e.sprite.setTint(Math.sin(t * 24) > 0 ? 0xffffff : 0xffb8f0); }
         else if (e.mode !== 'shelter') e.sprite.clearTint();
       } else if (e.kind === 'mole') {
         // Dessinée tournée vers la droite. Pendant l'avertissement, le monticule tremble et ses cristaux rosissent.
-        e.sprite.setFlipX(e.dir < 0).setScale(FOE_SCALE);
+        e.sprite.setFlipX(e.dir < 0).setScale(FOE_SCALE * g);
         if (e.mode === 'warn') { e.sprite.x += Math.sin(t * 60) * 3; e.sprite.setTint(Math.sin(t * 24) > 0 ? 0xffffff : e.species ? 0xc8f0ff : 0xffb8f0); }
         else if (e.phase === 'aim') { e.sprite.x += Math.sin(t * 60) * 2; e.sprite.setTint(Math.sin(t * 24) > 0 ? 0xffffff : 0xffc8a0); }
         else if (e.mode !== 'shelter') e.sprite.clearTint();
@@ -5380,14 +5508,14 @@ export class LevelScene extends Phaser.Scene {
           const big = e.species === 'snake' || e.species === 'stoat' ? 1.5 : 1;
           const body = e.species === 'snake' ? (e.sprite.texture.key === 'snake_move' ? SNAKE_H[Number(e.sprite.frame.name)] ?? 80 : 120) : ANGLER_BODY * big;
           const k = e.emerge ?? 1, sunk = (1 - k) * body;
-          e.sprite.y += sunk * FOE_SCALE;
+          e.sprite.y += sunk * FOE_SCALE * g;
           e.sprite.setCrop(0, 0, 264 * big, ANGLER_FOOT * big - sunk);
         }
       } else if (e.kind === 'hog') {
         // Dessiné tourné vers la droite. En roulade, la boule tourne sur elle-même autour de son centre.
-        e.sprite.setScale(FOE_SCALE);
+        e.sprite.setScale(FOE_SCALE * g);
         if (e.mode === 'dash' && !e.species) {
-          const r = (HOG_GROUND - HOG_BALL) * FOE_SCALE;
+          const r = (HOG_GROUND - HOG_BALL) * FOE_SCALE * g;
           e.sprite.setOrigin(0.5, HOG_BALL / 180).setFlipX(false).setRotation((ex * RS) / r);
           e.sprite.y -= r;
         } else {
@@ -5399,7 +5527,7 @@ export class LevelScene extends Phaser.Scene {
       } else if (e.kind === 'crow') {
         // Dessiné tourné vers la droite. Posé, l'image tient par les pattes ; en vol, par le milieu du corps.
         const big = isKiteLike(e.species);
-        e.sprite.setScale(big ? KITE_SCALE : CROW_SCALE);
+        e.sprite.setScale((big ? KITE_SCALE : CROW_SCALE) * g);
         if (e.sprite.texture.key === fk(e, 'fly')) { e.sprite.setOrigin(0.5, 0.5); e.sprite.y -= (big ? KITE_BODY : CROW_BODY) * RS; }
         else e.sprite.setOrigin(0.5, big ? KITE_FOOT : 184 / 190);
         if (e.mode !== 'shelter') e.sprite.setFlipX(e.dir < 0);
@@ -5408,7 +5536,7 @@ export class LevelScene extends Phaser.Scene {
       } else if (e.kind === 'squirrel') {
         // Dessiné tourné vers la droite. Ramassé sur son ressort pendant l'avertissement.
         const low = e.mode === 'warn' ? 1 - 0.14 * Phaser.Math.Clamp(1 - e.timer / SQ_CROUCH2, 0, 1) : 1;
-        e.sprite.setScale(FOE_SCALE * (2 - low), FOE_SCALE * low);
+        e.sprite.setScale(FOE_SCALE * g * (2 - low), FOE_SCALE * g * low);
         if (e.mode !== 'shelter') e.sprite.setFlipX(e.dir < 0);
         if (e.mode === 'warn') { e.sprite.x += Math.sin(t * 60) * 2; e.sprite.setTint(Math.sin(t * 24) > 0 ? 0xffffff : 0xffc890); }
         else if (e.mode !== 'shelter') e.sprite.clearTint();
@@ -5416,17 +5544,17 @@ export class LevelScene extends Phaser.Scene {
         // Dessinée tournée vers la droite. Sur son fil, l'image tient par le haut du dôme ; les images d'attente et d'abri
         // (planche A), par le bas du corps. Elle se balance un peu en attendant, frémit avant de tomber.
         const hang = e.sprite.texture.key === fk(e, 'hang');
-        e.sprite.setScale(FOE_SCALE).setFlipX(e.dir < 0);
-        if (hang) { e.sprite.setOrigin(0.5, 4 / 200); e.sprite.y -= SP_BODY * RS; } else e.sprite.setOrigin(0.5, 184 / 190);
+        e.sprite.setScale(FOE_SCALE * g).setFlipX(e.dir < 0);
+        if (hang) { e.sprite.setOrigin(0.5, 4 / 200); e.sprite.y -= SP_BODY * g * RS; } else e.sprite.setOrigin(0.5, 184 / 190);
         if (e.mode === 'move') e.sprite.y += Math.sin(t * 2.2 + e.def.x) * 2 * RS;
         if (e.mode === 'warn') { e.sprite.x += Math.sin(t * 60) * 2; e.sprite.setTint(Math.sin(t * 24) > 0 ? 0xffffff : 0xffc890); }
         else if (e.mode !== 'shelter') e.sprite.clearTint();
         // Le fil : du haut du niveau (ou de sa poutre) au haut du dôme.
-        const top = (e.def.h ? e.def.y - e.def.h : 0) * RS, dome = e.sprite.y - (hang ? 0 : (SP_BODY - 2) * RS);
+        const top = (e.def.h ? e.def.y - e.def.h : 0) * RS, dome = e.sprite.y - (hang ? 0 : (SP_BODY * g - 2) * RS);
         e.thread?.setPosition(e.sprite.x, top).setSize(3, Math.max(0, dome - top));
       } else if (e.kind === 'puppet') {
         // Pendu par sa poulie (le haut de l'image) ; la corde descend de sa poutre, ou du haut du niveau, jusqu'à elle.
-        e.sprite.setScale(FOE_SCALE).setFlipX(e.dir < 0);
+        e.sprite.setScale(FOE_SCALE * g).setFlipX(e.dir < 0);
         e.sprite.y -= PP_BODY * RS;
         if (e.mode === 'move') e.sprite.setRotation(Math.sin(t * 1.8 + e.def.x) * 0.04);
         else e.sprite.setRotation(0);
@@ -5437,14 +5565,14 @@ export class LevelScene extends Phaser.Scene {
       } else if (e.kind === 'beetle' || e.kind === 'windbag') {
         // Dessinés tournés vers la droite. Le ballotin enfle pendant qu'il se gonfle.
         const puff = e.kind === 'windbag' && e.mode === 'warn' ? 1 + 0.1 * Phaser.Math.Clamp(1 - e.timer / WB_INFLATE, 0, 1) : 1;
-        e.sprite.setScale((e.kind === 'beetle' ? BT_SCALE : FOE_SCALE) * puff);
+        e.sprite.setScale((e.kind === 'beetle' ? BT_SCALE : FOE_SCALE) * g * puff);
         if (e.mode !== 'shelter') e.sprite.setFlipX(e.dir < 0);
         if (e.mode === 'warn') e.sprite.setTint(Math.sin(t * 24) > 0 ? 0xffffff : 0xffc890);
         else if (e.mode !== 'shelter') e.sprite.clearTint();
-        hideRod(e, BT_SCALE);
+        hideRod(e, BT_SCALE * g);
       } else if (e.kind === 'paperbird') {
         // Dessiné tourné vers la droite. Il flotte un peu en vol ; avant de repartir, il bat des ailes plus vite.
-        e.sprite.setScale(FOE_SCALE);
+        e.sprite.setScale(FOE_SCALE * g);
         if (e.mode !== 'shelter') {
           e.sprite.setFlipX(e.dir < 0);
           e.sprite.y += Math.sin(t * 5 + e.def.x) * 1.5 * RS;
@@ -5452,7 +5580,7 @@ export class LevelScene extends Phaser.Scene {
         }
         if (e.mode === 'rest' && e.timer <= PB_WARN) e.sprite.setTint(Math.sin(t * 24) > 0 ? 0xffffff : 0xffc890);
         else if (e.mode !== 'shelter') e.sprite.clearTint();
-        hideRod(e, FOE_SCALE);
+        hideRod(e, FOE_SCALE * g);
       } else if (e.kind === 'branchotin') {
         // Tremblement pendant l'avertissement, tassé quand il est apaisé.
         e.sprite.setFlipX(e.dir < 0).setScale(0.56, e.mode === 'shelter' ? 0.48 : 0.56);
@@ -5465,6 +5593,17 @@ export class LevelScene extends Phaser.Scene {
       const mx = Phaser.Math.Linear(m.prevX, m.x, alpha) * RS, my = Phaser.Math.Linear(m.prevY, m.y, alpha) * RS;
       m.sprite.setPosition(mx, my);
       if (m.face && m.x !== m.prevX) m.sprite.setFlipX(m.x < m.prevX);
+      if (m.spin) {
+        // Draisine, wagonnet : les roues roulent sans glisser (angle = distance / rayon) ; le levier de la draisine pompe à
+        // l'allure de la course, et s'arrête avec elle (aux bouts du trajet, ou tant qu'elle attend son levier).
+        const sprite = m.sprite as Phaser.GameObjects.Sprite;
+        if (m.frameDx && sprite.anims?.currentFrame) sprite.x = mx + (m.frameDx[sprite.anims.currentFrame.index - 1] ?? 0);
+        for (const w of m.spin) w.img.setPosition(mx + w.ox, my + w.oy).setRotation(mx / m.spinR!);
+        if (sprite.anims?.isPlaying !== undefined && m.def.dx) {
+          const top = Math.abs(m.def.dx) * Math.PI / (m.def.period ?? 5) * DT; // pas le plus long, au milieu du trajet
+          sprite.anims.timeScale = Phaser.Math.Clamp(Math.abs(m.x - m.prevX) / top, 0, 1) * 1.6;
+        }
+      }
       // Chariot : ses roues tournent sur le rail, d'un angle qui suit la distance parcourue.
       for (const w of m.wheels ?? []) {
         w.setPosition(mx + (w.getData('side') as number) * CART_WHEEL_X * RS, my + CART_AXLE * RS);

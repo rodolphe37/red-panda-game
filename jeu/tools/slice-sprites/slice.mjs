@@ -331,6 +331,42 @@ async function sliceSheet(sheet) {
     } else {
       left = Math.round((cw - sw) / 2); top = Math.round((ch - sh) / 2);
     }
+    // `cut` (0.96.1, tuyau de cuivre de la cuisine) : une part de l'image est retirée, en pixels de la case de sortie. Au-dessus
+    // de la rangée `below`, tout ce qui est à droite (`side: 'right'`) ou à gauche (`'left'`) de la courbe `curve`
+    // ([[rangée, x], …], x interpolé d'une rangée à l'autre) disparaît, avec un bord adouci sur `soft` px ; `'all'` : toute
+    // la largeur.
+    for (const c of sheet.cut ?? []) {
+      if (c.frame !== index) continue;
+      const at = fy => {
+        const k = c.curve.findIndex(p => p[0] >= fy);
+        if (k <= 0) return c.curve[k < 0 ? c.curve.length - 1 : 0][1];
+        const [y0, x0] = c.curve[k - 1], [y1, x1] = c.curve[k];
+        return x0 + (x1 - x0) * (fy - y0) / (y1 - y0);
+      };
+      for (let y = 0; y < sh && y + top < c.below; y++) {
+        const bx = c.side === 'all' ? 0 : at(y + top), soft = c.soft ?? 2;
+        for (let x = 0; x < sw; x++) {
+          const d = c.side === 'right' ? bx - (x + left) : (x + left) - bx;
+          const keep = c.side === 'all' ? 0 : Math.max(0, Math.min(1, d / soft + 0.5));
+          if (keep < 1) resized[(y * sw + x) * 4 + 3] = Math.round(resized[(y * sw + x) * 4 + 3] * keep);
+        }
+      }
+    }
+    // `veil` (0.96.1, marchand-tortue) : ce qui est sous la rangée `row` de la case de sortie est dans l'eau. Sur `span`
+    // rangées, le dessin devient translucide (jusqu'à `alpha`) et prend la couleur de l'eau (`tint`, part `mix`) : dessiné
+    // devant l'eau, il la laisse voir à travers lui. Les poses sont calées par le haut : la ligne d'eau est à la même rangée
+    // sur toutes.
+    if (sheet.veil) {
+      const { row, span, alpha, tint, mix } = sheet.veil;
+      for (let y = Math.max(0, row - top); y < sh; y++) {
+        const k = Math.min(1, (y + top - row) / span), a = 1 - (1 - alpha) * k, m = mix * k;
+        for (let x = 0; x < sw; x++) {
+          const i = (y * sw + x) * 4;
+          for (let c = 0; c < 3; c++) resized[i + c] = Math.round(resized[i + c] * (1 - m) + tint[c] * m);
+          resized[i + 3] = Math.round(resized[i + 3] * a);
+        }
+      }
+    }
     left += padX;
     // Recadrage si la pose dépasse la cellule : signalé (une image rognée est un défaut), sauf bords voulus (`edges`).
     const cl = Math.max(0, -left), ct = Math.max(0, -top);
@@ -420,17 +456,75 @@ function healDisk(data, w, h, { cx, cy, r, feather }) {
   return healed;
 }
 
+/**
+ * `patch` (0.96.1, dernier tiroir de la cuisine) : un défaut de dessin de la planche est recouvert par le même détail pris,
+ * propre, sur une pièce jumelle. `from` : [x, y, largeur, hauteur] du morceau propre dans la planche ; `dx`, `dy` : son
+ * décalage jusqu'au défaut ; `feather` : [gauche, haut, droite, bas], px de fondu vers l'image d'origine à chaque bord ;
+ * `tone` : [y0, y1], rangées (à l'arrivée) où les deux pièces ont le même dessin : l'écart de teinte y est mesuré colonne
+ * par colonne et ajouté au morceau, pour qu'il prenne l'ombrage de la pièce qui le reçoit. La transparence ne change pas.
+ */
+function patchSheet(data, W, { from: [x0, y0, w, h], dx, dy, feather: [fl, ft, fr, fb], tone }) {
+  const at = (x, y) => (y * W + x) * 4;
+  const shift = [];
+  for (let i = 0; i < w; i++) {
+    const d = [0, 0, 0]; let n = 0;
+    for (let y = tone[0]; y <= tone[1]; y++, n++) for (let c = 0; c < 3; c++) d[c] += data[at(x0 + dx + i, y) + c] - data[at(x0 + i, y - dy) + c];
+    shift.push(d.map(v => v / n));
+  }
+  const smooth = shift.map((_, i) => [0, 1, 2].map(c => { let s = 0, n = 0; for (let k = Math.max(0, i - 3); k <= Math.min(w - 1, i + 3); k++, n++) s += shift[k][c]; return s / n; }));
+  const src = Buffer.from(data);
+  for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) {
+    const k = Math.min(1, fl ? (i + 0.5) / fl : 1, fr ? (w - i - 0.5) / fr : 1, ft ? (j + 0.5) / ft : 1, fb ? (h - j - 0.5) / fb : 1);
+    const a = at(x0 + i, y0 + j), b = at(x0 + dx + i, y0 + dy + j);
+    for (let c = 0; c < 3; c++) data[b + c] = Math.max(0, Math.min(255, Math.round(data[b + c] * (1 - k) + (src[a + c] + smooth[i][c]) * k)));
+  }
+}
+
 async function processImage(im) {
-  const file = path.join(REF_DIR, im.src);
-  let pipe = sharp(file).ensureAlpha();
-  if (im.crop) pipe = pipe.extract(im.crop);
-  let { data, info } = await pipe.raw().toBuffer({ resolveWithObject: true });
+  // `build` (0.96.1, tunnel du train) : l'image est assemblée par une fonction, à partir de planches qu'elle charge.
+  let data, info;
+  if (im.build) ({ data, info } = await im.build(f => sharp(path.join(REF_DIR, f)).ensureAlpha().raw().toBuffer({ resolveWithObject: true })));
+  else {
+    let pipe = sharp(path.join(REF_DIR, im.src)).ensureAlpha();
+    if (im.patch) {
+      const full = await pipe.raw().toBuffer({ resolveWithObject: true });
+      for (const p of im.patch) patchSheet(full.data, full.info.width, p);
+      pipe = sharp(full.data, { raw: { width: full.info.width, height: full.info.height, channels: 4 } });
+    }
+    if (im.crop) pipe = pipe.extract(im.crop);
+    ({ data, info } = await pipe.raw().toBuffer({ resolveWithObject: true }));
+  }
   if (im.alphaFloor) for (let i = 3; i < data.length; i += 4) {
     // Supprime le voile lumineux autour des pièces de terrain.
     if (data[i] < im.alphaFloor) data[i] = 0;
   }
   hsvRetouch(data, im);
   let w = info.width, h = info.height;
+  // `joint` (0.96.1, flaque de confiture de la cuisine) : liste de `{ side, span, top, bottom }`. Le bord `side` de la
+  // pièce est amené au profil commun du raccord (`top`..`bottom`, lignes du recadrage) : sur `span` colonnes, chaque
+  // colonne est étirée en hauteur, de plus en plus vers le bord, pour que son dessin aille de `top` à `bottom` au bord
+  // même. Deux pièces dessinées pour se suivre, mais dont les bords n'ont pas la même hauteur, se raccordent sans marche.
+  for (const j of im.joint ?? []) {
+    const out = Buffer.from(data);
+    for (let i = 0; i < j.span; i++) {
+      const x = j.side === 'left' ? i : w - 1 - i, t = 1 - i / j.span, ease = t * t * (3 - 2 * t);
+      let y0 = 0, y1 = h - 1;
+      while (y0 < h - 1 && data[(y0 * w + x) * 4 + 3] < 128) y0++;
+      while (y1 > y0 && data[(y1 * w + x) * 4 + 3] < 128) y1--;
+      if (y1 - y0 < 4) continue;
+      const n0 = y0 + (j.top - y0) * ease, n1 = y1 + (j.bottom - y1) * ease;
+      for (let y = 0; y < h; y++) {
+        // Ligne d'origine de ce point : la même part du dessin, entre son haut et son bas ; au-delà, tel quel (bord adouci).
+        const sy = y < n0 ? y0 - (n0 - y) : y > n1 ? y1 + (y - n1) : y0 + (y - n0) * (y1 - y0) / (n1 - n0);
+        const a = Math.floor(sy), f = sy - a, o = (y * w + x) * 4;
+        for (let c = 0; c < 4; c++) {
+          const p = a >= 0 && a < h ? data[(a * w + x) * 4 + c] : 0, q = a + 1 >= 0 && a + 1 < h ? data[((a + 1) * w + x) * 4 + c] : 0;
+          out[o + c] = Math.round(p * (1 - f) + q * f);
+        }
+      }
+    }
+    data = out;
+  }
   // `heal` (0.72.0, ciel du marais) : un disque (la lune et son halo) est effacé du ciel, chaque ligne refaite d'un bord
   // à l'autre du disque, en fondu sur `feather` px ; le ciel se répète alors sans deux lunes. Avec `healDiff`, l'image
   // garde au contraire ce que la réparation a retiré (la lune seule, sur du noir), dans le carré du disque : le jeu la
@@ -534,21 +628,88 @@ async function processImage(im) {
     }
   }
   if (im.fadeBottom) {
-    const span = Math.round(h * im.fadeBottom);
-    for (let i = 0; i < span; i++) {
-      const t = i / span, ease = t * t * (3 - 2 * t), y = h - 1 - i;
+    // `{ clear, span }` (0.96.1) : le bas retiré sur `clear` (ce qui pend sous la bande, sa ligne d'eau), puis le fondu.
+    const clear = Math.round(h * (im.fadeBottom.clear ?? 0)), span = Math.round(h * (im.fadeBottom.span ?? im.fadeBottom));
+    for (let i = 0; i < clear + span; i++) {
+      const t = Math.max(0, i - clear) / span, ease = t * t * (3 - 2 * t), y = h - 1 - i;
       for (let x = 0; x < w; x++) data[(y * w + x) * 4 + 3] = Math.round(data[(y * w + x) * 4 + 3] * ease);
     }
   }
   if (im.tileX || im.tileY) {
-    const t = await makeTileable(data, w, h, im.tileX ? Math.round(w * im.tileX) : 0, im.tileY ? Math.round(h * im.tileY) : 0);
+    // Raccord : part de la largeur (ou de la hauteur), ou nombre de px de la planche à partir de 1 (motif en grille, dont
+    // la période est mesurée : le recadrage vaut alors une période plus le raccord).
+    const span = (v, full) => !v ? 0 : v >= 1 ? v : Math.round(full * v);
+    const t = await makeTileable(data, w, h, span(im.tileX, w), span(im.tileY, h));
     data = t.buf; w = t.w; h = t.h;
   }
-  const outW = im.height ? Math.round(w * im.height / h) : im.width;
-  const outH = im.height ?? Math.round(h * im.width / w);
+  // `healEdges: { cols, rows, blend }` (0.96.1, bande de la bibliothèque) : sur les `rows` premières lignes (part de la
+  // hauteur : la baguette du dessus, continue d'un bout à l'autre du sol), les `cols` colonnes de chaque bord (les coins
+  // arrondis de la pièce, à demi transparents) sont refaites en miroir de celles d'à côté, puis les deux bords fondus l'un
+  // vers l'autre sur `blend` colonnes : répétée, la baguette ne montre plus d'encoche à chaque raccord.
+  if (im.healEdges) {
+    const { cols, rows, blend } = im.healEdges, R = Math.round(h * rows), at = (x, y) => (y * w + x) * 4;
+    for (let y = 0; y < R; y++) {
+      for (let x = 0; x < cols; x++) {
+        data.copy(data, at(x, y), at(2 * cols - 1 - x, y), at(2 * cols - 1 - x, y) + 4);
+        data.copy(data, at(w - 1 - x, y), at(w - 2 * cols + x, y), at(w - 2 * cols + x, y) + 4);
+      }
+      for (let x = 0; x < blend; x++) {
+        const t = (x + 0.5) / blend, l = at(x, y), r = at(w - 1 - x, y);
+        for (let k = 0; k < 4; k++) {
+          const m = (data[l + k] + data[r + k]) / 2, lv = data[l + k], rv = data[r + k];
+          data[l + k] = Math.round(m + (lv - m) * t); data[r + k] = Math.round(m + (rv - m) * t);
+        }
+      }
+    }
+  }
+  // `roll` (0.96.1, sols en grille des thèmes bonus) : le motif répétable décalé d'une part de sa largeur et de sa
+  // hauteur, pour que ses joints tombent au bord de l'image, donc au bord des tuiles du niveau.
+  if (im.roll) {
+    const dx = Math.round(w * im.roll[0]), dy = Math.round(h * im.roll[1]), out = Buffer.alloc(w * h * 4);
+    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) data.copy(out, (((y + dy) % h) * w + (x + dx) % w) * 4, (y * w + x) * 4, (y * w + x) * 4 + 4);
+    data = out;
+  }
+  // `size` : taille exacte de l'image (un motif en grille mis à une part entière de la tuile) ; sinon `height` ou `width`.
+  const outW = im.size ? im.size[0] : im.height ? Math.round(w * im.height / h) : im.width;
+  const outH = im.size ? im.size[1] : im.height ?? Math.round(h * im.width / w);
   const outFile = path.join(OUT_DIR, im.out + '.webp');
   await fs.mkdir(path.dirname(outFile), { recursive: true });
-  let s = sharp(data, { raw: { width: w, height: h, channels: 4 } }).resize(outW, outH, { kernel: 'lanczos3' });
+  let s = sharp(data, { raw: { width: w, height: h, channels: 4 } });
+  // `under` : couleur posée sous l'image avant sa mise à l'échelle (le joint entre deux pièces aux bords arrondis).
+  // `underInside` : seulement entre le premier et le dernier point opaque de chaque colonne (une bande dont le haut et le
+  // bas restent découpés ; sinon la couleur du joint remplit ses marges et lui fait un liseré).
+  if (im.under && im.underInside) {
+    const c = [1, 3, 5].map(i => parseInt(im.under.slice(i, i + 2), 16));
+    // Le bas : celui des colonnes voisines aussi (l'interstice entre deux pièces, à demi transparent sur toute sa hauteur).
+    const last = Array.from({ length: w }, (_, x) => { let y = h - 1; while (y > 0 && data[(y * w + x) * 4 + 3] < 128) y--; return y; });
+    // Au bord de l'image, le coin arrondi d'une pièce laissait une encoche à chaque raccord : sur 12 colonnes, la pièce est
+    // prolongée jusqu'au bord (chaque point vide prend la couleur du premier point plein de sa ligne, vers l'intérieur),
+    // les deux colonnes du bord gardant la couleur du joint : le raccord a le même trait fin que les joints de l'intérieur.
+    const first = Array.from({ length: w }, (_, x) => { let y = 0; while (y < h - 1 && data[(y * w + x) * 4 + 3] < 128) y++; return y; });
+    const flat = Math.min(...first.slice(12, w - 12));
+    for (const edge of [0, 1]) for (let d = 11; d >= 0; d--) {
+      const x = edge ? w - 1 - d : d, dir = edge ? -1 : 1;
+      for (let y = flat; y < first[x]; y++) {
+        let sx = x + dir;
+        while (sx > 0 && sx < w - 1 && Math.abs(sx - x) < 24 && data[(y * w + sx) * 4 + 3] < 128) sx += dir;
+        const o = (y * w + x) * 4, from = (y * w + sx) * 4, solid = data[from + 3] >= 128 && d > 1;
+        for (let k = 0; k < 3; k++) data[o + k] = solid ? data[from + k] : c[k];
+        data[o + 3] = 255;
+      }
+      first[x] = Math.min(first[x], flat);
+    }
+    for (let x = 0; x < w; x++) {
+      let y0 = first[x], y1 = 0;
+      for (let d = -8; d <= 8; d++) y1 = Math.max(y1, last[Math.min(w - 1, Math.max(0, x + d))]);
+      for (let y = y0; y <= y1; y++) {
+        const i = (y * w + x) * 4, al = data[i + 3] / 255;
+        for (let k = 0; k < 3; k++) data[i + k] = Math.round(data[i + k] * al + c[k] * (1 - al));
+        data[i + 3] = 255;
+      }
+    }
+    s = sharp(data, { raw: { width: w, height: h, channels: 4 } });
+  } else if (im.under) s = sharp(await s.flatten({ background: im.under }).ensureAlpha().png().toBuffer());
+  s = s.resize(outW, outH, { kernel: 'lanczos3', fit: 'fill' });
   s = (im.jpg ? s.flatten({ background: '#000' }) : s).webp(WEBP);
   await s.toFile(outFile);
   manifest.images[im.key] = { file: 'assets/' + im.out + '.webp', width: outW, height: outH, ...(im.pack ? { pack: im.pack } : {}), ...(im.meta ?? {}) };

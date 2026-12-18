@@ -594,6 +594,22 @@ précise ; sans tag, la dernière version de `main`.
   `checkpoint_b10`, dans le lot du niveau ; `checkpointKey` dans `LevelScene.ts`). Leur case est plus large que celle de
   la forêt (232 px au lieu de 192, la lanterne part plus loin) ; `cpOriginX` garde le pied au même endroit.
   `scripts/check-screens.mjs` exige la planche de chaque thème et contrôle le pied de chaque relais des dix niveaux.
+- **Détails de la carte bonus** (0.96.1, guide § 12.70) : le panda passe derrière la voûte du tunnel du train et devant
+  son fond (deux images) ; les roues de la draisine et du wagon tournent à la vitesse du déplacement ; chaque objet est
+  posé par son pied mesuré sur la ligne de marche (`stand()`) ; plus de marche entre la bande du sol et son remplissage ;
+  le décor s'écarte des relais, coffres, chariots, passages et de l'arche (`level/decorClear.ts`) ; cuisine : confiture
+  raccordée, blocs minces sans brique aux coins, dernier tiroir net, tuyau de cuivre sans aplat derrière le meuble.
+  Garde-fous dans `check-edges`, `check-levels`, `check-screens` et `test:sprites`.
+- **Marchand-tortue du marché** (0.96.1) : il n'est plus étiré à la largeur de la plateforme d'origine (jusqu'à 3,5 fois,
+  corps sous l'écran, tête dans le ponton). Il garde sa taille (`MoverKind.solo`), le toit de l'étal fixe au ras des
+  berges ; l'eau de son bassin est plus basse (`TURTLE_DROP`), il nage devant elle, carapace et tête sorties, nageoires
+  vues à travers l'eau (`veil` du découpeur), et son trajet s'arrête aux berges (petit saut pour y monter). Gardes dans
+  `check-edges` et `check-screens`. Le robot ne franchit plus ces bassins (guide § 12.70).
+- **Taille des ennemis** (0.96.1) : ceux des mondes 6 à 10 et de la carte bonus étaient dessinés de plus en plus petit
+  (30 u de côté moyen au monde 10 et sur la carte bonus, pour 41 dans les mondes 1 à 5). `FOE_GROW` (`LevelScene.ts`)
+  agrandit chaque espèce trop petite à l'affichage, depuis ses pieds, jusqu'à la taille des mondes 1 à 5 (×1,1 à ×1,5) ;
+  les zones de contact ne changent pas. `scripts/check-foe-size.mjs` (dans `npm run test:sprites`) refuse un nouvel
+  ennemi resté plus petit.
 - **Images du carnet et de l'inventaire** (0.95.1) : chaque créature et chaque objet est montré cadré sur son dessin, à
   ses proportions (`CutPic` dans `ui/Rules.tsx`). Avant, la case entière de la planche était forcée dans un carré : toute
   image plus large que haute était écrasée (83 créatures sur 104, jusqu'à 44 % pour celles de la carte bonus, 20 % pour
