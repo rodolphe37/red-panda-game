@@ -21,7 +21,10 @@ const FLAGS = ['intro', 'glide', 'shell', 'vine', 'wind', 'spring', 'push', 'dro
   // Jeu fini : l'ouverture de la carte bonus a déjà été annoncée (écran de fin, `ui/Overlays.tsx`).
   'bonusOpen',
   // Carte bonus : ennemis des thèmes déjà passés deux fois (consigne en jeu).
-  'book', 'mouse', 'pea', 'teapot', 'dustsheep', 'spintop', 'suitcase', 'owl', 'salmon', 'kingfisher', 'umbrellafrog', 'raccoon', 'caterpillar', 'ladybug', 'meteor', 'planet', 'shadowcrow', 'shadowhog'] as const;
+  'book', 'mouse', 'pea', 'teapot', 'dustsheep', 'spintop', 'suitcase', 'owl', 'salmon', 'kingfisher', 'umbrellafrog', 'raccoon', 'caterpillar', 'ladybug', 'meteor', 'planet', 'shadowcrow', 'shadowhog',
+  // Nouvelles espèces (0.97.0, `level/looks.ts` et `level/bonus.ts`) déjà passées deux fois.
+  'duskfly', 'pinecone', 'boarlet', 'hopper', 'glowworm', 'rooster', 'rhino', 'dandelion', 'newt', 'fennec', 'yeti', 'cub', 'seahorse', 'pelican', 'bellows', 'candle', 'handbell',
+  'inkpot', 'popcorn', 'robot', 'watch', 'pebble', 'basket', 'acorn', 'spyglass', 'shadowfox'] as const;
 type Flag = typeof FLAGS[number];
 /**
  * Toute la progression : niveaux, drapeaux des explications déjà données, dernier jour joué (pour le rappel du jour).
@@ -324,7 +327,10 @@ export type CaveFoe = 'roncebulle' | 'branchotin' | 'eclatillon' | 'crab' | 'sha
   | 'lavasnail' | 'soot' | 'hammer' | 'ant' | 'cauldron' | 'spark'
   | 'lantern' | 'ashmoth' | 'statue' | 'shroud' | 'glass' | 'wisp'
   // Carte bonus (`level/bonus.ts`, `BonusFoe`).
-  | 'book' | 'mouse' | 'pea' | 'teapot' | 'dustsheep' | 'spintop' | 'suitcase' | 'owl' | 'salmon' | 'kingfisher' | 'umbrellafrog' | 'raccoon' | 'caterpillar' | 'ladybug' | 'meteor' | 'planet' | 'shadowcrow' | 'shadowhog';
+  | 'book' | 'mouse' | 'pea' | 'teapot' | 'dustsheep' | 'spintop' | 'suitcase' | 'owl' | 'salmon' | 'kingfisher' | 'umbrellafrog' | 'raccoon' | 'caterpillar' | 'ladybug' | 'meteor' | 'planet' | 'shadowcrow' | 'shadowhog'
+  // Nouvelles espèces (0.97.0) : celles des mondes (`level/looks.ts`, `WorldLook`), puis celles de la carte bonus.
+  | 'duskfly' | 'pinecone' | 'boarlet' | 'hopper' | 'glowworm' | 'rooster' | 'rhino' | 'dandelion' | 'newt' | 'fennec' | 'yeti' | 'cub' | 'seahorse' | 'pelican' | 'bellows' | 'candle' | 'handbell'
+  | 'inkpot' | 'popcorn' | 'robot' | 'watch' | 'pebble' | 'basket' | 'acorn' | 'spyglass' | 'shadowfox';
 /** Le joueur en a déjà passé deux de cette espèce. */
 export function foeKnown(kind: CaveFoe): boolean { return save[kind] === true; }
 export function markFoeKnown(kind: CaveFoe) {

@@ -49,7 +49,9 @@ const BUBBLE = /bulle/i;
 
 /** Les ennemis d'un thème bonus, par comportement : leur nom de planche (`look`). */
 export type BonusFoe = 'book' | 'mouse' | 'pea' | 'teapot' | 'dustsheep' | 'spintop' | 'suitcase' | 'owl' | 'salmon' | 'kingfisher'
-  | 'umbrellafrog' | 'raccoon' | 'caterpillar' | 'ladybug' | 'meteor' | 'planet' | 'shadowcrow' | 'shadowhog';
+  | 'umbrellafrog' | 'raccoon' | 'caterpillar' | 'ladybug' | 'meteor' | 'planet' | 'shadowcrow' | 'shadowhog'
+  // 0.97.0 : une espèce de plus par thème (`prompts-especes.md`), qui partage les places de celle du même comportement.
+  | 'inkpot' | 'popcorn' | 'robot' | 'watch' | 'pebble' | 'basket' | 'acorn' | 'spyglass' | 'shadowfox';
 export const BONUS_FOES: Record<BonusFoe, { code: string; name: string; behaviour: Behaviour }> = {
   book: { code: 'EN62', name: 'Livre battant', behaviour: 'fly' },
   mouse: { code: 'EN63', name: 'Souris bouquineuse', behaviour: 'walk' },
@@ -69,6 +71,15 @@ export const BONUS_FOES: Record<BonusFoe, { code: string; name: string; behaviou
   planet: { code: 'EN77', name: 'Planète-bulle', behaviour: 'fly' },
   shadowcrow: { code: 'EN78', name: 'Corbeau d’ombre', behaviour: 'fly' },
   shadowhog: { code: 'EN79', name: 'Hérisson d’ombre', behaviour: 'walk' },
+  inkpot: { code: 'EN96', name: 'Encrier trotteur', behaviour: 'walk' },
+  popcorn: { code: 'EN97', name: 'Pop-corn sauteur', behaviour: 'hop' },
+  robot: { code: 'EN98', name: 'Robot à clef', behaviour: 'walk' },
+  watch: { code: 'EN99', name: 'Montre à gousset trotteuse', behaviour: 'walk' },
+  pebble: { code: 'EN100', name: 'Galet ricocheur', behaviour: 'hop' },
+  basket: { code: 'EN101', name: 'Panier trotteur', behaviour: 'walk' },
+  acorn: { code: 'EN102', name: 'Gland trotteur', behaviour: 'walk' },
+  spyglass: { code: 'EN103', name: 'Longue-vue à trois pattes', behaviour: 'walk' },
+  shadowfox: { code: 'EN104', name: 'Renard d’ombre', behaviour: 'walk' },
 };
 
 /** Familles de tronçons par monde d'origine (le voyage de Nima prend, à chaque étage, celles d'un monde). */
@@ -560,15 +571,15 @@ export function buildBonus(spec: BonusSpec, hard = false): LevelData {
 
 /** Les dix niveaux de la carte bonus, dans l'ordre de la carte (C17). */
 export const BONUS_SPECS: BonusSpec[] = [
-  { id: 'bonus-01', name: 'La bibliothèque géante', theme: 'library', seed: 1101, foes: { walk: ['mouse'], fly: ['book'] } },
-  { id: 'bonus-02', name: 'La cuisine des géants', theme: 'kitchen', seed: 1102, foes: { walk: ['teapot'], hop: ['pea'] } },
-  { id: 'bonus-03', name: 'La chambre des jouets', theme: 'toys', seed: 1103, foes: { walk: ['dustsheep', 'spintop'] } },
-  { id: 'bonus-04', name: 'Le grand train de nuit', theme: 'train', seed: 1104, foes: { walk: ['suitcase'], fly: ['owl'] } },
-  { id: 'bonus-05', name: 'Les rapides en radeau', theme: 'rapids', seed: 1105, foes: { hop: ['salmon'], fly: ['kingfisher'] } },
-  { id: 'bonus-06', name: 'Le marché flottant', theme: 'market', seed: 1106, foes: { walk: ['raccoon'], hop: ['umbrellafrog'] } },
-  { id: 'bonus-07', name: 'L’arbre-monde', theme: 'tree', seed: 1107, foes: { walk: ['caterpillar'], fly: ['ladybug'] } },
-  { id: 'bonus-08', name: 'L’observatoire des étoiles filantes', theme: 'observatory', seed: 1108, foes: { walk: ['meteor'], fly: ['planet'] } },
-  { id: 'bonus-09', name: 'Le théâtre d’ombres', theme: 'theatre', seed: 1109, foes: { walk: ['shadowhog'], fly: ['shadowcrow'] } },
+  { id: 'bonus-01', name: 'La bibliothèque géante', theme: 'library', seed: 1101, foes: { walk: ['mouse', 'inkpot'], fly: ['book'] } },
+  { id: 'bonus-02', name: 'La cuisine des géants', theme: 'kitchen', seed: 1102, foes: { walk: ['teapot'], hop: ['pea', 'popcorn'] } },
+  { id: 'bonus-03', name: 'La chambre des jouets', theme: 'toys', seed: 1103, foes: { walk: ['dustsheep', 'spintop', 'robot'] } },
+  { id: 'bonus-04', name: 'Le grand train de nuit', theme: 'train', seed: 1104, foes: { walk: ['suitcase', 'watch'], fly: ['owl'] } },
+  { id: 'bonus-05', name: 'Les rapides en radeau', theme: 'rapids', seed: 1105, foes: { hop: ['salmon', 'pebble'], fly: ['kingfisher'] } },
+  { id: 'bonus-06', name: 'Le marché flottant', theme: 'market', seed: 1106, foes: { walk: ['raccoon', 'basket'], hop: ['umbrellafrog'] } },
+  { id: 'bonus-07', name: 'L’arbre-monde', theme: 'tree', seed: 1107, foes: { walk: ['caterpillar', 'acorn'], fly: ['ladybug'] } },
+  { id: 'bonus-08', name: 'L’observatoire des étoiles filantes', theme: 'observatory', seed: 1108, foes: { walk: ['meteor', 'spyglass'], fly: ['planet'] } },
+  { id: 'bonus-09', name: 'Le théâtre d’ombres', theme: 'theatre', seed: 1109, foes: { walk: ['shadowhog', 'shadowfox'], fly: ['shadowcrow'] } },
   {
     id: 'bonus-10', name: 'Le voyage de Nima', theme: 'voyage', seed: 1110,
     worlds: [['forest', 'dunes', 'snow', 'sanctuary'], ['caves', 'marsh', 'lagoon', 'forge'], ['forest', 'dunes', 'marsh', 'lagoon']],

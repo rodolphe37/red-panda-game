@@ -84,6 +84,7 @@ import { buildW1011, buildW1012, buildW1013, buildW1014, buildW1015, buildW1016,
 import { buildW0312, buildW0313, buildW0314, buildW0316, buildW0317, buildW0318 } from './generated/w03';
 import { buildTraining, TRAINING_ID } from './training';
 import { placeLice } from './lice';
+import { addLooks, addVoyageLooks } from './looks';
 
 export { TRAINING_ID };
 
@@ -516,7 +517,9 @@ export const LEVELS: LevelInfo[] = CHAIN.map(l => ({ ...l, ...(ROOM_SITES[l.id] 
   const long = hard && !base.boss ? doubleRoute(base, l.world) : { lv: base, col: (c: number) => c };
   const lv = spaceCheckpoints(long.lv, (l.everyChallenge ? EACH_GAP : MIN_GAP) * (hard ? HARD_GAP : 1));
   // Enfin, le cœur caché du monde (`heart.ts`), une fois tout le reste posé.
-  return addHeart(addFoes(addRoom(clearHouses(l.world === 3 && !l.guardian ? placeLice(lv, hard) : lv), long.col), hard, long.col), long.col, hard && !base.boss);
+  const full = addHeart(addFoes(addRoom(clearHouses(l.world === 3 && !l.guardian ? placeLice(lv, hard) : lv), long.col), hard, long.col), long.col, hard && !base.boss);
+  // Tout à la fin : les nouvelles espèces du monde prennent l'allure d'un exemplaire sur deux de leur hôte (`looks.ts`, 0.97.0).
+  return l.guardian ? full : addLooks(full);
 } }));
 
 /** Les mondes, dans l'ordre. `map` : image de la carte (C06 à C11, puis C13 à C16). */
@@ -556,7 +559,8 @@ export const BONUS_WORLD = 11;
 export const BONUS_LEVELS: LevelInfo[] = BONUS_SPECS.map((spec, i) => ({
   id: spec.id, name: spec.name, world: BONUS_WORLD, slot: i + 1,
   packs: [...(spec.worlds ? ['w05', 'w06', 'w07', 'w08', 'w09', 'w10'] as const : ['w10'] as const), 'bx', `b${String(i + 1).padStart(2, '0')}` as Pack],
-  build: () => buildBonus(spec, isHard()),
+  // Voyage de Nima : ses tronçons gardent les ennemis de leur monde, donc aussi leurs nouvelles espèces (`looks.ts`).
+  build: () => (spec.worlds ? addVoyageLooks(buildBonus(spec, isHard())) : buildBonus(spec, isHard())),
   // Voyage de Nima : il traverse la lagune, dont il charge les images ; ses nappes d'eau se passent dans la bulle d'air.
   ...(spec.worlds ? { bubble: true } : {}),
   intro: 'Trois étages mènent au même portail : monte dans un courant, ou descends par une trouée. Suis les panneaux !',

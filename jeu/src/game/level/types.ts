@@ -1,6 +1,7 @@
 // Contrat de niveau simplifié (guide § 10.6). Les collisions viennent des données, jamais du dessin.
 import type { PowerId } from '../save';
 import type { BonusFoe } from './bonus';
+import type { WorldLook } from './looks';
 
 export const TILE = 48;
 
@@ -126,7 +127,7 @@ export type EntityDef = {
   power?: PowerId;
   /** Carte bonus (`level/bonus.ts`) : l'allure de l'ennemi, un ennemi du thème (EN62 à EN79) qui garde le comportement
    *  de son type (scarabée de cuivre, oiseau de papier, éclatillon). */
-  look?: BonusFoe;
+  look?: BonusFoe | WorldLook;
 };
 
 /** Thèmes de la carte bonus (guide § 12.64). */

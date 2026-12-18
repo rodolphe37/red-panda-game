@@ -5536,6 +5536,694 @@
       "pack": "b10",
       "fps": 10,
       "loop": false
+    },
+    "duskfly_idle": {
+      "file": "assets/characters/enemies/duskfly_idle.webp",
+      "frameWidth": 330,
+      "frameHeight": 285,
+      "frames": 6,
+      "fps": 10,
+      "loop": true
+    },
+    "duskfly_fly": {
+      "file": "assets/characters/enemies/duskfly_fly.webp",
+      "frameWidth": 345,
+      "frameHeight": 285,
+      "frames": 6,
+      "fps": 10,
+      "loop": true
+    },
+    "duskfly_act": {
+      "file": "assets/characters/enemies/duskfly_act.webp",
+      "frameWidth": 345,
+      "frameHeight": 285,
+      "frames": 3
+    },
+    "duskfly_shelter": {
+      "file": "assets/characters/enemies/duskfly_shelter.webp",
+      "frameWidth": 330,
+      "frameHeight": 285,
+      "frames": 3,
+      "fps": 4,
+      "loop": false
+    },
+    "pinecone_idle": {
+      "file": "assets/characters/enemies/pinecone_idle.webp",
+      "frameWidth": 288,
+      "frameHeight": 288,
+      "frames": 4,
+      "fps": 6,
+      "loop": true
+    },
+    "pinecone_shelter": {
+      "file": "assets/characters/enemies/pinecone_shelter.webp",
+      "frameWidth": 288,
+      "frameHeight": 288,
+      "frames": 4,
+      "fps": 8,
+      "loop": false
+    },
+    "pinecone_move": {
+      "file": "assets/characters/enemies/pinecone_move.webp",
+      "frameWidth": 288,
+      "frameHeight": 288,
+      "frames": 6,
+      "fps": 10,
+      "loop": true
+    },
+    "boarlet_idle": {
+      "file": "assets/characters/enemies/boarlet_idle.webp",
+      "frameWidth": 330,
+      "frameHeight": 270,
+      "frames": 4,
+      "fps": 6,
+      "loop": true
+    },
+    "boarlet_shelter": {
+      "file": "assets/characters/enemies/boarlet_shelter.webp",
+      "frameWidth": 330,
+      "frameHeight": 270,
+      "frames": 4,
+      "fps": 8,
+      "loop": false
+    },
+    "boarlet_move": {
+      "file": "assets/characters/enemies/boarlet_move.webp",
+      "frameWidth": 330,
+      "frameHeight": 270,
+      "frames": 6,
+      "fps": 10,
+      "loop": true
+    },
+    "hopper_idle": {
+      "file": "assets/characters/enemies/hopper_idle.webp",
+      "frameWidth": 300,
+      "frameHeight": 264,
+      "frames": 4,
+      "fps": 6,
+      "loop": true
+    },
+    "hopper_shelter": {
+      "file": "assets/characters/enemies/hopper_shelter.webp",
+      "frameWidth": 300,
+      "frameHeight": 264,
+      "frames": 4,
+      "fps": 8,
+      "loop": false
+    },
+    "hopper_hop": {
+      "file": "assets/characters/enemies/hopper_hop.webp",
+      "frameWidth": 300,
+      "frameHeight": 264,
+      "frames": 6,
+      "fps": 10,
+      "loop": false
+    },
+    "glowworm_idle": {
+      "file": "assets/characters/enemies/glowworm_idle.webp",
+      "frameWidth": 330,
+      "frameHeight": 270,
+      "frames": 4,
+      "fps": 6,
+      "loop": true
+    },
+    "glowworm_shelter": {
+      "file": "assets/characters/enemies/glowworm_shelter.webp",
+      "frameWidth": 330,
+      "frameHeight": 270,
+      "frames": 4,
+      "fps": 8,
+      "loop": false
+    },
+    "glowworm_move": {
+      "file": "assets/characters/enemies/glowworm_move.webp",
+      "frameWidth": 330,
+      "frameHeight": 270,
+      "frames": 6,
+      "fps": 10,
+      "loop": true
+    },
+    "rooster_idle": {
+      "file": "assets/characters/enemies/rooster_idle.webp",
+      "frameWidth": 390,
+      "frameHeight": 225,
+      "frames": 4,
+      "fps": 6,
+      "loop": true
+    },
+    "rooster_shelter": {
+      "file": "assets/characters/enemies/rooster_shelter.webp",
+      "frameWidth": 390,
+      "frameHeight": 225,
+      "frames": 4,
+      "fps": 8,
+      "loop": false
+    },
+    "rooster_move": {
+      "file": "assets/characters/enemies/rooster_move.webp",
+      "frameWidth": 390,
+      "frameHeight": 225,
+      "frames": 6,
+      "fps": 10,
+      "loop": true
+    },
+    "rhino_idle": {
+      "file": "assets/characters/enemies/rhino_idle.webp",
+      "frameWidth": 330,
+      "frameHeight": 270,
+      "frames": 4,
+      "pack": "w04",
+      "fps": 6,
+      "loop": true
+    },
+    "rhino_shelter": {
+      "file": "assets/characters/enemies/rhino_shelter.webp",
+      "frameWidth": 330,
+      "frameHeight": 270,
+      "frames": 4,
+      "pack": "w04",
+      "fps": 8,
+      "loop": false
+    },
+    "rhino_move": {
+      "file": "assets/characters/enemies/rhino_move.webp",
+      "frameWidth": 330,
+      "frameHeight": 270,
+      "frames": 6,
+      "pack": "w04",
+      "fps": 10,
+      "loop": true
+    },
+    "dandelion_idle": {
+      "file": "assets/characters/enemies/dandelion_idle.webp",
+      "frameWidth": 330,
+      "frameHeight": 285,
+      "frames": 4,
+      "pack": "w04",
+      "fps": 6,
+      "loop": true
+    },
+    "dandelion_shelter": {
+      "file": "assets/characters/enemies/dandelion_shelter.webp",
+      "frameWidth": 330,
+      "frameHeight": 285,
+      "frames": 4,
+      "pack": "w04",
+      "fps": 8,
+      "loop": false
+    },
+    "dandelion_hang": {
+      "file": "assets/characters/enemies/dandelion_hang.webp",
+      "frameWidth": 345,
+      "frameHeight": 300,
+      "frames": 6,
+      "pack": "w04"
+    },
+    "newt_idle": {
+      "file": "assets/characters/enemies/newt_idle.webp",
+      "frameWidth": 390,
+      "frameHeight": 225,
+      "frames": 4,
+      "pack": "w05",
+      "fps": 6,
+      "loop": true
+    },
+    "newt_shelter": {
+      "file": "assets/characters/enemies/newt_shelter.webp",
+      "frameWidth": 390,
+      "frameHeight": 225,
+      "frames": 4,
+      "pack": "w05",
+      "fps": 8,
+      "loop": false
+    },
+    "newt_move": {
+      "file": "assets/characters/enemies/newt_move.webp",
+      "frameWidth": 390,
+      "frameHeight": 225,
+      "frames": 6,
+      "pack": "w05",
+      "fps": 10,
+      "loop": true
+    },
+    "fennec_idle": {
+      "file": "assets/characters/enemies/fennec_idle.webp",
+      "frameWidth": 330,
+      "frameHeight": 270,
+      "frames": 4,
+      "pack": "w06",
+      "fps": 6,
+      "loop": true
+    },
+    "fennec_shelter": {
+      "file": "assets/characters/enemies/fennec_shelter.webp",
+      "frameWidth": 330,
+      "frameHeight": 270,
+      "frames": 4,
+      "pack": "w06",
+      "fps": 8,
+      "loop": false
+    },
+    "fennec_move": {
+      "file": "assets/characters/enemies/fennec_move.webp",
+      "frameWidth": 330,
+      "frameHeight": 270,
+      "frames": 6,
+      "pack": "w06",
+      "fps": 10,
+      "loop": true
+    },
+    "yeti_idle": {
+      "file": "assets/characters/enemies/yeti_idle.webp",
+      "frameWidth": 390,
+      "frameHeight": 225,
+      "frames": 4,
+      "pack": "w07",
+      "fps": 6,
+      "loop": true
+    },
+    "yeti_shelter": {
+      "file": "assets/characters/enemies/yeti_shelter.webp",
+      "frameWidth": 390,
+      "frameHeight": 225,
+      "frames": 4,
+      "pack": "w07",
+      "fps": 8,
+      "loop": false
+    },
+    "yeti_move": {
+      "file": "assets/characters/enemies/yeti_move.webp",
+      "frameWidth": 390,
+      "frameHeight": 225,
+      "frames": 6,
+      "pack": "w07",
+      "fps": 10,
+      "loop": true
+    },
+    "cub_idle": {
+      "file": "assets/characters/enemies/cub_idle.webp",
+      "frameWidth": 330,
+      "frameHeight": 270,
+      "frames": 4,
+      "pack": "w07",
+      "fps": 6,
+      "loop": true
+    },
+    "cub_shelter": {
+      "file": "assets/characters/enemies/cub_shelter.webp",
+      "frameWidth": 330,
+      "frameHeight": 270,
+      "frames": 4,
+      "pack": "w07",
+      "fps": 8,
+      "loop": false
+    },
+    "cub_move": {
+      "file": "assets/characters/enemies/cub_move.webp",
+      "frameWidth": 330,
+      "frameHeight": 270,
+      "frames": 6,
+      "pack": "w07",
+      "fps": 10,
+      "loop": true
+    },
+    "seahorse_idle": {
+      "file": "assets/characters/enemies/seahorse_idle.webp",
+      "frameWidth": 300,
+      "frameHeight": 264,
+      "frames": 4,
+      "pack": "w08",
+      "fps": 6,
+      "loop": true
+    },
+    "seahorse_shelter": {
+      "file": "assets/characters/enemies/seahorse_shelter.webp",
+      "frameWidth": 300,
+      "frameHeight": 264,
+      "frames": 4,
+      "pack": "w08",
+      "fps": 8,
+      "loop": false
+    },
+    "seahorse_hop": {
+      "file": "assets/characters/enemies/seahorse_hop.webp",
+      "frameWidth": 300,
+      "frameHeight": 264,
+      "frames": 6,
+      "pack": "w08",
+      "fps": 10,
+      "loop": false
+    },
+    "pelican_idle": {
+      "file": "assets/characters/enemies/pelican_idle.webp",
+      "frameWidth": 330,
+      "frameHeight": 285,
+      "frames": 4,
+      "pack": "w08",
+      "fps": 6,
+      "loop": true
+    },
+    "pelican_shelter": {
+      "file": "assets/characters/enemies/pelican_shelter.webp",
+      "frameWidth": 330,
+      "frameHeight": 285,
+      "frames": 4,
+      "pack": "w08",
+      "fps": 8,
+      "loop": false
+    },
+    "pelican_fly": {
+      "file": "assets/characters/enemies/pelican_fly.webp",
+      "frameWidth": 345,
+      "frameHeight": 285,
+      "frames": 6,
+      "pack": "w08",
+      "fps": 10,
+      "loop": true
+    },
+    "bellows_idle": {
+      "file": "assets/characters/enemies/bellows_idle.webp",
+      "frameWidth": 390,
+      "frameHeight": 225,
+      "frames": 4,
+      "pack": "w09",
+      "fps": 6,
+      "loop": true
+    },
+    "bellows_shelter": {
+      "file": "assets/characters/enemies/bellows_shelter.webp",
+      "frameWidth": 390,
+      "frameHeight": 225,
+      "frames": 4,
+      "pack": "w09",
+      "fps": 8,
+      "loop": false
+    },
+    "bellows_move": {
+      "file": "assets/characters/enemies/bellows_move.webp",
+      "frameWidth": 390,
+      "frameHeight": 225,
+      "frames": 6,
+      "pack": "w09",
+      "fps": 10,
+      "loop": true
+    },
+    "inkpot_idle": {
+      "file": "assets/characters/enemies/inkpot_idle.webp",
+      "frameWidth": 390,
+      "frameHeight": 225,
+      "frames": 4,
+      "pack": "b01",
+      "fps": 6,
+      "loop": true
+    },
+    "inkpot_shelter": {
+      "file": "assets/characters/enemies/inkpot_shelter.webp",
+      "frameWidth": 390,
+      "frameHeight": 225,
+      "frames": 4,
+      "pack": "b01",
+      "fps": 8,
+      "loop": false
+    },
+    "inkpot_move": {
+      "file": "assets/characters/enemies/inkpot_move.webp",
+      "frameWidth": 390,
+      "frameHeight": 225,
+      "frames": 6,
+      "pack": "b01",
+      "fps": 10,
+      "loop": true
+    },
+    "popcorn_idle": {
+      "file": "assets/characters/enemies/popcorn_idle.webp",
+      "frameWidth": 300,
+      "frameHeight": 264,
+      "frames": 4,
+      "pack": "b02",
+      "fps": 6,
+      "loop": true
+    },
+    "popcorn_shelter": {
+      "file": "assets/characters/enemies/popcorn_shelter.webp",
+      "frameWidth": 300,
+      "frameHeight": 264,
+      "frames": 4,
+      "pack": "b02",
+      "fps": 8,
+      "loop": false
+    },
+    "popcorn_hop": {
+      "file": "assets/characters/enemies/popcorn_hop.webp",
+      "frameWidth": 300,
+      "frameHeight": 264,
+      "frames": 6,
+      "pack": "b02",
+      "fps": 10,
+      "loop": false
+    },
+    "robot_idle": {
+      "file": "assets/characters/enemies/robot_idle.webp",
+      "frameWidth": 390,
+      "frameHeight": 225,
+      "frames": 4,
+      "pack": "b03",
+      "fps": 6,
+      "loop": true
+    },
+    "robot_shelter": {
+      "file": "assets/characters/enemies/robot_shelter.webp",
+      "frameWidth": 390,
+      "frameHeight": 225,
+      "frames": 4,
+      "pack": "b03",
+      "fps": 8,
+      "loop": false
+    },
+    "robot_move": {
+      "file": "assets/characters/enemies/robot_move.webp",
+      "frameWidth": 390,
+      "frameHeight": 225,
+      "frames": 6,
+      "pack": "b03",
+      "fps": 10,
+      "loop": true
+    },
+    "watch_idle": {
+      "file": "assets/characters/enemies/watch_idle.webp",
+      "frameWidth": 390,
+      "frameHeight": 225,
+      "frames": 4,
+      "pack": "b04",
+      "fps": 6,
+      "loop": true
+    },
+    "watch_shelter": {
+      "file": "assets/characters/enemies/watch_shelter.webp",
+      "frameWidth": 390,
+      "frameHeight": 225,
+      "frames": 4,
+      "pack": "b04",
+      "fps": 8,
+      "loop": false
+    },
+    "watch_move": {
+      "file": "assets/characters/enemies/watch_move.webp",
+      "frameWidth": 390,
+      "frameHeight": 225,
+      "frames": 6,
+      "pack": "b04",
+      "fps": 10,
+      "loop": true
+    },
+    "pebble_idle": {
+      "file": "assets/characters/enemies/pebble_idle.webp",
+      "frameWidth": 300,
+      "frameHeight": 264,
+      "frames": 4,
+      "pack": "b05",
+      "fps": 6,
+      "loop": true
+    },
+    "pebble_shelter": {
+      "file": "assets/characters/enemies/pebble_shelter.webp",
+      "frameWidth": 300,
+      "frameHeight": 264,
+      "frames": 4,
+      "pack": "b05",
+      "fps": 8,
+      "loop": false
+    },
+    "pebble_hop": {
+      "file": "assets/characters/enemies/pebble_hop.webp",
+      "frameWidth": 300,
+      "frameHeight": 264,
+      "frames": 6,
+      "pack": "b05",
+      "fps": 10,
+      "loop": false
+    },
+    "basket_idle": {
+      "file": "assets/characters/enemies/basket_idle.webp",
+      "frameWidth": 390,
+      "frameHeight": 225,
+      "frames": 4,
+      "pack": "b06",
+      "fps": 6,
+      "loop": true
+    },
+    "basket_shelter": {
+      "file": "assets/characters/enemies/basket_shelter.webp",
+      "frameWidth": 390,
+      "frameHeight": 225,
+      "frames": 4,
+      "pack": "b06",
+      "fps": 8,
+      "loop": false
+    },
+    "basket_move": {
+      "file": "assets/characters/enemies/basket_move.webp",
+      "frameWidth": 390,
+      "frameHeight": 225,
+      "frames": 6,
+      "pack": "b06",
+      "fps": 10,
+      "loop": true
+    },
+    "acorn_idle": {
+      "file": "assets/characters/enemies/acorn_idle.webp",
+      "frameWidth": 390,
+      "frameHeight": 225,
+      "frames": 4,
+      "pack": "b07",
+      "fps": 6,
+      "loop": true
+    },
+    "acorn_shelter": {
+      "file": "assets/characters/enemies/acorn_shelter.webp",
+      "frameWidth": 390,
+      "frameHeight": 225,
+      "frames": 4,
+      "pack": "b07",
+      "fps": 8,
+      "loop": false
+    },
+    "acorn_move": {
+      "file": "assets/characters/enemies/acorn_move.webp",
+      "frameWidth": 390,
+      "frameHeight": 225,
+      "frames": 6,
+      "pack": "b07",
+      "fps": 10,
+      "loop": true
+    },
+    "spyglass_idle": {
+      "file": "assets/characters/enemies/spyglass_idle.webp",
+      "frameWidth": 390,
+      "frameHeight": 225,
+      "frames": 4,
+      "pack": "b08",
+      "fps": 6,
+      "loop": true
+    },
+    "spyglass_shelter": {
+      "file": "assets/characters/enemies/spyglass_shelter.webp",
+      "frameWidth": 390,
+      "frameHeight": 225,
+      "frames": 4,
+      "pack": "b08",
+      "fps": 8,
+      "loop": false
+    },
+    "spyglass_move": {
+      "file": "assets/characters/enemies/spyglass_move.webp",
+      "frameWidth": 390,
+      "frameHeight": 225,
+      "frames": 6,
+      "pack": "b08",
+      "fps": 10,
+      "loop": true
+    },
+    "shadowfox_idle": {
+      "file": "assets/characters/enemies/shadowfox_idle.webp",
+      "frameWidth": 390,
+      "frameHeight": 285,
+      "frames": 4,
+      "pack": "b09",
+      "fps": 6,
+      "loop": true
+    },
+    "shadowfox_shelter": {
+      "file": "assets/characters/enemies/shadowfox_shelter.webp",
+      "frameWidth": 390,
+      "frameHeight": 285,
+      "frames": 4,
+      "pack": "b09",
+      "fps": 8,
+      "loop": false
+    },
+    "shadowfox_move": {
+      "file": "assets/characters/enemies/shadowfox_move.webp",
+      "frameWidth": 390,
+      "frameHeight": 285,
+      "frames": 6,
+      "pack": "b09",
+      "fps": 10,
+      "loop": true
+    },
+    "candle_idle": {
+      "file": "assets/characters/enemies/candle_idle.webp",
+      "frameWidth": 390,
+      "frameHeight": 225,
+      "frames": 4,
+      "pack": "w10",
+      "fps": 6,
+      "loop": true
+    },
+    "candle_shelter": {
+      "file": "assets/characters/enemies/candle_shelter.webp",
+      "frameWidth": 390,
+      "frameHeight": 225,
+      "frames": 4,
+      "pack": "w10",
+      "fps": 8,
+      "loop": false
+    },
+    "candle_move": {
+      "file": "assets/characters/enemies/candle_move.webp",
+      "frameWidth": 390,
+      "frameHeight": 225,
+      "frames": 6,
+      "pack": "w10",
+      "fps": 10,
+      "loop": true
+    },
+    "handbell_idle": {
+      "file": "assets/characters/enemies/handbell_idle.webp",
+      "frameWidth": 300,
+      "frameHeight": 264,
+      "frames": 4,
+      "pack": "w10",
+      "fps": 6,
+      "loop": true
+    },
+    "handbell_shelter": {
+      "file": "assets/characters/enemies/handbell_shelter.webp",
+      "frameWidth": 300,
+      "frameHeight": 264,
+      "frames": 4,
+      "pack": "w10",
+      "fps": 8,
+      "loop": false
+    },
+    "handbell_hop": {
+      "file": "assets/characters/enemies/handbell_hop.webp",
+      "frameWidth": 300,
+      "frameHeight": 264,
+      "frames": 6,
+      "pack": "w10",
+      "fps": 10,
+      "loop": false
     }
   },
   "images": {

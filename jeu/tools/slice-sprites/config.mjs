@@ -3,6 +3,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { BONUS_SHEETS, BONUS_IMAGES } from './config-bonus.mjs';
 import { BONUS_FOE_SHEETS } from './config-bonus-foes.mjs';
+import { SPECIES_SHEETS } from './config-especes.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 export const REF_DIR = path.resolve(here, '../../../references');
@@ -1767,6 +1768,8 @@ IMAGES.push(
 // Carte bonus (0.91.0, prompts-bonus.md, guide § 12.64) : décors des dix thèmes dans `config-bonus.mjs`, ennemis dans
 // `config-bonus-foes.mjs` (planches de references/08-bonus/, lot `bNN` de chaque niveau).
 SHEETS.push(...BONUS_SHEETS, ...BONUS_FOE_SHEETS);
+// Nouvelles espèces d'ennemis (0.97.0, prompts-especes.md, guide § 12.71) : `config-especes.mjs`.
+SHEETS.push(...SPECIES_SHEETS);
 IMAGES.push(...BONUS_IMAGES);
 
 // Cœur caché (0.92.0, choisi par le joueur le 15 décembre 2026) : le cœur rouge cerclé d'or d'OBJ06, sans ailes (la

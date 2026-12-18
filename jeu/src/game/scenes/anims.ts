@@ -3,7 +3,9 @@ import { BONUS_FOES, type BonusFoe } from '../level/bonus';
 
 const range = (a: number, b: number) => Array.from({ length: b - a + 1 }, (_, i) => a + i);
 
-type Anim = [string, string, number[], number, boolean];
+/** Une image : son numéro dans la planche de l'animation, ou [autre planche, numéro]. */
+type Frame = number | [string, number];
+type Anim = [string, string, Frame[], number, boolean];
 
 /**
  * Carte bonus : ennemis des thèmes (EN62 à EN79, `tools/slice-sprites/config-bonus-foes.mjs`). Planche A : attente et
@@ -19,6 +21,66 @@ const BONUS_LOOK_ANIMS: Anim[] = (Object.keys(BONUS_FOES) as BonusFoe[]).flatMap
       : move === 'fly' ? [[look + '_fly', look + '_move', range(0, 5), 10, true] as Anim] : []),
   ];
 });
+
+/**
+ * Nouvelles espèces des mondes (0.97.0, `level/looks.ts`, planches : `config-especes.mjs`) : chacune joue les animations
+ * que le comportement de son hôte demande, sous son propre nom (`fk` de `LevelScene`).
+ */
+const lookBase = (look: string): Anim[] => [
+  [look + '_idle', look + '_idle', range(0, 3), 6, true],
+  [look + '_shelter', look + '_shelter', range(0, 3), 8, false],
+];
+/** Marcheur (hôte : scarabée de cuivre et ses espèces). */
+const walker = (look: string): Anim[] => [...lookBase(look), [look + '_walk', look + '_move', range(0, 5), 9, true]];
+/** Fonceur (hôte : hérisson et ses espèces) : `warn` dure l'avertissement (0,6 s), `charge` la course, `stop` l'arrêt. */
+const rusher = (look: string, warn: number[], charge: number[], stop: number[]): Anim[] => [
+  ...lookBase(look),
+  [look + '_warn', look + '_move', warn, warn.length / 0.6, false],
+  [look + '_charge', look + '_move', charge, 10, true],
+  [look + '_stop', look + '_move', stop, 4, false],
+];
+const WORLD_LOOK_ANIMS: Anim[] = [
+  // Papillon crépusculaire (hôte : corbeau) : il vole sur place au-dessus de sa souche (son attente est son vol) ; ses
+  // ailes se dressent et frémissent (avertissement), il pique, remonte, puis reprend son vol. Apaisé, il se pose.
+  ['duskfly_idle', 'duskfly_fly', range(0, 5), 10, true],
+  ['duskfly_shelter', 'duskfly_shelter', [0, 1, 2], 4, false],
+  ['duskfly_fly', 'duskfly_act', [0, ['duskfly_fly', 0]], 12, true],
+  ['duskfly_dive', 'duskfly_act', [1], 1, false],
+  ['duskfly_rise', 'duskfly_fly', [['duskfly_act', 2], ['duskfly_act', 2], 0, 1, 2, 3, 4, 5], 12, true],
+  // Pomme de pin roulante (hôte : roncebulle) : elle roule (sa boule tourne à l'affichage), se dresse et se ramasse.
+  ...lookBase('pinecone'),
+  ['pinecone_warn', 'pinecone_move', [0, 0, 0, 1], 4 / 0.6, false],
+  ...rusher('boarlet', [1, 2, 2], [3, 4], [5, 0]),
+  // Sauterelle de cristal, hippocampe sauteur (hôte : éclatillon, crevette) : le bond se pose image par image.
+  ...lookBase('hopper'),
+  ...lookBase('seahorse'),
+  ...lookBase('handbell'),
+  // Ver luisant des galeries (hôte : limace-cristal) : il rampe en arpentant, se ramasse en arrière, se détend d'un coup.
+  ...lookBase('glowworm'),
+  ['glowworm_crawl', 'glowworm_move', [0, 1, 2, 4, 5], 8, true],
+  ['glowworm_warn', 'glowworm_move', [2, 3, 3], 3 / 0.6, false],
+  ['glowworm_lunge', 'glowworm_move', [4, 5], 8, false],
+  ...walker('rooster'),
+  ...walker('newt'),
+  ...walker('yeti'),
+  ...walker('bellows'),
+  // Bougie vagabonde (hôte : lanterne errante) : elle avance en se dandinant, penchée en avant puis en arrière.
+  ...lookBase('candle'),
+  ['candle_walk', 'candle_move', [0, 1, 2, 1, 3, 4, 5, 4], 9, true],
+  ...rusher('rhino', [1, 2, 2], [3, 4], [5, 0]),
+  ...rusher('fennec', [1, 2, 2], [3, 4], [5, 0]),
+  // Ourson des glaces (hôte : pingouin-luge) : il se trémousse, s'élance, puis glisse à plat ventre.
+  ...rusher('cub', [0, 1, 0, 2], [4, 5], [3, 1, 0]),
+  // Aigrette de pissenlit (hôte : méduse de nuage) : avertissement et bas de la chute posés image par image.
+  ...lookBase('dandelion'),
+  ['dandelion_drop', 'dandelion_hang', [2, 3], 6, false],
+  ['dandelion_climb', 'dandelion_hang', [4, 5, 0], 3.2, false],
+  // Pélican de nacre (hôte : mouette de corail).
+  ...lookBase('pelican'),
+  ['pelican_fly', 'pelican_fly', [0, 1, 2, 1], 8, true],
+  ['pelican_dive', 'pelican_fly', [3, 4, 5], 9, false],
+  ['pelican_rise', 'pelican_fly', [2, 1, 0, 1], 8, true],
+];
 
 /**
  * Carte bonus : mécanismes et décors animés des thèmes (`config-bonus.mjs`, `MECH`). Montures : pages qui ondulent,
@@ -38,6 +100,7 @@ const BONUS_MECH_ANIMS: Anim[] = [
 /** [clé, planche, images, images par seconde, en boucle]. Les poses pilotées par la physique sont choisies image par image. */
 const ANIMS: Anim[] = [
   ...BONUS_LOOK_ANIMS,
+  ...WORLD_LOOK_ANIMS,
   ...BONUS_MECH_ANIMS,
   ['panda_idle', 'panda_idle', range(0, 5), 6, true],
   ['panda_walk', 'panda_walk', range(0, 7), 10, true],
@@ -560,7 +623,7 @@ const ANIMS: Anim[] = [
 /** Crée les animations dont la planche est chargée. Rappelée après le chargement d'un lot (gardien). */
 export function ensureAnims(scene: Phaser.Scene) {
   for (const [key, sheet, frames, fps, loop] of ANIMS) {
-    if (scene.anims.exists(key) || !scene.textures.exists(sheet)) continue;
-    scene.anims.create({ key, frames: frames.map(frame => ({ key: sheet, frame })), frameRate: fps, repeat: loop ? -1 : 0 });
+    if (scene.anims.exists(key) || !scene.textures.exists(sheet) || frames.some(f => typeof f !== 'number' && !scene.textures.exists(f[0]))) continue;
+    scene.anims.create({ key, frames: frames.map(f => (typeof f === 'number' ? { key: sheet, frame: f } : { key: f[0], frame: f[1] })), frameRate: fps, repeat: loop ? -1 : 0 });
   }
 }

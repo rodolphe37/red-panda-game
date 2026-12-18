@@ -54,6 +54,7 @@ let failures = 0;
 try {
   const { LEVELS, TRAINING, BONUS_LEVELS, BONUS_WORLD } = await vite.ssrLoadModule('/src/game/level/index.ts');
   const { BONUS_FOES } = await vite.ssrLoadModule('/src/game/level/bonus.ts');
+  const { WORLD_LOOKS } = await vite.ssrLoadModule('/src/game/level/looks.ts');
   const { TILE, DOOR } = await vite.ssrLoadModule('/src/game/level/types.ts');
   const { houseHides, HOUSE_FREE } = await vite.ssrLoadModule('/src/game/level/houses.ts');
   const { decorClashes } = await vite.ssrLoadModule('/src/game/level/decorClear.ts');
@@ -106,6 +107,8 @@ try {
   const placed = new Map(POWERS.map(p => [p.id, []]));
   /** Parcours relevés : niveau → suites d'épreuves contiguës (coupées par les parties faites main). */
   const routes = new Map();
+  /** Nouvelles espèces (0.97.0) : allure → premier niveau où elle paraît, et nombre d'exemplaires dans le jeu. */
+  const lookFirst = new Map(), lookCount = new Map();
   for (const info of [...LEVELS, TRAINING, ...BONUS_LEVELS]) {
     const problems = [];
     let lv;
@@ -175,6 +178,27 @@ try {
           problems.push(`${e.type} ${e.id} (colonne ${(e.x / TILE).toFixed(1)}) à ${(Math.abs(e.x - t.x) / TILE).toFixed(1)} cases de ${t.type} ${t.id} qu'il commande (${LINK_REACH} au plus)`);
         }
       }
+      // Allures (`look`) : une espèce connue, dont les images sont chargées par le niveau ; une nouvelle espèce d'un monde
+      // (`level/looks.ts`) est posée sur son hôte, dans son monde (ou dans le voyage de Nima, qui les traverse tous), et
+      // n'y prend pas toute la place de son hôte, qui reste l'ennemi le plus présent des deux à un exemplaire près.
+      for (const e of lv.entities.filter(e => e.look)) {
+        const w = WORLD_LOOKS[e.look];
+        if (!w && !BONUS_FOES[e.look]) { problems.push(`${e.type} ${e.id} : allure ${e.look} inconnue`); continue; }
+        if (!lookFirst.has(e.look)) lookFirst.set(e.look, info.id);
+        lookCount.set(e.look, (lookCount.get(e.look) ?? 0) + 1);
+        for (const part of ['idle', 'shelter']) {
+          const sp = images.sprites?.[`${e.look}_${part}`];
+          if (!sp) problems.push(`${e.type} ${e.id} : image ${e.look}_${part} absente des images`);
+          else if (sp.pack && !(info.packs ?? []).includes(sp.pack)) problems.push(`${e.type} ${e.id} : image ${e.look}_${part} du lot ${sp.pack}, que le niveau ne charge pas`);
+        }
+        if (!w) continue;
+        if (e.type !== w.host) problems.push(`${e.type} ${e.id} : allure ${e.look} posée sur ${e.type}, son hôte est ${w.host}`);
+        if (info.world !== BONUS_WORLD && info.world !== w.world) problems.push(`${e.type} ${e.id} : allure ${e.look} du monde ${w.world} dans le monde ${info.world}`);
+      }
+      for (const [look, w] of Object.entries(WORLD_LOOKS)) {
+        const dressed = lv.entities.filter(e => e.look === look).length, plain = lv.entities.filter(e => e.type === w.host && !e.look).length;
+        if (dressed > plain + 1) problems.push(`${look} : ${dressed} exemplaires pour ${plain} ${w.host}, plus d'un sur deux`);
+      }
       if (info.world === BONUS_WORLD) {
         // Carte bonus (0.91.0) : trois étages, un parcours du robot par étage, des images qui existent, des ennemis
         // rhabillés aux couleurs du thème.
@@ -184,7 +208,6 @@ try {
           if (e.sheet && !known.has(e.sheet)) problems.push(`${e.type} ${e.id} : image ${e.sheet} absente des images`);
           const pack = e.sheet && (images.sprites?.[e.sheet] ?? images.images?.[e.sheet])?.pack;
           if (pack && !(info.packs ?? []).includes(pack)) problems.push(`${e.type} ${e.id} : image ${e.sheet} du lot ${pack}, que le niveau ne charge pas`);
-          if (e.look && !BONUS_FOES[e.look]) problems.push(`${e.type} ${e.id} : habit ${e.look} inconnu`);
           const frames = e.sheet && images.sprites?.[e.sheet]?.frames;
           if (frames && (e.frame ?? 0) >= frames) problems.push(`${e.type} ${e.id} : dessin ${e.frame} de ${e.sheet}, qui n'en a que ${frames}`);
         }
@@ -307,6 +330,47 @@ try {
     } else {
       console.log(`✓ ${info.id} ${info.name}`);
     }
+  }
+  // Nouvelles espèces (0.97.0) : chacune est en jeu, et paraît d'abord au niveau que dit le carnet (celui qui suit le
+  // niveau où son hôte est présenté).
+  {
+    const bestiary = readFileSync('src/game/bestiary.ts', 'utf8');
+    const said = id => new RegExp(`\\{ id: '${id}', [^\\n]*level: '([^']+)'`).exec(bestiary)?.[1];
+    for (const [look, w] of Object.entries(WORLD_LOOKS)) {
+      const want = `w${String(w.world).padStart(2, '0')}-${String(w.from).padStart(2, '0')}`, first = lookFirst.get(look);
+      if (first !== want) { failures++; console.error(`✗ ${look} (${w.name}) : paraît d'abord en ${first ?? 'aucun niveau'}, attendu en ${want}`); }
+      if (said(look) !== want) { failures++; console.error(`✗ ${look} (${w.name}) : le carnet dit ${said(look) ?? 'rien'}, attendu ${want}`); }
+    }
+    for (const look of Object.keys(BONUS_FOES)) {
+      const first = lookFirst.get(look);
+      if (!first) { failures++; console.error(`✗ ${look} (${BONUS_FOES[look].name}) : dans aucun niveau`); }
+      else if (said(look) !== first) { failures++; console.error(`✗ ${look} (${BONUS_FOES[look].name}) : le carnet dit ${said(look) ?? 'rien'}, il paraît d'abord en ${first}`); }
+    }
+    // Chaque allure a les planches et les animations que le comportement de son hôte joue (`LevelScene`, `fk`), et
+    // aucune animation ne demande une image que sa planche n'a pas.
+    const { ensureAnims } = await vite.ssrLoadModule('/src/game/scenes/anims.ts');
+    const anims = new Map();
+    ensureAnims({ textures: { exists: k => !!images.sprites?.[k] }, anims: { exists: k => anims.has(k), create: a => anims.set(a.key, a.frames) } });
+    for (const [key, frames] of anims) for (const f of frames) {
+      if (f.frame >= images.sprites[f.key].frames) { failures++; console.error(`✗ animation ${key} : image ${f.frame} de ${f.key}, qui n'en a que ${images.sprites[f.key].frames}`); }
+    }
+    const NEEDS = {
+      beetle: [['move'], ['walk', 'idle', 'shelter']], eclatillon: [['idle', 'hop'], ['idle', 'shelter']], paperbird: [['move'], ['fly', 'idle', 'shelter']],
+      hog: [['idle'], ['idle', 'warn', 'charge', 'stop', 'shelter']], crow: [['idle'], ['idle', 'fly', 'dive', 'rise', 'shelter']],
+      spider: [['idle', 'hang'], ['idle', 'drop', 'climb', 'shelter']], slug: [['move'], ['crawl', 'warn', 'lunge', 'idle', 'shelter']],
+      roncebulle: [['move'], ['warn', 'shelter']],
+    };
+    const KIND = { reed: 'beetle', pup: 'beetle', ant: 'beetle', lantern: 'beetle', shrimp: 'eclatillon', statue: 'eclatillon', sheep: 'hog', scorpion: 'hog', penguin: 'hog', gull: 'crow', medusa: 'spider' };
+    const BEH = { walk: 'beetle', hop: 'eclatillon', fly: 'paperbird' };
+    const looks = [...Object.entries(WORLD_LOOKS).map(([k, w]) => [k, KIND[w.host] ?? w.host]), ...Object.entries(BONUS_FOES).map(([k, b]) => [k, BEH[b.behaviour]])];
+    for (const [look, kind] of looks) {
+      const [sheets, keys] = NEEDS[kind] ?? [[], []];
+      if (!NEEDS[kind]) { failures++; console.error(`✗ ${look} : hôte ${kind} sans liste d'animations dans ce contrôle`); }
+      for (const s of sheets) if (!images.sprites?.[`${look}_${s}`]) { failures++; console.error(`✗ ${look} : planche ${look}_${s} absente`); }
+      for (const k of keys) if (!anims.has(`${look}_${k}`)) { failures++; console.error(`✗ ${look} : animation ${look}_${k} absente`); }
+    }
+    console.log(`Allures : ${looks.length} espèces, ${anims.size} animations lues.`);
+    console.log(`Nouvelles espèces : ${Object.keys(WORLD_LOOKS).map(k => `${k} ${lookCount.get(k) ?? 0}`).join(', ')}`);
   }
   // D'un niveau à l'autre : jamais le même parcours, ni la même suite de RUN épreuves.
   {
