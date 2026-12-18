@@ -573,6 +573,20 @@ précise ; sans tag, la dernière version de `main`.
   Chaque étape a sa part égale de la barre, qui suit le vrai chargement sans aller plus vite qu'elle ne remplirait en
   2,6 s (carte) ou 2,4 s (niveau, `ENTRY_MIN`) ; le texte sous la barre dit l'étape. « Recommencer » et le dernier lotus
   perdu repartent sans écran. `scripts/check-screens.mjs` contrôle les deux écrans à chaque taille.
+- **Sélecteur de monde** (0.94.0, `ui/WorldPicker.tsx`) : la plaque du titre de la carte est un bouton (pastille de bois
+  « Monde N » et chevron) qui ouvre une fenêtre d'une vignette par carte : les dix mondes, et la carte bonus une fois
+  les 200 niveaux finis. Un appui mène droit à la carte choisie, sans ouvrir celles d'entre deux (avec les seules
+  flèches, aller du monde 10 au monde 1 passait par huit écrans de chargement). Chaque vignette montre les niveaux finis
+  (« 14/20 ») ou un cadenas ; le panda est posé sur celle du monde où l'on est. Les vignettes viennent d'une seule image
+  (`shared/ui/map_thumbs.webp`, faite par `node scripts/make-map-thumbs.mjs`, à relancer si une carte change).
+- **Aucun contour de sélection** (0.94.0, demande du joueur, dans tout le jeu) : ni trait, ni anneau, ni halo autour de
+  ce qui est choisi. Au doigt et à la souris, rien ne change ; au clavier et à la manette, ce qui est choisi grandit
+  (règles en tête de `index.css`, près de `:focus-visible`) : les boutons en bois gagnent 8 px en hauteur et en largeur
+  sans rien déplacer autour (`--grow`), les autres commandes sont agrandies de 7 à 25 % (`scale`). `scripts/check-css.mjs`
+  refuse tout `outline` et tout halo dans une règle de sélection.
+- **Ouverture de la carte** (0.94.0) : sur le niveau ouvert le plus avancé, carte bonus comprise (`furthestLevelId`
+  dans `game/save.ts`) ; jusqu'à la 0.93.3, elle s'ouvrait sur le dernier niveau du monde 10 même au milieu de la carte
+  bonus. `scripts/check-screens.mjs` contrôle les deux.
 - **Mise à jour automatique** (`game/appUpdate.ts`, `ui/UpdateBanner.tsx`), comme Gemmora Blast : bandeau « Nouvelle
   version trouvée », puis « installée, redémarrage… » ; jamais en plein niveau (elle attend le retour sur la carte).
   En développement : `?maj=installing`, `?maj=ready`, `?derniere=9.9.9`.

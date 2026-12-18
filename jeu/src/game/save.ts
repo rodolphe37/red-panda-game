@@ -179,9 +179,13 @@ export function markTrained() {
   write();
 }
 
-/** Le niveau sur lequel la carte s'ouvre : le plus avancé des niveaux ouverts. */
+/**
+ * Le niveau sur lequel la carte s'ouvre : le plus avancé des niveaux ouverts. Les 200 niveaux finis, c'est sur la carte
+ * bonus qu'il se trouve (0.94.0 : la carte s'ouvrait toujours sur le dernier niveau du monde 10, même au milieu de la
+ * carte bonus).
+ */
 export function furthestLevelId(): string {
-  return ([...LEVELS].reverse().find(l => isUnlocked(l.id)) ?? LEVELS[0]).id;
+  return ([...LEVELS, ...BONUS_LEVELS].reverse().find(l => isUnlocked(l.id)) ?? LEVELS[0]).id;
 }
 
 export function introSeen(): boolean { return save.intro === true; }

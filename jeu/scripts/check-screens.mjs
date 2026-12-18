@@ -252,6 +252,18 @@ async function runScreens(size, context) {
     await page.waitForFunction(() => !document.querySelector('.map-loading'), null, { timeout: 60_000 });
     await check(page, size, 'carte');
 
+    // Sélecteur de monde (0.94.0) : la plaque du titre l'ouvre, ses dix vignettes (la carte bonus n'y vient qu'une fois le
+    // jeu fini) tiennent dans la fenêtre, sa croix le ferme.
+    await page.locator('.map-title-btn').click();
+    await page.waitForSelector('.overlay.worlds');
+    await settle(page);
+    const tiles = await page.locator('.world-tile').count();
+    if (tiles !== 10) failures.push({ where: `${size.name} · sélecteur de monde`, problems: [`${tiles} vignettes au lieu de 10`] });
+    await check(page, size, 'sélecteur de monde');
+    await page.locator('.worlds .card-close').click();
+    await settle(page);
+    if (await page.locator('.overlay.worlds').count()) failures.push({ where: `${size.name} · sélecteur de monde`, problems: ['la croix ne le ferme pas'] });
+
     await click(page, 'Réglages');
     for (const tab of ['Son', 'Jeu', 'Aventure', 'Sauvegarde', 'À propos']) {
       await page.getByRole('tab', { name: tab }).click();
@@ -480,6 +492,43 @@ async function runScreens(size, context) {
       if (problems.length) failures.push({ where: `carte bonus · ${id}`, problems });
       await page.close();
     }
+  }
+
+  // Jeu fini, carte bonus entamée (0.94.0) : la carte s'ouvre sur le niveau bonus en cours, plus sur le dernier niveau du
+  // monde 10 ; et le sélecteur mène droit de la carte bonus au monde 1, sans ouvrir une seule carte entre les deux.
+  // Une seule taille suffit.
+  if (size === SIZES[0]) {
+    const done = { done: true, fragments: [false, false, false], noHurt: false, bestTime: 60, bestFireflies: 0 };
+    const levels = { 'bonus-01': done };
+    for (let w = 1; w <= 10; w++) for (let n = 1; n <= 20; n++) levels[`w${String(w).padStart(2, '0')}-${String(n).padStart(2, '0')}`] = done;
+    const { page, errors } = await open(context, { save: { levels, intro: true, trained: true, bonusOpen: true } });
+    const problems = [];
+    await click(page, 'Jouer');
+    await page.waitForSelector('.map');
+    await page.waitForFunction(() => !document.querySelector('.map-loading'), null, { timeout: 60_000 });
+    const opened = await page.evaluate(() => `${document.querySelector('.map-title b')?.textContent} · ${document.querySelector('.map-card small')?.textContent}`);
+    if (opened !== 'Les mondes bonus · Niveau bonus 2') problems.push(`la carte s'ouvre sur « ${opened} » au lieu de « Les mondes bonus · Niveau bonus 2 »`);
+    // Toutes les cartes affichées à partir d'ici, dans l'ordre.
+    await page.evaluate(() => {
+      const name = () => document.querySelector('.map-title b')?.textContent;
+      window.__maps = [name()];
+      new MutationObserver(() => { if (window.__maps.at(-1) !== name()) window.__maps.push(name()); })
+        .observe(document.querySelector('.map'), { subtree: true, childList: true, characterData: true });
+    });
+    await page.locator('.map-title-btn').click();
+    await page.waitForSelector('.overlay.worlds');
+    await settle(page);
+    const all = await page.locator('.world-tile').count();
+    if (all !== 11) problems.push(`jeu fini : ${all} vignettes au lieu de 11 (dix mondes et la carte bonus)`);
+    problems.push(...await check(page, size, 'sélecteur de monde, jeu fini'));
+    await page.locator('.world-tile').first().click();
+    await page.waitForFunction(() => !document.querySelector('.overlay.worlds') && !document.querySelector('.map-loading'), null, { timeout: 60_000 });
+    await settle(page);
+    const maps = (await page.evaluate(() => window.__maps)).join(' → ');
+    if (maps !== 'Les mondes bonus → Forêt des lucioles') problems.push(`cartes ouvertes : ${maps} (attendu : Les mondes bonus → Forêt des lucioles)`);
+    problems.push(...await check(page, size, 'monde 1 ouvert par le sélecteur'), ...errors.map(e => `erreur JavaScript : ${e}`));
+    if (problems.length) failures.push({ where: 'carte bonus en cours et sélecteur de monde', problems });
+    await page.close();
   }
 
   // L'entraînement : la main qui montre le bouton.

@@ -1,7 +1,7 @@
 import * as Phaser from 'phaser';
 import type { Manifest } from '../assets';
 import { TRAINING_ID, LEVELS, isBonus } from '../level';
-import { isUnlocked } from '../save';
+import { furthestLevelId } from '../save';
 import { commands, hud } from '../store';
 import { ensureAnims } from './anims';
 
@@ -51,9 +51,8 @@ export class BootScene extends Phaser.Scene {
       v.refresh();
     }
 
-    // L'accueil d'abord ; la carte s'ouvrira sur le niveau le plus avancé.
-    const last = [...LEVELS].reverse().find(l => isUnlocked(l.id)) ?? LEVELS[0];
-    hud.set({ loading: 1, ready: true, screen: 'home', levelId: last.id });
+    // L'accueil d'abord ; la carte s'ouvrira sur le niveau le plus avancé (carte bonus comprise).
+    hud.set({ loading: 1, ready: true, screen: 'home', levelId: furthestLevelId() });
 
     // En développement : « ?niveau=w01-02 » ouvre directement un niveau.
     if (import.meta.env.DEV) {

@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { fullscreenForPlay } from '../game/fullscreen';
 import { BONUS_LEVELS, BONUS_WORLD, CHAPTERS, LEVELS, WORLDS, levelNumber } from '../game/level';
 import { isUnlocked, levelSave } from '../game/save';
@@ -10,6 +10,7 @@ import { mapFirstOpen, markMapOpened } from '../game/save';
 import { loadManifest } from '../game/assets';
 import { worldMusicUrls } from '../game/audio';
 import { MAP_BLUR } from './mapBlur';
+import { MAP_THUMBS, WorldPicker, type WorldTile } from './WorldPicker';
 
 const base = import.meta.env.BASE_URL;
 
@@ -82,6 +83,9 @@ export function MapScreen() {
   const [peek, setPeek] = useState<number | null>(null);
   /** Chapitre regardé sans y avoir de niveau ouvert (même règle). */
   const [peekChapter, setPeekChapter] = useState<number | null>(null);
+  /** Sélecteur de monde ouvert (plaque du titre) ; `keys` : ouvert au clavier ou à la manette. */
+  const [picker, setPicker] = useState<{ keys: boolean } | null>(null);
+  const titleBtn = useRef<HTMLButtonElement>(null);
   const open = MAP_LEVELS.filter(l => isUnlocked(l.id));
   const info = MAP_LEVELS.find(l => l.id === selected) ?? LEVELS[0];
   const save = levelSave(info.id);
@@ -101,6 +105,26 @@ export function MapScreen() {
     const first = entry(MAP_LEVELS.filter(l => l.world === n));
     if (first) choose(first.id); else { setPeek(n); setPeekChapter(null); }
   };
+  // Sélecteur de monde : une vignette par carte, avec ses niveaux finis ; une carte sans niveau ouvert se regarde
+  // seulement. La carte bonus n'y vient qu'une fois ouverte (les 200 niveaux finis).
+  const tiles: WorldTile[] = MAPS.filter(w => w.n !== BONUS_WORLD || BONUS_LEVELS.some(l => isUnlocked(l.id))).map(w => {
+    const pool = MAP_LEVELS.filter(l => l.world === w.n);
+    return {
+      n: w.n, badge: w.n === BONUS_WORLD ? 'Bonus' : String(w.n), label: mapLabel(w.n), name: w.name,
+      done: pool.filter(l => levelSave(l.id)?.done).length, total: pool.length, locked: !pool.some(l => isUnlocked(l.id)),
+    };
+  });
+  /** Ferme le sélecteur. Fermé au clavier ou à la manette, la plaque reprend la main ; au doigt ou à la souris, rien. */
+  const closePicker = useCallback((keys: boolean) => {
+    setPicker(null);
+    if (keys) titleBtn.current?.focus({ preventScroll: true }); else titleBtn.current?.blur();
+  }, []);
+  const pickWorld = (n: number, keys: boolean) => {
+    closePicker(keys);
+    if (n !== world.n) goWorld(n);
+  };
+  // Les vignettes du sélecteur viennent pendant qu'on regarde la carte : elles sont là quand il s'ouvre.
+  useEffect(() => { new Image().src = uiUrl(MAP_THUMBS); }, []);
   const goChapter = (c: number) => {
     const first = entry(inWorld.filter(l => (l.chapter ?? 1) === c));
     if (first) choose(first.id); else setPeekChapter(c);
@@ -108,6 +132,8 @@ export function MapScreen() {
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
+      // Sélecteur de monde ouvert : les touches sont à lui.
+      if (picker) return;
       const i = open.findIndex(l => l.id === selected);
       if (e.code === 'ArrowRight' || e.code === 'ArrowUp' || e.code === 'KeyD') hud.set({ levelId: open[Math.min(open.length - 1, i + 1)].id });
       else if (e.code === 'ArrowLeft' || e.code === 'ArrowDown' || e.code === 'KeyA') hud.set({ levelId: open[Math.max(0, i - 1)].id });
@@ -118,7 +144,7 @@ export function MapScreen() {
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [open, selected]);
+  }, [open, selected, picker]);
 
   const got = save ? [save.done, save.fragments.every(Boolean), save.noHurt] : [false, false, false];
   // Pastilles de chapitre. À la souris, elles tiennent dans la plaque du titre. Au doigt, la plaque agrandie recouvrirait
@@ -148,8 +174,14 @@ export function MapScreen() {
         </button>
       </div>
       <header className="map-title">
-        <small>{mapLabel(world.n)}</small>
-        <b>{world.name}</b>
+        {/* La plaque entière est un bouton : elle ouvre le sélecteur de monde (le chevron le dit). */}
+        <button
+          ref={titleBtn} type="button" className="map-title-btn" aria-haspopup="dialog" title="Choisir un monde"
+          aria-label={`${mapLabel(world.n)}, ${world.name}. Choisir un monde`} onClick={e => setPicker({ keys: e.detail === 0 })}
+        >
+          <small>{mapLabel(world.n)}<span className="map-title-caret" aria-hidden /></small>
+          <b>{world.name}</b>
+        </button>
         {chapterNav('in-title')}
       </header>
       {chapterNav('in-band')}
@@ -219,6 +251,7 @@ export function MapScreen() {
         </section>
       )}
       <span className="version">v{__APP_VERSION__}{__APP_FLAVOR__ && ` ${__APP_FLAVOR__}`}</span>
+      {picker && <WorldPicker worlds={tiles} current={world.n} keys={picker.keys} onPick={pickWorld} onClose={closePicker} />}
     </div>
   );
 }

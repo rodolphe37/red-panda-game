@@ -135,7 +135,9 @@ body { -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; }
    --bh est la hauteur du bouton ; le bouton sombre est le bouton ordinaire, le clair (.primary) l'action principale. */
 .card button, .home-menu button, .intro button, .map-card button, .install-cta {
   --bh: 46px; --img: url(/assets/shared/ui/btn_secondary.webp);
-  position: relative; isolation: isolate; height: var(--bh); min-height: 0; padding: 0 calc(var(--bh) * .34);
+  /* --grow : ce que le bouton gagne en hauteur et en largeur quand il est choisi au clavier ou à la manette (plus bas). */
+  --grow: 0px; --h: calc(var(--bh) + var(--grow));
+  position: relative; isolation: isolate; height: var(--h); min-height: 0; padding: 0 calc(var(--bh) * .34 + var(--grow) / 2);
   font: inherit; font-weight: 700; color: var(--creme); text-shadow: 0 1px 2px rgb(50 24 4 / .9); white-space: nowrap;
   cursor: pointer; background: none; border: 0;
 }
@@ -145,18 +147,37 @@ body { -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; }
      fente d'une fraction de pixel, par où passait l'ombre portée (un trait sombre ou clair de chaque côté). Le fond de ce
      même élément, le milieu de l'image glissé 3 px sous chaque bout, bouche la fente AVANT l'ombre : la bordure est donc
      3 px plus étroite que le bout dessiné. 318,75 % = 204 / 64 (image / milieu). */
-  border-style: solid; border-color: transparent; border-width: 0 calc(var(--bh) * .519 - 3px);
-  border-image: var(--img) 0 70 0 70 fill / 0 calc(var(--bh) * .519) stretch;
+  border-style: solid; border-color: transparent; border-width: 0 calc(var(--h) * .519 - 3px);
+  border-image: var(--img) 0 70 0 70 fill / 0 calc(var(--h) * .519) stretch;
   background: var(--img) center / 318.75% 100% no-repeat padding-box padding-box;
   filter: drop-shadow(0 2px 3px rgb(0 0 0 / .35));
 }
 .card button:active, .home-menu button:active, .intro button:active, .map-card button:active, .install-cta:active { transform: translateY(1px); filter: brightness(.92); }
 .card button:disabled, .home-menu button:disabled { --img: url(/assets/shared/ui/btn_off.webp); color: #4a4a4a; text-shadow: none; cursor: default; }
-.card button:focus-visible, .home-menu button:focus-visible, .intro button:focus-visible, .map-card button:focus-visible, .install-cta:focus-visible { outline: none; }
-.card button:focus-visible::before, .home-menu button:focus-visible::before, .intro button:focus-visible::before, .map-card button:focus-visible::before, .install-cta:focus-visible::before { filter: drop-shadow(0 0 3px var(--ambre)) drop-shadow(0 0 7px var(--ambre)); }
 .hud-btn { font-size: max(12px, calc(var(--u) * 16)); padding: calc(var(--u) * 8) calc(var(--u) * 14); min-height: max(32px, calc(var(--u) * 44)); border-radius: calc(var(--u) * 12); }
 .hud-btn:hover, .card button:hover, .tuning button:hover, .home-menu button:hover, .intro button:hover, .map-card button:hover, .install-cta:hover { filter: brightness(1.08); }
-button:focus-visible { outline: 3px solid var(--ambre); outline-offset: 2px; }
+/*
+ * Sélection au clavier et à la manette (0.94.0, demande du joueur : « aucun contour de selected, focus ou autre dans tout
+ * le jeu »). Ni trait, ni anneau, ni halo, nulle part : ce qui est choisi GRANDIT. Au doigt et à la souris, rien ne
+ * change (`:focus-visible` ne vaut qu'au clavier ; la classe `pad-focus`, posée par `game/gamepad.ts`, que si la manette
+ * a la main : `gamepad-on` sur la page). `scripts/check-css.mjs` refuse tout contour ou halo de sélection.
+ * - tout bouton : agrandi de 10 % (`scale`, qui s'ajoute aux transformations déjà posées) ;
+ * - bouton en bois : il grandit pour de bon, de 8 px en hauteur et en largeur (--grow), ses marges reculant d'autant
+ *   pour que rien ne bouge autour. Pas de `scale` ici : dans une fenêtre qui défile, un bouton de toute la largeur
+ *   agrandi en proportion dépasserait du cadre (bouts rognés, barre de défilement) ;
+ * - les autres commandes (onglets, croix, interrupteurs, curseurs, pastilles de la carte) : réglées près de leur style.
+ */
+:focus-visible { outline: none; }
+button { transition: scale .1s; }
+button:focus-visible, html.gamepad-on button.pad-focus { scale: 1.1; }
+.card button:not(.card-close, .link, .card-corner, .world-tile, [role='tab']):focus-visible, .home-menu button:focus-visible, .intro button:focus-visible, .map-card button:focus-visible, .install-cta:focus-visible,
+html.gamepad-on .card button:not(.card-close, .link, .card-corner, .world-tile, [role='tab']).pad-focus, html.gamepad-on .home-menu button.pad-focus, html.gamepad-on .intro button.pad-focus, html.gamepad-on .map-card button.pad-focus, html.gamepad-on .install-cta.pad-focus {
+  --grow: 8px; margin: -4px; scale: none;
+}
+/* Champs : la case et le curseur grandissent ; un champ de texte s'éclaircit (il garde son curseur de saisie). */
+.check input:focus-visible, html.gamepad-on .check input.pad-focus { scale: 1.25; }
+.vol input:focus-visible, html.gamepad-on .vol input.pad-focus { scale: 1.06; }
+.field input:focus-visible, .text-input:focus-visible, html.gamepad-on .field input.pad-focus, html.gamepad-on .text-input.pad-focus { background: #fff; }
 
 /* ── Écrans ── */
 .overlay { position: absolute; inset: 0; display: grid; place-items: center; background: rgb(10 20 15 / .62); }
@@ -167,7 +188,9 @@ button:focus-visible { outline: 3px solid var(--ambre); outline-offset: 2px; }
   border: var(--frame) solid transparent; border-image: url(/assets/shared/ui/panel.webp) 58 fill / var(--frame) stretch;
   padding: 0 8px; filter: drop-shadow(0 12px 22px rgb(0 0 0 / .5));
 }
-.card-body { min-height: 0; overflow: auto; display: flex; flex-direction: column; gap: 10px; padding: 2px 4px 4px; }
+/* 4 px au-dessus du contenu (2 px repris sur la marge) : la place d'un bouton en bois agrandi (--grow), qui sinon
+   serait rogné de 2 px en haut d'un contenu qui défile. */
+.card-body { min-height: 0; overflow: auto; display: flex; flex-direction: column; gap: 10px; padding: 4px 4px 4px; margin-top: -2px; }
 .card p { margin: 0; }
 /* Titre : bandeau vert (UI04) à cheval sur le haut du cadre. */
 .card-title {
@@ -284,7 +307,8 @@ button:focus-visible { outline: 3px solid var(--ambre); outline-offset: 2px; }
 .card .tabs button:hover { color: var(--brun); background: rgb(156 76 12 / .08); filter: none; }
 .card .tabs button.on { color: var(--brun-vif); border-bottom-color: #c9781a; background: rgb(255 236 180 / .55); }
 .card .tabs button:active { transform: none; }
-.card .tabs button:focus-visible { outline: 3px solid var(--ambre); outline-offset: -3px; }
+/* Onglet choisi au clavier ou à la manette : il grandit et se teinte, sans contour. */
+.card .tabs button:focus-visible, html.gamepad-on .card .tabs button.pad-focus { scale: 1.07; color: var(--brun); background: rgb(156 76 12 / .16); }
 .tab-pane {
   flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch;
   display: flex; flex-direction: column; gap: 4px; padding: 10px 6px 14px; text-align: left; outline: none;
@@ -317,7 +341,7 @@ button:focus-visible { outline: 3px solid var(--ambre); outline-offset: 2px; }
 .card button.card-close::before { content: none; }
 .card button.card-close:hover, .install-close:hover { filter: var(--close-shadow) brightness(1.08); }
 .card button.card-close:active, .install-close:active { filter: var(--close-shadow) brightness(.92); }
-.card button.card-close:focus-visible, .install-close:focus-visible { outline: none; filter: drop-shadow(0 0 3px var(--ambre)) drop-shadow(0 0 7px var(--ambre)); }
+.card button.card-close:focus-visible, .install-close:focus-visible, html.gamepad-on .card button.card-close.pad-focus, html.gamepad-on .install-close.pad-focus { scale: 1.22; }
 
 /* Boutons secondaires des réglages : plus petits ; « lien » pour les actions discrètes ; « danger » pour effacer. */
 .card button.small { --bh: 40px; font-size: 15px; }
@@ -341,7 +365,7 @@ button:focus-visible { outline: 3px solid var(--ambre); outline-offset: 2px; }
 .switch::after { content: ''; position: absolute; top: 3px; left: 3px; width: 22px; height: 22px; border-radius: 50%; background: #fff8e6; box-shadow: 0 1px 3px rgb(0 0 0 / .4); transition: transform .15s; }
 .toggle input:checked + .switch { background: #5f8f3a; }
 .toggle input:checked + .switch::after { transform: translateX(22px); }
-.toggle input:focus-visible + .switch { outline: 3px solid var(--ambre); outline-offset: 2px; }
+.toggle input:focus-visible + .switch, html.gamepad-on .toggle input.pad-focus + .switch { scale: 1.2; }
 
 .vol { display: grid; grid-template-columns: 10.5em 1fr 2.2em; align-items: center; gap: 10px; text-align: left; font-size: 14px; }
 .vol input { width: 100%; min-height: 32px; accent-color: #c9781a; }
@@ -531,8 +555,32 @@ button:focus-visible { outline: 3px solid var(--ambre); outline-offset: 2px; }
 .map-chapters { display: flex; justify-content: center; gap: calc(var(--u) * 6); margin-top: calc(var(--u) * 4); }
 .map-chapters button { font: inherit; font-weight: 700; font-size: max(11px, calc(var(--u) * 13)); min-height: max(26px, calc(var(--u) * 26)); padding: 0 calc(var(--u) * 10); border-radius: 999px; border: 2px solid rgb(90 50 16 / .45); background: rgb(90 50 16 / .1); color: var(--brun); cursor: pointer; white-space: nowrap; }
 .map-chapters button.on { background: var(--ambre); border-color: #8a5312; color: #4a2a08; }
-.map-chapters button:focus-visible { outline: 2px solid var(--ambre); outline-offset: 2px; }
 .map-chapters.in-band { display: none; }
+/* La plaque du titre est un bouton (sélecteur de monde, `ui/WorldPicker.tsx`) : sa zone sensible couvre tout le cadre,
+   les pastilles de chapitre restent par-dessus. « Monde N » y est un vrai bouton en bois sombre (image UI01 des boutons
+   ordinaires, même découpe en trois que `.card button`) avec un chevron, pour qu'on voie qu'elle s'ouvre. Aucun contour
+   de sélection : au clavier et à la manette, le bouton grandit et passe au bois clair (image du bouton principal). */
+.map-title-btn { display: flex; flex-direction: column; align-items: inherit; gap: calc(var(--u) * 3); margin: 0; padding: 0; border: 0; background: none; font: inherit; color: inherit; text-align: inherit; cursor: pointer; }
+.map-title-btn::after { content: ''; position: absolute; inset: calc(var(--frame) * -1); }
+.map-title-btn small {
+  --bh: max(24px, calc(var(--u) * 28)); --img: url(/assets/shared/ui/btn_secondary.webp);
+  position: relative; isolation: isolate; display: inline-flex; align-items: center; height: var(--bh); padding: 0 calc(var(--bh) * .6);
+  opacity: 1; font-weight: 700; color: var(--creme); text-shadow: 0 1px 2px rgb(50 24 4 / .9); white-space: nowrap;
+}
+.map-title-btn small::before {
+  content: ''; position: absolute; inset: 0; z-index: -1;
+  border-style: solid; border-color: transparent; border-width: 0 calc(var(--bh) * .519 - 3px);
+  border-image: var(--img) 0 70 0 70 fill / 0 calc(var(--bh) * .519) stretch;
+  background: var(--img) center / 318.75% 100% no-repeat padding-box padding-box;
+  filter: drop-shadow(0 2px 3px rgb(0 0 0 / .35));
+}
+.map-title-btn:hover small { filter: brightness(1.08); }
+.map-title-btn:active small { transform: translateY(1px); filter: brightness(.92); }
+.map-title-btn:focus-visible, html.gamepad-on .map-title-btn.pad-focus { scale: none; }
+.map-title-btn small { transition: scale .1s; }
+.map-title-btn:focus-visible small, html.gamepad-on .map-title-btn.pad-focus small { scale: 1.14; --img: url(/assets/shared/ui/btn_primary.webp); color: var(--brun); text-shadow: 0 1px 0 rgb(255 236 180 / .7); }
+.map-title .map-chapters { position: relative; z-index: 1; }
+.map-title-caret { display: inline-block; width: .5em; height: .5em; margin-left: .7em; border: solid currentColor; border-width: 0 .18em .18em 0; transform: translateY(-.14em) rotate(45deg); }
 /* Chapitre 2 : la carte de jour, refroidie comme le décor des niveaux (crépuscule). */
 .map.ch2 { background-color: #9c93d8; background-blend-mode: multiply; }
 .map.ch2::before { content: ''; position: absolute; inset: 0; background: linear-gradient(rgb(40 30 110 / .26), rgb(70 40 120 / .08)); pointer-events: none; }
@@ -551,6 +599,7 @@ button:focus-visible { outline: 3px solid var(--ambre); outline-offset: 2px; }
 .node .node-glow { inset: -22%; animation: node-pulse 1.6s ease-in-out infinite; }
 .node:not(:disabled):hover .node-img { filter: brightness(1.12) drop-shadow(0 3px 4px rgb(0 0 0 / .5)); }
 .node.locked { cursor: default; }
+.node:focus-visible, html.gamepad-on .node.pad-focus { scale: none; transform: translate(-50%, -50%) scale(1.14); }
 .node.soon { opacity: .6; transform: translate(-50%, -50%) scale(.78); }
 .node-num { position: absolute; inset: 0; display: grid; place-items: center; font-weight: 800; font-size: max(12px, calc(var(--u) * 24)); color: #5a3210; text-shadow: 0 1px 0 rgb(255 244 220 / .6); }
 .node-panda { position: absolute; left: 50%; bottom: 62%; width: calc(var(--u) * 66); height: calc(var(--u) * 66); transform: translateX(-50%); pointer-events: none; animation: node-bob 1.8s ease-in-out infinite; }
@@ -665,7 +714,7 @@ button:focus-visible { outline: 3px solid var(--ambre); outline-offset: 2px; }
   /* Les tailles suivent la hauteur de la scène : sur un téléphone couché (environ 410 px de haut), les boutons
      gardent l'épaisseur d'un pouce ; sur une scène vraiment petite, ils retombent au minimum. */
   .card { --frame: clamp(20px, 6cqh, 28px); padding: 0 clamp(4px, 1.6cqh, 8px); min-width: 0; width: min(540px, 80cqw); max-height: 86cqh; }
-  .card-body { gap: clamp(6px, 3cqh, 13px); padding-top: clamp(2px, 1.6cqh, 8px); padding-bottom: clamp(4px, 1.6cqh, 8px); }
+  .card-body { gap: clamp(6px, 3cqh, 13px); padding-top: clamp(4px, calc(1.6cqh + 2px), 10px); padding-bottom: clamp(4px, 1.6cqh, 8px); }
   .card .row { gap: clamp(8px, 3cqh, 13px); }
   .card-title { --rh: clamp(46px, 13cqh, 58px); font-size: clamp(18px, 5.4cqh, 23px); margin-top: calc(var(--frame) * -1 - 16px); }
   .card button { --bh: clamp(36px, 12cqh, 50px); font-size: clamp(14px, 4.3cqh, 18px); }
@@ -914,12 +963,34 @@ button:focus-visible { outline: 3px solid var(--ambre); outline-offset: 2px; }
 @media (max-width: 560px) { .pad-guide { flex-direction: column; } .pad-guide svg { width: min(100%, 300px); flex-basis: auto; } }
 .rules li.rules-pad { display: flex; flex-direction: column; align-items: stretch; gap: 8px; }
 
-/* Manette (`game/gamepad.ts`) : la sélection des menus (classe `pad-focus`) se voit comme au clavier, mêmes règles que
-   `:focus-visible` ci-dessus (le navigateur ne souligne pas une sélection qui ne vient pas du clavier). */
-html.gamepad-on .card button.pad-focus, html.gamepad-on .home-menu button.pad-focus, html.gamepad-on .intro button.pad-focus, html.gamepad-on .map-card button.pad-focus, html.gamepad-on .install-cta.pad-focus { outline: none; }
-html.gamepad-on .card button.pad-focus::before, html.gamepad-on .home-menu button.pad-focus::before, html.gamepad-on .intro button.pad-focus::before, html.gamepad-on .map-card button.pad-focus::before, html.gamepad-on .install-cta.pad-focus::before { filter: drop-shadow(0 0 3px var(--ambre)) drop-shadow(0 0 7px var(--ambre)); }
-html.gamepad-on button.pad-focus { outline: 3px solid var(--ambre); outline-offset: 2px; }
-html.gamepad-on .card .tabs button.pad-focus { outline: 3px solid var(--ambre); outline-offset: -3px; }
-html.gamepad-on .card button.card-close.pad-focus, html.gamepad-on .install-close.pad-focus { outline: none; filter: drop-shadow(0 0 3px var(--ambre)) drop-shadow(0 0 7px var(--ambre)); }
-html.gamepad-on .toggle input.pad-focus + .switch { outline: 3px solid var(--ambre); outline-offset: 2px; }
-html.gamepad-on .map-chapters button.pad-focus { outline: 2px solid var(--ambre); outline-offset: 2px; }
+/* Manette (`game/gamepad.ts`) : la sélection des menus (classe `pad-focus`) se voit comme au clavier. Ses règles sont
+   écrites avec celles de `:focus-visible`, plus haut : aucun contour, ce qui est choisi grandit. */
+
+/* ── Sélecteur de monde (`ui/WorldPicker.tsx`) : onze vignettes sur deux rangées, six puis cinq centrées ── */
+.overlay.worlds { z-index: 20; }
+.overlay.worlds .card { width: min(1000px, 94cqw); max-width: none; max-height: 92cqh; }
+/* 8 px autour des vignettes : la place de celle qui grandit (clavier, manette), sans être rognée par le cadre. */
+.overlay.worlds .card-body { padding: 8px 8px 7px; }
+.world-grid { --wg: clamp(6px, 1.2cqw, 14px); display: flex; flex-wrap: wrap; justify-content: center; gap: var(--wg); }
+/* Les vignettes ne sont pas des boutons en bois : l'image de la carte, son nom dessous. */
+.card button.world-tile {
+  flex: 0 0 calc((100% - (var(--cols) - 1) * var(--wg)) / var(--cols)); min-width: 0; height: auto; padding: 0;
+  display: flex; flex-direction: column; gap: clamp(3px, .5cqw, 6px); white-space: normal; text-shadow: none; color: var(--brun);
+}
+.card button.world-tile::before { content: none; }
+.world-thumb { position: relative; display: block; aspect-ratio: 16 / 9; border-radius: 9px; overflow: hidden; border: 2px solid #8a5312; background-color: #16241d; background-repeat: no-repeat; box-shadow: 0 2px 5px rgb(0 0 0 / .35); }
+.world-tile b { display: block; font-size: clamp(10.5px, 1.45cqw, 15px); line-height: 1.15; color: var(--brun-vif); text-wrap: balance; }
+.world-n { position: absolute; left: 4px; top: 4px; display: grid; place-items: center; min-width: 1.7em; height: 1.7em; padding: 0 .4em; box-sizing: border-box; border-radius: 999px; border: 2px solid #8a5312; background: #fbde98; color: #4a2a08; font-style: normal; font-weight: 800; font-size: clamp(10.5px, 1.4cqw, 15px); }
+.world-done { position: absolute; right: 4px; bottom: 4px; padding: .1em .55em; border-radius: 999px; background: rgb(16 26 20 / .8); color: var(--creme); font-style: normal; font-weight: 700; font-size: clamp(10px, 1.3cqw, 14px); font-variant-numeric: tabular-nums; }
+.world-done.full { background: var(--ambre); color: #4a2a08; }
+/* Carte encore fermée : assombrie, un cadenas au milieu. */
+.world-tile.locked .world-thumb::after { content: ''; position: absolute; inset: 0; background: rgb(12 20 16 / .62); }
+.world-tile.locked b { color: var(--brun); opacity: .7; }
+.world-lock { position: absolute; z-index: 1; left: 50%; top: 50%; width: 34%; aspect-ratio: 64 / 66; transform: translate(-50%, -50%); }
+/* Le monde où l'on est : le panda posé sur sa vignette, comme sur le niveau choisi de la carte. Aucun contour. */
+.world-here { position: absolute; left: 2%; bottom: 0; height: 74%; aspect-ratio: 1; background-size: 600% 100%; background-position: 0 0; background-repeat: no-repeat; filter: drop-shadow(0 2px 3px rgb(0 0 0 / .6)); pointer-events: none; }
+/* Sélection au clavier et à la manette : aucun contour non plus, la vignette choisie grandit et son nom passe à l'ambre. */
+.card button.world-tile:focus-visible, html.gamepad-on .card button.world-tile.pad-focus { scale: 1.08; z-index: 1; }
+.card button.world-tile:focus-visible b, html.gamepad-on .card button.world-tile.pad-focus b { color: #c9781a; }
+/* Scène étroite (téléphone debout) : quatre vignettes par rangée, la fenêtre défile. */
+@container (max-width: 560px) { .world-grid { --cols: 4 !important; } }

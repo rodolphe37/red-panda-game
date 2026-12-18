@@ -129,6 +129,9 @@ function current(list: HTMLElement[]): HTMLElement | undefined {
   return a && list.includes(a) ? a : undefined;
 }
 
+/** Même déplacement pour les flèches du clavier, dans une fenêtre qui le demande (`ui/WorldPicker.tsx`). */
+export const moveFocus = (d: Dir) => move(d);
+
 /** Sélection vers le bouton le plus proche dans la direction `d` (distance dans l'axe, écart de côté compté double). */
 function move(d: Dir) {
   const list = targets(scope());

@@ -7,6 +7,9 @@
 // - une règle dont les animations bougent à la fois `transform` et `background-position` (0.70.0 : le panda de l'écran de
 //   chargement de la carte, qui courait par son fond et sautillait par une transformation, n'apparaissait pas sur iPhone ;
 //   séparer en deux éléments, et faire défiler une image par une transformation).
+// - tout contour de sélection (0.94.0, demande du joueur : « aucun contour de selected, focus ou autre dans tout le
+//   jeu ») : un `outline` autre que `none`, et, dans une règle de sélection au clavier ou à la manette (`:focus`,
+//   `.pad-focus`), un anneau ou un halo (`box-shadow`, `drop-shadow`). Ce qui est choisi grandit (voir index.css).
 import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 
@@ -41,6 +44,9 @@ for (const file of files) {
     const hasFilter = /(^|;)\s*(-webkit-)?filter\s*:\s*(?!none)/.test(body);
     if (/(^|;)\s*transition\s*:[^;]*\bfilter\b/.test(body)) problems.push(`${file}:${line(m.index)} : transition sur un filtre (${sel.trim()})`);
     if (hasFilter && /(^|;)\s*animation\s*:\s*(?!none)/.test(body)) problems.push(`${file}:${line(m.index)} : filtre et animation sur la même règle (${sel.trim()})`);
+    const outline = body.match(/(^|;)\s*outline\s*:\s*([^;]*)/);
+    if (outline && !/^(none|0)\b/.test(outline[2].trim())) problems.push(`${file}:${line(m.index)} : contour de sélection (${sel.trim()})`);
+    if (/:focus|\.pad-focus/.test(sel) && /box-shadow\s*:|drop-shadow\(/.test(body)) problems.push(`${file}:${line(m.index)} : anneau ou halo de sélection (${sel.trim()})`);
     const anim = body.match(/(^|;)\s*animation(-name)?\s*:([^;]*)/);
     if (anim) {
       const used = anim[3].split(',').map(a => a.trim().split(/\s+/).find(w => moves.has(w))).filter(Boolean).map(n => moves.get(n));
@@ -55,4 +61,4 @@ if (problems.length) {
   console.error(`\n${problems.length} problème(s) dans les styles.`);
   process.exit(1);
 }
-console.log(`✓ Styles : aucun filtre animé (${files.length} fichier${files.length > 1 ? 's' : ''}).`);
+console.log(`✓ Styles : aucun filtre animé, aucun contour de sélection (${files.length} fichier${files.length > 1 ? 's' : ''}).`);
