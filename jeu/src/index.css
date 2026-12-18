@@ -891,6 +891,8 @@ html.gamepad-on .card button:not(.card-close, .link, .card-corner, .world-tile, 
 .bestiary h3 small { font-size: 13px; font-weight: normal; opacity: .75; }
 .bestiary-pic { flex: none; display: flex; width: 52px; height: 52px; align-items: center; justify-content: center; }
 .bestiary-pic .rule-pic { width: auto; height: 100%; max-width: 100%; }
+/* Créature ou objet : le dessin cadré, largeur et hauteur données par `CutPic`, jamais déformé. */
+.bestiary-pic .rule-pic.cut { max-width: none; aspect-ratio: auto; }
 .bestiary-pic .rule-pic.unknown { filter: brightness(0) opacity(.3); }
 .bestiary li.unknown b { opacity: .6; }
 .bestiary-more { margin-top: 8px; opacity: .75; }

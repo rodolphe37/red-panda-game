@@ -3,16 +3,16 @@
 // d'avance). Liste et règles d'entrée : `game/bestiary.ts`. Puis, sous les créatures du monde, sa pièce secrète
 // (`level/secretRoom.ts`) : sa plaque et le niveau qui la cache une fois trouvée (son objet pris), une silhouette avant.
 import { BESTIARY, inBestiary, type BestiaryEntry } from '../game/bestiary';
+import { BESTIARY_BOXES } from '../game/bestiaryBoxes';
 import { BONUS_WORLD, levelInfo, WORLDS } from '../game/level';
 import { ROOM_SITES } from '../game/level/secretRoom';
 import { powerFound } from '../game/save';
 import { useHud } from '../game/store';
-import { Pic } from './Rules';
+import { CutPic, Pic } from './Rules';
 
 function Entry({ b }: { b: BestiaryEntry }) {
   const known = inBestiary(b);
-  const pic = <Pic file={b.pic.file} frames={b.pic.frames} frame={b.pic.frame} className={known ? '' : 'unknown'}
-    style={{ aspectRatio: `${b.pic.w} / ${b.pic.h}` }} />;
+  const pic = <CutPic file={b.pic.file} box={BESTIARY_BOXES[b.id]} className={known ? '' : 'unknown'} />;
   return (
     <li className={known ? '' : 'unknown'}>
       <span className="bestiary-pic">{pic}</span>

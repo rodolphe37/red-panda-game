@@ -1,5 +1,6 @@
 // Règles du jeu (Réglages → Jeu) : ce que montre le HUD et ce qui compte dans un niveau, chaque règle avec son image.
 import type { CSSProperties, ReactNode } from 'react';
+import type { Box } from '../game/bestiaryBoxes';
 import { lotusPerLevel } from '../game/save';
 import { PadGuide } from './PadGuide';
 
@@ -19,6 +20,18 @@ export function Pic({ file, frames = 1, frame = 0, style, className = '' }: { fi
       }}
     />
   );
+}
+
+/** Le dessin seul d'une image de planche, cadré par sa boîte (`game/bestiaryBoxes.ts`), à ses proportions : son plus grand
+ *  côté prend toute la vignette qui le contient. Carnet des rencontres et inventaire (0.95.1 : la case entière, forcée
+ *  dans un carré, écrasait toute image plus large que haute). */
+export function CutPic({ file, box: [x, y, w, h, sheetW, sheetH], className = '' }: { file: string; box: Box; className?: string }) {
+  const side = Math.max(w, h), at = (start: number, size: number, sheet: number) => sheet > size ? (start / (sheet - size)) * 100 : 0;
+  return <Pic file={file} className={className ? 'cut ' + className : 'cut'} style={{
+    width: `${(w / side) * 100}%`, height: `${(h / side) * 100}%`,
+    backgroundSize: `${(sheetW / w) * 100}% ${(sheetH / h) * 100}%`,
+    backgroundPosition: `${at(x, w, sheetW)}% ${at(y, h, sheetH)}%`,
+  }} />;
 }
 
 function Rule({ pic, title, children }: { pic: ReactNode; title: string; children: ReactNode }) {

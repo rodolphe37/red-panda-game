@@ -1,18 +1,19 @@
 // Inventaire des pouvoirs (Réglages → Aventure, en tête de l'onglet), sur le modèle du carnet des rencontres : les objets
 // à pouvoir cachés dans les niveaux et sur le piédestal des pièces secrètes (`game/powers.ts`). Un objet trouvé a son interrupteur ; les autres restent des
 // silhouettes, avec seulement leur monde et leur chapitre (rien n'est dévoilé d'avance).
+import { POWER_BOXES } from '../game/bestiaryBoxes';
 import { levelInfo } from '../game/level';
 import { ROOM_SITES } from '../game/level/secretRoom';
 import { POWERS, type PowerEntry } from '../game/powers';
 import { powerFound, powerOn, setPowerOn } from '../game/save';
 import { useHud } from '../game/store';
 import { Toggle } from './Controls';
-import { Pic } from './Rules';
+import { CutPic } from './Rules';
 
 function PowerPic({ p, known }: { p: PowerEntry; known: boolean }) {
   return (
     <span className="bestiary-pic inventory-pic">
-      <Pic file={`shared/objects/${p.sheet}`} frames={p.frames} frame={p.frame} className={known ? '' : 'unknown'} style={{ aspectRatio: '200 / 160' }} />
+      <CutPic file={`shared/objects/${p.sheet}`} box={POWER_BOXES[p.id]} className={known ? '' : 'unknown'} />
     </span>
   );
 }

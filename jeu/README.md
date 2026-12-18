@@ -592,6 +592,12 @@ précise ; sans tag, la dernière version de `main`.
   autres gardent la balise de la forêt en attendant leur planche. Leur case est plus large que celle de la forêt (232 px
   au lieu de 192, la lanterne part plus loin) ; `cpOriginX` garde le pied au même endroit. `scripts/check-screens.mjs`
   contrôle la planche et le pied de chaque relais des dix niveaux.
+- **Images du carnet et de l'inventaire** (0.95.1) : chaque créature et chaque objet est montré cadré sur son dessin, à
+  ses proportions (`CutPic` dans `ui/Rules.tsx`). Avant, la case entière de la planche était forcée dans un carré : toute
+  image plus large que haute était écrasée (83 créatures sur 104, jusqu'à 44 % pour celles de la carte bonus, 20 % pour
+  les objets). Les cadres sont dans `game/bestiaryBoxes.ts`, écrit par `node scripts/make-bestiary-boxes.mjs` : à
+  relancer quand une entrée du carnet ou de l'inventaire, ou sa planche, change (`npm run test:sprites` le refuse sinon).
+  `scripts/check-screens.mjs` refuse toute image déformée ou qui sort de sa vignette.
 - **Mise à jour automatique** (`game/appUpdate.ts`, `ui/UpdateBanner.tsx`), comme Gemmora Blast : bandeau « Nouvelle
   version trouvée », puis « installée, redémarrage… » ; jamais en plein niveau (elle attend le retour sur la carte).
   En développement : `?maj=installing`, `?maj=ready`, `?derniere=9.9.9`.

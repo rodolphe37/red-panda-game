@@ -287,6 +287,25 @@ async function runScreens(size, context) {
 
     await click(page, 'Carnet des rencontres');
     await check(page, size, 'carnet ouvert depuis la carte');
+    // Images du carnet et de l'inventaire (0.95.1) : aucune n'est déformée (même échelle en largeur et en hauteur, à 2 %
+    // près), chacune tient dans sa vignette. Jusqu'à la 0.95.0, toute image plus large que haute y était écrasée.
+    const pics = await page.evaluate(async () => {
+      const bad = [], all = [...document.querySelectorAll('.bestiary-pic .rule-pic')];
+      for (const p of all) {
+        const r = p.getBoundingClientRect(), box = p.parentElement.getBoundingClientRect(), cs = getComputedStyle(p);
+        const img = new Image();
+        img.src = cs.backgroundImage.slice(5, -2);
+        await img.decode();
+        const [bw, bh] = cs.backgroundSize.split(' ').map(parseFloat);
+        const sx = r.width * bw / 100 / img.naturalWidth, sy = r.height * bh / 100 / img.naturalHeight;
+        const name = p.closest('li').innerText.slice(0, 30).replace(/\n/g, ' ');
+        if (!(Math.abs(sx / sy - 1) <= 0.02)) bad.push(`image déformée (largeur × ${sx.toFixed(2)}, hauteur × ${sy.toFixed(2)}) : « ${name} »`);
+        if (r.left < box.left - 0.5 || r.right > box.right + 0.5 || r.top < box.top - 0.5 || r.bottom > box.bottom + 0.5) bad.push(`image qui sort de sa vignette : « ${name} »`);
+      }
+      return { n: all.length, bad };
+    });
+    if (pics.n < 100) pics.bad.push(`${pics.n} images seulement dans le carnet et l'inventaire`);
+    if (pics.bad.length) failures.push({ where: `${size.name} · carnet des rencontres`, problems: pics.bad });
     await page.locator('.settings .card-close').click();
     await settle(page);
     await check(page, size, 'carte, après le carnet');
