@@ -122,7 +122,6 @@ const SIDE_W = 40;
  * carreau. Le motif y est repris à sa période mesurée sur la planche et mis à une part entière de la tuile (96 px) : tout
  * bord de bloc tombe sur un joint. `fill`, `sideL`, `sideR` remplacent les réglages communs de ces trois images.
  */
-const K2 = 'B02-01_cuisine_kit-plateformes_12_chrome-01.png', K3 = 'B03-01_chambre-jouets_kit-plateformes_12_chrome-01.png';
 /** Remplissage en panneau : le bloc de remplissage du kit entier (ses bords dessinés compris), un par tuile, posé sur la
  *  couleur de son joint ; flancs : ses deux bords, fondus vers l'intérieur. `box` : [gauche, haut, largeur, hauteur]. */
 const panel = ([left, top, width, height], under, edge = 30) => ({
