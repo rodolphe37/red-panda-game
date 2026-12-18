@@ -587,6 +587,11 @@ précise ; sans tag, la dernière version de `main`.
 - **Ouverture de la carte** (0.94.0) : sur le niveau ouvert le plus avancé, carte bonus comprise (`furthestLevelId`
   dans `game/save.ts`) ; jusqu'à la 0.93.3, elle s'ouvrait sur le dernier niveau du monde 10 même au milieu de la carte
   bonus. `scripts/check-screens.mjs` contrôle les deux.
+- **Relais des niveaux bonus** (0.95.0) : chaque niveau bonus a un relais au dessin de son thème (`checkpoint_bNN`, dans
+  le lot du niveau) ; faits : bibliothèque, cuisine, jouets, train (`BONUS_CHECKPOINTS` dans `LevelScene.ts`), les six
+  autres gardent la balise de la forêt en attendant leur planche. Leur case est plus large que celle de la forêt (232 px
+  au lieu de 192, la lanterne part plus loin) ; `cpOriginX` garde le pied au même endroit. `scripts/check-screens.mjs`
+  contrôle la planche et le pied de chaque relais des dix niveaux.
 - **Mise à jour automatique** (`game/appUpdate.ts`, `ui/UpdateBanner.tsx`), comme Gemmora Blast : bandeau « Nouvelle
   version trouvée », puis « installée, redémarrage… » ; jamais en plein niveau (elle attend le retour sur la carte).
   En développement : `?maj=installing`, `?maj=ready`, `?derniere=9.9.9`.

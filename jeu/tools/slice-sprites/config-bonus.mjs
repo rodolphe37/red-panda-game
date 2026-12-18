@@ -93,6 +93,16 @@ export const BONUS_SHEETS = [
     key: `b${n}_sign`, src: BX + `B${n}-17_panneaux-${nom}.png`, out: `bonus/b${n}/sign`, cell: [216, 200], pick: [0, 1, 2, 3],
     anchor: 'feet', groundY: 196, minArea: 20000, pack: `b${n}`, meta: {},
   })),
+  // Balise de chaque thème (0.95.0, B01-05 à B10-05, partie 5 de prompts-bonus.md) : même grille 3 × 3 de neuf images, mêmes
+  // états, même hauteur et même ligne de sol que l'O05 de la forêt ; dans le lot du niveau (`checkpointKey`). Le socle est
+  // posé là où est celui de l'O05 (centre à 70 px de sa case de 192 : `alignX: 'feet'`, `dx`) ; la lanterne de ces balises
+  // part plus loin à droite du socle, la case est donc élargie de 20 px de chaque côté (`padX`) pour ne rien rogner, et le
+  // jeu garde le même point d'ancrage (`cpOriginX`, LevelScene). Faites : les quatre premières (`BONUS_CHECKPOINTS`, LevelScene) ;
+  // les six autres attendent leur planche (demandes 106 à 111).
+  ...THEMES.slice(0, 4).map(([n, nom]) => ({
+    key: 'checkpoint_b' + n, src: BX + `B${n}-05_balise-${nom}.png`, out: `bonus/b${n}/checkpoint`,
+    cell: [192, 256], padX: 20, anchor: 'feet', alignX: 'feet', dx: -26, groundY: 252, pack: `b${n}`, meta: { fps: 10, loop: false },
+  })),
   // Plateformes mobiles (pièces 12, 7 et 9 du kit : petite, moyenne, grande), alignées par le dessus de la case.
   ...THEMES.map(([n]) => {
     const k = KITS[n], s = kitScale(k), pieces = [11, 6, 8];

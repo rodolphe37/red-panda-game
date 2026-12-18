@@ -1,7 +1,7 @@
 import * as Phaser from 'phaser';
 import { RS, VIEW_H, VIEW_W, type Manifest } from '../assets';
 import { input } from '../input';
-import { isTraining, levelInfo, nextLevel, type LevelInfo } from '../level';
+import { BONUS_WORLD, isTraining, levelInfo, nextLevel, type LevelInfo } from '../level';
 import { levelMusicUrl, sfx } from '../audio';
 import { BREAKABLE, DOOR, EMPTY, SECRET, SOLID, TILE, type EntityDef, type LevelData, type Platform } from '../level/types';
 import { inOpenAir, openAirMap } from '../level/openAir';
@@ -752,9 +752,19 @@ const LUMI_W = 104;
 
 type Collectible = { def: EntityDef; sprite: Phaser.GameObjects.Sprite; taken: boolean; value: number; baseY: number; phase: number };
 type Checkpoint = { def: EntityDef; sprite: Phaser.GameObjects.Sprite; lit: boolean };
-/** Planche de la balise d'un monde : celle du monde (0.87.0) ; l'O05 de la forêt pour le monde 1, l'entraînement et la carte
- *  bonus (monde 11 : ses planches n'ont pas de balise, `checkpoint_w11` n'existe pas). */
-export const checkpointKey = (world: number | undefined) => !world || world <= 1 || world > 10 ? 'checkpoint' : 'checkpoint_w' + String(world).padStart(2, '0');
+/** Thèmes bonus dont la balise est faite (0.95.0 : bibliothèque, cuisine, jouets, train) ; les six autres gardent l'O05 de la
+ *  forêt tant que leur planche n'est pas générée (partie 5 de `prompts-bonus.md`, demandes 106 à 111). */
+export const BONUS_CHECKPOINTS: readonly number[] = [1, 2, 3, 4];
+/** Planche de la balise d'un niveau : celle de son monde (0.87.0) ; l'O05 de la forêt pour le monde 1 et l'entraînement.
+ *  Carte bonus (monde 11) : celle du thème du niveau (0.95.0, `checkpoint_b01`…, dans le lot du niveau ; `slot` est le
+ *  numéro du thème). */
+export const checkpointKey = (world: number | undefined, slot?: number) => world === BONUS_WORLD && slot && BONUS_CHECKPOINTS.includes(slot)
+  ? 'checkpoint_b' + String(slot).padStart(2, '0')
+  : !world || world <= 1 || world > 10 ? 'checkpoint' : 'checkpoint_w' + String(world).padStart(2, '0');
+/** Point d'ancrage d'une balise (part de la largeur de son image) : à 42 % d'une case de 192 px, là où est le pied de l'O05.
+ *  Une case élargie des deux côtés par le découpeur (`padX` : balises bonus, dont la lanterne part plus loin à droite)
+ *  garde ce point. */
+export const cpOriginX = (frameW: number) => (0.42 * 192 + (frameW - 192) / 2) / frameW;
 /** Fleur élastique, ou liane élastique des îles-nuages (`spring`) : largeur où elle fait rebondir (u). */
 /** `hit` : hauteur (u) de la zone où l'on rebondit, au-dessus du pied : la corolle, la liane, ou toute la dune-tremplin. */
 type Flower = { def: EntityDef; sprite: Phaser.GameObjects.Sprite; cooldown: number; w: number; hit: number; spring: boolean;
@@ -1279,7 +1289,8 @@ export class LevelScene extends Phaser.Scene {
     // Les lots du niveau, et les images isolées d'un autre lot (`extra` : le fond d'arène d'un autre gardien).
     const packs = this.info.packs ?? [], extra = this.info.extra ?? [];
     // La balise du monde (lot « cp », 0.87.0) : chargée avec n'importe quel niveau de son monde, arènes et passages compris.
-    const cp = checkpointKey(this.info.world);
+    // Carte bonus : la balise du thème, dans le lot du niveau (0.95.0).
+    const cp = checkpointKey(this.info.world, this.info.slot);
     const wanted = (key: string, pack?: string) => (!!pack && (packs as string[]).includes(pack)) || extra.includes(key) || key === cp;
     for (const [key, s] of Object.entries(manifest.sprites)) {
       if (!wanted(key, s.pack) || this.textures.exists(key)) continue;
@@ -1832,7 +1843,8 @@ export class LevelScene extends Phaser.Scene {
           break;
         }
         case 'checkpoint': {
-          const sprite = this.add.sprite(x, y, checkpointKey(this.info.world), 0).setOrigin(0.42, 252 / 256).setScale(0.86).setDepth(5);
+          const key = checkpointKey(this.info.world, this.info.slot);
+          const sprite = this.add.sprite(x, y, key, 0).setOrigin(cpOriginX(this.textures.getFrame(key, 0).width), 252 / 256).setScale(0.86).setDepth(5);
           this.checkpoints.push({ def, sprite, lit: false });
           break;
         }

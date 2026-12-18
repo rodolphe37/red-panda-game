@@ -5460,6 +5460,42 @@
       "frameHeight": 150,
       "frames": 4,
       "pack": "b07"
+    },
+    "checkpoint_b01": {
+      "file": "assets/bonus/b01/checkpoint.webp",
+      "frameWidth": 232,
+      "frameHeight": 256,
+      "frames": 9,
+      "pack": "b01",
+      "fps": 10,
+      "loop": false
+    },
+    "checkpoint_b02": {
+      "file": "assets/bonus/b02/checkpoint.webp",
+      "frameWidth": 232,
+      "frameHeight": 256,
+      "frames": 9,
+      "pack": "b02",
+      "fps": 10,
+      "loop": false
+    },
+    "checkpoint_b03": {
+      "file": "assets/bonus/b03/checkpoint.webp",
+      "frameWidth": 232,
+      "frameHeight": 256,
+      "frames": 9,
+      "pack": "b03",
+      "fps": 10,
+      "loop": false
+    },
+    "checkpoint_b04": {
+      "file": "assets/bonus/b04/checkpoint.webp",
+      "frameWidth": 232,
+      "frameHeight": 256,
+      "frames": 9,
+      "pack": "b04",
+      "fps": 10,
+      "loop": false
     }
   },
   "images": {

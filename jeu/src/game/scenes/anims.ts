@@ -55,8 +55,11 @@ const ANIMS: Anim[] = [
   ['firefly_fly', 'firefly', range(0, 5), 10, true],
   ['gold_fly', 'firefly', range(6, 11), 10, true],
   ['fragment_spin', 'fragment', range(0, 5), 8, true],
-  // Balise de chaque monde (0.87.0) : même planche à 9 images que l'O05 de la forêt, l'animation porte le nom de la planche.
-  ...['checkpoint', ...['02', '03', '04', '05', '06', '07', '08', '09', '10'].map(n => 'checkpoint_w' + n)].flatMap(k => [
+  // Balise de chaque monde (0.87.0) et de chaque thème bonus (0.95.0, `checkpoint_b01` à `checkpoint_b10` ; celles qui ne
+  // sont pas encore faites n'ont pas de planche, `ensureAnims` les passe) : même planche à 9 images que l'O05 de la forêt,
+  // l'animation porte le nom de la planche.
+  ...['checkpoint', ...['02', '03', '04', '05', '06', '07', '08', '09', '10'].map(n => 'checkpoint_w' + n),
+    ...['01', '02', '03', '04', '05', '06', '07', '08', '09', '10'].map(n => 'checkpoint_b' + n)].flatMap(k => [
     [k + '_light', k, [1, 2, 3], 8, false],
     [k + '_lit', k, range(3, 8), 9, true],
   ] as [string, string, number[], number, boolean][]),
