@@ -5496,6 +5496,60 @@
       "pack": "b04",
       "fps": 10,
       "loop": false
+    },
+    "checkpoint_b05": {
+      "file": "assets/bonus/b05/checkpoint.webp",
+      "frameWidth": 232,
+      "frameHeight": 256,
+      "frames": 9,
+      "pack": "b05",
+      "fps": 10,
+      "loop": false
+    },
+    "checkpoint_b06": {
+      "file": "assets/bonus/b06/checkpoint.webp",
+      "frameWidth": 232,
+      "frameHeight": 256,
+      "frames": 9,
+      "pack": "b06",
+      "fps": 10,
+      "loop": false
+    },
+    "checkpoint_b07": {
+      "file": "assets/bonus/b07/checkpoint.webp",
+      "frameWidth": 232,
+      "frameHeight": 256,
+      "frames": 9,
+      "pack": "b07",
+      "fps": 10,
+      "loop": false
+    },
+    "checkpoint_b08": {
+      "file": "assets/bonus/b08/checkpoint.webp",
+      "frameWidth": 232,
+      "frameHeight": 256,
+      "frames": 9,
+      "pack": "b08",
+      "fps": 10,
+      "loop": false
+    },
+    "checkpoint_b09": {
+      "file": "assets/bonus/b09/checkpoint.webp",
+      "frameWidth": 232,
+      "frameHeight": 256,
+      "frames": 9,
+      "pack": "b09",
+      "fps": 10,
+      "loop": false
+    },
+    "checkpoint_b10": {
+      "file": "assets/bonus/b10/checkpoint.webp",
+      "frameWidth": 232,
+      "frameHeight": 256,
+      "frames": 9,
+      "pack": "b10",
+      "fps": 10,
+      "loop": false
     }
   },
   "images": {

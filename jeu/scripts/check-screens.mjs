@@ -505,13 +505,14 @@ async function runScreens(size, context) {
   // Carte bonus : aucune image manquante (0.93.1 : la balise du monde 11, `checkpoint_w11`, n'existait pas ; Phaser posait
   // son carré noir barré de vert à la place de chaque relais). Chaque niveau bonus est ouvert et tout ce qu'il affiche est
   // passé en revue : aucun objet n'a la texture manquante de Phaser. Une seule taille suffit.
-  // Relais (0.95.0) : un niveau bonus dont la balise est découpée (`checkpoint_bNN` dans le manifeste) la montre à chacun
-  // de ses relais, pas celle de la forêt, posée au même point que l'O05 (pied à 42 % d'une case de 192 px).
+  // Relais (0.95.0, les dix en 0.96.0) : chaque niveau bonus a sa balise découpée (`checkpoint_bNN` dans le manifeste) et
+  // la montre à chacun de ses relais, pas celle de la forêt, posée au même point que l'O05 (pied à 42 % d'une case de
+  // 192 px).
   if (size === SIZES[0]) {
     const sprites = JSON.parse(readFileSync(new URL('../public/assets/manifest.json', import.meta.url), 'utf8')).sprites;
     for (let n = 1; n <= 10; n++) {
       const id = 'bonus-' + String(n).padStart(2, '0');
-      const ownCp = 'checkpoint_b' + String(n).padStart(2, '0'), wantCp = sprites[ownCp] ? ownCp : 'checkpoint';
+      const wantCp = 'checkpoint_b' + String(n).padStart(2, '0');
       const { page, errors } = await open(context, { path: `/?niveau=${id}&tout=1` });
       await page.waitForFunction(() => window.__level?.player, null, { timeout: 120_000 });
       const missing = await page.evaluate(() => {
@@ -529,6 +530,7 @@ async function runScreens(size, context) {
       const badFoot = relais.filter(r => Math.abs(r.foot - 0.42 * 192) > 0.01).length;
       const problems = [...missing.map(m => `image manquante : ${m}`), ...errors.map(e => `erreur JavaScript : ${e}`),
         ...(relais.length ? [] : ['aucun relais dans le niveau']),
+        ...(sprites[wantCp] ? [] : [`la planche « ${wantCp} » manque au manifeste`]),
         ...badCp.map(k => `relais dessiné avec « ${k} » au lieu de « ${wantCp} »`),
         ...(badFoot ? [`${badFoot} relais dont le pied n'est pas au point d'ancrage de la balise de la forêt`] : [])];
       if (problems.length) failures.push({ where: `carte bonus · ${id}`, problems });

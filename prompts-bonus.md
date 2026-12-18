@@ -1982,7 +1982,7 @@ Demandé par le joueur le 18 décembre 2026 : « dans les niveaux du monde bonus
 
 **Version 1.1 (18 déc., à partir de la demande 106) :** dernière phrase ajoutée au « FINAL CHECK » (« Make ONE image only… »). Sans elle, ChatGPT refaisait de lui-même chaque planche une seconde fois, en plus petit (deux images par demande) : le quota d'images du forfait a été épuisé à la quatrième demande (reprise à 13:20). Les demandes 102 à 105 ont été envoyées sans cette phrase.
 
-**Où on en est (18 déc., jeu 0.95.0) :** demandes **102 à 105 faites et en jeu** (bibliothèque, cuisine, jouets, train) ; demandes **106 à 111 à faire** (quota d'images rouvert à 13:20). Les niveaux de ces six thèmes gardent la balise O05 de la forêt en attendant.
+**Où on en est (18 déc., jeu 0.96.0) :** les dix demandes sont **faites et en jeu** : 102 à 105 en 0.95.0 (bibliothèque, cuisine, jouets, train), 106 à 111 en 0.96.0 (rapides, marché, arbre-monde, observatoire, théâtre, voyage). Plus rien à générer pour les relais bonus.
 
 | Demande | Thème | Résultat | Fichier retenu (`assets-15-12/bonus/` → `references/08-bonus/`) |
 |---|---|---|---|
@@ -1990,8 +1990,16 @@ Demandé par le joueur le 18 décembre 2026 : « dans les niveaux du monde bonus
 | 103 | Cuisine | ✅ image 1 retenue ; l'image 2 que ChatGPT a refaite seul est trop petite (143 × 197 par dessin), pas téléchargée | `B02-05_balise-cuisine_chrome-01.png` → `B02-05_balise-cuisine.png` |
 | 104 | Jouets | ✅ image 1 retenue ; l'image 2 (`…_chrome-02.png`) est plus petite (168 × 245 par dessin) | `B03-05_balise-jouets_chrome-01.png` → `B03-05_balise-jouets.png` |
 | 105 | Train | ✅ image 1 retenue (une seule faite) | `B04-05_balise-train_chrome-01.png` → `B04-05_balise-train.png` |
+| 106 | Rapides | ✅ une seule image (206 × 313 par dessin) : poteau de bois flotté gris, corde de chanvre, galets moussus, lanterne de fer sombre | `B05-05_balise-rapides_chrome-01.png` → `B05-05_balise-rapides.png` |
+| 107 | Marché | ✅ une seule image (229 × 313) : faisceau de bambous lié de ficelle de palme, socle de teck, lanterne au toit tressé | `B06-05_balise-marche_chrome-01.png` → `B06-05_balise-marche.png` |
+| 108 | Arbre-monde | ✅ une seule image (205 × 326) : branche torsadée, coussin de mousse, fleurs blanches, feuilles, lanterne de laiton | `B07-05_balise-arbre_chrome-01.png` → `B07-05_balise-arbre.png` |
+| 109 | Observatoire | ✅ une seule image (202 × 326) : colonne de marbre blanc à filets de cuivre, laiton, rouage au pied, lanterne à dôme | `B08-05_balise-observatoire_chrome-01.png` → `B08-05_balise-observatoire.png` |
+| 110 | Théâtre | ✅ une seule image (185 × 315) : noyer tourné, bande de velours lie-de-vin, bagues et bras de laiton | `B09-05_balise-theatre_chrome-01.png` → `B09-05_balise-theatre.png` |
+| 111 | Voyage | ✅ une seule image (229 × 317) : bois doré pâle, bague de perles de couleur, tas de pierres ivoire | `B10-05_balise-voyage_chrome-01.png` → `B10-05_balise-voyage.png` |
 
-**Au tri de ces quatre :** neuf dessins séparés (`analyse.mjs`, aussi avec `MINAREA=30` : aucune miette), rien contre les bords, alpha du même profil que les balises des mondes (environ 75 % de pixels transparents, 3 à 4 % à demi transparents au bord des dessins), poteau identique sur les neuf images, flamme ambre seule, matières du thème, ni rose ni violet. Le verre éteint est gris pâle plutôt que sombre : gardé.
+**Au tri des six dernières (106 à 111) :** avec la phrase « Make ONE image only… », ChatGPT n'a fait qu'une image par demande. Il signale lui-même des marges verticales un peu sous les 4 % demandés (11 à 39 px en haut) : rien ne touche un bord, le découpeur n'a rien rogné. Mêmes contrôles que pour les quatre premières, plus la mesure du poteau d'une image à l'autre (écart de couleur moyen 6 à 12 sur 255, 1 à 2 % du contour, comme les balises des mondes 3 et 9). La bague du voyage montre six perles de face (les autres sont derrière le poteau).
+
+**Au tri des quatre premières :** neuf dessins séparés (`analyse.mjs`, aussi avec `MINAREA=30` : aucune miette), rien contre les bords, alpha du même profil que les balises des mondes (environ 75 % de pixels transparents, 3 à 4 % à demi transparents au bord des dessins), poteau identique sur les neuf images, flamme ambre seule, matières du thème, ni rose ni violet. Le verre éteint est gris pâle plutôt que sombre : gardé.
 
 #### 102 · B01-05 — Bibliothèque des géants — balise
 - **Joindre, dans cet ordre :**

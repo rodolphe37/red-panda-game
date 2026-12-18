@@ -589,11 +589,11 @@ précise ; sans tag, la dernière version de `main`.
 - **Ouverture de la carte** (0.94.0) : sur le niveau ouvert le plus avancé, carte bonus comprise (`furthestLevelId`
   dans `game/save.ts`) ; jusqu'à la 0.93.3, elle s'ouvrait sur le dernier niveau du monde 10 même au milieu de la carte
   bonus. `scripts/check-screens.mjs` contrôle les deux.
-- **Relais des niveaux bonus** (0.95.0) : chaque niveau bonus a un relais au dessin de son thème (`checkpoint_bNN`, dans
-  le lot du niveau) ; faits : bibliothèque, cuisine, jouets, train (`BONUS_CHECKPOINTS` dans `LevelScene.ts`), les six
-  autres gardent la balise de la forêt en attendant leur planche. Leur case est plus large que celle de la forêt (232 px
-  au lieu de 192, la lanterne part plus loin) ; `cpOriginX` garde le pied au même endroit. `scripts/check-screens.mjs`
-  contrôle la planche et le pied de chaque relais des dix niveaux.
+- **Relais des niveaux bonus** (0.95.0 : bibliothèque, cuisine, jouets, train ; 0.96.0 : rapides, marché, arbre-monde,
+  observatoire, théâtre, voyage) : chacun des dix niveaux bonus a un relais au dessin de son thème (`checkpoint_b01` à
+  `checkpoint_b10`, dans le lot du niveau ; `checkpointKey` dans `LevelScene.ts`). Leur case est plus large que celle de
+  la forêt (232 px au lieu de 192, la lanterne part plus loin) ; `cpOriginX` garde le pied au même endroit.
+  `scripts/check-screens.mjs` exige la planche de chaque thème et contrôle le pied de chaque relais des dix niveaux.
 - **Images du carnet et de l'inventaire** (0.95.1) : chaque créature et chaque objet est montré cadré sur son dessin, à
   ses proportions (`CutPic` dans `ui/Rules.tsx`). Avant, la case entière de la planche était forcée dans un carré : toute
   image plus large que haute était écrasée (83 créatures sur 104, jusqu'à 44 % pour celles de la carte bonus, 20 % pour

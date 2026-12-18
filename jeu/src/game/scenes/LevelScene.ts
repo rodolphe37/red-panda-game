@@ -752,13 +752,10 @@ const LUMI_W = 104;
 
 type Collectible = { def: EntityDef; sprite: Phaser.GameObjects.Sprite; taken: boolean; value: number; baseY: number; phase: number };
 type Checkpoint = { def: EntityDef; sprite: Phaser.GameObjects.Sprite; lit: boolean };
-/** Thèmes bonus dont la balise est faite (0.95.0 : bibliothèque, cuisine, jouets, train) ; les six autres gardent l'O05 de la
- *  forêt tant que leur planche n'est pas générée (partie 5 de `prompts-bonus.md`, demandes 106 à 111). */
-export const BONUS_CHECKPOINTS: readonly number[] = [1, 2, 3, 4];
 /** Planche de la balise d'un niveau : celle de son monde (0.87.0) ; l'O05 de la forêt pour le monde 1 et l'entraînement.
- *  Carte bonus (monde 11) : celle du thème du niveau (0.95.0, `checkpoint_b01`…, dans le lot du niveau ; `slot` est le
- *  numéro du thème). */
-export const checkpointKey = (world: number | undefined, slot?: number) => world === BONUS_WORLD && slot && BONUS_CHECKPOINTS.includes(slot)
+ *  Carte bonus (monde 11) : celle du thème du niveau (`checkpoint_b01` à `checkpoint_b10`, dans le lot du niveau ;
+ *  `slot` est le numéro du thème ; quatre thèmes en 0.95.0, les dix en 0.96.0). */
+export const checkpointKey = (world: number | undefined, slot?: number) => world === BONUS_WORLD && slot
   ? 'checkpoint_b' + String(slot).padStart(2, '0')
   : !world || world <= 1 || world > 10 ? 'checkpoint' : 'checkpoint_w' + String(world).padStart(2, '0');
 /** Point d'ancrage d'une balise (part de la largeur de son image) : à 42 % d'une case de 192 px, là où est le pied de l'O05.
