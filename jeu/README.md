@@ -578,7 +578,9 @@ précise ; sans tag, la dernière version de `main`.
   les 200 niveaux finis. Un appui mène droit à la carte choisie, sans ouvrir celles d'entre deux (avec les seules
   flèches, aller du monde 10 au monde 1 passait par huit écrans de chargement). Chaque vignette montre les niveaux finis
   (« 14/20 ») ou un cadenas ; le panda est posé sur celle du monde où l'on est. Les vignettes viennent d'une seule image
-  (`shared/ui/map_thumbs.webp`, faite par `node scripts/make-map-thumbs.mjs`, à relancer si une carte change).
+  (`shared/ui/map_thumbs.webp`, faite par `node scripts/make-map-thumbs.mjs`, à relancer si une carte change). La
+  vignette du monde où l'on est a en plus un cadre sobre (0.95.2 : double filet brun foncé, liseré crème, nom en brun
+  foncé ; demandé par le joueur pour cette fenêtre seulement, ni doré ni halo).
 - **Aucun contour de sélection** (0.94.0, demande du joueur, dans tout le jeu) : ni trait, ni anneau, ni halo autour de
   ce qui est choisi. Au doigt et à la souris, rien ne change ; au clavier et à la manette, ce qui est choisi grandit
   (règles en tête de `index.css`, près de `:focus-visible`) : les boutons en bois gagnent 8 px en hauteur et en largeur

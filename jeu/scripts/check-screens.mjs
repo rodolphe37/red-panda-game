@@ -260,6 +260,18 @@ async function runScreens(size, context) {
     await settle(page);
     const tiles = await page.locator('.world-tile').count();
     if (tiles !== 10) failures.push({ where: `${size.name} · sélecteur de monde`, problems: [`${tiles} vignettes au lieu de 10`] });
+    // Le monde où l'on est se distingue des autres (0.95.2) : une seule vignette, à son cadre, entier dans la fenêtre.
+    const here = await page.evaluate(() => {
+      const on = [...document.querySelectorAll('.world-tile.on .world-thumb')], other = document.querySelector('.world-tile:not(.on) .world-thumb');
+      if (on.length !== 1 || !other) return { n: on.length };
+      const a = getComputedStyle(on[0]), b = getComputedStyle(other), r = on[0].getBoundingClientRect(), body = document.querySelector('.overlay.worlds .card-body').getBoundingClientRect();
+      const ring = Math.max(0, ...[...a.boxShadow.matchAll(/0px 0px 0px (\d+(?:\.\d+)?)px/g)].map(m => +m[1]));
+      return { n: 1, framed: a.boxShadow !== b.boxShadow && a.borderTopColor !== b.borderTopColor, ring,
+        inside: r.left - ring >= body.left && r.right + ring <= body.right && r.top - ring >= body.top && r.bottom + ring <= body.bottom };
+    });
+    const hereProblems = here.n !== 1 ? [`${here.n} vignette(s) marquée(s) comme le monde en cours au lieu d'une`]
+      : [...(here.framed && here.ring > 0 ? [] : ['la vignette du monde en cours n\'a pas de cadre qui la distingue']), ...(here.inside ? [] : ['le cadre du monde en cours sort de la fenêtre'])];
+    if (hereProblems.length) failures.push({ where: `${size.name} · sélecteur de monde`, problems: hereProblems });
     await check(page, size, 'sélecteur de monde');
     await page.locator('.worlds .card-close').click();
     await settle(page);

@@ -989,9 +989,13 @@ html.gamepad-on .card button:not(.card-close, .link, .card-corner, .world-tile, 
 .world-tile.locked .world-thumb::after { content: ''; position: absolute; inset: 0; background: rgb(12 20 16 / .62); }
 .world-tile.locked b { color: var(--brun); opacity: .7; }
 .world-lock { position: absolute; z-index: 1; left: 50%; top: 50%; width: 34%; aspect-ratio: 64 / 66; transform: translate(-50%, -50%); }
-/* Le monde où l'on est : le panda posé sur sa vignette, comme sur le niveau choisi de la carte. Aucun contour. */
+/* Le monde où l'on est : le panda posé sur sa vignette, comme sur le niveau choisi de la carte, et un cadre sobre
+   (0.95.2, demandé par le joueur pour cette fenêtre seulement : le panda seul ne suffisait pas à le repérer) : double
+   filet brun foncé séparé par un liseré crème, nom en brun foncé. Posé en ombres : la vignette garde sa taille. */
+.world-tile.on .world-thumb { border-color: #4a2a08; box-shadow: 0 0 0 2px var(--creme), 0 0 0 4px #4a2a08, 0 4px 7px 3px rgb(0 0 0 / .28); }
+.world-tile.on b { color: #4a2a08; }
 .world-here { position: absolute; left: 2%; bottom: 0; height: 74%; aspect-ratio: 1; background-size: 600% 100%; background-position: 0 0; background-repeat: no-repeat; filter: drop-shadow(0 2px 3px rgb(0 0 0 / .6)); pointer-events: none; }
-/* Sélection au clavier et à la manette : aucun contour non plus, la vignette choisie grandit et son nom passe à l'ambre. */
+/* Sélection au clavier et à la manette : aucun contour, la vignette choisie grandit et son nom passe à l'ambre. */
 .card button.world-tile:focus-visible, html.gamepad-on .card button.world-tile.pad-focus { scale: 1.08; z-index: 1; }
 .card button.world-tile:focus-visible b, html.gamepad-on .card button.world-tile.pad-focus b { color: #c9781a; }
 /* Scène étroite (téléphone debout) : quatre vignettes par rangée, la fenêtre défile. */

@@ -3,8 +3,9 @@
 // suivant », passer du monde 10 au monde 1 ouvrait les huit cartes entre les deux, chacune avec son écran de chargement.
 // Les vignettes viennent d'une seule image légère (`scripts/make-map-thumbs.mjs`), posée sur le fond flou déjà dans le
 // code (`mapBlur.ts`) : chaque vignette a ses couleurs tout de suite, le dessin net arrive par-dessus.
-// Aucun contour de sélection (demande du joueur) : le monde où l'on est porte le panda, comme le niveau choisi sur la
-// carte. Au doigt et à la souris, rien ne prend la main ; seuls le clavier et la manette déplacent une sélection.
+// Le monde où l'on est porte le panda, comme le niveau choisi sur la carte, et un cadre sobre (0.95.2, demande du joueur
+// pour cette fenêtre : double filet brun, `.world-tile.on` dans index.css). Aucun contour de sélection ailleurs : au doigt
+// et à la souris, rien ne prend la main ; seuls le clavier et la manette déplacent une sélection (la vignette grandit).
 import { useEffect, useRef } from 'react';
 import { moveFocus } from '../game/gamepad';
 import { Card } from './Card';
