@@ -1,7 +1,7 @@
 import * as Phaser from 'phaser';
 import type { Manifest } from '../assets';
 import { TRAINING_ID, LEVELS, isBonus } from '../level';
-import { furthestLevelId } from '../save';
+import { followCurrentLevel, resumeLevelId } from '../save';
 import { commands, hud } from '../store';
 import { ensureAnims } from './anims';
 
@@ -51,8 +51,9 @@ export class BootScene extends Phaser.Scene {
       v.refresh();
     }
 
-    // L'accueil d'abord ; la carte s'ouvrira sur le niveau le plus avancé (carte bonus comprise).
-    hud.set({ loading: 1, ready: true, screen: 'home', levelId: furthestLevelId() });
+    // L'accueil d'abord ; la carte s'ouvrira sur le niveau en cours (le plus avancé si l'appareil n'en garde pas).
+    hud.set({ loading: 1, ready: true, screen: 'home', levelId: resumeLevelId() });
+    followCurrentLevel();
 
     // En développement : « ?niveau=w01-02 » ouvre directement un niveau.
     if (import.meta.env.DEV) {

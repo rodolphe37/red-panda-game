@@ -203,6 +203,40 @@ export function furthestLevelId(): string {
   return ([...LEVELS, ...BONUS_LEVELS].reverse().find(l => isUnlocked(l.id)) ?? LEVELS[0]).id;
 }
 
+/**
+ * Niveau où reprendre, gardé sur cet appareil (0.98.1, règle du joueur) : le niveau après le dernier fini, même s'il est
+ * déjà fait (le jeu fini, on peut refaire l'aventure depuis n'importe quel niveau) ; un niveau lancé sans être fini, ce
+ * niveau-là. Un niveau seulement touché sur la carte ne compte pas. « Jouer » y ramène au lancement. Le plus avancé des
+ * niveaux ouverts ne suffit pas : le jeu fini, tout est ouvert jusqu'au bonus 10, et un joueur qui recommençait au
+ * monde 1 (en Difficile, par exemple) y était renvoyé. Rangé à part de la progression (rien à synchroniser) : sans lui,
+ * ou s'il n'est plus ouvert, le plus avancé.
+ */
+const CURRENT_KEY = 'panda-aventurier.current.v1';
+const isMapLevel = (id: string) => LEVELS.some(l => l.id === id) || BONUS_LEVELS.some(l => l.id === id);
+
+export function resumeLevelId(): string {
+  let id: string | null = null;
+  try { id = localStorage.getItem(CURRENT_KEY); } catch { /* stockage refusé */ }
+  return id && isMapLevel(id) && isUnlocked(id) ? id : furthestLevelId();
+}
+
+let followed: string | null = null;
+/** Suit le niveau où reprendre (appelé une fois, au démarrage) : niveau lancé, puis son suivant une fois fini. */
+export function followCurrentLevel() {
+  const keep = () => {
+    const { screen, levelId, results } = hud.get();
+    if (!isMapLevel(levelId) || (screen !== 'game' && !results)) return; // entraînement, carte, accueil
+    // Fini sans suivant dans sa liste : W10-20, la carte bonus vient d'ouvrir (le plus avancé) ; le bonus 10, le monde 1.
+    const last = levelId === BONUS_LEVELS[BONUS_LEVELS.length - 1].id;
+    const id = results ? results.next ?? (last ? LEVELS[0].id : furthestLevelId()) : levelId;
+    if (id === followed) return;
+    followed = id;
+    try { localStorage.setItem(CURRENT_KEY, id); } catch { /* stockage refusé : on reprendra au plus avancé */ }
+  };
+  keep();
+  hud.subscribe(keep);
+}
+
 export function introSeen(): boolean { return save.intro === true; }
 export function markIntroSeen() {
   if (save.intro) return;
@@ -421,6 +455,8 @@ export function markJellyKnown() {
 
 export function resetSave() {
   save = { levels: {} };
+  followed = null;
+  try { localStorage.removeItem(CURRENT_KEY); } catch { /* stockage refusé */ }
   hud.set({ levelId: LEVELS[0].id });
   write();
 }

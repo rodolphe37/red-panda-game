@@ -14,7 +14,7 @@ import { useEffect, useRef, useState } from 'react';
 import { sfx } from '../../game/audio';
 import { MODES, mode, setMode, type Mode } from '../../game/difficulty';
 import { GUARDIANS, MINI_GUARDIANS } from '../../game/guardians';
-import { LEVELS } from '../../game/level';
+import { BONUS_LEVELS, LEVELS } from '../../game/level';
 import { markFinaleSeen, markModeUpOffered } from '../../game/save';
 import { hud } from '../../game/store';
 import { Card } from '../Card';
@@ -851,7 +851,12 @@ function FinaleEnd({ focus }: { focus: boolean }) {
   const [from] = useState<Mode>(() => mode());
   const up: Mode | null = from === 'easy' ? 'normal' : from === 'normal' ? 'hard' : null;
   const name = (m: Mode) => MODES.find(x => x.id === m)!.name;
-  const toMap = () => hud.set({ screen: 'map', levelId: LEVELS[0].id });
+  // La carte s'ouvre sur le niveau après celui qu'on vient de faire : après le bonus 10, qui n'en a pas, le monde 1 ;
+  // revue depuis les réglages, sur le niveau en cours, que le mode change ou non (0.98.1, demandé par le joueur).
+  const toMap = () => {
+    const { levelId } = hud.get();
+    hud.set({ screen: 'map', levelId: levelId === BONUS_LEVELS[BONUS_LEVELS.length - 1].id ? LEVELS[0].id : levelId });
+  };
   const choose = (take: boolean) => {
     if (from !== 'hard') markModeUpOffered(from);
     if (take && up) setMode(up);
@@ -877,7 +882,7 @@ function FinaleEnd({ focus }: { focus: boolean }) {
             <p className="set-text">
               {nb('Tu as fini toute l’aventure en mode Difficile : chapeau ! Rejoue chaque monde quand tu veux, pour battre tes temps, décrocher toutes les distinctions, ou simplement pour flâner dans la forêt.')}
             </p>
-            <button className="primary" autoFocus={focus} onClick={toMap}>Retour à la carte</button>
+            <button className="primary" autoFocus={focus} onClick={() => toMap()}>Retour à la carte</button>
           </>
         )}
       </Card>
