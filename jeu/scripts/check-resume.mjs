@@ -4,7 +4,8 @@
 // 1. sans niveau en cours gardé (sauvegarde d'avant la 0.98.1), la carte s'ouvre sur le plus avancé (le bonus 10) ;
 //    W10-20 fini (pas de suivant dans sa liste), la reprise va au bonus 1 ;
 // 2. après W01-02 fini puis l'application rouverte, sur W01-03 (même s'il est déjà fait) ; après le bonus 10, le monde 1 ;
-// 3. un niveau seulement touché sur la carte ne déplace pas la reprise ; un niveau lancé sans être fini, si ;
+// 3. un niveau seulement touché sur la carte ne déplace pas la reprise ; un niveau lancé sans être fini, si ; en passant
+//    d'un monde à l'autre par les flèches, le retour sur le monde du niveau en cours y ramène le panda ;
 // 4. un niveau gardé qui n'est plus ouvert (autre progression chargée) est oublié : le plus avancé ;
 // 5. la progression effacée, le niveau gardé est oublié : la carte repart du premier niveau ;
 // 6. (0.99.0) la pastille du mode en haut à droite de l'accueil, qui ouvre Réglages → Jeu sur la section Difficulté,
@@ -125,7 +126,23 @@ try {
   const third = await play(page);
   ok(third === 'w04-07', `3 bis. W04-07 lancé, application fermée avant la fin : W04-07 (${third})`);
 
-  // 4. Une progression où W04-07 n'est pas ouvert (seulement W01-01 et W01-02 finis).
+  // 3 ter. (0.99.2) Le jeu fini, W01-04 refait : la carte s'ouvre sur W01-05 ; monde suivant par sa flèche, puis retour
+  // au monde 1 : le panda revient sur W01-05 (il allait sur W01-01, tout étant déjà terminé).
+  await page.evaluate(async () => {
+    const { hud } = await import('/src/game/store.ts');
+    hud.set({ screen: 'game', levelId: 'w01-04' });
+    hud.set({ results: { ...(hud.get().results ?? {}), levelId: 'w01-04', next: 'w01-05' } });
+  });
+  await relaunch(page);
+  const start = await play(page);
+  const current = () => page.evaluate(async () => (await import('/src/game/store.ts')).hud.get().levelId);
+  await page.locator('.map-world.next').click();
+  const away = await current();
+  await page.locator('.map-world.prev').click();
+  const back = await current();
+  ok(start === 'w01-05' && away.startsWith('w02') && back === 'w01-05', `3 ter. monde 2 par la flèche puis retour au monde 1 : le panda revient sur W01-05 (${start} → ${away} → ${back})`);
+
+  // 4. Une progression où le niveau gardé n'est pas ouvert (seulement W01-01 et W01-02 finis).
   const early = JSON.stringify({ levels: { [ids[0]]: done, [ids[1]]: done }, intro: true, trained: true });
   await page.evaluate(([k, v]) => localStorage.setItem(k, v), [SAVE, early]);
   await relaunch(page);

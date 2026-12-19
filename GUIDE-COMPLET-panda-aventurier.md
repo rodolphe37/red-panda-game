@@ -2534,6 +2534,9 @@ carte ne compte pas. Le mode de difficulté n'y change rien.
   dans la progression chargée : le plus avancé. Progression effacée : il est oublié.
 - Scène de fin : après le bonus 10, le monde 1 ; revue depuis Réglages → Jeu → Revoir, la carte reste sur le niveau en
   cours, que le mode change ou non.
+- 0.99.2 : sur la carte, passer d'un monde à l'autre (flèches, sélecteur) ou d'un chapitre à l'autre pose le panda sur
+  le niveau en cours s'il est dans ce monde ou ce chapitre (`entry`, `MapScreen.tsx`), sinon, comme avant, sur le plus
+  avancé des niveaux ouverts qui restent à finir. Le jeu fini, tout est terminé : revenir au monde 1 le posait sur W01-01.
 - Contrôle `npm run test:resume` (`scripts/check-resume.mjs`, dans `npm test` et la CI) : le cas du joueur, W10-20 et
   bonus 10 finis, niveau touché sur la carte puis niveau lancé sans être fini, niveau gardé mais fermé, progression
   effacée.

@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { fullscreenForPlay } from '../game/fullscreen';
 import { BONUS_LEVELS, BONUS_WORLD, CHAPTERS, LEVELS, WORLDS, levelNumber } from '../game/level';
-import { isUnlocked, levelSave } from '../game/save';
+import { isUnlocked, levelSave, resumeLevelId } from '../game/save';
 import { commands, hud, useHud } from '../game/store';
 import { openCarnet } from './settings/openCarnet';
 import { Distinctions, Sprite } from './Sprite';
@@ -98,8 +98,15 @@ export function MapScreen() {
   const levels = inWorld.filter(l => (l.chapter ?? 1) === chapter);
 
   const choose = (id: string) => { hud.set({ levelId: id }); setPeek(null); setPeekChapter(null); setFocusPlay(n => n + 1); };
-  /** Le niveau où se placer dans un monde ou un chapitre : le plus avancé des niveaux ouverts qui restent à finir. */
-  const entry = (pool: typeof LEVELS) => [...pool].reverse().find(l => isUnlocked(l.id) && !levelSave(l.id)?.done) ?? pool.find(l => isUnlocked(l.id));
+  /**
+   * Le niveau où se placer dans un monde ou un chapitre : le niveau en cours s'il y est (celui après le dernier fini,
+   * 0.99.2 : le jeu fini, tout est terminé, et revenir au monde 1 posait le panda sur son premier niveau), sinon le plus
+   * avancé des niveaux ouverts qui restent à finir.
+   */
+  const entry = (pool: typeof LEVELS) => {
+    const current = resumeLevelId();
+    return pool.find(l => l.id === current) ?? [...pool].reverse().find(l => isUnlocked(l.id) && !levelSave(l.id)?.done) ?? pool.find(l => isUnlocked(l.id));
+  };
   const goWorld = (n: number) => {
     if (!MAPS.some(w => w.n === n)) return;
     const first = entry(MAP_LEVELS.filter(l => l.world === n));
