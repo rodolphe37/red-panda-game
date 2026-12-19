@@ -497,7 +497,23 @@ html.gamepad-on .card button:not(.card-close, .link, .card-corner, .world-tile, 
 /* Jeu fini : proposition du mode au-dessus (`ui/Overlays.tsx`). */
 .mode-up { display: flex; flex-direction: column; gap: 8px; margin: 4px 0 10px; }
 .mode-up .set-text, .set-text.mode-up { margin: 0; text-align: center; }
-.card .mode-choice button.small:not(.on) { filter: saturate(.35) brightness(1.08); opacity: .82; }
+/* Les deux autres pâlissent : le filtre ne touche que l'image du bouton, pour que la pastille garde sa couleur (0.99.0). */
+.card .mode-choice button.small:not(.on) { opacity: .82; }
+.card .mode-choice button.small:not(.on)::before { filter: saturate(.35) brightness(1.08) drop-shadow(0 2px 3px rgb(0 0 0 / .35)); }
+/* Pastille du mode (`ui/ModeDot.tsx`) : vert feuille, ambre, braise ; un rond plein cerclé de brun presque noir (partie du
+   dessin, demandée par le joueur pour la voir sur le bois des boutons ; pas un contour de sélection), sans halo. */
+.mode-dot { box-sizing: border-box; display: inline-block; flex: none; width: .9em; height: .9em; border-radius: 50%; border: max(1.5px, .13em) solid #1e1206; background: var(--dot); vertical-align: -.1em; }
+.mode-dot.easy { --dot: #5fa65a; }
+.mode-dot.normal { --dot: #e9a93a; }
+.mode-dot.hard { --dot: #c8442b; }
+.card .mode-choice .mode-dot { margin-right: .45em; }
+/* Accueil : le mode en cours, en haut à droite (le joueur), sur une étiquette sombre discrète, à la hauteur du bouton
+   plein écran posé en haut à gauche. */
+.home-mode { position: absolute; right: calc(1.6cqw + var(--sr)); top: 1.6cqw; z-index: 3; margin: 0; border: 0; font-family: inherit; cursor: pointer; transition: scale .1s; white-space: nowrap; display: inline-flex; align-items: center; gap: .5em; padding: .3em .9em; border-radius: 999px; background: rgb(31 20 8 / .55); color: var(--creme); font-size: max(13px, 1.2cqw); font-weight: 700; text-shadow: 0 1px 2px rgb(50 24 4 / .9); }
+/* Bouton (il ouvre Réglages → Jeu) : survol plus clair ; au clavier et à la manette, il grandit, sans contour. */
+.home-mode:hover { background: rgb(31 20 8 / .72); }
+.home-mode:active { translate: 0 1px; }
+.home-mode:focus-visible, html.gamepad-on .home-mode.pad-focus { outline: none; scale: 1.15; }
 /* Le mode en cours : plein ton et un peu plus grand (--grow), sans contour ; les deux autres pâlissent. */
 .card .mode-choice button.small.on { --grow: 6px; margin: -3px; }
 .rcard-actions > * { flex: 1 1 96px; }

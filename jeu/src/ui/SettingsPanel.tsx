@@ -11,6 +11,7 @@ import { MODES, mode, setMode, type Mode } from '../game/difficulty';
 import { levelInfo } from '../game/level';
 import { padEnabled, setPadEnabled } from '../game/gamepad';
 import { PadGuide } from './PadGuide';
+import { ModeDot } from './ModeDot';
 import { reopenWelcome } from '../game/welcome';
 import { useFullscreen } from '../game/fullscreen';
 import { usePwaInstall } from '../game/install';
@@ -22,6 +23,7 @@ import { Rules } from './Rules';
 import { Bestiary } from './Bestiary';
 import { Inventory } from './Inventory';
 import { carnetRequest } from './settings/openCarnet';
+import { modeRequest } from './settings/openMode';
 import { FullscreenCheck, InstallButton, InstallIosHint } from './Install';
 import { BackupSection } from './settings/BackupSection';
 import { ReminderSection } from './settings/ReminderSection';
@@ -52,6 +54,7 @@ let lastTab: TabId = 'son';
 export function SettingsPanel({ onTuning }: { onTuning: () => void }) {
   const [tab, setTabState] = useState<TabId>(() => {
     if (carnetRequest.tab) { carnetRequest.tab = false; lastTab = 'aventure'; }
+    if (modeRequest.tab) { modeRequest.tab = false; lastTab = 'jeu'; }
     return lastTab;
   });
   const tabRefs = useRef<Partial<Record<TabId, HTMLButtonElement | null>>>({});
@@ -155,6 +158,15 @@ function SoundTab() {
 function ModeSection() {
   const [m, setM] = useState<Mode>(mode());
   const screen = useHud(s => s.screen);
+  const choice = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    // Ouvert par la pastille de l'accueil : la section vient en haut du contenu (seul lui défile, comme pour le carnet).
+    if (!modeRequest.scroll) return;
+    modeRequest.scroll = false;
+    const section = choice.current?.closest('section');
+    const box = section?.closest<HTMLElement>('.tab-pane');
+    if (section && box) box.scrollTo({ top: section.getBoundingClientRect().top - box.getBoundingClientRect().top + box.scrollTop });
+  }, []);
   const change = (v: Mode) => {
     forgetTempAssist();
     setMode(v); setM(mode());
@@ -164,10 +176,10 @@ function ModeSection() {
   const cur = MODES.find(x => x.id === m)!;
   return (
     <Section title="Difficulté">
-      <div className="row mode-choice" role="radiogroup" aria-label="Mode de difficulté">
+      <div ref={choice} className="row mode-choice" role="radiogroup" aria-label="Mode de difficulté">
         {MODES.map(x => (
           <button key={x.id} type="button" role="radio" aria-checked={x.id === m} className={`small${x.id === m ? ' on' : ''}`}
-            onClick={() => change(x.id)}>{x.name}</button>
+            onClick={() => change(x.id)}><ModeDot m={x.id} />{x.name}</button>
         ))}
       </div>
       <p className="set-text">{cur.text}</p>

@@ -6,7 +6,9 @@
 // 2. après W01-02 fini puis l'application rouverte, sur W01-03 (même s'il est déjà fait) ; après le bonus 10, le monde 1 ;
 // 3. un niveau seulement touché sur la carte ne déplace pas la reprise ; un niveau lancé sans être fini, si ;
 // 4. un niveau gardé qui n'est plus ouvert (autre progression chargée) est oublié : le plus avancé ;
-// 5. la progression effacée, le niveau gardé est oublié : la carte repart du premier niveau.
+// 5. la progression effacée, le niveau gardé est oublié : la carte repart du premier niveau ;
+// 6. (0.99.0) la pastille du mode en haut à droite de l'accueil, qui ouvre Réglages → Jeu sur la section Difficulté,
+//    et sa légende sur les boutons de ces réglages.
 import { chromium } from 'playwright';
 import { createServer } from 'vite';
 
@@ -134,6 +136,48 @@ try {
   await relaunch(page);
   const fifth = await play(page);
   ok(fifth === ids[0], `5 bis. puis application rouverte : ${ids[0]} (${fifth})`);
+
+  // 6. Pastille du mode sur l'accueil (0.99.0) : en haut à droite, la couleur du mode choisi, la même que sur son bouton
+  //    dans Réglages → Jeu ; elle suit un changement de mode fait dans les réglages.
+  const dot = () => page.evaluate(() => {
+    const p = document.querySelector('.home-mode'), d = p?.querySelector('.mode-dot');
+    if (!p || !d) return null;
+    const r = p.getBoundingClientRect(), s = document.querySelector('.stage').getBoundingClientRect();
+    return { text: p.textContent.trim(), cls: d.className, color: getComputedStyle(d).backgroundColor, topRight: r.right > s.left + s.width * .8 && r.top < s.top + s.height * .15 };
+  });
+  await page.evaluate(async () => (await import('/src/game/store.ts')).hud.set({ screen: 'home' }));
+  const colors = { easy: 'rgb(95, 166, 90)', normal: 'rgb(233, 169, 58)', hard: 'rgb(200, 68, 43)' };
+  for (const [m, name] of [['hard', 'Difficile'], ['easy', 'Facile'], ['normal', 'Normal']]) {
+    await page.evaluate(async m => {
+      const { hud } = await import('/src/game/store.ts');
+      const { setMode } = await import('/src/game/difficulty.ts');
+      hud.set({ settings: true });
+      await new Promise(r => setTimeout(r, 300));
+      setMode(m);
+      hud.set({ settings: false });
+      await new Promise(r => setTimeout(r, 300));
+    }, m);
+    const d = await dot();
+    ok(!!d && d.text === name && d.cls.includes(m) && d.color === colors[m] && d.topRight, `6. accueil, mode ${name} : pastille ${colors[m]} en haut à droite (${JSON.stringify(d)})`);
+  }
+  // Toucher la pastille ouvre Réglages → Jeu, la section Difficulté en haut du contenu.
+  await page.evaluate(async () => (await import('/src/game/store.ts')).hud.set({ settings: false }));
+  await page.locator('.home-mode').click();
+  await page.waitForSelector('.mode-choice');
+  await page.waitForTimeout(300);
+  const opened = await page.evaluate(() => {
+    const tab = document.querySelector('[role="tab"][aria-selected="true"]')?.textContent.trim();
+    const sec = document.querySelector('.mode-choice').closest('section'), box = sec.closest('.tab-pane');
+    return { tab, top: Math.round(sec.getBoundingClientRect().top - box.getBoundingClientRect().top) };
+  });
+  ok(opened.tab === 'Jeu' && Math.abs(opened.top) <= 4, `6 ter. la pastille ouvre Réglages → Jeu sur la section Difficulté (${JSON.stringify(opened)})`);
+  // Légende : chaque bouton de mode des réglages porte sa pastille, de la même couleur, non ternie.
+  const legend = await page.evaluate(() => [...document.querySelectorAll('.mode-choice button')].map(b => {
+    const d = b.querySelector('.mode-dot');
+    return { name: b.textContent.trim(), color: d && getComputedStyle(d).backgroundColor, filter: getComputedStyle(b).filter };
+  }));
+  ok(legend.length === 3 && legend.every((b, i) => b.color === Object.values(colors)[i] && b.filter === 'none'),
+    `6 bis. réglages : Facile, Normal, Difficile portent leur pastille, sans filtre qui la ternisse (${JSON.stringify(legend)})`);
   await context.close();
 } catch (e) {
   failures.push(String(e?.stack ?? e));

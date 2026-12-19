@@ -7,7 +7,7 @@
 // Le mode se garde avec les réglages (`tuning.ts`) : Facile est `assisted`, Difficile est `hard`. Le coup de pouce
 // (`assist.ts`) prête le mode assisté pour un niveau : il passe alors avant Difficile.
 // Ce fichier ne dépend que de `tuning.ts` : les contrôles hors du navigateur (`scripts/check-levels.mjs`, le robot) le lisent.
-import { saveTuning, tuning } from './tuning';
+import { assistedChoice, saveTuning, tuning } from './tuning';
 
 export type Mode = 'easy' | 'normal' | 'hard';
 
@@ -20,6 +20,8 @@ export const MODES: readonly { id: Mode; name: string; text: string }[] = [
 /** Mode en cours (le coup de pouce, qui allume le mode assisté pour un niveau, compte comme Facile). */
 export function mode(): Mode { return tuning.assisted ? 'easy' : tuning.hard ? 'hard' : 'normal'; }
 export const isHard = () => mode() === 'hard';
+/** Mode choisi par le joueur (Réglages → Jeu), sans le coup de pouce : celui de la pastille de l'accueil. */
+export function chosenMode(): Mode { return assistedChoice() ? 'easy' : tuning.hard ? 'hard' : 'normal'; }
 
 /** Choix du joueur (Réglages → Jeu, ou proposition de fin de jeu) : gardé avec les réglages. Le coup de pouce en cours
  *  est oublié par l'appelant (`forgetTempAssist`, `assist.ts`). */

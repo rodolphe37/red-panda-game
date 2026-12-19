@@ -72,6 +72,8 @@ export function setTempAssist(on: boolean | null) {
   else if (on === false) { if (temp) { tuning.assisted = temp.saved; temp = null; } }
   else temp = null; // le joueur a choisi lui-même : son réglage reste
 }
+/** Mode assisté choisi par le joueur, sans le coup de pouce en cours. */
+export const assistedChoice = () => temp ? temp.saved : tuning.assisted;
 
 export function saveTuning() {
   const diff: Partial<Record<keyof Tuning, unknown>> = {};
