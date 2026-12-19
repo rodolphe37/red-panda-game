@@ -13,6 +13,7 @@ import { PadDetected } from './ui/PadGuide';
 import { HomeScreen } from './ui/HomeScreen';
 import { Hud } from './ui/Hud';
 import { IntroScreen } from './ui/IntroScreen';
+import { FinaleScene } from './ui/finale/FinaleScene';
 import { MapScreen } from './ui/MapScreen';
 import { Overlays } from './ui/Overlays';
 import { RotateHint } from './ui/RotateHint';
@@ -56,6 +57,10 @@ export default function App() {
     if (!ready || !firstRun.current) return;
     firstRun.current = false;
     hud.set({ screen: 'intro' });
+  }, [ready]);
+  // En développement, « ?fin » ouvre directement la scène de fin.
+  useEffect(() => {
+    if (ready && import.meta.env.DEV && new URLSearchParams(window.location.search).has('fin')) hud.set({ screen: 'finale' });
   }, [ready]);
   // Une partie commence : le rappel du jour n'a plus à sonner aujourd'hui.
   useEffect(() => { if (screen === 'game') markPlayedToday(); }, [screen]);
@@ -150,8 +155,9 @@ export default function App() {
         {ready && screen === 'map' && <MapScreen />}
         {ready && screen === 'home' && <HomeScreen />}
         {ready && screen === 'intro' && <IntroScreen />}
+        {ready && screen === 'finale' && <FinaleScene />}
         {/* Plein écran : proposé dès le premier écran (l'histoire, au tout premier lancement), pas seulement à l'accueil. */}
-        {ready && screen !== 'game' && <FullscreenButton />}
+        {ready && screen !== 'game' && screen !== 'finale' && <FullscreenButton />}
         {ready && (screen === 'home' || screen === 'map') && welcome && !settings && <WelcomeScreen />}
         {ready && conflict && !conflictLater && screen !== 'game' && !settings && !welcome && (
           <ConflictDialog onClose={chosen => { if (chosen) setConflict(false); else setConflictLater(true); }} />

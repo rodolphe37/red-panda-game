@@ -13,13 +13,15 @@ export type Results = {
   training?: boolean;
   /** Le mode assisté accordé pour ce niveau (coup de pouce) vient de repasser en normal. */
   assistEnded?: boolean;
+  /** Ce niveau achève toute l'aventure, pour la première fois : l'écran de fin mène à la scène de fin (`ui/finale`). */
+  finale?: boolean;
 };
 
 export type HudState = {
   loading: number; // 0 → 1
   ready: boolean;
   /** Écran affiché : l'accueil, l'introduction, la carte du monde ou un niveau. */
-  screen: 'home' | 'intro' | 'map' | 'game';
+  screen: 'home' | 'intro' | 'map' | 'game' | 'finale';
   /** Panneau des réglages (son, crédits) ouvert par-dessus l'écran. */
   settings: boolean;
   levelId: string;
@@ -99,9 +101,10 @@ export function useHud<T>(select: (s: HudState) => T): T {
 
 /**
  * Commandes envoyées par l'interface au jeu.
- * `start` lance le niveau `hud.levelId` ; `next` lance le niveau suivant des résultats ; `map` revient à la carte.
+ * `start` lance le niveau `hud.levelId` ; `next` lance le niveau suivant des résultats ; `map` revient à la carte ;
+ * `finale` quitte le niveau pour la scène de fin.
  */
-export type Command = 'restart' | 'resume' | 'pause' | 'respawn' | 'start' | 'next' | 'map' | 'assist-yes' | 'assist-no';
+export type Command = 'restart' | 'resume' | 'pause' | 'respawn' | 'start' | 'next' | 'map' | 'finale' | 'assist-yes' | 'assist-no';
 const commandListeners = new Set<(c: Command) => void>();
 export const commands = {
   send: (c: Command) => [...commandListeners].forEach(l => l(c)),

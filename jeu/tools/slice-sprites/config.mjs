@@ -86,6 +86,13 @@ export const IMAGES = [
 SHEETS.push(
   panda('panda_chest', PL + 'PL19_ouverture-coffre_6_v2_src.png', 8, false),
   panda('panda_party', PL + 'PL23_celebration_8_v2_src.png', 9, true),
+  // Scène de fin : Nima a laissé sa lanterne dans la Grande Lanterne, ces planches le montrent sans elle.
+  panda('panda_joy', PL + 'PL27_joie-fin_12_sans-lanterne_src.png', 12, true, { pack: 'dom' }),
+  panda('panda_walk_free', PL + 'PL28_marche_8_sans-lanterne_src.png', 10, true, { pack: 'dom' }),
+  panda('panda_run_free', PL + 'PL29_course_8_sans-lanterne_src.png', 14, true, { pack: 'dom' }),
+  // Début de la scène de fin : la marche et le geste de lever la lanterne, dessinés comme la référence (mèches à l'arrière de la tête).
+  panda('panda_walk_lantern', PL + 'PL31_marche-lanterne-fin_8_src.png', 10, true, { pack: 'dom' }),
+  panda('panda_lift', PL + 'PL30_leve-lanterne-fin_8_src.png', 6, false, { pack: 'dom' }),
   panda('panda_interact', PL + 'PL13_interaction_4_v2_src.png', 10, false),
 
   { key: 'branchotin', src: EN + 'EN04_branchotin_avertissement-marche_10_v2.png', out: 'characters/enemies/branchotin', cell: [160, 160], padX: 10, anchor: 'feet', groundY: 156, minArea: 20000, meta: { fps: 12, loop: true } },
@@ -258,6 +265,12 @@ IMAGES.push(
   { key: 'intro_2', src: IL + 'A19-2_intro_lanternes-s-eteignent_16x9_v3.png', height: 900, jpg: true, pack: 'dom', out: 'shared/ui/intro_2' },
   { key: 'intro_3', src: IL + 'A19-3_intro_decouverte-lanterne_16x9_v2.png', height: 900, jpg: true, pack: 'dom', out: 'shared/ui/intro_3' },
   { key: 'intro_4', src: IL + 'A19-4_intro_depart-sentier_16x9_v2.png', height: 900, jpg: true, pack: 'dom', out: 'shared/ui/intro_4' },
+  // Scène de fin (0.98.0, guide § 12.72) : la forêt des lucioles éteinte puis rallumée (même cadrage), la clairière de la
+  // fête, la forêt à l'aube. Gardées à leur taille d'origine : la caméra de la scène s'en approche.
+  { key: 'finale_1a', src: IL + 'FIN-01a_fin_foret-eteinte_16x9_v3.png', height: 941, jpg: true, pack: 'dom', out: 'shared/finale/foret_eteinte' },
+  { key: 'finale_1b', src: IL + 'FIN-01b_fin_foret-rallumee_16x9_v3.png', height: 941, jpg: true, pack: 'dom', out: 'shared/finale/foret_rallumee' },
+  { key: 'finale_2', src: IL + 'FIN-02_fin_clairiere-fete_16x9_v3.png', height: 941, jpg: true, pack: 'dom', out: 'shared/finale/clairiere' },
+  { key: 'finale_3', src: IL + 'FIN-03_fin_foret-aube_16x9_v3.png', height: 941, jpg: true, pack: 'dom', out: 'shared/finale/aube' },
   { key: 'panda_success', src: IL + 'A12-A14_reussite-reprise_2_v2.png', crop: { left: 34, top: 7, width: 782, height: 864 }, height: 480, pack: 'dom', out: 'shared/ui/panda_success' },
   { key: 'panda_retry', src: IL + 'A12-A14_reussite-reprise_2_v2.png', crop: { left: 889, top: 146, width: 816, height: 714 }, height: 420, pack: 'dom', out: 'shared/ui/panda_retry' },
 );

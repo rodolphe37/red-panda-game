@@ -12,7 +12,7 @@ import { LOW_H, Player, type Vine, type Wind } from '../player';
 import type { CaveFoe } from '../save';
 import { foeTip } from '../bestiary';
 import { Weather, WEATHER } from '../weather';
-import { memoryKnown, markMemoryKnown, pendulumKnown, markPendulumKnown, emberKnown, markEmberKnown, beltKnown, markBeltKnown, ventKnown, markVentKnown, bubbleKnown, markBubbleKnown, tideKnown, markTideKnown, heatKnown, markHeatKnown, slipKnown, markSlipKnown, auroraKnown, gustKnown, markAuroraKnown, markGustKnown, markMoonKnown, moonKnown, echoKnown, markEchoKnown, markMirrorKnown, mirrorKnown, getSave, glideKnown, markGlideKnown, markShellKnown, markVineKnown, markPushKnown, markSpringKnown, markDropKnown, dropKnown, markPrismKnown, prismKnown, markCrusherKnown, crusherKnown, markTiltKnown, tiltKnown, foeKnown, markFoeKnown, markFoeSeen, jellyKnown, markJellyKnown, linkKnown, markLinkKnown, markTrained, markWindKnown, pushKnown, recordResult, shellKnown, springKnown, vineKnown, windKnown } from '../save';
+import { memoryKnown, markMemoryKnown, pendulumKnown, markPendulumKnown, emberKnown, markEmberKnown, beltKnown, markBeltKnown, ventKnown, markVentKnown, bubbleKnown, markBubbleKnown, tideKnown, markTideKnown, heatKnown, markHeatKnown, slipKnown, markSlipKnown, auroraKnown, gustKnown, markAuroraKnown, markGustKnown, markMoonKnown, moonKnown, echoKnown, markEchoKnown, markMirrorKnown, mirrorKnown, getSave, glideKnown, markGlideKnown, markShellKnown, markVineKnown, markPushKnown, markSpringKnown, markDropKnown, dropKnown, markPrismKnown, prismKnown, markCrusherKnown, crusherKnown, markTiltKnown, tiltKnown, foeKnown, markFoeKnown, markFoeSeen, jellyKnown, markJellyKnown, linkKnown, markLinkKnown, markTrained, markWindKnown, pushKnown, recordResult, adventureComplete, finaleSeen, shellKnown, springKnown, vineKnown, windKnown } from '../save';
 import { commands, ENTRY_MIN, hud } from '../store';
 import { entryTexts } from '../loadingText';
 import { BELL_GAP, BELL_NEAR, CONCH_TIME, HAMMER_FALL, HOURGLASS_TIME, JAR_RADIUS, JAR_SPEED, PEARL_TIME, POWER, PRISM_REACH, STAR_LOTUS, syncPerks, VANE_PUSH } from '../powers';
@@ -5449,12 +5449,14 @@ export class LevelScene extends Phaser.Scene {
       time: this.elapsed, fireflies: this.collected, hurts: this.hurts,
       fragments: guardian ? [0, 1, 2].map(() => this.hurts <= 1) : fragments,
     });
+    // Toute l'aventure vient de s'achever (le dernier niveau bonus, en général) : l'écran de fin mène à la scène de fin.
+    const finale = !training && adventureComplete() && !finaleSeen();
     this.time.delayedCall(guardian ? 1200 : 1900, () => hud.set({
       prompt: null,
       results: {
         levelId: this.levelId, levelName: this.level.name, guardian, next: training ? null : nextLevel(this.levelId), training,
         time: this.elapsed, fireflies: this.collected, firefliesTotal: hud.get().firefliesTotal,
-        fragments: fragments.filter(Boolean).length, hurts: this.hurts, assistEnded,
+        fragments: fragments.filter(Boolean).length, hurts: this.hurts, assistEnded, ...(finale ? { finale } : {}),
       },
     }));
   }

@@ -130,13 +130,16 @@ export const MUSIC = {
   music_b08: 'musique/au02_b08_aletheia.mp3',
   music_b09: 'musique/au02_b09_whispers-invoke-paranoia.mp3',
   music_b10: 'musique/au02_b10_hope-for-change.mp3',
+  // Scène de fin (0.98.0) : « A Mushroom » (SunixMuz, CC BY 4.0), la musique d'accueil d'Orbia Mania, choisie par le joueur
+  // le 19 déc. Prise dans le fichier d'Orbia (`public/music/mushroom-v4.m4a`) : 1 s de pré-lecture, puis la boucle de 61,44 s.
+  music_finale: 'musique/au02_fin_a-mushroom_orbia-v4.m4a',
 };
 
 /** Musiques coupées avant leur fin (s) : la boîte à musique finit sur 3,3 s de silence, qui s'entendraient à chaque boucle. */
 const CUT = { music_w07: 101.1, music_w08: 96.05, music_w08_dusk: 86.9, music_boss8: 104.05, music_mini8: 101.1,
   music_w09: 69.2, music_w09_dusk: 109.6, music_boss9: 99.05, music_mini9: 108.85,
   music_w10: 85.35, music_w10_dusk: 76.85, music_boss10: 55.4, music_mini10: 84.55,
-  music_b01: 76.7, music_b02: 85.6, music_b03: 82.0, music_b04: 94.65, music_b05: 90.55, music_b06: 117.35, music_b07: 121.65, music_b08: 122.2, music_b09: 102.05, music_b10: 72.05,
+  music_b01: 76.7, music_b02: 85.6, music_b03: 82.0, music_b04: 94.65, music_b05: 90.55, music_b06: 117.35, music_b07: 121.65, music_b08: 122.2, music_b09: 102.05, music_b10: 72.05, music_finale: 61.44,
   gust: 1.6 };
 /** Sons coupés, fondus sur leur fin (s) : la rafale souffle 1,5 s, le courant d'air en dure 3. */
 const FADE = { gust: 0.45 };
@@ -148,7 +151,7 @@ const FADE = { gust: 0.45 };
 const START = { music_w08: 150, music_w08_dusk: 68.85, music_boss8: 104.5, music_mini8: 71.3,
   music_w09: 73.9, music_w09_dusk: 80.05, music_boss9: 153.35, music_mini9: 83.4,
   music_w10: 66.4, music_w10_dusk: 62.15, music_boss10: 102.35, music_mini10: 48,
-  music_b01: 120.45, music_b02: 76.3, music_b03: 63.35, music_b04: 36.05, music_b05: 24.95, music_b06: 29.25, music_b07: 118.75, music_b08: 85.4, music_b09: 98.25, music_b10: 73.75 };
+  music_b01: 120.45, music_b02: 76.3, music_b03: 63.35, music_b04: 36.05, music_b05: 24.95, music_b06: 29.25, music_b07: 118.75, music_b08: 85.4, music_b09: 98.25, music_b10: 73.75, music_finale: 1 };
 
 const ff = (args) => spawnSync('ffmpeg', ['-hide_banner', '-nostdin', ...args], { encoding: 'utf8' });
 

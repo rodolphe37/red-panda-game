@@ -288,6 +288,58 @@ html.gamepad-on .card button:not(.card-close, .link, .card-corner, .world-tile, 
 .intro button.primary { --bh: max(42px, 5cqw); font-size: max(15px, 2.1cqw); }
 .intro button.intro-skip { position: absolute; top: 2cqw; right: 2cqw; opacity: .9; }
 @media (prefers-reduced-motion: reduce) { .intro-img { transition: none; } .intro-box p { animation: none; } }
+/* Scène de fin (ui/finale, 0.98.0) : la scène 16:9 couvre l'écran ; la caméra (transform de .fin-scene) la déplace.
+   Dans la scène : les décors (z 0), les lumières du fond (z 1), les personnages (z 2, rangés par leurs pieds), les
+   lumières du devant (z 3). Les tailles des personnages sont en cqh : en hauteur de la scène. */
+.fin { overflow: hidden; background: #05080b; }
+.fin-stage { position: absolute; inset: 0; overflow: hidden; }
+.fin-scene { position: absolute; left: 0; top: 0; transform-origin: 0 0; container-type: size; will-change: transform; }
+.fin-tab { position: absolute; inset: 0; }
+.fin-bg { position: absolute; inset: 0; z-index: 0; background: center / 100% 100% no-repeat; }
+.fin-actors { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
+.fin-actor { position: absolute; display: block; background-repeat: no-repeat; will-change: transform, background-position; }
+.fin-lights { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 3; pointer-events: none; }
+.fin-lights.back { z-index: 1; }
+/* Rayons de lumière : autour de la Grande Lanterne qui se rallume, et du soleil levant à l'aube. */
+.fin-rays {
+  position: absolute; z-index: 0; width: 150cqh; height: 150cqh; pointer-events: none; mix-blend-mode: screen;
+  background: repeating-conic-gradient(from 0deg, rgb(255 226 150 / 0) 0deg 7deg, rgb(255 226 150 / .5) 10deg, rgb(255 226 150 / 0) 13deg 22deg);
+  -webkit-mask-image: radial-gradient(closest-side, #000 8%, rgb(0 0 0 / .5) 38%, transparent 100%);
+  mask-image: radial-gradient(closest-side, #000 8%, rgb(0 0 0 / .5) 38%, transparent 100%);
+  transform: translate(-50%, -50%);
+}
+.fin-rays.sun { width: 190cqh; height: 190cqh; background: repeating-conic-gradient(from 0deg, rgb(255 236 190 / 0) 0deg 9deg, rgb(255 236 190 / .45) 13deg, rgb(255 236 190 / 0) 17deg 31deg); }
+/* Nom d'un gardien qui arrive, au-dessus de sa tête. */
+.fin-name {
+  position: absolute; transform: translate(-50%, -100%); padding: .25em .8em; border-radius: 999px; white-space: nowrap; opacity: 0;
+  font: 700 max(12px, 2.6cqh) / 1.2 'Fraunces Variable', Georgia, serif; color: #fff4cf; background: rgb(40 24 10 / .62);
+  text-shadow: 0 1px 2px rgb(0 0 0 / .8);
+}
+.fin-vignette { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse at 50% 45%, transparent 55%, rgb(0 0 0 / .45) 100%); }
+.fin-flash { position: absolute; inset: 0; pointer-events: none; opacity: 0; background: radial-gradient(circle at 50% 45%, #fffbe8, #ffe3a0 60%, #ffd27a); }
+.fin-fade { position: absolute; inset: 0; pointer-events: none; background: #05080b; }
+.fin-wait { position: absolute; inset: auto 0 12% 0; margin: 0; text-align: center; font-size: max(15px, 2.2cqw); color: var(--creme); opacity: .8; animation: intro-text 1.2s ease-out; }
+/* Les phrases du récit, l'une après l'autre, en bas de l'écran. */
+.fin-cap { position: absolute; inset: auto 0 0 0; padding: 7cqw 8cqw max(2.4cqw, calc(10px + var(--sb, 0px))); display: flex; justify-content: center; text-align: center; pointer-events: none; background: linear-gradient(transparent, rgb(6 10 8 / .78) 62%); }
+.fin-cap p { margin: 0; max-width: 72cqw; font-size: max(15px, 2.2cqw); line-height: 1.35; color: var(--creme); text-shadow: 0 2px 4px rgb(0 0 0 / .9); animation: intro-text .8s ease-out; }
+/* L'écran de fin, à gauche : Nima et la racine illuminée restent visibles à droite. */
+.fin-end { position: absolute; inset: 0; display: grid; align-items: center; justify-items: start; padding: 0 0 0 max(4cqw, calc(12px + var(--sl, 0px))); animation: fin-in 1s ease-out; }
+.fin-end .card { max-width: min(500px, 56cqw); min-width: 0; }
+.fin-end .card-body { gap: 8px; }
+.fin-title { font-size: max(34px, 5.2cqw); margin: 2px 0 4px; }
+/* Sur le parchemin de la carte, le titre crème de l'accueil se perdait : ici il est à l'encre brun cuivré, en relief clair. */
+.fin-title { color: #6b3416; text-shadow: 0 .02em 0 #fff6dc, 0 .045em .09em #00000026; }
+.fin-title small { color: #9a4f1d; text-shadow: 0 .05em 0 #fff6dc; }
+@keyframes fin-in { from { opacity: 0; transform: translateY(12px); } }
+@container (max-height: 470px) {
+  .fin-end .card { --frame: 22px; max-height: 92%; }
+  .fin-end .card-title { --rh: 54px; font-size: 21px; }
+  .fin-title { font-size: 30px; }
+  .fin-end .set-text { font-size: 13px; line-height: 1.3; }
+  .fin-end button { --bh: 40px; font-size: 15px; }
+  .fin-end button.primary { --bh: 44px; font-size: 16px; }
+}
+@media (prefers-reduced-motion: reduce) { .fin-cap p, .fin-end { animation: none; } }
 
 /* ── Réglages : volumes et crédits ── */
 /* ── Réglages (sur le modèle de Gemmora Blast) : la fenêtre parchemin, des onglets en haut, seul le contenu défile ── */
@@ -446,7 +498,8 @@ html.gamepad-on .card button:not(.card-close, .link, .card-corner, .world-tile, 
 .mode-up { display: flex; flex-direction: column; gap: 8px; margin: 4px 0 10px; }
 .mode-up .set-text, .set-text.mode-up { margin: 0; text-align: center; }
 .card .mode-choice button.small:not(.on) { filter: saturate(.35) brightness(1.08); opacity: .82; }
-.card .mode-choice button.small.on { box-shadow: 0 0 0 3px var(--ambre); }
+/* Le mode en cours : plein ton et un peu plus grand (--grow), sans contour ; les deux autres pâlissent. */
+.card .mode-choice button.small.on { --grow: 6px; margin: -3px; }
 .rcard-actions > * { flex: 1 1 96px; }
 /* « Enregistrer la carte » sur sa propre ligne, sous « Copier » et « Imprimer » : deux rangées au lieu de trois. */
 .rcard-actions > .rcard-save { order: 1; flex-basis: 100%; }
@@ -854,6 +907,7 @@ html.gamepad-on .card button:not(.card-close, .link, .card-corner, .world-tile, 
 .fs-btn { left: calc(1.6cqw + var(--sl)); }
 .install { left: calc(2cqw + var(--sl)); }
 .intro button.intro-skip { right: calc(2cqw + var(--sr)); }
+.fin-cap { padding-left: calc(8cqw + var(--sl)); padding-right: calc(8cqw + var(--sr)); }
 /* Carte : les emplacements sont donnés en pourcentage de l'image. L'image couvre la scène (elle déborde en haut et en
    bas quand la scène est plus allongée qu'elle) ; ce calque a exactement sa forme, les pastilles restent donc sur
    leurs clairières. */

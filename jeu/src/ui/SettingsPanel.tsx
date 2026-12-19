@@ -1,10 +1,10 @@
 import { useEffect, useRef, useState, type KeyboardEvent as ReactKeyboardEvent } from 'react';
 import { fetchLatestVersion, forceUpdate, isNewer } from '../game/appUpdate';
 import { CAN_VIBRATE, setAudioSettings, sfx, useAudioSettings } from '../game/audio';
-import { resetSave, getSave, lotusPerLevel } from '../game/save';
+import { resetSave, getSave, lotusPerLevel, finaleSeen } from '../game/save';
 import { computeStats } from '../game/stats';
 import { GameTitle } from './GameTitle';
-import { hud, useHud } from '../game/store';
+import { commands, hud, useHud } from '../game/store';
 import { startTraining } from '../game/training';
 import { forgetTempAssist } from '../game/assist';
 import { MODES, mode, setMode, type Mode } from '../game/difficulty';
@@ -237,6 +237,7 @@ function GameTab({ toast, onTuning }: { toast: (text: string) => void; onTuning:
           <button type="button" className="small" onClick={() => { hud.set({ settings: false, screen: 'home' }); reopenWelcome(); }}>L’accueil</button>
           <button type="button" className="small" onClick={() => hud.set({ settings: false, screen: 'intro' })}>L’histoire</button>
           <button type="button" className="small" onClick={startTraining}>L’entraînement</button>
+          {finaleSeen() && <button type="button" className="small" onClick={() => commands.send('finale')}>La fin</button>}
         </div>
       </Section>
       <Section title="Physique">
@@ -372,6 +373,7 @@ function AboutTab() {
           <p>Music: Sunset Evening by MakiRose — https://makirose.itch.io/sunset-evening</p>
           <p>Music: Nostalgic Music Box by megumi-ryu (itch.io)</p>
           <p>Music: “Endless Blue”, “Facticity”, “Haven”, “Crux”, “Hedgehog’s Dilemma”, “The Other Side”, “Creative Destruction”, “Girl in the Moon”, “Dilemma”, “Despair”, “Nonexistent”, “Morning Bell”, “Authenticity”, “Laissez-faire”, “Tangled”, “A Different World By Night”, “The Water and the Well”, “Bush Week”, “Shapes Within the Jade”, “Aletheia”, “Whispers Invoke Paranoia” and “Hope For Change” by Nihilore — https://nihilore.com<br />Licensed under Creative Commons Attribution 4.0 International</p>
+          <p>Music: “A Mushroom” by SunixMuz (itch.io)<br />Licensed under CC BY 4.0</p>
           <p>Menu Music Loops by SamWritesMusic</p>
           <p>Guardian themes rendered with the TimGM6mb soundfont by Tim Brechbill</p>
           <p><b>Effets sonores</b></p>

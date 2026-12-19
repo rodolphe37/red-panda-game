@@ -397,6 +397,12 @@
    "seconds": 72.05,
    "bytes": 1030030,
    "source": "musique/au02_b10_hope-for-change.mp3"
+  },
+  "finale": {
+   "file": "assets/audio/music/finale.m4a",
+   "seconds": 61.45,
+   "bytes": 876644,
+   "source": "musique/au02_fin_a-mushroom_orbia-v4.m4a"
   }
  }
 }

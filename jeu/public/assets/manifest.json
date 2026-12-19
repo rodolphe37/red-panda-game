@@ -6224,6 +6224,51 @@
       "pack": "w10",
       "fps": 10,
       "loop": false
+    },
+    "panda_joy": {
+      "file": "assets/characters/panda/panda_joy.webp",
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "frames": 12,
+      "pack": "dom",
+      "fps": 12,
+      "loop": true
+    },
+    "panda_walk_free": {
+      "file": "assets/characters/panda/panda_walk_free.webp",
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "frames": 8,
+      "pack": "dom",
+      "fps": 10,
+      "loop": true
+    },
+    "panda_run_free": {
+      "file": "assets/characters/panda/panda_run_free.webp",
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "frames": 8,
+      "pack": "dom",
+      "fps": 14,
+      "loop": true
+    },
+    "panda_walk_lantern": {
+      "file": "assets/characters/panda/panda_walk_lantern.webp",
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "frames": 8,
+      "pack": "dom",
+      "fps": 10,
+      "loop": true
+    },
+    "panda_lift": {
+      "file": "assets/characters/panda/panda_lift.webp",
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "frames": 8,
+      "pack": "dom",
+      "fps": 6,
+      "loop": false
     }
   },
   "images": {
@@ -8578,6 +8623,30 @@
       "width": 864,
       "height": 392,
       "pack": "b04"
+    },
+    "finale_1a": {
+      "file": "assets/shared/finale/foret_eteinte.webp",
+      "width": 1672,
+      "height": 941,
+      "pack": "dom"
+    },
+    "finale_1b": {
+      "file": "assets/shared/finale/foret_rallumee.webp",
+      "width": 1672,
+      "height": 941,
+      "pack": "dom"
+    },
+    "finale_2": {
+      "file": "assets/shared/finale/clairiere.webp",
+      "width": 1672,
+      "height": 941,
+      "pack": "dom"
+    },
+    "finale_3": {
+      "file": "assets/shared/finale/aube.webp",
+      "width": 1672,
+      "height": 941,
+      "pack": "dom"
     }
   }
 }

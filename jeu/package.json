@@ -1,7 +1,7 @@
 {
   "name": "panda-aventurier",
   "private": true,
-  "version": "0.97.0",
+  "version": "0.98.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -11,7 +11,7 @@
     "lint": "oxlint --deny-warnings",
     "test": "npm run lint && npm run test:css && npm run test:sprites && npm run test:edges && npm run test:levels && npm run test:screens && npm run test:gamepad && npm run test:server",
     "test:css": "node scripts/check-css.mjs",
-    "test:sprites": "node scripts/check-sprites.mjs && node scripts/make-bestiary-boxes.mjs --check && node scripts/make-decor-boxes.mjs --check && node scripts/check-foe-size.mjs",
+    "test:sprites": "node scripts/check-sprites.mjs && node scripts/make-bestiary-boxes.mjs --check && node scripts/make-decor-boxes.mjs --check && node scripts/check-foe-size.mjs && node scripts/make-finale-sheets.mjs --check",
     "test:edges": "node scripts/check-edges.mjs",
     "test:levels": "node scripts/check-levels.mjs",
     "test:screens": "node scripts/check-screens.mjs",

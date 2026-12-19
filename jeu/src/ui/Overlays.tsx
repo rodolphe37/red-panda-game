@@ -71,8 +71,11 @@ export function Overlays() {
             </p>
           )}
           <BonusOpened />
-          <ModeUp />
-          {results.next
+          {/* La scène de fin propose elle-même le mode au-dessus. */}
+          {!results.finale && <ModeUp />}
+          {results.finale
+            ? <button className="primary" autoFocus onClick={() => commands.send('finale')}>Voir la fin de l’aventure</button>
+            : results.next
             ? <button className="primary" autoFocus onClick={() => commands.send('next')}>Niveau suivant</button>
             : <button className="primary" autoFocus onClick={() => commands.send('map')}>Retour à la carte</button>}
           <div className="row">

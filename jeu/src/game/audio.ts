@@ -26,7 +26,9 @@ export type SfxId = keyof typeof SFX;
 
 const MUSIC = { menu: 0.5, w01: 0.5, w01_dusk: 0.5, w02: 0.5, w02_dusk: 0.5, w03: 0.5, w03_dusk: 0.5, w04: 0.5, w04_dusk: 0.5, w05: 0.5, w05_dusk: 0.5, w06: 0.5, w06_dusk: 0.5, w07: 0.5, w07_dusk: 0.5, w08: 0.5, w08_dusk: 0.5, w09: 0.5, w09_dusk: 0.5, w10: 0.5, w10_dusk: 0.5, boss: 0.55, boss2: 0.55, boss3: 0.55, boss8: 0.55, mini8: 0.55, boss9: 0.55, mini9: 0.55, boss10: 0.55, mini10: 0.55,
   // Carte bonus : un morceau par niveau, choisi par le joueur le 15 déc. (`levelTrack`).
-  b01: 0.5, b02: 0.5, b03: 0.5, b04: 0.5, b05: 0.5, b06: 0.5, b07: 0.5, b08: 0.5, b09: 0.5, b10: 0.5 } as const;
+  b01: 0.5, b02: 0.5, b03: 0.5, b04: 0.5, b05: 0.5, b06: 0.5, b07: 0.5, b08: 0.5, b09: 0.5, b10: 0.5,
+  // Scène de fin (`ui/finale`) : « A Mushroom », la musique d'accueil d'Orbia Mania (choisie par le joueur le 19 déc.).
+  finale: 0.5 } as const;
 export type Track = keyof typeof MUSIC;
 
 // ── Réglages du joueur ──
@@ -223,7 +225,7 @@ export function worldMusicUrls(world: number): string[] {
 // ── Chef d'orchestre : la musique suit l'écran, et baisse en pause ou sur les résultats ──
 function follow() {
   const s = hud.get();
-  const track: Track | null = !s.ready ? null : s.screen !== 'game' ? 'menu' : levelTrack(s.levelId);
+  const track: Track | null = !s.ready ? null : s.screen === 'finale' ? 'finale' : s.screen !== 'game' ? 'menu' : levelTrack(s.levelId);
   const duck = s.screen === 'game' && (s.paused || s.results !== null);
   if (duck !== ducked) { ducked = duck; applyVolumes(); }
   if (track !== wanted) setMusic(track);

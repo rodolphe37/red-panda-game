@@ -52,6 +52,10 @@ export async function createGame(parent: HTMLElement): Promise<Phaser.Game> {
       const { levelId: current, results } = hud.get();
       const levelId = isTraining(current) ? furthestLevelId() : results?.next ?? current;
       hud.set({ screen: 'map', levelId, results: null, paused: false, prompt: null, tutoKey: null, boss: null, packLoading: false, packFetch: false, entryAt: 0, wide: false });
+    } else if (c === 'finale') {
+      // Scène de fin (`ui/finale`) : depuis l'écran de fin du dernier niveau, ou Réglages → Revoir. Elle ramène à la carte.
+      game.scene.stop('level');
+      hud.set({ screen: 'finale', settings: false, results: null, paused: false, prompt: null, tutoKey: null, boss: null, packLoading: false, packFetch: false, entryAt: 0, wide: false });
     }
   });
   game.events.once(Phaser.Core.Events.DESTROY, off);

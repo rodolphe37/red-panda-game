@@ -18,6 +18,8 @@ export type LevelSave = {
 const FLAGS = ['intro', 'glide', 'shell', 'vine', 'wind', 'spring', 'push', 'drop', 'prism', 'crusher', 'link', 'trained', 'crab', 'shade', 'top', 'slug', 'mole', 'jelly', 'hog', 'crow', 'squirrel', 'spider', 'puppet', 'beetle', 'paperbird', 'windbag', 'tilt', 'roncebulle', 'branchotin', 'eclatillon', 'medusa', 'plume', 'skyfish', 'whirl', 'gust', 'aurora', 'sheep', 'kite', 'louse', 'frog', 'moth', 'reed', 'angler', 'moon', 'mirror', 'dragonfly', 'turtle', 'scorpion', 'snake', 'cactus', 'jerboa', 'lizard', 'jar', 'echo', 'penguin', 'snowball', 'stoat', 'icicle', 'pup', 'flake', 'heat', 'slip', 'hermit', 'urchin', 'puffer', 'anemone', 'bubble', 'tide', 'gull', 'shrimp', 'lavasnail', 'soot', 'hammer', 'ant', 'cauldron', 'spark', 'ember', 'belt', 'vent', 'lantern', 'ashmoth', 'statue', 'shroud', 'glass', 'wisp', 'memory', 'pendulum',
   // Jeu fini : le passage au mode au-dessus a déjà été proposé depuis Facile, depuis Normal (`difficulty.ts`).
   'upEasy', 'upNormal',
+  // Scène de fin vue (0.98.0, `ui/finale`).
+  'finale',
   // Jeu fini : l'ouverture de la carte bonus a déjà été annoncée (écran de fin, `ui/Overlays.tsx`).
   'bonusOpen',
   // Carte bonus : ennemis des thèmes déjà passés deux fois (consigne en jeu).
@@ -156,6 +158,16 @@ export function recordResult(id: string, r: { time: number; fireflies: number; f
 
 /** Les 200 niveaux sont finis. */
 export function gameFinished(): boolean { return LEVELS.every(l => save.levels[l.id]?.done); }
+
+/** Toute l'aventure finie : les 200 niveaux et les dix niveaux de la carte bonus. La scène de fin se joue alors. */
+export function adventureComplete(): boolean { return gameFinished() && BONUS_LEVELS.every(l => save.levels[l.id]?.done); }
+/** La scène de fin a déjà été jouée : elle ne revient plus d'elle-même (Réglages → Jeu → Revoir → La fin). */
+export function finaleSeen(): boolean { return save.finale === true; }
+export function markFinaleSeen() {
+  if (save.finale) return;
+  save.finale = true;
+  write();
+}
 
 /** Jeu fini : le passage de `from` au mode au-dessus a déjà été proposé (une fois par mode). */
 export function modeUpOffered(from: 'easy' | 'normal'): boolean { return save[from === 'easy' ? 'upEasy' : 'upNormal'] === true; }
