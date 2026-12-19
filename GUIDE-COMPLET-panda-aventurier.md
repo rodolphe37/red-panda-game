@@ -2557,6 +2557,8 @@ mode des réglages pour avoir la référence.
   identique hors pastille.
 - Contrôle : `scripts/check-resume.mjs` § 6 (couleur et place de la pastille dans les trois modes, ouverture des
   réglages sur la section Difficulté, légende des réglages sans filtre).
+- 0.99.1 : ce contrôle répond lui-même à `/api/health` (comme check-screens) ; sinon, en ouvrant les réglages, Vite
+  écrivait une erreur de proxy (`ECONNREFUSED`, pas de serveur du jeu) dans le journal de la CI.
 
 ## 12.39 Fin du monde 5 faite par Claude dans Chrome (11 décembre 2026, 23 images, dossier `assets-10-12/W05/`)
 

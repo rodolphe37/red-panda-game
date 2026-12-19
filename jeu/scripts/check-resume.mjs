@@ -31,6 +31,10 @@ const SAVE = 'panda-aventurier.save.v1', CURRENT = 'panda-aventurier.current.v1'
 async function open() {
   const context = await browser.newContext({ viewport: { width: 1280, height: 800 } });
   context.setDefaultTimeout(90_000);
+  // Pas de serveur du jeu pendant ce contrôle : les réglages demandent la version publiée (`/api/health`), on y répond
+  // ici, comme check-screens, sans quoi Vite écrit une erreur de proxy dans le journal de la CI (0.99.1).
+  await context.route('**/api/**', route => new URL(route.request().url()).pathname === '/api/health'
+    ? route.fulfill({ json: { ok: true, version: 'test' } }) : route.fulfill({ status: 503, body: '' }));
   const page = await context.newPage();
   await page.addInitScript(() => {
     if (sessionStorage.getItem('prepared')) return;
