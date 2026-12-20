@@ -309,12 +309,6 @@ html.gamepad-on .card button:not(.card-close, .link, .card-corner, .world-tile, 
   transform: translate(-50%, -50%);
 }
 .fin-rays.sun { width: 190cqh; height: 190cqh; background: repeating-conic-gradient(from 0deg, rgb(255 236 190 / 0) 0deg 9deg, rgb(255 236 190 / .45) 13deg, rgb(255 236 190 / 0) 17deg 31deg); }
-/* Nom d'un gardien qui arrive, au-dessus de sa tête. */
-.fin-name {
-  position: absolute; transform: translate(-50%, -100%); padding: .25em .8em; border-radius: 999px; white-space: nowrap; opacity: 0;
-  font: 700 max(12px, 2.6cqh) / 1.2 'Fraunces Variable', Georgia, serif; color: #fff4cf; background: rgb(40 24 10 / .62);
-  text-shadow: 0 1px 2px rgb(0 0 0 / .8);
-}
 .fin-vignette { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse at 50% 45%, transparent 55%, rgb(0 0 0 / .45) 100%); }
 .fin-flash { position: absolute; inset: 0; pointer-events: none; opacity: 0; background: radial-gradient(circle at 50% 45%, #fffbe8, #ffe3a0 60%, #ffd27a); }
 .fin-fade { position: absolute; inset: 0; pointer-events: none; background: #05080b; }

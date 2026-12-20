@@ -8,7 +8,7 @@ import { fileURLToPath } from 'node:url';
 
 const REF = fileURLToPath(new URL('../../../references/05-illustrations/', import.meta.url));
 const OUT = fileURLToPath(new URL('../../public/', import.meta.url));
-const ICON = REF + 'A03_icone-application_v2.png';
+const ICON = REF + 'A03_icone-application_v3.png';
 const SILHOUETTE = REF + 'A03_icone-notification_silhouette-blanche_v2.png';
 
 const icon = (size, name) => sharp(ICON).resize(size, size).png({ compressionLevel: 9, palette: true, quality: 92 }).toFile(OUT + name);

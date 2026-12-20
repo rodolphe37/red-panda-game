@@ -142,7 +142,9 @@ const guestArrive = (gs: Guest) => gs.at + Math.abs(gs.x - guestStart(gs)) / GUA
 const guestX = (gs: Guest, u: number) => lerp(guestStart(gs), gs.x, seg(u, gs.at, guestArrive(gs)));
 
 // ── Tableau 3 : l'aube (FIN-03) ──
-const HOLLOW = { x: 0.745, y: 0.63 };
+// Le creux de la racine (FIN-03 v4, 0.99.4) : le même que celui où Nima trouve sa lanterne dans l'introduction (A19-3),
+// à la même échelle par rapport à lui, soit environ 8 % de la hauteur de l'image.
+const HOLLOW = { x: 0.764, y: 0.71 };
 /**
  * Nima n'a plus sa lanterne (elle est restée dans la Grande Lanterne) : il arrive sur le sentier, s'arrête devant la racine
  * et saute de joie quand les lucioles tourbillonnent autour de lui, quand le creux s'embrase, puis sous la lanterne du ciel.
@@ -280,16 +282,29 @@ function build(stage: HTMLElement, fx: { back: Lights; front: Lights }, still: b
   const guests = [...GUESTS, ...MINIS].map(gs => {
     const actor = new Actor(a2, gs.key, gs.size, { anchor: 'game' });
     actor.y = gs.y; actor.alpha = 0;
-    const tag = el(a2, 'fin-name');
-    tag.textContent = gs.name.charAt(0).toUpperCase() + gs.name.slice(1);
-    tag.style.zIndex = '2000';
     // Pas des gardiens : environ 0,09 fois leur hauteur par image de marche.
     const fps = Math.min(14, Math.max(6, stepFps(1, 1 / GUARDIAN_SPEED, gs.size, 0.09)));
-    return { gs, actor, tag, arr: guestArrive(gs), show: 0, fps, phase: R() * 6.28 };
+    return { gs, actor, arr: guestArrive(gs), show: 0, fps, phase: R() * 6.28 };
   });
-  // Les noms passent un par un, dans l'ordre des arrivées, à 0,75 s d'écart au moins : jamais plus de deux à l'écran,
-  // même quand plusieurs petits gardiens arrivent ensemble (tous les noms affichés saturaient la fête).
+  // Le moment où l'on voit bien chacun (`show`) : un par un, dans l'ordre des arrivées, à 0,75 s d'écart au moins. Son
+  // nom s'y affichait jusqu'en 0.99.3 ; retiré en 0.99.4 (demande du joueur), le rythme des plans de la caméra reste.
   [...guests].sort((a, b) => a.arr - b.arr).reduce((prev, g) => (g.show = Math.max(g.arr + 0.3, prev + 0.75)), -99);
+  // Les plans de l'arrivée des gardiens (0.99.4) : la caméra ne suit plus chacun depuis le bord (elle cadrait alors un
+  // bord vide, et traversait la clairière toutes les secondes) ; elle attend chaque groupe du côté où il arrive, une
+  // seconde avant le premier, et y reste le temps des réveils : quatre plans, gauche, droite, gauche, droite. Elle ne
+  // part que 0,8 s après le dernier `show` du plan, sans arriver plus de 0,4 s avant le premier du suivant.
+  const SHOTS2 = [['sylv', 'prism'], ['brind'], ['nimb', 'selu', 'duna'], ['givre', 'coral', 'bras']]
+    .map(ids => guests.filter(x => ids.some(id => x.gs.key === `${id}_appease`)))
+    .reduce<{ fx: number; fy: number; z: number; a: number; b: number; last: number }[]>((shots, who, i) => {
+      const fx = who.reduce((m, x) => m + x.gs.x, 0) / who.length;
+      const fy = who.reduce((m, x) => m + x.gs.y - x.gs.size * 0.5, 0) / who.length;
+      const first = Math.min(...who.map(x => x.arr)), last = Math.max(...who.map(x => x.show));
+      const a = Math.min(Math.max(first - 1.0, i ? shots[i - 1].last + 0.8 : 2.9), first - 0.4);
+      shots.push({ fx, fy, z: 1.32, a, b: a + 0.9, last });
+      return shots;
+    }, []);
+  /** Puis un plan large sur le milieu : Lumaëlle et les petits gardiens arrivent de partout. */
+  const WIDE2 = SHOTS2[SHOTS2.length - 1].last + 0.4;
   const creatures = CREATURES.map((c, i) => {
     const actor = new Actor(a2, c.move, CREATURE_SIZE);
     const left = c.x < 0.5;
@@ -398,7 +413,7 @@ function build(stage: HTMLElement, fx: { back: Lights; front: Lights }, still: b
       const ox = nx + (Math.cos(a0) * orbit) / ASPECT, oy = ny + Math.sin(a0) * orbit * 0.75;
       const cx = lerp(sx, ox, 0.5) + (R() - 0.5) * 0.25, cy = Math.min(sy, oy) - 0.08 - R() * 0.12;
       const ex = nx + (Math.cos(a0 + turn) * orbit) / ASPECT, ey = ny + Math.sin(a0 + turn) * orbit * 0.75;
-      const hx = HOLLOW.x + (R() - 0.5) * 0.085, hy = HOLLOW.y + (R() - 0.25) * 0.11;
+      const hx = HOLLOW.x + (R() - 0.5) * 0.036, hy = HOLLOW.y + (R() - 0.5) * 0.045;
       const T_FLY = 1.8, T_ORBIT = 1.6, T_IN = 1.1, inAt = start + T_FLY + T_ORBIT + T_IN;
       const pt = i < shape.length ? shape[i] : null;
       const rise = pt ? BLOOM + 0.3 + (i / shape.length) * 1.6 : Infinity, T_RISE = 3.2;
@@ -587,7 +602,7 @@ function build(stage: HTMLElement, fx: { back: Lights; front: Lights }, still: b
       nima2.render(t);
 
       // Les invités : entrée (marche, vol, nage), réveil heureux, puis sauts de joie et attente animée, en boucle.
-      for (const { gs, actor, tag, arr, show, fps, phase } of guests) {
+      for (const { gs, actor, arr, fps, phase } of guests) {
         const x = guestX(gs, u), moving = u >= gs.at && u < arr;
         actor.alpha = u < gs.at ? 0 : 1;
         actor.x = x;
@@ -617,10 +632,6 @@ function build(stage: HTMLElement, fx: { back: Lights; front: Lights }, still: b
         }
         if (!moving && u < gs.at) actor.x = guestStart(gs);
         actor.render(t);
-        // Le nom se montre à son tour, environ une seconde, puis s'efface.
-        const tagA = Math.min(seg(u, show, show + 0.25), 1 - seg(u, show + 1.0, show + 1.35));
-        tag.style.opacity = tagA.toFixed(3);
-        if (tagA > 0) { tag.style.left = `${gs.x * 100}%`; tag.style.top = `${(actor.top - 0.012) * 100}%`; }
       }
       // Les créatures accourent du bord le plus proche, puis sautent de joie, regardent autour d'elles, et recommencent.
       for (const { c, actor, start, at, arr, fps, phase } of creatures) {
@@ -657,25 +668,18 @@ function build(stage: HTMLElement, fx: { back: Lights; front: Lights }, still: b
       }
       if (fx.back.count('amb') < 35) fx.back.add(firefly(R(), 0.1 + R() * 0.6, 8 + R() * 8));
 
-      // Caméra : une grue descend du ciel plein de lanternes jusqu'à Nima qui accourt ; puis elle survole la clairière
-      // d'un invité à l'autre en suivant chacun pendant son entrée, recule pour montrer toute la fête, lève les yeux
-      // vers le ciel quand les lanternes s'envolent et que les gerbes éclatent, et redescend sur la fête.
+      // Caméra : une grue descend du ciel plein de lanternes jusqu'à Nima qui accourt ; puis elle attend chaque groupe
+      // de gardiens là où il arrive (SHOTS2), passe en plan large pour les petits gardiens, recule pour montrer toute la
+      // fête, lève les yeux vers le ciel quand les lanternes s'envolent et que les gerbes éclatent, et redescend.
       cam = { z: 1.35, fx: 0.5, fy: 0.28, shake: 0, rot: -1.2 };
       cam = mix(cam, { z: 1.35, fx: nima2.x + 0.06, fy: 0.74, rot: 0.4 }, inOut(seg(u, 0.2, 2.8)));
-      const all = guests.map(x => x.gs);
-      let gx = guestX(all[0], u), gy = all[0].y - all[0].size * 0.55;
-      for (let i = 1; i < all.length; i++) {
-        const w = inOut(seg(u, all[i].at - 0.2, all[i].at + 0.9));
-        gx = lerp(gx, guestX(all[i], u), w);
-        gy = lerp(gy, all[i].y - all[i].size * 0.55, w);
-      }
-      cam = mix(cam, { z: 1.32, fx: gx, fy: gy, rot: 0.8 * Math.sin(u * 0.45) }, inOut(seg(u, 2.6, 3.8)));
+      SHOTS2.forEach((sh, i) => { cam = mix(cam, { z: sh.z, fx: sh.fx, fy: sh.fy, rot: i % 2 ? -0.4 : 0.4 }, inOut(seg(u, sh.a, sh.b))); });
+      cam = mix(cam, { z: 1.15, fx: 0.5, fy: 0.56, rot: 0 }, inOut(seg(u, WIDE2, WIDE2 + 1.2)));
       cam = mix(cam, { z: 1, fx: 0.5, fy: 0.52, rot: 0 }, inOut(seg(u, 17.6, 20.0)));
       cam = mix(cam, { z: 1.28, fx: 0.5, fy: 0.27, rot: -0.8 }, inOut(seg(u, 20.6, 23.4)));
       cam = mix(cam, { z: 1.02, fx: 0.5, fy: 0.55, rot: 0 }, inOut(seg(u, 24.6, 27.0)));
       cam = mix(cam, { z: 1.1, fx: 0.5, fy: 0.6, rot: 0.5 }, inOut(seg(u, 27.0, 28.5)));
-      // Un petit coup de zoom à chaque réveil, un plus grand quand Nima saute de joie.
-      for (const { arr } of guests) cam.z += 0.035 * pulse(u, arr + 0.3);
+      // Un coup de zoom quand Nima saute de joie (plus à chaque réveil : quinze à-coups en quinze secondes, brouillon).
       for (const j of N2_JOY) cam.z += 0.05 * pulse(u, j + 0.2, 0.8);
     } else {
       const v = t - T3;
@@ -695,8 +699,8 @@ function build(stage: HTMLElement, fx: { back: Lights; front: Lights }, still: b
       // Le creux de la racine : il s'allume à mesure que les lucioles entrent, s'embrase, puis garde une lueur de nid.
       const fill = seg(v, RIVER + 2.2, BLOOM);
       const hollowA = v < BLOOM ? 0.15 + 0.45 * fill : 0.55 + 0.45 * bloom;
-      fx.back.orbs.push({ x: HOLLOW.x, y: HOLLOW.y + 0.01, size: (v < BLOOM ? 0.12 + 0.1 * fill : 0.24 + 0.28 * bloom) + 0.01 * Math.sin(t * 2.3), color: WARM, alpha: v >= RIVER ? hollowA : 0 });
-      fx.front.orbs.push({ x: HOLLOW.x, y: HOLLOW.y + 0.02, size: 0.05 + 0.06 * bloom, color: GOLD, alpha: v >= RIVER + 2.2 ? 0.25 + 0.5 * fill * (1 - 0.4 * seg(v, BLOOM, BLOOM + 3)) + 0.5 * bloom : 0 });
+      fx.back.orbs.push({ x: HOLLOW.x, y: HOLLOW.y + 0.005, size: (v < BLOOM ? 0.05 + 0.04 * fill : 0.1 + 0.2 * bloom) + 0.005 * Math.sin(t * 2.3), color: WARM, alpha: v >= RIVER ? hollowA : 0 });
+      fx.front.orbs.push({ x: HOLLOW.x, y: HOLLOW.y + 0.008, size: 0.025 + 0.05 * bloom, color: GOLD, alpha: v >= RIVER + 2.2 ? 0.25 + 0.5 * fill * (1 - 0.4 * seg(v, BLOOM, BLOOM + 3)) + 0.5 * bloom : 0 });
       // La lanterne du ciel : son trait de lumière s'allume quand les lucioles s'y posent, un halo doré respire derrière.
       const skyA = seg(v, SKY_DONE - 1.5, SKY_DONE + 0.5);
       const lineA = seg(v, SKY_DONE - 0.6, SKY_DONE + 0.4) * (0.85 + 0.15 * Math.sin(t * 2.2)) + 0.25 * sky;

@@ -5,7 +5,7 @@ import sharp from 'sharp';
 
 const SIZE = 64;
 // Tête du panda dans le portrait 512 × 512 (oreilles, lunettes et foulard compris).
-const crop = { left: 56, top: 36, width: 400, height: 400 };
+const crop = { left: 41, top: 16, width: 430, height: 430 };
 const r = Math.round(SIZE * 0.2);
 const mask = Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${SIZE}" height="${SIZE}"><rect width="${SIZE}" height="${SIZE}" rx="${r}" fill="#fff"/></svg>`);
 

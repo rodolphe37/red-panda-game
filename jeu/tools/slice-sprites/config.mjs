@@ -22,19 +22,19 @@ const panda = (key, src, fps, loop, extra = {}) => ({
 
 export const SHEETS = [
   panda('panda_idle', PL + 'PL02_attente_6_src.png', 6, true),
-  panda('panda_walk', PL + 'PL03_marche_8_v2_src.png', 10, true),
+  panda('panda_walk', PL + 'PL03_marche_8_v3_src.png', 10, true),
   panda('panda_run', PL + 'PL01_course_8_v2_src.png', 14, true),
-  panda('panda_startstop', PL + 'PL04_demarrage-freinage_6_v2_src.png', 12, false),
-  panda('panda_jump', PL + 'PL05_saut_8_v2_src.png', 12, false),
+  panda('panda_startstop', PL + 'PL04_demarrage-freinage_6_v3_src.png', 12, false),
+  panda('panda_jump', PL + 'PL05_saut_8_v3_src.png', 12, false),
   panda('panda_land', PL + 'PL06_reception_4_v2_src.png', 16, false),
   panda('panda_crouch', PL + 'PL07_accroupi_4_v2_src.png', 12, false),
   panda('panda_slide', PL + 'PL08_glissade_6_v2_src.png', 12, false),
   panda('panda_glide', PL + 'PL09_plane_6_src.png', 10, true),
   panda('panda_lantern', PL + 'PL12_lanterne_6_v2_src.png', 14, false),
   panda('panda_hurt', PL + 'PL15_choc_4_v2-profil_src.png', 10, false),
-  panda('panda_respawn', PL + 'PL17_reapparition_4_v2_src.png', 8, false),
-  panda('panda_victory', PL + 'PL18_victoire_8_v2_src.png', 10, false),
-  panda('panda_roll', PL + 'PL26_roulade_6_v2_src.png', 16, true),
+  panda('panda_respawn', PL + 'PL17_reapparition_4_v3_src.png', 8, false),
+  panda('panda_victory', PL + 'PL18_victoire_8_v3_src.png', 10, false),
+  panda('panda_roll', PL + 'PL26_roulade_6_v3_src.png', 16, true),
   panda('panda_climb', PL + 'PL10_grimper_6_src.png', 9, true),
   // Pousser (PL25 v2) : la caisse peinte est effacée de chaque image ; celle du jeu (O25) se pose à l'endroit des mains.
   // Seules les trois images d'appui (effort) sont gardées, en boucle.
@@ -84,8 +84,8 @@ export const IMAGES = [
 // `pack` : 'boss' = chargé seulement dans l'arène ; 'dom' = utilisé par l'interface React, jamais chargé par Phaser.
 
 SHEETS.push(
-  panda('panda_chest', PL + 'PL19_ouverture-coffre_6_v2_src.png', 8, false),
-  panda('panda_party', PL + 'PL23_celebration_8_v2_src.png', 9, true),
+  panda('panda_chest', PL + 'PL19_ouverture-coffre_6_v3_src.png', 8, false),
+  panda('panda_party', PL + 'PL23_celebration_8_v3_src.png', 9, true),
   // Scène de fin : Nima a laissé sa lanterne dans la Grande Lanterne, ces planches le montrent sans elle.
   panda('panda_joy', PL + 'PL27_joie-fin_12_sans-lanterne_src.png', 12, true, { pack: 'dom' }),
   panda('panda_walk_free', PL + 'PL28_marche_8_sans-lanterne_src.png', 10, true, { pack: 'dom' }),
@@ -93,7 +93,7 @@ SHEETS.push(
   // Début de la scène de fin : la marche et le geste de lever la lanterne, dessinés comme la référence (mèches à l'arrière de la tête).
   panda('panda_walk_lantern', PL + 'PL31_marche-lanterne-fin_8_src.png', 10, true, { pack: 'dom' }),
   panda('panda_lift', PL + 'PL30_leve-lanterne-fin_8_src.png', 6, false, { pack: 'dom' }),
-  panda('panda_interact', PL + 'PL13_interaction_4_v2_src.png', 10, false),
+  panda('panda_interact', PL + 'PL13_interaction_4_v3_src.png', 10, false),
 
   { key: 'branchotin', src: EN + 'EN04_branchotin_avertissement-marche_10_v2.png', out: 'characters/enemies/branchotin', cell: [160, 160], padX: 10, anchor: 'feet', groundY: 156, minArea: 20000, meta: { fps: 12, loop: true } },
   // Escargot de mousse (EN02) : 0–3 reptation, 4 surprise, 5 rentrée, 6 caché, 7 antenne qui ressort.
@@ -267,14 +267,14 @@ IMAGES.push(
   { key: 'home_9x16', src: IL + 'A04_accueil_9x16_v3.png', height: 1280, jpg: true, pack: 'dom', out: 'shared/ui/home_9x16' },
   { key: 'intro_1', src: IL + 'A19-1_intro_monde-illumine_16x9_v2.png', height: 900, jpg: true, pack: 'dom', out: 'shared/ui/intro_1' },
   { key: 'intro_2', src: IL + 'A19-2_intro_lanternes-s-eteignent_16x9_v3.png', height: 900, jpg: true, pack: 'dom', out: 'shared/ui/intro_2' },
-  { key: 'intro_3', src: IL + 'A19-3_intro_decouverte-lanterne_16x9_v2.png', height: 900, jpg: true, pack: 'dom', out: 'shared/ui/intro_3' },
-  { key: 'intro_4', src: IL + 'A19-4_intro_depart-sentier_16x9_v2.png', height: 900, jpg: true, pack: 'dom', out: 'shared/ui/intro_4' },
+  { key: 'intro_3', src: IL + 'A19-3_intro_decouverte-lanterne_16x9_v3.png', height: 900, jpg: true, pack: 'dom', out: 'shared/ui/intro_3' },
+  { key: 'intro_4', src: IL + 'A19-4_intro_depart-sentier_16x9_v3.png', height: 900, jpg: true, pack: 'dom', out: 'shared/ui/intro_4' },
   // Scène de fin (0.98.0, guide § 12.72) : la forêt des lucioles éteinte puis rallumée (même cadrage), la clairière de la
   // fête, la forêt à l'aube. Gardées à leur taille d'origine : la caméra de la scène s'en approche.
   { key: 'finale_1a', src: IL + 'FIN-01a_fin_foret-eteinte_16x9_v3.png', height: 941, jpg: true, pack: 'dom', out: 'shared/finale/foret_eteinte' },
   { key: 'finale_1b', src: IL + 'FIN-01b_fin_foret-rallumee_16x9_v3.png', height: 941, jpg: true, pack: 'dom', out: 'shared/finale/foret_rallumee' },
   { key: 'finale_2', src: IL + 'FIN-02_fin_clairiere-fete_16x9_v3.png', height: 941, jpg: true, pack: 'dom', out: 'shared/finale/clairiere' },
-  { key: 'finale_3', src: IL + 'FIN-03_fin_foret-aube_16x9_v3.png', height: 941, jpg: true, pack: 'dom', out: 'shared/finale/aube' },
+  { key: 'finale_3', src: IL + 'FIN-03_fin_foret-aube_16x9_v4.png', height: 941, jpg: true, pack: 'dom', out: 'shared/finale/aube' },
   // Poses du panda à côté des fenêtres (A12 + A14, refaites en peluche avec la lanterne carrée en 0.99.3).
   { key: 'panda_success', src: IL + 'A12-A14_reussite-reprise_2_v3.png', crop: { left: 55, top: 10, width: 756, height: 865 }, height: 480, pack: 'dom', out: 'shared/ui/panda_success' },
   { key: 'panda_retry', src: IL + 'A12-A14_reussite-reprise_2_v3.png', crop: { left: 868, top: 149, width: 811, height: 726 }, height: 420, pack: 'dom', out: 'shared/ui/panda_retry' },
@@ -667,7 +667,7 @@ const w4 = 'worlds/w04/', W4 = { pack: 'w04' };
 const sky = (sheet) => ({ ...sheet, pack: 'w04' });
 SHEETS.push(
   // Le panda porté par un courant éveillé (PL21) : 6 images en boucle.
-  panda('panda_carried', PL + 'PL21_porte-par-le-vent_6_v2_src.png', 10, true, W4),
+  panda('panda_carried', PL + 'PL21_porte-par-le-vent_6_v3_src.png', 10, true, W4),
   // Ennemis : chacun a le comportement d'un ennemi du village, découpé dans les mêmes cases pour que le jeu les pose
   // pareil. Méduse de nuage (EN13) = araignée sans fil ; plumette d'orage (EN14) = ballotin de vent ; poisson-volant
   // (EN15) = oiseau de papier ; tourbillon de coton (EN16) = crabe qui fonce par impulsions. Planche A : 0 face,

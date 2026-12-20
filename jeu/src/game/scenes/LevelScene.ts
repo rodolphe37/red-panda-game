@@ -56,9 +56,10 @@ const PANDA_ORIGIN_Y = 236 / 256;
 /**
  * Caisse : côté (u), vitesse de poussée (u/s). La caisse passe devant le panda : sur la pose de poussée, les mains
  * (coupées net là où était la caisse peinte) entrent sous sa face. PUSH_HANDS : décalage de la pose vers la caisse (u),
- * négatif : la coupe tombe sinon au tiers de la caisse et la tête du panda passe derrière.
+ * négatif : la coupe tombe sinon au tiers de la caisse et la tête du panda passe derrière. À -9, il restait un jour
+ * d'environ 4 u entre les pattes et la caisse (0.99.4) : à -5, les pattes la touchent et le museau s'arrête à sa face.
  */
-const CRATE = 48, PUSH_SPEED = 95, PUSH_HANDS = -9;
+const CRATE = 48, PUSH_SPEED = 95, PUSH_HANDS = -5;
 
 /** Ordre d'affichage, du fond vers l'avant. */
 /** Écran le plus allongé que la scène remplit (au-delà, des bandes noires) et rapprochement maximal de la caméra. */
