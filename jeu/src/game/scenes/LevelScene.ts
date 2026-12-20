@@ -1562,8 +1562,11 @@ export class LevelScene extends Phaser.Scene {
     if (tempAssistLevel() !== null && tempAssistLevel() !== this.levelId && endTempAssist()) {
       notice = 'Le mode assisté est repassé en normal (Réglages → Jeu → Difficulté pour le garder)';
     }
+    // L'arène du gardien reste en 16:9 sur ordinateur (son illustration floutée dans les marges) ; sur téléphone, la scène
+    // prend le format de l'écran (0.99.5) et `applyView` élargit la vue tant qu'elle reste dans l'illustration. Prévu en
+    // 0.80.0, cela n'avait jamais pris effet : l'interface gardait la scène en 16:9, la caméra ne voyait donc pas plus large.
     hud.set({
-      screen: 'game', levelId: this.levelId, levelName: this.level.name, packLoading: this.holding, packProgress: this.holding ? 1 - this.entryShare : 1, packFetch: false, wide: this.level.theme !== 'arena',
+      screen: 'game', levelId: this.levelId, levelName: this.level.name, packLoading: this.holding, packProgress: this.holding ? 1 - this.entryShare : 1, packFetch: false, wide: this.level.theme !== 'arena' || window.matchMedia('(pointer: coarse)').matches,
       vigour: 3, ...this.lotusHud(), notice, fireflies: 0, firefliesTotal: this.fireflies.reduce((n, f) => n + f.value, 0) + this.bonusTotal,
       fragments: [false, false, false], lanternReady: 1, prompt: null, paused: false, results: null,
     });

@@ -148,7 +148,7 @@ export default function App() {
       className={playing && !wide && ARENA_BG[levelId] ? 'app arena' : 'app'}
       style={playing && !wide && ARENA_BG[levelId] ? { ['--arena' as string]: `url(${import.meta.env.BASE_URL}${ARENA_BG[levelId]})` } : undefined}
     >
-      <div className={playing && !wide ? 'stage' : 'stage wide'} inert={problem !== null}>{/* seule l'arène du gardien reste en 16:9 */}
+      <div className={playing && !wide ? 'stage' : 'stage wide'} inert={problem !== null}>{/* seule l'arène du gardien reste en 16:9, sur ordinateur */}
         <div ref={host} className="game-host" />
         {playing && <Hud />}
         {playing && <TouchControls />}
