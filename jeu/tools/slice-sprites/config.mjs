@@ -246,7 +246,8 @@ IMAGES.push(
   { key: 'mg04_portrait', src: EN + 'MG04-J_crabe-geode-royal_portrait_v2.png', trim: 40, height: 420, pack: 'dom', out: 'shared/ui/mg04_portrait' },
   { key: 'brind_portrait', src: EN + 'G03-J_brindacier_portrait_v2.png', trim: 40, height: 420, pack: 'dom', out: 'shared/ui/brind_portrait' },
   { key: 'bg_arena_w03', src: OB + 'W03-15_nid-brindacier_fond_16x9_v2.png', height: 1080, jpg: true, pack: 'boss3', out: 'worlds/w03/bg_arena' },
-  // Illustrations : écran de chargement (paysage et portrait), panda des écrans de réussite et de pause.
+  // Illustration A05 (le panda dans la forêt au matin) : fond de l'accueil en paysage, et du panneau « Tourne ton
+  // téléphone » en portrait. Elle a d'abord servi au chargement, d'où le nom de ses clés.
   { key: 'loading_16x9', src: IL + 'A05_chargement_16x9_v2.png', height: 900, jpg: true, pack: 'dom', out: 'shared/ui/loading_16x9' },
   { key: 'loading_9x16', src: IL + 'A05_chargement_9x16_v2.png', height: 1280, jpg: true, pack: 'dom', out: 'shared/ui/loading_9x16' },
   // Habillage de l'interface : boutons UI01 (normal, sombre, désactivé), cadre parchemin UI03, bandeau vert UI04.
@@ -259,8 +260,11 @@ IMAGES.push(
   { key: 'btn_close_light', src: OB + 'I13_bouton-fermer_2_v2.png', crop: { left: 445, top: 368, width: 406, height: 406 }, alphaFloor: 120, height: 120, pack: 'dom', out: 'shared/ui/btn_close_light' },
   { key: 'panel', src: OB + 'UI03-UI04_cadres-9-slice-bandeaux_v2.png', crop: { left: 462, top: 359, width: 386, height: 166 }, height: 166, pack: 'dom', out: 'shared/ui/panel' },
   { key: 'ribbon', src: OB + 'UI03-UI04_cadres-9-slice-bandeaux_v2.png', crop: { left: 466, top: 671, width: 382, height: 102 }, height: 102, pack: 'dom', out: 'shared/ui/ribbon' },
-  // Écran d'accueil (A04) et introduction en quatre images (A19).
-  { key: 'home_16x9', src: IL + 'A04_accueil_16x9_v2.png', height: 900, jpg: true, pack: 'dom', out: 'shared/ui/home_16x9' },
+  // Illustration A04 (le panda à la lanterne au crépuscule) : écran de chargement, en paysage et téléphone debout (0.99.3,
+  // guide § 12.75 : refaite avec le panda en peluche de REF01). Les clés gardent leur nom d'origine : `home_*` est le
+  // chargement, `loading_*` l'accueil. Puis l'introduction en quatre images (A19).
+  { key: 'home_16x9', src: IL + 'A04_accueil_16x9_v3.png', height: 900, jpg: true, pack: 'dom', out: 'shared/ui/home_16x9' },
+  { key: 'home_9x16', src: IL + 'A04_accueil_9x16_v3.png', height: 1280, jpg: true, pack: 'dom', out: 'shared/ui/home_9x16' },
   { key: 'intro_1', src: IL + 'A19-1_intro_monde-illumine_16x9_v2.png', height: 900, jpg: true, pack: 'dom', out: 'shared/ui/intro_1' },
   { key: 'intro_2', src: IL + 'A19-2_intro_lanternes-s-eteignent_16x9_v3.png', height: 900, jpg: true, pack: 'dom', out: 'shared/ui/intro_2' },
   { key: 'intro_3', src: IL + 'A19-3_intro_decouverte-lanterne_16x9_v2.png', height: 900, jpg: true, pack: 'dom', out: 'shared/ui/intro_3' },
@@ -271,8 +275,9 @@ IMAGES.push(
   { key: 'finale_1b', src: IL + 'FIN-01b_fin_foret-rallumee_16x9_v3.png', height: 941, jpg: true, pack: 'dom', out: 'shared/finale/foret_rallumee' },
   { key: 'finale_2', src: IL + 'FIN-02_fin_clairiere-fete_16x9_v3.png', height: 941, jpg: true, pack: 'dom', out: 'shared/finale/clairiere' },
   { key: 'finale_3', src: IL + 'FIN-03_fin_foret-aube_16x9_v3.png', height: 941, jpg: true, pack: 'dom', out: 'shared/finale/aube' },
-  { key: 'panda_success', src: IL + 'A12-A14_reussite-reprise_2_v2.png', crop: { left: 34, top: 7, width: 782, height: 864 }, height: 480, pack: 'dom', out: 'shared/ui/panda_success' },
-  { key: 'panda_retry', src: IL + 'A12-A14_reussite-reprise_2_v2.png', crop: { left: 889, top: 146, width: 816, height: 714 }, height: 420, pack: 'dom', out: 'shared/ui/panda_retry' },
+  // Poses du panda à côté des fenêtres (A12 + A14, refaites en peluche avec la lanterne carrée en 0.99.3).
+  { key: 'panda_success', src: IL + 'A12-A14_reussite-reprise_2_v3.png', crop: { left: 55, top: 10, width: 756, height: 865 }, height: 480, pack: 'dom', out: 'shared/ui/panda_success' },
+  { key: 'panda_retry', src: IL + 'A12-A14_reussite-reprise_2_v3.png', crop: { left: 868, top: 149, width: 811, height: 726 }, height: 420, pack: 'dom', out: 'shared/ui/panda_retry' },
 );
 
 // ───────────────────────── Phase 3 : grottes de cristal (W02) et village perché (W03) ─────────────────────────

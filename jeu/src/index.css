@@ -842,6 +842,10 @@ html.gamepad-on .card button:not(.card-close, .link, .card-corner, .world-tile, 
   color: #fff; text-align: center; animation: rotate-hint-fade .2s ease-out;
 }
 .rotate-hint { background-size: cover; background-position: center; }
+/* « Agrandis la fenêtre » (0.99.3) : la même illustration que « Tourne ton téléphone » (A05, le panda dans la forêt au matin),
+   assombrie de la même façon ; en largeur dans une fenêtre couchée, en hauteur dans une fenêtre debout. */
+.rotate-hint.enlarge { background-image: linear-gradient(rgb(12 26 19 / .7), rgb(12 26 19 / .88)), url(/assets/shared/ui/loading_16x9.webp); }
+@media (orientation: portrait) { .rotate-hint.enlarge { background-image: linear-gradient(rgb(12 26 19 / .7), rgb(12 26 19 / .88)), url(/assets/shared/ui/loading_9x16.webp); } }
 .rotate-hint strong { color: var(--ambre); font-size: 1.5rem; font-weight: 700; line-height: 1.15; }
 .rotate-hint p { max-width: 34ch; margin: 0; color: rgb(255 255 255 / .88); font-size: .98rem; line-height: 1.35; text-wrap: balance; }
 .rotate-hint .install-cta { margin-top: 12px; }

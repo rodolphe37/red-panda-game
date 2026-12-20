@@ -27,9 +27,10 @@ export function RotateHint({ problem }: { problem: Exclude<ScreenProblem, null> 
   };
   return (
     <div
-      className="rotate-hint"
+      className={rotate ? 'rotate-hint' : 'rotate-hint enlarge'}
       role="status"
-      // Téléphone debout : l'illustration de chargement en portrait, assombrie, derrière le message.
+      // Téléphone debout : l'illustration de l'accueil en portrait (A05, clé `loading_9x16`), assombrie, derrière le message.
+      // Fenêtre trop petite : la même illustration, en largeur ou en hauteur selon la fenêtre (classe `enlarge`, index.css).
       style={rotate ? { backgroundImage: `linear-gradient(rgb(12 26 19 / .7), rgb(12 26 19 / .88)), url(${uiUrl('loading_9x16')})` } : undefined}
     >
       {rotate ? (
